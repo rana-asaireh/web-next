@@ -264,14 +264,6 @@ export const getCourseAccessSettingsSchema = ({t}: {t: ITranslateFunction}): Inp
 	];
 };
 
-export const getCourseVisibilitySchema = ({t}: {t: ITranslateFunction}): InputSchema => {
-	return {
-		inputType: INPUT_TYPE.SWITCH,
-		name: 'visibility',
-		label: t('visibility')
-	};
-};
-
 export const getCourseApplicationStagesSchema = ({
 	t,
 	locale

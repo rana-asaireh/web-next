@@ -1,9 +1,9 @@
 'use client';
 
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import CourseForm from '@courses/_lib/components/course-form/course-form';
-import CourseFormLoading from '@courses/_lib/components/course-form/course-form-loading';
-import {useCoursesFormData} from '@courses/_lib/hooks/use-courses-form-data';
+import CourseForm from '@graduates/_lib/components/course-form/course-form';
+import CourseFormLoading from '@graduates/_lib/components/course-form/course-form-loading';
+import {useCoursesFormData} from '@graduates/_lib/hooks/course-form/use-courses-form-data';
 import {COURSES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {useTranslations} from 'next-intl';
 import {useParams} from 'next/navigation';

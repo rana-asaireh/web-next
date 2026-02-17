@@ -1,12 +1,11 @@
 'use client';
 
 import React, {ReactNode, useState} from 'react';
-import CardWrapperWithTitle from '@courses/_lib/components/card-wrapper-with-title/card-wrapper-with-title';
-import {ICourseFormProps} from '@courses/_lib/models/courses.interface';
+import {ICourseFormProps} from '@graduates/_lib/models/courses.interface';
 import {FormProvider} from 'react-hook-form';
 import {Box, Flex, Stack} from '@mantine/core';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
-import {useCoursesForm} from '@courses/_lib/hooks/use-courses-form';
+import {useCoursesForm} from '@graduates/_lib/hooks/course-form/use-courses-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import CourseFormBasicSection from './course-form-basic-section';
 import CourseFormLanguagesSection from './course-form-language-section';
@@ -16,6 +15,7 @@ import CourseFormDescriptionAndRequirementsSection from './course-form-descripti
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
+import KbCardFormWrapperWithTitle from '@core-adapter/_lib/components/kb-card-form-wrapper-with-title/kb-card-form-wrapper-with-title';
 
 const CourseForm = ({courseData, courseCodeSuggestion, defaultLanguage, languageTabs}: ICourseFormProps): ReactNode => {
 	const [activeTab, setActiveTab] = useState<string>(defaultLanguage);
@@ -33,7 +33,7 @@ const CourseForm = ({courseData, courseCodeSuggestion, defaultLanguage, language
 		<FormProvider {...form}>
 			<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack gap="md">
-					<CardWrapperWithTitle title={t('course_information')}>
+					<KbCardFormWrapperWithTitle title={t('course_information')}>
 						<KbTabs
 							tabsWrapperSchema={{bgType: 'light', fw: 'normal', p: 0}}
 							tabSchema={{px: 'md', py: 'lg'}}
@@ -45,7 +45,7 @@ const CourseForm = ({courseData, courseCodeSuggestion, defaultLanguage, language
 						<Box p="md">
 							<CourseFormBasicSection isDefaultLanguage={isDefaultLanguageTab} activeTab={activeTab} />
 						</Box>
-					</CardWrapperWithTitle>
+					</KbCardFormWrapperWithTitle>
 					{isDefaultLanguageTab && <CourseFormLanguagesSection />}
 					{isDefaultLanguageTab && <CourseFormAccessSettingsSection />}
 					{isDefaultLanguageTab && <CourseFormApplicationStagesSection />}

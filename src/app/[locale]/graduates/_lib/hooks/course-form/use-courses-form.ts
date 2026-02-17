@@ -1,5 +1,5 @@
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {ICourse, ICoursesFormValues, IUseCoursesFormReturn} from '@courses/_lib/models/courses.interface';
+import {ICourse, ICoursesFormValues, IUseCoursesFormReturn} from '@graduates/_lib/models/courses.interface';
 
 export const useCoursesForm = ({
 	courseData,

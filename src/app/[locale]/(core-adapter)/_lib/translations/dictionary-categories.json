@@ -890,6 +890,17 @@
 					"name": "Org Structure Settings"
 				}
 			}
+      },
+	  	{
+			"key": "courses",
+			"translations": {
+				"AR": {
+					"name": "الدورات"
+				},
+				"EN": {
+					"name": "Courses"
+				}
+			}
       }
 	]
 }

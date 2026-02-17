@@ -4,7 +4,7 @@ import React from 'react';
 import {Box, SimpleGrid} from '@mantine/core';
 import {useTranslations, useLocale} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getCourseBasicDetailsSchema} from '@courses/_lib/utils/courses.schema';
+import {getCourseBasicDetailsSchema} from '@graduates/_lib/utils/courses.schema';
 
 const CourseFormBasicSection = ({
 	isDefaultLanguage,

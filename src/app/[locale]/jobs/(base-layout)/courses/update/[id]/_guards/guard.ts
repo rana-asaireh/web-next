@@ -1,4 +1,4 @@
-import {COURSES_PERMISSIONS} from '@locale/courses/_lib/permissions/courses.permissions';
+import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/courses.permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 

@@ -8,7 +8,7 @@ import {JOBS_INTERVIEWS_PERMISSIONS} from '../permissions/jobs.interviews.permis
 import {JOBS_OFFERS_PERMISSIONS} from '../permissions/jobs.offers.permissions';
 import {JOBS_ONBOARDING_PERMISSIONS} from '../permissions/jobs.onboarding.permissions';
 import {JOBS_JOBSEEKER_PERMISSIONS} from '../permissions/jobs.jobseeker.permissions';
-import {COURSES_PERMISSIONS} from '@courses/_lib/permissions/courses.permissions';
+import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/courses.permissions';
 
 export const getAdminJobsSideMenuLinks = ({
 	t,

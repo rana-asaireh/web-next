@@ -3,20 +3,20 @@
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getCourseDescriptionAndRequirementsSchema} from '@courses/_lib/utils/courses.schema';
-import CardWrapperWithTitle from '@courses/_lib/components/card-wrapper-with-title/card-wrapper-with-title';
+import {getCourseDescriptionAndRequirementsSchema} from '@graduates/_lib/utils/courses.schema';
 import {Box} from '@mantine/core';
+import KbCardFormWrapperWithTitle from '@core-adapter/_lib/components/kb-card-form-wrapper-with-title/kb-card-form-wrapper-with-title';
 
 const CourseFormDescriptionAndRequirementsSection = ({activeTab}: {activeTab: string}): React.ReactNode => {
 	const t = useTranslations('courses');
 	const courseDescriptionAndRequirementsSchemas = getCourseDescriptionAndRequirementsSchema({t, activeTab});
 
 	return courseDescriptionAndRequirementsSchemas.map(({title, schema}) => (
-		<CardWrapperWithTitle key={title} title={title}>
+		<KbCardFormWrapperWithTitle key={title} title={title}>
 			<Box p="md">
 				<KbInputsRenderer inputSchema={schema} />
 			</Box>
-		</CardWrapperWithTitle>
+		</KbCardFormWrapperWithTitle>
 	));
 };
 

@@ -3,9 +3,9 @@
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getCourseAccessSettingsSchema} from '@courses/_lib/utils/courses.schema';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Box, Flex} from '@mantine/core';
+import {getCourseAccessSettingsSchema} from '@graduates/_lib/utils/courses.schema';
 
 const CourseFormAccessSettingsSection = (): React.ReactElement => {
 	const t = useTranslations('courses');

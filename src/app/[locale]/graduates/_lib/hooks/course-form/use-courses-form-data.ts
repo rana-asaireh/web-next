@@ -1,8 +1,8 @@
 import {IKbTab} from '@bloovo/web-core/ui';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useLanguages} from '@settings/_lib/hooks/use-languages';
-import {ICourse, IUseCoursesFormDataReturn} from '@courses/_lib/models/courses.interface';
-import {COURSES_APIS} from '@courses/_lib/constants/apis.constant';
+import {ICourse, IUseCoursesFormDataReturn} from '@graduates/_lib/models/courses.interface';
+import {COURSES_APIS} from '@graduates/_lib/constants/apis';
 
 export const useCoursesFormData = ({
 	courseId = ''
