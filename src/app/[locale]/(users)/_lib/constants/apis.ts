@@ -20,16 +20,8 @@ export const USER_ROLES_APIS = {
 };
 
 export const ADMIN_USERS_APIS = {
-	GET_USERS_BY_ROLE: ({
-		roleId,
-		status = 'active',
-		includeSystemUser = false
-	}: {
-		roleId?: string;
-		status?: string;
-		includeSystemUser?: boolean;
-	}): string =>
-		`/admins?${roleId ? `roles=${roleId}&` : ''}status=${status}${includeSystemUser ? `&include_system_user=${includeSystemUser}` : ''}`,
+	GET_USERS_BY_ROLE: ({roleId, status = 'active'}: {roleId?: string; status?: string}): string =>
+		`/admins?${roleId ? `roles=${roleId}&` : ''}status=${status}`,
 	GET_USERS_LIST: '/admins',
 	GET_USERS_ROLES: '/roles?sort=fixed:-1',
 	GET_ORG_STRUCTURES: '/org-structures/current-user',
