@@ -6,8 +6,9 @@ import {IOrgItems} from '@users/_lib/models/job-templates.interface';
 import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 import {IconArrowBarDown, IconArrowBarToUp} from '@tabler/icons-react';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
-export const getJobTemplatesDownloadSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
+export const getJobTemplatesDownloadSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
@@ -22,7 +23,10 @@ export const getJobTemplatesDownloadSchema = ({t}: {t: ITranslateFunction}): Inp
 				const organisations = data as IOrgItems[];
 
 				return organisations.map((org) => ({
-					label: org.name,
+					label: getFieldTranslation({
+						locale,
+						field: org
+					}),
 					value: org._id,
 					id: org._id
 				}));
