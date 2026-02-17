@@ -28,7 +28,7 @@ export interface IOrgLevel {
 
 export interface IOrgLogo {
 	logo: string;
-	translations?: Record<string, string | undefined>;
+	translations?: Record<string, string>;
 }
 
 export interface IOrgStructureItemActionsProps {
