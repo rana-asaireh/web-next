@@ -33,6 +33,10 @@ const CoursesListPage = (): ReactNode => {
 				keepQueryParams: [],
 				keysToRevalidate: []
 			}}
+			filterSchemaProps={{
+				apiLink: '',
+				filterSchema: []
+			}}
 		>
 			{!!courses.length && (
 				<Stack>
