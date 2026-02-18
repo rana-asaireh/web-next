@@ -5,3 +5,7 @@ export const CAREER_FAIR_EVENTS_ROUTES = {
 export const COMPANIES_ROUTES = {
 	COMPANY_LIST: '/settings/company'
 };
+
+export const COURSES_ROUTES = {
+	COURSE_LIST: '/settings/courses'
+};

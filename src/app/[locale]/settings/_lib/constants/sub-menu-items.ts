@@ -51,7 +51,7 @@ import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
-import {COMPANIES_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {COMPANIES_ROUTES, COURSES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -125,6 +125,14 @@ export const getSettingsSideMenuLinks = ({
 				route: COMPANIES_ROUTES.COMPANY_LIST
 			}),
 			routesToActivate: [COMPANIES_ROUTES.COMPANY_LIST],
+			isVisible: true
+		},
+		{
+			label: t('courses'),
+			route: getRouteWithLocale({
+				route: COURSES_ROUTES.COURSE_LIST
+			}),
+			routesToActivate: [COURSES_ROUTES.COURSE_LIST],
 			isVisible: true
 		},
 		{
