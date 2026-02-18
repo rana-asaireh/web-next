@@ -64,8 +64,8 @@ const OrgStructureItem = ({
 
 						<OrgStructureItemActions
 							org={organization}
-							deleted={organization.deleted}
 							withDeleteButton={withDeleteButton}
+							deleted={organization.deleted}
 						/>
 					</Flex>
 				)}
@@ -75,6 +75,7 @@ const OrgStructureItem = ({
 					activeStepBackground="var(--mantine-color-primary-filled)"
 					onClick={({stageId}) => onLevelChange?.(stageId)}
 					stepsList={formatOrgStructureLevels({levels: organization?.levels, t})}
+					disabled={withDeleteButton}
 				/>
 			</Flex>
 		</KbListPrimaryCard>
