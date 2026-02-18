@@ -15,7 +15,8 @@ import {USER_JOB_TEMPLATE_PERMISSIONS} from '@users/_lib/constants/user.job-temp
 
 export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('job_templates');
-	const {isMediumScreen} = useScreen();
+	const {isMediumScreen, isXXXLScreen} = useScreen();
+	const showButtonLabels = isMediumScreen || isXXXLScreen;
 	const {
 		isDownloadModalOpened,
 		openDownloadModal,
@@ -45,6 +46,7 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 							sm: '100%',
 							md: 166
 						}}
+						miw={166}
 					>
 						<DropdownStatusSearch
 							revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}
@@ -52,21 +54,23 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 						/>
 					</Box>
 					<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canDownloadJobTemplates()}>
-						<KbButton schema={getJobTemplatesDownload({t, isMediumScreen})} onClick={openDownloadModal} />
+						<KbButton schema={getJobTemplatesDownload({t, showButtonLabels})} onClick={openDownloadModal} />
 					</KbProtected>
 					<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canUploadJobTemplates()}>
-						<KbButton schema={getJobTemplatesImport({t, isMediumScreen})} onClick={openImportModal} />
+						<KbButton schema={getJobTemplatesImport({t, showButtonLabels})} onClick={openImportModal} />
 					</KbProtected>
 					<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canCreateJobTemplates()}>
-						<KbButton
-							schema={{
-								fullWidth: isMediumScreen,
-								label: t('create_new'),
-								leftSection: <IconPlus size={20} stroke={2} />,
-								size: 'lg'
-							}}
-							onClick={handleCreateDoc}
-						/>
+						<Box miw={136}>
+							<KbButton
+								schema={{
+									fullWidth: showButtonLabels,
+									label: t('create_new'),
+									leftSection: <IconPlus size={20} stroke={2} />,
+									size: 'lg'
+								}}
+								onClick={handleCreateDoc}
+							/>
+						</Box>
 					</KbProtected>
 				</Flex>
 			</Flex>

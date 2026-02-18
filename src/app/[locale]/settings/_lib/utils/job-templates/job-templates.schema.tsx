@@ -40,15 +40,15 @@ export const getJobTemplatesDownloadSchema = ({t, locale}: {t: ITranslateFunctio
 
 export const getJobTemplatesDownload = ({
 	t,
-	isMediumScreen
+	showButtonLabels
 }: {
 	t: ITranslateFunction;
-	isMediumScreen?: boolean;
+	showButtonLabels?: boolean;
 }): IKbButton => {
 	return {
-		fullWidth: isMediumScreen,
+		fullWidth: showButtonLabels,
 		size: 'lg',
-		children: isMediumScreen ? (
+		children: showButtonLabels ? (
 			t('download_job_templates')
 		) : (
 			<IconArrowBarToUp
@@ -59,7 +59,7 @@ export const getJobTemplatesDownload = ({
 				}}
 			/>
 		),
-		leftSection: isMediumScreen && (
+		leftSection: showButtonLabels && (
 			<IconArrowBarToUp
 				size={20}
 				stroke={2}
@@ -73,15 +73,15 @@ export const getJobTemplatesDownload = ({
 };
 export const getJobTemplatesImport = ({
 	t,
-	isMediumScreen
+	showButtonLabels
 }: {
 	t: ITranslateFunction;
-	isMediumScreen?: boolean;
+	showButtonLabels?: boolean;
 }): IKbButton => {
 	return {
-		fullWidth: isMediumScreen,
+		fullWidth: showButtonLabels,
 		size: 'lg',
-		children: isMediumScreen ? (
+		children: showButtonLabels ? (
 			t('download_job_templates')
 		) : (
 			<IconArrowBarDown
@@ -92,7 +92,7 @@ export const getJobTemplatesImport = ({
 				}}
 			/>
 		),
-		leftSection: isMediumScreen && (
+		leftSection: showButtonLabels && (
 			<IconArrowBarDown
 				size={20}
 				stroke={2}
