@@ -7,6 +7,7 @@ import {
 	IconFilePencil,
 	IconFolder,
 	IconHexagonMinus2,
+	IconListDetails,
 	IconLogin2,
 	IconMessageCircle,
 	IconSchool,
@@ -75,7 +76,7 @@ export const getMainSideNavLinks = ({
 
 	return [
 		...mainSideNavLinkAdminUser({t, websiteSettings, user: user!}),
-		...mainSideNavLinkJobSeekerUser({t, websiteSettings}),
+		...mainSideNavLinkJobSeekerUser({t, websiteSettings, user: user!}),
 		...mainSideNavLinksSystemUser({t}),
 		...mainSideNavLinkAgencyUser({t, user})
 	];
@@ -171,16 +172,18 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 
 export const mainSideNavLinkJobSeekerUser = ({
 	t,
+	user,
 	websiteSettings
 }: {
 	t: ITranslateFunction;
+	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): INavItem[] => {
 	return [
 		{
 			label: t('profile'),
 			icon: IconUser,
-			route: JOBSEEKER_ROUTES.JOBSEEKER_PROFILE,
+			route: JOBSEEKER_ROUTES.PROFILE,
 			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerProfilePage(),
 			routesToActivate: []
 		},
@@ -195,6 +198,13 @@ export const mainSideNavLinkJobSeekerUser = ({
 				JOBSEEKER_JOB_ROUTES.JOBSEEKER_REFERRED_CANDIDATES,
 				JOBSEEKER_JOB_ROUTES.JOBSEEKER_SUGGESTED_JOBS
 			]
+		},
+		{
+			label: t('courses'),
+			icon: IconListDetails,
+			route: JOBSEEKER_ROUTES.ALL_COURSES,
+			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerAllCoursesPage({user}), // TODO: will be edited after implement permissions for courses
+			routesToActivate: [JOBSEEKER_ROUTES.ALL_COURSES, JOBSEEKER_ROUTES.MY_COURSES]
 		},
 		{
 			label: t('settings'),
