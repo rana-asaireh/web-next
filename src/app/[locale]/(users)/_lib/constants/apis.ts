@@ -33,9 +33,7 @@ export const ADMIN_USERS_APIS = {
 	IMPORT_USERS: '/admins/bulk-users-update',
 	DOWNLOAD_USERS_TEMPLATE: '/admins/bulk-users-template',
 	UPDATE_USER_DELEGATION: ({userId}: {userId: string}): string => `/admins/${userId}/delegation`,
-	GET_USERS: ({
-		includeSystemUser = false
-	}: {
-		includeSystemUser?: boolean;
-	} = {}): string => `/admins${includeSystemUser ? '?include_system_user=true' : ''}`
+	GET_USERS: ({includeSystemUser = false} = {}): string => {
+		return includeSystemUser ? '/admins?include_system_user=true' : '/admins';
+	}
 };
