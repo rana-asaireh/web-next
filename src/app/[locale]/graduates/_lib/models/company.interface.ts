@@ -71,7 +71,9 @@ export interface IUseCompanyFormModalReturn {
 	form: UseFormReturn<ICompanyFormData>;
 	inputSchema: InputSchema[];
 	isSubmitting: boolean;
-	isEditMode: boolean;
+	modalTitle: string;
+	submitLabel: string;
+	closeLabel: string;
 	handleSubmit: () => void;
 	handleClose: () => void;
 }

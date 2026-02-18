@@ -89,11 +89,17 @@ export const useCompanyFormModal = ({
 		return form.handleSubmit(onFormSubmit, handleFormErrors)();
 	};
 
+	const modalTitle = isEditMode ? t('update') : t('create_new_company');
+	const submitLabel = t('save');
+	const closeLabel = t('cancel');
+
 	return {
 		form,
 		inputSchema,
 		isSubmitting,
-		isEditMode,
+		modalTitle,
+		submitLabel,
+		closeLabel,
 		handleSubmit,
 		handleClose
 	};

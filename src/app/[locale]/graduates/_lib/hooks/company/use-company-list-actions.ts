@@ -79,18 +79,14 @@ export const useCompanyListActions = ({
 	};
 
 	const getSuccessMessage = ({actionType, company}: {actionType: ActionType; company: ICompany}): string => {
-		switch (actionType) {
-			case 'create':
-				return t('create_value_success', {value: company.name});
-			case 'update':
-				return t('update_value_success', {value: company.name});
-			case 'delete':
-				return t('delete_value_success', {value: company.name});
-			case 'restore':
-				return t('restore_value_success', {value: company.name});
-			default:
-				return '';
-		}
+		const messages: Record<ActionType, string> = {
+			create: t('create_value_success', {value: company.name}),
+			update: t('update_value_success', {value: company.name}),
+			delete: t('delete_value_success', {value: company.name}),
+			restore: t('restore_value_success', {value: company.name})
+		};
+
+		return messages[actionType] || '';
 	};
 
 	return {

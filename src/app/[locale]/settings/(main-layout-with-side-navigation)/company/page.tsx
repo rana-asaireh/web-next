@@ -42,6 +42,10 @@ const CompaniesListPage = (): ReactNode => {
 					keepQueryParams: [],
 					keysToRevalidate: []
 				}}
+				filterSchemaProps={{
+					apiLink: '',
+					filterSchema: []
+				}}
 			>
 				{!!companies.length && (
 					<SimpleGrid cols={1}>

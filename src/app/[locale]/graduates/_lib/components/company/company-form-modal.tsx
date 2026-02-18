@@ -3,27 +3,25 @@
 import React from 'react';
 import {FormProvider} from 'react-hook-form';
 import {Grid} from '@mantine/core';
-import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useCompanyFormModal} from '@graduates/_lib/hooks/company/use-company-form-modal';
 import {ICompanyFormModalProps} from '@graduates/_lib/models/company.interface';
 
 const CompanyFormModal = ({opened, onClose, company, queryString}: ICompanyFormModalProps): React.ReactNode => {
-	const t = useTranslations('company');
-	const {form, inputSchema, isSubmitting, isEditMode, handleSubmit, handleClose} = useCompanyFormModal({
-		company,
-		queryString,
-		onClose
-	});
-	const modalTitle = isEditMode ? t('update') : t('create_new_company');
+	const {form, inputSchema, isSubmitting, modalTitle, submitLabel, closeLabel, handleSubmit, handleClose} =
+		useCompanyFormModal({
+			company,
+			queryString,
+			onClose
+		});
 
 	return (
 		<KbModal
 			modalSchema={{
 				title: modalTitle,
-				submitLabel: t('save'),
-				closeLabel: t('cancel'),
+				submitLabel,
+				closeLabel,
 				closeIcon: true,
 				disabled: isSubmitting
 			}}
