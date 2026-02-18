@@ -51,7 +51,7 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 						<Box py="md">
 							<Grid gutter={{base: 'md', lg: '2rem'}}>
 								{employerDetailsSchema.fields.map((field) => (
-									<GridCol key={field.name}>
+									<GridCol key={field.name} span={field.columnsSpan}>
 										<KbInputsRenderer inputSchema={field} />
 									</GridCol>
 								))}
