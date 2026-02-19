@@ -4,13 +4,13 @@ import {Flex, Text, Box} from '@mantine/core';
 import {IconArrowDown, IconArrowUp} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
-import {useUserTag} from '@users/_lib/hooks/use-user-tag';
 import {IGraduateCandidate} from '@graduates/_lib/models/graduate-search-list.interface';
+import {getCandidateSourceLabel} from '@search/utils/user-tag';
 
 const CandidateTag = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode => {
 	const t = useTranslations('user_tag');
 	const {is_internal: isInternal, uploaded_by: uploadedBy, completed} = candidate || {};
-	const {sourceLabel} = useUserTag({candidate: candidate});
+	const sourceLabel = getCandidateSourceLabel({candidate: candidate, t});
 
 	return (
 		<>

@@ -16,13 +16,14 @@ const GraduateCard = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode 
 	const locale = useLocale();
 	const theme = useMantineTheme();
 	const t = useTranslations('graduate_search');
-	const highestEducation = getFieldTranslation({
-		field: candidate?.highest_education,
+	const {skills, profile_picture: profilePicture, highest_education: highestEducation, nationality} = candidate || {};
+	const highestEducationTranslated = getFieldTranslation({
+		field: highestEducation,
 		locale,
 		translationKey: 'job_post'
 	});
-	const nationality = getFieldTranslation({
-		field: candidate?.nationality,
+	const nationalityTranslated = getFieldTranslation({
+		field: nationality,
 		locale,
 		translationKey: 'job_post'
 	});
@@ -33,7 +34,7 @@ const GraduateCard = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode 
 			<Grid mt="md">
 				<Grid.Col span={{lg: 5}}>
 					<Group align="flex-start">
-						<UserPicture profilePicture={candidate?.profile_picture} />
+						<UserPicture profilePicture={profilePicture} />
 						<GraduateUserInfo candidate={candidate} />
 					</Group>
 				</Grid.Col>
@@ -42,8 +43,8 @@ const GraduateCard = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode 
 						<Divider visibleFrom="lg" w={1.3} bg={dividerGradient} />
 						<Stack px="xs" flex={1} gap="sm">
 							{[
-								{label: t('highest_education'), value: highestEducation},
-								{label: t('nationality'), value: nationality}
+								{label: t('highest_education'), value: highestEducationTranslated},
+								{label: t('nationality'), value: nationalityTranslated}
 							].map(({label, value}) => (
 								<GraduateGradientCard key={label} label={label} value={value} />
 							))}
@@ -52,7 +53,7 @@ const GraduateCard = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode 
 					</Group>
 				</Grid.Col>
 				<Grid.Col span={{lg: 3}}>
-					<CandidateSkills skills={candidate?.skills} />
+					<CandidateSkills skills={skills} />
 				</Grid.Col>
 			</Grid>
 		</KbListPrimaryCard>

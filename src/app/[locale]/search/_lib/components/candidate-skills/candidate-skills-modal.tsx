@@ -3,9 +3,10 @@
 import {Stack} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import React, {ReactNode} from 'react';
-import {ITranslatedEntity, KbModal, KbProgress, Level} from '@bloovo/web-core/ui';
+import {ITranslatedEntity, KbProgress, Level} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 
 const CandidateSkillsModal = ({
 	skills,
@@ -29,7 +30,6 @@ const CandidateSkillsModal = ({
 				size: 'sm',
 				closeIcon: true
 			}}
-			allowedUserTypes={[]}
 		>
 			<Stack>
 				{skills?.map(({level, skill}) => {
