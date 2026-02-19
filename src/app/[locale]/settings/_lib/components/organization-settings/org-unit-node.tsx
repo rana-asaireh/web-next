@@ -71,10 +71,7 @@ const OrgUnitNode: React.FC<IOrgUnitNodeProps> = ({
 				<Stack style={{flex: 1}} gap={4}>
 					<Card className={classes.card} padding="md" bg="#f4f7fc" bdrs="md" flex={1}>
 						<Flex justify="space-between" align="center" gap="md">
-							<KbTruncatedText
-								tooltipText={orgUnitName}
-								textSchema={{fz: 'sm', fw: 500, flex: 1, maw: '300px'}}
-							>
+							<KbTruncatedText tooltipText={orgUnitName} textSchema={{fz: 'sm', fw: 500, maw: '300px'}}>
 								{orgUnitName}
 							</KbTruncatedText>
 							<OrgUnitNodeActions orgUnit={orgUnit} orgId={orgId} onEdit={onEditUnit} />
