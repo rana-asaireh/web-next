@@ -1,0 +1,54 @@
+'use client';
+
+import {Group, Stack, Text} from '@mantine/core';
+import {useLocale, useTranslations} from 'next-intl';
+import React, {ReactNode} from 'react';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {ITranslatedEntity, KbButton, KbNoResult, KbProgress, Level} from '@bloovo/web-core/ui';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {ISkill} from '@jobs/_lib/models/job-doc';
+import CandidateSkillsModal from '@search/_lib/components/candidate-skills/candidate-skills-modal';
+import {useDisclosure} from '@mantine/hooks';
+
+const CandidateSkills = ({skills}: {skills?: ISkill[]}): ReactNode => {
+	const t = useTranslations('search');
+	const locale = useLocale();
+	const [isSkillsModalOpened, {open: openSkillsModal, close: closeSkillsModal}] = useDisclosure(false);
+
+	return (
+		<Stack gap="xs" h="100%">
+			{!!skills?.length ? (
+				<>
+					<Text size="sm" fw="bold" c={LAYOUT_COLORS.HEADING}>
+						{t('skills')}
+					</Text>
+					{skills.slice(0, 3).map(({level, skill}) => {
+						const label = getFieldTranslation({
+							field: skill as ITranslatedEntity,
+							locale,
+							translationKey: 'job_post'
+						});
+
+						return <KbProgress key={label} level={level as Level} label={label} />;
+					})}
+					{skills.length > 3 && (
+						<Group justify="flex-end" pt="xs">
+							<KbButton
+								schema={{
+									label: t('more_skills'),
+									fullWidth: false,
+									variant: 'light'
+								}}
+								onClick={openSkillsModal}
+							/>
+						</Group>
+					)}
+				</>
+			) : (
+				<KbNoResult label={t('no_skills_available')} />
+			)}
+			<CandidateSkillsModal opened={isSkillsModalOpened} skills={skills} onClose={closeSkillsModal} />
+		</Stack>
+	);
+};
+export default CandidateSkills;

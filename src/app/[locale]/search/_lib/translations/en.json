@@ -1,3 +1,7 @@
 {
-	"search": {}
+	"search": {
+		"skills": "skills",
+		"more_skills": "More Skills",
+		"no_skills_available": "No Skills Available"
+	}
 }

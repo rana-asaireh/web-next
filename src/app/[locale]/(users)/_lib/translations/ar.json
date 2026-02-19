@@ -9,6 +9,14 @@
 	"navbar": {
 		"acting_on_behalf_of": "التصرف نيابة عن {fullName}"
 	},
+	"user_tag": {
+		"internal": "داخلي",
+		"external": "خارجي",
+		"referred_by": " رشح من قبل {name}",
+		"candidate_referred_by": "رشح من قبل - {name}",
+		"registration_form": "نموذج التسجيل",
+		"incomplete_profile": "الملف الشخصي غير مكتمل"
+	},
 	"users_list":{
 		"all": "الجميع",
 		"deleted": "تم الحذف",

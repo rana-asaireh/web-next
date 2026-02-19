@@ -9,6 +9,14 @@
 	"navbar": {
 		"acting_on_behalf_of": "Acting on Behalf of {fullName}"
 	},
+	"user_tag": {
+		"internal": "Internal",
+		"external": "External",
+		"referred_by": "Referred by {name}",
+		"candidate_referred_by": "Referred by - {name}",
+		"registration_form": "Registration Form",
+		"incomplete_profile": "Incomplete Profile"
+	},
 	"users_list":{
 		"all": "All",
 		"deleted": "Deleted",

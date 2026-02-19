@@ -7,6 +7,7 @@ import {
 	IconFilePencil,
 	IconFolder,
 	IconHexagonMinus2,
+	IconListDetails,
 	IconLogin2,
 	IconMessageCircle,
 	IconSchool,
@@ -56,6 +57,9 @@ import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permi
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {GRADUATE_SEARCH_PERMISSIONS} from '@graduates/_lib/permissions/graduate-search.permissions';
+import {GRADUATE_SEARCH_ROUTES} from '@graduates/_lib/constants/routes.constants';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -295,6 +299,17 @@ export const mainSideNavLinkAdminUser = ({
 				websiteSettings
 			}),
 			routesToActivate: []
+		},
+		{
+			label: t('graduated_candidates'),
+			route: getRouteWithLocale({
+				route: GRADUATE_SEARCH_ROUTES.GRADUATE_SEARCH_LIST
+			}),
+			icon: IconListDetails,
+			...GRADUATE_SEARCH_PERMISSIONS.canViewGraduateSearchPage({
+				user
+			}),
+			routesToActivate: [GRADUATE_SEARCH_ROUTES.GRADUATE_SEARCH_LIST]
 		},
 		{
 			label: t('multi-employer'),
