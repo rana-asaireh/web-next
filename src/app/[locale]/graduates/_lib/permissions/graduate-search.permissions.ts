@@ -1,13 +1,10 @@
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
-import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {hasSuperAdminPermission} from '@users/_lib/utils/user-permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export const GRADUATE_SEARCH_PERMISSIONS = {
-	canViewGraduateSearchPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
-		const userPermissions = user.permissions;
-
+	canViewGraduateSearchPage: (): IKbProtectedItem => {
 		return {
-			isVisible: hasSuperAdminPermission({userPermissions})
+			allowedUserTypes: [USER_TYPE.ADMIN, USER_TYPE.SYSTEM]
 		};
 	}
 };

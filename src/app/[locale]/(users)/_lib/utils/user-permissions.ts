@@ -21,6 +21,15 @@ export const hasPermissions = ({
 		requiredPermissions?.some((permission) => userPermissions?.includes(permission))
 	);
 };
+export const isAllowedUserTypeToPerformActions = ({
+	userTypes,
+	userType
+}: {
+	userTypes: string[];
+	userType: string;
+}): boolean => {
+	return userTypes?.includes(userType);
+};
 
 // Method to get user role keys
 export const getUserRoleKeys = ({userRoles}: {userRoles: IRole[]}): string[] => {

@@ -306,9 +306,7 @@ export const mainSideNavLinkAdminUser = ({
 				route: GRADUATE_SEARCH_ROUTES.GRADUATE_SEARCH_LIST
 			}),
 			icon: IconListDetails,
-			...GRADUATE_SEARCH_PERMISSIONS.canViewGraduateSearchPage({
-				user
-			}),
+			...GRADUATE_SEARCH_PERMISSIONS.canViewGraduateSearchPage(),
 			routesToActivate: [GRADUATE_SEARCH_ROUTES.GRADUATE_SEARCH_LIST]
 		},
 		{

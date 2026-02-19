@@ -11,11 +11,15 @@ import GraduateGradientCard from '@graduates/_lib/components/graduate-search-lis
 import GraduateCardActions from '@graduates/_lib/components/graduate-search-list/graduate-card-actions';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {IGraduateCandidate} from '@graduates/_lib/models/graduate-search-list.interface';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 const GraduateCard = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode => {
 	const locale = useLocale();
 	const theme = useMantineTheme();
 	const t = useTranslations('graduate_search');
+	const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
+	const canAdminPerformAction = isAllowedUserTypeToPerformAction({userTypes: [USER_TYPE.ADMIN]});
 	const highestEducation = getFieldTranslation({
 		field: candidate?.highest_education,
 		locale,
@@ -29,7 +33,7 @@ const GraduateCard = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode 
 	const dividerGradient = getGradient({deg: 180, from: 'primary.1', to: 'rgba(0,0,0,0)'}, theme);
 
 	return (
-		<KbListPrimaryCard headerChildren={<GraduateCardActions />}>
+		<KbListPrimaryCard headerChildren={canAdminPerformAction && <GraduateCardActions />}>
 			<Grid mt="md">
 				<Grid.Col span={{lg: 5}}>
 					<Group align="flex-start">
