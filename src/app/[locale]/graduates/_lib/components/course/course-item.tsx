@@ -11,26 +11,27 @@ import {IconChartBar, IconClock, IconStack, IconWorld} from '@tabler/icons-react
 
 const CourseItem = ({course, index, onEdit, onDelete}: ICourseItemProps): ReactNode => {
 	const t = useTranslations('course');
+	const {category, level, duration, language, courseTitle, canEdit, provider, applicantsCount} = course ?? {};
 
 	const contactFields = [
 		{
 			label: t('category'),
-			value: course.category,
+			value: category,
 			icon: <IconStack color="var(--mantine-color-primary-filled)" size={20} stroke={2} />
 		},
 		{
 			label: t('level'),
-			value: course.level,
+			value: level,
 			icon: <IconChartBar color="var(--mantine-color-primary-filled)" size={20} stroke={2} />
 		},
 		{
 			label: t('duration'),
-			value: course.duration,
+			value: duration,
 			icon: <IconClock color="var(--mantine-color-primary-filled)" size={20} stroke={2} />
 		},
 		{
 			label: t('language'),
-			value: course.language,
+			value: language,
 			icon: <IconWorld color="var(--mantine-color-primary-filled)" size={20} stroke={2} />
 		}
 	];
@@ -42,14 +43,14 @@ const CourseItem = ({course, index, onEdit, onDelete}: ICourseItemProps): ReactN
 					<Stack gap={0}>
 						<Text c="gray.7">#{String(index + 1).padStart(2, '0')}</Text>
 						<Title order={6} c={LAYOUT_COLORS.BLACK}>
-							{course.courseTitle}
+							{courseTitle}
 						</Title>
 					</Stack>
 					<KbListSecondaryCardActions
 						item={{
 							...course,
 							canDeleted: true,
-							canEdit: course.canEdit ?? true
+							canEdit: canEdit ?? true
 						}}
 						actionsModalSchema={{
 							submitLabel: t('submit')
@@ -66,12 +67,12 @@ const CourseItem = ({course, index, onEdit, onDelete}: ICourseItemProps): ReactN
 						<Title order={6} fz="md" fw={500} c={LAYOUT_COLORS.BLACK}>
 							{t('org_structure')}
 						</Title>
-						<Text c="gray.7">{course.provider}</Text>
+						<Text c="gray.7">{provider}</Text>
 					</Stack>
-					{!!course.applicantsCount && (
+					{!!applicantsCount && (
 						<Card radius="md" bg="var(--mantine-color-primary-2)" px="lg" py="sm">
 							<Flex align="center" gap="sm">
-								<Text fw="500">{course.applicantsCount}</Text>
+								<Text fw="500">{applicantsCount}</Text>
 								<Text fz="sm">{t('no_of_applicants')}</Text>
 							</Flex>
 						</Card>
