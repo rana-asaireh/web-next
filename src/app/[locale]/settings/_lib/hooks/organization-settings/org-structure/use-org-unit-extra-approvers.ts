@@ -14,7 +14,8 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 export const useOrgUnitExtraApprovers = ({
 	orgId,
 	initialApprovers,
-	onClose
+	onClose,
+	opened
 }: IUseOrgUnitExtraApproversProps): IUseOrgUnitExtraApproversReturn => {
 	const t = useTranslations('org_structure_settings');
 	const initialApproversLength = initialApprovers?.length || 0;
@@ -30,7 +31,7 @@ export const useOrgUnitExtraApprovers = ({
 	const {control, handleSubmit, reset} = methods;
 
 	useEffect(() => {
-		if (initialApproversLength) {
+		if (opened) {
 			reset({
 				approverLevelsCounter: initialApproversLength,
 				currentFinalApprovers: initialApprovers.map(({order, admins}) => ({
@@ -39,12 +40,14 @@ export const useOrgUnitExtraApprovers = ({
 				}))
 			});
 		}
-	}, [initialApproversLength, initialApprovers, reset]);
+	}, [initialApproversLength, initialApprovers, reset, opened]);
 
 	const watchedApprovers = useWatch({
 		control,
 		name: 'currentFinalApprovers'
 	}) as {admins: string[]; order?: number}[] | undefined;
+
+	const isSubmitDisabled = !watchedApprovers?.length || watchedApprovers.some((level) => !level.admins?.length);
 
 	const onSubmit = async (values: IOrgUnitExtraApproversFormData) => {
 		const finalApprovers = values.currentFinalApprovers.map((level, index) => ({
@@ -64,6 +67,7 @@ export const useOrgUnitExtraApprovers = ({
 	return {
 		methods,
 		watchedApprovers,
+		isSubmitDisabled,
 		t,
 		orgId,
 		handleSubmit: handleSubmit(onSubmit, handleFormErrors)

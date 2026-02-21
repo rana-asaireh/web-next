@@ -12,10 +12,11 @@ const OrgUnitExtraApproversModal = ({
 	initialApprovers,
 	onClose
 }: IOrgUnitExtraApproversModalProps): ReactNode => {
-	const {methods, handleSubmit, t} = useOrgUnitExtraApprovers({
+	const {methods, handleSubmit, t, isSubmitDisabled} = useOrgUnitExtraApprovers({
 		orgId,
 		initialApprovers,
-		onClose
+		onClose,
+		opened
 	});
 
 	const {isSubmitting} = methods.formState;
@@ -28,7 +29,7 @@ const OrgUnitExtraApproversModal = ({
 			modalSchema={{
 				title: t('add_extra_approvers'),
 				submitLabel: t('update'),
-				disabled: isSubmitting,
+				disabled: isSubmitting || isSubmitDisabled,
 				closeLabel: t('cancel')
 			}}
 			onSubmitClick={handleSubmit}

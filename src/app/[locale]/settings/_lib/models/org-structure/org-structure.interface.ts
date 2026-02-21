@@ -297,6 +297,7 @@ export interface IUseOrgUnitExtraApproversProps {
 	orgId: string;
 	initialApprovers: IApproverStage[];
 	onClose: () => void;
+	opened?: boolean;
 }
 
 export interface IUseOrgUnitExtraApproversReturn {
@@ -304,6 +305,7 @@ export interface IUseOrgUnitExtraApproversReturn {
 	watchedApprovers: {admins: string[]; order?: number}[] | undefined;
 	t: ITranslateFunction;
 	orgId: string;
+	isSubmitDisabled: boolean;
 	handleSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
 }
 

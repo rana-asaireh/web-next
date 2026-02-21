@@ -1,4 +1,4 @@
-import {useEffect, useState, useMemo, useCallback, useRef} from 'react';
+import {useEffect, useState, useMemo, useCallback} from 'react';
 import {useTranslations, useLocale} from 'next-intl';
 import {useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -65,8 +65,6 @@ export const useOrgUnitForm = ({
 
 	const schemas = inputSchema;
 
-	const prevInitialValuesIdRef = useRef<string | undefined>(initialValues?._id);
-
 	useEffect(() => {
 		if (selectedLevelId) {
 			setShowParent(!!parentsData?.units?.length);
@@ -76,29 +74,18 @@ export const useOrgUnitForm = ({
 	}, [parentsData, selectedLevelId]);
 
 	useEffect(() => {
-		const currentId = initialValues?._id;
-		const prevId = prevInitialValuesIdRef.current;
+		if (opened) {
+			if (!initialValues?._id) {
+				form.reset(DEFAULT_ORG_UNIT_FORM_VALUES);
 
-		if (currentId === prevId) {
-			if (!opened && !currentId) {
-				form.reset();
+				return;
 			}
 
-			return;
+			const formData = mapOrgUnitInitialValuesToFormData({initialValues: initialValues!});
+			prepareFormData(formData as unknown as Record<string, unknown>, locale, '' as LookupsType);
+			form.reset(formData);
 		}
-
-		prevInitialValuesIdRef.current = currentId;
-
-		if (!currentId) {
-			form.reset();
-
-			return;
-		}
-
-		const formData = mapOrgUnitInitialValuesToFormData({initialValues: initialValues!});
-		prepareFormData(formData as unknown as Record<string, unknown>, locale, '' as LookupsType);
-		form.reset(formData);
-	}, [initialValues, locale, opened]);
+	}, [initialValues, locale, opened, form]);
 
 	const handleFormSubmit = useCallback(
 		async (values: IOrgUnitFormData) => {
