@@ -2,14 +2,14 @@ import {ReactNode} from 'react';
 import {Card, Group, Stack, Text} from '@mantine/core';
 
 /**
- * KbDetailItem component represents a single shared detail item.
+ * CourseContactDetailsItem component represents a single shared detail item.
  * It displays a label on top and a pill-styled box containing an icon and a value.
  *
  * @param {label: string;value: string | ReactNode;icon?: ReactNode;} props - The component props.
  * @returns {ReactNode}
  */
 
-export const CourseContactDetailsItem = ({
+export const CourseDetailsItem = ({
 	label,
 	value,
 	icon
@@ -23,7 +23,7 @@ export const CourseContactDetailsItem = ({
 			<Text size="sm" fw={500} c="gray.6" tt="uppercase">
 				{label}
 			</Text>
-			<Card bg="#F3F4F6" p="sm" radius="10px" miw="200px" withBorder>
+			<Card bg="var(--mantine-color-primary-light)" p="sm" radius="10px" miw="200px" withBorder>
 				<Group gap="sm">
 					{icon}
 					<Text size="sm" fw={500} c="gray.7">
@@ -35,4 +35,4 @@ export const CourseContactDetailsItem = ({
 	);
 };
 
-export default CourseContactDetailsItem;
+export default CourseDetailsItem;
