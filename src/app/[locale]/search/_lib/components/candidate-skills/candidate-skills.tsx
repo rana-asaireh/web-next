@@ -9,6 +9,7 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {ISkill} from '@jobs/_lib/models/job-doc';
 import CandidateSkillsModal from '@search/_lib/components/candidate-skills/candidate-skills-modal';
 import {useDisclosure} from '@mantine/hooks';
+import {IconAdjustmentsHorizontal} from '@tabler/icons-react';
 
 const CandidateSkills = ({skills}: {skills?: ISkill[]}): ReactNode => {
 	const t = useTranslations('search');
@@ -32,7 +33,7 @@ const CandidateSkills = ({skills}: {skills?: ISkill[]}): ReactNode => {
 						return <KbProgress key={label} level={level as Level} label={label} />;
 					})}
 					{skills.length > 3 && (
-						<Group justify="flex-end" pt="xs">
+						<Group justify="flex-end" pt="sm">
 							<KbButton
 								schema={{
 									label: t('more_skills'),
@@ -45,7 +46,11 @@ const CandidateSkills = ({skills}: {skills?: ISkill[]}): ReactNode => {
 					)}
 				</>
 			) : (
-				<KbNoResult label={t('no_skills_available')} />
+				<KbNoResult
+					labelSchema={{c: 'misc.2', size: 'sm'}}
+					icon={<IconAdjustmentsHorizontal color="var(--mantine-color-primary-5)" />}
+					label={t('no_skills_available')}
+				/>
 			)}
 			<CandidateSkillsModal opened={isSkillsModalOpened} skills={skills} onClose={closeSkillsModal} />
 		</Stack>

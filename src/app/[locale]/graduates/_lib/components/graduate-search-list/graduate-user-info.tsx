@@ -7,11 +7,11 @@ import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import CandidateTag from '@search/_lib/components/candidate-tag/candidate-tag';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IGraduateCandidate} from '@graduates/_lib/models/graduate-search-list.interface';
+import {formatLocation} from '@graduates/_lib/utils/graduate-search-list';
 
 const GraduateUserInfo = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode => {
 	const t = useTranslations('graduate_search');
 	const locale = useLocale();
-
 	const {
 		jssi,
 		full_name: fullName,
@@ -21,20 +21,17 @@ const GraduateUserInfo = ({candidate}: {candidate?: IGraduateCandidate}): ReactN
 		company,
 		last_login_date: lastLoginDate
 	} = candidate || {};
-
 	const city = getFieldTranslation({
 		field: currentCityOfResidence,
 		locale,
 		translationKey: 'job_post'
 	});
-
 	const country = getFieldTranslation({
 		field: currentCountryOfResidence,
 		locale,
 		translationKey: 'job_post'
 	});
-
-	const location = [city, country].filter(Boolean).join(`${t('comma')} `);
+	const location = formatLocation({t, city, country});
 
 	return (
 		<Stack gap={0}>
@@ -56,11 +53,12 @@ const GraduateUserInfo = ({candidate}: {candidate?: IGraduateCandidate}): ReactN
 					</Text>
 				))}
 			</Box>
-			<Stack mb="sm" gap="xs">
+			<Stack gap="xs">
 				{lastLoginDate && (
 					<Flex
 						align="center"
-						p="xs"
+						py="xs"
+						px="sm"
 						gap="xs"
 						c={LAYOUT_COLORS.HEADING}
 						bd="1px solid success"

@@ -1,11 +1,10 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import {ThemeIcon, Card, Center, Box} from '@mantine/core';
+import {Card, Center, Box} from '@mantine/core';
 import {KbImage} from '@bloovo/web-core/ui';
 import {getStreamableFileUrl} from '@bloovo/web-core/utils';
-import {IconPhotoFilled} from '@tabler/icons-react';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {IconUserFilled} from '@tabler/icons-react';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 
 const GraduateUserPicture = ({profilePicture}: {profilePicture?: string}): ReactNode => {
@@ -16,14 +15,16 @@ const GraduateUserPicture = ({profilePicture}: {profilePicture?: string}): React
 				isServerSide: true
 			})
 		: undefined;
+	const IconUser = <IconUserFilled size={40} color="var(--mantine-color-primary-filled)" />;
 
 	return (
-		<Card withBorder={true} p="0" shadow="0">
+		<Card withBorder={true} p="0" shadow="0" bg="var(--mantine-color-gray-1)">
 			<Center h="173" w="173">
 				<Box>
 					{imageSrc ? (
 						<KbImage
 							schema={{
+								defaultIcon: IconUser,
 								width: 173,
 								height: 173,
 								src: imageSrc,
@@ -33,14 +34,7 @@ const GraduateUserPicture = ({profilePicture}: {profilePicture?: string}): React
 							}}
 						/>
 					) : (
-						<ThemeIcon
-							color={LAYOUT_COLORS.DEFAULT_AVATAR_BG}
-							size={100}
-							variant="subtle"
-							data-testid="user-image"
-						>
-							<IconPhotoFilled size={100} />
-						</ThemeIcon>
+						IconUser
 					)}
 				</Box>
 			</Center>
