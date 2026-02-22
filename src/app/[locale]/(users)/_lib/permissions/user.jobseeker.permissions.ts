@@ -19,6 +19,13 @@ export const USER_JOBSEEKER_PERMISSIONS = {
 		// 	hasPermissions({userPermissions: user.permissions, requiredPermissions: ['view_jobseeker_courses_page']})
 		isVisible: true
 	}),
+	canViewJobseekerCourseDetailsPage: ({user: _user}: {user: IUserFullData}): IKbProtectedItem => ({
+		//TODO: Uncomment the below code and remove isVisible: true once the permissions are set for jobseeker courses page
+		// isVisible:
+		// 	isJobSeeker({userType: user.type}) &&
+		// 	hasPermissions({userPermissions: user.permissions, requiredPermissions: ['view_jobseeker_courses_page']})
+		isVisible: true
+	}),
 	canViewJobseekerMyCoursesPage: ({user: _user}: {user: IUserFullData}): IKbProtectedItem => ({
 		//TODO: Uncomment the below code and remove isVisible: true once the permissions are set for jobseeker courses page
 		// isVisible:
