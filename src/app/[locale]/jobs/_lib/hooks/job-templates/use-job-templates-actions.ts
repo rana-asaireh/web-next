@@ -4,13 +4,13 @@ import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {useError} from '@bloovo/web-core/hooks';
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 import {
 	IJobTemplatesActionsProps,
 	IJobTemplatesActionsReturns
 } from '@jobs/_lib/models/job-templates/job-templates-interface';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps): IJobTemplatesActionsReturns => {
 	const t = useTranslations('users_group');
@@ -50,7 +50,7 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 		};
 	};
 	// will handle actionType as ActionsType when implement create and update actions
-	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => {
+	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => {
 		setIsSubmittingJobTemplates(async () => {
 			try {
 				const actions = jobTemplatesActions();
@@ -70,7 +70,7 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 		});
 	};
 
-	const successMessageMap: Record<ActionsType, (name: string) => string> = {
+	const successMessageMap: Record<ActionType, (name: string) => string> = {
 		create: (name) => t('job_templates_created_successfully', {name}),
 		update: (name) => t('job_templates_update_successfully', {name}),
 		delete: (name) => t('job_templates_delete_successfully', {name}),
