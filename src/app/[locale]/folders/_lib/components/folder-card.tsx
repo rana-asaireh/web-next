@@ -64,7 +64,7 @@ export const FolderCard = ({folder}: IFolderCardProps): React.ReactElement => {
 						/>
 					</Flex>
 					<KbLink href={FOLDER_ROUTES.FOLDER_DETAILS(_id)} underline="hover" styleProps={{c: 'misc.6'}}>
-						<KbTruncatedText tooltipText={name} textSchema={{fw: 600, maw: 'fit-content', c: 'misc.6'}}>
+						<KbTruncatedText tooltipText={name} textSchema={{fw: 600, c: 'misc.6'}}>
 							{name}
 						</KbTruncatedText>
 					</KbLink>
