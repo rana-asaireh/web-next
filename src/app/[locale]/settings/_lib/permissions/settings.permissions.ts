@@ -5,10 +5,13 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isEmployerSystem, isSuperAdmin} from '@users/_lib/utils/user-type';
+import {SCREEN_KEYS} from '@settings/_lib/constants/screen-visibility';
+import {isScreenVisible} from '@settings/_lib/utils/screen-visibility';
 
 export const ADMIN_SETTINGS_PERMISSIONS = {
-	canViewAdminSettingsPage: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.ADMIN]
+	canViewAdminSettingsPage: ({websiteSettings}: {websiteSettings?: IWebsiteSettings}): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.ADMIN],
+		isVisible: isScreenVisible({screenVisibility: websiteSettings?.screen_visibility, key: SCREEN_KEYS.SETTINGS})
 	}),
 	canViewAccessRequestSettingsPage: ({
 		user,

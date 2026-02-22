@@ -5,10 +5,20 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
 import {hasPermissions, hasRoles} from '@users/_lib/utils/user-permissions';
 import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {isScreenVisible} from '@settings/_lib/utils/screen-visibility';
+import {SCREEN_KEYS} from '@settings/_lib/constants/screen-visibility';
 
 export const JOBS_PERMISSIONS = {
-	canViewJobsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
+	canViewJobsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
 		const {roles: userRoles} = user || {};
+		const {screen_visibility} = websiteSettings || {};
+		const isJobsVisible = isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB});
 
 		return {
 			requiredPermissions: [
@@ -18,6 +28,7 @@ export const JOBS_PERMISSIONS = {
 				USER_PERMISSIONS.EMPLOYER_ADMIN
 			],
 			isVisible:
+				isJobsVisible &&
 				!isSiteManager({user}) &&
 				(hasRoles({
 					userRoles,
@@ -32,26 +43,28 @@ export const JOBS_PERMISSIONS = {
 		};
 	},
 	canViewBudgetVacanciesPage: ({
-		user
+		user,
+		websiteSettings
 	}: {
 		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
 		const {roles: userRoles, permissions} = user || {};
+		const {screen_visibility} = websiteSettings || {};
+		const isJobsVisible = isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB});
 
 		return {
 			isVisible:
-				isSiteEmployer({user}) ||
-				hasRoles({
-					userRoles,
-					requiredRoles: [
-						FIXED_ROLES_KEYS.HIRING_MANAGER.key,
-						FIXED_ROLES_KEYS.RECRUITER.key
-					]
-				}) ||
-				hasPermissions({
-					userPermissions: permissions,
-					requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST]
-				})
+				isJobsVisible &&
+				(isSiteEmployer({user}) ||
+					hasRoles({
+						userRoles,
+						requiredRoles: [FIXED_ROLES_KEYS.HIRING_MANAGER.key, FIXED_ROLES_KEYS.RECRUITER.key]
+					}) ||
+					hasPermissions({
+						userPermissions: permissions,
+						requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST]
+					}))
 		};
 	},
 	canViewBudgetVacancyApprovalPage: ({
@@ -63,17 +76,17 @@ export const JOBS_PERMISSIONS = {
 	}): IKbProtectedItem => {
 		const {job_vacancy_approver_cycle_enabled} = websiteSettings || {};
 		const {roles: userRoles, permissions} = user || {};
+		const {screen_visibility} = websiteSettings || {};
+		const isJobsVisible = isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB});
 
 		return {
 			isVisible:
+				isJobsVisible &&
 				!!job_vacancy_approver_cycle_enabled &&
 				(isSiteEmployer({user}) ||
 					hasRoles({
 						userRoles,
-						requiredRoles: [
-							FIXED_ROLES_KEYS.HIRING_MANAGER.key,
-							FIXED_ROLES_KEYS.RECRUITER.key
-						]
+						requiredRoles: [FIXED_ROLES_KEYS.HIRING_MANAGER.key, FIXED_ROLES_KEYS.RECRUITER.key]
 					}) ||
 					hasPermissions({
 						userPermissions: permissions,
@@ -82,10 +95,15 @@ export const JOBS_PERMISSIONS = {
 		};
 	},
 	canViewJobsRequisitionsPage: ({
-		user
+		user,
+		websiteSettings
 	}: {
 		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
+		const {screen_visibility} = websiteSettings || {};
+		const isJobsVisible = isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB});
+
 		return {
 			requiredRoles: [
 				FIXED_ROLES_KEYS.HIRING_MANAGER.key,
@@ -94,21 +112,23 @@ export const JOBS_PERMISSIONS = {
 				FIXED_ROLES_KEYS.APPROVER.key
 			],
 			requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST],
-			isVisible: isSiteEmployer({user})
+			isVisible: isJobsVisible && isSiteEmployer({user})
 		};
 	},
 	canViewPublishedJobsPage: ({
-		user
+		user,
+		websiteSettings
 	}: {
 		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
+		const {screen_visibility} = websiteSettings || {};
+		const isJobsVisible = isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB});
+
 		return {
 			requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST],
-			requiredRoles: [
-				FIXED_ROLES_KEYS.RECRUITER.key,
-				FIXED_ROLES_KEYS.HIRING_MANAGER.key
-			],
-			isVisible: isSiteEmployer({user})
+			requiredRoles: [FIXED_ROLES_KEYS.RECRUITER.key, FIXED_ROLES_KEYS.HIRING_MANAGER.key],
+			isVisible: isJobsVisible && isSiteEmployer({user})
 		};
 	}
 };

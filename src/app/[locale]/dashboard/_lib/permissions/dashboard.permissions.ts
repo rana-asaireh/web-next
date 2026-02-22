@@ -1,11 +1,10 @@
-import {
-	isSiteEmployer,
-	isSiteManager,
-	isSuperAdmin
-} from '@users/_lib/utils/user-type';
+import {isSiteEmployer, isSiteManager, isSuperAdmin} from '@users/_lib/utils/user-type';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {SCREEN_KEYS} from '@settings/_lib/constants/screen-visibility';
+import {isScreenVisible} from '@settings/_lib/utils/screen-visibility';
 
 const ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE: string[] = [
 	USER_PERMISSIONS.DASHBOARD_FILTER_CONTROL,
@@ -43,28 +42,29 @@ const ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE: string[] = [
 ];
 
 export const DASHBOARD_PERMISSIONS = {
-	canViewDashboardPage: (user: IUserFullData): IKbProtectedItem => ({
-		requiredPermissions: [
-			...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
-			...ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
-			...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE,
-			USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
-			USER_PERMISSIONS.SITE_MANAGER_ADMIN,
-			USER_PERMISSIONS.EMPLOYER_ADMIN,
-			USER_PERMISSIONS.SUPER_ADMIN
-		],
-		isVisible: isSiteManager({user}) || isSiteEmployer({user}),
-		requiredRoles: []
-	}),
-	canViewAdminDashboardJobAnalyticsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => ({
-		requiredPermissions: [
-			USER_PERMISSIONS.DASHBOARD_VIEW,
-			...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE
-		],
+	canViewDashboardPage: (user: IUserFullData, websiteSettings?: IWebsiteSettings): IKbProtectedItem => {
+		const {screen_visibility} = websiteSettings || {};
+		const isDashboardScreenVisible = isScreenVisible({
+			screenVisibility: screen_visibility,
+			key: SCREEN_KEYS.DASHBOARD
+		});
+
+		return {
+			requiredPermissions: [
+				...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
+				...ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
+				...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE,
+				USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
+				USER_PERMISSIONS.SITE_MANAGER_ADMIN,
+				USER_PERMISSIONS.EMPLOYER_ADMIN,
+				USER_PERMISSIONS.SUPER_ADMIN
+			],
+			isVisible: isDashboardScreenVisible && (isSiteManager({user}) || isSiteEmployer({user})),
+			requiredRoles: []
+		};
+	},
+	canViewAdminDashboardJobAnalyticsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW, ...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE],
 		isVisible:
 			isSuperAdmin({userPermissions: user.permissions}) ||
 			isSiteManager({
@@ -74,13 +74,8 @@ export const DASHBOARD_PERMISSIONS = {
 				user
 			})
 	}),
-	canViewAdminDashboardCandidateAnalyticsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => ({
-		requiredPermissions:
-			ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
+	canViewAdminDashboardCandidateAnalyticsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		requiredPermissions: ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
 		isVisible:
 			isSuperAdmin({userPermissions: user.permissions}) ||
 			isSiteManager({
@@ -90,15 +85,8 @@ export const DASHBOARD_PERMISSIONS = {
 				user
 			})
 	}),
-	canViewAdminDashboardJobRequisitionsPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => ({
-		requiredPermissions: [
-			USER_PERMISSIONS.DASHBOARD_VIEW,
-			...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE
-		],
+	canViewAdminDashboardJobRequisitionsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW, ...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE],
 		isVisible:
 			isSuperAdmin({userPermissions: user?.permissions}) ||
 			isSiteManager({

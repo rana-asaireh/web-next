@@ -228,7 +228,7 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('dashboard'),
 			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user),
-			...DASHBOARD_PERMISSIONS.canViewDashboardPage(user),
+			isVisible: DASHBOARD_PERMISSIONS.canViewDashboardPage(user, websiteSettings).isVisible,
 			routesToActivate: [
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,
@@ -239,9 +239,10 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('jobs'),
 			icon: IconBriefcase,
 			route: JOBS_ROUTES.JOBS(user),
-			...JOBS_PERMISSIONS.canViewJobsPage({
-				user
-			}),
+			isVisible: JOBS_PERMISSIONS.canViewJobsPage({
+				user,
+				websiteSettings
+			}).isVisible,
 			routesToActivate: [
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
@@ -267,23 +268,26 @@ export const mainSideNavLinkAdminUser = ({
 			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			routesToActivate: [],
-			...FOLDERS_PERMISSIONS.canViewFolderPage()
+			isVisible: FOLDERS_PERMISSIONS.canViewFolderPage({websiteSettings}).isVisible
 		},
 		{
 			label: t('agencies'),
 			icon: IconBuilding,
 			route: AGENCY_ROUTES.AGENCY_LIST,
 			routesToActivate: [AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
-			...AGENCY_PERMISSIONS.canViewAgencyPage({
+			isVisible: AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
-			})
+			}).isVisible
 		},
 		{
 			label: t('candidate_search'),
 			icon: IconUser,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
-			...CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage(),
+			isVisible: CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage({
+				websiteSettings,
+				user
+			}).isVisible,
 			routesToActivate: []
 		},
 		{
@@ -352,7 +356,9 @@ export const mainSideNavLinkAdminUser = ({
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
+			isVisible: ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
+				websiteSettings
+			}).isVisible,
 			requiredPermissions: []
 		}
 	];
