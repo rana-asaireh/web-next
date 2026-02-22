@@ -41,7 +41,6 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 				}}
 				icon={<IconSitemap />}
 				subTitle={formattedCreatedOn}
-				titleSchema={{maw: 'fit-content'}}
 				requiredPermissions={{
 					add: [],
 					edit: user
