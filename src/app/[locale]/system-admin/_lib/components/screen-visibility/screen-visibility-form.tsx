@@ -1,37 +1,44 @@
 'use client';
 
-import React from 'react';
+import React, {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {getScreenVisibilityInputSchema} from '@system-admin/_lib/utils/screen-visibility.schema';
-import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {InputSchema, KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Box, Stack, Text} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {FieldValues, FormProvider} from 'react-hook-form';
+import {FormProvider} from 'react-hook-form';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {useScreenVisibilityForm} from '@system-admin/_lib/hooks/screen-visibility/use-screen-visibility-form';
 
-const ScreenVisibilityForm: React.FC = () => {
+const ScreenVisibilityForm = ({
+	inputSchema,
+	defaultValues
+}: {
+	inputSchema: InputSchema[];
+	defaultValues: Record<string, boolean>;
+}): ReactNode => {
 	const t = useTranslations('screen_visibility');
-	const allSchemas = getScreenVisibilityInputSchema({t});
 	const form = useZodForm({
-		inputSchema: allSchemas
+		inputSchema,
+		defaultValues
 	});
+	const {onSubmit} = useScreenVisibilityForm();
 
-	const {handleSubmit} = form;
-
-	const onSubmit = (data: FieldValues) => {
-		alert(`Screen Visibility Data: ${JSON.stringify(data)}`);
-	};
+	const {
+		handleSubmit,
+		formState: {isSubmitting}
+	} = form;
 
 	return (
 		<Stack>
 			<Text size="lg" fw={500}>
-				{t('title')}
+				{t('screen_visibility')}
 			</Text>
 			<KbListPrimaryCard>
 				<FormProvider {...form}>
-					<form onSubmit={handleSubmit(onSubmit)}>
+					<form onSubmit={handleSubmit(onSubmit, handleFormErrors)}>
 						<Stack gap="sm" mb="xl">
-							{allSchemas.map((schema) => {
+							{inputSchema.map((schema) => {
 								const Component = schema?.component;
 								if (Component) return <Component key={schema.name} schema={schema} />;
 
@@ -42,7 +49,8 @@ const ScreenVisibilityForm: React.FC = () => {
 									schema={{
 										type: 'submit',
 										label: t('submit'),
-										fullWidth: false
+										fullWidth: false,
+										loading: isSubmitting
 									}}
 								/>
 							</Box>

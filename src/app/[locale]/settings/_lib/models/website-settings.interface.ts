@@ -1,3 +1,5 @@
+import {ITranslations} from '@bloovo/web-core/ui';
+
 export const ENABLE_SHARE_WITH_CLIENT_KEY = 'share_with_client';
 
 export interface IDropdownListItem {
@@ -277,6 +279,7 @@ export interface IGeneralSettings {
 	disable_skills_validation: boolean;
 	enable_share_with_client: boolean;
 	maintenance_details: IMaintenanceDetails;
+	screen_visibility: ScreenVisibility[];
 	enable_internal_data_hub: boolean;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
@@ -287,6 +290,14 @@ export interface IGeneralSettings {
 	career_fair_enabled: boolean;
 	enable_business_partner: boolean;
 }
+
+export type ScreenVisibility = {
+	_id: string;
+	key: string;
+	translations: ITranslations;
+	visible: boolean;
+	sub_screens: ScreenVisibility[];
+};
 
 // Refactored IWebsiteSettings
 export interface IWebsiteSettings

@@ -57,6 +57,8 @@ import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permi
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
+import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
+import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility.constant';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -231,12 +233,15 @@ export const mainSideNavLinkAdminUser = ({
 	websiteSettings?: IWebsiteSettings;
 	user: IUserFullData;
 }): INavItem[] => {
+	const screenVisibility = websiteSettings?.screen_visibility;
+
 	return [
 		{
 			label: t('dashboard'),
 			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user),
 			...DASHBOARD_PERMISSIONS.canViewDashboardPage(user),
+			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.DASHBOARD}) && {isVisible: false}),
 			routesToActivate: [
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,
@@ -250,6 +255,7 @@ export const mainSideNavLinkAdminUser = ({
 			...JOBS_PERMISSIONS.canViewJobsPage({
 				user
 			}),
+			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.JOB}) && {isVisible: false}),
 			routesToActivate: [
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
@@ -275,7 +281,8 @@ export const mainSideNavLinkAdminUser = ({
 			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			routesToActivate: [],
-			...FOLDERS_PERMISSIONS.canViewFolderPage()
+			...FOLDERS_PERMISSIONS.canViewFolderPage(),
+			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.FOLDERS}) && {isVisible: false})
 		},
 		{
 			label: t('agencies'),
@@ -285,13 +292,15 @@ export const mainSideNavLinkAdminUser = ({
 			...AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
-			})
+			}),
+			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.AGENCIES}) && {isVisible: false})
 		},
 		{
 			label: t('candidate_search'),
 			icon: IconUser,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
 			...CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage(),
+			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.CANDIDATES}) && {isVisible: false}),
 			routesToActivate: []
 		},
 		{
@@ -361,7 +370,8 @@ export const mainSideNavLinkAdminUser = ({
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
 			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
-			requiredPermissions: []
+			requiredPermissions: [],
+			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.SETTINGS}) && {isVisible: false})
 		}
 	];
 };

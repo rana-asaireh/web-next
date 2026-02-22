@@ -1,19 +1,7 @@
 {
     "screen_visibility": {
-        "title": "إظهار الشاشات",
-        "dashboard": "لوحة التحكم",
-        "job": "الوظائف",
-        "display_job_screen": "إظهار شاشة الوظائف",
-        "display_interviews_screen": "إظهار شاشة المقابلات",
-        "display_shared_profiles_screen": "إظهار شاشة الملفات الشخصية المشتركة",
-        "display_shared_offers_screen": "إظهار شاشة العروض المشتركة",
-        "display_shared_applicants_screen": "إظهار شاشة المتقدمين المشتركين",
-        "courses": "الدورات",
-        "candidates": "المرشحين",
-        "agencies": "الوكالات",
-        "folders": "المجلدات",
-        "graduates": "الخريجين",
-        "settings": "الإعدادات",
-        "submit": "حفظ"
+        "screen_visibility": "إظهار الشاشات",
+        "submit": "حفظ",
+        "updated_successfully": "تم تحديث إظهار الشاشات بنجاح"
     }
 }
