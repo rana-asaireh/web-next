@@ -18,9 +18,9 @@ const GraduateCardActions = (): React.ReactNode => {
 
 	return (
 		<Flex justify="flex-end" w="100%" gap="sm">
-			<Flex align="center" gap="xs" p="xs" bg="primary.3" c="primary" bdrs="sm" w="fit-content">
+			<Flex align="center" gap="xs" py="xs" px="sm" bg="primary.3" c="primary" bdrs="sm" w="fit-content">
 				<IconLink size={18} stroke={2} />
-				<Text size="sm">{t('link_to', {name: 'ABC Test'})}</Text>
+				<Text size="sm">{t('link_to', {name: 'ABC Enterprise'})}</Text>
 			</Flex>
 			<KbCardActionButton
 				color="primary"

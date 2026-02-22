@@ -53,11 +53,12 @@ const GraduateUserInfo = ({candidate}: {candidate?: IGraduateCandidate}): ReactN
 					</Text>
 				))}
 			</Box>
-			<Stack mb="sm" gap="xs">
+			<Stack gap="xs">
 				{lastLoginDate && (
 					<Flex
 						align="center"
-						p="xs"
+						py="xs"
+						px="sm"
 						gap="xs"
 						c={LAYOUT_COLORS.HEADING}
 						bd="1px solid success"
