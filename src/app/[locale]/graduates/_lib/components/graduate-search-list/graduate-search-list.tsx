@@ -1,7 +1,6 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import {SimpleGrid} from '@mantine/core';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import GraduateCard from '@graduates/_lib/components/graduate-search-list/graduate-card';
 import GraduateSearchListLoading from '@graduates/_lib/components/graduate-search-list/graduate-search-list-loading';
@@ -24,11 +23,9 @@ const GraduateSearchList = (): ReactNode => {
 				keysToRevalidate: [GRADUATE_SEARCH_API_LINKS.GRADUATE_SEARCH_LIST]
 			}}
 		>
-			<SimpleGrid cols={1}>
-				{graduateSearchListDocs?.map((candidateData) => (
-					<GraduateCard key={candidateData._id} candidate={candidateData} />
-				))}
-			</SimpleGrid>
+			{graduateSearchListDocs?.map((candidateData) => (
+				<GraduateCard key={candidateData._id} candidate={candidateData} />
+			))}
 		</KbPrimaryListLayout>
 	);
 };

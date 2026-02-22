@@ -1,10 +1,26 @@
 import React, {ReactNode} from 'react';
-import {Card, Grid, Group, SimpleGrid, Skeleton, Stack} from '@mantine/core';
+import {Flex, Grid, Group, SimpleGrid, Skeleton, Stack} from '@mantine/core';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 const GraduateCardLoading = () => {
+	const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
+	const canAdminPerformAction = isAllowedUserTypeToPerformAction({userTypes: [USER_TYPE.ADMIN]});
+
 	return (
-		<Card withBorder padding="lg" radius="md">
-			<Grid gutter="xl">
+		<KbListPrimaryCard
+			headerChildren={
+				canAdminPerformAction && (
+					<Flex justify="flex-end" w="100%" gap="sm">
+						<Skeleton height={30} width={150} radius="sm" />
+						<Skeleton height={30} width={30} radius="sm" />
+						<Skeleton height={30} width={30} radius="sm" />
+					</Flex>
+				)
+			}
+		>
+			<Grid gutter="xl" mt={canAdminPerformAction ? 'md' : 'auto'}>
 				<Grid.Col span={{base: 12, lg: 6}}>
 					<Group align="flex-start" wrap="nowrap">
 						<Skeleton height={173} width={173} radius="md" />
@@ -34,7 +50,7 @@ const GraduateCardLoading = () => {
 					</Stack>
 				</Grid.Col>
 			</Grid>
-		</Card>
+		</KbListPrimaryCard>
 	);
 };
 
