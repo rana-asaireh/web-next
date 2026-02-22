@@ -279,7 +279,7 @@ export interface IGeneralSettings {
 	disable_skills_validation: boolean;
 	enable_share_with_client: boolean;
 	maintenance_details: IMaintenanceDetails;
-	screen_visibility: ScreenVisibility[];
+	screen_visibility: IScreenVisibility[];
 	enable_internal_data_hub: boolean;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
@@ -291,13 +291,13 @@ export interface IGeneralSettings {
 	enable_business_partner: boolean;
 }
 
-export type ScreenVisibility = {
+export interface IScreenVisibility {
 	_id: string;
 	key: string;
 	translations: ITranslations;
 	visible: boolean;
-	sub_screens: ScreenVisibility[];
-};
+	sub_screens: IScreenVisibility[];
+}
 
 // Refactored IWebsiteSettings
 export interface IWebsiteSettings

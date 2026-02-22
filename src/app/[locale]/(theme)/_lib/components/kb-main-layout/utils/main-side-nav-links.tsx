@@ -57,8 +57,6 @@ import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permi
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
-import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
-import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility.constant';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -233,15 +231,12 @@ export const mainSideNavLinkAdminUser = ({
 	websiteSettings?: IWebsiteSettings;
 	user: IUserFullData;
 }): INavItem[] => {
-	const screenVisibility = websiteSettings?.screen_visibility;
-
 	return [
 		{
 			label: t('dashboard'),
 			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user),
-			...DASHBOARD_PERMISSIONS.canViewDashboardPage(user),
-			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.DASHBOARD}) && {isVisible: false}),
+			isVisible: DASHBOARD_PERMISSIONS.canViewDashboardPage(user, websiteSettings).isVisible,
 			routesToActivate: [
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,
@@ -252,10 +247,10 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('jobs'),
 			icon: IconBriefcase,
 			route: JOBS_ROUTES.JOBS(user),
-			...JOBS_PERMISSIONS.canViewJobsPage({
-				user
-			}),
-			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.JOB}) && {isVisible: false}),
+			isVisible: JOBS_PERMISSIONS.canViewJobsPage({
+				user,
+				websiteSettings
+			}).isVisible,
 			routesToActivate: [
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
@@ -281,26 +276,26 @@ export const mainSideNavLinkAdminUser = ({
 			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			routesToActivate: [],
-			...FOLDERS_PERMISSIONS.canViewFolderPage(),
-			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.FOLDERS}) && {isVisible: false})
+			isVisible: FOLDERS_PERMISSIONS.canViewFolderPage({websiteSettings, user}).isVisible
 		},
 		{
 			label: t('agencies'),
 			icon: IconBuilding,
 			route: AGENCY_ROUTES.AGENCY_LIST,
 			routesToActivate: [AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
-			...AGENCY_PERMISSIONS.canViewAgencyPage({
+			isVisible: AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
-			}),
-			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.AGENCIES}) && {isVisible: false})
+			}).isVisible
 		},
 		{
 			label: t('candidate_search'),
 			icon: IconUser,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
-			...CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage(),
-			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.CANDIDATES}) && {isVisible: false}),
+			isVisible: CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage({
+				websiteSettings,
+				user
+			}).isVisible,
 			routesToActivate: []
 		},
 		{
@@ -369,9 +364,10 @@ export const mainSideNavLinkAdminUser = ({
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
-			requiredPermissions: [],
-			...(!isScreenVisible({screenVisibility, key: SCREEN_KEYS.SETTINGS}) && {isVisible: false})
+			isVisible: ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
+				websiteSettings,
+				user
+			}).isVisible
 		}
 	];
 };

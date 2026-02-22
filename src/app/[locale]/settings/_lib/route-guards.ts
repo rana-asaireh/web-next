@@ -71,8 +71,8 @@ import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
-import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
-import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility.constant';
+import {isScreenVisible} from '@settings/_lib/utils/screen-visibility';
+import {SCREEN_KEYS} from '@settings/_lib/constants/screen-visibility';
 
 /**
  * Wraps a guard function with a screen visibility check for the settings screen.
