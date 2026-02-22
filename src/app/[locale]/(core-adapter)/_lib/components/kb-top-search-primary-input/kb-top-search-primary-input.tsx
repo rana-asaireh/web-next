@@ -26,7 +26,7 @@ import {mutate} from 'swr';
  */
 
 export const KbTopSearchPrimaryInput = ({
-	resetConfig = {canReset: true, resetAdvanceFilter: true},
+	resetConfig = {canReset: true, resetAdvanceFilter: false},
 	schema,
 	onChange,
 	customConfigs

@@ -21,6 +21,8 @@ export interface IKbPrimaryListLayoutProps {
 	searchResetConfig: IResetConfig;
 	searchCustomConfigs?: ITopSearchPrimaryConfigs;
 	customPageKey?: string;
+	numberOfLoadingActions?: number;
+	updateOnSubmit?: boolean;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
 	headerSecondaryChildren?: ReactNode;
@@ -29,4 +31,5 @@ export interface IKbPrimaryListLayoutHeaderProps {
 	searchResetConfig: IResetConfig;
 	searchCustomConfigs?: ITopSearchPrimaryConfigs;
 	subHeaderChildren?: ReactNode;
+	updateOnSubmit?: boolean;
 }

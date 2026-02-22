@@ -11,32 +11,15 @@ import DashboardPublishedAndExpiredJobsBreakdownWrapper from '@dashboard/_lib/co
 import DashboardPublishedJobsBreakdownWrapper from '@dashboard/_lib/components/dashboard-published-jobs-breakdown-wrapper/dashboard-published-jobs-breakdown-wrapper';
 import DashboardReportButton from '@dashboard/_lib/components/dashboard-report/dashboard-report-button';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
-import {use, useEffect} from 'react';
+import {use} from 'react';
 import {getAdminDashboardFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
-import {useConfirmEmail} from '@auth/_lib/hooks/use-confirm-email';
 
-const AdminDashboard = (props: {
-	searchParams: Promise<Record<string, string | string[]>>;
-}): React.ReactNode => {
+const AdminDashboard = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const searchParams = use(props.searchParams);
-	const confirmationToken = searchParams?.token;
-	const {confirmEmailWithToken} = useConfirmEmail();
 
-	useEffect(() => {
-		if (confirmationToken) {
-			confirmEmailWithToken({
-				t,
-				token: confirmationToken as string,
-				withSuccessToast: {
-					title: 'successfully_confirmed',
-					message: 'email_has_been_successfully_confirmed'
-				}
-			});
-		}
-	}, []);
 	const methods = useForm<IDashboardFormData>({
 		defaultValues: getDashboardDefaultValues()
 	});

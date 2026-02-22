@@ -46,7 +46,6 @@ const ExperienceLevelsListWrapper = ({
 			numberOfCards={30}
 			span={{base: 12}}
 			searchResetConfig={{
-				keepQueryParams: ['record_status'],
 				keysToRevalidate: [url]
 			}}
 			contentLoading={<LookupsCustomItemCardLoading />}
