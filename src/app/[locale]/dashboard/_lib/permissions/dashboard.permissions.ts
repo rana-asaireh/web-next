@@ -63,9 +63,10 @@ export const DASHBOARD_PERMISSIONS = {
 		return {
 			requiredPermissions,
 			isVisible:
-				isDashboardScreenVisible &&
-				hasPermissions({userPermissions: user.permissions, requiredPermissions}) &&
-				(isSiteManager({user}) || isSiteEmployer({user})),
+				(isDashboardScreenVisible &&
+					hasPermissions({userPermissions: user.permissions || [], requiredPermissions})) ||
+				isSiteManager({user}) ||
+				isSiteEmployer({user}),
 			requiredRoles: []
 		};
 	},
