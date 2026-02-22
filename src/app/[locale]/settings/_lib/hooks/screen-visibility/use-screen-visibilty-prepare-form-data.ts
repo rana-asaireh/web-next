@@ -4,7 +4,7 @@ import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {
 	generateScreenVisibilityInputSchema,
 	generateScreenVisibilityDefaultValues
-} from '@system-admin/_lib/utils/screen-visibility';
+} from '@settings/_lib/utils/screen-visibility';
 
 export const useScreenVisibilityPrepareFormData = (): {
 	inputSchema: InputSchema[];
