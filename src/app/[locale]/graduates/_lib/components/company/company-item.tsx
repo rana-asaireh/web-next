@@ -6,7 +6,7 @@ import {ICompanyItemProps} from '@graduates/_lib/models/company.interface';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import CourseContactDetailsItem from '../course-contact-details-item/course-contact-details-item';
+import CourseDetailsItem from '../course-details-item/course-details-item';
 
 const CompanyItem = ({company, onEdit, onDelete}: ICompanyItemProps): ReactNode => {
 	const t = useTranslations('company');
@@ -94,7 +94,7 @@ const CompanyItem = ({company, onEdit, onDelete}: ICompanyItemProps): ReactNode 
 					<Divider />
 					<SimpleGrid cols={{base: 1, sm: 2, lg: 4}}>
 						{contactFields.map(({label, value}, index) => (
-							<CourseContactDetailsItem key={index} label={label} value={value} />
+							<CourseDetailsItem key={index} label={label} value={value} />
 						))}
 					</SimpleGrid>
 				</Stack>

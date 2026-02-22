@@ -2,7 +2,7 @@ import {ReactNode} from 'react';
 import {Card, Group, Stack, Text} from '@mantine/core';
 
 /**
- * CourseContactDetailsItem component represents a single shared detail item.
+ * CourseDetailsItem component represents a single shared detail item.
  * It displays a label on top and a pill-styled box containing an icon and a value.
  *
  * @param {label: string;value: string | ReactNode;icon?: ReactNode;} props - The component props.
