@@ -1,8 +1,7 @@
 export const COMPANY_APIS = {
-	SEARCH: ({queryString}: {queryString?: string}): string =>
-		`/graduates/companies/search${queryString ? `?${queryString}` : ''}`,
-	CREATE: '/graduates/companies',
-	UPDATE: ({companyId}: {companyId: string}): string => `/graduates/companies/${companyId}`,
+	LIST: ({queryString}: {queryString?: string}): string => `/clients${queryString ? `?${queryString}` : ''}`,
+	CREATE: '/clients',
+	UPDATE: ({companyId}: {companyId: string}): string => `/clients/${companyId}`,
 	DELETE: ({companyId, isRestore}: {companyId: string; isRestore: boolean}): string =>
-		`/graduates/companies/${companyId}?isRestore=${isRestore}`
+		`/clients/${companyId}?_restore=${isRestore}`
 };

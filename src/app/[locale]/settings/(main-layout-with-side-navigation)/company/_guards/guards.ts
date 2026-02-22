@@ -1,17 +1,17 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {COMPANIES_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
 
 /**
- * Checks if the user is allowed to access add job based on user details.
+ * Checks if the user is allowed to access companies list based on user details.
  * @param {object} user - The user detail.
- * @returns {boolean} - Returns true if the user is allowed to access add job page.
+ * @returns {boolean} - Returns true if the user is allowed to access companies list page.
  */
+export const isAllowedToAccessCompaniesList = ({user}: {user: IUserFullData}): boolean => {
+	const {permissions} = user ?? {};
 
-//TODO:: to implement guard depending on the user later
-export const isAllowedToAccessCompaniesList = ({user: _user}: {user: IUserFullData}): boolean => {
-	// if (user) {
-	// 	const {type, permissions} = user;
-
-	// } //TODO: to be update on api permissions integration
-
-	return true;
+	return hasPermissions({
+		requiredPermissions: COMPANIES_PERMISSIONS.canViewCompaniesList().requiredPermissions || [],
+		userPermissions: permissions
+	});
 };

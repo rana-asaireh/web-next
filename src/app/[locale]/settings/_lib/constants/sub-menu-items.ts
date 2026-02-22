@@ -120,7 +120,7 @@ export const getSettingsSideMenuLinks = ({
 			})
 		},
 		{
-			label: t('company'),
+			label: t('companies'),
 			route: getRouteWithLocale({
 				route: COMPANIES_ROUTES.COMPANY_LIST
 			}),

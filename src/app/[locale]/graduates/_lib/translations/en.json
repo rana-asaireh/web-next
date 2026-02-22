@@ -28,6 +28,7 @@
 		"create_value_success": "Company {value} created successfully",
 		"update_value_success": "Company {value} updated successfully",
 		"delete_value_success": "Company {value} deleted successfully",
-		"restore_value_success": "Company {value} restored successfully"
+		"restore_value_success": "Company {value} restored successfully",
+		"not_found": "N/A"
 	}
 }

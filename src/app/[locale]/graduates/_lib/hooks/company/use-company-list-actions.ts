@@ -67,7 +67,7 @@ export const useCompanyListActions = ({
 			});
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [COMPANY_APIS.SEARCH({queryString})]
+				keysToRevalidate: [COMPANY_APIS.LIST({queryString})]
 			});
 
 			closeModal?.();
@@ -80,10 +80,10 @@ export const useCompanyListActions = ({
 
 	const getSuccessMessage = ({actionType, company}: {actionType: ActionType; company: ICompany}): string => {
 		const messages: Record<ActionType, string> = {
-			create: t('create_value_success', {value: company.name}),
-			update: t('update_value_success', {value: company.name}),
-			delete: t('delete_value_success', {value: company.name}),
-			restore: t('restore_value_success', {value: company.name})
+			create: t('create_value_success', {value: company.company_name}),
+			update: t('update_value_success', {value: company.company_name}),
+			delete: t('delete_value_success', {value: company.company_name}),
+			restore: t('restore_value_success', {value: company.company_name})
 		};
 
 		return messages[actionType] || '';

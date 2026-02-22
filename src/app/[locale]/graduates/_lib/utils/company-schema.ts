@@ -21,7 +21,7 @@ export const getCompanyFormSchema = ({
 	locale?: LANGUAGES_ABBREVIATION;
 }): InputSchema[] => [
 	{
-		name: 'name',
+		name: 'company_name',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('company_name'),
 		placeholder: t('select'),
@@ -97,21 +97,21 @@ export const getCompanyFormSchema = ({
 			})
 	},
 	{
-		name: 'contactPerson.name',
+		name: 'contact_person_name',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('name'),
 		placeholder: t('select'),
 		validations: [{rule: 'required'}]
 	},
 	{
-		name: 'contactPerson.title',
+		name: 'contact_person_title',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('title'),
 		placeholder: t('select'),
 		columnsSpan: 6
 	},
 	{
-		name: 'contactPerson.email',
+		name: 'email',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('email_id'),
 		placeholder: t('select'),
@@ -119,7 +119,7 @@ export const getCompanyFormSchema = ({
 		validations: [{rule: 'required'}, {rule: 'email'}]
 	},
 	{
-		name: 'contactPerson.phoneNumber',
+		name: 'contact_person_phone',
 		inputType: INPUT_TYPE.PHONE,
 		label: t('phone_number'),
 		placeholder: t('select'),
