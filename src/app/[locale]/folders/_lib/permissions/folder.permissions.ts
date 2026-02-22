@@ -19,7 +19,7 @@ export const FOLDERS_PERMISSIONS = {
 		return {
 			requiredPermissions: [USER_PERMISSIONS.FOLDERS_LIST],
 			isVisible:
-				!isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.FOLDERS}) &&
+				isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.FOLDERS}) &&
 				hasPermissions({
 					requiredPermissions: [USER_PERMISSIONS.FOLDERS_LIST],
 					userPermissions: user?.permissions || []

@@ -19,7 +19,7 @@ export const AGENCY_PERMISSIONS = {
 
 		return {
 			isVisible:
-				!isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.AGENCIES}) &&
+				isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.AGENCIES}) &&
 				hasPermissions({
 					requiredPermissions: [USER_PERMISSIONS.AGENCY_LIST],
 					userPermissions: permissions
