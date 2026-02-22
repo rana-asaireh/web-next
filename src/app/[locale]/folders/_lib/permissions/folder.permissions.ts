@@ -3,14 +3,27 @@ import {SCREEN_KEYS} from '@settings/_lib/constants/screen-visibility';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isScreenVisible} from '@settings/_lib/utils/screen-visibility';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 export const FOLDERS_PERMISSIONS = {
-	canViewFolderPage: ({websiteSettings}: {websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canViewFolderPage: ({
+		websiteSettings,
+		user
+	}: {
+		websiteSettings?: IWebsiteSettings;
+		user?: IUserFullData;
+	}): IKbProtectedItem => {
 		const {screen_visibility} = websiteSettings || {};
 
 		return {
 			requiredPermissions: [USER_PERMISSIONS.FOLDERS_LIST],
-			isVisible: !isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.FOLDERS})
+			isVisible:
+				!isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.FOLDERS}) &&
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.FOLDERS_LIST],
+					userPermissions: user?.permissions || []
+				})
 		};
 	}
 };

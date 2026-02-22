@@ -268,7 +268,7 @@ export const mainSideNavLinkAdminUser = ({
 			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			routesToActivate: [],
-			isVisible: FOLDERS_PERMISSIONS.canViewFolderPage({websiteSettings}).isVisible
+			isVisible: FOLDERS_PERMISSIONS.canViewFolderPage({websiteSettings, user}).isVisible
 		},
 		{
 			label: t('agencies'),
@@ -357,9 +357,9 @@ export const mainSideNavLinkAdminUser = ({
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
 			],
 			isVisible: ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
-				websiteSettings
-			}).isVisible,
-			requiredPermissions: []
+				websiteSettings,
+				user
+			}).isVisible
 		}
 	];
 };

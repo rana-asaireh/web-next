@@ -19,16 +19,21 @@ export const JOBS_PERMISSIONS = {
 		const {roles: userRoles} = user || {};
 		const {screen_visibility} = websiteSettings || {};
 		const isJobsVisible = isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.JOB});
+		const requiredPermissions = [
+			USER_PERMISSIONS.INTERVIEW_SCHEDULE,
+			USER_PERMISSIONS.JOB_POST_TAB_VIEW,
+			USER_PERMISSIONS.SUPER_ADMIN,
+			USER_PERMISSIONS.EMPLOYER_ADMIN
+		];
 
 		return {
-			requiredPermissions: [
-				USER_PERMISSIONS.INTERVIEW_SCHEDULE,
-				USER_PERMISSIONS.JOB_POST_TAB_VIEW,
-				USER_PERMISSIONS.SUPER_ADMIN,
-				USER_PERMISSIONS.EMPLOYER_ADMIN
-			],
+			requiredPermissions,
 			isVisible:
 				isJobsVisible &&
+				hasPermissions({
+					userPermissions: user.permissions,
+					requiredPermissions
+				}) &&
 				!isSiteManager({user}) &&
 				(hasRoles({
 					userRoles,

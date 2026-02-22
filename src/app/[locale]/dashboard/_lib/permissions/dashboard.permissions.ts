@@ -5,6 +5,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {SCREEN_KEYS} from '@settings/_lib/constants/screen-visibility';
 import {isScreenVisible} from '@settings/_lib/utils/screen-visibility';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 const ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE: string[] = [
 	USER_PERMISSIONS.DASHBOARD_FILTER_CONTROL,
@@ -49,17 +50,22 @@ export const DASHBOARD_PERMISSIONS = {
 			key: SCREEN_KEYS.DASHBOARD
 		});
 
+		const requiredPermissions = [
+			...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
+			...ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
+			...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE,
+			USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
+			USER_PERMISSIONS.SITE_MANAGER_ADMIN,
+			USER_PERMISSIONS.EMPLOYER_ADMIN,
+			USER_PERMISSIONS.SUPER_ADMIN
+		];
+
 		return {
-			requiredPermissions: [
-				...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE,
-				...ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
-				...ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE,
-				USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
-				USER_PERMISSIONS.SITE_MANAGER_ADMIN,
-				USER_PERMISSIONS.EMPLOYER_ADMIN,
-				USER_PERMISSIONS.SUPER_ADMIN
-			],
-			isVisible: isDashboardScreenVisible && (isSiteManager({user}) || isSiteEmployer({user})),
+			requiredPermissions,
+			isVisible:
+				isDashboardScreenVisible &&
+				hasPermissions({userPermissions: user.permissions, requiredPermissions}) &&
+				(isSiteManager({user}) || isSiteEmployer({user})),
 			requiredRoles: []
 		};
 	},
