@@ -11,7 +11,7 @@ import KbPillInfoItem from '@core-adapter/_lib/components/kb-pill-info-item/kb-p
 
 const CourseItem = ({course, index, onEdit, onDelete}: ICourseItemProps): ReactNode => {
 	const t = useTranslations('course');
-	const {category, level, duration, language, courseTitle, canEdit, provider, applicantsCount} = course ?? {};
+	const {category, level, duration, language, courseTitle, canEdit} = course ?? {};
 
 	const contactFields = [
 		{
@@ -62,24 +62,7 @@ const CourseItem = ({course, index, onEdit, onDelete}: ICourseItemProps): ReactN
 					/>
 				</Flex>
 				<Divider />
-				<Flex justify="space-between" align="center" px="md">
-					<Stack gap="0">
-						<Title order={6} fz="md" fw={500} c={LAYOUT_COLORS.BLACK}>
-							{t('org_structure')}
-						</Title>
-						<Text c="gray.7">{provider}</Text>
-					</Stack>
-					{!!applicantsCount && (
-						<Card radius="md" bg="var(--mantine-color-primary-2)" px="lg" py="sm">
-							<Flex align="center" gap="sm">
-								<Text fw="500">{applicantsCount}</Text>
-								<Text fz="sm">{t('no_of_applicants')}</Text>
-							</Flex>
-						</Card>
-					)}
-				</Flex>
 				<Stack px="md">
-					<Divider />
 					<SimpleGrid cols={{base: 1, sm: 2, md: 4}}>
 						{contactFields.map(({label, value, icon}) => (
 							<KbPillInfoItem key={label} label={label} value={value} icon={icon} />

@@ -52,7 +52,7 @@ import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.a
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
-import {COMPANIES_ROUTES, COURSES_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {COMPANIES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 import {COMPANIES_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
 
 export const getSettingsSideMenuLinks = ({
@@ -128,22 +128,6 @@ export const getSettingsSideMenuLinks = ({
 			}),
 			routesToActivate: [COMPANIES_ROUTES.COMPANY_LIST],
 			...COMPANIES_PERMISSIONS.canViewCompaniesList({user})
-		},
-		{
-			label: t('courses'),
-			route: getRouteWithLocale({
-				route: COURSES_ROUTES.COURSE_LIST
-			}),
-			routesToActivate: [COURSES_ROUTES.COURSE_LIST],
-			isVisible: true
-		},
-		{
-			label: t('courses'),
-			route: getRouteWithLocale({
-				route: COURSES_ROUTES.COURSE_LIST
-			}),
-			routesToActivate: [COURSES_ROUTES.COURSE_LIST],
-			isVisible: true
 		},
 		{
 			label: t('access_requests'),

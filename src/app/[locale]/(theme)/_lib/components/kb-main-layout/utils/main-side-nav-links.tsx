@@ -56,7 +56,7 @@ import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permi
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
-import {COMPANIES_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {COMPANIES_ROUTES, COURSES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -260,7 +260,8 @@ export const mainSideNavLinkAdminUser = ({
 				ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
 				ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES,
 				ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
-				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS
+				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
+				COURSES_ROUTES.COURSE_LIST
 			]
 		},
 		{

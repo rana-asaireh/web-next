@@ -7,5 +7,5 @@ export const COMPANIES_ROUTES = {
 };
 
 export const COURSES_ROUTES = {
-	COURSE_LIST: '/settings/courses'
+	COURSE_LIST: '/jobs/courses'
 };

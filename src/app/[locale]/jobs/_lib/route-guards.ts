@@ -8,20 +8,17 @@ import {isAllowedToAccessEmployerAddJob} from '@jobs/add-job/_guards/guards';
 import {isAllowedToAccessEmployerEditJob} from '@jobs/edit-job/[jobId]/_guards/guards';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessAdminJobsList} from '../admin-list/_guards/guard';
+import {COURSES_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {isAllowedToAccessCoursesList} from '@settings/(main-layout-with-side-navigation)/courses/_guards/guards';
 
 export const JOBS_GUARD: IGuards = {
-	'/jobs/[jobId]/applications': (user: IUserFullData) =>
-		isAllowedToAccessApplications({user}),
+	'/jobs/[jobId]/applications': (user: IUserFullData) => isAllowedToAccessApplications({user}),
 	'/jobs/hiring-process/[jobApplicationId]': (user: IUserFullData) =>
 		isAllowedToAccessJobApplicationHiringProcess({user}),
-	[JOBS_ROUTES.JOBS()]: (user: IUserFullData) =>
-		isAllowedToAccessEmployerJobsList({user}),
-	'/jobs/[jobId]/suggested-candidates': (user: IUserFullData) =>
-		isAllowedToAccessEmployerSuggestedCandidates({user}),
-	[JOBS_ROUTES.ADD_JOB]: (user: IUserFullData) =>
-		isAllowedToAccessEmployerAddJob({user}),
-	'/jobs/edit-job/[jobId]': (user: IUserFullData) =>
-		isAllowedToAccessEmployerEditJob({user}),
-	[JOBS_ROUTES.ADMIN_JOBS]: (user: IUserFullData) =>
-		isAllowedToAccessAdminJobsList({user})
+	[JOBS_ROUTES.JOBS()]: (user: IUserFullData) => isAllowedToAccessEmployerJobsList({user}),
+	'/jobs/[jobId]/suggested-candidates': (user: IUserFullData) => isAllowedToAccessEmployerSuggestedCandidates({user}),
+	[JOBS_ROUTES.ADD_JOB]: (user: IUserFullData) => isAllowedToAccessEmployerAddJob({user}),
+	'/jobs/edit-job/[jobId]': (user: IUserFullData) => isAllowedToAccessEmployerEditJob({user}),
+	[JOBS_ROUTES.ADMIN_JOBS]: (user: IUserFullData) => isAllowedToAccessAdminJobsList({user}),
+	[COURSES_ROUTES.COURSE_LIST]: (user: IUserFullData) => isAllowedToAccessCoursesList({user})
 };
