@@ -1,4 +1,3 @@
-import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessAdminDictionary} from '@settings/(main-layout-with-side-navigation)/dictionary/_guards/guard';
 import {
 	EXPORTABLE_FIELDS_ROUTES,
@@ -19,7 +18,6 @@ import {
 	ORG_STRUCTURE_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
 import {isAllowedToAccessDynamicDocumentsList} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/list/_guards/gaurd';
 import {isAllowedToAccessCreateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/create/_guards/gaurd';
@@ -73,8 +71,7 @@ import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
 import {SCREEN_KEYS} from '@settings/_lib/constants/screen-visibility';
 import {isScreenVisible} from './utils/screen-visibility';
-
-type GuardFn = (user: IUserFullData, websiteSettings?: IWebsiteSettings) => boolean;
+import {GuardFn} from '@auth/_lib/models/guard.type';
 
 /**
  * Wraps all guard functions in the provided map with a settings screen visibility check.
