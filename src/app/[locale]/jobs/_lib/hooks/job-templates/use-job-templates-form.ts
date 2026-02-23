@@ -14,7 +14,10 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 import {useRouteHistory} from '@bloovo/web-core/hooks';
-import {mapAdminsByLevel} from '@jobs/_lib/utils/job-templates';
+import {
+	convertSelectedUnitsObjectToArrayAndExtractNonEmptyValues,
+	mapAdminsByLevel
+} from '@jobs/_lib/utils/job-templates';
 
 export const useJobTemplatesForm = ({
 	templateData,
@@ -49,8 +52,6 @@ export const useJobTemplatesForm = ({
 		validateDependencyFields: true
 	});
 
-	const normalizeObjectValues = (obj?: Record<string, string>) => Object.values(obj || {}).filter(Boolean);
-
 	const onSubmit = async (data: IJobTemplateFormValues): Promise<void> => {
 		const defaultLangData = data.translations?.[defaultLanguage] || {};
 		const payload = {
@@ -58,8 +59,8 @@ export const useJobTemplatesForm = ({
 			job_requirements: defaultLangData?.job_requirements || undefined,
 			job_description: defaultLangData?.job_description || undefined,
 			job_title: defaultLangData?.job_title || undefined,
-			salary_scale_units: normalizeObjectValues(data.salary_scale_units),
-			org_structure_units: normalizeObjectValues(data.org_structure_units),
+			salary_scale_units: convertSelectedUnitsObjectToArrayAndExtractNonEmptyValues(data.salary_scale_units),
+			org_structure_units: convertSelectedUnitsObjectToArrayAndExtractNonEmptyValues(data.org_structure_units),
 			hiring_managers: mapAdminsByLevel(data.hiring_managers, data.org_structure_units),
 			business_partners: mapAdminsByLevel(data.business_partners, data.org_structure_units),
 			approvers: mapAdminsByLevel(data.approvers, data.org_structure_units),

@@ -49,7 +49,12 @@ import {
 	FORM_BUILDER_ROUTES,
 	SYSTEM_USER_CUSTOMIZATION_ROUTES
 } from '@system-admin/_lib/constants/routes.constants';
-import {JOBS_ROUTES, JOBSEEKER_JOB_ROUTES, ADMIN_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {
+	JOBS_ROUTES,
+	JOBSEEKER_JOB_ROUTES,
+	ADMIN_JOBS_ROUTES,
+	JOB_TEMPLATES_ROUTES
+} from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
@@ -350,7 +355,10 @@ export const mainSideNavLinkAdminUser = ({
 				USERS_SETTINGS_ROUTES.USERS_LIST,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
-				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE
 			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
 			requiredPermissions: []

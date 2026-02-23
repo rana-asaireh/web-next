@@ -104,3 +104,6 @@ export const mapAdminsByLevel = (
 		unit_id: orgUnits?.[levelId],
 		admins: adminsByLevel?.[levelId] || []
 	}));
+
+export const convertSelectedUnitsObjectToArrayAndExtractNonEmptyValues = (obj?: Record<string, string>): string[] =>
+	Object.values(obj || {}).filter(Boolean);
