@@ -33,7 +33,7 @@ const CompanyFormModal = ({opened, onClose, company, queryString}: ICompanyFormM
 			onSubmitClick={form.handleSubmit(onSubmit, handleFormErrors)}
 		>
 			<FormProvider {...form}>
-				<form>
+				<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
 					<Grid gutter="md">
 						{inputSchema.map((schema) => (
 							<Grid.Col key={schema.name} span={schema.columnsSpan ?? 12}>
