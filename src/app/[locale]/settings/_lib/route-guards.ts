@@ -72,6 +72,7 @@ import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
 import {SCREEN_KEYS} from '@settings/_lib/constants/screen-visibility';
+import {isScreenVisible} from './utils/screen-visibility';
 
 type GuardFn = (user: IUserFullData, websiteSettings?: IWebsiteSettings) => boolean;
 
@@ -84,7 +85,8 @@ const createSettingsGuards = (guards: Record<string, GuardFn>): IGuards =>
 		Object.entries(guards).map(([key, guard]): [string, GuardFn] => [
 			key,
 			(user, websiteSettings) =>
-				!!websiteSettings?.screen_visibility?.[SCREEN_KEYS.SETTINGS] && guard(user, websiteSettings)
+				isScreenVisible({screenVisibility: websiteSettings?.screen_visibility, key: SCREEN_KEYS.SETTINGS}) &&
+				guard(user, websiteSettings)
 		])
 	);
 
