@@ -17,9 +17,9 @@ const CandidateSkills = ({skills}: {skills?: ISkill[]}): ReactNode => {
 	const [isSkillsModalOpened, {open: openSkillsModal, close: closeSkillsModal}] = useDisclosure(false);
 
 	return (
-		<Stack gap="xs" h="100%">
+		<>
 			{!!skills?.length ? (
-				<>
+				<Stack gap="sm">
 					<Text size="sm" fw="bold" c={LAYOUT_COLORS.HEADING}>
 						{t('skills')}
 					</Text>
@@ -33,7 +33,7 @@ const CandidateSkills = ({skills}: {skills?: ISkill[]}): ReactNode => {
 						return <KbProgress key={label} level={level as Level} label={label} />;
 					})}
 					{skills.length > 3 && (
-						<Group justify="flex-end" pt="sm">
+						<Group justify="flex-end">
 							<KbButton
 								schema={{
 									label: t('more_skills'),
@@ -44,16 +44,18 @@ const CandidateSkills = ({skills}: {skills?: ISkill[]}): ReactNode => {
 							/>
 						</Group>
 					)}
-				</>
+				</Stack>
 			) : (
-				<KbNoResult
-					labelSchema={{c: 'misc.2', size: 'sm'}}
-					icon={<IconAdjustmentsHorizontal color="var(--mantine-color-primary-5)" />}
-					label={t('no_skills_available')}
-				/>
+				<Stack h="100%">
+					<KbNoResult
+						labelSchema={{c: 'misc.2', size: 'sm'}}
+						icon={<IconAdjustmentsHorizontal color="var(--mantine-color-primary-5)" />}
+						label={t('no_skills_available')}
+					/>
+				</Stack>
 			)}
 			<CandidateSkillsModal opened={isSkillsModalOpened} skills={skills} onClose={closeSkillsModal} />
-		</Stack>
+		</>
 	);
 };
 export default CandidateSkills;

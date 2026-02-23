@@ -19,14 +19,14 @@ const GraduateUserPicture = ({profilePicture}: {profilePicture?: string}): React
 
 	return (
 		<Card withBorder={true} p="0" shadow="0" bg="var(--mantine-color-gray-1)">
-			<Center h="173" w="173">
+			<Center h="184" w="184">
 				<Box>
 					{imageSrc ? (
 						<KbImage
 							schema={{
 								defaultIcon: IconUser,
-								width: 173,
-								height: 173,
+								width: 184,
+								height: 184,
 								src: imageSrc,
 								fit: 'cover',
 								withBorder: true,
