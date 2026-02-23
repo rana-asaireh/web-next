@@ -71,8 +71,9 @@ import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
-import {COMPANIES_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {COMPANIES_ROUTES, COURSES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 import {isAllowedToAccessCompaniesList} from '@settings/(main-layout-with-side-navigation)/company/_guards/guards';
+import {isAllowedToAccessCoursesList} from '@settings/(main-layout-with-side-navigation)/courses/_guards/guards';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -169,5 +170,6 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
 	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user: IUserFullData) =>
 		isAllowedToAccessOrganizationStructureSettings({user}),
-	[COMPANIES_ROUTES.COMPANY_LIST]: (user: IUserFullData) => isAllowedToAccessCompaniesList({user})
+	[COMPANIES_ROUTES.COMPANY_LIST]: (user: IUserFullData) => isAllowedToAccessCompaniesList({user}),
+	[COURSES_ROUTES.COURSE_LIST]: (user: IUserFullData) => isAllowedToAccessCoursesList({user})
 };

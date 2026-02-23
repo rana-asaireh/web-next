@@ -6,8 +6,8 @@ import {ICourseItemProps} from '@graduates/_lib/models/course.interface';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import CourseContactDetailsItem from '../course-contact-details-item/course-contact-details-item';
 import {IconChartBar, IconClock, IconStack, IconWorld} from '@tabler/icons-react';
+import KbPillInfoItem from '@core-adapter/_lib/components/kb-pill-info-item/kb-pill-info-item';
 
 const CourseItem = ({course, index, onEdit, onDelete}: ICourseItemProps): ReactNode => {
 	const t = useTranslations('course');
@@ -82,7 +82,7 @@ const CourseItem = ({course, index, onEdit, onDelete}: ICourseItemProps): ReactN
 					<Divider />
 					<SimpleGrid cols={{base: 1, sm: 2, md: 4}}>
 						{contactFields.map(({label, value, icon}) => (
-							<CourseContactDetailsItem key={label} label={label} value={value} icon={icon} />
+							<KbPillInfoItem key={label} label={label} value={value} icon={icon} />
 						))}
 					</SimpleGrid>
 				</Stack>

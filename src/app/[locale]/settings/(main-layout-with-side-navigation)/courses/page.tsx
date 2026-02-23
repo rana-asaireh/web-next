@@ -26,7 +26,6 @@ const CoursesListPage = (): ReactNode => {
 			page={data?.page || 1}
 			pages={data?.pages || 1}
 			numberOfCards={data?.limit || 30}
-			span={{base: 12, sm: 12, lg: 12}}
 			headerSecondaryChildren={<CourseListHeader onClickAdd={handleAdd} />}
 			contentLoading={<CourseListLoading />}
 			searchResetConfig={{
