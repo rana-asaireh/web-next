@@ -1,3 +1,5 @@
+'use client';
+
 import {KbButton} from '@bloovo/web-core/ui';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
