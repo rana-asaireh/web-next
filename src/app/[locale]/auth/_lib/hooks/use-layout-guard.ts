@@ -1,7 +1,7 @@
 'use client';
 
 import {useLayoutEffect, useState} from 'react';
-import {usePathname, useRouter} from 'next/navigation';
+import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {excludeLocaleFromPath, getRouteWithLocale, isPageInList} from '@core-adapter/_lib/utils/general';
 import {isAllowedToAccessProtectedRoute, isPublicRoute} from '../utils/routes-management';
@@ -56,6 +56,7 @@ export const useLayoutGuard = ({
 	const pathnameWithoutLocale = excludeLocaleFromPath({
 		pathname
 	});
+	const searchParams = useSearchParams();
 
 	const isPathInPageList = ({pageList}: {pageList: string[]}): boolean => {
 		return isPageInList({
@@ -96,7 +97,8 @@ export const useLayoutGuard = ({
 		const isAllowed = isAllowedToAccessProtectedRoute({
 			user: userFullData as IUserFullData,
 			pathName: pathname,
-			websiteSettings
+			websiteSettings,
+			searchParams
 		});
 
 		setIsAllowedToAccessRoute(isAllowed);

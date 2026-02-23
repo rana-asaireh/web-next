@@ -9,6 +9,7 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {SETTINGS_DYNAMIC_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
+import {ReadonlyURLSearchParams} from 'next/navigation';
 
 export const getDefaultRoute = ({
 	type,
@@ -56,11 +57,13 @@ export const getMatchedDynamicRoutesIndex = ({currentPath}: {currentPath: string
 export const isAllowedToAccessProtectedRoute = ({
 	user,
 	pathName,
-	websiteSettings
+	websiteSettings,
+	searchParams
 }: {
 	user: IUserFullData;
 	pathName: string;
 	websiteSettings?: IWebsiteSettings;
+	searchParams?: ReadonlyURLSearchParams;
 }): boolean => {
 	const pathnameWithoutLocale = excludeLocaleFromPath({
 		pathname: pathName
@@ -79,7 +82,7 @@ export const isAllowedToAccessProtectedRoute = ({
 
 	// If protectedRoute  is a function, execute it with the user data
 	if (typeof protectedRoute === 'function') {
-		return protectedRoute(user!, websiteSettings);
+		return protectedRoute(user!, websiteSettings, searchParams);
 	}
 
 	// Return true for open pages, false otherwise

@@ -901,6 +901,17 @@
 					"name": " Job Templates"
 				}
 			}
+		},
+		{
+			"key":"files",
+			"translations":{
+				"AR":{
+					"name":"الملفات"
+				},
+				"EN":{
+					"name":"Files"
+				}
+			}
 		}
 	]
 }
