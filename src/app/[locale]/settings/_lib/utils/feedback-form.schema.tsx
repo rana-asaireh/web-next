@@ -47,6 +47,9 @@ export const getCriteriaOptions = ({
 					label: (
 						<Text fz="h5" fw={500}>
 							{label}
+							<Text component="span" mx="xs" c="danger">
+								*
+							</Text>
 							<KbProtected isVisible={isScoreShown}>
 								<ConvertedWeight textSchema={{fz: 'h5'}} weight={weight!} />
 							</KbProtected>
