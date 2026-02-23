@@ -1,52 +1,39 @@
 import {ActionType} from '@core-adapter/_lib/model/form.type';
-import {IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {UseFormReturn, FieldValues} from 'react-hook-form';
-import {IUseKbFetchResponse} from '@bloovo/web-core/models';
+import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 
 export interface ICompanyContact {
-	name: string;
-	title: string;
-	phoneNumber: string;
+	contact_person_name: string;
+	contact_person_title: string;
+	contact_person_phone: string;
 	email: string;
 }
 
-export interface ICompany extends IKbListCardItem {
+export interface ICompany extends IKbListCardItem, ICompanyContact {
 	_id: string;
-	name: string;
+	company_name: string;
 	cr_number: string;
-	country: string;
-	city: string;
-	sector: string;
-	location: string;
-	functionalArea: string;
-	contactPerson: ICompanyContact;
-	logo?: {
-		logo: string;
-	};
+	country: IBaseLookup;
+	city: IBaseLookup;
+	sector: IBaseLookup;
+	deleted: boolean;
 }
 
-export interface ICompanyListResponse {
+export interface ICompanyListResponse extends IElasticResponse {
 	docs: ICompany[];
-	totalDocs: number;
-	limit: number;
-	page: number;
-	pages: number;
 }
 
-export type IUseGetCompaniesReturn = IUseKbFetchResponse<ICompanyListResponse>;
-
-export interface ICompanyFormData {
-	name: string;
+export interface ICompanyFormData extends ICompanyContact {
+	company_name: string;
 	cr_number: string;
 	country: string;
 	city: string;
 	sector: string;
-	contactPerson: ICompanyContact;
 }
 
 export interface IUseCompanyListActionsReturn {
 	onSubmit: (params: {formValue: FieldValues; actionType: ActionType}) => Promise<void>;
-	isSubmitting: boolean;
 }
 
 export interface IUseCompanyListReturn {
@@ -57,8 +44,8 @@ export interface IUseCompanyListReturn {
 	queryString: string;
 	handleAdd: () => void;
 	handleEdit: (company: ICompany) => void;
-	handleDelete: (company: ICompany) => void;
-	setIsModalOpened: (opened: boolean) => void;
+	handleClickDeleteOrRestore: (params: {actionType: string; company: ICompany}) => Promise<void>;
+	setIsModalOpened: () => void;
 }
 
 export interface IUseCompanyFormModalProps {
@@ -71,8 +58,8 @@ export interface IUseCompanyFormModalReturn {
 	form: UseFormReturn<ICompanyFormData>;
 	inputSchema: InputSchema[];
 	isSubmitting: boolean;
-	isEditMode: boolean;
-	handleSubmit: () => void;
+	modalTitle: string;
+	onSubmit: (formData: ICompanyFormData) => Promise<void>;
 	handleClose: () => void;
 }
 
@@ -90,5 +77,5 @@ export interface ICompanyListHeaderProps {
 export interface ICompanyItemProps {
 	company: ICompany;
 	onEdit: (company: ICompany) => void;
-	onDelete: (company: ICompany) => void;
+	onClickDeleteOrRestore: (params: {actionType: string; company: ICompany}) => Promise<void>;
 }

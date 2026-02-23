@@ -5,6 +5,9 @@ import {IconPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {ICompanyListHeaderProps} from '@graduates/_lib/models/company.interface';
+import {COMPANIES_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {COMPANY_APIS} from '@graduates/_lib/constants/apis';
 
 const CompanyListHeader = ({onClickAdd}: ICompanyListHeaderProps): ReactNode => {
 	const t = useTranslations('company');
@@ -25,17 +28,19 @@ const CompanyListHeader = ({onClickAdd}: ICompanyListHeaderProps): ReactNode => 
 				}}
 				miw="166px"
 			>
-				<DropdownStatusSearch revalidateApiKey="GET_COMPANIES_MOCK" />
+				<DropdownStatusSearch revalidateApiKey={COMPANY_APIS.LIST({queryString: ''})} />
 			</Box>
-			<KbButton
-				schema={{
-					label: t('add'),
-					leftSection: <IconPlus size={20} stroke={2} />,
-					size: 'lg',
-					fullWidth: false
-				}}
-				onClick={onClickAdd}
-			/>
+			<KbProtected {...COMPANIES_PERMISSIONS.canCreateCompany()}>
+				<KbButton
+					schema={{
+						label: t('add'),
+						leftSection: <IconPlus size={20} stroke={2} />,
+						size: 'lg',
+						fullWidth: false
+					}}
+					onClick={onClickAdd}
+				/>
+			</KbProtected>
 		</Flex>
 	);
 };

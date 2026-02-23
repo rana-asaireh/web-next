@@ -8,7 +8,7 @@ import CompanyListHeader from '@graduates/_lib/components/company/company-list-h
 import CompanyListLoading from '@graduates/_lib/components/company/company-list-loading';
 import CompanyFormModal from '@graduates/_lib/components/company/company-form-modal';
 import useCompanyList from '@graduates/_lib/hooks/company/use-company-list';
-import {COMPANIES} from '@graduates/_lib/constants/company.constant';
+import {COMPANY_APIS} from '@graduates/_lib/constants/apis';
 
 const CompaniesListPage = (): ReactNode => {
 	const {
@@ -19,34 +19,33 @@ const CompaniesListPage = (): ReactNode => {
 		queryString,
 		handleAdd,
 		handleEdit,
-		handleDelete,
+		handleClickDeleteOrRestore,
 		setIsModalOpened
 	} = useCompanyList();
-
-	//TODO: to be removed on api integration
-	const companies = data?.docs?.length ? data.docs : COMPANIES;
-	const totalDocs = data?.docs?.length ? data.totalDocs : COMPANIES.length;
 
 	return (
 		<>
 			<KbPrimaryListLayout
 				isLoading={isLoading}
-				totalDocs={totalDocs}
+				totalDocs={data?.totalDocs}
 				page={data?.page || 1}
-				pages={data?.pages || 3}
+				pages={data?.pages || 1}
 				numberOfCards={data?.limit || 30}
-				span={{base: 12, sm: 12, lg: 12}}
 				headerSecondaryChildren={<CompanyListHeader onClickAdd={handleAdd} />}
 				contentLoading={<CompanyListLoading />}
 				searchResetConfig={{
-					keepQueryParams: [],
-					keysToRevalidate: []
+					keysToRevalidate: [COMPANY_APIS.LIST({queryString})]
 				}}
 			>
-				{!!companies.length && (
+				{!!data?.docs.length && (
 					<SimpleGrid cols={1}>
-						{companies.map((item) => (
-							<CompanyItem key={item._id} company={item} onEdit={handleEdit} onDelete={handleDelete} />
+						{data.docs.map((item) => (
+							<CompanyItem
+								key={item._id}
+								company={item}
+								onEdit={handleEdit}
+								onClickDeleteOrRestore={handleClickDeleteOrRestore}
+							/>
 						))}
 					</SimpleGrid>
 				)}
@@ -54,7 +53,7 @@ const CompaniesListPage = (): ReactNode => {
 
 			<CompanyFormModal
 				opened={opened}
-				onClose={() => setIsModalOpened(false)}
+				onClose={() => setIsModalOpened()}
 				company={selectedCompany}
 				queryString={queryString}
 			/>

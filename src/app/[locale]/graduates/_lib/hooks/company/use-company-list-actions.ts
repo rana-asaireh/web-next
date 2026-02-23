@@ -1,4 +1,3 @@
-import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -25,7 +24,6 @@ export const useCompanyListActions = ({
 	closeModal?: () => void;
 }): IUseCompanyListActionsReturn => {
 	const t = useTranslations('company');
-	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {setErrors} = useError();
 
 	const companyActions = () => {
@@ -56,7 +54,6 @@ export const useCompanyListActions = ({
 	};
 
 	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => {
-		setIsSubmitting(true);
 		try {
 			const actions = companyActions();
 
@@ -67,35 +64,28 @@ export const useCompanyListActions = ({
 			});
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [COMPANY_APIS.SEARCH({queryString})]
+				keysToRevalidate: [COMPANY_APIS.LIST({queryString})]
 			});
 
 			closeModal?.();
 		} catch (error) {
 			setErrors(error as Errors);
-		} finally {
-			setIsSubmitting(false);
 		}
 	};
 
 	const getSuccessMessage = ({actionType, company}: {actionType: ActionType; company: ICompany}): string => {
-		switch (actionType) {
-			case 'create':
-				return t('create_value_success', {value: company.name});
-			case 'update':
-				return t('update_value_success', {value: company.name});
-			case 'delete':
-				return t('delete_value_success', {value: company.name});
-			case 'restore':
-				return t('restore_value_success', {value: company.name});
-			default:
-				return '';
-		}
+		const messages: Record<ActionType, string> = {
+			create: t('create_value_success', {value: company.company_name}),
+			update: t('update_value_success', {value: company.company_name}),
+			delete: t('delete_value_success', {value: company.company_name}),
+			restore: t('restore_value_success', {value: company.company_name})
+		};
+
+		return messages[actionType] || '';
 	};
 
 	return {
-		onSubmit,
-		isSubmitting
+		onSubmit
 	};
 };
 

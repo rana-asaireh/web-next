@@ -802,7 +802,11 @@
 		"jobOffer_show_selected_documents": "عرض المستندات المختارة في العرض الوظيفي",
 		"jobOffer_show_hiring_process_documents_under_offer": "عرض مستندات التوظيف أسفل العرض الوظيفي",
 		"jobPost_list_applicants_weighted_forms_scores": "عرض درجات جميع المتقدمين",
-		"admins_import_users":"استيراد المستخدمين"
+		"admins_import_users":"استيراد المستخدمين",
+		"clients_list": "الشركات - قائمة",
+		"clients_create": "الشركات - إنشاء",
+		"clients_update": "الشركات - تحديث",
+		"clients_delete": "الشركات - حذف"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
@@ -1621,5 +1625,8 @@
 		"imported_file_is_empty": "الملف المستورد فارغ",
 		"header_mismatch_error": "عدم تطابق العنوان: المتوقع '{expected}' ولكن وجد '{actual}'. يجب أن يكون لكل زوج من الأعمدة نفس الاسم الأساسي (مثل 'Division_en', 'Division_ar')",
 		"invalid_header_format": "تنسيق العنوان غير صالح. يجب أن تأتي العناوين في أزواج بأسماء متطابقة (مثل 'Level1_en', 'Level1_ar')"
-  }
+  },
+	"job_templates": {
+
+	}
 }
