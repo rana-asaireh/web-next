@@ -1,21 +1,21 @@
-import {UseFormReturn} from 'react-hook-form';
-import {InputSchema} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {IElasticResponse, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
+import {CandidateCompanyActionType} from '@graduates/_lib/models/candidate-company-action.type';
 
 export interface ILinkCandidateWithCompany {
 	note?: string;
 	company: string;
 }
 
-export interface IUseUnlinkCandidateWithCompany {
-	handleSubmit: () => Promise<void>;
-}
-export interface IUseLinkCandidateWithCompany {
-	handleSubmit: (args: {payload: ILinkCandidateWithCompany}) => Promise<void>;
-	methods: UseFormReturn<ILinkCandidateWithCompany>;
-	graduateSearchCardActionsSchema: InputSchema[];
+export interface IUseCandidateCompanyAction {
+	handleSubmit: ({
+		type,
+		payload
+	}: {
+		type: CandidateCompanyActionType;
+		payload?: ILinkCandidateWithCompany;
+	}) => Promise<void>;
 }
 
 export interface IUseGraduateSearchList {

@@ -1,11 +1,13 @@
-import {USER_TYPE} from '@users/_lib/models/user.enum';
-import {KbInputsRenderer, KbModal} from '@bloovo/web-core/ui';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {useLinkCandidateWithCompany} from '@graduates/_lib/hooks/use-link-candidate-with-company';
+import {useCandidateCompanyAction} from '@graduates/_lib/hooks/use-candidate-company-action';
 import {ILinkCandidateWithCompany} from '@graduates/_lib/models/graduate-search-list.interface';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {getGraduateSearchCardActionsSchema} from '@graduates/_lib/utils/graduate-search.schema';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const LinkCandidateWithCompany = ({
 	isModalOpen,
@@ -15,24 +17,26 @@ const LinkCandidateWithCompany = ({
 	handleModalClose: () => void;
 }): React.ReactNode => {
 	const t = useTranslations('graduate_search');
-	const {methods, handleSubmit, graduateSearchCardActionsSchema} = useLinkCandidateWithCompany({handleModalClose});
-
+	const {handleSubmit} = useCandidateCompanyAction({handleModalClose});
+	const graduateSearchCardActionsSchema = getGraduateSearchCardActionsSchema({t});
+	const methods = useZodForm<ILinkCandidateWithCompany>({
+		inputSchema: graduateSearchCardActionsSchema
+	});
 	const onSubmit = async (data: ILinkCandidateWithCompany) => {
-		await handleSubmit({payload: {...data}});
+		await handleSubmit({payload: {...data}, type: 'link'});
 	};
 
 	return (
 		<KbModal
 			modalSchema={{
-				size: 'sm',
 				closeIcon: true,
-				title: t('link_candidate_with_company'),
-				disabled: methods.formState.isLoading || methods.formState.isValid
+				title: t('link_candidate_with_company')
 			}}
+			isModalFooterDisabled={methods.formState.isLoading || methods.formState.isValid}
 			opened={isModalOpen}
 			setOpened={handleModalClose}
+			onCloseModal={handleModalClose}
 			onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
-			allowedUserTypes={[USER_TYPE.ADMIN]}
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>

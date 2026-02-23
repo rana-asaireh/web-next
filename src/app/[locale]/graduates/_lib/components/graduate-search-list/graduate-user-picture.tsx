@@ -18,7 +18,7 @@ const GraduateUserPicture = ({profilePicture}: {profilePicture?: string}): React
 	const IconUser = <IconUserFilled size={40} color="var(--mantine-color-primary-filled)" />;
 
 	return (
-		<Card withBorder={true} p="0" shadow="0" bg="var(--mantine-color-gray-1)">
+		<Card withBorder p="0" shadow="0" bg="gray.1">
 			<Center h="184" w="184">
 				<Box>
 					{imageSrc ? (

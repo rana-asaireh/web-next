@@ -869,6 +869,17 @@
           }
         }
       },
+		{
+			"key": "graduate_search",
+			"translations": {
+				"AR": {
+					"name": "البحث عن الخريجين"
+				},
+				"EN": {
+					"name": "Graduate search"
+				}
+			}
+		},
       {
         "key": "granted_users",
         "translations": {

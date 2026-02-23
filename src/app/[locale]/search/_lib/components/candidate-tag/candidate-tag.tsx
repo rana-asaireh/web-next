@@ -34,7 +34,7 @@ const CandidateTag = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode 
 				</Flex>
 			)}
 			{!completed && (
-				<Box py="xs" px="sm" bg="red.0" c="red" bdrs="sm" w="fit-content">
+				<Box py="xs" px="sm" bg="red.0" c="danger" bdrs="sm" w="fit-content">
 					<Text size="xs">{t('incomplete_profile')}</Text>
 				</Box>
 			)}
