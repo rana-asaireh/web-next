@@ -1,27 +1,24 @@
 import {useLocale} from 'next-intl';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {
-	generateScreenVisibilityInputSchema,
-	generateScreenVisibilityDefaultValues
-} from '@settings/_lib/utils/screen-visibility';
+import {generateScreenVisibilityInputSchema} from '@settings/_lib/utils/screen-visibility';
 
 export const useScreenVisibilityPrepareFormData = (): {
 	inputSchema: InputSchema[];
 	defaultValues: Record<string, boolean>;
 	isLoading: boolean;
 } => {
-	const {settings: {screen_visibility} = {}, isLoadingSettings} = useWebsiteSettings();
+	const {settings: {screens, screen_visibility} = {}, isLoadingSettings} = useWebsiteSettings();
 	const locale = useLocale();
 
-	const inputSchema = screen_visibility
+	const inputSchema = screens
 		? generateScreenVisibilityInputSchema({
-				screens: screen_visibility,
+				screens,
 				locale
 			})
 		: [];
 
-	const defaultValues = screen_visibility ? generateScreenVisibilityDefaultValues(screen_visibility) : {};
+	const defaultValues = screen_visibility ?? {};
 
 	return {
 		inputSchema,

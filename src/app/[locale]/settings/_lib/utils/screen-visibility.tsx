@@ -65,19 +65,3 @@ export const generateScreenVisibilityInputSchema = ({
 }): InputSchema[] => {
 	return screens.map((screen) => mapScreenToInputSchema({screen, locale}));
 };
-
-export const generateScreenVisibilityDefaultValues = (screens: IScreenVisibility[]): Record<string, boolean> => {
-	const screenVisibility: Record<string, boolean> = {};
-
-	screens.forEach((screen) => {
-		// main screen
-		screenVisibility[screen.key] = screen.visible;
-
-		// sub screens
-		screen.sub_screens?.forEach((subScreen) => {
-			screenVisibility[subScreen.key] = subScreen.visible;
-		});
-	});
-
-	return screenVisibility;
-};

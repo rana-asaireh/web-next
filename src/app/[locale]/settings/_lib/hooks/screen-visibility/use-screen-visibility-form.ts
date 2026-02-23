@@ -11,15 +11,10 @@ export const useScreenVisibilityForm = (): {onSubmit: (data: FieldValues) => Pro
 	const {reValidateWebsiteSettings} = useWebsiteSettings();
 
 	const onSubmit = async (data: FieldValues): Promise<void> => {
-		const screens = Object.entries(data).map(([key, visible]) => ({
-			key,
-			visible: Boolean(visible)
-		}));
-
 		try {
 			await kbFetch(SCREEN_VISIBILITY_APIS.UPDATE_SCREENS, {
 				method: 'PUT',
-				payload: {screens}
+				payload: {...data}
 			});
 			reValidateWebsiteSettings();
 			showSuccessToast({
