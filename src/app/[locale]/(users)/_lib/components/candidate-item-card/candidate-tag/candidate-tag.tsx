@@ -4,19 +4,26 @@ import {Flex, Text, Box} from '@mantine/core';
 import {IconArrowDown, IconArrowUp} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
-import {IGraduateCandidate} from '@graduates/_lib/models/graduate-search-list.interface';
+import {UploadedBy} from '@graduates/_lib/models/graduate-search-list.interface';
 import {getCandidateSourceLabel} from '@search/utils/user-tag';
 
-const CandidateTag = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode => {
-	const t = useTranslations('user_tag');
-	const {is_internal: isInternal, uploaded_by: uploadedBy, completed} = candidate || {};
-	const sourceLabel = getCandidateSourceLabel({candidate: candidate, t});
+const CandidateTag = ({
+	isInternal,
+	uploadedBy,
+	completed
+}: {
+	completed?: boolean;
+	isInternal?: boolean;
+	uploadedBy?: UploadedBy;
+}): ReactNode => {
+	const t = useTranslations('candidate_item');
+	const sourceLabel = getCandidateSourceLabel({uploadedBy, t});
 
 	return (
 		<>
 			{uploadedBy && (
 				<Flex
-					align="center"
+					align="flex-start"
 					gap="xs"
 					py="xs"
 					ps="xs"
@@ -26,16 +33,15 @@ const CandidateTag = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode 
 					bdrs="sm"
 					w="fit-content"
 				>
-					{isInternal ? <IconArrowDown size={18} stroke={2} /> : <IconArrowUp stroke={2} />}
-
-					<Text size="xs">
+					{isInternal ? <IconArrowDown size={16} stroke={2} /> : <IconArrowUp size={16} stroke={2} />}
+					<Text size="sm">
 						{t(`${isInternal ? 'internal' : 'external'}`)} - {sourceLabel}
 					</Text>
 				</Flex>
 			)}
 			{!completed && (
 				<Box py="xs" px="sm" bg="red.0" c="danger" bdrs="sm" w="fit-content">
-					<Text size="xs">{t('incomplete_profile')}</Text>
+					<Text size="sm">{t('incomplete_profile')}</Text>
 				</Box>
 			)}
 		</>

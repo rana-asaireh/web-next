@@ -880,6 +880,17 @@
 				}
 			}
 		},
+		{
+			"key": "candidate_item",
+			"translations": {
+				"AR": {
+					"name": "عنصر المرشح"
+				},
+				"EN": {
+					"name": "Candidate Item"
+				}
+			}
+		},
       {
         "key": "granted_users",
         "translations": {

@@ -1,23 +1,13 @@
-import {IGraduateCandidate} from '@graduates/_lib/models/graduate-search-list.interface';
+import {UploadedBy} from '@graduates/_lib/models/graduate-search-list.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
-export const getCandidateSourceLabel = ({
-	candidate,
-	t
-}: {
-	candidate: IGraduateCandidate | undefined;
-	t: ITranslateFunction;
-}): string => {
-	if (!candidate?.uploaded_by) return '';
+export const getCandidateSourceLabel = ({uploadedBy, t}: {uploadedBy?: UploadedBy; t: ITranslateFunction}): string => {
+	if (!uploadedBy) return '';
+	const {source, name} = uploadedBy;
+	const sourceMessageMap: Record<string, () => string> = {
+		employee_referral: () => t('candidate_referred_by', {name}),
+		admin: () => t('referred_by', {name})
+	};
 
-	const {source, name} = candidate.uploaded_by;
-
-	switch (source) {
-		case 'employee_referral':
-			return t('candidate_referred_by', {name});
-		case 'admin':
-			return t('referred_by', {name});
-		default:
-			return t('registration_form');
-	}
+	return sourceMessageMap[source]?.() ?? t('registration_form');
 };

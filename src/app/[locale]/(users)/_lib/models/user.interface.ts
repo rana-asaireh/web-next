@@ -2,6 +2,7 @@ import {IEntity} from '@bloovo/web-core/models';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
 import {IUserLightData, IUserFullData} from './user-data.interface';
+import {UploadedBy} from '@graduates/_lib/models/graduate-search-list.interface';
 
 export interface IProfileFileDetails {
 	_id: string;
@@ -12,12 +13,16 @@ export interface IProfileFileDetails {
 }
 
 export interface IUserInfo {
-	fullName: string;
-	sequentialId: number;
-	currentCountryOfResidence: IEntity;
-	currentCityOfResidence: IEntity;
-	functionalArea: IEntity;
-	sectorExperience?: IEntity;
+	jssi?: string;
+	full_name?: string;
+	job_by_title?: string;
+	last_login_date?: string;
+	company?: string;
+	current_country_of_residence?: ITranslatedEntity;
+	current_city_of_residence?: ITranslatedEntity;
+	completed?: boolean;
+	is_internal?: boolean;
+	uploaded_by?: UploadedBy;
 }
 export interface IJobseeker {
 	_id: string;

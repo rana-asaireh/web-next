@@ -9,14 +9,8 @@ import {IJobApplications} from '@jobs/_lib/models/job-applications';
 import {IJobseeker, IUserInfo} from '@users/_lib/models/user.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
-const JobsUserInfoCardWrapper = ({
-	index,
-	queryString
-}: {
-	index: number;
-	queryString?: string;
-}): ReactNode => {
-	const {data, isLoading} = useKbFetch<IJobApplications>({
+const JobsUserInfoCardWrapper = ({index, queryString}: {index: number; queryString?: string}): ReactNode => {
+	const {data} = useKbFetch<IJobApplications>({
 		url: JOBS_API_LINKS.JOB_APPLICATIONS_LIST + queryString
 	});
 	const {jobseeker} = data?.docs?.[index] || {};
@@ -26,23 +20,14 @@ const JobsUserInfoCardWrapper = ({
 		sequentialId: (jobseeker as IJobseeker)?.sequentialId,
 		functionalArea: (jobseeker as IJobseeker)?.functionalArea,
 		sectorExperience: (jobseeker as IJobseeker)?.sectorExperience,
-		currentCountryOfResidence: (jobseeker as IJobseeker)
-			?.currentCountryOfResidence,
-		currentCityOfResidence: (jobseeker as IJobseeker)
-			?.currentCityOfResidence
+		currentCountryOfResidence: (jobseeker as IJobseeker)?.currentCountryOfResidence,
+		currentCityOfResidence: (jobseeker as IJobseeker)?.currentCityOfResidence
 	} as IUserInfo;
-
-	const userPictureData = {
-		profilePicture: (jobseeker as IJobseeker)?.profilePicture,
-		gender: (jobseeker as IJobseeker)?.gender?.name,
-		isLoadingData: isLoading,
-		isThumbnail: true
-	};
 
 	return (
 		<Group my="md" align="flex-start">
-			<UserPicture userPictureData={userPictureData} />
-			<UserInfo {...jobseekerData} />
+			<UserPicture profilePicture={(jobseeker as IJobseeker)?.profilePicture} />
+			<UserInfo candidate={jobseekerData} />
 		</Group>
 	);
 };

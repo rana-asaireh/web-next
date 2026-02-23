@@ -15,7 +15,15 @@
 		"referred_by": " رشح من قبل {name}",
 		"candidate_referred_by": "رشح من قبل - {name}",
 		"registration_form": "نموذج التسجيل",
-		"incomplete_profile": "الملف الشخصي غير مكتمل"
+		"incomplete_profile": "الملف الشخصي غير مكتمل",
+		"skills": "المهارات",
+		"more_skills": "مهارات إضافية",
+		"no_skills_available": "لا توجد مهارات متاحة",
+		"reference_id": "الرقم المرجعي",
+		"comma": "،",
+		"last_seen": "آخر ظهور",
+		"highest_education": "أعلى تعليم",
+		"nationality": "الجنسية"
 	},
 	"users_list":{
 		"all": "الجميع",

@@ -5,7 +5,7 @@ import {Flex, Text} from '@mantine/core';
 import {KbGradientCard} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
-const GraduateGradientCard = ({label, value}: {label?: string; value?: string}): ReactNode => {
+const CandidateGradientCard = ({label, value}: {label?: string; value?: string}): ReactNode => {
 	return (
 		<KbGradientCard
 			mantineGradient={{
@@ -14,15 +14,12 @@ const GraduateGradientCard = ({label, value}: {label?: string; value?: string}):
 				deg: 90
 			}}
 			p="md"
-			bdrs="md"
+			bdrs="lg"
 			w="100%"
 		>
 			<Flex justify="space-between" align="center" gap="md">
-				<Text size="sm" c={LAYOUT_COLORS.SUB_HEADING}>
-					{label}
-				</Text>
-
-				<Text size="sm" fw="bold" c={LAYOUT_COLORS.HEADING}>
+				<Text c={LAYOUT_COLORS.SUB_HEADING}>{label}</Text>
+				<Text fw="500" c={LAYOUT_COLORS.HEADING}>
 					{value || '-'}
 				</Text>
 			</Flex>
@@ -30,4 +27,4 @@ const GraduateGradientCard = ({label, value}: {label?: string; value?: string}):
 	);
 };
 
-export default GraduateGradientCard;
+export default CandidateGradientCard;

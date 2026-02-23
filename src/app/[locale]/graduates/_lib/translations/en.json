@@ -1,10 +1,5 @@
 {
 	"graduate_search": {
-		"reference_id": "Reference ID",
-		"comma": ",",
-		"last_seen": "Last Seen",
-		"highest_education": "Highest Education",
-		"nationality": "Nationality",
 		"unlink_candidate_with_company": "Unlink candidate with company",
 		"link_to": "Link to: {name}",
 		"link_candidate_with_company": "Link candidate with company",
