@@ -6,6 +6,7 @@ import {
 import {IOrgLevel} from '@settings/_lib/models/org-structure/org-structure.interface';
 
 // formats to {[levelId]: unitId}
+// this format is required by the form to set the selected values in the dependent dropdowns component
 export const mapSelectedUnitToLevels = (
 	selectedUnits: string[] = [],
 	levels: IOrgLevel[] = []
@@ -22,6 +23,7 @@ export const mapSelectedUnitToLevels = (
 };
 
 // formats to {[levelId]: [adminIds]}
+// this format is required by the form to set the selected values in the dependent dropdowns component
 export const groupAdminIdsByLevel = (
 	roleData: ILevelAdmins[] = [],
 	selectedUnitPerLevelMap: Record<string, string> = {}
@@ -42,6 +44,7 @@ export const groupAdminIdsByLevel = (
 };
 
 // formats salary scale units to {[levelId]: unitId}
+// this format is required by the form to set the selected values in the dependent dropdowns component
 export const mapSalaryScaleSelectedUnitIdsByLevel = (
 	salaryScaleUnits: {_id: string; level: {_id: string}}[] = []
 ): Record<string, string> => {
