@@ -959,7 +959,11 @@
 		"jobPost_eligible_candidates": "Job Post - Eligible Candidates",
 		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents",
 		"jobOffer_show_hiring_process_documents_under_offer":  "Job Offer - Show Hiring process Documents Under Offer",
-		"admins_import_users":"Admins - Import Users"
+		"admins_import_users":"Admins - Import Users",
+		"clients_list": "Companies - List",
+		"clients_create": "Companies - Create",
+		"clients_update": "Companies - Update",
+		"clients_delete": "Companies - Delete"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",
