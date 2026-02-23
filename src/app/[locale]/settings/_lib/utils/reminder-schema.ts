@@ -1,8 +1,9 @@
-import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
+import {IKbOption, InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IActionData} from '@settings/_lib/models/reminders.interface';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 const getUnitOptions = ({t}: {t: ITranslateFunction}) => [
 	{id: 'hour', value: 'hour', label: t('hour')},
@@ -19,10 +20,12 @@ const getValues = (length = 30) => {
 };
 export const getActionSchema = ({
 	t,
-	remindersActionList
+	remindersActionList,
+	locale
 }: {
 	t: ITranslateFunction;
 	remindersActionList?: IActionData[];
+	locale: string;
 }): InputSchema[] => {
 	return [
 		{
@@ -36,20 +39,24 @@ export const getActionSchema = ({
 			searchable: true,
 			isDebounced: false,
 			options: () => {
-				return remindersActionList?.map(({action, _id}) => ({
-					label: action,
-					value: _id,
-					id: _id
-				})) as IKbOption[];
+				return remindersActionList?.map((action) => {
+					const {_id} = action;
+
+					return {
+						label: getFieldTranslation({
+							field: action,
+							locale,
+							translationKey: 'action' as keyof TranslationDetails
+						}),
+						value: _id,
+						id: _id
+					};
+				}) as IKbOption[];
 			}
 		}
 	];
 };
-export const getStartFromSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => {
+export const getStartFromSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
@@ -77,11 +84,7 @@ export const getStartFromSchema = ({
 	];
 };
 
-export const getRepeatSchema = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): InputSchema[] => {
+export const getRepeatSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.DROPDOWN,

@@ -7,19 +7,20 @@ import ViewDocumentsList from '@jobs/_lib/components/card-actions/view-documents
 import RateApplication from '@jobs/_lib/components/card-actions/rate-application';
 import DownloadProfile from '@jobs/_lib/components/card-actions/download-profile';
 import {IJobCardActionButton} from '@bloovo/web-core/ui';
-import ResendPassword from '@jobs/_lib/components/card-actions/resend-password';
+
+interface IExtendedJobCardActionButton extends IJobCardActionButton {
+	hideOnDeletedUser: boolean;
+}
 
 export const getApplicationActionsCardSchema = ({
 	candidateId,
-	jobPostId,
 	cvId,
 	applicationId,
 	currentStage,
 	videoProfileId,
-	deletedJobseeker,
-	isPasswordUpdated
+	deletedJobseeker
 }: IApplicationActionsCardSchema): IJobCardActionButton[] => {
-	const cardActionItems = [
+	const cardActionItems: IExtendedJobCardActionButton[] = [
 		{
 			name: 'move-to-unsuccessful-stage',
 			Component: MoveToStage,
@@ -58,16 +59,7 @@ export const getApplicationActionsCardSchema = ({
 			},
 			hideOnDeletedUser: false
 		},
-		{
-			name: 'resend-password',
-			Component: ResendPassword,
-			isVisible: !isPasswordUpdated,
-			props: {
-				jobPostId,
-				jobseekerId: candidateId
-			},
-			hideOnDeletedUser: true
-		},
+
 		{
 			name: 'show-cv',
 			Component: ViewCvCardAction,
@@ -93,7 +85,7 @@ export const getApplicationActionsCardSchema = ({
 	];
 
 	return cardActionItems.filter((item) => {
-		const isVisible = item.isVisible ?? true;
+		const isVisible = item?.isVisible ?? true;
 
 		return !(deletedJobseeker && item.hideOnDeletedUser) && isVisible;
 	});

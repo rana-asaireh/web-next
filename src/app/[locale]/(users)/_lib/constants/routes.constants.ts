@@ -1,5 +1,5 @@
 export const JOBSEEKER_ROUTES = {
-	JOBSEEKER_PROFILE: '/job-seeker/profile'
+	JOBSEEKER_PROFILE: ''
 };
 
-export const USERS_DYNAMIC_ROUTES = ['/jobseeker/profile/[jobseekerId]'];
+export const USERS_DYNAMIC_ROUTES = [];

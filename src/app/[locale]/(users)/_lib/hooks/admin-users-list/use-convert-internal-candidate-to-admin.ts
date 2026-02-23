@@ -89,6 +89,7 @@ export const useConvertInternalCandidateToAdmin = ({
 
 		return () => {
 			cancelled = true;
+			setIsInternalCandidate(false);
 		};
 	}, [
 		debouncedEmail,
