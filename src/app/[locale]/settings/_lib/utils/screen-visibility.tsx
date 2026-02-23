@@ -9,41 +9,18 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import ScreenVisibilitySubItemsSection from '@settings/_lib/components/screen-visibility/screen-visibility-sub-items-section';
 
 /**
- * Checks if a top-level screen is visible based on screen_visibility settings.
- * Defaults to `true` if the key is not found in the array (safe fallback).
+ * Checks if a screen (top-level or sub-screen) is visible based on the
+ * flat `screen_visibility` map from website settings.
+ * Defaults to `true` if the key is not found in the map
  */
 export const isScreenVisible = ({
 	screenVisibility,
 	key
 }: {
-	screenVisibility?: IScreenVisibility[];
+	screenVisibility?: Record<string, boolean>;
 	key: string;
 }): boolean => {
-	if (!screenVisibility?.length) return true;
-	const screen = screenVisibility.find(({key: screenKey}) => screenKey === key);
-
-	return screen?.visible ?? true;
-};
-
-/**
- * Checks if a sub-screen within a parent screen is visible.
- * Defaults to `true` if the parent or sub-screen is not found (safe fallback).
- */
-export const isSubScreenVisible = ({
-	screenVisibility,
-	parentKey,
-	subKey
-}: {
-	screenVisibility?: IScreenVisibility[];
-	parentKey: string;
-	subKey: string;
-}): boolean => {
-	if (!screenVisibility?.length) return true;
-	const parent = screenVisibility.find(({key: screenKey}) => screenKey === parentKey);
-	if (!parent || !parent.sub_screens?.length) return true;
-	const subScreen = parent.sub_screens.find(({key: screenKey}) => screenKey === subKey);
-
-	return subScreen?.visible ?? true;
+	return screenVisibility?.[key] ?? true;
 };
 
 const mapScreenToInputSchema = ({
