@@ -3,7 +3,6 @@ import {LookupsType, LookupsValues} from '../models/lookups.type';
 export const SETTINGS_API_LINKS = {
 	SETTINGS: '/settings',
 	DICTIONARY_LANGUAGES: '/dictionary-languages/filter',
-	SETTINGS_CHANGE_PASSWORD: '',
 	NOTIFICATION_SETTINGS: '',
 	ASSESSMENT_INVITATION: '',
 	IP_INFO: '/ipinfo'
@@ -15,21 +14,6 @@ export const JOB_TEMPLATES_LINKS = {
 	DELETE_JOB_TEMPLATE: (jobTemplateId: string): string => `${jobTemplateId}`,
 	GET_JOB_TEMPLATE_DATA: (jobTemplateId: string): string => `${jobTemplateId}`,
 	UPDATE_JOB_TEMPLATE: (jobTemplateId: string): string => `${jobTemplateId}`
-};
-
-export const LOCATIONS_LINKS = {
-	LOCATIONS_LIST: '',
-	CREATE_LOCATION: '',
-	DELETE_LOCATION: (jobTemplateId: string): string => `${jobTemplateId}`,
-	GET_LOCATION_DATA: (jobTemplateId: string): string => `${jobTemplateId}`,
-	UPDATE_LOCATION: (jobTemplateId: string): string => `${jobTemplateId}`
-};
-
-export const SETTINGS_EMPLOYERS = {
-	EMPLOYER_TEAM_MEMBER: '',
-	ALL_PARTNERS_LIST: '',
-	TOP_PARTNERS_LIST: '',
-	EMPLOYER_COMPANY_NAMES: ''
 };
 
 export const OFFERS_SETTINGS_API_LINKS = {

@@ -891,6 +891,17 @@
 				}
 			}
       },
+		{
+			"key": "job_templates",
+			"translations": {
+				"AR": {
+					"name": " قوالب الوظائف"
+				},
+				"EN": {
+					"name": " Job Templates"
+				}
+			}
+      },
 	  {
 		"key": "benefits_and_deductions",
 		"translations": {

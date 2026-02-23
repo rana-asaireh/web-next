@@ -62,30 +62,22 @@ export const getAdminJobsSideMenuLinks = ({
 					label: t('upcoming_interviews'),
 					route: ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING,
 					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING],
-					...JOBS_INTERVIEWS_PERMISSIONS.canViewUpcomingInterviewsPage(
-						{user}
-					)
+					...JOBS_INTERVIEWS_PERMISSIONS.canViewUpcomingInterviewsPage({user})
 				},
 				{
 					label: t('scheduled_interviews'),
 					route: ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED,
 					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_SCHEDULED],
-					...JOBS_INTERVIEWS_PERMISSIONS.canViewScheduledInterviewsPage(
-						{user}
-					)
+					...JOBS_INTERVIEWS_PERMISSIONS.canViewScheduledInterviewsPage({user})
 				},
 				{
 					label: t('suggested_dates_requests'),
 					route: ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES,
-					routesToActivate: [
-						ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES
-					],
-					...JOBS_INTERVIEWS_PERMISSIONS.canViewSuggestedDatesRequestsPage(
-						{
-							user,
-							websiteSettings
-						}
-					)
+					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_SUGGESTED_DATES],
+					...JOBS_INTERVIEWS_PERMISSIONS.canViewSuggestedDatesRequestsPage({
+						user,
+						websiteSettings
+					})
 				},
 				{
 					label: t('pending_interview_scheduling'),
@@ -97,9 +89,7 @@ export const getAdminJobsSideMenuLinks = ({
 					label: t('completed_interviews'),
 					route: ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED,
 					routesToActivate: [ADMIN_JOBS_ROUTES.INTERVIEWS_COMPLETED],
-					...JOBS_INTERVIEWS_PERMISSIONS.canViewCompletedInterviewsPage(
-						{user}
-					)
+					...JOBS_INTERVIEWS_PERMISSIONS.canViewCompletedInterviewsPage({user})
 				}
 			]
 		},
@@ -122,17 +112,13 @@ export const getAdminJobsSideMenuLinks = ({
 				{
 					label: t('offer_requisitions'),
 					route: ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
-					routesToActivate: [
-						ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS
-					],
+					routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS],
 					isVisible: true
 				},
 				{
 					label: t('offers_shared_with_candidates'),
 					route: ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES,
-					routesToActivate: [
-						ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES
-					],
+					routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES],
 					isVisible: true
 				}
 			]
