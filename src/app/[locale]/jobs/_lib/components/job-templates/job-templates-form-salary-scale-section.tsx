@@ -1,5 +1,3 @@
-'use client';
-
 import {ReactNode} from 'react';
 import {Box, Text, Divider, SimpleGrid, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';

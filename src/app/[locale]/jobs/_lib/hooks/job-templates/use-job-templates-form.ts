@@ -10,6 +10,11 @@ import {
 	getJobTemplateExperienceSchema,
 	getJobTemplateLanguagesInputsSchema
 } from '@jobs/_lib/utils/job-templates/job-templates.schema';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {useRouter} from 'next/navigation';
+import {useRouteHistory} from '@bloovo/web-core/hooks';
+import {mapAdminsByLevel} from '@jobs/_lib/utils/job-templates';
 
 export const useJobTemplatesForm = ({
 	templateData,
@@ -22,7 +27,8 @@ export const useJobTemplatesForm = ({
 }): IUseJobTemplatesFormReturn => {
 	const t = useTranslations('job_templates');
 	const {onSubmit: onFormSubmit, isSubmittingJobTemplates} = useJobTemplatesActions({});
-
+	const router = useRouter();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const inputSchemas = [
 		...getJobTemplateBasicDetailsSchema({
 			t,
@@ -43,20 +49,15 @@ export const useJobTemplatesForm = ({
 		validateDependencyFields: true
 	});
 
-	const mapAdminsByLevel = (adminsByLevel?: Record<string, string[]>, orgUnits?: Record<string, string>) =>
-		Object.keys(adminsByLevel || {}).map((levelId) => ({
-			unit_id: orgUnits?.[levelId],
-			admins: adminsByLevel?.[levelId] || []
-		}));
-
 	const normalizeObjectValues = (obj?: Record<string, string>) => Object.values(obj || {}).filter(Boolean);
 
 	const onSubmit = async (data: IJobTemplateFormValues): Promise<void> => {
+		const defaultLangData = data.translations?.[defaultLanguage] || {};
 		const payload = {
 			...data,
-			job_requirements: data?.translations?.[defaultLanguage]?.job_requirements || undefined,
-			job_description: data?.translations?.[defaultLanguage]?.job_description || undefined,
-			job_title: data?.translations?.[defaultLanguage]?.job_title || undefined,
+			job_requirements: defaultLangData?.job_requirements || undefined,
+			job_description: defaultLangData?.job_description || undefined,
+			job_title: defaultLangData?.job_title || undefined,
 			salary_scale_units: normalizeObjectValues(data.salary_scale_units),
 			org_structure_units: normalizeObjectValues(data.org_structure_units),
 			hiring_managers: mapAdminsByLevel(data.hiring_managers, data.org_structure_units),
@@ -68,7 +69,7 @@ export const useJobTemplatesForm = ({
 			...(templateData ? {_id: templateData._id} : {})
 		};
 		await onFormSubmit({formValue: payload, actionType: templateData ? 'update' : 'create'});
-		// redirectToPreviousRoute({defaultRoute: getRouteWithLocale({route: JOB_TEMPLATES_ROUTES.JOB_TEMPLATES})});
+		redirectToPreviousRoute({defaultRoute: getRouteWithLocale({route: JOB_TEMPLATES_ROUTES.JOB_TEMPLATES})});
 	};
 
 	return {

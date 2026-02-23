@@ -10,7 +10,12 @@ const JobTemplatesFormOrgStructureSection = (): ReactNode => {
 	const t = useTranslations('job_templates');
 	const locale = useLocale();
 	const orgStructuresSchema = getJobTemplateOrgStructureSchema({locale, t});
-	const {getValues, reset} = useFormContext();
+	const {setValue} = useFormContext();
+	const handleOrgStructureChange = () => {
+		['org_structure_units', 'hiring_managers', 'approvers', 'business_partners', 'recruiters'].forEach((field) =>
+			setValue(field, {})
+		);
+	};
 
 	return (
 		<Stack>
@@ -18,19 +23,7 @@ const JobTemplatesFormOrgStructureSection = (): ReactNode => {
 				{t('org_structure')}
 			</Title>
 			<SimpleGrid cols={{base: 1, md: 2, lg: 1, xl: 3}}>
-				<KbInputsRenderer
-					inputSchema={orgStructuresSchema}
-					onInputChange={() =>
-						reset({
-							...getValues(),
-							org_structure_units: {},
-							hiring_managers: {},
-							approvers: {},
-							business_partners: {},
-							recruiters: []
-						})
-					}
-				/>
+				<KbInputsRenderer inputSchema={orgStructuresSchema} onInputChange={handleOrgStructureChange} />
 			</SimpleGrid>
 			<JobTemplatesFormOrgStructureUnitsSection />
 		</Stack>

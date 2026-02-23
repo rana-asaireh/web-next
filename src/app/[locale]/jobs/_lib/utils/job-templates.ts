@@ -12,7 +12,10 @@ export const mapSelectedUnitToLevels = (
 ): Record<string, string> => {
 	const selectedUnitPerLevel = {} as Record<string, string>;
 	selectedUnits.forEach((unit, index) => {
-		selectedUnitPerLevel[levels[index]?._id] = unit;
+		const levelId = levels[index]?._id;
+		if (levelId) {
+			selectedUnitPerLevel[levelId] = unit;
+		}
 	});
 
 	return selectedUnitPerLevel;
@@ -45,9 +48,7 @@ export const mapSalaryScaleSelectedUnitIdsByLevel = (
 	const levelToUnitMap: Record<string, string> = {};
 	salaryScaleUnits.forEach((unit) => {
 		const levelId = unit.level._id;
-		const unitId = unit._id;
-
-		levelToUnitMap[levelId] = unitId;
+		levelToUnitMap[levelId] = unit._id;
 	});
 
 	return levelToUnitMap;
@@ -89,3 +90,14 @@ export const formatJobTemplateData = ({
 			} as IJobTemplateFormValues)
 		: ({} as IJobTemplateFormValues);
 };
+
+// formats to [{unit_id, admins[]}]
+// this format is required by the API to create/update job templates
+export const mapAdminsByLevel = (
+	adminsByLevel?: Record<string, string[]>,
+	orgUnits?: Record<string, string>
+): {unit_id?: string; admins: string[]}[] =>
+	Object.keys(adminsByLevel || {}).map((levelId) => ({
+		unit_id: orgUnits?.[levelId],
+		admins: adminsByLevel?.[levelId] || []
+	}));

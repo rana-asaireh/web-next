@@ -13,33 +13,21 @@ const JobTemplatesFormOrgStructureUnitsSection = (): ReactNode => {
 		url: `/org-structures/${selectedOrgStructure}`,
 		shouldHitApi: !!selectedOrgStructure
 	});
-	const {reset, getValues} = useFormContext();
-
+	const {setValue} = useFormContext();
 	const orgStructureLevels = data?.levels;
+	const handleLevelChange = ({level}: {level?: IDependentDropdownsItem}) => {
+		if (!level) return;
+		['org_structure_units', 'hiring_managers', 'approvers', 'business_partners'].forEach((field) =>
+			setValue(`${field}.${level._id}`, {})
+		);
+	};
 
 	return !selectedOrgStructure ? null : isLoading ? (
 		<JobTemplatesFormOrgStructureUnitsLoadingSection />
 	) : (
 		<SimpleGrid cols={{base: 1, md: 2, lg: 1, xl: 3}}>
 			<DependentDropdownsLevels
-				onLevelChange={({level}) => {
-					if (!level) return;
-					reset({
-						...getValues(),
-						hiring_managers: {
-							...getValues().hiring_managers,
-							[level._id]: []
-						},
-						business_partners: {
-							...getValues().business_partners,
-							[level._id]: []
-						},
-						approvers: {
-							...getValues().approvers,
-							[level._id]: []
-						}
-					});
-				}}
+				onLevelChange={handleLevelChange}
 				levelsGroupName="org_structure_units"
 				valueAttribute="_id"
 				dependentDropdownsData={orgStructureLevels as IDependentDropdownsItem[]}

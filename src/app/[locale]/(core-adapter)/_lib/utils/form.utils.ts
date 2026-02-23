@@ -1,3 +1,5 @@
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IKbOption} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 
 /**
@@ -35,4 +37,12 @@ export const hasNestedField = ({data, fieldPath}: {data: Record<string, FieldVal
 	}
 
 	return true;
+};
+
+export const getLanguagesAndSkillsLevelsOptions = ({t}: {t: ITranslateFunction}): IKbOption[] => {
+	return [
+		{id: 'beginner', value: 'beginner', label: t('beginner')},
+		{id: 'intermediate', value: 'intermediate', label: t('intermediate')},
+		{id: 'expert', value: 'expert', label: t('expert')}
+	];
 };

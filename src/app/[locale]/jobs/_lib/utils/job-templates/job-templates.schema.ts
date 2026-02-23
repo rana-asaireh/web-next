@@ -4,6 +4,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
+import {getLanguagesAndSkillsLevelsOptions} from '@core-adapter/_lib/utils/form.utils';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {FE_TO_API_ROLE_KEY_MAP} from '@jobs/_lib/constants/job-templates.constants';
 import {ICategory} from '@jobs/_lib/models/stages.interface';
@@ -11,15 +12,6 @@ import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {IUserData} from '@users/_lib/models/user-data.interface';
 import {FunctionComponent} from 'react';
-
-// Language levels options
-export const getJobTemplateLanguagesLevelsOptions = ({t}: {t: ITranslateFunction}): IKbOption[] => {
-	return [
-		{id: 'beginner', value: 'beginner', label: t('beginner')},
-		{id: 'intermediate', value: 'intermediate', label: t('intermediate')},
-		{id: 'expert', value: 'expert', label: t('expert')}
-	];
-};
 
 export const getJobTemplateBasicDetailsSchema = ({
 	t,
@@ -241,7 +233,7 @@ export const getJobTemplateLanguagesInputsSchema = ({
 				label: t('level'),
 				placeholder: t('select'),
 				options: () => {
-					return getJobTemplateLanguagesLevelsOptions({t});
+					return getLanguagesAndSkillsLevelsOptions({t});
 				},
 				validations: [{rule: VALIDATION_RULES.REQUIRED}]
 			}
@@ -249,22 +241,33 @@ export const getJobTemplateLanguagesInputsSchema = ({
 	};
 };
 
-export const getJobTemplateDescriptionSchema = ({activeTab}: {activeTab: string}): InputSchema => {
-	return {
-		name: `translations.${activeTab}.job_description`,
-		inputType: INPUT_TYPE.TEXT_EDITOR,
-		component: KbEditor as FunctionComponent<{schema: InputSchema}>,
-		excludedToolbarItems: [fontSizeControlItems]
-	};
-};
-
-export const getJobTemplateRequirementsSchema = ({activeTab}: {activeTab: string}): InputSchema => {
-	return {
-		name: `translations.${activeTab}.job_requirements`,
-		inputType: INPUT_TYPE.TEXT_EDITOR,
-		component: KbEditor as FunctionComponent<{schema: InputSchema}>,
-		excludedToolbarItems: [fontSizeControlItems]
-	};
+export const getJobTemplatesDescriptionAndRequirementsSchema = ({
+	t,
+	activeTab
+}: {
+	t: ITranslateFunction;
+	activeTab: string;
+}): {title: string; schema: InputSchema}[] => {
+	return [
+		{
+			title: t('job_description'),
+			schema: {
+				name: `translations.${activeTab}.job_description`,
+				inputType: INPUT_TYPE.TEXT_EDITOR,
+				component: KbEditor as FunctionComponent<{schema: InputSchema}>,
+				excludedToolbarItems: [fontSizeControlItems]
+			}
+		},
+		{
+			title: t('job_requirements'),
+			schema: {
+				name: `translations.${activeTab}.job_requirements`,
+				inputType: INPUT_TYPE.TEXT_EDITOR,
+				component: KbEditor as FunctionComponent<{schema: InputSchema}>,
+				excludedToolbarItems: [fontSizeControlItems]
+			}
+		}
+	];
 };
 
 export const getJobTemplateOrgStructureSchema = ({locale, t}: {locale: string; t: ITranslateFunction}): InputSchema => {

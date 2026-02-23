@@ -9,27 +9,13 @@ import {IUserData} from '@users/_lib/models/user-data.interface';
 export interface IJobTemplatesInterfaceList extends IElasticResponse {
 	docs: IJobTemplates[];
 }
-export interface IJobTemplates extends Omit<IKbListCardItem, 'translations'> {
+
+export interface IJobTemplateCommon {
 	title: string;
 	job_code: string;
-	job_title: string;
-	job_description?: string;
-	job_requirements?: string;
-	sector?: IBaseLookup;
-	functional_area?: IBaseLookup;
-	minimum_education?: IBaseLookup;
-	skills?: IBaseLookup[];
-	years_of_experience_from?: number;
-	years_of_experience_to?: number;
-	languages?: IJobTemplateLanguage[];
-	salary_scale_units?: {_id: string; level: {_id: string}}[];
+	years_of_experience_from?: number | null;
+	years_of_experience_to?: number | null;
 	org_structure?: string;
-	org_structure_units?: string[];
-	hiring_managers?: ILevelAdmins[];
-	approvers?: ILevelAdmins[];
-	business_partners?: ILevelAdmins[];
-	recruiters?: IUserData[];
-	deleted: boolean;
 	translations?: {
 		[key: string]: {
 			job_title?: string;
@@ -37,6 +23,24 @@ export interface IJobTemplates extends Omit<IKbListCardItem, 'translations'> {
 			job_requirements?: string;
 		};
 	};
+}
+
+export interface IJobTemplates extends Omit<IKbListCardItem, 'translations'>, IJobTemplateCommon {
+	job_title: string;
+	job_description?: string;
+	job_requirements?: string;
+	sector?: IBaseLookup;
+	functional_area?: IBaseLookup;
+	minimum_education?: IBaseLookup;
+	skills?: IBaseLookup[];
+	languages?: IJobTemplateLanguage[];
+	salary_scale_units?: {_id: string; level: {_id: string}}[];
+	org_structure_units?: string[];
+	hiring_managers?: ILevelAdmins[];
+	approvers?: ILevelAdmins[];
+	business_partners?: ILevelAdmins[];
+	recruiters?: IUserData[];
+	deleted: boolean;
 	created_by?: {
 		_id: string;
 		name: string;
@@ -45,31 +49,19 @@ export interface IJobTemplates extends Omit<IKbListCardItem, 'translations'> {
 }
 
 // Form values structure
-export interface IJobTemplateFormValues {
+export interface IJobTemplateFormValues extends IJobTemplateCommon {
 	_id?: string;
-	title: string;
-	job_code: string;
 	sector?: string;
 	functional_area?: string;
 	minimum_education?: string;
 	skills?: string[];
-	years_of_experience_from?: number | null;
-	years_of_experience_to?: number | null;
 	languages?: {language: string; level: string}[];
-	org_structure?: string;
-	org_structure_units?: Record<string, string>;
 	salary_scale_units?: Record<string, string>;
+	org_structure_units?: Record<string, string>;
 	hiring_managers?: Record<string, string[]>;
 	approvers?: Record<string, string[]>;
 	business_partners?: Record<string, string[]>;
 	recruiters?: string[];
-	translations?: {
-		[key: string]: {
-			job_title?: string;
-			job_description?: string;
-			job_requirements?: string;
-		};
-	};
 }
 
 export interface IJobTemplateLanguage {
@@ -77,13 +69,6 @@ export interface IJobTemplateLanguage {
 	level: string;
 	_id: string;
 	translations: ITranslations;
-}
-
-export interface IOrgStructureUnit {
-	_id: string;
-	name: string;
-	parent?: string;
-	translations?: ITranslations;
 }
 export interface ILevelAdmins {
 	unit_id: string;

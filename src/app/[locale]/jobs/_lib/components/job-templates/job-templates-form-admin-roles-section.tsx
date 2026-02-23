@@ -14,8 +14,9 @@ const JobTemplatesFormAdminRolesSection = (): ReactNode => {
 		url: `/org-structures/${selectedOrgStructure}`,
 		shouldHitApi: !!selectedOrgStructure
 	});
+	const shouldHideSection = !selectedOrgStructure || isLoading || !data.levels.length;
 
-	return !selectedOrgStructure || isLoading || !data.levels.length ? null : (
+	return shouldHideSection ? null : (
 		<>
 			{['hiring_managers', 'business_partners', 'approvers'].map((role) => {
 				if (role === 'business_partners' && !settings?.enable_business_partner) {

@@ -9,14 +9,14 @@ import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {useJobTemplatesForm} from '@jobs/_lib/hooks/job-templates/use-job-templates-form';
 import {IJobTemplatesFormProps} from '@jobs/_lib/models/job-templates/job-templates-interface';
 import JobTemplatesFormBasicSection from './job-templates-form-basic-section';
-import JobTemplatesFormDescriptionSection from './job-templates-form-description-section';
 import JobTemplatesFormLanguagesSection from './job-templates-form-languages-section';
-import CardWrapperWithTitle from '@jobs/_lib/components/card-wrapper-with-title/card-wrapper-with-title';
 import JobTemplatesFormOrgStructureSection from './job-templates-form-org-structure-section';
 import JobTemplatesFormAdminRolesSection from './job-templates-form-admin-roles-section';
 import JobTemplatesFormSalaryScaleSection from './job-templates-form-salary-scale-section';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import KbCardFormWrapperWithTitle from '@core-adapter/_lib/components/kb-card-form-wrapper-with-title/kb-card-form-wrapper-with-title';
+import JobTemplatesFormDescriptionAndRequirementsSection from './job-templates-form-description-and-requirements-section';
 
 const JobTemplatesForm = ({
 	jobTemplateData,
@@ -39,7 +39,7 @@ const JobTemplatesForm = ({
 		<FormProvider {...form}>
 			<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
 				<Stack gap="md">
-					<CardWrapperWithTitle title={t('job_information')}>
+					<KbCardFormWrapperWithTitle title={t('job_information')}>
 						{languageTabs.length > 1 && (
 							<KbTabs
 								tabsWrapperSchema={{bgType: 'light', fw: 'normal', p: 0}}
@@ -65,10 +65,10 @@ const JobTemplatesForm = ({
 								<JobTemplatesFormSalaryScaleSection salaryScaleLevels={salaryScaleLevels} />
 							</>
 						)}
-					</CardWrapperWithTitle>
+					</KbCardFormWrapperWithTitle>
 
 					{isDefaultLanguageTab && <JobTemplatesFormLanguagesSection />}
-					<JobTemplatesFormDescriptionSection activeTab={activeTab} />
+					<JobTemplatesFormDescriptionAndRequirementsSection activeTab={activeTab} />
 					<Flex justify="flex-end">
 						<KbFormButtonWrapper>
 							<KbButton
