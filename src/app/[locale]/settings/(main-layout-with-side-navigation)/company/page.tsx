@@ -53,7 +53,7 @@ const CompaniesListPage = (): ReactNode => {
 
 			<CompanyFormModal
 				opened={opened}
-				onClose={() => setIsModalOpened(false)}
+				onClose={() => setIsModalOpened()}
 				company={selectedCompany}
 				queryString={queryString}
 			/>
