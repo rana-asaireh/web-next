@@ -3,11 +3,10 @@
 import React, {ReactNode} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {Text, Stack, Box, Flex} from '@mantine/core';
-import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
+import {formatDate, getFieldTranslation, getUserFullAddress} from '@bloovo/web-core/utils';
 import CandidateTag from '@search/_lib/components/candidate-tag/candidate-tag';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IGraduateCandidate} from '@graduates/_lib/models/graduate-search-list.interface';
-import {formatLocation} from '@graduates/_lib/utils/graduate-search-list';
 
 const GraduateUserInfo = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode => {
 	const t = useTranslations('graduate_search');
@@ -31,11 +30,11 @@ const GraduateUserInfo = ({candidate}: {candidate?: IGraduateCandidate}): ReactN
 		locale,
 		translationKey: 'job_post'
 	});
-	const location = formatLocation({t, city, country});
+	const location = getUserFullAddress({t, city, country});
 
 	return (
-		<Stack gap={0}>
-			<Box mb="sm">
+		<Stack gap="sm">
+			<Box>
 				<Text size="sm" fw="bold" c={LAYOUT_COLORS.SUB_HEADING}>
 					{fullName}
 				</Text>
@@ -46,7 +45,7 @@ const GraduateUserInfo = ({candidate}: {candidate?: IGraduateCandidate}): ReactN
 					</Text>
 				</Text>
 			</Box>
-			<Box mb="sm">
+			<Box>
 				{[job_by_title, company, location].map((value, index) => (
 					<Text size="xs" c={LAYOUT_COLORS.HEADING} key={`${index}-${value}`}>
 						{value}

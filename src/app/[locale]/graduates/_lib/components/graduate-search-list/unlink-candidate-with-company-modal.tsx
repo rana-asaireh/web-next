@@ -1,8 +1,7 @@
-import {USER_TYPE} from '@users/_lib/models/user.enum';
-import {KbModal} from '@bloovo/web-core/ui';
 import {Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {useUnlinkCandidateWithCompany} from '@graduates/_lib/hooks/use-unlink-candidate-with-company';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {useCandidateCompanyAction} from '@graduates/_lib/hooks/use-candidate-company-action';
 
 const UnlinkCandidateWithCompany = ({
 	isModalOpen,
@@ -12,7 +11,7 @@ const UnlinkCandidateWithCompany = ({
 	handleModalClose: () => void;
 }): React.ReactNode => {
 	const t = useTranslations('graduate_search');
-	const {handleSubmit} = useUnlinkCandidateWithCompany({handleModalClose});
+	const {handleSubmit} = useCandidateCompanyAction({handleModalClose});
 
 	return (
 		<KbModal
@@ -25,8 +24,8 @@ const UnlinkCandidateWithCompany = ({
 			}}
 			opened={isModalOpen}
 			setOpened={handleModalClose}
-			onSubmitClick={handleSubmit}
-			allowedUserTypes={[USER_TYPE.ADMIN]}
+			onCloseModal={handleModalClose}
+			onSubmitClick={() => handleSubmit({type: 'unlink'})}
 		>
 			<Text>{t('are_you_sure_want_to_unlink')}</Text>
 		</KbModal>
