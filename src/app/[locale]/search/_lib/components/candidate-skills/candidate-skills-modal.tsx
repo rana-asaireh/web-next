@@ -31,7 +31,7 @@ const CandidateSkillsModal = ({
 				closeIcon: true
 			}}
 		>
-			<Stack>
+			<Stack gap="sm">
 				{skills?.map(({level, skill}) => {
 					const label = getFieldTranslation({
 						field: skill as ITranslatedEntity,
