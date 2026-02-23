@@ -4,7 +4,6 @@ import {
 	IconBuilding,
 	IconCashEdit,
 	IconDashboard,
-	IconLayoutList,
 	IconFilePencil,
 	IconFolder,
 	IconHexagonMinus2,
@@ -16,7 +15,9 @@ import {
 	IconSettings2,
 	IconTool,
 	IconUser,
-	IconWorld
+	IconWorld,
+	IconLayoutRows,
+	IconMail
 } from '@tabler/icons-react';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -44,7 +45,8 @@ import {
 	JOB_VACANCY_REQUISITION_ROUTES,
 	OFFER_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
-	ORG_STRUCTURE_SETTINGS_ROUTES
+	ORG_STRUCTURE_SETTINGS_ROUTES,
+	QUESTION_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {
 	SYSTEM_ADMIN_ROUTES,
@@ -101,7 +103,7 @@ export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavIt
 		},
 		{
 			label: t('screen_visibility'),
-			icon: IconLayoutList,
+			icon: IconLayoutRows,
 			route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewScreenVisibilityTab(),
 			routesToActivate: []
@@ -150,6 +152,13 @@ export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavIt
 			icon: IconWorld,
 			route: SYSTEM_ADMIN_ROUTES.LANGUAGES,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewLanguagesTab(),
+			routesToActivate: []
+		},
+		{
+			label: t('email_log'),
+			icon: IconMail,
+			route: SYSTEM_ADMIN_ROUTES.EMAIL_LOG,
+			...SYSTEM_ADMIN_PERMISSIONS.canViewEmailLogTab(),
 			routesToActivate: []
 		},
 		{
@@ -372,7 +381,10 @@ export const mainSideNavLinkAdminUser = ({
 				USERS_SETTINGS_ROUTES.USERS_LIST,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
-				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST,
+				QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER,
+				QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
 			],
 			isVisible: ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
 				websiteSettings,

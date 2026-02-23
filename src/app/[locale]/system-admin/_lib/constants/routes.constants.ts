@@ -7,7 +7,8 @@ export const SYSTEM_ADMIN_ROUTES = {
 	LOGIN_PROVIDERS: '/system-admin/login-providers',
 	FORM_BUILDER: '/system-admin/form-builder/fields-builder',
 	LANGUAGES: '/system-admin/languages',
-	SCREEN_VISIBILITY: '/system-admin/screen-visibility'
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	EMAIL_LOG: '/system-admin/email-log'
 };
 
 export const SYSTEM_USER_CUSTOMIZATION_ROUTES = {
