@@ -1,13 +1,7 @@
 import {ActionType} from '@core-adapter/_lib/model/form.type';
-import {IElasticResponse, IKbListCardItem, InputSchema, ITranslations} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {UseFormReturn, FieldValues} from 'react-hook-form';
-
-export interface ILookupObject {
-	_id: string;
-	job_post: string;
-	job_seeker: string;
-	translations: ITranslations;
-}
+import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 
 export interface ICompanyContact {
 	contact_person_name: string;
@@ -20,9 +14,9 @@ export interface ICompany extends IKbListCardItem, ICompanyContact {
 	_id: string;
 	company_name: string;
 	cr_number: string;
-	country: ILookupObject;
-	city: ILookupObject;
-	sector: ILookupObject;
+	country: IBaseLookup;
+	city: IBaseLookup;
+	sector: IBaseLookup;
 	deleted: boolean;
 }
 
@@ -40,7 +34,6 @@ export interface ICompanyFormData extends ICompanyContact {
 
 export interface IUseCompanyListActionsReturn {
 	onSubmit: (params: {formValue: FieldValues; actionType: ActionType}) => Promise<void>;
-	isSubmitting: boolean;
 }
 
 export interface IUseCompanyListReturn {
@@ -52,7 +45,7 @@ export interface IUseCompanyListReturn {
 	handleAdd: () => void;
 	handleEdit: (company: ICompany) => void;
 	handleClickDeleteOrRestore: (params: {actionType: string; company: ICompany}) => Promise<void>;
-	setIsModalOpened: (opened: boolean) => void;
+	setIsModalOpened: () => void;
 }
 
 export interface IUseCompanyFormModalProps {

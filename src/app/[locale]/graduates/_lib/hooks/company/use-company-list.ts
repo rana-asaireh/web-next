@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {useDisclosure} from '@mantine/hooks';
 import {useSearchParams} from 'next/navigation';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {ICompany, ICompanyListResponse, IUseCompanyListReturn} from '@graduates/_lib/models/company.interface';
@@ -18,18 +19,18 @@ const useCompanyList = (): IUseCompanyListReturn => {
 		url: COMPANY_APIS.LIST({queryString})
 	});
 	({queryString});
-	const [opened, setOpened] = useState(false);
+	const [opened, {open, close}] = useDisclosure(false);
 	const [selectedCompany, setSelectedCompany] = useState<ICompany | undefined>();
 	const {onSubmit: submitAction} = useCompanyListActions({queryString});
 
 	const handleAdd = () => {
 		setSelectedCompany(undefined);
-		setOpened(true);
+		open();
 	};
 
 	const handleEdit = (company: ICompany) => {
 		setSelectedCompany(company);
-		setOpened(true);
+		open();
 	};
 
 	const handleClickDeleteOrRestore = async ({actionType, company}: {actionType: string; company: ICompany}) => {
@@ -48,7 +49,7 @@ const useCompanyList = (): IUseCompanyListReturn => {
 		handleAdd,
 		handleEdit,
 		handleClickDeleteOrRestore,
-		setIsModalOpened: setOpened
+		setIsModalOpened: close
 	};
 };
 

@@ -1,4 +1,3 @@
-import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
@@ -25,7 +24,6 @@ export const useCompanyListActions = ({
 	closeModal?: () => void;
 }): IUseCompanyListActionsReturn => {
 	const t = useTranslations('company');
-	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {setErrors} = useError();
 
 	const companyActions = () => {
@@ -56,7 +54,6 @@ export const useCompanyListActions = ({
 	};
 
 	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => {
-		setIsSubmitting(true);
 		try {
 			const actions = companyActions();
 
@@ -73,8 +70,6 @@ export const useCompanyListActions = ({
 			closeModal?.();
 		} catch (error) {
 			setErrors(error as Errors);
-		} finally {
-			setIsSubmitting(false);
 		}
 	};
 
@@ -90,8 +85,7 @@ export const useCompanyListActions = ({
 	};
 
 	return {
-		onSubmit,
-		isSubmitting
+		onSubmit
 	};
 };
 

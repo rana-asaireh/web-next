@@ -11,6 +11,7 @@ import {
 import {getCompanyFormSchema} from '@graduates/_lib/utils/company-schema';
 import {useEffect} from 'react';
 import {omitEmptyStrings} from '@core-adapter/_lib/utils/form.utils';
+import {removeEmptyFields} from '@bloovo/web-core/utils';
 
 /**
  * Hook for managing company form modal logic
@@ -57,7 +58,7 @@ export const useCompanyFormModal = ({
 		onClose();
 	};
 
-	const {onSubmit: submitAction, isSubmitting} = useCompanyListActions({
+	const {onSubmit: submitAction} = useCompanyListActions({
 		queryString,
 		closeModal: handleClose
 	});
@@ -65,6 +66,7 @@ export const useCompanyFormModal = ({
 	const onSubmit = async (formData: ICompanyFormData): Promise<void> => {
 		const actionType = isEditMode ? 'update' : 'create';
 		const rawPayload = isEditMode ? {...formData, _id: company?._id} : formData;
+		removeEmptyFields({data: rawPayload});
 		const payload = omitEmptyStrings({data: rawPayload});
 
 		await submitAction({
@@ -78,7 +80,7 @@ export const useCompanyFormModal = ({
 	return {
 		form,
 		inputSchema,
-		isSubmitting,
+		isSubmitting: form.formState.isSubmitting,
 		modalTitle,
 		onSubmit,
 		handleClose

@@ -53,6 +53,7 @@ import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 import {COMPANIES_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {COMPANIES_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -126,7 +127,7 @@ export const getSettingsSideMenuLinks = ({
 				route: COMPANIES_ROUTES.COMPANY_LIST
 			}),
 			routesToActivate: [COMPANIES_ROUTES.COMPANY_LIST],
-			isVisible: true
+			...COMPANIES_PERMISSIONS.canViewCompaniesList({user})
 		},
 		{
 			label: t('access_requests'),
