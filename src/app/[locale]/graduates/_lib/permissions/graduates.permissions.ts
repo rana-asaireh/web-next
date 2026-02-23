@@ -9,7 +9,7 @@ export const COMPANIES_PERMISSIONS = {
 
 		return {
 			isVisible: hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
+				requiredPermissions: [USER_PERMISSIONS.CLIENTS_LIST],
 				userPermissions
 			}),
 			requiredPermissions: [USER_PERMISSIONS.CLIENTS_LIST]

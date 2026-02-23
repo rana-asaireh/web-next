@@ -1,7 +1,8 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {Card, Divider, Flex, SimpleGrid, Stack, Text, Title} from '@mantine/core';
+import {Card, Divider, Flex, SimpleGrid, Stack, Title} from '@mantine/core';
+import InfoItem from '@graduates/_lib/components/company/info-item';
 import {ICompanyItemProps} from '@graduates/_lib/models/company.interface';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useLocale, useTranslations} from 'next-intl';
@@ -47,52 +48,41 @@ const CompanyItem = ({company, onEdit, onClickDeleteOrRestore}: ICompanyItemProp
 					/>
 				</Flex>
 				<Divider />
-				<SimpleGrid cols={1} spacing="sm" px="md">
-					<Stack gap="0">
-						<Title order={6} fz="md" fw={500} c={LAYOUT_COLORS.BLACK}>
-							{t('cr_number')}
-						</Title>
-						<Text c="gray.7">{cr_number ?? t('not_found')}</Text>
-					</Stack>
-					<Stack gap="0">
-						<Title order={6} fz="md" fw={500} c={LAYOUT_COLORS.BLACK}>
-							{t('country')}
-						</Title>
-						<Text c="gray.7">
-							{!!country
+				<Stack gap="sm" px="md">
+					<InfoItem label={t('cr_number')} value={cr_number ?? t('not_found')} />
+					<InfoItem
+						label={t('country')}
+						value={
+							!!country
 								? getFieldTranslation({field: country, locale, translationKey: 'job_post'})
-								: t('not_found')}
-						</Text>
-					</Stack>
-					<Stack gap="0">
-						<Title order={6} fz="md" fw={500} c={LAYOUT_COLORS.BLACK}>
-							{t('city')}
-						</Title>
-						<Text c="gray.7">
-							{!!city
+								: t('not_found')
+						}
+					/>
+					<InfoItem
+						label={t('city')}
+						value={
+							!!city
 								? getFieldTranslation({field: city, locale, translationKey: 'job_post'})
-								: t('not_found')}
-						</Text>
-					</Stack>
-					<Stack gap="0">
-						<Title order={6} fz="md" fw={500} c={LAYOUT_COLORS.BLACK}>
-							{t('sector')}
-						</Title>
-						<Text c="gray.7">
-							{!!sector
+								: t('not_found')
+						}
+					/>
+					<InfoItem
+						label={t('sector')}
+						value={
+							!!sector
 								? getFieldTranslation({field: sector, locale, translationKey: 'job_post'})
-								: t('not_found')}
-						</Text>
-					</Stack>
-				</SimpleGrid>
+								: t('not_found')
+						}
+					/>
+				</Stack>
 				<Stack px="md">
 					<Title order={6} c={LAYOUT_COLORS.BLACK}>
 						{t('contact_person_details')}
 					</Title>
 					<Divider />
 					<SimpleGrid cols={{base: 1, sm: 2, lg: 4}}>
-						{contactFields.map(({label, value}, index) => (
-							<KbPillInfoItem key={index} label={label} value={value} />
+						{contactFields.map(({label, value}) => (
+							<KbPillInfoItem key={label} label={label} value={value} />
 						))}
 					</SimpleGrid>
 				</Stack>
