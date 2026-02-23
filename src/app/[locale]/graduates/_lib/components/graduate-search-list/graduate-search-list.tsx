@@ -6,6 +6,7 @@ import GraduateCard from '@graduates/_lib/components/graduate-search-list/gradua
 import GraduateSearchListLoading from '@graduates/_lib/components/graduate-search-list/graduate-search-list-loading';
 import useGraduateSearchList from '@graduates/_lib/hooks/use-graduate-search-list';
 import {GRADUATE_SEARCH_API_LINKS} from '@graduates/_lib/constants/apis';
+import {SimpleGrid} from '@mantine/core';
 
 const GraduateSearchList = (): ReactNode => {
 	const {graduateSearchListData, errorGraduateSearchList, isGraduateSearchListLoading} = useGraduateSearchList();
@@ -23,9 +24,11 @@ const GraduateSearchList = (): ReactNode => {
 				keysToRevalidate: [GRADUATE_SEARCH_API_LINKS.GRADUATE_SEARCH_LIST]
 			}}
 		>
-			{graduateSearchListDocs?.map((candidateData) => (
-				<GraduateCard key={candidateData._id} candidate={candidateData} />
-			))}
+			<SimpleGrid>
+				{graduateSearchListDocs?.map((candidateData) => (
+					<GraduateCard key={candidateData._id} candidate={candidateData} />
+				))}
+			</SimpleGrid>
 		</KbPrimaryListLayout>
 	);
 };

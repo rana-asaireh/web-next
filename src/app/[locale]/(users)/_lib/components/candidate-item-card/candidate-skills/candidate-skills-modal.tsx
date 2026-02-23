@@ -17,7 +17,7 @@ const CandidateSkillsModal = ({
 	opened: boolean;
 	onClose: () => void;
 }): ReactNode => {
-	const t = useTranslations('search');
+	const t = useTranslations('candidate_item');
 	const locale = useLocale();
 
 	return (
@@ -31,7 +31,7 @@ const CandidateSkillsModal = ({
 				closeIcon: true
 			}}
 		>
-			<Stack gap="sm">
+			<Stack>
 				{skills?.map(({level, skill}) => {
 					const label = getFieldTranslation({
 						field: skill as ITranslatedEntity,

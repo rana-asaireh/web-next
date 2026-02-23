@@ -9,13 +9,21 @@
 	"navbar": {
 		"acting_on_behalf_of": "Acting on Behalf of {fullName}"
 	},
-	"user_tag": {
+	"candidate_item": {
 		"internal": "Internal",
 		"external": "External",
 		"referred_by": "Referred by {name}",
 		"candidate_referred_by": "Referred by - {name}",
 		"registration_form": "Registration Form",
-		"incomplete_profile": "Incomplete Profile"
+		"incomplete_profile": "Incomplete Profile",
+		"skills": "Skills",
+		"more_skills": "More Skills",
+		"no_skills_available": "No Skills Available",
+		"reference_id": "Reference ID",
+		"comma": ",",
+		"last_seen": "Last Seen",
+		"highest_education": "Highest Education",
+		"nationality": "Nationality"
 	},
 	"users_list":{
 		"all": "All",
