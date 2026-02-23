@@ -372,8 +372,8 @@ export const getSettingsSideMenuLinks = ({
 			label: t('evaluation_forms_new'),
 			routesToActivate: [
 				EVALUATION_FORM_ROUTES.LIST,
-				ADMIN_SETTINGS_ROUTES.EVALUATION_FORM,
-				`${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/*`
+				EVALUATION_FORM_ROUTES.CREATE,
+				EVALUATION_FORM_ROUTES.UPDATE
 			],
 			...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage(),
 			subItems: [
@@ -382,7 +382,11 @@ export const getSettingsSideMenuLinks = ({
 					route: getRouteWithLocale({
 						route: EVALUATION_FORM_ROUTES.LIST
 					}),
-					routesToActivate: [EVALUATION_FORM_ROUTES.LIST],
+					routesToActivate: [
+						EVALUATION_FORM_ROUTES.LIST,
+						EVALUATION_FORM_ROUTES.CREATE,
+						EVALUATION_FORM_ROUTES.UPDATE
+					],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage()
 				},
 				{
