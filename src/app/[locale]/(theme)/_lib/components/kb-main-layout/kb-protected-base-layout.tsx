@@ -77,13 +77,15 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 						<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
 					</Container>
 				</AppShell.Header>
-				<AppShell.Navbar w="84" zIndex={1}>
-					<KbMainSideNavigationLinks
-						isNavbarOpened={isNavbarOpened}
-						navList={sideNavList}
-						subItems={subItems}
-					/>
-				</AppShell.Navbar>
+				{!!subItems?.length && (
+					<AppShell.Navbar w="84" zIndex={1}>
+						<KbMainSideNavigationLinks
+							isNavbarOpened={isNavbarOpened}
+							navList={sideNavList}
+							subItems={subItems}
+						/>
+					</AppShell.Navbar>
+				)}
 				<AppShell.Main bg="body">
 					<Container fluid m="0" p="md">
 						{children}
