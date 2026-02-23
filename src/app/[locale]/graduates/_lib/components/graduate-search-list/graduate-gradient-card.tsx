@@ -23,7 +23,7 @@ const GraduateGradientCard = ({label, value}: {label?: string; value?: string}):
 				</Text>
 
 				<Text size="sm" fw="bold" c={LAYOUT_COLORS.HEADING}>
-					{value ? value : '-'}
+					{value || '-'}
 				</Text>
 			</Flex>
 		</KbGradientCard>
