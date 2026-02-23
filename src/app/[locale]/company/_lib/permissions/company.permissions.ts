@@ -9,25 +9,25 @@ export const COMPANIES_PERMISSIONS = {
 
 		return {
 			isVisible: hasPermissions({
-				requiredPermissions: [USER_PERMISSIONS.CLIENTS_LIST],
+				requiredPermissions: [USER_PERMISSIONS.COMPANIES_LIST],
 				userPermissions
 			}),
-			requiredPermissions: [USER_PERMISSIONS.CLIENTS_LIST]
+			requiredPermissions: [USER_PERMISSIONS.COMPANIES_LIST]
 		};
 	},
 	canCreateCompany: (): IKbProtectedItem => {
 		return {
-			requiredPermissions: [USER_PERMISSIONS.CLIENTS_CREATE]
+			requiredPermissions: [USER_PERMISSIONS.COMPANIES_CREATE]
 		};
 	},
 	canUpdateCompany: (): IKbProtectedItem => {
 		return {
-			requiredPermissions: [USER_PERMISSIONS.CLIENTS_UPDATE]
+			requiredPermissions: [USER_PERMISSIONS.COMPANIES_UPDATE]
 		};
 	},
 	canDeleteCompany: (): IKbProtectedItem => {
 		return {
-			requiredPermissions: [USER_PERMISSIONS.CLIENTS_DELETE]
+			requiredPermissions: [USER_PERMISSIONS.COMPANIES_DELETE]
 		};
 	}
 };

@@ -2,10 +2,10 @@ import {useState} from 'react';
 import {useDisclosure} from '@mantine/hooks';
 import {useSearchParams} from 'next/navigation';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
-import {ICompany, ICompanyListResponse, IUseCompanyListReturn} from '@graduates/_lib/models/company.interface';
+import {ICompany, ICompanyListResponse, IUseCompanyListReturn} from '@company/_lib/models/company.interface';
 import {useCompanyListActions} from './use-company-list-actions';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {COMPANY_APIS} from '@graduates/_lib/constants/apis';
+import {COMPANY_APIS} from '@company/_lib/constants/apis';
 
 /**
  * Hook to manage the company list page state and logic.

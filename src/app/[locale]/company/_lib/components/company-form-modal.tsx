@@ -5,13 +5,13 @@ import {FormProvider} from 'react-hook-form';
 import {Grid} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useCompanyFormModal} from '@graduates/_lib/hooks/company/use-company-form-modal';
-import {ICompanyFormModalProps} from '@graduates/_lib/models/company.interface';
+import {useCompanyFormModal} from '@company/_lib/hooks/use-company-form-modal';
+import {ICompanyFormModalProps} from '@company/_lib/models/company.interface';
 import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 
 const CompanyFormModal = ({opened, onClose, company, queryString}: ICompanyFormModalProps): React.ReactNode => {
-	const t = useTranslations('company');
+	const t = useTranslations('companies');
 	const {form, inputSchema, isSubmitting, modalTitle, onSubmit, handleClose} = useCompanyFormModal({
 		company,
 		queryString,

@@ -1,17 +1,16 @@
 import {useLocale, useTranslations} from 'next-intl';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useCompanyListActions} from './use-company-list-actions';
 import {
 	ICompany,
 	ICompanyFormData,
 	IUseCompanyFormModalProps,
 	IUseCompanyFormModalReturn
-} from '@graduates/_lib/models/company.interface';
-import {getCompanyFormSchema} from '@graduates/_lib/utils/company-schema';
+} from '@company/_lib/models/company.interface';
+import {getCompanyFormSchema} from '@company/_lib/utils/company-schema';
 import {useEffect} from 'react';
-import {omitEmptyStrings} from '@core-adapter/_lib/utils/form.utils';
 import {removeEmptyFields} from '@bloovo/web-core/utils';
+import useCompanyListActions from './use-company-list-actions';
 
 /**
  * Hook for managing company form modal logic
@@ -27,7 +26,7 @@ export const useCompanyFormModal = ({
 	queryString,
 	onClose
 }: IUseCompanyFormModalProps): IUseCompanyFormModalReturn => {
-	const t = useTranslations('company');
+	const t = useTranslations('companies');
 	const locale = useLocale();
 	const isEditMode = !!company?._id;
 	const inputSchema = getCompanyFormSchema({t, locale: locale as LANGUAGES_ABBREVIATION});
@@ -66,11 +65,10 @@ export const useCompanyFormModal = ({
 	const onSubmit = async (formData: ICompanyFormData): Promise<void> => {
 		const actionType = isEditMode ? 'update' : 'create';
 		const rawPayload = isEditMode ? {...formData, _id: company?._id} : formData;
-		removeEmptyFields({data: rawPayload});
-		const payload = omitEmptyStrings({data: rawPayload});
+		removeEmptyFields({data: rawPayload, withEmptyStringRemoving: true});
 
 		await submitAction({
-			formValue: payload,
+			formValue: rawPayload,
 			actionType
 		});
 	};

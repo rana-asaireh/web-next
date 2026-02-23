@@ -2,10 +2,10 @@ import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
-import {COMPANY_APIS} from '@graduates/_lib/constants/apis';
+import {COMPANY_APIS} from '@company/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
-import {IUseCompanyListActionsReturn, ICompany} from '@graduates/_lib/models/company.interface';
+import {IUseCompanyListActionsReturn, ICompany} from '@company/_lib/models/company.interface';
 import {useError} from '@bloovo/web-core/hooks';
 
 /**
@@ -23,7 +23,7 @@ export const useCompanyListActions = ({
 	queryString?: string;
 	closeModal?: () => void;
 }): IUseCompanyListActionsReturn => {
-	const t = useTranslations('company');
+	const t = useTranslations('companies');
 	const {setErrors} = useError();
 
 	const companyActions = () => {
