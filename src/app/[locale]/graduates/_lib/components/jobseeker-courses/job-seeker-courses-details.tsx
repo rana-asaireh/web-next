@@ -46,6 +46,7 @@ const JobSeekerCoursesDetails = (): ReactNode => {
 				</Stack>
 			</KbListPrimaryCard>
 			<SimpleGrid cols={3}>
+				{/* TODO: use khalid component pillinfo */}
 				{Object.keys(info).map((key) => {
 					const item = info[key as keyof typeof info];
 					const Icon = item.icon;
