@@ -54,10 +54,6 @@ export interface IUseAuditLogModalChanges {
 	setOpened: (opened: boolean) => void;
 }
 
-export interface IUseAuditLogTableProps {
-	data?: IAuditLog[];
-}
-
 export interface IUseAuditLogsWithPagination extends IUseKbFetchResponse<IAuditLog[]> {
 	handleNextPage: () => void;
 	handlePrevPage: () => void;

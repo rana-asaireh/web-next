@@ -37,7 +37,6 @@ import {isAllowedToAccessUpdateQuestionBuilder} from '@settings/(main-layout-wit
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/create/_guard/guard';
 import {isAllowedToAccessBannedCandidates} from '@settings/(main-layout-with-side-navigation)/banned-candidates/_guards/guard';
 import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
-import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
 import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-side-navigation)/access-requests/_guards/gaurd';
 import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/audit-log/_guards/guard';
@@ -78,7 +77,6 @@ import {isAllowedToAccessJobTemplatesUpdate} from '@settings/(main-layout-with-s
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
-	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) => isAllowedToAccessPasswordAndSecurity({user}),
 	[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessAdminAccessRequests({user, websiteSettings}),
 	[SETTINGS_ROUTES.AUDIT_LOG_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminAuditLogListPage({user}),

@@ -60,7 +60,7 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 			}
 		};
 	};
-	// will handle actionType as ActionType when implement create and update actions
+	// will handle actionType as ActionsType when implement create and update actions
 	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => {
 		setIsSubmittingJobTemplates(async () => {
 			try {
