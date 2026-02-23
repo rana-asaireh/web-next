@@ -2,8 +2,9 @@ import {IElasticResponse} from '@bloovo/web-core/ui';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
-import {IUserFullData, IUserData} from '@users/_lib/models/user-data.interface';
+import {IUserData} from '@users/_lib/models/user-data.interface';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
+import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 
 //Login Activity Interfaces
 export interface ISession {
@@ -19,9 +20,8 @@ export interface ILoginActivityResponse extends IElasticResponse {
 	docs: ISession[];
 }
 
-export interface ILoginActivityItemProps {
+export interface ILoginActivityItemProps extends IUseLogoutParams {
 	session: ISession;
-	onLogout: () => void;
 }
 
 export interface ILoginActivityLogoutModalProps {
@@ -33,13 +33,38 @@ export interface ILoginActivityLogoutModalProps {
 	loading: boolean;
 }
 
+//Logout Hooks
+export interface IUseLogoutParams {
+	revalidateUrl: string;
+}
+
+//Logout Hooks Return
+export interface IUseLogoutReturn {
+	loading: boolean;
+	error: Errors | null;
+	openModal: () => void;
+	closeModal: () => void;
+	handleLogout: (sessionId?: string) => Promise<void>;
+	isOpenLogoutModal: boolean;
+}
+
+//Integration Settings Hook
+export interface IUseIntegrationSettingsReturn {
+	loading: boolean;
+	redirectToMicrosoftLogin: () => void;
+	revokeMicrosoftAuth: () => Promise<void>;
+}
+
 //MFA verification modal
+export interface IMfaVerificationFormValues {
+	code: string;
+}
+
 export interface IMfaVerificationModalProps {
 	opened: boolean;
 	close: () => void;
 	qrCode?: string;
 	onVerify: ({code}: {code: string}) => Promise<void>;
-	isDisable?: boolean;
 }
 
 //password verification modal
@@ -53,39 +78,36 @@ export interface IPasswordVerificationModalProps {
 }
 
 //MFA verification modal hook
+export interface IUseMfaVerificationModalParams {
+	t: ITranslateFunction;
+	userFullData: {_id: string; multi_factor_authentication_enabled?: boolean} | null | undefined;
+}
+
 export interface IUseMfaVerificationModalReturn {
+	handleEnable: () => Promise<void>;
+	handleDisable: () => void;
+	loading: boolean;
+	error: Errors | null;
+	isMfaEnabled: boolean;
 	opened: boolean;
-	open: () => void;
-	close: () => void;
 	qrCode: string | undefined;
-	setQrCode: (qrCode: string | undefined) => void;
-	isDisable: boolean;
-	setIsDisable: (isDisable: boolean) => void;
+	handleClose: () => void;
+	handleVerify: ({code}: {code: string}) => Promise<void>;
 }
 
 //change-password
 export interface IChangePasswordFormPayload {
-	currentPassword: string;
-	newPassword: string;
-	confirmPassword: string;
+	old_password: string;
+	password: string;
+	confirmation_password: string;
 }
 
 //change-profile-picture
-export interface IUserStorageData {
-	user?: IUserFullData;
-	token: string;
-	refresh_token: string;
-}
-
 export interface IUseChangeProfilePictureReturn {
-	loading: boolean;
-	loadingRemove: boolean;
 	error: Errors | null;
-	changeProfilePictureSchema: InputSchema[];
 	methods: UseFormReturn<FieldValues>;
-	handleUpdateProfilePicture: ({fileKey}: {fileKey: string}) => Promise<void>;
-	handleRemoveProfilePicture: () => Promise<void>;
-	handleFileDeleted: (_data: {fileId: string}) => Promise<void>;
+	handleFileUploadEnd: ({key}: {key: string}) => void;
+	handleFileDeleted: ({fileId}: {fileId: string}) => void;
 }
 
 //update-employer-profile
@@ -141,27 +163,27 @@ export interface IEmployerProfileSection {
 
 export interface IUpdateEmployerProfileFormValues {
 	company_name: string;
-	company_country: string | null;
-	company_city: string | null;
-	company_sector: string | null;
+	company_country: string | {_id: string} | null;
+	company_city: string | {_id: string} | null;
+	company_sector: string | {_id: string} | null;
 	establishment_date: Date | null;
-	company_type: string | null;
-	company_classification: string | null;
-	company_size: string | null;
+	company_type: string | {_id: string} | null;
+	company_classification: string | {_id: string} | null;
+	company_size: string | {_id: string} | null;
 	cr_number: string;
-	website_url: string;
-	mother_company_country: string | null;
-	mother_company_city: string | null;
+	website_url?: string;
+	mother_company_country?: string | {_id: string} | null;
+	mother_company_city?: string | {_id: string} | null;
 	first_name: string;
 	last_name: string;
 	phone_number: string;
 	address_line_1: string;
-	address_line_2: string;
-	p_o_box: string;
+	address_line_2?: string;
+	p_o_box?: string;
 	company_email: string;
 	email: string;
-	profile_picture: string;
-	cover_picture: string;
+	profile_picture?: string;
+	cover_picture?: string;
 }
 
 export interface IUpdateEmployerProfilePayload {
@@ -198,42 +220,22 @@ export interface IEnableMultiFactorAuthenticationResponse {
 	qr_code?: string;
 }
 
-//change security settings hook
-export interface IUseChangeSecuritySettingsParams {
-	t: ITranslateFunction;
-}
-
-export interface IUseChangeSecuritySettingsReturn {
-	loading: boolean;
-	error: Errors | null;
-	enableMultiFactorAuthentication: () => Promise<IEnableMultiFactorAuthenticationResponse | undefined>;
-	disableMultiFactorAuthentication: ({code}: {code: string}) => Promise<void>;
-	verifyMultiFactorAuthentication: ({code, token}: {code: string; token: string}) => Promise<void>;
-}
-
-export interface IUseChangeSecuritySettingsHandlersReturn {
-	loading: boolean;
-	error: Errors | null;
-	isMfaEnabled: boolean;
-	handleEnable: () => Promise<void>;
-	handleDisable: () => void;
-	handleVerify: ({code}: {code: string}) => Promise<void>;
-	mfaModalOpened: boolean;
-	closeMfaModal: () => void;
-	qrCode: string | undefined;
-	isDisableAction: boolean;
-}
-
 //Account Settings Tabs
-export interface IAccountSettingsTab {
+export interface IAccountSettingsTab extends INavItem {
 	value: string;
-	label: string;
-	showCondition: boolean;
-	path: string;
 }
 
-export interface IFormMethods {
-	formState: {
-		isSubmitting: boolean;
-	};
+//Withdraw Consent Section
+export interface IWithdrawConsentFormValues {
+	withdrawConsent: boolean;
+}
+
+export interface IUseWithdrawConsentSectionReturn {
+	methods: UseFormReturn<IWithdrawConsentFormValues>;
+	withdrawConsentSchema: InputSchema[];
+	withdrawConsentModalOpened: boolean;
+	handleInputChange: ({inputName}: {inputName: string}) => void;
+	handleCloseModal: () => void;
+	handleWithdrawConsentSubmit: (password: string) => Promise<void>;
+	isConsentWithdrawn: boolean | undefined;
 }

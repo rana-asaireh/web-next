@@ -11,7 +11,7 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
 import {broadcast} from '@core-adapter/_lib/utils/broadcast';
-import {getFirstVisibleAccountSettingsPath} from '@users/_lib/utils/account-settings/get-account-settings-tab';
+import {ACCOUNT_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 
 /**
  * Filters out the current acting user from the list of delegation users.
@@ -75,11 +75,6 @@ export const getMainHeaderUserMenuItems = ({
 	router,
 	websiteSettings
 }: IGetUserMenuItems): IUserMenuItem[] => {
-	const firstVisibleAccountSettingsPath = getFirstVisibleAccountSettingsPath(
-		tUserSettings,
-		userFullData,
-		websiteSettings
-	);
 	const {
 		type: userType,
 		delegated_users: delegationUsersList,
@@ -188,7 +183,13 @@ export const getMainHeaderUserMenuItems = ({
 						label: t('settings'),
 						icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick() {
-							router.push(firstVisibleAccountSettingsPath);
+							router.push(
+								ACCOUNT_SETTINGS_ROUTES.SETTINGS({
+									t: tUserSettings,
+									user: userFullData,
+									websiteSettings
+								})
+							);
 						}
 					}
 				]

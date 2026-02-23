@@ -1,5 +1,4 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {isAllowedToAccessEmployerProfileShowProfile} from '@users/jobseeker/profile/[jobseekerId]/_guards/guard';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessChangePassword} from '@users/account-settings/change-password/_guards/guard';
 import {isAllowedToAccessSecuritySettings} from '@users/account-settings/change-security-settings/_guards/guard';
@@ -12,7 +11,6 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {ACCOUNT_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 
 export const USERS_GUARD: IGuards = {
-	'/jobseeker/profile/[jobseekerId]': (user: IUserFullData) => isAllowedToAccessEmployerProfileShowProfile({user}),
 	[ACCOUNT_SETTINGS_ROUTES.CHANGE_PASSWORD]: (_user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessChangePassword({_user, websiteSettings}),
 	[ACCOUNT_SETTINGS_ROUTES.CHANGE_SECURITY_SETTINGS]: (_user: IUserFullData, websiteSettings?: IWebsiteSettings) =>

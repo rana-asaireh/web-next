@@ -18,9 +18,8 @@ export const getChangePasswordSchema = ({
 		{
 			inputType: INPUT_TYPE.PASSWORD,
 			label: currentPasswordLabel,
-			name: 'currentPassword',
+			name: 'old_password',
 			placeholder: t('enter'),
-			// Validation order: 'required' must be first so it shows when field is touched and empty
 			validations: [
 				{
 					rule: 'required',
@@ -36,11 +35,9 @@ export const getChangePasswordSchema = ({
 		{
 			inputType: INPUT_TYPE.PASSWORD,
 			label: newPasswordLabel,
-			name: 'newPassword',
+			name: 'password',
 			placeholder: t('enter'),
 			passwordAcceptanceList: PASSWORD_ACCEPTANCE_LIST,
-			// Validation order: 'required' must be first so it shows when field is touched and empty
-			// Note: 'min' validation is applied after 'required' to ensure required shows first when empty
 			validations: [
 				{
 					rule: 'required',
@@ -58,7 +55,7 @@ export const getChangePasswordSchema = ({
 				},
 				{
 					rule: 'notMatch',
-					matchField: 'currentPassword',
+					matchField: 'old_password',
 					message: t('new_password_must_be_different_current_password')
 				}
 			]
@@ -67,8 +64,7 @@ export const getChangePasswordSchema = ({
 			inputType: INPUT_TYPE.PASSWORD,
 			label: confirmPasswordLabel,
 			placeholder: t('enter'),
-			name: 'confirmPassword',
-			// Validation order: 'required' must be first so it shows when field is touched and empty
+			name: 'confirmation_password',
 			validations: [
 				{
 					rule: 'required',
@@ -81,7 +77,7 @@ export const getChangePasswordSchema = ({
 				},
 				{
 					rule: 'match',
-					matchField: 'newPassword',
+					matchField: 'password',
 					message: `${confirmPasswordLabel} ${tValidation('should_match')} ${newPasswordLabel}`
 				}
 			]

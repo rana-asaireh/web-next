@@ -59,7 +59,6 @@ export const ACCOUNT_SETTINGS_PERMISSIONS = {
 	},
 	canViewLoginActivity: ({_user}: {_user: IUserFullData}): IKbProtectedItem => {
 		return {
-			requiredPermissions: [],
 			isVisible: true
 		};
 	}

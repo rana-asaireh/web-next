@@ -25,7 +25,7 @@ export const WithdrawConsentSection = (): React.ReactNode => {
 			<FormProvider {...methods}>
 				<form>
 					<Box>
-						<Text fw={500} size="lg" my="xs">
+						<Text fw={500} size="lg" mb="xs">
 							{t('withdraw_consent')}
 						</Text>
 						{withdrawConsentSchema.map((inputSchema: InputSchema) => (

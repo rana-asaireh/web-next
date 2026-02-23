@@ -2,48 +2,28 @@
 
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import {getSettingsSideMenuLinks} from '@settings/_lib/constants/sub-menu-items';
-import {useCurrentUserContext} from '@providers/current-user-provider';
-import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import KbProtectedBaseLayout from '@theme/_lib/components/kb-main-layout/kb-protected-base-layout';
 import {AccountSettingsTabs} from '@users/_lib/components/account-settings/account-settings-tabs';
 import {Stack, Box, Title, Divider, Paper} from '@mantine/core';
+import {MAIN_SIDE_NAV_DEFAULT_HEIGHT} from '@theme/_lib/constants/theme.constant';
 
 const SettingsBaseLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
-	const tSideNav = useTranslations('side_navigation');
 	const tUserSettings = useTranslations('user_settings');
-	const {userFullData: user} = useCurrentUserContext();
-	const {settings: websiteSettings} = useWebsiteSettings();
-	const settingsSideMenuLinks = getSettingsSideMenuLinks({
-		t: tSideNav,
-		user,
-		websiteSettings
-	});
 
 	return (
-		<KbProtectedBaseLayout subItems={settingsSideMenuLinks}>
-			<Box style={{flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh'}}>
-				<Paper
-					withBorder
-					radius="md"
-					p={0}
-					bg="white"
-					style={{flex: 1, display: 'flex', flexDirection: 'column'}}
-				>
-					<Stack gap={0} style={{flex: 1}}>
-						<Stack px="md" py="md">
-							<Title order={2} fz="md" fw="bolder">
-								{tUserSettings('user_settings')}
-							</Title>
-						</Stack>
-						<Divider />
-						<AccountSettingsTabs />
-						<Stack p="md" style={{flex: 1}}>
-							{children}
-						</Stack>
+		<KbProtectedBaseLayout>
+			<Paper mih={MAIN_SIDE_NAV_DEFAULT_HEIGHT}>
+				<Stack gap={0} style={{flex: 1}}>
+					<Stack>
+						<Title order={2} fz="md" fw="bolder" p="md">
+							{tUserSettings('user_settings')}
+						</Title>
 					</Stack>
-				</Paper>
-			</Box>
+					<Divider />
+					<AccountSettingsTabs />
+					<Box p="md">{children}</Box>
+				</Stack>
+			</Paper>
 		</KbProtectedBaseLayout>
 	);
 };

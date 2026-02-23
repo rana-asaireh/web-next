@@ -4,6 +4,7 @@ import React from 'react';
 import {Box, Stack, Text} from '@mantine/core';
 import {FieldValues, FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
+import {useError} from '@bloovo/web-core/hooks';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -21,20 +22,19 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 }) => {
 	const t = useTranslations('user_settings');
 	const tOthers = useTranslations('others');
+	const {resetErrors} = useError();
 	const passwordVerificationSchema = getPasswordVerificationSchema({t});
 	const methods = useZodForm({
 		inputSchema: passwordVerificationSchema
 	});
 	const handleSubmit = async (data: FieldValues): Promise<void> => {
+		resetErrors();
 		await onSubmit(data.password);
-		handleClose();
 	};
 	const handleClose = (): void => {
 		methods.reset();
+		resetErrors();
 		close();
-	};
-	const handleFormSubmit = (): void => {
-		methods.handleSubmit(handleSubmit, handleFormErrors)();
 	};
 
 	return (
@@ -47,11 +47,11 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 			}}
 			opened={opened}
 			onCloseModal={handleClose}
-			onSubmitClick={handleFormSubmit}
+			onSubmitClick={methods.handleSubmit(handleSubmit, handleFormErrors)}
 			isModalFooterDisabled={methods.formState.isSubmitting}
 		>
 			<FormProvider {...methods}>
-				<form onSubmit={handleFormSubmit}>
+				<form onSubmit={methods.handleSubmit(handleSubmit, handleFormErrors)}>
 					<Stack gap="xs">
 						<Text size="md">{body}</Text>
 						{hint && (

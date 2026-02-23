@@ -20,7 +20,7 @@ export const AccountSettingsTabs = (): ReactNode => {
 			tabs={visibleTabs}
 			pathname={pathname}
 			tabsWrapperSchema={{fw: 'normal', bgType: 'light'}}
-			tabSchema={{px: 'md', py: 'lg'}}
+			tabSchema={{px: 'md', py: 'lg', fz: 'sm'}}
 		/>
 	);
 };

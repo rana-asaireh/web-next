@@ -4,7 +4,8 @@ import {UseFormReturn} from 'react-hook-form';
 import {useLocale, useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
-import {formatDateByPattern, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {formatDateByPattern, kbFetch, showSuccessToast, prepareFormData} from '@bloovo/web-core/utils';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useCurrentUserContext} from '@providers/current-user-provider';
@@ -44,46 +45,51 @@ export const useUpdateEmployerProfile = (): {
 	};
 	const allFields = sections.flatMap((section) => section.fields);
 
-	const getItemId = (item: {_id: string} | string | null | undefined) =>
-		!item ? null : typeof item === 'string' ? item : item._id;
-
 	const getDefaultValues = (): IUpdateEmployerProfileFormValues => {
 		const employerInfo = adminData.employer_info as IEmployerInfo | undefined;
 		const employerCompany = employerInfo?.employer_company;
 		const motherLocation = employerCompany?.mother_company_location;
 
-		return {
+		const formData: IUpdateEmployerProfileFormValues = {
 			company_name: employerCompany?.name || '',
-			company_country: getItemId(employerCompany?.country) || null,
-			company_city: getItemId(employerCompany?.city) || null,
-			company_sector: getItemId(employerCompany?.sector) || null,
+			company_country: employerCompany?.country || null,
+			company_city: employerCompany?.city || null,
+			company_sector: employerCompany?.sector || null,
 			establishment_date: employerCompany?.establishment_date
 				? dayjs(employerCompany.establishment_date).toDate()
 				: null,
-			company_type: getItemId(employerCompany?.type) || null,
-			company_classification: getItemId(employerCompany?.classification) || null,
-			company_size: getItemId(employerCompany?.size) || null,
+			company_type: employerCompany?.type || null,
+			company_classification: employerCompany?.classification || null,
+			company_size: employerCompany?.size || null,
 			cr_number: employerCompany?.cr_number || '',
-			website_url: employerCompany?.website_url || '',
-			mother_company_country:
-				getItemId(motherLocation?.mother_company_country) ||
-				getItemId(employerCompany?.mother_company_country) ||
-				null,
-			mother_company_city:
-				getItemId(motherLocation?.mother_company_city) ||
-				getItemId(employerCompany?.mother_company_city) ||
-				null,
+			...(employerCompany?.website_url && {website_url: employerCompany.website_url}),
+			...(motherLocation?.mother_company_country || employerCompany?.mother_company_country
+				? {
+						mother_company_country:
+							motherLocation?.mother_company_country || employerCompany?.mother_company_country || null
+					}
+				: {}),
+			...(motherLocation?.mother_company_city || employerCompany?.mother_company_city
+				? {
+						mother_company_city:
+							motherLocation?.mother_company_city || employerCompany?.mother_company_city || null
+					}
+				: {}),
 			first_name: adminData.first_name || '',
 			last_name: adminData.last_name || '',
 			phone_number: adminData.phone_number || '',
 			address_line_1: employerInfo?.address_line_1 || '',
-			address_line_2: employerInfo?.address_line_2 || '',
-			p_o_box: employerInfo?.p_o_box || '',
+			...(employerInfo?.address_line_2 && {address_line_2: employerInfo.address_line_2}),
+			...(employerInfo?.p_o_box && {p_o_box: employerInfo.p_o_box}),
 			company_email: employerCompany?.email || '',
 			email: adminData.email || '',
-			profile_picture: employerCompany?.profile_picture || '',
-			cover_picture: employerCompany?.cover_picture || ''
+			...(employerCompany?.profile_picture && {profile_picture: employerCompany.profile_picture}),
+			...(employerCompany?.cover_picture && {cover_picture: employerCompany.cover_picture})
 		};
+
+		prepareFormData(formData, locale.toUpperCase() as LANGUAGES_ABBREVIATION, '');
+
+		return formData;
 	};
 
 	const methods = useZodForm({
@@ -95,38 +101,23 @@ export const useUpdateEmployerProfile = (): {
 	const handleUpdateProfile = async (data: IUpdateEmployerProfileFormValues): Promise<void> => {
 		resetErrors();
 
+		const formData: IUpdateEmployerProfileFormValues = {...data};
+		prepareFormData(formData, locale.toUpperCase() as LANGUAGES_ABBREVIATION, '');
+
 		const formattedData: IUpdateEmployerProfilePayload = {
-			company_name: data.company_name,
-			company_country: data.company_country || '',
-			company_city: data.company_city || '',
-			company_sector: data.company_sector || '',
+			...formData,
 			establishment_date: data.establishment_date
 				? formatDateByPattern({
 						date: data.establishment_date,
 						pattern: 'YYYY-MM-DD'
 					})
-				: '',
-			company_type: data.company_type || '',
-			company_classification: data.company_classification || '',
-			company_size: data.company_size || '',
-			cr_number: data.cr_number,
-			website_url: data.website_url,
-			first_name: data.first_name,
-			last_name: data.last_name,
-			phone_number: data.phone_number,
-			address_line_1: data.address_line_1,
-			address_line_2: data.address_line_2,
-			p_o_box: data.p_o_box,
-			company_email: data.company_email,
-			email: data.email,
-			profile_picture: data.profile_picture,
-			cover_picture: data.cover_picture
-		};
+				: ''
+		} as IUpdateEmployerProfilePayload;
 
-		if (data.mother_company_country || data.mother_company_city) {
+		if (formData.mother_company_country || formData.mother_company_city) {
 			formattedData.mother_company_location = {
-				mother_company_country: data.mother_company_country || null,
-				mother_company_city: data.mother_company_city || null
+				mother_company_country: (formData.mother_company_country as string) || null,
+				mother_company_city: (formData.mother_company_city as string) || null
 			};
 		}
 

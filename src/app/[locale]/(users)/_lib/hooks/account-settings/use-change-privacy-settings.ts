@@ -2,27 +2,32 @@
 
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {ACCOUNT_SETTINGS_APIS} from '@users/_lib/constants/apis';
 import {encryptPassword} from '@auth/_lib/utils/user-encryption';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {useCurrentUserContext} from '@providers/current-user-provider';
-import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {IFormMethods} from '@users/_lib/models/account-settings.interface';
+import {IWithdrawConsentFormValues} from '@users/_lib/models/account-settings.interface';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 export const useChangePrivacySettings = ({
-	methods
+	inputSchema = [],
+	defaultValues
 }: {
-	methods: IFormMethods;
+	inputSchema?: InputSchema[];
+	defaultValues?: Partial<IWithdrawConsentFormValues>;
 }): {
 	loading: boolean;
 	error: Errors | null;
+	methods: ReturnType<typeof useZodForm<IWithdrawConsentFormValues>>;
 	withdrawConsent: (password: string) => Promise<void>;
 	deleteAccount: (password: string) => Promise<void>;
-	user?: IUserFullData;
 } => {
-	const {userFullData} = useCurrentUserContext();
 	const {error, setErrors, resetErrors} = useError();
+	const methods = useZodForm<IWithdrawConsentFormValues>({
+		inputSchema,
+		defaultValues
+	});
 	const loading = methods.formState.isSubmitting;
 
 	const withdrawConsent = async (password: string): Promise<void> => {
@@ -61,8 +66,8 @@ export const useChangePrivacySettings = ({
 	return {
 		loading,
 		error,
+		methods,
 		withdrawConsent,
-		deleteAccount,
-		user: userFullData
+		deleteAccount
 	};
 };

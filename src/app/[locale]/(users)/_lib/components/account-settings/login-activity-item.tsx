@@ -3,30 +3,26 @@
 import React from 'react';
 import {Box, Flex, Text} from '@mantine/core';
 import {ILoginActivityItemProps} from '@users/_lib/models/account-settings.interface';
-import {KbButton, ITranslations} from '@bloovo/web-core/ui';
+import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations, useLocale} from 'next-intl';
 import {formatDateTime, getFieldTranslation} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {useLogoutSession} from '@users/_lib/hooks/account-settings/use-logout-session';
+import LoginActivityLogoutModal from '@users/_lib/components/account-settings/login-activity-logout-modal';
 
-const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, onLogout}) => {
+const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, revalidateUrl}) => {
 	const t = useTranslations('user_settings');
 	const locale = useLocale();
+	const {loading, openModal, closeModal, handleLogout, isOpenLogoutModal} = useLogoutSession({
+		revalidateUrl
+	});
 
-	const {
-		status = 'expired',
-		is_current: isCurrentSession = false,
-		country = '',
-		ip = '',
-		created_at: createdAt = ''
-	} = session || {};
+	const {status, is_current: isCurrentSession, country, ip, created_at: createdAt} = session;
 	const isActiveSession = status === 'active';
 
 	const getStatusText = (): string => {
-		if (isCurrentSession) return t('current_session');
-		const statusKey = session?.status === 'active' ? 'active' : 'expired';
-
-		return t(statusKey);
+		return t(isCurrentSession ? 'current_session' : session?.status);
 	};
 
 	const statusText = getStatusText();
@@ -34,7 +30,7 @@ const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, onLogout
 	const countryText =
 		typeof country === 'object' && country !== null
 			? getFieldTranslation({
-					field: country as {translations?: ITranslations},
+					field: country,
 					locale: locale
 				}) || ''
 			: country;
@@ -44,6 +40,10 @@ const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, onLogout
 				date: new Date(createdAt)
 			})
 		: '';
+
+	const handleSubmit = async (): Promise<void> => {
+		await handleLogout(session._id);
+	};
 
 	return (
 		<Box>
@@ -57,20 +57,26 @@ const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, onLogout
 					<Text>{createdAtText}</Text>
 				</Box>
 				{isActiveSession && !isCurrentSession && (
-					<Box>
-						<KbButton
-							schema={{
-								label: t('logout'),
-								type: 'button',
-								size: 'lg',
-								fullWidth: false,
-								variant: 'outline'
-							}}
-							onClick={onLogout}
-						/>
-					</Box>
+					<KbButton
+						schema={{
+							label: t('logout'),
+							type: 'button',
+							size: 'lg',
+							fullWidth: false,
+							variant: 'outline'
+						}}
+						onClick={openModal}
+					/>
 				)}
 			</Flex>
+			<LoginActivityLogoutModal
+				opened={isOpenLogoutModal}
+				onClose={closeModal}
+				onSubmit={handleSubmit}
+				title={t('logout_modal_title')}
+				body={t('logout_modal_body')}
+				loading={loading}
+			/>
 		</Box>
 	);
 };

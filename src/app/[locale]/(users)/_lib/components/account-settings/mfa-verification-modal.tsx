@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {Text, Flex} from '@mantine/core';
-import {FieldValues, FormProvider} from 'react-hook-form';
+import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
@@ -10,7 +10,7 @@ import {InputSchema, KbInputsRenderer, KbImage} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {getMfaVerificationSchema} from '@users/_lib/utils/account-settings/mfa-verification-schema';
-import {IMfaVerificationModalProps} from '@users/_lib/models/account-settings.interface';
+import {IMfaVerificationModalProps, IMfaVerificationFormValues} from '@users/_lib/models/account-settings.interface';
 import {handleFormErrors} from '@bloovo/web-core/error';
 
 const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, close, qrCode, onVerify}) => {
@@ -19,17 +19,14 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, clo
 	const tUserSettings = useTranslations('user_settings');
 	const {setErrors, resetErrors} = useError();
 	const mfaVerificationSchema = getMfaVerificationSchema({t: tLogin});
-	const methods = useZodForm({
-		inputSchema: mfaVerificationSchema,
-		defaultValues: {
-			multi_factor_authentication_code: ''
-		} as FieldValues
+	const methods = useZodForm<IMfaVerificationFormValues>({
+		inputSchema: mfaVerificationSchema
 	});
 
-	const handleSubmit = async (data: FieldValues): Promise<void> => {
+	const handleSubmit = async (data: IMfaVerificationFormValues): Promise<void> => {
 		resetErrors();
 		try {
-			await onVerify({code: data.multi_factor_authentication_code});
+			await onVerify({code: data.code});
 			handleClose();
 		} catch (error) {
 			setErrors(error as Errors);

@@ -24,17 +24,17 @@ export const useChangePasswordForm = ({
 		resetErrors();
 
 		try {
-			const [encryptedOldPassword, encryptedNewPassword, encryptedConfirmPassword] = await Promise.all([
-				encryptPassword({password: payload.currentPassword}),
-				encryptPassword({password: payload.newPassword}),
-				encryptPassword({password: payload.confirmPassword})
+			const [old_password, password, confirmation_password] = await Promise.all([
+				encryptPassword({password: payload.old_password}),
+				encryptPassword({password: payload.password}),
+				encryptPassword({password: payload.confirmation_password})
 			]);
 			await kbFetch(ACCOUNT_SETTINGS_APIS.CHANGE_PASSWORD, {
 				method: 'PUT',
 				payload: {
-					old_password: encryptedOldPassword,
-					password: encryptedNewPassword,
-					confirmation_password: encryptedConfirmPassword
+					old_password,
+					password,
+					confirmation_password
 				}
 			});
 			showSuccessToast({

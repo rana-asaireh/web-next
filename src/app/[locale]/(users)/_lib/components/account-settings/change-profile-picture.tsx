@@ -7,22 +7,21 @@ import {useChangeProfilePicture} from '@users/_lib/hooks/account-settings/use-ch
 import {useFileUpload} from '@bloovo/web-core/inputs';
 import {KbInputsRenderer, KbBlockquoteMessage} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {getChangeProfilePictureSchema} from '@users/_lib/utils/account-settings/change-profile-picture-schema';
 
 const ChangeProfilePicture = (): React.ReactElement => {
-	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
-	const {error, changeProfilePictureSchema, methods, handleFileDeleted} = useChangeProfilePicture({
-		isUploading
-	});
+	const {onFileUploadStart} = useFileUpload();
+	const {error, methods, handleFileUploadEnd, handleFileDeleted} = useChangeProfilePicture();
 
 	return (
 		<FormProvider {...methods}>
 			<Stack gap="lg">
 				<Grid gutter="lg">
-					<GridCol h="250px">
+					<GridCol h="250px" pt="md">
 						<KbInputsRenderer
-							inputSchema={changeProfilePictureSchema[0]}
+							inputSchema={getChangeProfilePictureSchema()[0]}
 							onFileUploadStart={onFileUploadStart}
-							onFileUploadEnd={onFileUploadEnd}
+							onFileUploadEnd={handleFileUploadEnd}
 							onFileDeleted={handleFileDeleted}
 						/>
 					</GridCol>

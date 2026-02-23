@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Grid, GridCol, Stack, Title} from '@mantine/core';
+import {Box, Flex, Grid, GridCol, Stack, Title} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
@@ -31,7 +31,7 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 							))}
 						</Grid>
 					</Box>
-					<Box>
+					<Box py="md">
 						{motherCompanyLocation.title && (
 							<Title order={3} fz="md" mb="md" fw={600}>
 								{motherCompanyLocation.title}
@@ -58,7 +58,7 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 							</Grid>
 						</Box>
 					</Box>
-					<Box display="flex" style={{justifyContent: 'flex-end'}}>
+					<Flex justify="flex-end">
 						<KbButton
 							schema={{
 								label: t('update'),
@@ -69,7 +69,7 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 								disabled: loading
 							}}
 						/>
-					</Box>
+					</Flex>
 				</Stack>
 			</form>
 		</FormProvider>

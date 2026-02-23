@@ -29,8 +29,7 @@ export const getUpdateEmployerProfileSchema = ({
 				name: 'company_name',
 				placeholder: tFields('enter'),
 				columnsSpan: {lg: 6},
-				validations: [{rule: 'required'}],
-				valuePath: 'company_name'
+				validations: [{rule: 'required'}]
 			},
 			{
 				inputType: INPUT_TYPE.DROPDOWN,
@@ -38,7 +37,6 @@ export const getUpdateEmployerProfileSchema = ({
 				label: tFields('country'),
 				name: 'company_country',
 				placeholder: tFields('select'),
-				valuePath: 'company_country',
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
 					return getLookupOptions({
@@ -57,7 +55,6 @@ export const getUpdateEmployerProfileSchema = ({
 				SWRConfig,
 				name: 'company_city',
 				label: tFields('city'),
-				valuePath: 'company_city',
 				placeholder: tFields('select'),
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
@@ -78,7 +75,6 @@ export const getUpdateEmployerProfileSchema = ({
 				SWRConfig,
 				name: 'company_sector',
 				label: tFields('sector'),
-				valuePath: 'company_sector',
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}],
 				placeholder: tFields('select'),
@@ -99,15 +95,13 @@ export const getUpdateEmployerProfileSchema = ({
 				label: tFields('establishment_date'),
 				placeholder: tFields('select'),
 				columnsSpan: {lg: 6},
-				validations: [{rule: 'required'}],
-				valuePath: 'establishment_date'
+				validations: [{rule: 'required'}]
 			},
 			{
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
 				name: 'company_type',
 				label: tFields('company_type'),
-				valuePath: 'company_type',
 				placeholder: tFields('select'),
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
@@ -127,7 +121,6 @@ export const getUpdateEmployerProfileSchema = ({
 				SWRConfig,
 				name: 'company_classification',
 				label: tFields('classification'),
-				valuePath: 'company_classification',
 				placeholder: tFields('select'),
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
@@ -147,7 +140,6 @@ export const getUpdateEmployerProfileSchema = ({
 				SWRConfig,
 				name: 'company_size',
 				label: tFields('number_of_employees'),
-				valuePath: 'company_size',
 				placeholder: tFields('select'),
 				validations: [{rule: 'required'}],
 				options: ({data}) => {
@@ -168,8 +160,7 @@ export const getUpdateEmployerProfileSchema = ({
 				label: tFields('cr_number'),
 				placeholder: tFields('enter'),
 				columnsSpan: {lg: 6},
-				validations: [{rule: 'required'}],
-				valuePath: 'cr_number'
+				validations: [{rule: 'required'}]
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
@@ -238,7 +229,6 @@ export const getUpdateEmployerProfileSchema = ({
 				inputType: INPUT_TYPE.TEXT,
 				label: tFields('first_name_of_contact_person'),
 				name: 'first_name',
-				valuePath: 'first_name',
 				placeholder: tFields('enter'),
 				validations: [{rule: 'required'}],
 				columnsSpan: {lg: 6}
@@ -246,7 +236,6 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.TEXT,
 				label: tFields('last_name_of_contact_person'),
-				valuePath: 'last_name',
 				name: 'last_name',
 				placeholder: tFields('enter'),
 				validations: [{rule: 'required'}],
@@ -257,7 +246,6 @@ export const getUpdateEmployerProfileSchema = ({
 				label: tFields('mobile_number'),
 				name: 'phone_number',
 				placeholder: '+971',
-				valuePath: 'phone_number',
 				validations: [{rule: 'required'}],
 				columnsSpan: {lg: 6}
 			},
@@ -265,7 +253,6 @@ export const getUpdateEmployerProfileSchema = ({
 				inputType: INPUT_TYPE.TEXT,
 				name: 'address_line_1',
 				placeholder: tFields('enter'),
-				valuePath: 'address_line_1',
 				validations: [{rule: 'required'}],
 				label: tFields('address_line_1'),
 				columnsSpan: {lg: 6}
@@ -273,7 +260,6 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'address_line_2',
-				valuePath: 'address_line_2',
 				placeholder: tFields('enter'),
 				label: tFields('address_line_2'),
 				columnsSpan: {lg: 6}
@@ -281,7 +267,6 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'p_o_box',
-				valuePath: 'p_o_box',
 				placeholder: tFields('enter'),
 				label: tFields('po_box'),
 				columnsSpan: {lg: 6}
@@ -292,8 +277,7 @@ export const getUpdateEmployerProfileSchema = ({
 				label: tFields('company_email'),
 				placeholder: tFields('enter'),
 				columnsSpan: {lg: 6},
-				validations: [{rule: 'required'}, {rule: 'email'}],
-				valuePath: 'company_email'
+				validations: [{rule: 'required'}, {rule: 'email'}]
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
@@ -302,8 +286,7 @@ export const getUpdateEmployerProfileSchema = ({
 				placeholder: tFields('enter'),
 				disabled: true,
 				columnsSpan: {lg: 6},
-				validations: [{rule: 'required'}, {rule: 'email'}],
-				valuePath: 'email'
+				validations: [{rule: 'required'}, {rule: 'email'}]
 			}
 		]
 	};
@@ -325,7 +308,6 @@ export const getUpdateEmployerProfileSchema = ({
 				multiple: false,
 				placeholder: t('drag_and_drop_or_browse'),
 				description: t('file_upload_restrictions'),
-				valuePath: 'profile_picture',
 				fileApiConfig: FILE_API_CONFIG,
 				variant: 'default'
 			} as InputSchema,
@@ -345,7 +327,6 @@ export const getUpdateEmployerProfileSchema = ({
 				},
 				accept: [MIME_TYPES.jpeg, MIME_TYPES.png, MIME_TYPES.webp, MIME_TYPES.avif],
 				multiple: false,
-				valuePath: 'cover_picture',
 				fileApiConfig: FILE_API_CONFIG
 			}
 		]

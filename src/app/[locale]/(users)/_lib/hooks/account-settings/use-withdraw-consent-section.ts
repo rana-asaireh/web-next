@@ -3,54 +3,32 @@
 import {useEffect} from 'react';
 import {useDisclosure} from '@mantine/hooks';
 import {useTranslations} from 'next-intl';
-import {UseFormReturn} from 'react-hook-form';
-import {InputSchema} from '@bloovo/web-core/ui';
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useChangePrivacySettings} from '@users/_lib/hooks/account-settings/use-change-privacy-settings';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {isJobSeeker} from '@users/_lib/utils/user-type';
 import {IJobseekerUserData} from '@users/_lib/models/user-data.interface';
+import {IUseWithdrawConsentSectionReturn} from '@users/_lib/models/account-settings.interface';
+import {getWithdrawConsentSchema} from '@users/_lib/utils/account-settings/withdraw-consent-schema';
 
-interface IWithdrawConsentFormValues {
-	withdrawConsent: boolean;
-}
-
-export const useWithdrawConsentSection = (): {
-	methods: UseFormReturn<IWithdrawConsentFormValues>;
-	withdrawConsentSchema: InputSchema[];
-	withdrawConsentModalOpened: boolean;
-	handleInputChange: ({inputName}: {inputName: string}) => void;
-	handleCloseModal: () => void;
-	handleWithdrawConsentSubmit: (password: string) => Promise<void>;
-	isConsentWithdrawn: boolean | undefined;
-} => {
+export const useWithdrawConsentSection = (): IUseWithdrawConsentSectionReturn => {
 	const t = useTranslations('job_seeker');
 	const {userFullData} = useCurrentUserContext();
 	const [withdrawConsentModalOpened, {open: openWithdrawConsentModal, close: closeWithdrawConsentModal}] =
 		useDisclosure(false);
 
-	const withdrawConsentSchema: InputSchema[] = [
-		{
-			inputType: INPUT_TYPE.SWITCH,
-			name: 'withdrawConsent',
-			label: t('withdraw_my_consent')
-		}
-	];
+	const withdrawConsentSchema = getWithdrawConsentSchema({t});
 
 	const isConsentWithdrawn =
 		userFullData && isJobSeeker({userType: userFullData.type})
 			? !!(userFullData as IJobseekerUserData).consent_withdrawal_date
 			: undefined;
 
-	const methods = useZodForm<IWithdrawConsentFormValues>({
+	const {withdrawConsent, error, methods} = useChangePrivacySettings({
 		inputSchema: withdrawConsentSchema,
 		defaultValues: {
 			withdrawConsent: !!isConsentWithdrawn
 		}
 	});
-
-	const {withdrawConsent} = useChangePrivacySettings({methods});
 
 	useEffect(() => {
 		methods.reset({
@@ -71,6 +49,7 @@ export const useWithdrawConsentSection = (): {
 
 	const handleWithdrawConsentSubmit = async (password: string) => {
 		await withdrawConsent(password);
+		!error && closeWithdrawConsentModal();
 	};
 
 	return {

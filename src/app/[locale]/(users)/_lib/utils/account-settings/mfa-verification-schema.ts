@@ -6,7 +6,7 @@ export const getMfaVerificationSchema = ({t}: {t: ITranslateFunction}): InputSch
 	return [
 		{
 			inputType: INPUT_TYPE.TEXT,
-			name: 'multi_factor_authentication_code',
+			name: 'code',
 			label: t('mfa_label'),
 			placeholder: t('enter'),
 			validations: [

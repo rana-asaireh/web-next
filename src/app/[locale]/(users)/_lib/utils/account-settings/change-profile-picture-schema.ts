@@ -7,7 +7,7 @@ export const getChangeProfilePictureSchema = (): InputSchema[] => {
 	return [
 		{
 			inputType: INPUT_TYPE.FILE_UPLOAD,
-			name: 'uploadedFile',
+			name: 'profile_picture',
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
 			accept: IMAGE_MIME_TYPES,
