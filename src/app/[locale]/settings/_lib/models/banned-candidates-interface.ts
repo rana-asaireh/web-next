@@ -44,12 +44,3 @@ export interface IBannedCandidateForm {
 	onSubmit: SubmitHandler<IBannedCandidateListItem>;
 	isSubmitting: boolean;
 }
-
-export interface IBannedCandidateDeleteModalProps {
-	isDeleteBannedCandidatesModalOpen: boolean;
-	openDeleteBannedCandidatesModal: () => void;
-	closeDeleteBannedCandidatesModal: () => void;
-	deleteBannedCandidatesItem: ({candidateId}: {candidateId?: string}) => Promise<void>;
-	isLoadingDeleteBannedCandidates: boolean;
-	candidateId?: string;
-}

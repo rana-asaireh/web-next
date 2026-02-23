@@ -52,6 +52,7 @@ import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
+import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -326,7 +327,7 @@ export const getSettingsSideMenuLinks = ({
 			label: t('job_templates'),
 			route: ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES,
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES],
-			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewJobTemplatesSettingsPage({
+			...USER_JOB_TEMPLATE_PERMISSIONS.canViewJobTemplatesPage({
 				user
 			})
 		},

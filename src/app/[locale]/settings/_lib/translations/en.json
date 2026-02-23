@@ -1617,6 +1617,9 @@
 		"imported_file_is_empty": "The imported file is empty",
 		"header_mismatch_error": "Header mismatch: expected '{expected}' but found '{actual}'. Each column pair must have the same base name (e.g., 'Division_en', 'Division_ar')",
 		"invalid_header_format": "Invalid header format. Headers must come in pairs with matching names (e.g., 'Level1_en', 'Level1_ar')"
+  },
+	"job_templates": {
+
 	},
 	"hiring_program": {
 		"hiring_program": "Hiring Program",
@@ -1671,5 +1674,5 @@
 	},
 	"fields_list": {
 		"minimum_age_is":"Minimum Age is"
-  }
+	}
 }
