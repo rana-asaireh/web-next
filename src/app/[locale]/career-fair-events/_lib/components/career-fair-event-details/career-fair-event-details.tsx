@@ -5,10 +5,6 @@ import React from 'react';
 import {useTranslations} from 'next-intl';
 import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
 import {CareerFairEventsCard} from '@career/_lib/components/career-fair-events-list/career-fair-events-card';
-import CareerFairEventShareModal from '@career/_lib/components/career-fair-events-list/career-fair-event-share-modal';
-import CareerFairEventQrModal from '@career/_lib/components/career-fair-events-list/career-fair-event-qr-modal';
-import useCareerFairEventShareModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-share-modal';
-import useCareerFairEventQrModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-qr-modal';
 import useCandidateSearchFetch from '@search/_lib/hooks/use-candidate-fetch';
 import CareerFairAppliedCandidates from '@career/_lib/components/career-fair-event-details/career-fair-applied-candidates';
 import {useCareerFairEventDetails} from '@career/_lib/hooks/career-fair-event-details/use-career-fair-event-details';
@@ -17,8 +13,6 @@ import {KbButton, KbNoResultWrapper} from '@bloovo/web-core/ui';
 
 const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
 	const t = useTranslations('career_fair_events');
-	const {opened: isShareModalOpened, shareUrl, openShareModal, closeShareModal} = useCareerFairEventShareModal();
-	const {opened: isQrModalOpened, qrUrl, openQrModal, closeQrModal} = useCareerFairEventQrModal();
 	const careerFairEventId = careerFairEventData?._id || '';
 	const {candidateListData} = useCandidateSearchFetch({
 		additionalParams: {
@@ -46,25 +40,15 @@ const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}>
 			{!careerFairEventData ? (
 				<KbNoResultWrapper />
 			) : (
-				<>
-					<Stack>
-						<CareerFairEventsCard
-							key={careerFairEventData._id}
-							showDeleteButton={!candidateListData?.docs?.length}
-							canViewDetails={false}
-							careerFairEvent={careerFairEventData}
-							handleShareLinkClick={openShareModal}
-							handleQrCodeClick={openQrModal}
-						/>
-						<CareerFairAppliedCandidates careerFairEventData={careerFairEventData} />
-					</Stack>
-					<CareerFairEventShareModal
-						opened={isShareModalOpened}
-						shareUrl={shareUrl}
-						onClose={closeShareModal}
+				<Stack>
+					<CareerFairEventsCard
+						key={careerFairEventData._id}
+						showDeleteButton={!candidateListData?.docs?.length}
+						canViewDetails={false}
+						careerFairEvent={careerFairEventData}
 					/>
-					<CareerFairEventQrModal opened={isQrModalOpened} qrUrl={qrUrl} onClose={closeQrModal} />
-				</>
+					<CareerFairAppliedCandidates careerFairEventData={careerFairEventData} />
+				</Stack>
 			)}
 		</>
 	);

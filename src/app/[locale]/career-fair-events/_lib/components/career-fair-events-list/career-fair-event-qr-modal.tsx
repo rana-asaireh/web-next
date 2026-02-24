@@ -10,15 +10,15 @@ import {useQrCode} from '@career/_lib/hooks/career-fair-events-list/use-qr-code'
 
 const CareerFairEventQrModal = ({
 	opened,
-	qrUrl,
+	eventId,
 	onClose
 }: {
 	opened: boolean;
-	qrUrl: string;
+	eventId: string;
 	onClose: () => void;
 }): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
-	const {qrSource, handleDownload} = useQrCode({qrUrl});
+	const {qrSource, handleDownload} = useQrCode({eventId});
 
 	return (
 		<KbModal

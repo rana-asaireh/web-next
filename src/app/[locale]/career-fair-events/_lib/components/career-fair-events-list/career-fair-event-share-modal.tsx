@@ -5,17 +5,22 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {Card, Grid, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbCopy} from '@bloovo/web-core/ui';
+import {isClient} from '@bloovo/web-core/utils';
+import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
 
 const CareerFairEventShareModal = ({
 	opened,
-	shareUrl,
-	onClose
+	onClose,
+	eventId
 }: {
 	opened: boolean;
-	shareUrl: string;
+	eventId: string;
 	onClose: () => void;
 }): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
+	const shareUrl = eventId
+		? `${isClient ? window.location.origin : ''}${CAREER_FAIR_EVENTS_ROUTES.REGISTRATION.replace('[id]', eventId)}`
+		: '';
 
 	return (
 		<KbModal
