@@ -3,7 +3,7 @@
 import {useMemo, useState, useCallback} from 'react';
 import {useParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {convertSearchParamsToQueryString, mergeQueryStringIntoParams} from '@bloovo/web-core/utils';
 import {
 	ILookups,
 	ILookup,
@@ -74,21 +74,6 @@ const useCountryDependentLookups = ({
 		return {basePath, params};
 	};
 
-	/**
-	 * Merges an existing query string into URLSearchParams.
-	 *
-	 * - Safely handles query strings with or without a leading '?'
-	 * - Replaces duplicate keys (latest wins)
-	 * - Keeps everything URL-safe
-	 */
-	const mergeQueryStringIntoParams = ({params, queryString}: {params: URLSearchParams; queryString?: string}) => {
-		if (!queryString) return;
-
-		const query = new URLSearchParams(queryString.startsWith('?') ? queryString.slice(1) : queryString);
-
-		query.forEach((value, key) => params.set(key, value));
-	};
-
 	const countriesListUrl = useMemo(() => {
 		if (!lookupType) return '';
 
@@ -99,7 +84,7 @@ const useCountryDependentLookups = ({
 
 		mergeQueryStringIntoParams({params, queryString});
 
-		return decodeURIComponent(`${basePath}?${params.toString()}`);
+		return `${basePath}?${params.toString()}`;
 	}, [lookupType, queryString]);
 
 	const {
@@ -180,7 +165,7 @@ const useCountryDependentLookups = ({
 			mergeQueryStringIntoParams({params, queryString: query.toString()});
 		}
 
-		return decodeURIComponent(`${basePath}?${params.toString()}`);
+		return `${basePath}?${params.toString()}`;
 	};
 
 	// Dependent list (cities/universities) – loaded when a country is selected
