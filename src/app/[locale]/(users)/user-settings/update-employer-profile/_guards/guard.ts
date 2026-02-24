@@ -1,4 +1,4 @@
-import {ACCOUNT_SETTINGS_PERMISSIONS} from '@users/_lib/permissions/user-settings.permissions';
+import {USER_SETTINGS_PERMISSIONS} from '@users/_lib/permissions/user-settings.permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
@@ -9,7 +9,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
  * @returns {boolean} - Returns true if the user is allowed to update employer profile.
  */
 export const isAllowedToAccessUpdateEmployerProfile = ({user}: {user: IUserFullData}): boolean => {
-	const {isVisible} = ACCOUNT_SETTINGS_PERMISSIONS.canViewUpdateEmployerProfile({user}) || {};
+	const {isVisible} = USER_SETTINGS_PERMISSIONS.canViewUpdateEmployerProfile({user}) || {};
 
 	return !!isVisible;
 };

@@ -1,4 +1,4 @@
-import {ACCOUNT_SETTINGS_PERMISSIONS} from '@users/_lib/permissions/user-settings.permissions';
+import {USER_SETTINGS_PERMISSIONS} from '@users/_lib/permissions/user-settings.permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
@@ -17,7 +17,7 @@ export const isAllowedToAccessIntegrationSettings = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	const {isVisible} = ACCOUNT_SETTINGS_PERMISSIONS.canViewIntegrationSettings({user, websiteSettings}) || {};
+	const {isVisible} = USER_SETTINGS_PERMISSIONS.canViewIntegrationSettings({user, websiteSettings}) || {};
 
 	return !!isVisible;
 };
