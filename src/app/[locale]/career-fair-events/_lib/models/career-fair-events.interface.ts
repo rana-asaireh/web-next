@@ -66,8 +66,6 @@ export interface IUseCareerFairEventShareModal {
 
 export interface ICareerFairEventsCard {
 	careerFairEvent: ICareerFairEvent;
-	handleShareLinkClick: (event: ICareerFairEvent) => void;
-	handleQrCodeClick: (event: ICareerFairEvent) => void;
 	canViewDetails?: boolean;
 	showDeleteButton?: boolean;
 }

@@ -14,8 +14,6 @@ import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export const CareerFairEventsCard = ({
 	careerFairEvent,
-	handleShareLinkClick,
-	handleQrCodeClick,
 	canViewDetails = true,
 	showDeleteButton = true
 }: ICareerFairEventsCard): React.ReactElement => {
@@ -113,8 +111,6 @@ export const CareerFairEventsCard = ({
 							<CareerFairEventsCardExtraActions
 								canViewDetails={canViewDetails}
 								careerFairEvent={careerFairEvent}
-								handleShareLinkClick={handleShareLinkClick}
-								handleQrCodeClick={handleQrCodeClick}
 							/>
 						}
 					/>
