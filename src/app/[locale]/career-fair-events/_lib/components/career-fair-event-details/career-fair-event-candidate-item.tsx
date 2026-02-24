@@ -35,7 +35,7 @@ const CareerFairEventCandidateItem: React.FC<{candidateData: JobSeeker}> = ({can
 									padding: 'xs',
 									src: imageSrc,
 									fill: true,
-									fit: 'cover',
+									fit: 'contain',
 									withBorder: true,
 									radius: 'md',
 									alt: fullName || 'candidate-image'

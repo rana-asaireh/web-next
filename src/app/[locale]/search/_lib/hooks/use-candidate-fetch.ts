@@ -2,23 +2,18 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useSearchParams} from 'next/navigation';
 import {IUseCandidateListFetch, JobSeekers} from '@career/_lib/models/candidate-search-list.interface';
 import {CANDIDATE_SEARCH_API_LINKS} from '@search/_lib/constants/apis';
+import {appendAdditionalParamsIntoUrlQuery, appendQueryParam} from '@bloovo/web-core/utils';
 
-const useCandidateSearchFetch = ({
-	additionalParams
-}: {
-	additionalParams?: Record<string, string | number | boolean | undefined>;
-}): IUseCandidateListFetch => {
+const useCandidateSearchFetch = ({careerFairEventId}: {careerFairEventId?: string}): IUseCandidateListFetch => {
 	const searchParams = useSearchParams();
-	const params = new URLSearchParams(searchParams.toString());
-
-	if (additionalParams) {
-		Object.entries(additionalParams).forEach(([key, value]) => {
-			if (value !== undefined && value !== null) {
-				params.set(key, String(value));
-			}
-		});
-	}
-	const restQueryString = params.toString() ? `${params.toString()}` : '';
+	const restQueryString = appendAdditionalParamsIntoUrlQuery({
+		additionalParams: appendQueryParam({
+			value: careerFairEventId,
+			key: 'career_fair_event',
+			includeAmpersandPrefix: false
+		}),
+		searchParams
+	});
 
 	const {
 		data: candidateListData,

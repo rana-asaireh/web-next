@@ -39,7 +39,7 @@ export const CareerFairEventsCard = ({
 								src: imageSrc,
 								width: 123,
 								height: 123,
-								fit: 'cover',
+								fit: 'contain',
 								withBorder: true,
 								radius: 'md'
 							}}

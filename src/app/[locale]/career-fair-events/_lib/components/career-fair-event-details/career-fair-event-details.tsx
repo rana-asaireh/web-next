@@ -9,15 +9,14 @@ import useCandidateSearchFetch from '@search/_lib/hooks/use-candidate-fetch';
 import CareerFairAppliedCandidates from '@career/_lib/components/career-fair-event-details/career-fair-applied-candidates';
 import {useCareerFairEventDetails} from '@career/_lib/hooks/career-fair-event-details/use-career-fair-event-details';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import {KbButton, KbNoResultWrapper} from '@bloovo/web-core/ui';
+import {KbButton} from '@bloovo/web-core/ui';
+import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 
 const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
 	const t = useTranslations('career_fair_events');
 	const careerFairEventId = careerFairEventData?._id || '';
 	const {candidateListData} = useCandidateSearchFetch({
-		additionalParams: {
-			career_fair_event: careerFairEventId
-		}
+		careerFairEventId
 	});
 	const {isDownloadCareerFairReportLoading, handleDownloadCareerFairReport} = useCareerFairEventDetails({
 		careerFairEventId,
@@ -32,7 +31,7 @@ const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}>
 						label: t('download_career_fair_report'),
 						size: 'lg',
 						fullWidth: false,
-						isDownloadCareerFairReportLoading
+						loading: isDownloadCareerFairReportLoading
 					}}
 					onClick={handleDownloadCareerFairReport}
 				/>
