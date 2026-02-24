@@ -9,7 +9,7 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {SETTINGS_DYNAMIC_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
-import {CAREER_FAIR_EVENTS_DYNAMIC_ROUTES} from '@career/_lib/constants/constant';
+import {CAREER_FAIR_EVENTS_DYNAMIC_ROUTES} from '@career/_lib/constants/routes.constants';
 
 export const getDefaultRoute = ({
 	type,
