@@ -36,7 +36,3 @@ export const hasNestedField = ({data, fieldPath}: {data: Record<string, FieldVal
 
 	return true;
 };
-
-export const omitEmptyStrings = ({data}: {data: FieldValues}): FieldValues => {
-	return Object.fromEntries(Object.entries(data).filter(([_, value]) => value !== ''));
-};

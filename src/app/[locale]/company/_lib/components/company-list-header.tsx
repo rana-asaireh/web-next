@@ -4,13 +4,13 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
-import {ICompanyListHeaderProps} from '@graduates/_lib/models/company.interface';
-import {COMPANIES_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
+import {ICompanyListHeaderProps} from '@company/_lib/models/company.interface';
+import {COMPANIES_PERMISSIONS} from '@company/_lib/permissions/company.permissions';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {COMPANY_APIS} from '@graduates/_lib/constants/apis';
+import {COMPANY_APIS} from '@company/_lib/constants/apis';
 
 const CompanyListHeader = ({onClickAdd}: ICompanyListHeaderProps): ReactNode => {
-	const t = useTranslations('company');
+	const t = useTranslations('companies');
 
 	return (
 		<Flex

@@ -1,5 +1,5 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {COMPANIES_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
+import {COMPANIES_PERMISSIONS} from '@company/_lib/permissions/company.permissions';
 
 /**
  * Checks if the user is allowed to access companies list based on user details.

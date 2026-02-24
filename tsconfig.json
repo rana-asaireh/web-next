@@ -79,6 +79,9 @@
       "@graduates/*": [
         "./src/app/[locale]/graduates/*"
       ],
+      "@company/*": [
+        "./src/app/[locale]/company/*"
+      ],
       "@locale/*": [
         "./src/app/[locale]/*"
       ],

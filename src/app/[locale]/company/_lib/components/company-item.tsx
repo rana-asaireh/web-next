@@ -2,19 +2,19 @@
 
 import {ReactNode} from 'react';
 import {Card, Divider, Flex, SimpleGrid, Stack, Title} from '@mantine/core';
-import InfoItem from '@graduates/_lib/components/company/info-item';
-import {ICompanyItemProps} from '@graduates/_lib/models/company.interface';
+import CompanyInfoItem from '@locale/company/_lib/components/company-info-item';
+import {ICompanyItemProps} from '@company/_lib/models/company.interface';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useLocale, useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import KbPillInfoItem from '@core-adapter/_lib/components/kb-pill-info-item/kb-pill-info-item';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {getCompanyContactFields} from '@graduates/_lib/utils/company';
-import {COMPANIES_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
+import {getCompanyContactFields} from '@company/_lib/utils/company';
+import {COMPANIES_PERMISSIONS} from '@company/_lib/permissions/company.permissions';
 
 const CompanyItem = ({company, onEdit, onClickDeleteOrRestore}: ICompanyItemProps): ReactNode => {
-	const t = useTranslations('company');
+	const t = useTranslations('companies');
 	const locale = useLocale() as LANGUAGES_ABBREVIATION;
 	const {company_name, cr_number, country, city, sector, deleted} = company ?? {};
 	const contactFields = getCompanyContactFields({company, t});
@@ -49,8 +49,8 @@ const CompanyItem = ({company, onEdit, onClickDeleteOrRestore}: ICompanyItemProp
 				</Flex>
 				<Divider />
 				<Stack gap="sm" px="md">
-					<InfoItem label={t('cr_number')} value={cr_number ?? t('not_found')} />
-					<InfoItem
+					<CompanyInfoItem label={t('cr_number')} value={cr_number ?? t('not_found')} />
+					<CompanyInfoItem
 						label={t('country')}
 						value={
 							!!country
@@ -58,7 +58,7 @@ const CompanyItem = ({company, onEdit, onClickDeleteOrRestore}: ICompanyItemProp
 								: t('not_found')
 						}
 					/>
-					<InfoItem
+					<CompanyInfoItem
 						label={t('city')}
 						value={
 							!!city
@@ -66,7 +66,7 @@ const CompanyItem = ({company, onEdit, onClickDeleteOrRestore}: ICompanyItemProp
 								: t('not_found')
 						}
 					/>
-					<InfoItem
+					<CompanyInfoItem
 						label={t('sector')}
 						value={
 							!!sector

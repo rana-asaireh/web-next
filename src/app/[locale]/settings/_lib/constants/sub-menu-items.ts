@@ -52,8 +52,8 @@ import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.a
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
-import {COMPANIES_ROUTES} from '@graduates/_lib/constants/routes.constants';
-import {COMPANIES_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
+import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
+import {COMPANIES_PERMISSIONS} from '@company/_lib/permissions/company.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,

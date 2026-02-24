@@ -397,8 +397,8 @@ export const USER_PERMISSIONS = {
 	ADMIN_ACCESS_REQUEST_UPDATE_STATUS: 'adminAccessRequest_update_status',
 	DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS: 'dashboardItems_view_candidate_analytics',
 	JOB_POST_LIST_APPLICANTS_WEIGHTED_FORMS_SCORES: 'jobPost_list_applicants_weighted_forms_scores',
-	CLIENTS_LIST: 'clients_list',
-	CLIENTS_CREATE: 'clients_create',
-	CLIENTS_UPDATE: 'clients_update',
-	CLIENTS_DELETE: 'clients_delete'
+	COMPANIES_LIST: 'clients_list',
+	COMPANIES_CREATE: 'clients_create',
+	COMPANIES_UPDATE: 'clients_update',
+	COMPANIES_DELETE: 'clients_delete'
 };
