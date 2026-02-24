@@ -14,7 +14,6 @@ import {
 	CareerFairEventFormFirstColSchema,
 	CareerFairEventFormSecondColSchema
 } from '@career/_lib/utils/career-fair-events-schema';
-import dayjs from 'dayjs';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export const useCareerFairEventForm = ({
@@ -23,7 +22,7 @@ export const useCareerFairEventForm = ({
 	careerFairEventData?: ICareerFairEvent;
 }): IUseCareerFairEventsFormReturn => {
 	const t = useTranslations('career_fair_events');
-	const {setErrors, resetErrors} = useError();
+	const {error, setErrors, resetErrors} = useError();
 	const router = useRouter();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const {careerFairEventsActions, successMessageMap} = useCareerFairEventActions();
@@ -60,12 +59,7 @@ export const useCareerFairEventForm = ({
 		resetErrors();
 		try {
 			const actions = careerFairEventsActions({id: careerFairEventData?._id});
-			const payload = {
-				...formValues,
-				start_date: dayjs(formValues.start_date).format('YYYY-MM-DD'),
-				end_date: dayjs(formValues.end_date).format('YYYY-MM-DD')
-			};
-			await actions[actionType](payload);
+			await actions[actionType](formValues);
 
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [CAREER_FAIR_EVENTS_API_LINKS.GET_ALL],
@@ -73,7 +67,7 @@ export const useCareerFairEventForm = ({
 			});
 			redirectToPreviousRoute({defaultRoute: CAREER_FAIR_EVENTS_ROUTES.LIST});
 			showSuccessToast({
-				message: successMessageMap[actionType](payload?.name)
+				message: successMessageMap[actionType](formValues?.name)
 			});
 		} catch (error) {
 			setErrors(error as Errors);
@@ -81,6 +75,7 @@ export const useCareerFairEventForm = ({
 	};
 
 	return {
+		error,
 		handleSubmit,
 		methods,
 		careerFairEventFormFirstColSchema,

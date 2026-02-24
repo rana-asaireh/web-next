@@ -20,8 +20,8 @@ const CareerFairEventsCardExtraActions = ({
 
 	return (
 		<>
-			<KbCardActionButton icon={IconQrcode} color={LAYOUT_COLORS.BLACK} onClick={() => openQrCode} />
-			<KbCardActionButton icon={IconLink} color={LAYOUT_COLORS.BLACK} onClick={() => openShareLink} />
+			<KbCardActionButton icon={IconQrcode} color={LAYOUT_COLORS.BLACK} onClick={openQrCode} />
+			<KbCardActionButton icon={IconLink} color={LAYOUT_COLORS.BLACK} onClick={openShareLink} />
 			<KbProtected
 				isVisible={
 					CAREER_FAIR_EVENTS_PERMISSIONS.canShowCareerFairEventsDetails().requiredPermissions &&

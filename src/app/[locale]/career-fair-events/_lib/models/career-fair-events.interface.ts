@@ -51,17 +51,11 @@ export interface IUseCareerFairEventsFormReturn {
 	methods: UseFormReturn<ICareerFairEvent>;
 	careerFairEventFormFirstColSchema: InputSchema[];
 	careerFairEventFormSecondColSchema: InputSchema[];
+	error: Errors | null;
 }
 export interface IUseCareerFairEventQr {
 	qrSource: string;
 	handleDownload: () => void;
-}
-
-export interface IUseCareerFairEventShareModal {
-	opened: boolean;
-	shareUrl: string;
-	openShareModal: (event: ICareerFairEvent) => void;
-	closeShareModal: () => void;
 }
 
 export interface ICareerFairEventsCard {
@@ -71,13 +65,6 @@ export interface ICareerFairEventsCard {
 }
 
 export type ICareerFairEventsCardExtraActions = ICareerFairEventsCard;
-
-export interface IUseCareerFairEventQrModal {
-	opened: boolean;
-	qrUrl: string;
-	openQrModal: (event: ICareerFairEvent) => void;
-	closeQrModal: () => void;
-}
 
 export interface ICareerFairInfoItem {
 	title: string;

@@ -1,6 +1,6 @@
 import {ICareerFairEvent, ICareerFairInfoItem} from '@career/_lib/models/career-fair-events.interface';
 import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
+import {formatDate, getFieldTranslation, getUserFullAddress} from '@bloovo/web-core/utils';
 import {FILE_INPUT_TYPE, FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {IKbOptionsCallBackParams, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
@@ -32,11 +32,12 @@ export const CareerFairEventCardSchema = ({
 		locale,
 		translationKey: 'job_post'
 	});
+	const fullAddress = getUserFullAddress({t, city: cityName, country: countryName});
 
 	return [
 		{
 			title: '',
-			value: `${countryName}${t('comma')} ${cityName}`
+			value: fullAddress
 		},
 		{
 			title: t('address'),
@@ -153,6 +154,7 @@ export const CareerFairEventFormFirstColSchema = ({
 			placeholder: t('select'),
 			inputType: INPUT_TYPE.DATE_PICKER,
 			minDate: todayDate,
+			outputDateFormatPattern: 'YYYY-MM-DD',
 			validations: [
 				{rule: 'required'},
 				{
@@ -170,6 +172,7 @@ export const CareerFairEventFormFirstColSchema = ({
 			name: 'end_date',
 			label: t('end_date'),
 			placeholder: t('select'),
+			outputDateFormatPattern: 'YYYY-MM-DD',
 			inputType: INPUT_TYPE.DATE_PICKER,
 			minDate: tomorrowDate,
 			validations: [
