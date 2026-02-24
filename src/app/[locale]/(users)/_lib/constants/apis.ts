@@ -56,7 +56,7 @@ export const ADMIN_USERS_APIS = {
 	GET_USERS: '/admins'
 };
 
-export const ACCOUNT_SETTINGS_APIS = {
+export const USER_SETTINGS_APIS = {
 	CHANGE_PASSWORD: '/users/change-password',
 	UPDATE_PROFILE_PICTURE: '/users/profile-picture',
 	GET_LOGIN_ACTIVITY: ({userId, page}: {userId: string; page: number}): string =>
