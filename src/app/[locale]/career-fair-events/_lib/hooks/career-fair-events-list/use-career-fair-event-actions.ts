@@ -71,7 +71,7 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 		router.push(getRouteWithLocale({route: CAREER_FAIR_EVENTS_ROUTES.CREATE}));
 	};
 	const onClickViewDetailsButton = ({id}: {id: string}) => {
-		router.push(CAREER_FAIR_EVENTS_ROUTES.DETAILS.replace('[id]', id));
+		router.push(getRouteWithLocale({route: CAREER_FAIR_EVENTS_ROUTES.DETAILS.replace('[id]', id)}));
 	};
 
 	return {
