@@ -903,13 +903,13 @@
 			}
 		},
 		{
-			"key": "company",
+			"key": "companies",
 			"translations": {
 				"AR": {
-					"name": "الشركة"
+					"name": "الشركات"
 				},
 				"EN": {
-					"name": "Company"
+					"name": "Companies"
 				}
 			}
 		}
