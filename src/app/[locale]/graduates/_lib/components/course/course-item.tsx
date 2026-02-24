@@ -10,7 +10,7 @@ import {IconChartBar, IconClock, IconStack, IconWorld} from '@tabler/icons-react
 import KbPillInfoItem from '@core-adapter/_lib/components/kb-pill-info-item/kb-pill-info-item';
 
 const CourseItem = ({course, index, onEdit, onDelete}: ICourseItemProps): ReactNode => {
-	const t = useTranslations('course');
+	const t = useTranslations('courses');
 	const {category, level, duration, language, courseTitle, canEdit} = course ?? {};
 
 	const contactFields = [

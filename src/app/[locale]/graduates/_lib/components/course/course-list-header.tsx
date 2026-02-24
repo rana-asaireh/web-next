@@ -5,7 +5,7 @@ import {IconPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 
 const CourseListHeader = ({onClickAdd}: ICourseListHeaderProps): ReactNode => {
-	const t = useTranslations('course');
+	const t = useTranslations('courses');
 
 	return (
 		<KbButton

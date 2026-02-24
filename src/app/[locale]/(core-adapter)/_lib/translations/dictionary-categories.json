@@ -903,18 +903,18 @@
 			}
 		},
 		{
-			"key": "company",
+			"key": "companies",
 			"translations": {
 				"AR": {
-					"name": "الشركة"
+					"name": "الشركات"
 				},
 				"EN": {
-					"name": "Company"
+					"name": "Companies"
 				}
 			}
 		},
 		{
-			"key": "course",
+			"key": "courses",
 			"translations": {
 				"AR": {
 					"name": "الدورة"

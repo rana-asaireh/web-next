@@ -16,7 +16,7 @@ export const COURSES: ICourse[] = [
 		duration: '6 months',
 		language: 'English',
 		applicantsCount: 120,
-		type: 'course',
+		type: 'courses',
 		canDeleted: true,
 		translations: {}
 	},
@@ -34,7 +34,7 @@ export const COURSES: ICourse[] = [
 		duration: '6 months',
 		language: 'English',
 		applicantsCount: 120,
-		type: 'course',
+		type: 'courses',
 		canDeleted: true,
 		translations: {}
 	},
@@ -52,7 +52,7 @@ export const COURSES: ICourse[] = [
 		duration: '6 months',
 		language: 'English',
 		applicantsCount: 120,
-		type: 'course',
+		type: 'courses',
 		canDeleted: true,
 		translations: {}
 	},
@@ -70,7 +70,7 @@ export const COURSES: ICourse[] = [
 		duration: '6 months',
 		language: 'English',
 		applicantsCount: 120,
-		type: 'course',
+		type: 'courses',
 		canDeleted: true,
 		translations: {}
 	},
@@ -88,7 +88,7 @@ export const COURSES: ICourse[] = [
 		duration: '6 months',
 		language: 'English',
 		applicantsCount: 120,
-		type: 'course',
+		type: 'courses',
 		canDeleted: true,
 		translations: {}
 	}

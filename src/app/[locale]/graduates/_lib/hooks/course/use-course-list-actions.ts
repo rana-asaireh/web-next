@@ -24,7 +24,7 @@ export const useCourseListActions = ({
 	queryString?: string;
 	closeModal?: () => void;
 }): IUseCourseListActionsReturn => {
-	const t = useTranslations('course');
+	const t = useTranslations('courses');
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {setErrors} = useError();
 
@@ -55,7 +55,7 @@ export const useCourseListActions = ({
 			});
 
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [COURSE_APIS.SEARCH({queryString})]
+				keysToRevalidate: [COURSE_APIS.LIST({queryString})]
 			});
 
 			closeModal?.();

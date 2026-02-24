@@ -9,7 +9,7 @@ import {isAllowedToAccessEmployerEditJob} from '@jobs/edit-job/[jobId]/_guards/g
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessAdminJobsList} from '../admin-list/_guards/guard';
 import {COURSES_ROUTES} from '@graduates/_lib/constants/routes.constants';
-import {isAllowedToAccessCoursesList} from '@settings/(main-layout-with-side-navigation)/courses/_guards/guards';
+import {isAllowedToAccessCoursesList} from '@jobs/(main-layout-with-side-navigation)/courses/_guards/guards';
 
 export const JOBS_GUARD: IGuards = {
 	'/jobs/[jobId]/applications': (user: IUserFullData) => isAllowedToAccessApplications({user}),

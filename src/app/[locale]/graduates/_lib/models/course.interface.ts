@@ -1,6 +1,5 @@
-import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
-import {IUseKbFetchResponse} from '@bloovo/web-core/models';
 
 export interface ICourse extends IKbListCardItem {
 	_id: string;
@@ -19,15 +18,9 @@ export interface ICourse extends IKbListCardItem {
 	canEdit?: boolean;
 }
 
-export interface ICourseListResponse {
+export interface ICourseListResponse extends IElasticResponse {
 	docs: ICourse[];
-	totalDocs: number;
-	limit: number;
-	page: number;
-	pages: number;
 }
-
-export type IUseGetCoursesReturn = IUseKbFetchResponse<ICourseListResponse>;
 
 export interface IUseCourseListReturn {
 	data: ICourseListResponse | undefined;

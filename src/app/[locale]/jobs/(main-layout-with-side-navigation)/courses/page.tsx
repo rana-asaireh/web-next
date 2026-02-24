@@ -12,7 +12,7 @@ import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const CoursesListPage = (): ReactNode => {
-	const t = useTranslations('course');
+	const t = useTranslations('courses');
 	const {data, isLoading, handleAdd, handleEdit, handleDelete} = useCourseList();
 
 	//TODO: to be removed on api integration
