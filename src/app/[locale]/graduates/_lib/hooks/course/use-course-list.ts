@@ -30,7 +30,7 @@ const useCourseList = (): IUseCourseListReturn => {
 	const handleDelete = (course: ICourse) => {
 		modals.openConfirmModal({
 			title: t('delete_title'),
-			children: t('delete_content', {name: course.courseTitle}),
+			children: t('delete_content', {name: course.title}),
 			labels: {confirm: t('submit'), cancel: t('cancel')},
 			onConfirm: async () => {
 				// Action logic will be added here
@@ -39,8 +39,18 @@ const useCourseList = (): IUseCourseListReturn => {
 		});
 	};
 
+	const courses =
+		data?.hits?.hits?.map((hit) => ({
+			...hit._source,
+			_id: hit._id
+		})) ?? [];
+
+	const totalDocs = data?.hits?.total?.value ?? 0;
+
 	return {
 		data,
+		courses,
+		totalDocs,
 		isLoading,
 		handleAdd,
 		handleEdit,

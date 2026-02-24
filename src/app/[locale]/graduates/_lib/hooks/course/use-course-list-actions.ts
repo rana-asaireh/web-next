@@ -68,8 +68,8 @@ export const useCourseListActions = ({
 
 	const getSuccessMessage = ({actionType, course}: {actionType: ActionType; course: ICourse}): string => {
 		const messages: Partial<Record<ActionType, string>> = {
-			delete: t('delete_value_success', {value: course.courseTitle}),
-			restore: t('restore_value_success', {value: course.courseTitle})
+			delete: t('delete_value_success', {value: course.title}),
+			restore: t('restore_value_success', {value: course.title})
 		};
 
 		return messages[actionType] || '';

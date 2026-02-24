@@ -33,6 +33,17 @@
 		"restore_value_success": "تم استعادة الدورة {value} بنجاح",
 		"no_of_applicants": "عدد المتقدمين",
 		"courses_count": "{count} دورة",
-		"course_type": "نوع الدورة"
+		"course_type": "نوع الدورة",
+		"course_id": "معرّف الدورة",
+		"location_type": "الموقع",
+		"start_date": "تاريخ بدء الدورة",
+		"end_date": "تاريخ انتهاء الدورة",
+		"visible_to_candidates": "مرئي للمرشحين",
+		"internal_course": "دورة داخلية",
+		"enter_course_title": "أدخل عنوان الدورة",
+		"enter_course_id": "أدخل معرّف الدورة",
+		"select_start_date": "اختر تاريخ البدء",
+		"select_end_date": "اختر تاريخ الانتهاء",
+		"not_found": "غير متاح"
 	}
 }

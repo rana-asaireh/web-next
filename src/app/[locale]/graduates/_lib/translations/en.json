@@ -32,6 +32,17 @@
 		"restore_value_success": "Course {value} restored successfully",
 		"no_of_applicants": "No. of Applicants",
 		"courses_count": "{count} Courses",
-		"course_type": "Course Type"
+		"course_type": "Course Type",
+		"course_id": "Course ID",
+		"location_type": "Location",
+		"start_date": "Course Start Date",
+		"end_date": "Course End Date",
+		"visible_to_candidates": "Visible to Candidates",
+		"internal_course": "Internal Course",
+		"enter_course_title": "Enter course title",
+		"enter_course_id": "Enter course ID",
+		"select_start_date": "Select start date",
+		"select_end_date": "Select end date",
+		"not_found": "N/A"
 	}
 }

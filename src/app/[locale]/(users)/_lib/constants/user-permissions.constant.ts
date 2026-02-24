@@ -400,5 +400,9 @@ export const USER_PERMISSIONS = {
 	COMPANIES_LIST: 'clients_list',
 	COMPANIES_CREATE: 'clients_create',
 	COMPANIES_UPDATE: 'clients_update',
-	COMPANIES_DELETE: 'clients_delete'
+	COMPANIES_DELETE: 'clients_delete',
+	COURSES_LIST: 'courses_list',
+	COURSES_CREATE: 'courses_create',
+	COURSES_UPDATE: 'courses_update',
+	COURSES_DELETE: 'courses_delete'
 };

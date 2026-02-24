@@ -1,17 +1,21 @@
+import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/course.permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 /**
- * Checks if the user is allowed to access add job based on user details.
+ * Checks if the user is allowed to access courses list based on user details.
  * @param {object} user - The user detail.
- * @returns {boolean} - Returns true if the user is allowed to access add job page.
+ * @returns {boolean} - Returns true if the user is allowed to access courses list page.
  */
 
-//TODO:: to implement guard depending on the user later
-export const isAllowedToAccessCoursesList = ({user: _user}: {user: IUserFullData}): boolean => {
-	// if (user) {
-	// 	const {type, permissions} = user;
-
-	// } //TODO: to be update on api permissions integration
+export const isAllowedToAccessCoursesList = ({user}: {user: IUserFullData}): boolean => {
+	if (user) {
+		const {permissions} = user;
+		hasPermissions({
+			requiredPermissions: COURSES_PERMISSIONS.canViewCoursesList().requiredPermissions ?? [],
+			userPermissions: permissions
+		});
+	}
 
 	return true;
 };
