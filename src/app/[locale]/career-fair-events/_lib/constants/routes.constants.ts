@@ -6,4 +6,4 @@ export const CAREER_FAIR_EVENTS_ROUTES = {
 	REGISTRATION: '/jobs/career-fair-event-registration/[id]'
 };
 
-export const CAREER_FAIR_EVENTS_DYNAMIC_ROUTES = ['/career-fair-events/update/[id]'];
+export const CAREER_FAIR_EVENTS_DYNAMIC_ROUTES = [CAREER_FAIR_EVENTS_ROUTES.UPDATE];

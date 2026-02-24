@@ -1,4 +1,3 @@
-import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
@@ -7,19 +6,15 @@ import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {CAREER_FAIR_EVENTS_API_LINKS} from '@career/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {useState} from 'react';
+import {useTransition} from 'react';
 import {useTranslations} from 'next-intl';
 import {IUseCareerFairEventsActions} from '@career/_lib/models/career-fair-events.interface';
-
-const SUPPORTED_ACTION_TYPES: ActionType[] = ['create', 'update', 'delete', 'restore'];
-
-const isSupportedActionType = (value: string): value is ActionType =>
-	SUPPORTED_ACTION_TYPES.includes(value as ActionType);
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 	const router = useRouter();
-	const [isLoading, setIsLoading] = useState(false);
 	const t = useTranslations('career_fair_events');
+	const [isPending, startTransition] = useTransition();
 
 	const careerFairEventsActions = ({id}: {id?: string}): FormActionHandlers => {
 		return {
@@ -50,10 +45,7 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 		};
 	};
 	const onClickEditButton = ({item}: {item: IKbListCardItem}) => {
-		handleRouting({
-			targetUrl: CAREER_FAIR_EVENTS_ROUTES.UPDATE.replace('[id]', item._id),
-			router
-		});
+		router.push(getRouteWithLocale({route: CAREER_FAIR_EVENTS_ROUTES.UPDATE.replace('[id]', item._id)}));
 	};
 	const successMessageMap: Record<ActionType, (name: string) => string> = {
 		create: () => t('created_successfully'),
@@ -62,37 +54,24 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 		restore: (value) => t('restore_value_success', {value})
 	};
 
-	const onClickDeleteButton = async ({actionType, item}: {actionType: string; item: IKbListCardItem}) => {
-		if (!isSupportedActionType(actionType)) {
-			return;
-		}
-		try {
-			setIsLoading(true);
+	const onClickDeleteButton = async ({actionType, item}: {actionType: ActionType; item: IKbListCardItem}) => {
+		startTransition(async () => {
 			const actions = careerFairEventsActions({id: item._id});
 			await actions[actionType](item);
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [CAREER_FAIR_EVENTS_API_LINKS.GET_ALL]
 			});
 			showSuccessToast({
-				message: successMessageMap[actionType](item?.name)
+				message: successMessageMap[actionType](item?.name)!
 			});
-		} finally {
-			setIsLoading(false);
-		}
+		});
 	};
 
 	const onClickCreateButton = () => {
-		handleRouting({
-			targetUrl: CAREER_FAIR_EVENTS_ROUTES.CREATE,
-			router
-		});
+		router.push(getRouteWithLocale({route: CAREER_FAIR_EVENTS_ROUTES.CREATE}));
 	};
 	const onClickViewDetailsButton = ({id}: {id: string}) => {
-		handleRouting({
-			withLocale: false,
-			targetUrl: CAREER_FAIR_EVENTS_ROUTES.DETAILS.replace('[id]', id),
-			router
-		});
+		router.push(getRouteWithLocale({route: CAREER_FAIR_EVENTS_ROUTES.DETAILS.replace('[id]', id)}));
 	};
 
 	return {
@@ -102,7 +81,7 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 		onClickEditButton,
 		successMessageMap,
 		onClickViewDetailsButton,
-		isLoading
+		isLoading: isPending
 	};
 };
 
