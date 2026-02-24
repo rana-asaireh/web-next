@@ -12,11 +12,7 @@ import {useTranslations} from 'next-intl';
 import CareerFairEventsCardExtraActions from './career-fair-events-card-actions';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 
-export const CareerFairEventsCard = ({
-	careerFairEvent,
-	handleShareLinkClick,
-	handleQrCodeClick
-}: ICareerFairEventsCard): React.ReactElement => {
+export const CareerFairEventsCard = ({careerFairEvent}: ICareerFairEventsCard): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
 	const {deleted, job_title} = careerFairEvent;
 	const {imageSrc, careerFairEventCardSchema, requiredPermissions} = useCareerFairEventCard({careerFairEvent});
@@ -107,13 +103,7 @@ export const CareerFairEventsCard = ({
 						itemTitle={careerFairEvent.job_title}
 						onClickDeleteButton={handleDeleteOrRestore}
 						onClickEditButton={onClickEditButton}
-						extraActions={
-							<CareerFairEventsCardExtraActions
-								careerFairEvent={careerFairEvent}
-								handleShareLinkClick={handleShareLinkClick}
-								handleQrCodeClick={handleQrCodeClick}
-							/>
-						}
+						extraActions={<CareerFairEventsCardExtraActions careerFairEvent={careerFairEvent} />}
 					/>
 				</Flex>
 			</Flex>

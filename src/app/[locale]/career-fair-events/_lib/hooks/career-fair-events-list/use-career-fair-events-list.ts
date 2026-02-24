@@ -8,18 +8,16 @@ import {
 
 const useCareerFairEventsList = (): IUseCareerFairEventsListFetch => {
 	const searchParams = useSearchParams();
-	const page = searchParams.get('page') ?? '1';
-	const params = new URLSearchParams(searchParams.toString());
-	params.delete('page');
-
-	const restQueryString = params.toString() ? `&${params.toString()}` : '';
+	const params = new URLSearchParams(searchParams);
+	if (!params.get('page')) params.append('page', '1');
+	const queryString = params.toString();
 
 	const {
 		data: careerFairEventsList,
 		isLoading,
 		error
 	} = useKbFetch<ICareerFairEventsResponse>({
-		url: `${CAREER_FAIR_EVENTS_API_LINKS.GET_ALL}?page=${page}${restQueryString}&sort=created_at:desc`
+		url: `${CAREER_FAIR_EVENTS_API_LINKS.GET_ALL}?${queryString}&sort=created_at:desc`
 	});
 
 	return {

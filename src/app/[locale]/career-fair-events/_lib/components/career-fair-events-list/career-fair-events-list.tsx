@@ -9,23 +9,15 @@ import {CareerFairEventsListHeader} from '@career/_lib/components/career-fair-ev
 import CareerFairEventsListLoading from '@career/_lib/components/career-fair-events-list/career-fair-events-list-loading';
 import {CareerFairEventsCard} from '@career/_lib/components/career-fair-events-list/career-fair-events-card';
 import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
-import useCareerFairEventActions from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-actions';
-import useCareerFairEventShareModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-share-modal';
-import CareerFairEventShareModal from '@career/_lib/components/career-fair-events-list/career-fair-event-share-modal';
-import useCareerFairEventQrModal from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-qr-modal';
-import CareerFairEventQrModal from './career-fair-event-qr-modal';
 
 const CareerFairEventsList = (): ReactNode => {
 	const {careerFairEventsList, isLoading, error} = useCareerFairEventsList();
-	const {onClickCreateButton} = useCareerFairEventActions();
-	const {opened: isShareModalOpened, shareUrl, openShareModal, closeShareModal} = useCareerFairEventShareModal();
-	const {opened: isQrModalOpened, qrUrl, openQrModal, closeQrModal} = useCareerFairEventQrModal();
-	const {docs: careerFairEventsDocs, page, totalPages} = careerFairEventsList || {};
+	const {docs: careerFairEventsDocs, page, totalPages, totalDocs} = careerFairEventsList || {};
 
 	return (
 		<KbPrimaryListLayout
 			isLoading={isLoading}
-			totalDocs={careerFairEventsDocs?.length}
+			totalDocs={totalDocs}
 			page={page}
 			pages={totalPages}
 			searchResetConfig={{
@@ -37,22 +29,15 @@ const CareerFairEventsList = (): ReactNode => {
 			}}
 			error={error}
 			contentLoading={<CareerFairEventsListLoading />}
-			headerSecondaryChildren={<CareerFairEventsListHeader handleCreate={onClickCreateButton} />}
+			headerSecondaryChildren={<CareerFairEventsListHeader />}
 		>
-			{!!careerFairEventsList?.docs?.length && (
+			{!!careerFairEventsDocs?.length && (
 				<SimpleGrid cols={{base: 1, lg: 2}}>
-					{careerFairEventsList.docs.map((careerFairEvent: ICareerFairEvent) => (
-						<CareerFairEventsCard
-							key={careerFairEvent._id}
-							careerFairEvent={careerFairEvent}
-							handleShareLinkClick={openShareModal}
-							handleQrCodeClick={openQrModal}
-						/>
+					{careerFairEventsDocs.map((careerFairEvent: ICareerFairEvent) => (
+						<CareerFairEventsCard key={careerFairEvent._id} careerFairEvent={careerFairEvent} />
 					))}
 				</SimpleGrid>
 			)}
-			<CareerFairEventShareModal opened={isShareModalOpened} shareUrl={shareUrl} onClose={closeShareModal} />
-			<CareerFairEventQrModal opened={isQrModalOpened} qrUrl={qrUrl} onClose={closeQrModal} />
 		</KbPrimaryListLayout>
 	);
 };
