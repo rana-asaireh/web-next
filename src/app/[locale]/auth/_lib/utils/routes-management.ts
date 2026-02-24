@@ -132,7 +132,7 @@ export const redirectToAuthorizedRoute = async ({
 			break;
 		case USER_TYPE.COMPANY:
 			handleRouting({
-				targetUrl: DEFAULT_ROUTES?.COMPANY,
+				targetUrl: DEFAULT_ROUTES.COMPANY,
 				router
 			});
 			break;
