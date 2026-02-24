@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {Center, Flex} from '@mantine/core';
+import {Avatar, Center, Flex} from '@mantine/core';
 import {getStreamableFileUrl} from '@bloovo/web-core/utils';
 import {KbImage} from '@bloovo/web-core/ui';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
@@ -17,17 +17,21 @@ const UserPicture = ({profilePicture}: {profilePicture?: string}): ReactNode => 
 	const IconUser = <IconUserFilled size={40} color="var(--mantine-color-primary-filled)" />;
 
 	const {isSmallScreen} = useScreen();
-	const {h, w} = isSmallScreen ? {h: 116, w: 108} : {h: 232, w: 216};
+	const {containerH, containerW} = isSmallScreen
+		? {containerH: 116, containerW: 108}
+		: {containerH: 232, containerW: 216};
+	const innerH = containerH - 16;
+	const innerW = containerW - 16;
 
 	return (
-		<Flex p="sm" bd="1px solid gray.3" bdrs="md" h={h} w={w}>
+		<Flex p="sm" bd="1px solid gray.3" bdrs="md" h={containerH} w={containerW}>
 			{imageSrc ? (
-				<Center bg={'gray.1'} bdrs="sm">
+				<Center bdrs="sm">
 					<KbImage
 						schema={{
 							defaultIcon: IconUser,
-							width: w - 16,
-							height: h - 16,
+							width: innerW,
+							height: innerH,
 							src: imageSrc,
 							fit: 'contain',
 							radius: 'md'
@@ -35,9 +39,9 @@ const UserPicture = ({profilePicture}: {profilePicture?: string}): ReactNode => 
 					/>
 				</Center>
 			) : (
-				<Center bg={'gray.1'} bdrs="sm" w={w - 16} h={h - 16}>
+				<Avatar w={innerW} h={innerH} radius="sm">
 					{IconUser}
-				</Center>
+				</Avatar>
 			)}
 		</Flex>
 	);
