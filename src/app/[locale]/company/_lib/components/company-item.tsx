@@ -2,7 +2,7 @@
 
 import {ReactNode} from 'react';
 import {Card, Divider, Flex, SimpleGrid, Stack, Title} from '@mantine/core';
-import InfoItem from '@locale/company/_lib/components/company-info-item';
+import CompanyInfoItem from '@locale/company/_lib/components/company-info-item';
 import {ICompanyItemProps} from '@company/_lib/models/company.interface';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useLocale, useTranslations} from 'next-intl';
@@ -49,8 +49,8 @@ const CompanyItem = ({company, onEdit, onClickDeleteOrRestore}: ICompanyItemProp
 				</Flex>
 				<Divider />
 				<Stack gap="sm" px="md">
-					<InfoItem label={t('cr_number')} value={cr_number ?? t('not_found')} />
-					<InfoItem
+					<CompanyInfoItem label={t('cr_number')} value={cr_number ?? t('not_found')} />
+					<CompanyInfoItem
 						label={t('country')}
 						value={
 							!!country
@@ -58,7 +58,7 @@ const CompanyItem = ({company, onEdit, onClickDeleteOrRestore}: ICompanyItemProp
 								: t('not_found')
 						}
 					/>
-					<InfoItem
+					<CompanyInfoItem
 						label={t('city')}
 						value={
 							!!city
@@ -66,7 +66,7 @@ const CompanyItem = ({company, onEdit, onClickDeleteOrRestore}: ICompanyItemProp
 								: t('not_found')
 						}
 					/>
-					<InfoItem
+					<CompanyInfoItem
 						label={t('sector')}
 						value={
 							!!sector
