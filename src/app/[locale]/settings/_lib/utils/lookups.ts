@@ -1,4 +1,4 @@
-import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
+import {IKbDropdown, IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IKbOption} from '@bloovo/web-core/ui';
 import {IBaseLookup} from '../models/lookups.interface';
 import {
@@ -14,7 +14,7 @@ import {getFieldTranslation, getStreamableFileUrl, isNullable} from '@bloovo/web
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {LookupsType, LookupsValues} from '../models/lookups.type';
 import {BASE_LOOKUPS_API_LINK, SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {revalidateByBaseApiKeys, SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {COMMON_LOOKUPS_FIELDS} from '@settings/_lib/constants/lookups.routes.contstants';
 
 /**
@@ -270,4 +270,46 @@ export const buildLookupUrl = ({
 	}
 
 	return decodeURIComponent(`${basePath}?${params.toString()}`);
+};
+
+/**
+ * Returns `options` + `dropdownConfig` + `SWRConfig` for a lookup-based dropdown.
+ * Spread the result directly into your InputSchema to avoid duplicating
+ * getLookupOptions / buildLookupUrl boilerplate.
+ *
+ * @example
+ * {
+ *   inputType: INPUT_TYPE.DROPDOWN,
+ *   name: 'sector',
+ *   ...getLookupDropdownConfig({lookupValue: 'sectors', locale}),
+ * }
+ */
+export const getLookupDropdownConfig = ({
+	lookupValue,
+	locale,
+	lookupType = 'job_post',
+	listOrder = 'job_post:asc',
+	queryString = '',
+	affectingFieldKey,
+	affectingFieldQueryParamKey
+}: {
+	lookupValue: LookupsValues;
+	locale: string;
+	lookupType?: LookupsType;
+	listOrder?: string;
+	queryString?: string;
+	affectingFieldKey?: string;
+	affectingFieldQueryParamKey?: string;
+}): Pick<IKbDropdown, 'options' | 'dropdownConfig' | 'SWRConfig'> => {
+	return {
+		SWRConfig,
+		options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
+			return getLookupOptions({data, lookupType, locale});
+		},
+		dropdownConfig: {
+			api: buildLookupUrl({lookupType, lookupValue, queryString, listOrder}),
+			...(affectingFieldKey && {affectingFieldKey}),
+			...(affectingFieldQueryParamKey && {affectingFieldQueryParamKey})
+		}
+	};
 };

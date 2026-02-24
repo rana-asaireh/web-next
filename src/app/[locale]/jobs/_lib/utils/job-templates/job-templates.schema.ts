@@ -1,14 +1,13 @@
 import {fontSizeControlItems, INPUT_TYPE, VALIDATION_RULES} from '@bloovo/web-core/constants';
-import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
+import {InputSchema} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
 import {getLanguagesAndSkillsLevelsOptions} from '@core-adapter/_lib/utils/form.utils';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {FE_TO_API_ROLE_KEY_MAP} from '@jobs/_lib/constants/job-templates.constants';
 import {ICategory} from '@jobs/_lib/models/stages.interface';
-import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
+import {getLookupDropdownConfig} from '@settings/_lib/utils/lookups';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {IUserData} from '@users/_lib/models/user-data.interface';
 import {FunctionComponent} from 'react';
@@ -62,95 +61,35 @@ export const getJobTemplateBasicDetailsSchema = ({
 			name: 'sector',
 			label: t('sector'),
 			placeholder: t('select'),
-			SWRConfig,
 			searchable: true,
 			clearable: true,
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return getLookupOptions({
-					data,
-					lookupType: 'job_post',
-					locale
-				});
-			},
-			dropdownConfig: {
-				api: buildLookupUrl({
-					lookupType: 'job_post',
-					lookupValue: 'sectors',
-					queryString: '',
-					listOrder: 'job_post:asc'
-				})
-			}
+			...getLookupDropdownConfig({lookupValue: 'sectors', locale})
 		},
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
 			name: 'functional_area',
 			label: t('functional_area'),
 			placeholder: t('select'),
-			SWRConfig,
 			searchable: true,
 			clearable: true,
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return getLookupOptions({
-					data,
-					lookupType: 'job_post',
-					locale
-				});
-			},
-			dropdownConfig: {
-				api: buildLookupUrl({
-					lookupType: 'job_post',
-					lookupValue: 'functional-areas',
-					queryString: '',
-					listOrder: 'job_post:asc'
-				})
-			}
+			...getLookupDropdownConfig({lookupValue: 'functional-areas', locale})
 		},
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
 			name: 'minimum_education',
 			label: t('minimum_education'),
 			placeholder: t('select'),
-			SWRConfig,
 			searchable: true,
 			clearable: true,
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return getLookupOptions({
-					data,
-					lookupType: 'job_post',
-					locale
-				});
-			},
-			dropdownConfig: {
-				api: buildLookupUrl({
-					lookupType: 'job_post',
-					lookupValue: 'educational-levels',
-					queryString: '',
-					listOrder: 'job_post:asc'
-				})
-			}
+			...getLookupDropdownConfig({lookupValue: 'educational-levels', locale})
 		},
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
 			name: 'skills',
 			label: t('skills'),
 			placeholder: t('select'),
-			SWRConfig,
 			multiselect: true,
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return getLookupOptions({
-					data,
-					lookupType: 'job_post',
-					locale
-				});
-			},
-			dropdownConfig: {
-				api: buildLookupUrl({
-					lookupType: 'job_post',
-					lookupValue: 'skills',
-					queryString: '',
-					listOrder: 'job_post:asc'
-				})
-			}
+			...getLookupDropdownConfig({lookupValue: 'skills', locale})
 		}
 	];
 };
@@ -207,23 +146,8 @@ export const getJobTemplateLanguagesInputsSchema = ({
 				inputType: INPUT_TYPE.DROPDOWN,
 				name: 'language',
 				label: t('language'),
-				SWRConfig,
 				placeholder: t('select'),
-				options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-					return getLookupOptions({
-						data,
-						lookupType: 'job_post',
-						locale
-					});
-				},
-				dropdownConfig: {
-					api: buildLookupUrl({
-						lookupType: 'job_post',
-						lookupValue: 'languages',
-						queryString: '',
-						listOrder: 'job_post:asc'
-					})
-				},
+				...getLookupDropdownConfig({lookupValue: 'languages', locale}),
 				validations: [{rule: VALIDATION_RULES.REQUIRED}]
 			},
 			{
