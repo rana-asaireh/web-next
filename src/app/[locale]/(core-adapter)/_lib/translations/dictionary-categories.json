@@ -869,6 +869,17 @@
           }
         }
       },
+	  {
+			"key": "career_fair_events",
+			"translations": {
+				"AR": {
+					"name": "معارض الوظائف"
+				},
+				"EN": {
+					"name": "Career Fair Events"
+				}
+			}
+	  },
       {
         "key": "granted_users",
         "translations": {
