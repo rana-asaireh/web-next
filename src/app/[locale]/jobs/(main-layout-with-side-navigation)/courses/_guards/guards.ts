@@ -11,11 +11,12 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
 export const isAllowedToAccessCoursesList = ({user}: {user: IUserFullData}): boolean => {
 	if (user) {
 		const {permissions} = user;
-		hasPermissions({
+
+		return hasPermissions({
 			requiredPermissions: COURSES_PERMISSIONS.canViewCoursesList().requiredPermissions ?? [],
 			userPermissions: permissions
 		});
 	}
 
-	return true;
+	return false;
 };
