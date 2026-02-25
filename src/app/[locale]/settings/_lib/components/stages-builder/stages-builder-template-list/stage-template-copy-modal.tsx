@@ -39,13 +39,13 @@ export const StageTemplateCopyModal = ({
 			onSubmitClick={handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isLoadingSubmitStageTemplate}
 		>
-			<Stack gap={0}>
-				<Box pt="lg" pb="md">
+			<Stack gap="lg">
+				<Box pt="lg" pb="xs">
 					<Title fw="bold" c="gray.9" fz="lg">
 						{t('copy_template')}
 					</Title>
 				</Box>
-				<Box pt="md" pb="lg" mx="-lg">
+				<Box mx="-lg">
 					<Divider />
 				</Box>
 				<StageTemplateForm methods={methods} onSubmit={onSubmit} />
