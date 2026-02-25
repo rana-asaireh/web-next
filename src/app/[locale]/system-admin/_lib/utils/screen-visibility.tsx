@@ -34,7 +34,7 @@ const mapScreenToInputSchema = ({
 
 	const schema: InputSchema = {
 		name: screen.key,
-		label: label,
+		label,
 		inputType: INPUT_TYPE.SWITCH,
 		size: 'sm'
 	};
