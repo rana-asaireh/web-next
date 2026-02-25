@@ -2,6 +2,9 @@ import {useLocale} from 'next-intl';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {generateScreenVisibilityInputSchema} from '@settings/_lib/utils/screen-visibility';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {SCREEN_VISIBILITY_APIS} from '@system-admin/_lib/constants/apis';
+import {IScreenVisibility} from '@settings/_lib/models/website-settings.interface';
 
 export const useScreenVisibilityPrepareFormData = (): {
 	inputSchema: InputSchema[];
@@ -9,11 +12,14 @@ export const useScreenVisibilityPrepareFormData = (): {
 	isLoading: boolean;
 } => {
 	const {settings: {screens, screen_visibility} = {}, isLoadingSettings} = useWebsiteSettings();
+	const {data: screenVisibilityList, isLoading: isLoadingScreens} = useKbFetch<IScreenVisibility[]>({
+		url: SCREEN_VISIBILITY_APIS.GET_ALL_SCREENS
+	});
 	const locale = useLocale();
 
 	const inputSchema = screens
 		? generateScreenVisibilityInputSchema({
-				screens,
+				screens: screenVisibilityList || [],
 				locale
 			})
 		: [];
@@ -23,6 +29,6 @@ export const useScreenVisibilityPrepareFormData = (): {
 	return {
 		inputSchema,
 		defaultValues,
-		isLoading: isLoadingSettings
+		isLoading: isLoadingSettings || isLoadingScreens
 	};
 };
