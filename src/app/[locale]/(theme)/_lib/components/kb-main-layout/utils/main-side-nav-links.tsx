@@ -275,8 +275,10 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('agencies'),
 			icon: IconBuilding,
-			route: AGENCY_ROUTES.AGENCY_LIST,
-			routesToActivate: [AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
+			route: getRouteWithLocale({
+				route: AGENCY_ROUTES.AGENCY_LIST
+			}),
+			routesToActivate: [AGENCY_ROUTES.AGENCY_LIST, AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
 			...AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings

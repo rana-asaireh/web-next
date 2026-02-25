@@ -21,6 +21,7 @@
 		"negative_validation": "Value must be negative",
 		"multiple_of_validation": "Value must be a multiple of {value}",
 		"date_validation": "Invalid date",
+		"location_text":"{countryName}, {cityName}",
 		"time_validation": "Invalid time",
 		"match_validation": "Value does not match the required pattern",
 		"regex_validation": "Value does not match the required pattern",
@@ -114,7 +115,14 @@
 		"accordion_organization_structure": "Organization Structure",
 		"accordion_status": "Status",
 		"created_by": "Created By",
-      "salary_range": "Salary Range"
+      "salary_range": "Salary Range",
+		"agency_name": "Agency Name",
+		"country": "Country",
+		"city": "City",
+		"first_name": "First Name",
+		"last_name": "Last Name",
+		"email": "Email",
+		"phone_number": "Phone Number"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",

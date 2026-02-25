@@ -20,6 +20,7 @@
 		"positive_validation": "يجب أن تكون القيمة موجبة",
 		"negative_validation": "يجب أن تكون القيمة سلبية",
 		"multiple_of_validation": "يجب أن تكون القيمة من مضاعفات {value}",
+		"location_text":"{cityName}، {countryName}",
 		"date_validation": "تاريخ غير صالح",
 		"time_validation": "وقت غير صالح",
 		"match_validation": "القيمة لا تتطابق مع النمط المطلوب",
@@ -116,7 +117,14 @@
 		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
 		"accordion_status": "الحالة",
 		"created_by": "تم الإنشاء بواسطة",
-		"salary_range": " نطاق الراتب"
+		"salary_range": " نطاق الراتب",
+		"first_name": "الاسم الأول",
+		"last_name": "اسم العائلة",
+		"email": "البريد الإلكتروني",
+		"phone_number": "رقم الهاتف",
+		"country": "دولة",
+		"city": "مدينة",
+		"agency_name": "اسم الوكالة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
