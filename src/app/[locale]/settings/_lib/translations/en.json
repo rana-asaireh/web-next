@@ -960,6 +960,7 @@
 		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents",
 		"jobOffer_show_hiring_process_documents_under_offer":  "Job Offer - Show Hiring process Documents Under Offer",
 		"admins_import_users":"Admins - Import Users",
+		"clients": "Companies",
 		"clients_list": "Companies - List",
 		"clients_create": "Companies - Create",
 		"clients_update": "Companies - Update",
