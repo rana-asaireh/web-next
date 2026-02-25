@@ -17,7 +17,8 @@ import {
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
 	SETTINGS_SURVEY_BUILDER_ROUTES,
-	ORG_STRUCTURE_SETTINGS_ROUTES
+	ORG_STRUCTURE_SETTINGS_ROUTES,
+	HIRING_PROGRAM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -133,12 +134,12 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('hiring_programs'),
-			route: ADMIN_SETTINGS_ROUTES.HIRING_PROGRAM,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.HIRING_PROGRAM],
-			...SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramsSettingsPage({
+			route: getRouteWithLocale({route: HIRING_PROGRAM_ROUTES.LIST}),
+			routesToActivate: [HIRING_PROGRAM_ROUTES.LIST, HIRING_PROGRAM_ROUTES.CREATE, HIRING_PROGRAM_ROUTES.UPDATE],
+			isVisible: SETTINGS_HIRING_PROGRAM_PERMISSIONS.canViewHiringProgramSettingsPage({
 				user,
 				websiteSettings
-			})
+			}).isVisible!
 		},
 		{
 			label: t('organization_settings'),

@@ -891,6 +891,28 @@
 				}
 			}
       },
+		{
+			"key": "job_templates",
+			"translations": {
+				"AR": {
+					"name": " قوالب الوظائف"
+				},
+				"EN": {
+					"name": " Job Templates"
+				}
+			}
+		},
+		{
+			"key": "hiring_program",
+			"translations": {
+				"AR": {
+					"name": "برنامج التوظيف"
+				},
+				"EN": {
+					"name": "Hiring Program"
+				}
+			}
+		},
       {
         "key": "salary_range",
         "translations": {
@@ -901,17 +923,6 @@
             "name": "Salary Range"
           }
         }
-      },
-      {
-        "key": "job_templates",
-        "translations": {
-          "AR": {
-            "name": " قوالب الوظائف"
-          },
-          "EN": {
-            "name": " Job Templates"
-          }
-        }
       }
-	]
+    ]
 }
