@@ -83,13 +83,16 @@ export const OFFER_SETTINGS_ROUTES = {
 	ROUTING_DOCS_UPDATE: `/settings/offer-settings/routing-docs/update/[routingDocId]`,
 	OFFER_REQUISITION: `${ADMIN_SETTINGS_ROUTES.BASE_OFFER_SETTINGS}/offer-requisition`,
 	OFFER_REQUISITION_TYPE: `${ADMIN_SETTINGS_ROUTES.BASE_OFFER_SETTINGS}/offer-requisition/[structureType]`,
-	SALARY_SCALE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale`,
+	SALARY_SCALE: `/settings/offer-settings/salary-scale`,
 	SALARY_SCALE_STRUCTURE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/structure`,
-	SALARY_RANGE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/salary-range`,
+	SALARY_RANGE: '/settings/offer-settings/salary-scale/salary-range',
 	BENEFITS: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/benefits`,
 	OFFER_LETTERS: '/settings/offer-letters/list',
 	ADD_OFFER_LETTER: '/settings/offer-letters/add-offer-letter',
-	EDIT_OFFER_LETTER: '/settings/offer-letters/edit-offer-letter/[offerLetterId]'
+	EDIT_OFFER_LETTER: '/settings/offer-letters/edit-offer-letter/[offerLetterId]',
+	OFFER_LETTERS_LIST: `/settings/offer-settings/offer-letter`,
+	OFFER_LETTERS_CREATE: `/settings/offer-settings/offer-letter/create`,
+	OFFER_LETTERS_UPDATE: '/settings/offer-settings/offer-letter/update/[offerDocId]'
 };
 
 export const EVALUATION_FORM_ROUTES = {
@@ -166,6 +169,12 @@ export const SETTINGS_SURVEY_BUILDER_ROUTES = {
 	THEME_LIST: '/settings/survey-builder/theme'
 };
 
+export const HIRING_PROGRAM_ROUTES = {
+	LIST: '/settings/hiring-program',
+	CREATE: '/settings/hiring-program/create',
+	UPDATE: '/settings/hiring-program/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -178,12 +187,14 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE,
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS,
 	SETTINGS_ROUTES.USER_ROLES_VIEW,
+	HIRING_PROGRAM_ROUTES.UPDATE,
 	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
-	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
+	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
+	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE
 ];
 
 export const ORG_STRUCTURE_SETTINGS_ROUTES = {

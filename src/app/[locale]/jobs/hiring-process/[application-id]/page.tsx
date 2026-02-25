@@ -5,21 +5,14 @@ import {Grid, GridCol, Stack} from '@mantine/core';
 import ApplicationHiringProcessLoading from './loading';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
 import useHiringProcessStagesStepper from '@jobs/_lib/components/hiring-process/hooks/use-hiring-process-stages-stepper';
-import MiniCvApplicationsCardWrapper from '@users/_lib/components/mini-cv-card/mini-cv-applications-card-wrapper/mini-cv-applications-card-wrapper';
 import CandidateHiringProcessManagementPanel from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/candidate-hiring-process-management-panel';
 import {JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 import {KbStepperTabs} from '@bloovo/web-core/ui';
 
 const ApplicationHiringProcess = (): React.ReactNode => {
-	const {
-		jobPostId,
-		stagesClone,
-		currentStage,
-		activeTab,
-		formatInternalStagesStepperList,
-		setActiveTab
-	} = useInternalStages();
+	const {jobPostId, stagesClone, currentStage, activeTab, formatInternalStagesStepperList, setActiveTab} =
+		useInternalStages();
 
 	const tabsList = formatInternalStagesStepperList({stagesClone});
 	const activeStepId = activeTab?._id || currentStage?.stage?._id || '';
@@ -39,7 +32,7 @@ const ApplicationHiringProcess = (): React.ReactNode => {
 			<KbBack route={JOBS_ROUTES.APPLICATIONS(jobPostId || '')} />
 			<Grid>
 				<GridCol span={{xs: 5, lg: 3.5}} pe={0}>
-					<MiniCvApplicationsCardWrapper />
+					{/* <MiniCvApplicationsCardWrapper /> */}
 				</GridCol>
 				<GridCol span={{xs: 7, lg: 8.5}}>
 					<Stack h="100%">
@@ -52,9 +45,7 @@ const ApplicationHiringProcess = (): React.ReactNode => {
 								setActiveTab(getAllowedStagesToView[index]);
 							}}
 						/>
-						<CandidateHiringProcessManagementPanel
-							activeTab={activeTab}
-						/>
+						<CandidateHiringProcessManagementPanel activeTab={activeTab} />
 					</Stack>
 				</GridCol>
 			</Grid>

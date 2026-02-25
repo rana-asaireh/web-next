@@ -41,7 +41,7 @@ export const RoutingDocsList = (): React.ReactElement => {
 				contentLoading={<OfferCardLoading />}
 				numberOfRightActions={2}
 			>
-				<SimpleGrid cols={{xs: 1, sm: 2, md: 2, lg: 3}} spacing="sm">
+				<SimpleGrid cols={{xs: 1, sm: 2, md: 2, lg: 3}}>
 					{documents?.map((doc) => (
 						<OfferCard
 							key={doc._id}
