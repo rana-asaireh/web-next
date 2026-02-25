@@ -5,7 +5,7 @@ import {ActionType, FormActionHandlers} from '@core-adapter/_lib/model/form.type
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {CAREER_FAIR_EVENTS_API_LINKS} from '@career/_lib/constants/apis';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {revalidateByBaseApiKeys, revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useTransition} from 'react';
 import {useTranslations} from 'next-intl';
 import {IClickDeleteButton, IUseCareerFairEventsActions} from '@career/_lib/models/career-fair-events.interface';
@@ -58,16 +58,21 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 		startTransition(async () => {
 			const actions = careerFairEventsActions({id: item._id});
 			await actions[actionType](item);
-			if (redirectToListPage) {
-				router.push(getRouteWithLocale({route: CAREER_FAIR_EVENTS_ROUTES.LIST}));
-			}
 			showSuccessToast({
 				message: successMessageMap[actionType](item?.name)!
 			});
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [`${CAREER_FAIR_EVENTS_API_LINKS.GET_ALL}?`],
-				revalidate: true
-			});
+			if (redirectToListPage) {
+				await revalidateByExactMatchApiKeys({
+					keysToRevalidate: [CAREER_FAIR_EVENTS_API_LINKS.GET_ALL],
+					revalidate: true
+				});
+				router.push(getRouteWithLocale({route: CAREER_FAIR_EVENTS_ROUTES.LIST}));
+			} else {
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [CAREER_FAIR_EVENTS_API_LINKS.GET_ALL],
+					revalidate: true
+				});
+			}
 		});
 	};
 
