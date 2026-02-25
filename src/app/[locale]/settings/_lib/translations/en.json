@@ -1697,5 +1697,29 @@
 		"min_must_be_less_than_max": "Minimum salary must be less than the maximum salary",
 		"max_must_be_greater_than_min": "Maximum salary must be greater than the minimum salary",
 		"average_must_be_between_min_and_max": "Average salary must be between the minimum and maximum salary"
-	}
+	},
+  "offer_letter": {
+    "created_on": "Created On",
+    "create_new": "Create New",
+    "delete_title": "Delete",
+    "delete_content": "Are you sure you want to delete {name}?",
+    "deleted_doc_success_body": "{docName} was deleted successfully",
+    "preview": "Preview",
+    "close": "Close",
+    "restore_title": "Restore",
+    "restore_content": "Are you sure you want to restore {name}?",
+    "restored_doc_success_body": "{docName} was restored successfully",
+    "cancel": "Cancel",
+    "save": "Save",
+    "update": "Update",
+    "name": "Name of Offer Letter",
+    "list_of_variables": "List of Variables",
+    "enter": "Enter",
+    "submit": "Submit",
+    "doc_updated_successfully": "Offer letter has been updated successfully.",
+    "doc_created_successfully": "New offer letter has been added successfully.",
+    "select": "Select",
+    "edit_offer_letter_title": "Edit Offer Letter",
+    "create_offer_letter_title": "Create Offer Letter"
+  }
 }

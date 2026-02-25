@@ -923,6 +923,17 @@
             "name": "Salary Range"
           }
         }
+      },
+      {
+        "key": "offer_letter",
+        "translations": {
+          "AR": {
+            "name": "خطاب العرض"
+          },
+          "EN": {
+            "name": "offer letter"
+          }
+        }
       }
     ]
 }

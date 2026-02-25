@@ -250,7 +250,15 @@ export const OFFER_API_LINKS = {
 	CREATE_SALARY_RANGE: '/salary-ranges',
 	UPDATE_SALARY_RANGE: ({id}: {id: string}): string => `/salary-ranges/${id}`,
 	DELETE_SALARY_RANGE: ({id}: {id?: string; isRestore: boolean}): string => `/salary-ranges/${id}`,
-	CREATE_SALARY_POSITION: ({id}: {id?: string}): string => `/salary-ranges/${id}`
+	CREATE_SALARY_POSITION: ({id}: {id?: string}): string => `/salary-ranges/${id}`,
+	OFFER_LETTERS_LIST: '/offer-letters?limit=12&sort=created_at:desc&',
+	OFFER_LETTERS_UPDATE: ({id}: {id?: string}): string => `/offer-letters/${id}`,
+	OFFER_LETTERS_DELETE: ({docId, deleted}: {docId: string; deleted: boolean}): string =>
+		`/offer-letters/${docId}?_restore=${deleted}`,
+	OFFER_LETTERS_CREATE: `/offer-letters`,
+	OFFER_LETTERS_VARIABLES: '/application-stages/checklist/variables',
+	OFFER_LETTER_VARIABLES_TYPE: '/offer-letter-variables/?type=1',
+	OFFER_LETTER_GET_BY_ID: ({id}: {id?: string}): string => `/offer-letters/${id}`
 };
 
 export const ASSESSMENT_BUILDER_API_LINKS = {
