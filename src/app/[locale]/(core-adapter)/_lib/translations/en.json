@@ -113,7 +113,8 @@
 		"accordion_role": "Role",
 		"accordion_organization_structure": "Organization Structure",
 		"accordion_status": "Status",
-		"created_by": "Created By"
+		"created_by": "Created By",
+      "salary_range": "Salary Range"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",

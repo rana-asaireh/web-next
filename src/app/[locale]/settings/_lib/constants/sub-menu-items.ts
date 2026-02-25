@@ -53,6 +53,7 @@ import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.a
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
+import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -211,7 +212,9 @@ export const getSettingsSideMenuLinks = ({
 				`${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/*`,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
-				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
+				OFFER_SETTINGS_ROUTES.SALARY_SCALE,
+				OFFER_SETTINGS_ROUTES.SALARY_RANGE
 			],
 			...SETTINGS_OFFERS_PERMISSIONS.canViewOfferSettingsPage(),
 			subItems: [
@@ -245,7 +248,11 @@ export const getSettingsSideMenuLinks = ({
 				{
 					label: t('salary_scale'),
 					route: OFFER_SETTINGS_ROUTES.SALARY_SCALE,
-					routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_SCALE, `${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`],
+					routesToActivate: [
+						OFFER_SETTINGS_ROUTES.SALARY_SCALE,
+						`${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`,
+						OFFER_SETTINGS_ROUTES.SALARY_RANGE
+					],
 					...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleSettingsPage(),
 					subItems: [
 						{
@@ -256,15 +263,15 @@ export const getSettingsSideMenuLinks = ({
 						},
 						{
 							label: t('salary_range'),
-							route: OFFER_SETTINGS_ROUTES.SALARY_RANGE,
+							route: getRouteWithLocale({route: OFFER_SETTINGS_ROUTES.SALARY_RANGE}),
 							routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_RANGE],
-							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryRangeSettingsPage()
+							...SETTINGS_OFFERS_PERMISSIONS.canViewSalaryRangeSettingsPage()
 						},
 						{
 							label: t('benefits_and_deductions'),
 							route: OFFER_SETTINGS_ROUTES.BENEFITS,
 							routesToActivate: [OFFER_SETTINGS_ROUTES.BENEFITS],
-							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryBenefitsSettingsPage()
+							...SETTINGS_OFFERS_PERMISSIONS.canViewSalaryBenefitsSettingsPage()
 						}
 					]
 				}
@@ -341,7 +348,7 @@ export const getSettingsSideMenuLinks = ({
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE,
 				ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE
 			],
-			...SETTINGS_OFFERS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
+			...SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canViewDynamicDocumentsSettingsPage()
 		},
 		{
 			label: t('stages_builder'),

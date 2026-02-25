@@ -55,18 +55,15 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 		requiredPermissions: [
 			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE,
 			USER_PERMISSIONS.INTERNAL_BENCHMARK_LIST,
-			USER_PERMISSIONS.SALARY_BENEFITS_LIST
+			USER_PERMISSIONS.SALARY_BENEFITS_LIST,
+			USER_PERMISSIONS.SALARY_RANGE_LIST,
+			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE
 		]
 	}),
 	canViewSalaryScaleStructureSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
 	}),
-	canViewSalaryRangeSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST]
-	}),
-	canViewSalaryBenefitsSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_BENEFITS_LIST]
-	}),
+
 	canViewJobVacancySettingsPage: ({
 		user,
 		websiteSettings

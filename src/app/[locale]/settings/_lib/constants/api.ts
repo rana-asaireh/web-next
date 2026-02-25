@@ -244,7 +244,13 @@ export const OFFER_API_LINKS = {
 		`/routing-docs/${docId}?_restore=${deleted}`,
 	ROUTING_DOCS_VARIABLES: '/application-stages/checklist/variables',
 	ROUTING_DOCS_OFFER_LETTER_VARIABLES: ({type}: {type: string}): string => `/offer-letter-variables?type=${type}`,
-	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
+	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	GET_SALARY_RANGES_LIST: '/salary-ranges',
+	GET_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	CREATE_SALARY_RANGE: '/salary-ranges',
+	UPDATE_SALARY_RANGE: ({id}: {id: string}): string => `/salary-ranges/${id}`,
+	DELETE_SALARY_RANGE: ({id}: {id?: string; isRestore: boolean}): string => `/salary-ranges/${id}`,
+	CREATE_SALARY_POSITION: ({id}: {id?: string}): string => `/salary-ranges/${id}`
 };
 
 export const ASSESSMENT_BUILDER_API_LINKS = {

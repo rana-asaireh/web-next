@@ -1679,7 +1679,30 @@
 		"header_mismatch_error": "عدم تطابق العنوان: المتوقع '{expected}' ولكن وجد '{actual}'. يجب أن يكون لكل زوج من الأعمدة نفس الاسم الأساسي (مثل 'Division_en', 'Division_ar')",
 		"invalid_header_format": "تنسيق العنوان غير صالح. يجب أن تأتي العناوين في أزواج بأسماء متطابقة (مثل 'Level1_en', 'Level1_ar')"
   },
-	"job_templates": {
+  "salary_range": {
+    "delete_content": "هل أنت متأكد أنك تريد حذف نطاق الراتب؟",
+    "salary_range_deleted_successfully": "حذف بنجاح",
+    "create_salary_range": "إنشاء نطاق الراتب",
+    "update_salary_range": "تحديث",
+    "ok": "حسنا",
+    "update": "تحديث",
+    "enter": "أدخل",
+    "position_name": "اسم الوظيفة",
+    "min_salary": "الحد الأدنى للراتب",
+    "max_salary": "الحد الأقصى للراتب",
+    "average_salary": "متوسط الراتب",
+    "range": "النطاق",
+    "actions": "الإجراءات",
+    "close": "إغلاق",
+    "edit_salary_position": "تعديل وظيفة الراتب",
+    "salary_range_created_successfully":"تم إنشاء النطاق بنجاح",
+    "salary_range_updated_successfully": "تم تحديث النطاق بنجاح",
+    "create_position_successfully": "تم تحديث وظيفة الراتب بنجاح",
+    "min_must_be_less_than_max": "يجب أن يكون الحد الأدنى للراتب أقل من الحد الأعلى",
+    "max_must_be_greater_than_min": "يجب أن يكون الحد الأعلى للراتب أكبر من الحد الأدنى",
+    "average_must_be_between_min_and_max": "يجب أن يكون متوسط الراتب بين الحد الأدنى والحد الأعلى"
+  },
+  "job_templates": {
 
-	}
+  }
 }
