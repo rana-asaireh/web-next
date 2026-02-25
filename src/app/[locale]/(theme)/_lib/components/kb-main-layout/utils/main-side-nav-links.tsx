@@ -58,6 +58,7 @@ import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-ad
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -267,9 +268,9 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('folders'),
 			icon: IconFolder,
-			route: FOLDER_ROUTES.FOLDER_LIST,
-			routesToActivate: [],
-			...FOLDERS_PERMISSIONS.canViewFolderPage()
+			route: getRouteWithLocale({route: FOLDER_ROUTES.FOLDER_LIST}),
+			routesToActivate: [FOLDER_ROUTES.FOLDER_LIST],
+			...FOLDERS_PERMISSIONS.canViewFoldersPage()
 		},
 		{
 			label: t('agencies'),
