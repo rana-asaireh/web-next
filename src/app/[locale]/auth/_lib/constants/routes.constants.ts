@@ -6,7 +6,6 @@ import {SEARCH_GUARDS} from '@search/_lib/route-guards';
 import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {JOBSEEKER_GUARDS} from '@users/jobseeker/_lib/route-guards';
 
 export const ROUTES = {
 	LANDING_PAGE: '/',
@@ -43,8 +42,7 @@ export const PROTECTED_ROUTES: IGuards = {
 	...USERS_GUARD,
 	...DASHBOARD_GUARDS,
 	...SEARCH_GUARDS,
-	...SETTINGS_GUARDS,
-	...JOBSEEKER_GUARDS
+	...SETTINGS_GUARDS
 };
 
 export const PROTECTED_MODULE_ROUTES = [
