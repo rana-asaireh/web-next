@@ -890,6 +890,17 @@
 					"name": "Org Structure Settings"
 				}
 			}
+      },
+      {
+        "key": "salary_scale_structure",
+        "translations": {
+          "AR": {
+            "name": "هيكل سلم الرواتب"
+          },
+          "EN": {
+            "name": "Salary Scale Structure"
+          }
+        }
       }
 	]
 }

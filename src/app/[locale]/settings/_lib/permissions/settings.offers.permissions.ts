@@ -95,5 +95,24 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 					userPermissions: user?.permissions
 				}) && !!show_routing_docs
 		};
-	}
+	},
+	canViewSalaryScaleStructurePage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
+	}),
+	// Salary Scale Units Permissions
+	canViewSalaryScaleUnitsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_LIST]
+	}),
+	canCreateSalaryScaleUnits: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_CREATE]
+	}),
+	canUpdateSalaryScaleUnits: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_UPDATE]
+	}),
+	canDeleteSalaryScaleUnits: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_UNITS_DELETE]
+	}),
+	canUpdateSalaryScaleStructure: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
+	})
 };

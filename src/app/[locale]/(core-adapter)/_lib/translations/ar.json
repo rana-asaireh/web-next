@@ -98,8 +98,9 @@
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "إغلاق",
-		"no_spaces_only": "لا مسافات فقط",
-		"confirm": "تأكيد"
+		"confirm": "تأكيد",
+		"preview": "معاينة",
+       "import": "استيراد"
 	},
 	"filter": {
 		"search": "بحث",

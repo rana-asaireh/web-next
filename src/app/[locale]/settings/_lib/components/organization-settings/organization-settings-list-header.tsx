@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
-import {IconDownload, IconFileDownload, IconPlus} from '@tabler/icons-react';
+import {IconArrowBarToDown, IconArrowBarUp, IconPlus} from '@tabler/icons-react';
 import {
 	useOrganizationSettingsActions,
 	useOrgStructureItemActions
@@ -31,21 +31,22 @@ const OrganizationSettingsListHeader = (): React.ReactNode => {
 			<KbProtected requiredPermissions={requiredPermissions.add}>
 				<KbButton
 					schema={{
-						label: t('import_org_structure'),
-						variant: 'default',
-						rightSection: <IconFileDownload size={20} stroke={2} />,
-						size: 'lg'
-					}}
-					onClick={() => setOpened(true)}
-				/>
-				<KbButton
-					schema={{
 						label: t('download_org_structure_template'),
-						rightSection: <IconDownload size={20} stroke={2} />,
+						rightSection: <IconArrowBarToDown size={20} stroke={2} />,
 						size: 'lg',
+						variant: 'light',
 						loading: isDownloadingOrganizationSettingsTemplate
 					}}
 					onClick={onClickDownloadTemplateButton}
+				/>
+				<KbButton
+					schema={{
+						label: t('import_org_structure'),
+						variant: 'light',
+						rightSection: <IconArrowBarUp size={20} stroke={2} />,
+						size: 'lg'
+					}}
+					onClick={() => setOpened(true)}
 				/>
 			</KbProtected>
 			<Box

@@ -80,10 +80,7 @@ export const getSettingsSideMenuLinks = ({
 							route: USERS_SETTINGS_ROUTES.USERS_LIST
 						}),
 						routesToActivate: [USERS_SETTINGS_ROUTES.USERS_LIST],
-						...SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage({
-							websiteSettings,
-							user
-						})
+						...SETTINGS_USERS_PERMISSIONS.canViewUserSettingsPage()
 					},
 					{
 						label: t('user_roles'),
@@ -246,14 +243,24 @@ export const getSettingsSideMenuLinks = ({
 				{
 					label: t('salary_scale'),
 					route: OFFER_SETTINGS_ROUTES.SALARY_SCALE,
-					routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_SCALE, `${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`],
+					routesToActivate: [
+						OFFER_SETTINGS_ROUTES.SALARY_SCALE,
+						`${OFFER_SETTINGS_ROUTES.SALARY_SCALE}/*`,
+						OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS,
+						OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE
+					],
 					...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleSettingsPage(),
 					subItems: [
 						{
 							label: t('salary_scale_structure'),
-							route: OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE,
-							routesToActivate: [OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE],
-							...ADMIN_SETTINGS_PERMISSIONS.canViewSalaryScaleStructureSettingsPage()
+							routesToActivate: [
+								OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS,
+								OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE
+							],
+							route: getRouteWithLocale({
+								route: OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE
+							}),
+							...SETTINGS_OFFERS_PERMISSIONS.canViewSalaryScaleStructurePage()
 						},
 						{
 							label: t('salary_range'),
