@@ -4,6 +4,6 @@ import {isAllowedToAccessFilesDownloadPage} from '@files/download/_guards/guard'
 import {ReadonlyURLSearchParams} from 'next/navigation';
 
 export const FILES_GUARDS: IGuards = {
-	[FILES_ROUTES.DOWNLOAD]: (_user, _websiteSettings, searchParams?: ReadonlyURLSearchParams) =>
-		isAllowedToAccessFilesDownloadPage(searchParams)
+	[FILES_ROUTES.DOWNLOAD]: (user, websiteSettings, searchParams?: ReadonlyURLSearchParams) =>
+		isAllowedToAccessFilesDownloadPage(user, websiteSettings, searchParams)
 };
