@@ -42,3 +42,5 @@ export const REQUISITION_SETTINGS_STRUCTURE_TYPE: {
 		translationKey: 'fixed_based'
 	}
 ];
+export const MAX_SALARY_RANGE_VALUE = 1000000;
+export const MIN_SALARY_RANGE_VALUE = 0;

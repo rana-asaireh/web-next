@@ -4,6 +4,7 @@
 		"comma": ",",
 		"access_denied": "Access denied.",
 		"select": "Select",
+		"conditional_validation":"Validation failed",
 		"invalid_type_validation": "Invalid type",
 		"required_validation": "Required Field",
 		"length_validation": "Invalid length, expected {value}",
@@ -20,6 +21,7 @@
 		"negative_validation": "Value must be negative",
 		"multiple_of_validation": "Value must be a multiple of {value}",
 		"date_validation": "Invalid date",
+		"location_text":"{countryName}, {cityName}",
 		"time_validation": "Invalid time",
 		"match_validation": "Value does not match the required pattern",
 		"regex_validation": "Value does not match the required pattern",
@@ -112,7 +114,15 @@
 		"accordion_role": "Role",
 		"accordion_organization_structure": "Organization Structure",
 		"accordion_status": "Status",
-		"created_by": "Created By"
+		"created_by": "Created By",
+      "salary_range": "Salary Range",
+		"agency_name": "Agency Name",
+		"country": "Country",
+		"city": "City",
+		"first_name": "First Name",
+		"last_name": "Last Name",
+		"email": "Email",
+		"phone_number": "Phone Number"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
@@ -256,6 +266,7 @@
 		"user_not_found": "User Not Found",
 		"expired_system": "Your system license is expired please contact the administrator",
 		"account_banned": "This profile has been restricted. Please contact support for further information.",
-		"session_interrupted": "Session interrupted, please login again"
+		"session_interrupted": "Session interrupted, please login again",
+		"on": "on"
 	}
 }
