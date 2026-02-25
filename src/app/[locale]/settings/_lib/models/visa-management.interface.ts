@@ -115,10 +115,6 @@ export interface IExportResponse {
 	fileKey: string;
 }
 
-export interface IVisaDetailsModalFooterProps {
-	onClose: () => void;
-}
-
 export interface IUseVisaManagementActionsParams {
 	visaItem: IVisaManagementItemGetModel;
 }

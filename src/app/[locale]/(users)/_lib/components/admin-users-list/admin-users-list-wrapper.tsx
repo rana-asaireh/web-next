@@ -7,7 +7,7 @@ const AdminUsersListWrapper = ({usersListData}: {usersListData?: ISettingsUsersL
 	const {docs: usersDocs} = usersListData || {};
 
 	return (
-		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+		<SimpleGrid cols={{base: 1, lg: 2}}>
 			{usersDocs?.map((user: IAdminUserData) => <AdminUsersListCard user={user} key={user._id} />)}
 		</SimpleGrid>
 	);

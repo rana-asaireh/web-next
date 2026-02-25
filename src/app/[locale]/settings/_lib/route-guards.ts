@@ -12,6 +12,7 @@ import {
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	SETTINGS_SURVEY_BUILDER_ROUTES,
+	HIRING_PROGRAM_ROUTES,
 	ASSESSMENT_BUILDER_ROUTES,
 	OFFER_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
@@ -36,7 +37,6 @@ import {isAllowedToAccessUpdateQuestionBuilder} from '@settings/(main-layout-wit
 import {isAllowedToAccessCreateQuestionBuilder} from '@settings/(main-layout-with-side-navigation)/question-builder/create/_guard/guard';
 import {isAllowedToAccessBannedCandidates} from '@settings/(main-layout-with-side-navigation)/banned-candidates/_guards/guard';
 import {LOOKUPS_VALUES_ROUTES} from './constants/lookups.routes.contstants';
-import {isAllowedToAccessPasswordAndSecurity} from '@settings/(main-layout-with-side-navigation)/security/_guards/gaurd';
 import {isAllowedToAccessLookupsSettings} from '@settings/(main-layout-with-side-navigation)/lookups/[lookupType]/_guards/guard';
 import {isAllowedToAccessAdminAccessRequests} from '@settings/(main-layout-with-side-navigation)/access-requests/_guards/gaurd';
 import {isAllowedToAccessAdminAuditLogListPage} from '@settings/(base-layout)/audit-log/_guards/guard';
@@ -75,10 +75,12 @@ import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
+import {isAllowedToAccessHiringProgram} from '../(main-layout-with-side-navigation)/hiring-program/_guards/guard';
+import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-navigation)/hiring-program/create/_guards/guard';
+import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-navigation)/hiring-program/update/[id]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
-	[SETTINGS_ROUTES.SECURITY]: (user: IUserFullData) => isAllowedToAccessPasswordAndSecurity({user}),
 	[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessAdminAccessRequests({user, websiteSettings}),
 	[SETTINGS_ROUTES.AUDIT_LOG_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminAuditLogListPage({user}),
@@ -170,6 +172,12 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessRoutingDocsCreate({user, websiteSettings}),
 	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
+	[HIRING_PROGRAM_ROUTES.LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessHiringProgram({user, websiteSettings}),
+	[HIRING_PROGRAM_ROUTES.CREATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessHiringProgramCreate({user, websiteSettings}),
+	[HIRING_PROGRAM_ROUTES.UPDATE]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessHiringProgramUpdate({user, websiteSettings}),
 	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user: IUserFullData) =>
 		isAllowedToAccessOrganizationStructureSettings({user}),
 	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST]: (user: IUserFullData) => isAllowedToAccessOfferLetterList({user}),

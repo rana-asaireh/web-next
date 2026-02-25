@@ -6,7 +6,7 @@ import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 
 const OrganizationSettingsListLoading = (): ReactNode => {
 	return (
-		<SimpleGrid spacing="sm" cols={1}>
+		<SimpleGrid cols={1}>
 			{Array.from({length: 10}).map((_, index) => (
 				<KbListPrimaryCard key={index}>
 					<Flex direction="column">

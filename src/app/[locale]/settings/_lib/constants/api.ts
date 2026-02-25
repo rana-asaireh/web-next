@@ -3,7 +3,6 @@ import {LookupsType, LookupsValues} from '../models/lookups.type';
 export const SETTINGS_API_LINKS = {
 	SETTINGS: '/settings',
 	DICTIONARY_LANGUAGES: '/dictionary-languages/filter',
-	SETTINGS_CHANGE_PASSWORD: '',
 	NOTIFICATION_SETTINGS: '',
 	ASSESSMENT_INVITATION: '',
 	IP_INFO: '/ipinfo'
@@ -15,21 +14,6 @@ export const JOB_TEMPLATES_LINKS = {
 	DELETE_JOB_TEMPLATE: (jobTemplateId: string): string => `${jobTemplateId}`,
 	GET_JOB_TEMPLATE_DATA: (jobTemplateId: string): string => `${jobTemplateId}`,
 	UPDATE_JOB_TEMPLATE: (jobTemplateId: string): string => `${jobTemplateId}`
-};
-
-export const LOCATIONS_LINKS = {
-	LOCATIONS_LIST: '',
-	CREATE_LOCATION: '',
-	DELETE_LOCATION: (jobTemplateId: string): string => `${jobTemplateId}`,
-	GET_LOCATION_DATA: (jobTemplateId: string): string => `${jobTemplateId}`,
-	UPDATE_LOCATION: (jobTemplateId: string): string => `${jobTemplateId}`
-};
-
-export const SETTINGS_EMPLOYERS = {
-	EMPLOYER_TEAM_MEMBER: '',
-	ALL_PARTNERS_LIST: '',
-	TOP_PARTNERS_LIST: '',
-	EMPLOYER_COMPANY_NAMES: ''
 };
 
 export const OFFERS_SETTINGS_API_LINKS = {
@@ -70,6 +54,8 @@ export const BASE_LOOKUPS_API_LINK = '/settings/lookups';
 
 export const LOOKUP_LINKS = {
 	COUNTRIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}`,
+	NATIONALITIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
 		`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}`,
 	CITIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
 		`${BASE_LOOKUPS_API_LINK}/cities?type=${lookupType}`,
@@ -309,4 +295,24 @@ export const ORG_STRUCTURE_API_LINKS = {
 		`/org-structures/${id}?_restore=${restore}`,
 	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
 	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
+};
+
+export const HIRING_PROGRAM_API_LINKS = {
+	GET_ALL: '/hiring-programs',
+	CREATE: '/hiring-programs',
+	GET_BY_ID: (id: string): string => `/hiring-programs/${id}`,
+	UPDATE: (id: string): string => `/hiring-programs/${id}`,
+	DELETE: (id: string, restore: boolean): string => `/hiring-programs/${id}?_restore=${restore}`
+};
+
+export const STAGE_TEMPLATES_API_LINKS = {
+	GET_ALL: '/stage-templates'
+};
+
+export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
+	GET_ALL: '/job-seeker-form-fields?page=1&limit=1000&with_upload=true&with_hidden=false&status=active'
+};
+
+export const CUSTOM_DROPDOWN_API = {
+	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
 };
