@@ -1,13 +1,5 @@
 export const API_LINKS = {
 	LOGIN: '/auth/login',
 	PUBLIC_KEY: '/auth/public-key',
-	FORGET_PASSWORD: '',
-	CHANGE_PASSWORD: '',
-	SET_PASSWORD: '',
-	GET_REGISTRATION_VALUE: '',
-	REFRESH_TOKEN: '/auth/refresh-token',
-	CONFIRM_CANDIDATE: '',
-	EMPLOYEE_CONFIRMATION_STATUS: '',
-	JOBSEEKER_SIGNUP: '',
-	RESEND_PASSWORD: ''
+	REFRESH_TOKEN: '/auth/refresh-token'
 };
