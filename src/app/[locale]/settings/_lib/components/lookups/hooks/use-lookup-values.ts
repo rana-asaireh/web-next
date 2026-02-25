@@ -68,7 +68,8 @@ const useLookupValues = ({
 				lookupType,
 				lookupValue,
 				queryString,
-				listOrder
+				listOrder,
+				pageLimit: '50'
 			}),
 		[lookupType, lookupValue, queryString, listOrder]
 	);

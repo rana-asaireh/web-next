@@ -36,13 +36,16 @@ import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {
 	JOBSEEKER_SETTINGS_ROUTES,
 	ADMIN_SETTINGS_ROUTES,
-	USERS_SETTINGS_ROUTES,
 	SETTINGS_ROUTES,
 	VISA_MANAGEMENT_SETTINGS_ROUTES,
 	EXPORTABLE_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	OFFER_SETTINGS_ROUTES,
-	EVALUATION_FORM_ROUTES
+	EVALUATION_FORM_ROUTES,
+	USERS_SETTINGS_ROUTES,
+	ORG_STRUCTURE_SETTINGS_ROUTES,
+	HIRING_PROGRAM_ROUTES,
+	SETTINGS_SURVEY_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {
 	SYSTEM_USER_ROUTES,
@@ -51,10 +54,12 @@ import {
 } from '@system-admin/_lib/constants/routes.constants';
 import {JOBS_ROUTES, JOBSEEKER_JOB_ROUTES, ADMIN_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
-import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
+import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
+import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -264,15 +269,17 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('folders'),
 			icon: IconFolder,
-			route: FOLDER_ROUTES.FOLDER_LIST,
-			routesToActivate: [],
-			...FOLDERS_PERMISSIONS.canViewFolderPage()
+			route: getRouteWithLocale({route: FOLDER_ROUTES.FOLDER_LIST}),
+			routesToActivate: [FOLDER_ROUTES.FOLDER_LIST],
+			...FOLDERS_PERMISSIONS.canViewFoldersPage()
 		},
 		{
 			label: t('agencies'),
 			icon: IconBuilding,
-			route: AGENCY_ROUTES.AGENCY_LIST,
-			routesToActivate: [AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
+			route: getRouteWithLocale({
+				route: AGENCY_ROUTES.AGENCY_LIST
+			}),
+			routesToActivate: [AGENCY_ROUTES.AGENCY_LIST, AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
 			...AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
@@ -297,10 +304,7 @@ export const mainSideNavLinkAdminUser = ({
 		},
 		{
 			label: t('multi-employer'),
-			route: ADMIN_SETTINGS_ROUTES.ADMIN_USERS({
-				websiteSettings,
-				permissions: user?.permissions || []
-			}),
+			route: MULTI_EMPLOYER_ROUTES.MULTI_EMPLOYER_COMPANY,
 			icon: IconBuilding,
 			...MULTI_EMPLOYER_PERMISSIONS.canViewMultiEmployerCompanyPage({
 				user
@@ -310,7 +314,11 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('settings'),
 			icon: IconSettings,
-			route: USERS_SETTINGS_ROUTES.USERS,
+			route: USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({
+				t,
+				user,
+				websiteSettings
+			}),
 			routesToActivate: [
 				SETTINGS_ROUTES.SECURITY,
 				SETTINGS_ROUTES.DICTIONARY_SETTINGS,
@@ -339,14 +347,35 @@ export const mainSideNavLinkAdminUser = ({
 				EXPORTABLE_FIELDS_ROUTES.JOB_POST,
 				EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION,
 				ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA,
+				SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE,
+				USERS_SETTINGS_ROUTES.GRANTED_USERS,
+				SETTINGS_ROUTES.USER_ROLES_CREATE,
+				SETTINGS_ROUTES.USER_ROLES_UPDATE,
+				USERS_SETTINGS_ROUTES.USERS_LIST,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				HIRING_PROGRAM_ROUTES.LIST,
+				HIRING_PROGRAM_ROUTES.CREATE,
+				HIRING_PROGRAM_ROUTES.UPDATE,
+				OFFER_SETTINGS_ROUTES.SALARY_RANGE,
+				OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST,
+				OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE,
+				OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
+				SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST,
 				EVALUATION_FORM_ROUTES.LAYOUT,
 				EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 				EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
-			requiredPermissions: []
+			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
+				t,
+				user,
+				websiteSettings
+			})
 		}
 	];
 };

@@ -18,9 +18,12 @@ export const useIPInfo = ({settings}: {settings?: IWebsiteSettings}): {ipInfoDat
 
 	useEffect(() => {
 		if (!!data && !!settings) {
+			const countryFromData = data.country;
+			const countryCodeValue =
+				countryFromData === 'IL' ? 'PS' : (countryFromData ?? settings.phone_default_country?.iso_code);
 			setLocalStorage({
 				name: 'countryCode',
-				value: data.country || settings?.phone_default_country?.iso_code,
+				value: countryCodeValue,
 				withStringify: false
 			});
 		}

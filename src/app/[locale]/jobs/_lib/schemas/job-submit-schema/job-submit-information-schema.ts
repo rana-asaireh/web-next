@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 import {
 	INPUT_TYPE,
 	MAXIMUM_VACANCY,

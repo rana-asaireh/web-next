@@ -13,41 +13,18 @@ import DashboardActivities from '@dashboard/_lib/components/dashboard-activities
 import {FormProvider, useForm} from 'react-hook-form';
 import {getDashboardDefaultValues} from '@dashboard/_lib/utils/dashboard';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
-import {use, useEffect} from 'react';
-import {useRouter} from 'next/navigation';
-import {useConfirmEmail} from '@auth/_lib/hooks/use-confirm-email';
+import {use} from 'react';
 import {getDashboardFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
 
-const Dashboard = (props: {
-	searchParams: Promise<Record<string, string | string[]>>;
-}): React.ReactNode => {
+const Dashboard = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const methods = useForm<IDashboardFormData>({
 		defaultValues: getDashboardDefaultValues()
 	});
 	const searchParams = use(props.searchParams);
-	const confirmationToken = searchParams?.token;
-	const isFirstTime = searchParams?.isFirstTime;
-	const {confirmEmailWithToken} = useConfirmEmail();
-	const router = useRouter();
-
-	useEffect(() => {
-		if (confirmationToken) {
-			confirmEmailWithToken({
-				t,
-				token: confirmationToken as string,
-				withSuccessToast: {
-					title: 'successfully_confirmed',
-					message: 'email_has_been_successfully_confirmed'
-				}
-			}).then(() => {
-				if (!isFirstTime) router.replace(window.location.pathname);
-			});
-		}
-	}, []);
 
 	const {lookupType} = useUserLookupType();
 	const dashboardFilterSchema = getDashboardFilterFormSchema({

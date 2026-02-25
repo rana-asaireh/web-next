@@ -1,6 +1,6 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
 
 /**
  * Checks if the user is allowed to access Add Offer Letters page based on path and user details.
@@ -8,16 +8,10 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
  * @returns {boolean} - Returns true if the user is allowed to access Add Offer Letters.
  */
 
-export const isAllowedToAccessUpdateDynamicDocument = ({
-	user
-}: {
-	user: IUserFullData;
-}): boolean => {
+export const isAllowedToAccessUpdateDynamicDocument = ({user}: {user: IUserFullData}): boolean => {
 	if (user) {
 		const {permissions} = user;
-		const {requiredPermissions} =
-			SETTINGS_OFFERS_PERMISSIONS.canUpdateDynamicDocumentsSettings() ||
-			{};
+		const {requiredPermissions} = SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canUpdateDynamicDocumentsSettings() || {};
 
 		return (
 			!!requiredPermissions &&

@@ -48,6 +48,18 @@ export const SETTINGS_LOOKUPS_PERMISSIONS = {
 		};
 	},
 
+	canViewReferralRelationshipSettingsPage: ({
+		websiteSettings
+	}: {
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {show_referred_candidates_from_candidate_side} = websiteSettings || {};
+
+		return {
+			isVisible: !!show_referred_candidates_from_candidate_side
+		};
+	},
+
 	canViewExpectedMonthlySalarySettingsPage: ({
 		websiteSettings
 	}: {

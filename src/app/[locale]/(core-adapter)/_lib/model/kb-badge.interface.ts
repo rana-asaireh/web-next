@@ -8,4 +8,5 @@ export interface IKbBadgeProps {
 	onClick?: () => void;
 	w?: MantineStyleProps['w'];
 	flex?: MantineStyleProps['flex'];
+	rightSection?: React.ReactNode;
 }
