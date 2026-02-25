@@ -11,7 +11,7 @@ import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
 import {GuardFn} from '../models/guard.type';
 import {IGuards} from '../models/guard.interface';
-import {isScreenVisible} from '@settings/_lib/utils/screen-visibility';
+import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
 
 export const getDefaultRoute = ({
 	type,

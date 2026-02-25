@@ -4,7 +4,7 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
-import {isScreenVisible} from '@settings/_lib/utils/screen-visibility';
+import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
 
 export const AGENCY_PERMISSIONS = {
 	canViewAgencyPage: ({

@@ -5,7 +5,7 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
 import {hasPermissions, hasRoles} from '@users/_lib/utils/user-permissions';
 import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {isScreenVisible} from '@settings/_lib/utils/screen-visibility';
+import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
 import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
 
 export const JOBS_PERMISSIONS = {
