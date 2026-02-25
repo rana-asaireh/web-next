@@ -44,7 +44,6 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),
 	canViewScreenVisibilityTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM],
 		isVisible: isSystemAdmin({userType: user.type})
 	})
 };
