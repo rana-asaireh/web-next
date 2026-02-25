@@ -106,6 +106,7 @@ const KbPrimaryListLayout = ({
 
 	// Determine if a search is being performed based on the presence of search parameters
 	const isSearching = !!searchParams.get(searchCustomConfigs?.customSearchKey || 'term');
+	// Show full page loading only on first render
 	if (isLoading && isNullable({value: totalDocs})) {
 		return (
 			<KbPrimaryListPageLoading

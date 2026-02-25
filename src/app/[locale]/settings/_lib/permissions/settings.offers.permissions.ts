@@ -16,7 +16,9 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 			USER_PERMISSIONS.SALARY_BENEFITS_LIST,
 			USER_PERMISSIONS.ROUTING_DOC_CREATE,
 			USER_PERMISSIONS.ROUTING_DOC_UPDATE,
-			USER_PERMISSIONS.ROUTING_DOC_LIST
+			USER_PERMISSIONS.ROUTING_DOC_LIST,
+			USER_PERMISSIONS.SALARY_SCALE_LEVEL_LIST,
+			USER_PERMISSIONS.SALARY_RANGE_LIST
 		]
 	}),
 	canViewOfferRequisitionSettingsPage: (): IKbProtectedItem => ({
@@ -92,6 +94,38 @@ export const SETTINGS_OFFERS_PERMISSIONS = {
 					requiredPermissions: [USER_PERMISSIONS.ROUTING_DOC_CREATE],
 					userPermissions: user?.permissions
 				}) && !!show_routing_docs
+		};
+	},
+	canViewSalaryRangeSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_LIST]
+	}),
+	canCreateSalaryRangeSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_CREATE]
+	}),
+	canDeleteSalaryRangeSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_DELETE]
+	}),
+	canUpdateSalaryRangeSettings: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_UPDATE]
+	}),
+	canViewSalaryBenefitsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.SALARY_BENEFITS_LIST]
+	}),
+	canUpdateSalaryRangePositionSettings: ({
+		user,
+		websiteSettings
+	}: {
+		user?: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {enable_salary_position} = websiteSettings || {};
+
+		return {
+			isVisible:
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.SALARY_RANGE_UPDATE],
+					userPermissions: user?.permissions || []
+				}) && !!enable_salary_position
 		};
 	},
 	canViewOfferLetterSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {

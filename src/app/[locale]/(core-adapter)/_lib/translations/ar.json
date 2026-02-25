@@ -115,7 +115,8 @@
 		"accordion_role": "دور المستخدم",
 		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
 		"accordion_status": "الحالة",
-		"created_by": "تم الإنشاء بواسطة"
+		"created_by": "تم الإنشاء بواسطة",
+		"salary_range": " نطاق الراتب"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",

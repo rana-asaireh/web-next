@@ -245,6 +245,12 @@ export const OFFER_API_LINKS = {
 	ROUTING_DOCS_VARIABLES: '/application-stages/checklist/variables',
 	ROUTING_DOCS_OFFER_LETTER_VARIABLES: ({type}: {type: string}): string => `/offer-letter-variables?type=${type}`,
 	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	GET_SALARY_RANGES_LIST: '/salary-ranges',
+	GET_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	CREATE_SALARY_RANGE: '/salary-ranges',
+	UPDATE_SALARY_RANGE: ({id}: {id: string}): string => `/salary-ranges/${id}`,
+	DELETE_SALARY_RANGE: ({id}: {id?: string; isRestore: boolean}): string => `/salary-ranges/${id}`,
+	CREATE_SALARY_POSITION: ({id}: {id?: string}): string => `/salary-ranges/${id}`,
 	OFFER_LETTERS_LIST: '/offer-letters?limit=12&sort=created_at:desc&',
 	OFFER_LETTERS_UPDATE: ({id}: {id?: string}): string => `/offer-letters/${id}`,
 	OFFER_LETTERS_DELETE: ({docId, deleted}: {docId: string; deleted: boolean}): string =>

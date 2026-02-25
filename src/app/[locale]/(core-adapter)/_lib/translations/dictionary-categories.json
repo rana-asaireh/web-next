@@ -914,6 +914,17 @@
 			}
 		},
       {
+        "key": "salary_range",
+        "translations": {
+          "AR": {
+            "name": "سلم الرواتب"
+          },
+          "EN": {
+            "name": "Salary Range"
+          }
+        }
+      },
+      {
         "key": "offer_letter",
         "translations": {
           "AR": {
@@ -924,5 +935,5 @@
           }
         }
       }
-	]
+    ]
 }

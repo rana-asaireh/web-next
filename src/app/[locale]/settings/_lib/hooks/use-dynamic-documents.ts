@@ -9,9 +9,9 @@ import {
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {SETTINGS_OFFERS_PERMISSIONS} from '@settings/_lib/permissions/settings.offers.permissions';
 import {useSWRConfig} from 'swr';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
 
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
@@ -62,9 +62,10 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 	};
 
 	const dynamicDocumentsRequiredPermissions = {
-		add: SETTINGS_OFFERS_PERMISSIONS.canCreateDynamicDocumentsSettings().requiredPermissions || [],
-		deleteRestore: SETTINGS_OFFERS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage().requiredPermissions || [],
-		edit: SETTINGS_OFFERS_PERMISSIONS.canUpdateDynamicDocumentsSettings().requiredPermissions || []
+		add: SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canCreateDynamicDocumentsSettings().requiredPermissions || [],
+		deleteRestore:
+			SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canDeleteDynamicDocumentsSettingsPage().requiredPermissions || [],
+		edit: SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canUpdateDynamicDocumentsSettings().requiredPermissions || []
 	};
 
 	return {
