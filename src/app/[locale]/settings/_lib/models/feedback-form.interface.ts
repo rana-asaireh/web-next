@@ -33,7 +33,7 @@ export interface IFeedbackFormCategoriesProps {
 
 export interface IFeedBackFormProps extends IFeedbackFormCategoriesProps {
 	recommendationOptions?: IRecommendationOption[];
-	title: string;
+	title?: string;
 }
 
 export interface IFeedBackCriteriaProps {

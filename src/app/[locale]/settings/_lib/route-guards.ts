@@ -75,6 +75,7 @@ import {isAllowedToAccessSurveyBuilderList} from '@settings/(main-layout-with-si
 import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/create/_guards/guard';
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
+import {isAllowedToAccessSurveyBuilderThemeList} from '@settings/(main-layout-with-side-navigation)/survey-builder/theme/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutList} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/create/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/update/[id]/_guards/guard';
@@ -196,5 +197,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_UPDATE]: (user: IUserFullData) =>
 		isAllowedToAccessSurveyBuilderLayoutUpdate({user}),
 	[ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE]: (user: IUserFullData) =>
-		isAllowedToAccessCreateOrganizationStructure({user})
+		isAllowedToAccessCreateOrganizationStructure({user}),
+	[SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessSurveyBuilderThemeList({user})
 };

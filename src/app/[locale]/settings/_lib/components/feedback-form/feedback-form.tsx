@@ -23,7 +23,7 @@ export const FeedBackForm: React.FC<IFeedBackFormProps> = ({
 				<Title order={3} ta="center">
 					{title}
 				</Title>
-				<SimpleGrid className="print-grid" cols={{base: 12, md: markingCriteria.length}} spacing="sm">
+				<SimpleGrid className="print-grid" cols={{base: 1, md: markingCriteria.length}} spacing="sm">
 					{markingCriteria.map(({name}, index) => (
 						<Text key={`rating-scale-${index}`} c="white" ta="center" p="sm" bdrs="md" bg="primary">
 							{name}
