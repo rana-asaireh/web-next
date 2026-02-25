@@ -8,7 +8,7 @@ import {Box, Stack, Text} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {useScreenVisibilityForm} from '@settings/_lib/hooks/screen-visibility/use-screen-visibility-form';
+import {useScreenVisibilityForm} from '@system-admin/_lib/hooks/screen-visibility/use-screen-visibility-form';
 
 const ScreenVisibilityForm = ({
 	inputSchema,

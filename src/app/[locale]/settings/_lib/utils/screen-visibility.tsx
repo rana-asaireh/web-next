@@ -6,7 +6,7 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import ScreenVisibilitySubItemsSection from '@settings/_lib/components/screen-visibility/screen-visibility-sub-items-section';
+import ScreenVisibilitySubItemsSection from '@system-admin/_lib/components/screen-visibility/screen-visibility-sub-items-section';
 
 /**
  * Checks if a screen (top-level or sub-screen) is visible based on the

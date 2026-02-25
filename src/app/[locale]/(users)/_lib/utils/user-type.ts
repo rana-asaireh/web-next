@@ -118,19 +118,8 @@ export const isSiteMangerSystem = ({user}: {user: IUserFullData}): boolean => {
  *
  * @param {object} params - The parameters for the function.
  * @param {UserType} params.userType - The type of the user.
- * @param {UserType[]} [params.allowedUserTypes] - An optional list of user types that are also considered as system admins.
- * @returns {boolean} Returns `true` if the user is a system admin or included in the allowed types, otherwise `false`.
+ * @returns {boolean} Returns `true` if the user is a system admin, otherwise `false`.
  */
-export const isSystemAdmin = ({
-	userType,
-	allowedUserTypes
-}: {
-	userType: UserType;
-	allowedUserTypes?: UserType[];
-}): boolean => {
-	if (allowedUserTypes && allowedUserTypes.includes(userType)) {
-		return true;
-	}
-
+export const isSystemAdmin = ({userType}: {userType: UserType}): boolean => {
 	return userType === USER_TYPE.SYSTEM;
 };

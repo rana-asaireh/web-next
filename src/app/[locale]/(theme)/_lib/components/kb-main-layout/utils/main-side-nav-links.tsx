@@ -80,12 +80,12 @@ export const getMainSideNavLinks = ({
 	return [
 		...mainSideNavLinkAdminUser({t, websiteSettings, user: user!}),
 		...mainSideNavLinkJobSeekerUser({t, websiteSettings, user: user!}),
-		...mainSideNavLinksSystemUser({t}),
+		...mainSideNavLinksSystemUser({t, user}),
 		...mainSideNavLinkAgencyUser({t, user})
 	];
 };
 
-export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavItem[] => {
+export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; user: IUserFullData}): INavItem[] => {
 	return [
 		{
 			label: t('website_settings'),
@@ -105,7 +105,7 @@ export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavIt
 			label: t('screen_visibility'),
 			icon: IconLayoutRows,
 			route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewScreenVisibilityTab(),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewScreenVisibilityTab({user}),
 			routesToActivate: []
 		},
 		{

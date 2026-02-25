@@ -69,92 +69,83 @@ import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
-import {SCREEN_KEYS} from '@settings/_lib/constants/screen-visibility';
-import {isScreenVisible} from './utils/screen-visibility';
-import {GuardFn} from '@auth/_lib/models/guard.type';
+import {appendScreenVisibilityCheckToGuards} from '@auth/_lib/utils/routes-management';
+import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
 
-/**
- * Wraps all guard functions in the provided map with a settings screen visibility check.
- * If the settings screen is not visible, the guard returns false (blocks access).
- */
-const createSettingsGuards = (guards: Record<string, GuardFn>): IGuards =>
-	Object.fromEntries(
-		Object.entries(guards).map(([key, guard]): [string, GuardFn] => [
-			key,
-			(user, websiteSettings) =>
-				isScreenVisible({screenVisibility: websiteSettings?.screen_visibility, key: SCREEN_KEYS.SETTINGS}) &&
-				guard(user, websiteSettings)
-		])
-	);
-
-export const SETTINGS_GUARDS: IGuards = createSettingsGuards({
-	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user) => isAllowedToAccessAdminDictionary({user}),
-	[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (user, websiteSettings) =>
-		isAllowedToAccessAdminAccessRequests({user, websiteSettings}),
-	[SETTINGS_ROUTES.AUDIT_LOG_SETTINGS]: (user) => isAllowedToAccessAdminAuditLogListPage({user}),
-	[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user) => isAllowedToAccessReminders({user}),
-	[SETTINGS_ROUTES.USER_ROLES]: (user) => isAllowedToAccessRoles({user}),
-	[SETTINGS_ROUTES.USER_ROLES_CREATE]: (user) => isAllowedToAccessCreateRolePage({user}),
-	[SETTINGS_ROUTES.USER_ROLES_UPDATE]: (user) => isAllowedToAccessUpdateRolePage({user}),
-	[SETTINGS_ROUTES.USER_ROLES_VIEW]: (user) => isAllowedToAccessViewRolePage({user}),
-	[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user) => isAllowedToAccessThemeSettings({user}),
-	[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user) => isAllowedToAccessWebsiteSocialMediaSettings({user}),
-	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user) => isAllowedToAccessDynamicDocumentsList({user}),
-	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user) => isAllowedToAccessCreateDynamicDocument({user}),
-	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (user) => isAllowedToAccessUpdateDynamicDocument({user}),
-	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user) => isAllowedToAccessCreateQuestionBuilder({user}),
-	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (user, websiteSettings) =>
-		isAllowedToAccessBannedCandidates({user, websiteSettings}),
-	[LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user) => isAllowedToAccessLookupsSettings({user}),
-	[VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT]: (user) => isAllowedToAccessVisaManagementList({user}),
-	[VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA]: (user) => isAllowedToAccessVisaManagementCreate({user}),
-	[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user) => isAllowedToAccessVisaManagementUpdate({user}),
-	[USERS_SETTINGS_ROUTES.USERS_LIST]: (user) => isAllowedToAccessAdminUserList({user}),
-	[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user) => isAllowedToAccessUsersGroupSettings({user}),
-	[SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS]: (user) => isAllowedToAccessSecurityAuditLogListPage({user}),
-	[EXPORTABLE_FIELDS_ROUTES.JOB_POST]: (user) => isAllowedToAccessExportableFieldsSettings({user}),
-	[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user) => isAllowedToAccessExportableFieldsSettings({user}),
-	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST]: (user) => isAllowedToAccessFaceToFaceInterviewList({user}),
-	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.CREATE]: (user) =>
-		isAllowedToAccessFaceToFaceInterviewCreate({user}),
-	[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE]: (user) =>
-		isAllowedToAccessFaceToFaceInterviewUpdate({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS]: (user) =>
-		isAllowedToAccessInterviewSettingsUpdateCustomizingField({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS]: (user) =>
-		isAllowedToAccessInterviewSettingsListCustomizingFields({user}),
-	[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS]: (user) =>
-		isAllowedToAccessInterviewSettingsCreateCustomizingField({user}),
-	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION]: (user, websiteSettings) =>
-		isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
-	[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS]: (user, websiteSettings) =>
-		isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
-	[INVIEWS_SETTINGS_ROUTES.INVIEWS_LIST]: (user, websiteSettings) =>
-		isAllowedToAccessInviewsTargetProfiles({user, websiteSettings}),
-	[INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE]: (user) => isAllowedToAccessInviewsAddTargetProfiles({user}),
-	[INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE]: (user) => isAllowedToAccessInviewsEditTargetProfiles({user}),
-	[USERS_SETTINGS_ROUTES.GRANTED_USERS]: (user, websiteSettings) =>
-		isAllowedToAccessGrantedUsersSettingsPage({user, websiteSettings}),
-	[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user) => isAllowedToAccessSortingCriteria({user}),
-	[ASSESSMENT_BUILDER_ROUTES.LIST]: (user) => isAllowedToAccessAssessmentBuilderList({user}),
-	[ASSESSMENT_BUILDER_ROUTES.UPDATE]: (user) => isAllowedToAccessAssessmentBuilderUpdate({user}),
-	[ASSESSMENT_BUILDER_ROUTES.CREATE]: (user) => isAllowedToAccessAssessmentBuilderCreate({user}),
-	[OFFER_SETTINGS_ROUTES.OFFER_REQUISITION]: (user) => isAllowedToAccessOfferRequisition({user}),
-	[OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE]: (user) => isAllowedToAccessOfferRequisition({user}),
-	[QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER]: (user) => isAllowedToAccessCreateQuestionBuilder({user}),
-	[QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER]: (user) => isAllowedToAccessUpdateQuestionBuilder({user}),
-	[QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST]: (user) => isAllowedToAccessQuestionBuilderList({user}),
-	[JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS]: (user) => isAllowedToAccessJobPostExtraFields({user}),
-	[JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS]: (user) => isAllowedToAccessCreateJobExtraFields({user}),
-	[JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS]: (user) => isAllowedToAccessUpdateJobExtraFields({user}),
-	[SETTINGS_SURVEY_BUILDER_ROUTES.LIST]: (user) => isAllowedToAccessSurveyBuilderList({user}),
-	[SETTINGS_SURVEY_BUILDER_ROUTES.CREATE]: (user) => isAllowedToAccessSurveyBuilderCreate({user}),
-	[SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE]: (user) => isAllowedToAccessSurveyBuilderUpdate({user}),
-	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST]: (user, websiteSettings) =>
-		isAllowedToAccessRoutingDocsList({user, websiteSettings}),
-	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE]: (user, websiteSettings) =>
-		isAllowedToAccessRoutingDocsCreate({user, websiteSettings}),
-	[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE]: (user, websiteSettings) =>
-		isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
-	[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user) => isAllowedToAccessOrganizationStructureSettings({user})
+export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
+	guards: {
+		[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user) => isAllowedToAccessAdminDictionary({user}),
+		[ADMIN_SETTINGS_ROUTES.ACCESS_REQUESTS]: (user, websiteSettings) =>
+			isAllowedToAccessAdminAccessRequests({user, websiteSettings}),
+		[SETTINGS_ROUTES.AUDIT_LOG_SETTINGS]: (user) => isAllowedToAccessAdminAuditLogListPage({user}),
+		[ADMIN_SETTINGS_ROUTES.REMINDERS]: (user) => isAllowedToAccessReminders({user}),
+		[SETTINGS_ROUTES.USER_ROLES]: (user) => isAllowedToAccessRoles({user}),
+		[SETTINGS_ROUTES.USER_ROLES_CREATE]: (user) => isAllowedToAccessCreateRolePage({user}),
+		[SETTINGS_ROUTES.USER_ROLES_UPDATE]: (user) => isAllowedToAccessUpdateRolePage({user}),
+		[SETTINGS_ROUTES.USER_ROLES_VIEW]: (user) => isAllowedToAccessViewRolePage({user}),
+		[THEME_SETTINGS_ROUTES.LOGO_AND_THEME]: (user) => isAllowedToAccessThemeSettings({user}),
+		[THEME_SETTINGS_ROUTES.WEBSITE_SOCIAL_MEDIA]: (user) => isAllowedToAccessWebsiteSocialMediaSettings({user}),
+		[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_LIST]: (user) => isAllowedToAccessDynamicDocumentsList({user}),
+		[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_CREATE]: (user) => isAllowedToAccessCreateDynamicDocument({user}),
+		[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (user) => isAllowedToAccessUpdateDynamicDocument({user}),
+		[SETTINGS_ROUTES.QUESTION_BUILDER]: (user) => isAllowedToAccessCreateQuestionBuilder({user}),
+		[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (user, websiteSettings) =>
+			isAllowedToAccessBannedCandidates({user, websiteSettings}),
+		[LOOKUPS_VALUES_ROUTES.LOOKUPS_DYNAMIC_ROUTE]: (user) => isAllowedToAccessLookupsSettings({user}),
+		[VISA_MANAGEMENT_SETTINGS_ROUTES.VISA_MANAGEMENT]: (user) => isAllowedToAccessVisaManagementList({user}),
+		[VISA_MANAGEMENT_SETTINGS_ROUTES.CREATE_VISA]: (user) => isAllowedToAccessVisaManagementCreate({user}),
+		[VISA_MANAGEMENT_SETTINGS_ROUTES.UPDATE_VISA]: (user) => isAllowedToAccessVisaManagementUpdate({user}),
+		[USERS_SETTINGS_ROUTES.USERS_LIST]: (user) => isAllowedToAccessAdminUserList({user}),
+		[USERS_SETTINGS_ROUTES.USERS_GROUP]: (user) => isAllowedToAccessUsersGroupSettings({user}),
+		[SETTINGS_ROUTES.AUDIT_LOG_SECURITY_SETTINGS]: (user) => isAllowedToAccessSecurityAuditLogListPage({user}),
+		[EXPORTABLE_FIELDS_ROUTES.JOB_POST]: (user) => isAllowedToAccessExportableFieldsSettings({user}),
+		[EXPORTABLE_FIELDS_ROUTES.JOB_APPLICATION]: (user) => isAllowedToAccessExportableFieldsSettings({user}),
+		[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.LIST]: (user) =>
+			isAllowedToAccessFaceToFaceInterviewList({user}),
+		[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.CREATE]: (user) =>
+			isAllowedToAccessFaceToFaceInterviewCreate({user}),
+		[INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_ROUTES.UPDATE]: (user) =>
+			isAllowedToAccessFaceToFaceInterviewUpdate({user}),
+		[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS]: (user) =>
+			isAllowedToAccessInterviewSettingsUpdateCustomizingField({user}),
+		[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.LIST_INTERVIEW_EXTRA_FIELDS]: (user) =>
+			isAllowedToAccessInterviewSettingsListCustomizingFields({user}),
+		[INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.CREATE_INTERVIEW_EXTRA_FIELDS]: (user) =>
+			isAllowedToAccessInterviewSettingsCreateCustomizingField({user}),
+		[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION]: (user, websiteSettings) =>
+			isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
+		[JOB_VACANCY_REQUISITION_ROUTES.JOB_VACANCY_REQUISITION_APPROVERS]: (user, websiteSettings) =>
+			isAllowedToAccessJobVacancyRequisition({user, websiteSettings}),
+		[INVIEWS_SETTINGS_ROUTES.INVIEWS_LIST]: (user, websiteSettings) =>
+			isAllowedToAccessInviewsTargetProfiles({user, websiteSettings}),
+		[INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE]: (user) =>
+			isAllowedToAccessInviewsAddTargetProfiles({user}),
+		[INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE]: (user) =>
+			isAllowedToAccessInviewsEditTargetProfiles({user}),
+		[USERS_SETTINGS_ROUTES.GRANTED_USERS]: (user, websiteSettings) =>
+			isAllowedToAccessGrantedUsersSettingsPage({user, websiteSettings}),
+		[ADMIN_SETTINGS_ROUTES.SORTING_CRITERIA]: (user) => isAllowedToAccessSortingCriteria({user}),
+		[ASSESSMENT_BUILDER_ROUTES.LIST]: (user) => isAllowedToAccessAssessmentBuilderList({user}),
+		[ASSESSMENT_BUILDER_ROUTES.UPDATE]: (user) => isAllowedToAccessAssessmentBuilderUpdate({user}),
+		[ASSESSMENT_BUILDER_ROUTES.CREATE]: (user) => isAllowedToAccessAssessmentBuilderCreate({user}),
+		[OFFER_SETTINGS_ROUTES.OFFER_REQUISITION]: (user) => isAllowedToAccessOfferRequisition({user}),
+		[OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE]: (user) => isAllowedToAccessOfferRequisition({user}),
+		[QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER]: (user) => isAllowedToAccessCreateQuestionBuilder({user}),
+		[QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER]: (user) => isAllowedToAccessUpdateQuestionBuilder({user}),
+		[QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST]: (user) => isAllowedToAccessQuestionBuilderList({user}),
+		[JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS]: (user) => isAllowedToAccessJobPostExtraFields({user}),
+		[JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS]: (user) => isAllowedToAccessCreateJobExtraFields({user}),
+		[JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS]: (user) => isAllowedToAccessUpdateJobExtraFields({user}),
+		[SETTINGS_SURVEY_BUILDER_ROUTES.LIST]: (user) => isAllowedToAccessSurveyBuilderList({user}),
+		[SETTINGS_SURVEY_BUILDER_ROUTES.CREATE]: (user) => isAllowedToAccessSurveyBuilderCreate({user}),
+		[SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE]: (user) => isAllowedToAccessSurveyBuilderUpdate({user}),
+		[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST]: (user, websiteSettings) =>
+			isAllowedToAccessRoutingDocsList({user, websiteSettings}),
+		[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE]: (user, websiteSettings) =>
+			isAllowedToAccessRoutingDocsCreate({user, websiteSettings}),
+		[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE]: (user, websiteSettings) =>
+			isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
+		[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user) => isAllowedToAccessOrganizationStructureSettings({user})
+	},
+	screenKey: SCREEN_KEYS.SETTINGS
 });
