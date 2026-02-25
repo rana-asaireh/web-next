@@ -4,7 +4,7 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 
 const AdminUsersListSkeleton = (): React.ReactNode => {
 	return (
-		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+		<SimpleGrid cols={{base: 1, lg: 2}}>
 			{Array.from({length: 10}, (_, index) => (
 				<KbListPrimaryCard key={index}>
 					<Flex justify="space-between" direction="column" gap="sm">

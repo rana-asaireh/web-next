@@ -5,9 +5,8 @@ import {infoColorsArray} from '@bloovo/web-core/theme';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
 import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
-import {IKbButton, InputSchema, KbDropdownByApi} from '@bloovo/web-core/ui';
+import {IKbButton, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {SETTINGS_EMPLOYERS} from '@settings/_lib/constants/api';
 
 export const getDashboardReportButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
@@ -129,21 +128,7 @@ export const getDashboardFilterFormSchema = ({
 	t: ITranslateFunction;
 	lookupType: UserType;
 }): InputSchema[] => {
-	return [
-		...getDashboardFilterFormBaseSchema({t, lookupType}),
-		{
-			inputType: INPUT_TYPE.SELECT,
-			SWRConfig,
-			name: 'byUser',
-			placeholder: t('by_users'),
-			isDebounced: true,
-			component: KbDropdownByApi,
-			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_TEAM_MEMBER},
-			filterConfig: {
-				accordianLabel: 'by_users'
-			}
-		}
-	];
+	return [...getDashboardFilterFormBaseSchema({t, lookupType})];
 };
 export const getAdminDashboardFilterFormSchema = ({
 	t,
@@ -156,17 +141,6 @@ export const getAdminDashboardFilterFormSchema = ({
 		...getDashboardFilterFormBaseSchema({
 			t,
 			lookupType
-		}),
-		{
-			inputType: INPUT_TYPE.SELECT,
-			name: 'employer',
-			placeholder: t('employer_name_placeholder'),
-			isDebounced: true,
-			component: KbDropdownByApi,
-			fetchByApi: {api: SETTINGS_EMPLOYERS.EMPLOYER_COMPANY_NAMES},
-			filterConfig: {
-				accordianLabel: 'employer_name'
-			}
-		}
+		})
 	];
 };
