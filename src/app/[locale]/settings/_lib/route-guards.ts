@@ -18,7 +18,8 @@ import {
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
-	ORG_STRUCTURE_SETTINGS_ROUTES
+	ORG_STRUCTURE_SETTINGS_ROUTES,
+	SETTINGS_EVALUATION_FORM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
@@ -88,6 +89,7 @@ import {isAllowedToAccessHiringProgram} from '../(main-layout-with-side-navigati
 import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-navigation)/hiring-program/create/_guards/guard';
 import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-navigation)/hiring-program/update/[id]/_guards/guard';
 import {isAllowedToAccessCreateOrganizationStructure} from '../(main-layout-with-side-navigation)/org-structure/create/_guards/guard';
+import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-side-navigation)/evaluation-form/theme/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -208,5 +210,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE]: (user: IUserFullData) =>
 		isAllowedToAccessCreateOrganizationStructure({user}),
 	[SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST]: (user: IUserFullData) =>
-		isAllowedToAccessSurveyBuilderThemeList({user})
+		isAllowedToAccessSurveyBuilderThemeList({user}),
+	[SETTINGS_EVALUATION_FORM_ROUTES.LIST_THEMES]: (user: IUserFullData) =>
+		isAllowedToAccessEvaluationFormThemeList({user})
 };

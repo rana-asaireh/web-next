@@ -13,5 +13,10 @@ export const SETTINGS_EVALUATION_FORM_PERMISSIONS = {
 	}),
 	canDeleteEvaluationFormLayout: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_DELETE]
-	})
+	}),
+	canViewEvaluationFormThemeList: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_THEME_LIST]
+		};
+	}
 };
