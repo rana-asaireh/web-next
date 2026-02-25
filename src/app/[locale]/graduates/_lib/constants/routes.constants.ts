@@ -3,5 +3,7 @@ export const CAREER_FAIR_EVENTS_ROUTES = {
 };
 
 export const COURSES_ROUTES = {
-	COURSE_LIST: '/jobs/courses'
+	COURSE_LIST: '/jobs/courses',
+	CREATE: '/jobs/courses/create',
+	UPDATE: (id: string): string => `/jobs/courses/update/${id}`
 };

@@ -14,14 +14,14 @@ import {COURSE_APIS} from '@graduates/_lib/constants/apis';
 
 const CoursesListPage = (): ReactNode => {
 	const t = useTranslations('courses');
-	const {data, courses, totalDocs, isLoading, handleAdd, handleEdit, handleDelete} = useCourseList();
+	const {data, courses, totalDocs, isLoading, handleAdd, handleEdit, handleClickDeleteOrRestore} = useCourseList();
 
 	return (
 		<KbPrimaryListLayout
 			isLoading={isLoading}
 			totalDocs={totalDocs}
 			page={data?.page || 1}
-			pages={data?.pages || Math.ceil(totalDocs / 10) || 1}
+			pages={Math.ceil(totalDocs / 10) || 1}
 			numberOfCards={data?.limit || 30}
 			headerSecondaryChildren={<CourseListHeader onClickAdd={handleAdd} />}
 			contentLoading={<CourseListLoading />}
@@ -39,13 +39,12 @@ const CoursesListPage = (): ReactNode => {
 						{t('courses_count', {count: totalDocs})}
 					</Title>
 					<SimpleGrid cols={1}>
-						{courses.map((item, index) => (
+						{courses.map((item) => (
 							<CourseItem
 								key={item._id}
 								course={item}
-								index={index}
 								onEdit={handleEdit}
-								onDelete={handleDelete}
+								onClickDeleteOrRestore={handleClickDeleteOrRestore}
 							/>
 						))}
 					</SimpleGrid>

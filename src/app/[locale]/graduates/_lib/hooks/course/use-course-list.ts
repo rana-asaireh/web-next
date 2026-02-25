@@ -1,10 +1,12 @@
-import {useSearchParams} from 'next/navigation';
-import {useTranslations} from 'next-intl';
-import {modals} from '@mantine/modals';
+import {useSearchParams, useRouter} from 'next/navigation';
 import {ICourse, IUseCourseListReturn} from '@graduates/_lib/models/course.interface';
 import {ICourseListResponse} from '@graduates/_lib/models/course.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {COURSE_APIS} from '@graduates/_lib/constants/apis';
+import {COURSES_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {useCourseListActions} from './use-course-list-actions';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 /**
  * Hook to manage the courses list page state and logic.
@@ -12,30 +14,26 @@ import {COURSE_APIS} from '@graduates/_lib/constants/apis';
  * @returns {IUseCourseListReturn} The state and methods for the courses list page.
  */
 const useCourseList = (): IUseCourseListReturn => {
-	const t = useTranslations('courses');
+	const router = useRouter();
 	const searchParams = useSearchParams();
 	const queryString = searchParams.toString();
 	const {data, isLoading} = useKbFetch<ICourseListResponse>({
 		url: COURSE_APIS.LIST({queryString})
 	});
+	const {onSubmit: submitAction} = useCourseListActions({queryString});
 
 	const handleAdd = () => {
-		alert('add');
+		router.push(getRouteWithLocale({route: COURSES_ROUTES.CREATE}));
 	};
 
-	const handleEdit = () => {
-		alert('edit');
+	const handleEdit = (course: ICourse) => {
+		router.push(getRouteWithLocale({route: COURSES_ROUTES.UPDATE(course._id)}));
 	};
 
-	const handleDelete = (course: ICourse) => {
-		modals.openConfirmModal({
-			title: t('delete_title'),
-			children: t('delete_content', {name: course.title}),
-			labels: {confirm: t('submit'), cancel: t('cancel')},
-			onConfirm: async () => {
-				// Action logic will be added here
-				alert('Delete course:' + course._id);
-			}
+	const handleClickDeleteOrRestore = async ({actionType, course}: {actionType: ActionType; course: ICourse}) => {
+		await submitAction({
+			formValue: course,
+			actionType: actionType as 'delete' | 'restore'
 		});
 	};
 
@@ -54,7 +52,7 @@ const useCourseList = (): IUseCourseListReturn => {
 		isLoading,
 		handleAdd,
 		handleEdit,
-		handleDelete
+		handleClickDeleteOrRestore
 	};
 };
 

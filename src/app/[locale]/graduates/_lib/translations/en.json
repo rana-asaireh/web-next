@@ -43,6 +43,11 @@
 		"enter_course_id": "Enter course ID",
 		"select_start_date": "Select start date",
 		"select_end_date": "Select end date",
-		"not_found": "N/A"
+		"not_found": "N/A",
+		"comma": ", ",
+		"online": "Online",
+		"onsite": "Onsite",
+		"yes": "Yes",
+		"no": "No"
 	}
 }

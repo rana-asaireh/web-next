@@ -44,6 +44,11 @@
 		"enter_course_id": "أدخل معرّف الدورة",
 		"select_start_date": "اختر تاريخ البدء",
 		"select_end_date": "اختر تاريخ الانتهاء",
-		"not_found": "غير متاح"
+		"not_found": "غير متاح",
+		"comma": "، ",
+		"online": "عبر الإنترنت",
+		"onsite": "في الموقع",
+		"yes": "نعم",
+		"no": "لا"
 	}
 }
