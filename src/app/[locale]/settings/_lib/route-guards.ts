@@ -75,6 +75,9 @@ import {isAllowedToAccessSurveyBuilderList} from '@settings/(main-layout-with-si
 import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/create/_guards/guard';
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
+import {isAllowedToAccessSurveyBuilderLayoutList} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/_guards/guard';
+import {isAllowedToAccessSurveyBuilderLayoutCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/create/_guards/guard';
+import {isAllowedToAccessSurveyBuilderLayoutUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/update/[id]/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
 import {isAllowedToAccessHiringProgram} from '../(main-layout-with-side-navigation)/hiring-program/_guards/guard';
 import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-navigation)/hiring-program/create/_guards/guard';
@@ -184,5 +187,11 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.SALARY_RANGE]: (user: IUserFullData) => isAllowedToAccessSalaryRange({user}),
 	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_LIST]: (user: IUserFullData) => isAllowedToAccessOfferLetterList({user}),
 	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_CREATE]: (user: IUserFullData) => isAllowedToAccessOfferLetterCreate({user}),
-	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE]: (user: IUserFullData) => isAllowedToAccessOfferLetterUpdate({user})
+	[OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE]: (user: IUserFullData) => isAllowedToAccessOfferLetterUpdate({user}),
+	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST]: (user: IUserFullData) =>
+		isAllowedToAccessSurveyBuilderLayoutList({user}),
+	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessSurveyBuilderLayoutCreate({user}),
+	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessSurveyBuilderLayoutUpdate({user})
 };
