@@ -1,5 +1,6 @@
-import {API_LINKS} from '@auth/_lib/constants/apis';
 import {IKbPasswordAcceptanceListItem} from '@bloovo/web-core/inputs';
+
+export const LOGIN_COOKIE_EXPIRATION_PERIOD = 60 * 60 * 24 * 30;
 
 export const PASSWORD_ACCEPTANCE_LIST: IKbPasswordAcceptanceListItem[] = [
 	{regex: /.{8,}/, label: 'at_least_8_length'},
@@ -23,5 +24,3 @@ export const PASSWORD_LENGTH_STRENGTH_NUMBERS = {
 
 export const PASSWORD_REGEX_PATTERN: RegExp =
 	/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$&+,:;=?@#|'<>.^*()%!-])[A-Za-z\d@$!%*?&$&+,:;=?@#|'<>.^*()%!\s-]{8,}$/;
-
-export const ERROR_EXCEPTION_API_PATHS = [API_LINKS.CONFIRM_CANDIDATE];

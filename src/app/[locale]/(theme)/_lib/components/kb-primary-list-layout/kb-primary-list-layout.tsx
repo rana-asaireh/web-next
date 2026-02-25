@@ -79,7 +79,9 @@ const KbPrimaryListLayout = ({
 	updateOnSubmit
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
+
 	const searchParamsUrl: Record<string, string[]> = {};
+
 	if (searchParams) {
 		for (const [key, value] of searchParams.entries()) {
 			if (searchParamsUrl[key]) {
@@ -118,7 +120,7 @@ const KbPrimaryListLayout = ({
 	}
 
 	return (
-		<Stack mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`} gap="xs">
+		<Stack mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`} gap="sm">
 			<KbPrimaryListLayoutHeader
 				headerSecondaryChildren={headerSecondaryChildren}
 				filterSchemaProps={filterSchemaProps}

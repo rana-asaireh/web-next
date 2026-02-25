@@ -1640,5 +1640,8 @@
     "min_must_be_less_than_max": "Minimum salary must be less than the maximum salary",
     "max_must_be_greater_than_min": "Maximum salary must be greater than the minimum salary",
     "average_must_be_between_min_and_max": "Average salary must be between the minimum and maximum salary"
+  },
+  "job_templates": {
+
   }
 }

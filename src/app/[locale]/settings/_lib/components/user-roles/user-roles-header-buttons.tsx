@@ -20,7 +20,6 @@ const UserRolesHeaderButtons = ({onClickAddButton}: IUserRolesHeaderProps): Reac
 			align="flex-start"
 			justify={{base: 'flex-start', lg: 'flex-end'}}
 			wrap={{base: 'wrap', md: 'nowrap'}}
-			mb="sm"
 			w="100%"
 		>
 			<Box
