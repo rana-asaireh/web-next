@@ -67,16 +67,19 @@ const CareerFairEventCandidateItem: React.FC<{candidateData: JobSeeker}> = ({can
 						{fullName}
 					</KbTruncatedText>
 					{careerFaiAppliedCandidateSchema.map(
-						({
-							title,
-							value,
-							withTruncated = false
-						}: {
-							title: string;
-							value: string;
-							withTruncated?: boolean;
-						}) => (
-							<Flex direction="row" key={value}>
+						(
+							{
+								title,
+								value,
+								withTruncated = false
+							}: {
+								title: string;
+								value: string;
+								withTruncated?: boolean;
+							},
+							index: number
+						) => (
+							<Flex direction="row" key={`${title || value}-${index}`}>
 								<KbTruncatedText
 									tooltipText={withTruncated ? value : undefined}
 									textSchema={{

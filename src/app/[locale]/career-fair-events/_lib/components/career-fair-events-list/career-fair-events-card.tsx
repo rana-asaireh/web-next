@@ -15,7 +15,8 @@ import {ActionType} from '@core-adapter/_lib/model/form.type';
 export const CareerFairEventsCard = ({
 	careerFairEvent,
 	canViewDetails = true,
-	showDeleteButton = true
+	showDeleteButton = true,
+	redirectToListPage = false
 }: ICareerFairEventsCard): React.ReactElement => {
 	const t = useTranslations('career_fair_events');
 	const {deleted, job_title} = careerFairEvent;
@@ -25,7 +26,8 @@ export const CareerFairEventsCard = ({
 	const handleDeleteOrRestore = async ({item, actionType}: {item: IKbListCardItem; actionType: string}) => {
 		await onClickDeleteButton({
 			item,
-			actionType: actionType as ActionType
+			actionType: actionType as ActionType,
+			redirectToListPage
 		});
 	};
 

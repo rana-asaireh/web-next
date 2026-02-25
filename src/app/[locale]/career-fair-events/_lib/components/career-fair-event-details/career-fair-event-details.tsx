@@ -15,7 +15,7 @@ import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrap
 const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
 	const t = useTranslations('career_fair_events');
 	const careerFairEventId = careerFairEventData?._id || '';
-	const {candidateListData} = useCandidateSearchFetch({
+	const {canShowDeleteButton} = useCandidateSearchFetch({
 		careerFairEventId
 	});
 	const {isDownloadCareerFairReportLoading, handleDownloadCareerFairReport} = useCareerFairEventDetails({
@@ -42,8 +42,9 @@ const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}>
 				<Stack>
 					<CareerFairEventsCard
 						key={careerFairEventData._id}
-						showDeleteButton={!candidateListData?.docs?.length}
+						showDeleteButton={canShowDeleteButton}
 						canViewDetails={false}
+						redirectToListPage={true}
 						careerFairEvent={careerFairEventData}
 					/>
 					<CareerFairAppliedCandidates careerFairEventData={careerFairEventData} />

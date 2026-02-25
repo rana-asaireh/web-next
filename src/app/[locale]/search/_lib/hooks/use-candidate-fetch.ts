@@ -23,7 +23,12 @@ const useCandidateSearchFetch = ({careerFairEventId}: {careerFairEventId?: strin
 		url: `${CANDIDATE_SEARCH_API_LINKS.CANDIDATE_SEARCH_LIST}?${restQueryString}`
 	});
 
+	const canShowDeleteButton = Boolean(
+		!isCandidateListLoading && candidateListData && candidateListData.docs?.length === 0
+	);
+
 	return {
+		canShowDeleteButton,
 		candidateListData,
 		isCandidateListLoading,
 		errorCandidateList

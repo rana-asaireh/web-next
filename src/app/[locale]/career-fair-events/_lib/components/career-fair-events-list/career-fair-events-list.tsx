@@ -21,7 +21,6 @@ const CareerFairEventsList = (): ReactNode => {
 			page={page}
 			pages={totalPages}
 			searchResetConfig={{
-				keepQueryParams: ['status'],
 				keysToRevalidate: [CAREER_FAIR_EVENTS_API_LINKS.GET_ALL]
 			}}
 			searchCustomConfigs={{

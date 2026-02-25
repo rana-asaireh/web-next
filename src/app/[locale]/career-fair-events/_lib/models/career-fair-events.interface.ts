@@ -41,11 +41,15 @@ export interface IUseCareerFairEventsActions {
 	onClickCreateButton: () => void;
 	onClickEditButton: (args: {item: IKbListCardItem}) => void;
 	onClickViewDetailsButton: ({id}: {id: string}) => void;
-	onClickDeleteButton: (args: {actionType: ActionType; item: IKbListCardItem}) => Promise<void>;
+	onClickDeleteButton: (args: IClickDeleteButton) => Promise<void>;
 	successMessageMap: Record<ActionType, (name: string) => string>;
 	isLoading: boolean;
 }
-
+export interface IClickDeleteButton {
+	actionType: ActionType;
+	item: IKbListCardItem;
+	redirectToListPage?: boolean;
+}
 export interface IUseCareerFairEventsFormReturn {
 	handleSubmit: (args: {formValues: ICareerFairEvent; actionType: ActionType}) => Promise<void>;
 	methods: UseFormReturn<ICareerFairEvent>;
@@ -62,6 +66,7 @@ export interface ICareerFairEventsCard {
 	careerFairEvent: ICareerFairEvent;
 	canViewDetails?: boolean;
 	showDeleteButton?: boolean;
+	redirectToListPage?: boolean;
 }
 
 export type ICareerFairEventsCardExtraActions = ICareerFairEventsCard;

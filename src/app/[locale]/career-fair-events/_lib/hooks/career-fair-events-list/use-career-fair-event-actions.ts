@@ -8,7 +8,7 @@ import {CAREER_FAIR_EVENTS_API_LINKS} from '@career/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useTransition} from 'react';
 import {useTranslations} from 'next-intl';
-import {IUseCareerFairEventsActions} from '@career/_lib/models/career-fair-events.interface';
+import {IClickDeleteButton, IUseCareerFairEventsActions} from '@career/_lib/models/career-fair-events.interface';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
@@ -54,15 +54,19 @@ const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 		restore: (value) => t('restore_value_success', {value})
 	};
 
-	const onClickDeleteButton = async ({actionType, item}: {actionType: ActionType; item: IKbListCardItem}) => {
+	const onClickDeleteButton = async ({actionType, item, redirectToListPage}: IClickDeleteButton) => {
 		startTransition(async () => {
 			const actions = careerFairEventsActions({id: item._id});
 			await actions[actionType](item);
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [CAREER_FAIR_EVENTS_API_LINKS.GET_ALL]
-			});
+			if (redirectToListPage) {
+				router.push(getRouteWithLocale({route: CAREER_FAIR_EVENTS_ROUTES.LIST}));
+			}
 			showSuccessToast({
 				message: successMessageMap[actionType](item?.name)!
+			});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [`${CAREER_FAIR_EVENTS_API_LINKS.GET_ALL}?`],
+				revalidate: true
 			});
 		});
 	};
