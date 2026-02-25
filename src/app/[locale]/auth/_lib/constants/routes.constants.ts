@@ -4,8 +4,10 @@ import {DASHBOARD_GUARDS} from '@dashboard/_lib/route-guards';
 import {JOBS_GUARD} from '@jobs/_lib/route-guards';
 import {SEARCH_GUARDS} from '@search/_lib/route-guards';
 import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
+import {FOLDERS_GUARDS} from '@folders/_lib/route-guards';
 import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {AGENCY_GUARDS} from '@agency/_lib/route-guards';
 
 export const ROUTES = {
 	LANDING_PAGE: '/',
@@ -42,7 +44,9 @@ export const PROTECTED_ROUTES: IGuards = {
 	...USERS_GUARD,
 	...DASHBOARD_GUARDS,
 	...SEARCH_GUARDS,
-	...SETTINGS_GUARDS
+	...SETTINGS_GUARDS,
+	...FOLDERS_GUARDS,
+	...AGENCY_GUARDS
 };
 
 export const PROTECTED_MODULE_ROUTES = [
@@ -52,7 +56,9 @@ export const PROTECTED_MODULE_ROUTES = [
 	'/settings',
 	'/folders',
 	'/agency',
-	'/jobseeker'
+	'/jobseeker',
+	'/jobs',
+	'/graduates'
 ];
 
 export const DEFAULT_ROUTES = {

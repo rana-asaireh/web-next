@@ -29,7 +29,7 @@ export const FaceToFaceInterviewList = (): React.ReactElement => {
 			}}
 			numberOfRightActions={2}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{inputFields?.map((inputField: IInputBuilderData) => (
 					<FaceToFaceInterviewCard key={inputField._id} inputField={inputField} />
 				))}

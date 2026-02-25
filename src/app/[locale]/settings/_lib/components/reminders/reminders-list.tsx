@@ -42,7 +42,7 @@ export const RemindersList = (): React.ReactElement => {
 					keysToRevalidate: [REMINDERS_API_LINKS.REMINDERS_LIST_API]
 				}}
 			>
-				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+				<SimpleGrid cols={{base: 1, lg: 2}}>
 					{reminders?.map((item: IReminder) => (
 						<KbListSecondaryCard
 							t={t}
