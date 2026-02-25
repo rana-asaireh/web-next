@@ -16,7 +16,6 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 		websiteSettings?: IWebsiteSettings;
 		user?: IUserFullData;
 	}): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.ADMIN],
 		isVisible:
 			isScreenVisible({screenVisibility: websiteSettings?.screen_visibility, key: SCREEN_KEYS.SETTINGS}) &&
 			isAdmin({userType: user?.type!})
