@@ -27,7 +27,7 @@ export const getAuditLogFilterSchema = ({t}: {t: ITranslateFunction}): InputSche
 			SWRConfig,
 			inputType: INPUT_TYPE.DROPDOWN,
 			dropdownConfig: {
-				api: ADMIN_USERS_APIS.GET_USERS,
+				api: `${ADMIN_USERS_APIS.GET_USERS}?include_system_user=true`,
 				searchTermKey: 'name'
 			},
 			options: ({data}) =>
