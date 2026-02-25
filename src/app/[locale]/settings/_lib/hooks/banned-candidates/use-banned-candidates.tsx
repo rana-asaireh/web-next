@@ -69,9 +69,9 @@ export const useBannedCandidates = (): IBannedCandidate => {
 						tooltipText={
 							item?.end_date
 								? formatDate({
-									dateString: item?.end_date,
-									locale
-								})
+										dateString: item?.end_date,
+										locale
+									})
 								: ''
 						}
 					>

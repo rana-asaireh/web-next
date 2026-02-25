@@ -14,7 +14,7 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
     "plugins": [
       {
@@ -22,23 +22,11 @@
       }
     ],
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-      "@public/*": [
-        "./public/*"
-      ],
-      "@app/*": [
-        "./src/app/*"
-      ],
       "@auth/*": [
         "./src/app/[locale]/auth/*"
       ],
       "@admin/*": [
         "./src/app/[locale]/(users)/admin/*"
-      ],
-      "@locale/*": [
-        "./src/app/[locale]/*"
       ],
       "@emails/*": [
         "./src/app/[locale]/(emails)/*"
@@ -70,9 +58,6 @@
       "@notifications/*": [
         "./src/app/[locale]/(notifications)/*"
       ],
-      "@providers/*": [
-        "./src/providers/*"
-      ],
       "@folders/*": [
         "./src/app/[locale]/folders/*"
       ],
@@ -90,6 +75,24 @@
       ],
       "@system-admin/*": [
         "./src/app/[locale]/system-admin/*"
+      ],
+      "@graduates/*": [
+        "./src/app/[locale]/graduates/*"
+      ],
+      "@locale/*": [
+        "./src/app/[locale]/*"
+      ],
+      "@app/*": [
+        "./src/app/*"
+      ],
+      "@providers/*": [
+        "./src/providers/*"
+      ],
+      "@public/*": [
+        "./public/*"
+      ],
+      "@/*": [
+        "./src/*"
       ]
     },
     "types": [

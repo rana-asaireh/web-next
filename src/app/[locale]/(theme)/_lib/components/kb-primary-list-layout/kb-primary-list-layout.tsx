@@ -5,7 +5,7 @@ import {useSearchParams} from 'next/navigation';
 import {Box, Flex, Text, Stack} from '@mantine/core';
 import {IKbPrimaryListLayoutProps} from './models/kb-primary-list-layout.interface';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {convertSearchParamsToQueryString, isNullable} from '@bloovo/web-core/utils';
 import {KbBlockquoteMessage, KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 import {HEADER_HEIGHT, MAIN_CONTENT_PADDING} from '@theme/_lib/constants/theme.constant';
@@ -37,6 +37,9 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param span - Grid span configuration for loading cards (e.g. {sm: 12, lg: 6})
  * @param searchResetConfig- Configuration for resetting search parameters
  * @param searchCustomConfigs - Custom configurations for search functionality
+ * @param customPageKey - Custom query parameter key for pagination (default is 'page')
+ * @param numberOfLoadingActions - Number of loading actions in card to display during loading state
+ *
  *
  * example usage:
  * ```tsx
@@ -71,7 +74,9 @@ const KbPrimaryListLayout = ({
 	span = {sm: 12, lg: 6},
 	searchResetConfig,
 	searchCustomConfigs,
-	customPageKey = 'page'
+	customPageKey = 'page',
+	numberOfLoadingActions,
+	updateOnSubmit
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 
@@ -92,24 +97,30 @@ const KbPrimaryListLayout = ({
 	});
 
 	const contentLoadingComponent = contentLoading || (
-		<KbListSecondaryCardLoading span={span} numberOfCards={numberOfCards} />
+		<KbListSecondaryCardLoading
+			span={span}
+			numberOfCards={numberOfCards}
+			numberOfActions={numberOfLoadingActions}
+		/>
 	);
 
 	// Determine if a search is being performed based on the presence of search parameters
 	const isSearching = !!searchParams.get(searchCustomConfigs?.customSearchKey || 'term');
-	if (isLoading && !totalDocs) {
+	// Show full page loading only on first render
+	if (isLoading && isNullable({value: totalDocs})) {
 		return (
 			<KbPrimaryListPageLoading
 				numberOfCards={numberOfCards}
 				numberOfRightActions={numberOfRightActions}
 				contentLoading={contentLoading}
 				cardSpan={span}
+				numberOfActions={numberOfLoadingActions}
 			/>
 		);
 	}
 
 	return (
-		<Stack mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`} gap="xs">
+		<Stack mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`} gap="sm">
 			<KbPrimaryListLayoutHeader
 				headerSecondaryChildren={headerSecondaryChildren}
 				filterSchemaProps={filterSchemaProps}
@@ -117,6 +128,7 @@ const KbPrimaryListLayout = ({
 				searchResetConfig={searchResetConfig}
 				searchCustomConfigs={searchCustomConfigs}
 				subHeaderChildren={subHeaderChildren}
+				updateOnSubmit={updateOnSubmit}
 			/>
 			{isLoading ? contentLoadingComponent : children}
 

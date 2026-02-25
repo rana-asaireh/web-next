@@ -1,0 +1,90 @@
+import {ICreatedBy, IUpdatedBy} from '@jobs/_lib/models/stages.interface';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
+import {Errors} from '@bloovo/web-core/models';
+
+export interface ISurveyBuilderLayout extends IKbListCardItem {
+	active: boolean;
+	content: string;
+	created_at: string;
+	created_by: ICreatedBy;
+	deleted: boolean;
+	updated_at: string;
+	updated_by: IUpdatedBy;
+	variables: string[];
+}
+
+export interface ISurveyBuilderLayoutList extends IElasticResponse {
+	docs: ISurveyBuilderLayout[];
+}
+
+export interface ISurveyBuilderLayoutForm {
+	name: string;
+	content: string;
+	active: boolean;
+}
+
+export interface IUseSurveyBuilderLayoutFormReturn {
+	variables: string[];
+	isUpdateMode: boolean;
+	onSubmit: (values: ISurveyBuilderLayoutForm) => Promise<void>;
+	inputSchema: InputSchema[];
+	isSubmitLoading: boolean;
+	selectedLayout?: ISurveyBuilderLayout;
+	title: string;
+	submitLabel: string;
+	error: Errors | null;
+}
+
+export interface IUseSurveyBuilderLayoutsActionsReturn {
+	onClickCreateButton: () => void;
+	onClickDeleteButton: ({item, actionType}: {item: IKbListCardItem; actionType: string}) => Promise<void>;
+	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
+	onSubmitLayoutForm: ({
+		formValue,
+		id,
+		isUpdateMode
+	}: {
+		formValue: ISurveyBuilderLayoutForm;
+		id?: string;
+		isUpdateMode: boolean;
+	}) => Promise<void>;
+	layoutVariables: string[];
+	isLoading: boolean;
+}
+export interface ISurveyBuilderLayoutSubmitFormProps {
+	id?: string;
+}
+export interface IUseSurveyBuilderLayoutFormOptions {
+	id?: string;
+}
+export interface ISurveyBuilderLayoutPreviewModalProps {
+	opened: boolean;
+	onClose: () => void;
+	content: string;
+	themeContent?: string;
+}
+
+export interface IUseSurveyBuilderLayoutPreviewModalOptions {
+	content: string;
+	themeContent?: string;
+}
+
+export interface IUseSurveyBuilderLayoutPreviewModalReturn {
+	surveyLayoutVariables: {logo: string; company_name: string; content: string};
+	previewContentRef: React.RefObject<HTMLDivElement>;
+	handlePrint: () => void;
+	effectiveThemeContent?: string;
+}
+
+export interface ISurveyTheme {
+	_id: string;
+	name: string;
+	content: string;
+	active: boolean;
+	created_at: string;
+	updated_at: string;
+}
+
+export interface ISurveyBuilderLogoProps {
+	'data-logo-url'?: string;
+}

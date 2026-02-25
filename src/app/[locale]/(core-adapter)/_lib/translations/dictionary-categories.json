@@ -264,6 +264,50 @@
 				}
 			}
 		},
+        {
+            "key": "exportable_fields",
+            "translations": {
+                "AR": {
+                    "name": "الحقول القابلة للتصدير"
+                },
+                "EN": {
+                    "name": "Exportable Fields"
+                }
+            }
+		},
+		{
+			"key": "face_to_face_interview",
+			"translations": {
+				"AR": {
+					"name": "أسئلة المقابلة الوجاهية"
+				},
+				"EN": {
+					"name": "Face to Face Interview Questions"
+				}
+			}
+        },
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
+		},
+		{
+			"key": "interview_customizing_fields",
+			"translations": {
+				"AR": {
+					"name": "تخصيص حقول المقابلة"
+				},
+				"EN": {
+					"name": "Customizing Interview Fields"
+				}
+			}
+        },
 		{
 			"key": "exportable_fields",
 			"translations": {
@@ -404,6 +448,17 @@
 				},
 				"AR": {
 					"name": "قائمة الحقول"
+				}
+			}
+		},
+		{
+			"key": "folders",
+			"translations": {
+				"EN": {
+					"name": "Folders"
+				},
+				"AR": {
+					"name": "المجلدات"
 				}
 			}
 		},
@@ -793,6 +848,105 @@
 			}
 		},
 		{
+			"key": "users_list",
+			"translations": {
+				"AR": {
+					"name": "قائمة المستخدمين"
+				},
+				"EN": {
+					"name": "Users List"
+				}
+			}
+		},
+		{
+			"key": "interview_customizing_fields",
+			"translations": {
+				"AR": {
+					"name": "تخصيص حقول المقابلة"
+				},
+				"EN": {
+					"name": "Customizing Interview Fields"
+				}
+			}
+		},
+      {
+        "key": "routing_docs",
+        "translations": {
+          "AR": {
+            "name": "مستندات التوجيه"
+          },
+          "EN": {
+            "name": "Routing Docs"
+          }
+        }
+      },
+      {
+        "key": "granted_users",
+        "translations": {
+          "AR": {
+            "name": "المستخدمين الممنوحين"
+          },
+          "EN": {
+            "name": "Granted Users"
+          }
+        }
+		},
+		{
+			"key": "org_structure_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات هيكل المنظمة"
+				},
+				"EN": {
+					"name": "Org Structure Settings"
+				}
+			}
+      },
+		{
+			"key": "job_templates",
+			"translations": {
+				"AR": {
+					"name": " قوالب الوظائف"
+				},
+				"EN": {
+					"name": " Job Templates"
+				}
+			}
+		},
+		{
+			"key": "hiring_program",
+			"translations": {
+				"AR": {
+					"name": "برنامج التوظيف"
+				},
+				"EN": {
+					"name": "Hiring Program"
+				}
+			}
+		},
+      {
+        "key": "salary_range",
+        "translations": {
+          "AR": {
+            "name": "سلم الرواتب"
+          },
+          "EN": {
+            "name": "Salary Range"
+          }
+        }
+      },
+      {
+        "key": "offer_letter",
+        "translations": {
+          "AR": {
+            "name": "خطاب العرض"
+          },
+          "EN": {
+            "name": "offer letter"
+          }
+        }
+		},
+		{
 			"key": "evaluation_form",
 			"translations": {
 				"EN": {
@@ -802,6 +956,6 @@
 					"name": "نموذج التقييم"
 				}
 			}
-		}
-	]
+      }
+    ]
 }

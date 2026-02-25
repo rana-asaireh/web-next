@@ -3,6 +3,7 @@
 		"create_option": "إنشاء {value}",
 		"comma": "،",
 		"select": "اختر",
+		"conditional_validation":"فشل التحقق",
 		"access_denied": "تم رفض الوصول.",
 		"invalid_type_validation": "نوع غير صالح",
 		"required_validation": "حقل إجباري",
@@ -98,7 +99,8 @@
 		"active": "نشط",
 		"deleted": "محذوف",
 		"close": "إغلاق",
-		"confirm": "تأكيد"
+		"confirm": "تأكيد",
+		"preview": "معاينة"
 	},
 	"filter": {
 		"search": "بحث",
@@ -109,12 +111,18 @@
 		"date_from": "من تاريخ",
 		"date_to": "إلى تاريخ",
 		"action_type": "نوع الإجراء",
-		"close": "اغلاق"
+		"close": "اغلاق",
+		"accordion_role": "دور المستخدم",
+		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
+		"accordion_status": "الحالة",
+		"created_by": "تم الإنشاء بواسطة",
+		"salary_range": " نطاق الراتب"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
 		"dashboard": "لوحة التحكم",
 		"jobs": "الوظائف",
+		"referral_relationship": "نوع العلاقة مع المرشح",
 		"candidate_search": "البحث عن المرشحين",
 		"algorithmus": "الخوارزمي",
 		"challenges": "التحديات",
@@ -194,6 +202,7 @@
 		"interview_fields": "تخصيص حقول المقابلة",
 		"face_to_face_interview": "اسئلة المقابلة الحضورية",
 		"extra_fields_menu_item": "الحقول الاضافية للوظائف",
+		"interview_extra_fields_menu_item": "الحقول الإضافية للمقابلات",
 		"job_vacancy": "طلب شاغر وظيفي",
 		"alert_templates": "قوالب الإشعارات",
 		"job_templates": "قوالب الوظائف",
@@ -259,6 +268,7 @@
 		"user_not_found": "لم يتم العثور على المستخدم",
 		"expired_system": "انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام",
 		"account_banned": "تم تقييد هذا الملف الشخصي. يرجى التواصل مع الدعم لمزيد من المعلومات.",
-		"session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول"
+		"session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول",
+		"on": "في"
 	}
 }

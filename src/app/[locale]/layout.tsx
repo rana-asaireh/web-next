@@ -9,7 +9,7 @@ import {getMessages} from 'next-intl/server';
 import {Formats, NextIntlClientProvider} from 'next-intl';
 import {fsAlbert, roboto} from '@public/fonts/fonts';
 import React, {JSX} from 'react';
-import KbToastTrigger from '@auth/_lib/utils/toast-trigger/toast-trigger';
+import KbToastTrigger from '@auth/_lib/utils/toast-trigger';
 import FetchAdapters from '@core-adapter/_lib/components/fetch-adapters/fetch-adapters';
 import '@mantine/core/styles.css';
 import '@core-adapter/_lib/styles/general.css';
@@ -18,6 +18,7 @@ import {SocketProvider} from '@providers/socket-provider';
 import {SettingsProvider} from '@/providers/settings-provider';
 import '@mantine/dates/styles.css';
 import {Notifications} from '@mantine/notifications';
+import {KbAppBroadcastListener} from '@core-adapter/_lib/components/kb-app-broadcast-listener/kb-app-broadcast-listener';
 
 export {generateMetadata} from '@core-adapter/_lib/utils/metadata';
 
@@ -59,6 +60,7 @@ export default async function RootLayout(
 				<NextIntlClientProvider messages={messages} formats={nextIntlFormats}>
 					<FetchAdapters>
 						<SettingsProvider>
+							<KbAppBroadcastListener />
 							<DirectionProvider>
 								<SocketProvider>
 									{children}
