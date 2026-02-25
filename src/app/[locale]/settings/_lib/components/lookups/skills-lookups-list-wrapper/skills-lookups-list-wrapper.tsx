@@ -47,13 +47,13 @@ const SkillsLookupsListWrapper = ({
 				/>
 			}
 			subHeaderChildren={
-				<Box mb="md">
+				<Box mb="sm">
 					<AlphabetFilter />
 				</Box>
 			}
 		>
 			{!!lookupDocsList?.length && (
-				<SimpleGrid cols={{base: 1, sm: 2, lg: 3}} spacing="sm">
+				<SimpleGrid cols={{base: 1, sm: 2, lg: 3}}>
 					{lookupDocsList.map((item: ILookup) => (
 						<KbListSecondaryCard key={item._id} {...buildLookupItemSchema({item})} />
 					))}
