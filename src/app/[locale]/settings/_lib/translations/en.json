@@ -807,7 +807,11 @@
 		"dropdowns": "Dropdown",
 		"benefits": "Benefits",
 		"ageGroups": "Age Groups",
-		"ageGroups_create": "Age Groups - Create",
+	"ageGroups_create": "Age Groups - Create",
+
+
+
+
 		"ageGroups_update": "Age Groups - Update",
 		"ageGroups_delete": "Age Groups - Delete",
 		"description": "Description",
@@ -1613,10 +1617,16 @@
 		"org_name_en": "Org Structure Name (EN)",
 		"org_name_ar": "Org Structure Name (AR)",
 		"import": "Import",
-		"enter": "Enter Name",
 		"imported_file_is_empty": "The imported file is empty",
 		"header_mismatch_error": "Header mismatch: expected '{expected}' but found '{actual}'. Each column pair must have the same base name (e.g., 'Division_en', 'Division_ar')",
-		"invalid_header_format": "Invalid header format. Headers must come in pairs with matching names (e.g., 'Level1_en', 'Level1_ar')"
+		"invalid_header_format": "Invalid header format. Headers must come in pairs with matching names (e.g., 'Level1_en', 'Level1_ar')",
+		"create_new_organization_structure": "Create New Organization Structure",
+		"name_of_organization": "Name of Organization",
+		"enter": "Enter",
+		"create": "Create",
+		"number_of_levels": "Number Of Levels",
+		"new_org_structure_form_added_successfully": "New organization form has been added successfully.",
+		"logo": "Logo"
   },
 	"job_templates": {
 
