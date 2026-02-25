@@ -31,7 +31,7 @@ const OrgStructureList = (): ReactNode => {
 			contentLoading={<OrganizationSettingsListLoading />}
 		>
 			{!!orgStructures?.docs?.length && (
-				<SimpleGrid spacing="sm" cols={1}>
+				<SimpleGrid cols={1}>
 					{orgStructures.docs.map((item) => (
 						<OrgStructureItem key={item._id} organization={item} />
 					))}
