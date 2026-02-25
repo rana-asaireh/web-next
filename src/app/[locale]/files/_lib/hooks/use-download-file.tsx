@@ -10,6 +10,7 @@ export const useDownloadFile = (): {
 } => {
 	const searchParams = useSearchParams();
 	const fileKey = searchParams.get('fileKey');
+	const action = searchParams.get('public_action_id');
 	const [isLoadingFileDownload, startTransition] = useTransition();
 	const [fileDownloadError, setFileDownloadError] = useState<Error | null>(null);
 	const hasDownloaded = useRef(false);
@@ -20,14 +21,18 @@ export const useDownloadFile = (): {
 				if (!fileKey) return;
 				const fileUrl = getStreamableFileUrl({
 					id: fileKey,
-					fileApiConfig: FILE_API_CONFIG
+					fileApiConfig: {
+						...FILE_API_CONFIG,
+						getFileUrl: `${FILE_API_CONFIG.getFileUrl}${action ? `&action=${action}` : ''}`
+					}
 				});
 				await downloadFile({
 					fileUrl,
 					fileName: fileKey.split('_').splice(-1).join('_')
 				});
 				// Close the window after the download is initiated.
-				window?.close();
+				// window?.close();
+				return;
 			} catch (err) {
 				setFileDownloadError(err as Error);
 			}
