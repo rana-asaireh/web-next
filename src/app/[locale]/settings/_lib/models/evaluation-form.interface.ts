@@ -132,10 +132,10 @@ export interface IEvaluationFormLayoutForm {
 
 export interface IUseEvaluationFormActionsReturn {
 	evaluationFormActions: ({id}: {id?: string}) => FormActionHandlers;
+	isLoading: boolean;
 	onClickCreateButton: () => void;
 	onClickEditButton: ({item}: {item: IKbListCardItem}) => void;
 	onClickDeleteButton: ({item, actionType}: {item: IKbListCardItem; actionType: string}) => Promise<void>;
-	isLoading: boolean;
 }
 
 export interface IAddCategoryFormValues {
