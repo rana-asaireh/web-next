@@ -72,7 +72,7 @@ import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
 import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
-import {isAllowedToAccessCompaniesList} from '@settings/(main-layout-with-side-navigation)/company/_guards/guards';
+import {isAllowedToAccessCompaniesList} from '@settings/(main-layout-with-side-navigation)/companies/_guards/guards';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
