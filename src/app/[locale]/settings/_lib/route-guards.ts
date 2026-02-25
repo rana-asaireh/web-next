@@ -82,6 +82,7 @@ import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-la
 import {isAllowedToAccessHiringProgram} from '../(main-layout-with-side-navigation)/hiring-program/_guards/guard';
 import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-navigation)/hiring-program/create/_guards/guard';
 import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-navigation)/hiring-program/update/[id]/_guards/guard';
+import {isAllowedToAccessCreateOrganizationStructure} from '../(main-layout-with-side-navigation)/org-structure/create/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -193,5 +194,7 @@ export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_CREATE]: (user: IUserFullData) =>
 		isAllowedToAccessSurveyBuilderLayoutCreate({user}),
 	[SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_UPDATE]: (user: IUserFullData) =>
-		isAllowedToAccessSurveyBuilderLayoutUpdate({user})
+		isAllowedToAccessSurveyBuilderLayoutUpdate({user}),
+	[ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE]: (user: IUserFullData) =>
+		isAllowedToAccessCreateOrganizationStructure({user})
 };

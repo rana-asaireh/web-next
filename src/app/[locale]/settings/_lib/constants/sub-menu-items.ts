@@ -144,7 +144,10 @@ export const getSettingsSideMenuLinks = ({
 		{
 			label: t('organization_settings'),
 			route: getRouteWithLocale({route: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE}),
-			routesToActivate: [ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE],
+			routesToActivate: [
+				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE
+			],
 			...SETTINGS_ORGANIZATIONS_PERMISSIONS.canViewOrganizationSettingsPage()
 		},
 		{
