@@ -166,6 +166,12 @@ export const SETTINGS_SURVEY_BUILDER_ROUTES = {
 	THEME_LIST: '/settings/survey-builder/theme'
 };
 
+export const HIRING_PROGRAM_ROUTES = {
+	LIST: '/settings/hiring-program',
+	CREATE: '/settings/hiring-program/create',
+	UPDATE: '/settings/hiring-program/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -178,6 +184,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	SETTINGS_SURVEY_BUILDER_ROUTES.UPDATE,
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES.UPDATE_INTERVIEW_EXTRA_FIELDS,
 	SETTINGS_ROUTES.USER_ROLES_VIEW,
+	HIRING_PROGRAM_ROUTES.UPDATE,
 	INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE,
 	ASSESSMENT_BUILDER_ROUTES.UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
