@@ -36,7 +36,7 @@ export interface IJobseekerUserData extends IUserData {
 	confirmation_date: string;
 	is_user_switched: boolean;
 }
-export interface IAdminUserData extends IUserData, Omit<IKbListCardItem, 'type'> {
+export interface IAdminUserData extends IUserData, Omit<IKbListCardItem, 'type' | 'employer'> {
 	phone_number: string;
 	full_name: string;
 	admin_org_structures: IRole[];
@@ -129,6 +129,7 @@ export interface IBadgesModalProps {
 	isClickable: boolean;
 	w?: MantineStyleProps['w'];
 }
+
 export interface ICreatedBy
 	extends Pick<IUserData, '_id' | 'first_name' | 'middle_name' | 'last_name' | 'full_name' | 'type'> {
 	at: string;

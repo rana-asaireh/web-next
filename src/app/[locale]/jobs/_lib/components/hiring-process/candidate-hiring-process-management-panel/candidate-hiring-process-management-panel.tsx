@@ -1,37 +1,21 @@
-import {
-	Divider,
-	Flex,
-	Stack,
-	Tabs,
-	TabsList,
-	TabsPanel,
-	TabsTab
-} from '@mantine/core';
+import {Divider, Flex, Stack, Tabs, TabsList, TabsPanel, TabsTab} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import HiringProcess from '../hiring-process';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import classes from './styles/candidate-hiring-process-management-panel-tabs.module.css';
 import {getProcessLogManagementPanelTabs} from '@jobs/_lib/utils/process-logs';
-import JobseekerProfileWrapper from '@users/_lib/components/jobseeker/jobseeker-profile-wrapper';
 import {useInternalStages} from '@jobs/_lib/components/hiring-process/hooks/use-internal-stages';
 import TeamFeeds from './team-feed-form/team-feeds';
 import Ratings from './ratings/ratings';
 import HiringProcessDocuments from './hiring-process-documents/hiring-process-documents';
 import HiringProcessLogsWrapper from './process-log/hiring-process-log-wrapper';
-import JobseekerProfileNotFound from '@users/_lib/components/jobseeker/jobseeker-profile-not-found';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IKbStepperTab} from '@bloovo/web-core/ui';
 
-const CandidateHiringProcessManagementPanel = ({
-	activeTab
-}: {
-	activeTab?: IKbStepperTab;
-}): React.ReactNode => {
-	const {applicationData, applicant, isJobseekerDeleted} =
-		useInternalStages();
-	const {hasPermission, isAllowedUserTypeToPerformAction} =
-		useLoggedInUserPermissions();
+const CandidateHiringProcessManagementPanel = ({activeTab}: {activeTab?: IKbStepperTab}): React.ReactNode => {
+	const {applicationData} = useInternalStages();
+	const {hasPermission, isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 	const t = useTranslations('hiring_process');
 	const tabStylingProps = {
 		p: 'sm',
@@ -73,12 +57,7 @@ const CandidateHiringProcessManagementPanel = ({
 								{label}
 							</TabsTab>
 							{index !== visibleTabs.length - 1 && (
-								<Divider
-									size="sm"
-									mx="sm"
-									color={LAYOUT_COLORS.SUB_HEADING}
-									orientation="vertical"
-								/>
+								<Divider size="sm" mx="sm" color={LAYOUT_COLORS.SUB_HEADING} orientation="vertical" />
 							)}
 						</Flex>
 					))}
@@ -87,15 +66,6 @@ const CandidateHiringProcessManagementPanel = ({
 				<TabsPanel h="100%" value="hiring_process">
 					<HiringProcess activeTab={activeTab} />
 				</TabsPanel>
-				<TabsPanel value="profile" h="100%">
-					{isJobseekerDeleted ? (
-						<JobseekerProfileNotFound />
-					) : (
-						<JobseekerProfileWrapper
-							applicantId={applicant?._id as string}
-						></JobseekerProfileWrapper>
-					)}
-				</TabsPanel>
 				<TabsPanel value="process_logs">
 					<HiringProcessLogsWrapper />
 				</TabsPanel>
@@ -103,9 +73,7 @@ const CandidateHiringProcessManagementPanel = ({
 					userTypes: []
 				}) ||
 					hasPermission({
-						requiredPermissions: [
-							USER_PERMISSIONS.JOB_APPLICATION_TEAM_FEEDS
-						]
+						requiredPermissions: [USER_PERMISSIONS.JOB_APPLICATION_TEAM_FEEDS]
 					})) && (
 					<TabsPanel value="team_feeds">
 						<TeamFeeds />
@@ -115,9 +83,7 @@ const CandidateHiringProcessManagementPanel = ({
 					userTypes: []
 				}) ||
 					hasPermission({
-						requiredPermissions: [
-							USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT
-						]
+						requiredPermissions: [USER_PERMISSIONS.JOB_APPLICATION_RATE_APPLICANT]
 					})) && (
 					<TabsPanel value="rating">
 						<Ratings />

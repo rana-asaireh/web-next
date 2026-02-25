@@ -40,3 +40,14 @@ export const HIRING_PROCESS_API_LINKS = {
 	GET_DOCUMENTS: '',
 	DOWNLOAD_ALL_DOCUMENTS: ''
 };
+export const JOB_TEMPLATES_APIS = {
+	GET_JOB_TEMPLATES_LIST: '/job-templates',
+	DELETE_JOB_TEMPLATES_LIST: ({
+		jobTemplateId: jobTemplateId,
+		isRestore
+	}: {
+		jobTemplateId: string;
+		isRestore?: boolean;
+	}): string => `/job-templates/${jobTemplateId}?_restore=${isRestore}`,
+	GET_ORGANIZATIONS_LIST: '/org-structures/current-user?populate=false'
+};

@@ -25,7 +25,10 @@ export const getMessagesTranslationFromFilesBasedOnLocale = async ({
 		coreTranslation,
 		settingsTranslation,
 		dashboardTranslation,
-		publicTranslation
+		publicTranslation,
+		foldersTranslation,
+		graduatesTranslation,
+		agencyTranslation
 	] = await Promise.all([
 		import(`@users/_lib/translations/${locale}.json`),
 		import(`@auth/_lib/translations/${locale}.json`),
@@ -35,7 +38,10 @@ export const getMessagesTranslationFromFilesBasedOnLocale = async ({
 		import(`@core-adapter/_lib/translations/${locale}.json`),
 		import(`@settings/_lib/translations/${locale}.json`),
 		import(`@dashboard/_lib/translations/${locale}.json`),
-		import(`@public-module/_lib/translations/${locale}.json`)
+		import(`@public-module/_lib/translations/${locale}.json`),
+		import(`@agency/_lib/translations/${locale}.json`),
+		import(`@folders/_lib/translations/${locale}.json`),
+		import(`@graduates/_lib/translations/${locale}.json`)
 	]);
 
 	return {
@@ -47,7 +53,10 @@ export const getMessagesTranslationFromFilesBasedOnLocale = async ({
 		...searchTranslation.default,
 		...settingsTranslation.default,
 		...dashboardTranslation.default,
-		...publicTranslation.default
+		...publicTranslation.default,
+		...foldersTranslation.default,
+		...graduatesTranslation.default,
+		...agencyTranslation.default
 	};
 };
 
@@ -62,18 +71,12 @@ export const getCategoriesTranslation = async (): Promise<
 	}[]
 > => {
 	// SETUP:: This file is used to define the dictionary categories translation for the application when sync.
-	const categories = await import(
-		`@core-adapter/_lib/translations/dictionary-categories.json`
-	);
+	const categories = await import(`@core-adapter/_lib/translations/dictionary-categories.json`);
 
 	return categories.categories;
 };
 
-export const getMessagesTranslationFromAPI = async ({
-	locale
-}: {
-	locale: string;
-}): Promise<AbstractIntlMessages> => {
+export const getMessagesTranslationFromAPI = async ({locale}: {locale: string}): Promise<AbstractIntlMessages> => {
 	try {
 		//added lang, because its server side api call and if i use the locale from cookie will return undefined
 		return fetchServerApi<AbstractIntlMessages>({

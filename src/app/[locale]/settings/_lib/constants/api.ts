@@ -3,7 +3,6 @@ import {LookupsType, LookupsValues} from '../models/lookups.type';
 export const SETTINGS_API_LINKS = {
 	SETTINGS: '/settings',
 	DICTIONARY_LANGUAGES: '/dictionary-languages/filter',
-	SETTINGS_CHANGE_PASSWORD: '',
 	NOTIFICATION_SETTINGS: '',
 	ASSESSMENT_INVITATION: '',
 	IP_INFO: '/ipinfo'
@@ -15,21 +14,6 @@ export const JOB_TEMPLATES_LINKS = {
 	DELETE_JOB_TEMPLATE: (jobTemplateId: string): string => `${jobTemplateId}`,
 	GET_JOB_TEMPLATE_DATA: (jobTemplateId: string): string => `${jobTemplateId}`,
 	UPDATE_JOB_TEMPLATE: (jobTemplateId: string): string => `${jobTemplateId}`
-};
-
-export const LOCATIONS_LINKS = {
-	LOCATIONS_LIST: '',
-	CREATE_LOCATION: '',
-	DELETE_LOCATION: (jobTemplateId: string): string => `${jobTemplateId}`,
-	GET_LOCATION_DATA: (jobTemplateId: string): string => `${jobTemplateId}`,
-	UPDATE_LOCATION: (jobTemplateId: string): string => `${jobTemplateId}`
-};
-
-export const SETTINGS_EMPLOYERS = {
-	EMPLOYER_TEAM_MEMBER: '',
-	ALL_PARTNERS_LIST: '',
-	TOP_PARTNERS_LIST: '',
-	EMPLOYER_COMPANY_NAMES: ''
 };
 
 export const OFFERS_SETTINGS_API_LINKS = {
@@ -70,6 +54,8 @@ export const BASE_LOOKUPS_API_LINK = '/settings/lookups';
 
 export const LOOKUP_LINKS = {
 	COUNTRIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
+		`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}`,
+	NATIONALITIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
 		`${BASE_LOOKUPS_API_LINK}/countries?type=${lookupType}`,
 	CITIES: ({lookupType = 'job_post'}: {lookupType: LookupsType}): string =>
 		`${BASE_LOOKUPS_API_LINK}/cities?type=${lookupType}`,
@@ -270,7 +256,21 @@ export const OFFER_API_LINKS = {
 		`/routing-docs/${docId}?_restore=${deleted}`,
 	ROUTING_DOCS_VARIABLES: '/application-stages/checklist/variables',
 	ROUTING_DOCS_OFFER_LETTER_VARIABLES: ({type}: {type: string}): string => `/offer-letter-variables?type=${type}`,
-	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels'
+	OFFER_LETTERS_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	GET_SALARY_RANGES_LIST: '/salary-ranges',
+	GET_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	CREATE_SALARY_RANGE: '/salary-ranges',
+	UPDATE_SALARY_RANGE: ({id}: {id: string}): string => `/salary-ranges/${id}`,
+	DELETE_SALARY_RANGE: ({id}: {id?: string; isRestore: boolean}): string => `/salary-ranges/${id}`,
+	CREATE_SALARY_POSITION: ({id}: {id?: string}): string => `/salary-ranges/${id}`,
+	OFFER_LETTERS_LIST: '/offer-letters?limit=12&sort=created_at:desc&',
+	OFFER_LETTERS_UPDATE: ({id}: {id?: string}): string => `/offer-letters/${id}`,
+	OFFER_LETTERS_DELETE: ({docId, deleted}: {docId: string; deleted: boolean}): string =>
+		`/offer-letters/${docId}?_restore=${deleted}`,
+	OFFER_LETTERS_CREATE: `/offer-letters`,
+	OFFER_LETTERS_VARIABLES: '/application-stages/checklist/variables',
+	OFFER_LETTER_VARIABLES_TYPE: '/offer-letter-variables/?type=1',
+	OFFER_LETTER_GET_BY_ID: ({id}: {id?: string}): string => `/offer-letters/${id}`
 };
 
 export const ASSESSMENT_BUILDER_API_LINKS = {
@@ -308,8 +308,30 @@ export const SURVEY_BUILDER_API_LINKS = {
 
 export const ORG_STRUCTURE_API_LINKS = {
 	GET_ORG_STRUCTURE: '/org-structures',
+	GET_ORG_STRUCTURE_BY_ID: (id?: string): string => `/org-structures/${id}`,
 	DELETE_ORG_STRUCTURE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
 		`/org-structures/${id}?_restore=${restore}`,
+	CREATE_ORG_STRUCTURE: '/org-structures',
 	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
 	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
+};
+
+export const HIRING_PROGRAM_API_LINKS = {
+	GET_ALL: '/hiring-programs',
+	CREATE: '/hiring-programs',
+	GET_BY_ID: (id: string): string => `/hiring-programs/${id}`,
+	UPDATE: (id: string): string => `/hiring-programs/${id}`,
+	DELETE: (id: string, restore: boolean): string => `/hiring-programs/${id}?_restore=${restore}`
+};
+
+export const STAGE_TEMPLATES_API_LINKS = {
+	GET_ALL: '/stage-templates'
+};
+
+export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
+	GET_ALL: '/job-seeker-form-fields?page=1&limit=1000&with_upload=true&with_hidden=false&status=active'
+};
+
+export const CUSTOM_DROPDOWN_API = {
+	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
 };
