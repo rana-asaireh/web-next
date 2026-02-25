@@ -1527,7 +1527,7 @@
 		"submit": "Submit",
 		"cancel": "Cancel",
 		"create_new": "Create new",
-		"create_new_templeate": "Create Template",
+		"create_new_template": "Create Template",
 		"template_created_msg": "Template {name} added successfully",
 		"template_delete_successfully": "Template {name} deleted successfully",
 		"template_restore_successfully": "Template {name} restored successfully",
