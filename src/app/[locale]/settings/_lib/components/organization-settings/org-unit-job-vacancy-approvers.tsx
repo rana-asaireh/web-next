@@ -23,7 +23,7 @@ const OrgUnitJobVacancyApprovers = (): ReactNode => {
 	return (
 		<Stack gap="xs">
 			<Flex justify="space-between" align="center">
-				<InputLabel>{`${config.label} (${t('you_can_select_multiple')})`}</InputLabel>
+				<InputLabel>{`${config.label} ${t('you_can_select_multiple')}`}</InputLabel>
 				<KbInputsRenderer
 					inputSchema={{
 						inputType: INPUT_TYPE.SWITCH,

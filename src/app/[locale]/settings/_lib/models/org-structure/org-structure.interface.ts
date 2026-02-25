@@ -303,9 +303,8 @@ export interface IUseOrgUnitExtraApproversProps {
 export interface IUseOrgUnitExtraApproversReturn {
 	methods: UseFormReturn<IOrgUnitExtraApproversFormData>;
 	watchedApprovers: {admins: string[]; order?: number}[] | undefined;
-	t: ITranslateFunction;
 	orgId: string;
-	isSubmitDisabled: boolean;
+	t: ITranslateFunction;
 	handleSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
 }
 

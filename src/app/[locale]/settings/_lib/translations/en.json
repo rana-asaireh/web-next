@@ -959,8 +959,8 @@
 		"jobPost_cancel_job_during_approval": "Job Post - Cancel Job During Approval",
 		"jobPost_eligible_candidates": "Job Post - Eligible Candidates",
 		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents",
-		"jobOffer_show_hiring_process_documents_under_offer":  "Job Offer - Show Hiring process Documents Under Offer",
-		"admins_import_users":"Admins - Import Users"
+		"jobOffer_show_hiring_process_documents_under_offer": "Job Offer - Show Hiring process Documents Under Offer",
+		"admins_import_users": "Admins - Import Users"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",
@@ -1120,8 +1120,8 @@
 		"input_type_key": "Input Type: {type}",
 		"multiple": "Multiple",
 		"label_in_language": "Label in {language}",
-		"min_date_today":"Min Date is Today",
-		"max_date_today":"Max Date is Today"
+		"min_date_today": "Min Date is Today",
+		"max_date_today": "Max Date is Today"
 	},
 	"banned_candidate": {
 		"candidate_id": "Candidate ID",
@@ -1572,28 +1572,28 @@
 		"question_number": "Question {number}",
 		"comment": "Comment"
 	},
-  "routing_docs": {
-    "created_on": "Created On",
-    "create_new": "Create New",
-    "delete_title": "Delete",
-    "delete_content": "Are you sure you want to delete {name}?",
-    "deleted_doc_success_body": "{docName} was deleted successfully",
-    "preview": "Preview",
-    "close": "Close",
-    "restore_title": "Restore",
-    "restore_content": "Are you sure you want to restore {name}?",
-    "restored_doc_success_body": "{docName} was restored successfully",
-    "cancel": "Cancel",
-    "save": "save",
-    "update": "update",
-    "name": "Name of Routing Doc",
-    "list_of_variables": "List of Variables",
-    "enter": "Enter",
-    "submit": "Submit",
-    "doc_updated_successfully": "Routing Doc updated successfully",
-    "doc_created_successfully": "Routing Doc created successfully",
-    "routing_docs_title_update": "Update Routing Document",
-    "routing_docs_title_create": "Create New Routing Document"
+	"routing_docs": {
+		"created_on": "Created On",
+		"create_new": "Create New",
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"deleted_doc_success_body": "{docName} was deleted successfully",
+		"preview": "Preview",
+		"close": "Close",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"restored_doc_success_body": "{docName} was restored successfully",
+		"cancel": "Cancel",
+		"save": "save",
+		"update": "update",
+		"name": "Name of Routing Doc",
+		"list_of_variables": "List of Variables",
+		"enter": "Enter",
+		"submit": "Submit",
+		"doc_updated_successfully": "Routing Doc updated successfully",
+		"doc_created_successfully": "Routing Doc created successfully",
+		"routing_docs_title_update": "Update Routing Document",
+		"routing_docs_title_create": "Create New Routing Document"
 	},
 	"org_structure_settings": {
 		"add_new_button": "Create New",
@@ -1629,8 +1629,8 @@
 		"organization_details": "Org Structure Details",
 		"edit_unit": "Update",
 		"add_new_unit": "Create New Unit",
-		"unit_name_en": "Unit Name (EN)",
-		"unit_name_ar": "Unit Name (AR)",
+		"unit_name_en": "Unit Name in English",
+		"unit_name_ar": "Unit Name in Arabic",
 		"select_level": "Select Level",
 		"parent_unit": "Parent Unit",
 		"select_parent_unit": "Select Parent Unit",
@@ -1659,7 +1659,8 @@
 		"approver": "Approver",
 		"offer_requisition_approvers": "Offer Requisition Approvers",
 		"multi_approval": "Multi Approval",
-		"you_can_select_multiple": "you can select multiple",
-		"can_assign_recruiter": "Approver can assign recruiter"
-  }
+		"you_can_select_multiple": "(You can select multiple)",
+		"can_assign_recruiter": "Approver can assign recruiter",
+		"levels": "Levels"
+	}
 }

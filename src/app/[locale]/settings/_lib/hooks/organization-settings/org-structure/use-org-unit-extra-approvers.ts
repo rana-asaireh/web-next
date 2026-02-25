@@ -10,6 +10,7 @@ import {
 	IUseOrgUnitExtraApproversReturn
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {handleFormErrors} from '@bloovo/web-core/error';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useOrgUnitExtraApprovers = ({
 	orgId,
@@ -47,8 +48,6 @@ export const useOrgUnitExtraApprovers = ({
 		name: 'currentFinalApprovers'
 	}) as {admins: string[]; order?: number}[] | undefined;
 
-	const isSubmitDisabled = !watchedApprovers?.length || watchedApprovers.some((level) => !level.admins?.length);
-
 	const onSubmit = async (values: IOrgUnitExtraApproversFormData) => {
 		const finalApprovers = values.currentFinalApprovers.map((level, index) => ({
 			order: index + 1,
@@ -61,13 +60,15 @@ export const useOrgUnitExtraApprovers = ({
 		});
 
 		showSuccessToast({message: t('org_structure_updated_successfully')});
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE]
+		});
 		onClose();
 	};
 
 	return {
 		methods,
 		watchedApprovers,
-		isSubmitDisabled,
 		t,
 		orgId,
 		handleSubmit: handleSubmit(onSubmit, handleFormErrors)

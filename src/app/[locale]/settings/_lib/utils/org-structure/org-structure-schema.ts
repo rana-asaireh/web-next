@@ -121,7 +121,7 @@ export const getOrgUnitFormSchema = ({
 	selectedLevelId: string;
 	websiteSettings?: IWebsiteSettings;
 }): InputSchema[] => {
-	const {enable_business_partner, can_assign_recruiter, filter_by_org} = websiteSettings || {};
+	const {enable_business_partner, filter_by_org} = websiteSettings || {};
 
 	const baseAdminApiUrl = ORG_STRUCTURE_API_LINKS.GET_ORG_APPROVERS;
 	const adminApiListUrl = filter_by_org ? `${baseAdminApiUrl}&org_structures=${orgId}` : baseAdminApiUrl;
@@ -130,7 +130,7 @@ export const getOrgUnitFormSchema = ({
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
 			name: 'level_id',
-			label: t('level'),
+			label: t('levels'),
 			placeholder: t('select'),
 			validations: [{rule: 'required'}],
 			options: ({data}) => formatOrgLevelsToOptions({data}),
@@ -179,11 +179,34 @@ export const getOrgUnitFormSchema = ({
 		});
 	}
 
+	schemas.push({
+		inputType: INPUT_TYPE.DROPDOWN,
+		name: 'hiring_managers',
+		label: `${t('hiring_managers')} ${t('you_can_select_multiple')}`,
+		placeholder: t('select'),
+		clearable: true,
+		multiselect: true,
+		searchable: true,
+		SWRConfig,
+		options: ({data}: {data?: unknown[]}) => {
+			const admins = (data as IAdminUserData[]) || [];
+			const hiringManagers = admins.filter((admin) =>
+				admin.roles?.some((role: IRole) => role.name === 'Hiring Manager')
+			);
+
+			return formatApproversToOptions({data: hiringManagers});
+		},
+		dropdownConfig: {
+			api: adminApiListUrl,
+			searchTermKey: 'name'
+		}
+	});
+
 	if (enable_business_partner) {
 		schemas.push({
 			inputType: INPUT_TYPE.DROPDOWN,
 			name: 'business_partners',
-			label: t('business_partners'),
+			label: `${t('business_partners')} ${t('you_can_select_multiple')}`,
 			placeholder: t('select'),
 			clearable: true,
 			multiselect: true,
@@ -204,38 +227,6 @@ export const getOrgUnitFormSchema = ({
 		});
 	}
 
-	schemas.push({
-		inputType: INPUT_TYPE.DROPDOWN,
-		name: 'hiring_managers',
-		label: t('hiring_managers'),
-		placeholder: t('select'),
-		clearable: true,
-		multiselect: true,
-		searchable: true,
-		SWRConfig,
-		options: ({data}: {data?: unknown[]}) => {
-			const admins = (data as IAdminUserData[]) || [];
-			const hiringManagers = admins.filter((admin) =>
-				admin.roles?.some((role: IRole) => role.name === 'Hiring Manager')
-			);
-
-			return formatApproversToOptions({data: hiringManagers});
-		},
-		dropdownConfig: {
-			api: adminApiListUrl,
-			searchTermKey: 'name'
-		}
-	});
-
-	if (can_assign_recruiter) {
-		schemas.push({
-			inputType: INPUT_TYPE.SWITCH,
-			name: 'can_assign_recruiter',
-			label: t('can_assign_recruiter'),
-			placeholder: ''
-		});
-	}
-
 	return schemas;
 };
 
@@ -253,7 +244,7 @@ export const getExtraApproverLevelSchema = ({
 	return {
 		inputType: INPUT_TYPE.DROPDOWN,
 		name: `${namePrefix}.${index}.admins`,
-		label: `${t('approver')} ${index + 1}`,
+		label: `${t('approver')} ${index + 1} ${t('you_can_select_multiple')}`,
 		placeholder: t('select'),
 		clearable: true,
 		multiselect: true,

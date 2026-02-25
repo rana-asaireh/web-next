@@ -69,15 +69,15 @@ const OrgUnitNode: React.FC<IOrgUnitNodeProps> = ({
 				</Flex>
 
 				<Stack style={{flex: 1}} gap={4}>
-					<Card className={classes.card} padding="md" bg="#f4f7fc" bdrs="md" flex={1}>
-						<Flex justify="space-between" align="center" gap="md">
+					<Card className={classes.card} p="md" bg="#f4f7fc" bdrs="md" flex={1}>
+						<Flex justify="space-between" gap="sm" wrap="wrap">
 							<KbTruncatedText tooltipText={orgUnitName} textSchema={{fz: 'sm', fw: 500, maw: '300px'}}>
 								{orgUnitName}
 							</KbTruncatedText>
 							<OrgUnitNodeActions orgUnit={orgUnit} orgId={orgId} onEdit={onEditUnit} />
 						</Flex>
 
-						<Stack gap="xs">
+						<Stack gap="xs" mt={{sm: '-sm'}}>
 							<OrgUnitDetailDisplay labelKey="hiring_managers" details={orgUnit.hiring_managers} />
 							{settings?.enable_business_partner && (
 								<OrgUnitDetailDisplay

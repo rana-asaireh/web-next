@@ -8,6 +8,7 @@ import {IOrgUnitFormProps} from '@settings/_lib/models/org-structure/org-structu
 import {useOrgUnitForm} from '@settings/_lib/hooks/organization-settings/org-structure/use-org-unit-form';
 import {FormProvider} from 'react-hook-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import OrgUnitApprovers from './org-unit-approvers';
 import OrgUnitJobVacancyApprovers from './org-unit-job-vacancy-approvers';
 import OrgUnitOfferRequisitionApprovers from './org-unit-offer-requisition-approvers';
@@ -30,8 +31,12 @@ const OrgUnitForm = ({
 		opened
 	});
 
-	const {enable_multi_level_approvals, approver_cycle_for_offer_requisition, job_vacancy_approver_cycle_enabled} =
-		websiteSettings || {};
+	const {
+		enable_multi_level_approvals,
+		approver_cycle_for_offer_requisition,
+		job_vacancy_approver_cycle_enabled,
+		can_assign_recruiter
+	} = websiteSettings || {};
 
 	return (
 		<KbModal
@@ -57,12 +62,22 @@ const OrgUnitForm = ({
 
 						{enable_multi_level_approvals && <OrgUnitApprovers />}
 
-						{enable_multi_level_approvals && job_vacancy_approver_cycle_enabled && (
-							<OrgUnitJobVacancyApprovers />
+						{can_assign_recruiter && (
+							<KbInputsRenderer
+								inputSchema={{
+									inputType: INPUT_TYPE.SWITCH,
+									name: 'can_assign_recruiter',
+									label: t('can_assign_recruiter')
+								}}
+							/>
 						)}
 
 						{enable_multi_level_approvals && approver_cycle_for_offer_requisition && (
 							<OrgUnitOfferRequisitionApprovers />
+						)}
+
+						{enable_multi_level_approvals && job_vacancy_approver_cycle_enabled && (
+							<OrgUnitJobVacancyApprovers />
 						)}
 					</Stack>
 					{error?.message && (
