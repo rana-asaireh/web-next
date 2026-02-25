@@ -3,12 +3,14 @@
 import React, {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {InputSchema, KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {Box, Stack, Text} from '@mantine/core';
-import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {InputSchema, KbButton} from '@bloovo/web-core/ui';
+import {Box, Flex, Stack, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useScreenVisibilityForm} from '@system-admin/_lib/hooks/screen-visibility/use-screen-visibility-form';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import ScreenVisibilityItemSection from './screen-visibility-item-section';
 
 const ScreenVisibilityForm = ({
 	inputSchema,
@@ -34,30 +36,28 @@ const ScreenVisibilityForm = ({
 			<Text size="lg" fw={500}>
 				{t('screen_visibility')}
 			</Text>
-			<KbListPrimaryCard>
-				<FormProvider {...form}>
-					<form onSubmit={handleSubmit(onSubmit, handleFormErrors)}>
-						<Stack gap="sm" mb="xl">
-							{inputSchema.map((schema) => {
-								const Component = schema?.component;
-								if (Component) return <Component key={schema.name} schema={schema} />;
-
-								return <KbInputsRenderer key={schema.name} inputSchema={schema} />;
-							})}
-							<Box mt="lg">
-								<KbButton
-									schema={{
-										type: 'submit',
-										label: t('submit'),
-										fullWidth: false,
-										loading: isSubmitting
-									}}
-								/>
-							</Box>
-						</Stack>
-					</form>
-				</FormProvider>
-			</KbListPrimaryCard>
+			<FormProvider {...form}>
+				<form onSubmit={handleSubmit(onSubmit, handleFormErrors)}>
+					<KbListPrimaryCard>
+						<Box mb="xl">
+							{inputSchema.map((schema) => (
+								<ScreenVisibilityItemSection key={schema.name} schema={schema} />
+							))}
+							<Flex justify="flex-end">
+								<KbFormButtonWrapper>
+									<KbButton
+										schema={{
+											type: 'submit',
+											label: t('submit'),
+											loading: isSubmitting
+										}}
+									/>
+								</KbFormButtonWrapper>
+							</Flex>
+						</Box>
+					</KbListPrimaryCard>
+				</form>
+			</FormProvider>
 		</Stack>
 	);
 };
