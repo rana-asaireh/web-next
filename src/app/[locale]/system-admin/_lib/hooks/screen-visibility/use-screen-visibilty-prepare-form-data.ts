@@ -11,18 +11,16 @@ export const useScreenVisibilityPrepareFormData = (): {
 	defaultValues: Record<string, boolean>;
 	isLoading: boolean;
 } => {
-	const {settings: {screens, screen_visibility} = {}, isLoadingSettings} = useWebsiteSettings();
-	const {data: screenVisibilityList, isLoading: isLoadingScreens} = useKbFetch<IScreenVisibility[]>({
+	const {settings: {screen_visibility} = {}, isLoadingSettings} = useWebsiteSettings();
+	const {data: screenVisibilityList = [], isLoading: isLoadingScreens} = useKbFetch<IScreenVisibility[]>({
 		url: SCREEN_VISIBILITY_APIS.GET_ALL_SCREENS
 	});
 	const locale = useLocale();
 
-	const inputSchema = screens
-		? generateScreenVisibilityInputSchema({
-				screens: screenVisibilityList || [],
-				locale
-			})
-		: [];
+	const inputSchema = generateScreenVisibilityInputSchema({
+		screens: screenVisibilityList || [],
+		locale
+	});
 
 	const defaultValues = screen_visibility ?? {};
 

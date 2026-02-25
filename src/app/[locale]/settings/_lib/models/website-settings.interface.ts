@@ -279,7 +279,6 @@ export interface IGeneralSettings {
 	disable_skills_validation: boolean;
 	enable_share_with_client: boolean;
 	maintenance_details: IMaintenanceDetails;
-	screens: IScreenVisibility[];
 	screen_visibility: Record<string, boolean>;
 	enable_internal_data_hub: boolean;
 	hiring_program_enabled: boolean;

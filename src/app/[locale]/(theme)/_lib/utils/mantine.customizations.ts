@@ -190,9 +190,29 @@ export const customizeMantineTextarea = (): MantineThemeComponent =>
 
 export const customizeMantineSwitch = (): MantineThemeComponent =>
 	Switch.extend({
-		styles: () => ({
-			body: {
-				alignItems: 'center'
+		styles: (_, props) => {
+			if (props.size === 'sm') {
+				return {
+					body: {
+						alignItems: 'center'
+					},
+					label: {fontSize: fontSizes.md}
+				};
 			}
-		})
+
+			return {};
+		},
+		vars: (_, props) => {
+			if (props.size === 'sm') {
+				return {
+					root: {
+						'--switch-height': 'var(--switch-height-xs)',
+						'--switch-width': 'var(--switch-width-xs)',
+						'--switch-thumb-size': 'var(--switch-thumb-size-xs)'
+					}
+				};
+			}
+
+			return {root: {}};
+		}
 	});

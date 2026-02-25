@@ -4,8 +4,6 @@ import {IScreenVisibility} from '@settings/_lib/models/website-settings.interfac
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {Text} from '@mantine/core';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 /**
  * Checks if a screen (top-level or sub-screen) is visible based on the
@@ -36,13 +34,9 @@ const mapScreenToInputSchema = ({
 
 	const schema: InputSchema = {
 		name: screen.key,
-		label: (
-			<Text fw="sm" c={LAYOUT_COLORS.BLACK}>
-				{label}
-			</Text>
-		),
+		label: label,
 		inputType: INPUT_TYPE.SWITCH,
-		size: 'xs'
+		size: 'sm'
 	};
 
 	if (hasChildren && !isChild) {
