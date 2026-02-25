@@ -4,8 +4,18 @@
  *  @returns {boolean} - Returns true if fileKey param exists, false otherwise.
  */
 
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ReadonlyURLSearchParams} from 'next/navigation';
 
-export const isAllowedToAccessFilesDownloadPage = (searchParams?: ReadonlyURLSearchParams): boolean => {
+export const isAllowedToAccessFilesDownloadPage = (
+	user: IUserFullData,
+	_websiteSettings?: IWebsiteSettings,
+	searchParams?: ReadonlyURLSearchParams
+): boolean => {
+	if (!searchParams?.get('public_action_id')) {
+		return !!user._id && !!searchParams?.get('fileKey');
+	}
+
 	return !!searchParams?.get('fileKey');
 };

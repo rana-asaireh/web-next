@@ -56,8 +56,7 @@ export const PROTECTED_MODULE_ROUTES = [
 	'/agency',
 	'/jobseeker',
 	'/jobs',
-	'/graduates',
-	'/files'
+	'/graduates'
 ];
 
 export const DEFAULT_ROUTES = {
