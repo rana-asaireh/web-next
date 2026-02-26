@@ -264,16 +264,16 @@
 				}
 			}
 		},
-        {
-            "key": "exportable_fields",
-            "translations": {
-                "AR": {
-                    "name": "الحقول القابلة للتصدير"
-                },
-                "EN": {
-                    "name": "Exportable Fields"
-                }
-            }
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
 		},
 		{
 			"key": "face_to_face_interview",
@@ -736,28 +736,28 @@
 					"name": "المصادقة"
 				}
 			}
-        },
-        {
-            "key": "job_vacancy_requisition",
-            "translations": {
-                "AR": {
-                    "name": "طلب شاغر وظيفي"
-                },
-                "EN": {
-                    "name": "Job Vacancy Requisition"
-                }
-            }
-        },
-        {
-            "key": "inviews",
-            "translations": {
-                "AR": {
-                    "name": "إنفيوز"
-                },
-                "EN": {
-                    "name": "Inviews"
-                }
-            }
+		},
+		{
+			"key": "job_vacancy_requisition",
+			"translations": {
+				"AR": {
+					"name": "طلب شاغر وظيفي"
+				},
+				"EN": {
+					"name": "Job Vacancy Requisition"
+				}
+			}
+		},
+		{
+			"key": "inviews",
+			"translations": {
+				"AR": {
+					"name": "إنفيوز"
+				},
+				"EN": {
+					"name": "Inviews"
+				}
+			}
 		},
 		{
 			"key": "job_vacancy_requisition",
@@ -912,6 +912,17 @@
 					"name": "Org Structure Settings"
 				}
 			}
-      }
+		},
+		{
+			"key": "screen_visibility",
+			"translations": {
+				"AR": {
+					"name": "إظهار الشاشات"
+				},
+				"EN": {
+					"name": "Screen Visibility"
+				}
+			}
+		}
 	]
 }
