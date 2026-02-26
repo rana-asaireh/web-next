@@ -4,10 +4,11 @@ import {useLayoutEffect, useState} from 'react';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {excludeLocaleFromPath, getRouteWithLocale, isPageInList} from '@core-adapter/_lib/utils/general';
-import {isAllowedToAccessProtectedRoute, isPublicRoute} from '../utils/routes-management';
-import {AUTH_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
+import {isAllowedToAccessProtectedRoute, isPublicRestrictedRoute, isPublicRoute} from '../utils/routes-management';
+import {AUTH_ROUTES, PUBLIC_RESTRICTED_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {setSessionStorage} from '@bloovo/web-core/utils';
+import {hasUserInStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 
 /**
  * React hook to guard access to application routes based on user authentication and route protection rules.
@@ -59,18 +60,23 @@ export const useLayoutGuard = ({
 	});
 	const searchParams = useSearchParams();
 
-	const isPathInPageList = ({pageList}: {pageList: string[]}): boolean => {
-		return isPageInList({
-			pagesList: pageList,
-			pathname: pathnameWithoutLocale
-		}) as boolean;
-	};
-
 	const isPublic = isPublicRoute({pathname: pathnameWithoutLocale});
 
-	const isAuthPage = isPathInPageList({
-		pageList: AUTH_ROUTES
+	const isAuthPage = isPageInList({
+		pagesList: AUTH_ROUTES,
+		pathname: pathnameWithoutLocale
 	});
+
+	const isPublicRestricted = isPublicRestrictedRoute({pathname: pathnameWithoutLocale});
+
+	const handleUnauthorizedRedirect = () => {
+		setSessionStorage({
+			name: 'routeToRedirect',
+			value: `${pathname}${window.location.search}`,
+			withStringify: false
+		});
+		router.replace(getRouteWithLocale({route: userFullData?._id ? ROUTES.NOT_FOUND : ROUTES.LOGIN}));
+	};
 
 	if (pathnameWithoutLocale === '' || pathnameWithoutLocale === '/') {
 		router.replace('/');
@@ -82,6 +88,28 @@ export const useLayoutGuard = ({
 		if (isPublic || isAuthPage) {
 			setIsAllowedToAccessRoute(true);
 			setIsPermissionCheckComplete(true);
+
+			return;
+		}
+
+		// Public restricted pages — check permissions (but wait for user data if loading)
+		if (isPublicRestricted) {
+			if (!userFullData?._id && hasUserInStorage()) {
+				setIsPermissionCheckComplete(false);
+
+				return;
+			}
+			const isAllowed = isAllowedToAccessProtectedRoute({
+				user: (userFullData || {}) as IUserFullData,
+				pathName: pathname,
+				websiteSettings,
+				searchParams,
+				routes: PUBLIC_RESTRICTED_ROUTES
+			});
+
+			setIsAllowedToAccessRoute(isAllowed);
+			setIsPermissionCheckComplete(true);
+			if (!isAllowed) handleUnauthorizedRedirect();
 
 			return;
 		}
@@ -106,14 +134,7 @@ export const useLayoutGuard = ({
 		setIsPermissionCheckComplete(true);
 
 		// Redirect unauthorized users to 404
-		if (!isAllowed) {
-			setSessionStorage({
-				name: 'routeToRedirect',
-				value: `${pathname}${window.location.search}`,
-				withStringify: false
-			});
-			router.replace(getRouteWithLocale({route: ROUTES.NOT_FOUND}));
-		}
+		if (!isAllowed) handleUnauthorizedRedirect();
 	}, [userFullData, pathname, isPublic, isAuthPage, websiteSettings]);
 
 	return {

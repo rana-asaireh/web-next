@@ -1,4 +1,4 @@
-import {DEFAULT_ROUTES, PROTECTED_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
+import {DEFAULT_ROUTES, PROTECTED_ROUTES, PUBLIC_MODULE_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {UserType} from '@users/_lib/models/user.type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {excludeLocaleFromPath, getRouteWithLocale} from '@core-adapter/_lib/utils/general';
@@ -10,6 +10,7 @@ import {SETTINGS_DYNAMIC_ROUTES} from '@settings/_lib/constants/routes.constants
 import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
 import {ReadonlyURLSearchParams} from 'next/navigation';
+import {IGuards} from '../models/guard.interface';
 
 export const getDefaultRoute = ({
 	type,
@@ -58,17 +59,19 @@ export const isAllowedToAccessProtectedRoute = ({
 	user,
 	pathName,
 	websiteSettings,
-	searchParams
+	searchParams,
+	routes = PROTECTED_ROUTES
 }: {
 	user: IUserFullData;
 	pathName: string;
 	websiteSettings?: IWebsiteSettings;
 	searchParams?: ReadonlyURLSearchParams;
+	routes?: IGuards;
 }): boolean => {
 	const pathnameWithoutLocale = excludeLocaleFromPath({
 		pathname: pathName
 	});
-	let protectedRoute = PROTECTED_ROUTES[pathnameWithoutLocale];
+	let protectedRoute = routes[pathnameWithoutLocale];
 
 	// Check dynamic routes if no static match is found
 	if (protectedRoute === undefined) {
@@ -76,7 +79,7 @@ export const isAllowedToAccessProtectedRoute = ({
 			currentPath: pathnameWithoutLocale
 		});
 		if (matchedRouteIndex) {
-			protectedRoute = PROTECTED_ROUTES[matchedRouteIndex];
+			protectedRoute = routes[matchedRouteIndex];
 		}
 	}
 
@@ -191,4 +194,13 @@ export const redirectToDefaultPage = ({
  */
 export const isPublicRoute = ({pathname}: {pathname: string}): boolean => {
 	return pathname === ROUTES.NOT_FOUND || pathname.startsWith('/public') || pathname === '/';
+};
+
+/**
+ * Determines if a given pathname corresponds to a public route that is restricted with certain conditions.
+ * @param params.pathname - The pathname to evaluate for public restricted access.
+ * @returns Returns true if the route is a public restricted route, false otherwise.
+ */
+export const isPublicRestrictedRoute = ({pathname}: {pathname: string}): boolean => {
+	return PUBLIC_MODULE_ROUTES.some((route) => pathname.startsWith(route));
 };

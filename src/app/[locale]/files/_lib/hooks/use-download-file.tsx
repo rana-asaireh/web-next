@@ -31,7 +31,8 @@ export const useDownloadFile = (): {
 					fileName: fileKey.split('_').splice(-1).join('_')
 				});
 				// Close the window after the download is initiated.
-				// window?.close();
+				window?.close();
+
 				return;
 			} catch (err) {
 				setFileDownloadError(err as Error);
