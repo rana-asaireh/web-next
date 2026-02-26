@@ -1,23 +1,25 @@
 'use client';
 
 import {Stack} from '@mantine/core';
-import {useLocale, useTranslations} from 'next-intl';
+import {useLocale} from 'next-intl';
 import React, {ReactNode} from 'react';
 import {ITranslatedEntity, KbProgress, Level} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 const CandidateSkillsModal = ({
 	skills,
 	onClose,
-	opened
+	opened,
+	t
 }: {
 	skills?: ISkill[];
 	opened: boolean;
 	onClose: () => void;
+	t: ITranslateFunction;
 }): ReactNode => {
-	const t = useTranslations('candidate_item');
 	const locale = useLocale();
 
 	return (

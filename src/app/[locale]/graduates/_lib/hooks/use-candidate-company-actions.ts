@@ -11,7 +11,7 @@ import {
 } from '@graduates/_lib/models/graduate-search-list.interface';
 import {CandidateCompanyActionType} from '@graduates/_lib/models/candidate-company-action.type';
 
-export const useCandidateCompanyAction = ({
+export const useCandidateCompanyActions = ({
 	handleModalClose
 }: {
 	handleModalClose?: (opened: boolean) => void;

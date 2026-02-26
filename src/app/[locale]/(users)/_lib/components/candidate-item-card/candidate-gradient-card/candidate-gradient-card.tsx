@@ -1,11 +1,9 @@
-'use client';
-
 import React, {ReactNode} from 'react';
 import {Flex, Text} from '@mantine/core';
 import {KbGradientCard} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
-const CandidateGradientCard = ({label, value}: {label?: string; value?: string}): ReactNode => {
+const CandidateGradientCard = ({label, value}: {label: string; value?: string}): ReactNode => {
 	return (
 		<KbGradientCard
 			mantineGradient={{

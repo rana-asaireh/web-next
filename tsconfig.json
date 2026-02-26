@@ -70,9 +70,6 @@
       "@career/*": [
         "./src/app/[locale]/career-fair-events/*"
       ],
-      "@graduate-search/*": [
-        "./src/app/[locale]/graduate-search/*"
-      ],
       "@multi-employer/*": [
         "./src/app/[locale]/multi-employer/*"
       ],

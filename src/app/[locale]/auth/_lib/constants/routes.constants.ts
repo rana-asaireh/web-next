@@ -7,8 +7,8 @@ import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {SYSTEM_ADMIN_GUARDS} from '@system-admin/_lib/route-guards';
-import {GRADUATE_SEARCH_GUARDS} from '@graduate-search/_lib/route-guards';
-import {GRADUATE_SEARCH_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {GRADUATE_SEARCH_GUARDS} from '@graduates/_lib/route-guards';
 
 export const ROUTES = {
 	LANDING_PAGE: '/',
@@ -67,5 +67,5 @@ export const PROTECTED_MODULE_ROUTES = [
 export const DEFAULT_ROUTES = {
 	ADMIN: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD,
 	JOBSEEKER: SETTINGS_ROUTES.SECURITY,
-	COMPANY: GRADUATE_SEARCH_ROUTES.GRADUATE_SEARCH_LIST
+	COMPANY: GRADUATES_ROUTES.list
 };

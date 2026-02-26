@@ -1,7 +1,7 @@
 import {Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useCandidateCompanyAction} from '@graduates/_lib/hooks/use-candidate-company-action';
+import {useCandidateCompanyActions} from '@graduates/_lib/hooks/use-candidate-company-actions';
 
 const UnlinkCandidateWithCompany = ({
 	isModalOpen,
@@ -11,7 +11,7 @@ const UnlinkCandidateWithCompany = ({
 	handleModalClose: () => void;
 }): React.ReactNode => {
 	const t = useTranslations('graduate_search');
-	const {handleSubmit} = useCandidateCompanyAction({handleModalClose});
+	const {handleSubmit} = useCandidateCompanyActions({handleModalClose});
 
 	return (
 		<KbModal

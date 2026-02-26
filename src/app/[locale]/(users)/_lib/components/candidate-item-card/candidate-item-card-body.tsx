@@ -3,24 +3,24 @@
 import {ReactNode} from 'react';
 import {Divider, Flex, getGradient, Grid, Group, Stack, useMantineTheme} from '@mantine/core';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {useLocale, useTranslations} from 'next-intl';
+import {useLocale} from 'next-intl';
 import CandidateSkills from '@users/_lib/components/candidate-item-card/candidate-skills/candidate-skills';
 import CandidateGradientCard from '@users/_lib/components/candidate-item-card/candidate-gradient-card/candidate-gradient-card';
 import {IGraduateCandidate} from '@graduates/_lib/models/graduate-search-list.interface';
 import UserPicture from '@users/_lib/components/user-info/user-picture';
 import UserInfo from '@users/_lib/components/user-info/user-info';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
-const CandidateItemCard = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode => {
+const CandidateItemCardBody = ({candidate, t}: {candidate?: IGraduateCandidate; t: ITranslateFunction}): ReactNode => {
 	const locale = useLocale();
 	const theme = useMantineTheme();
-	const t = useTranslations('candidate_item');
 	const {skills, profile_picture: profilePicture, highest_education: highestEducation, nationality} = candidate || {};
-	const highestEducationTranslated = getFieldTranslation({
+	const translatedHighestEducation = getFieldTranslation({
 		field: highestEducation,
 		locale,
 		translationKey: 'job_post'
 	});
-	const nationalityTranslated = getFieldTranslation({
+	const translatedNationality = getFieldTranslation({
 		field: nationality,
 		locale,
 		translationKey: 'job_post'
@@ -32,7 +32,7 @@ const CandidateItemCard = ({candidate}: {candidate?: IGraduateCandidate}): React
 			<Grid.Col span={{lg: 5}} pe="md">
 				<Flex align="flex-start" gap="md" wrap={{base: 'wrap', lg: 'nowrap'}}>
 					<UserPicture profilePicture={profilePicture} />
-					<UserInfo candidate={candidate} />
+					<UserInfo candidate={candidate} t={t} />
 				</Flex>
 			</Grid.Col>
 			<Grid.Col span={{lg: 4}}>
@@ -40,8 +40,8 @@ const CandidateItemCard = ({candidate}: {candidate?: IGraduateCandidate}): React
 					<Divider visibleFrom="lg" w={1.3} bg={dividerGradient} />
 					<Stack flex={1} gap="sm">
 						{[
-							{label: t('highest_education'), value: highestEducationTranslated},
-							{label: t('nationality'), value: nationalityTranslated}
+							{label: t('highest_education'), value: translatedHighestEducation},
+							{label: t('nationality'), value: translatedNationality}
 						].map(({label, value}) => (
 							<CandidateGradientCard key={label} label={label} value={value} />
 						))}
@@ -50,10 +50,10 @@ const CandidateItemCard = ({candidate}: {candidate?: IGraduateCandidate}): React
 				</Group>
 			</Grid.Col>
 			<Grid.Col span={{lg: 3}} ps="md">
-				<CandidateSkills skills={skills} />
+				<CandidateSkills skills={skills} t={t} />
 			</Grid.Col>
 		</Grid>
 	);
 };
 
-export default CandidateItemCard;
+export default CandidateItemCardBody;

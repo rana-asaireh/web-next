@@ -3,10 +3,10 @@ import {Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {useCandidateCompanyAction} from '@graduates/_lib/hooks/use-candidate-company-action';
+import {useCandidateCompanyActions} from '@graduates/_lib/hooks/use-candidate-company-actions';
 import {ILinkCandidateWithCompany} from '@graduates/_lib/models/graduate-search-list.interface';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {getGraduateSearchCardActionsSchema} from '@graduates/_lib/utils/graduate-search.schema';
+import {getGraduateSearchCardActionsSchema} from '@graduates/_lib/utils/graduate-search-schema';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 const LinkCandidateWithCompany = ({
@@ -17,7 +17,7 @@ const LinkCandidateWithCompany = ({
 	handleModalClose: () => void;
 }): React.ReactNode => {
 	const t = useTranslations('graduate_search');
-	const {handleSubmit} = useCandidateCompanyAction({handleModalClose});
+	const {handleSubmit} = useCandidateCompanyActions({handleModalClose});
 	const graduateSearchCardActionsSchema = getGraduateSearchCardActionsSchema({t});
 	const methods = useZodForm<ILinkCandidateWithCompany>({
 		inputSchema: graduateSearchCardActionsSchema

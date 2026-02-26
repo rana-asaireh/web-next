@@ -2,7 +2,6 @@ import {IEntity} from '@bloovo/web-core/models';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
 import {IUserLightData, IUserFullData} from './user-data.interface';
-import {UploadedBy} from '@graduates/_lib/models/graduate-search-list.interface';
 
 export interface IProfileFileDetails {
 	_id: string;
@@ -12,7 +11,7 @@ export interface IProfileFileDetails {
 	};
 }
 
-export interface IUserInfo {
+export interface IBaseCandidateInfo {
 	jssi?: string;
 	full_name?: string;
 	job_by_title?: string;
@@ -23,6 +22,13 @@ export interface IUserInfo {
 	completed?: boolean;
 	is_internal?: boolean;
 	uploaded_by?: UploadedBy;
+}
+export interface UploadedBy {
+	user: string;
+	at: Date;
+	name: string;
+	from: string;
+	source: string;
 }
 export interface IJobseeker {
 	_id: string;

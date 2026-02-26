@@ -5,5 +5,5 @@ export type UserType =
 	| 'job_seeker'
 	| 'job_post'
 	| 'SystemUser'
-	| 'company'
+	| 'Company'
 	| 'Agency';

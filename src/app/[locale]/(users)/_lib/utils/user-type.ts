@@ -139,5 +139,5 @@ export const isAllowedUserTypeToPerformActions = ({
 	userTypes: string[];
 	userType: string;
 }): boolean => {
-	return userTypes?.includes(userType);
+	return userTypes.includes(userType);
 };

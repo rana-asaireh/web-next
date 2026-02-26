@@ -1,15 +1,15 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import {useLocale, useTranslations} from 'next-intl';
+import {useLocale} from 'next-intl';
 import {Text, Stack, Box, Flex} from '@mantine/core';
 import {formatDate, getFieldTranslation, getUserFullAddress} from '@bloovo/web-core/utils';
 import CandidateTag from '@users/_lib/components/candidate-item-card/candidate-tag/candidate-tag';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IUserInfo} from '@users/_lib/models/user.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
-const UserInfo = ({candidate}: {candidate?: IUserInfo}): ReactNode => {
-	const t = useTranslations('candidate_item');
+const UserInfo = ({candidate, t}: {candidate?: IUserInfo; t: ITranslateFunction}): ReactNode => {
 	const locale = useLocale();
 	const {
 		jssi,
@@ -69,7 +69,7 @@ const UserInfo = ({candidate}: {candidate?: IUserInfo}): ReactNode => {
 						</Text>
 					</Flex>
 				)}
-				<CandidateTag completed={completed} uploadedBy={uploadedBy} isInternal={isInternal} />
+				<CandidateTag completed={completed} uploadedBy={uploadedBy} isInternal={isInternal} t={t} />
 			</Stack>
 		</Stack>
 	);
