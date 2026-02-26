@@ -10,7 +10,7 @@ import {SETTINGS_DYNAMIC_ROUTES} from '@settings/_lib/constants/routes.constants
 import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
 import {ReadonlyURLSearchParams} from 'next/navigation';
-import {IGuards} from '../models/guard.interface';
+import {IGuards} from '@auth/_lib/models/guard.interface';
 
 export const getDefaultRoute = ({
 	type,

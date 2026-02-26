@@ -23,7 +23,7 @@ export const useDownloadFile = (): {
 					id: fileKey,
 					fileApiConfig: {
 						...FILE_API_CONFIG,
-						getFileUrl: `${FILE_API_CONFIG.getFileUrl}${action ? `&action=${action}` : ''}`
+						getFileUrl: `${FILE_API_CONFIG.getFileUrl}${action ? `&public_action_id=${action}` : ''}`
 					}
 				});
 				await downloadFile({

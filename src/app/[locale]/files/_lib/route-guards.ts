@@ -1,5 +1,5 @@
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {FILES_ROUTES} from './constants/routes.constants';
+import {FILES_ROUTES} from '@files/_lib/constants/routes.constants';
 import {isAllowedToAccessFilesDownloadPage} from '@files/download/_guards/guard';
 import {ReadonlyURLSearchParams} from 'next/navigation';
 
