@@ -69,7 +69,7 @@ import {isAllowedToAccessSurveyBuilderCreate} from '@settings/(main-layout-with-
 import {isAllowedToAccessSurveyBuilderUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/list/update/[id]/_guards/guard';
 import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-with-side-navigation)/users/granted-users/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
-import {appendScreenVisibilityCheckToGuards} from '@auth/_lib/utils/routes-management';
+import {appendScreenVisibilityCheckToGuards} from '@auth/_lib/utils/guard-utils';
 import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
 
 export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
