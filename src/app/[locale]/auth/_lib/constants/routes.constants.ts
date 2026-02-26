@@ -43,9 +43,13 @@ export const PROTECTED_ROUTES: IGuards = {
 	...USERS_GUARD,
 	...DASHBOARD_GUARDS,
 	...SEARCH_GUARDS,
-	...SETTINGS_GUARDS,
+	...SETTINGS_GUARDS
+};
+
+export const PUBLIC_RESTRICTED_ROUTES: IGuards = {
 	...FILES_GUARDS
 };
+export const PUBLIC_MODULE_ROUTES = ['/files'];
 
 export const PROTECTED_MODULE_ROUTES = [
 	'/admin',
