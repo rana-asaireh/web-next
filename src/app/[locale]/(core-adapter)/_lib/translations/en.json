@@ -117,6 +117,10 @@
 	"side_navigation": {
 		"dashboard": "Dashboard",
 		"jobs": "Jobs",
+		"courses": "Courses",
+		"my_courses": "My Courses",
+		"all_courses": "All Courses",
+		"screen_visibility": "Screen Visibility",
 		"candidate_search": "Candidate Search",
 		"password_and_security": "Password & Security",
 		"settings": "Settings",
@@ -249,6 +253,7 @@
 		"sms_settings": "SMS Settings",
 		"login_providers": "Login Providers",
 		"customization": "Customization",
+		"email_log": "Email Log",
 		"companies": "Companies"
 	},
 	"others": {

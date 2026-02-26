@@ -912,6 +912,17 @@
 					"name": "Companies"
 				}
 			}
+		},
+		{
+			"key": "screen_visibility",
+			"translations": {
+				"AR": {
+					"name": "إظهار الشاشات"
+				},
+				"EN": {
+					"name": "Screen Visibility"
+				}
+			}
 		}
 	]
 }
