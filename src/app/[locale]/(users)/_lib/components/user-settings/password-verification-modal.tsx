@@ -21,14 +21,12 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 	onSubmit
 }) => {
 	const t = useTranslations('user_settings');
-	const tOthers = useTranslations('others');
 	const {resetErrors} = useError();
 	const passwordVerificationSchema = getPasswordVerificationSchema({t});
 	const methods = useZodForm({
 		inputSchema: passwordVerificationSchema
 	});
 	const handleSubmit = async (data: FieldValues): Promise<void> => {
-		resetErrors();
 		await onSubmit(data.password);
 	};
 	const handleClose = (): void => {
@@ -42,8 +40,8 @@ const PasswordVerificationModal: React.FC<IPasswordVerificationModalProps> = ({
 			modalSchema={{
 				title: title,
 				size: 'md',
-				closeLabel: tOthers('no'),
-				submitLabel: tOthers('yes')
+				closeLabel: t('no'),
+				submitLabel: t('yes')
 			}}
 			opened={opened}
 			onCloseModal={handleClose}

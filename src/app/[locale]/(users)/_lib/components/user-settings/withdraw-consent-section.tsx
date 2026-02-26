@@ -9,7 +9,7 @@ import PasswordVerificationModal from '@users/_lib/components/user-settings/pass
 import {useWithdrawConsentSection} from '@users/_lib/hooks/user-settings/use-withdraw-consent-section';
 
 export const WithdrawConsentSection = (): React.ReactNode => {
-	const t = useTranslations('job_seeker');
+	const t = useTranslations('user_settings');
 	const {
 		methods,
 		withdrawConsentSchema,

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Grid, GridCol, Stack, Text} from '@mantine/core';
+import {Grid, Stack, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -15,9 +15,8 @@ import {IChangePasswordFormPayload} from '@users/_lib/models/user-settings.inter
 
 export const ChangePassword = (): React.ReactNode => {
 	const t = useTranslations();
-	const tAuth = useTranslations('auth');
-	const tValidation = useTranslations('validation');
-	const changePasswordSchema = getChangePasswordSchema({t: tAuth, tValidation});
+	const tUserSettings = useTranslations('user_settings');
+	const changePasswordSchema = getChangePasswordSchema({t: tUserSettings, tValidation: tUserSettings});
 	const methods = useZodForm<IChangePasswordFormPayload>({
 		inputSchema: changePasswordSchema,
 		validateDependencyFields: true
@@ -31,7 +30,7 @@ export const ChangePassword = (): React.ReactNode => {
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 				<Grid>
-					<GridCol span={{lg: 4, md: 6, sm: 6}}>
+					<Grid.Col span={{lg: 4, md: 6, sm: 6}}>
 						<Stack gap="md">
 							{changePasswordSchema.map((inputSchema: InputSchema) => (
 								<KbInputsRenderer inputSchema={inputSchema} key={inputSchema.name} />
@@ -54,7 +53,7 @@ export const ChangePassword = (): React.ReactNode => {
 								/>
 							</KbFormButtonWrapper>
 						</Stack>
-					</GridCol>
+					</Grid.Col>
 				</Grid>
 			</form>
 		</FormProvider>

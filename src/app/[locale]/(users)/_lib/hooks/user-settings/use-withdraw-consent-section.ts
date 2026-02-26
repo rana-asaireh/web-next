@@ -11,7 +11,7 @@ import {IUseWithdrawConsentSectionReturn} from '@users/_lib/models/user-settings
 import {getWithdrawConsentSchema} from '@users/_lib/utils/user-settings/withdraw-consent-schema';
 
 export const useWithdrawConsentSection = (): IUseWithdrawConsentSectionReturn => {
-	const t = useTranslations('job_seeker');
+	const t = useTranslations('user_settings');
 	const {userFullData} = useCurrentUserContext();
 	const [withdrawConsentModalOpened, {open: openWithdrawConsentModal, close: closeWithdrawConsentModal}] =
 		useDisclosure(false);
@@ -23,7 +23,7 @@ export const useWithdrawConsentSection = (): IUseWithdrawConsentSectionReturn =>
 			? !!(userFullData as IJobseekerUserData).consent_withdrawal_date
 			: undefined;
 
-	const {withdrawConsent, error, methods} = useChangePrivacySettings({
+	const {withdrawConsent, methods} = useChangePrivacySettings({
 		inputSchema: withdrawConsentSchema,
 		defaultValues: {
 			withdrawConsent: !!isConsentWithdrawn
@@ -48,8 +48,8 @@ export const useWithdrawConsentSection = (): IUseWithdrawConsentSectionReturn =>
 	};
 
 	const handleWithdrawConsentSubmit = async (password: string) => {
-		await withdrawConsent(password);
-		!error && closeWithdrawConsentModal();
+		const success = await withdrawConsent(password);
+		success && closeWithdrawConsentModal();
 	};
 
 	return {

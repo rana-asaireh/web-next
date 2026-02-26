@@ -14,11 +14,9 @@ import {IMfaVerificationModalProps, IMfaVerificationFormValues} from '@users/_li
 import {handleFormErrors} from '@bloovo/web-core/error';
 
 const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, close, qrCode, onVerify}) => {
-	const tLogin = useTranslations('login');
-	const tOthers = useTranslations('others');
-	const tUserSettings = useTranslations('user_settings');
+	const t = useTranslations('user_settings');
 	const {setErrors, resetErrors} = useError();
-	const mfaVerificationSchema = getMfaVerificationSchema({t: tLogin});
+	const mfaVerificationSchema = getMfaVerificationSchema({t});
 	const methods = useZodForm<IMfaVerificationFormValues>({
 		inputSchema: mfaVerificationSchema
 	});
@@ -42,10 +40,10 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, clo
 	return (
 		<KbModal
 			modalSchema={{
-				title: tLogin('mfa_header'),
+				title: t('mfa_header'),
 				size: 'md',
-				closeLabel: tUserSettings('close'),
-				submitLabel: tOthers('save_changes')
+				closeLabel: t('close'),
+				submitLabel: t('save_changes')
 			}}
 			opened={opened}
 			onCloseModal={handleClose}
@@ -57,13 +55,13 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, clo
 					{qrCode ? (
 						<>
 							<Text size="sm" c="dimmed">
-								{tLogin('scan_qr_code')}
+								{t('scan_qr_code')}
 							</Text>
 							<Flex justify="center">
 								<KbImage
 									schema={{
 										src: qrCode,
-										alt: tLogin('qr_message'),
+										alt: t('qr_message'),
 										width: 200,
 										height: 200
 									}}
@@ -72,7 +70,7 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, clo
 						</>
 					) : (
 						<Text size="sm" c="dimmed" pb="md">
-							{tLogin('enter_code')}
+							{t('enter_code')}
 						</Text>
 					)}
 					{mfaVerificationSchema.map((inputSchema: InputSchema) => (

@@ -8,7 +8,7 @@ import {Errors} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {USER_SETTINGS_APIS, CURRENT_USER_APIS} from '@users/_lib/constants/apis';
-import {INTEGRATION_URLS} from '@users/_lib/constants/integration.constant';
+import {MICROSOFT_API_KEY} from '@users/_lib/constants/constants';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {IUseIntegrationSettingsReturn} from '@users/_lib/models/user-settings.interface';
 
@@ -69,7 +69,7 @@ export const useIntegrationSettings = (): IUseIntegrationSettingsReturn => {
 		if (!requiredFields || !requiredFields.client_id || !requiredFields.scope) return;
 		// Use current pathname for redirect_uri to match what's registered in Azure AD
 		const redirectUri = location.origin + pathname;
-		const authUrl = INTEGRATION_URLS.MICROSOFT({
+		const authUrl = MICROSOFT_API_KEY({
 			clientId: requiredFields.client_id,
 			scope: requiredFields.scope,
 			redirectUri

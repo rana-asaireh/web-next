@@ -4,7 +4,6 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IEmployerProfileSection} from '@users/_lib/models/user-settings.interface';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
-import {REGEX_PATTERNS} from '@core-adapter/_lib/constant/regex';
 import {IconUser} from '@tabler/icons-react';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
@@ -13,11 +12,9 @@ import {LookupsType} from '@settings/_lib/models/lookups.type';
 
 export const getUpdateEmployerProfileSchema = ({
 	t,
-	tFields,
 	locale = 'EN'
 }: {
 	t: ITranslateFunction;
-	tFields: ITranslateFunction;
 	locale?: string;
 }): IEmployerProfileSection[] => {
 	const generalInformationSchema: IEmployerProfileSection = {
@@ -25,18 +22,18 @@ export const getUpdateEmployerProfileSchema = ({
 		fields: [
 			{
 				inputType: INPUT_TYPE.TEXT,
-				label: tFields('company_name'),
+				label: t('company_name'),
 				name: 'company_name',
-				placeholder: tFields('enter'),
+				placeholder: t('enter'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}]
 			},
 			{
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
-				label: tFields('country'),
+				label: t('country'),
 				name: 'company_country',
-				placeholder: tFields('select'),
+				placeholder: t('select'),
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
 					return getLookupOptions({
@@ -54,8 +51,8 @@ export const getUpdateEmployerProfileSchema = ({
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
 				name: 'company_city',
-				label: tFields('city'),
-				placeholder: tFields('select'),
+				label: t('city'),
+				placeholder: t('select'),
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
 					return getLookupOptions({
@@ -74,10 +71,10 @@ export const getUpdateEmployerProfileSchema = ({
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
 				name: 'company_sector',
-				label: tFields('sector'),
+				label: t('sector'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}],
-				placeholder: tFields('select'),
+				placeholder: t('select'),
 				options: ({data}) => {
 					return getLookupOptions({
 						data,
@@ -92,8 +89,8 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.DATE_PICKER,
 				name: 'establishment_date',
-				label: tFields('establishment_date'),
-				placeholder: tFields('select'),
+				label: t('establishment_date'),
+				placeholder: t('select'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}]
 			},
@@ -101,8 +98,8 @@ export const getUpdateEmployerProfileSchema = ({
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
 				name: 'company_type',
-				label: tFields('company_type'),
-				placeholder: tFields('select'),
+				label: t('company_type'),
+				placeholder: t('select'),
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
 					return getLookupOptions({
@@ -120,8 +117,8 @@ export const getUpdateEmployerProfileSchema = ({
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
 				name: 'company_classification',
-				label: tFields('classification'),
-				placeholder: tFields('select'),
+				label: t('classification'),
+				placeholder: t('select'),
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
 					return getLookupOptions({
@@ -139,8 +136,8 @@ export const getUpdateEmployerProfileSchema = ({
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
 				name: 'company_size',
-				label: tFields('number_of_employees'),
-				placeholder: tFields('select'),
+				label: t('number_of_employees'),
+				placeholder: t('select'),
 				validations: [{rule: 'required'}],
 				options: ({data}) => {
 					return getLookupOptions({
@@ -157,21 +154,20 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'cr_number',
-				label: tFields('cr_number'),
-				placeholder: tFields('enter'),
+				label: t('cr_number'),
+				placeholder: t('enter'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}]
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'website_url',
-				label: tFields('website_url'),
-				placeholder: tFields('enter'),
+				label: t('website_url'),
+				placeholder: t('enter'),
 				columnsSpan: {lg: 6},
 				validations: [
 					{
-						rule: 'regex',
-						value: REGEX_PATTERNS.URL
+						rule: 'url'
 					}
 				]
 			}
@@ -179,14 +175,14 @@ export const getUpdateEmployerProfileSchema = ({
 	};
 
 	const motherCompanyLocationSchema: IEmployerProfileSection = {
-		title: tFields('mother_company_location'),
+		title: t('mother_company_location'),
 		fields: [
 			{
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
-				label: tFields('country'),
+				label: t('country'),
 				name: 'mother_company_country',
-				placeholder: tFields('select'),
+				placeholder: t('select'),
 				valuePath: 'mother_company_location.mother_company_country',
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
@@ -204,9 +200,9 @@ export const getUpdateEmployerProfileSchema = ({
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
 				name: 'mother_company_city',
-				label: tFields('city'),
+				label: t('city'),
 				valuePath: 'mother_company_location.mother_company_city',
-				placeholder: tFields('select'),
+				placeholder: t('select'),
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
 					return getLookupOptions({
@@ -227,23 +223,23 @@ export const getUpdateEmployerProfileSchema = ({
 		fields: [
 			{
 				inputType: INPUT_TYPE.TEXT,
-				label: tFields('first_name_of_contact_person'),
+				label: t('first_name_of_contact_person'),
 				name: 'first_name',
-				placeholder: tFields('enter'),
+				placeholder: t('enter'),
 				validations: [{rule: 'required'}],
 				columnsSpan: {lg: 6}
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
-				label: tFields('last_name_of_contact_person'),
+				label: t('last_name_of_contact_person'),
 				name: 'last_name',
-				placeholder: tFields('enter'),
+				placeholder: t('enter'),
 				validations: [{rule: 'required'}],
 				columnsSpan: {lg: 6}
 			},
 			{
 				inputType: INPUT_TYPE.PHONE,
-				label: tFields('mobile_number'),
+				label: t('mobile_number'),
 				name: 'phone_number',
 				placeholder: '+971',
 				validations: [{rule: 'required'}],
@@ -252,38 +248,38 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'address_line_1',
-				placeholder: tFields('enter'),
+				placeholder: t('enter'),
 				validations: [{rule: 'required'}],
-				label: tFields('address_line_1'),
+				label: t('address_line_1'),
 				columnsSpan: {lg: 6}
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'address_line_2',
-				placeholder: tFields('enter'),
-				label: tFields('address_line_2'),
+				placeholder: t('enter'),
+				label: t('address_line_2'),
 				columnsSpan: {lg: 6}
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'p_o_box',
-				placeholder: tFields('enter'),
-				label: tFields('po_box'),
+				placeholder: t('enter'),
+				label: t('po_box'),
 				columnsSpan: {lg: 6}
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'company_email',
-				label: tFields('company_email'),
-				placeholder: tFields('enter'),
+				label: t('company_email'),
+				placeholder: t('enter'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}, {rule: 'email'}]
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
 				name: 'email',
-				label: tFields('login_email'),
-				placeholder: tFields('enter'),
+				label: t('login_email'),
+				placeholder: t('enter'),
 				disabled: true,
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}, {rule: 'email'}]
@@ -294,7 +290,7 @@ export const getUpdateEmployerProfileSchema = ({
 		fields: [
 			{
 				inputType: INPUT_TYPE.FILE_UPLOAD,
-				label: tFields('profile_picture'),
+				label: t('profile_picture'),
 				name: 'profile_picture',
 				fileInputType: FILE_INPUT_TYPE.DROPZONE,
 				fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
@@ -313,7 +309,7 @@ export const getUpdateEmployerProfileSchema = ({
 			} as InputSchema,
 			{
 				inputType: INPUT_TYPE.FILE_UPLOAD,
-				label: tFields('cover_picture'),
+				label: t('cover_picture'),
 
 				fileInputType: FILE_INPUT_TYPE.DROPZONE,
 				fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,

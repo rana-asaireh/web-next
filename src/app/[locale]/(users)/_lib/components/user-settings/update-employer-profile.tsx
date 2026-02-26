@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Flex, Grid, GridCol, Stack, Title} from '@mantine/core';
+import {Box, Flex, Grid, Stack, Title} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
@@ -25,9 +25,9 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 					<Box>
 						<Grid gutter={{base: 'md', lg: '2rem'}}>
 							{companyBasicDetails.fields.map((field) => (
-								<GridCol key={field.name} span={field.columnsSpan ?? {lg: 12}}>
+								<Grid.Col key={field.name} span={field.columnsSpan ?? {lg: 12}}>
 									<KbInputsRenderer inputSchema={field} />
-								</GridCol>
+								</Grid.Col>
 							))}
 						</Grid>
 					</Box>
@@ -40,9 +40,9 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 						<Box p="lg" bg="var(--mantine-color-gray-0)" bdrs="var(--mantine-radius-lg)">
 							<Grid gutter={{base: 'md', lg: '2rem'}}>
 								{motherCompanyLocation.fields.map((field) => (
-									<GridCol key={field.name} span={field.columnsSpan ?? {lg: 12}}>
+									<Grid.Col key={field.name} span={field.columnsSpan ?? {lg: 12}}>
 										<KbInputsRenderer inputSchema={field} />
-									</GridCol>
+									</Grid.Col>
 								))}
 							</Grid>
 						</Box>
@@ -51,9 +51,9 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 						<Box py="md">
 							<Grid gutter={{base: 'md', lg: '2rem'}}>
 								{employerDetailsSchema.fields.map((field) => (
-									<GridCol key={field.name} span={field.columnsSpan}>
+									<Grid.Col key={field.name} span={field.columnsSpan}>
 										<KbInputsRenderer inputSchema={field} />
-									</GridCol>
+									</Grid.Col>
 								))}
 							</Grid>
 						</Box>

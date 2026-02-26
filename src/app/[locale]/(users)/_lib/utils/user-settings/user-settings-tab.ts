@@ -30,7 +30,7 @@ export const getUserSettingsTabs = (
 		},
 		{
 			value: 'change-security-settings',
-			label: t('technical_settings.security_settings'),
+			label: t('user_settings.security_settings'),
 			...USER_SETTINGS_PERMISSIONS.canViewChangeSecuritySettings({
 				_user: user as IUserFullData,
 				websiteSettings
@@ -40,7 +40,7 @@ export const getUserSettingsTabs = (
 		},
 		{
 			value: 'change-privacy-settings',
-			label: t('technical_settings.privacy_settings'),
+			label: t('user_settings.privacy_settings'),
 			...USER_SETTINGS_PERMISSIONS.canViewChangePrivacySettings({user: user as IUserFullData}),
 			route: getRouteWithLocale({route: USER_SETTINGS_ROUTES.CHANGE_PRIVACY_SETTINGS}),
 			routesToActivate: []

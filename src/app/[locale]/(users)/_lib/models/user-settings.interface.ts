@@ -2,7 +2,6 @@ import {IElasticResponse} from '@bloovo/web-core/ui';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
-import {IUserData} from '@users/_lib/models/user-data.interface';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 
@@ -101,82 +100,8 @@ export interface IUseChangeProfilePictureReturn {
 	handleFileDeleted: ({fileId}: {fileId: string}) => void;
 }
 
-export interface IEmployerCompany {
-	name?: string;
-	email?: string;
-	country?: {_id: string} | string;
-	city?: {_id: string} | string;
-	sector?: {_id: string} | string;
-	type?: {_id: string} | string;
-	classification?: {_id: string} | string;
-	size?: {_id: string} | string;
-	cr_number?: string;
-	website_url?: string;
-	establishment_date?: string | Date;
-	profile_picture?: string;
-	cover_picture?: string;
-	mother_company_location?: {
-		mother_company_country?: {_id: string} | string;
-		mother_company_city?: {_id: string} | string;
-	};
-	mother_company_country?: {_id: string} | string;
-	mother_company_city?: {_id: string} | string;
-}
-
-export interface IEmployerInfo extends Partial<IUserData> {
-	employer_company?: IEmployerCompany;
-	company_country?: {_id: string} | string;
-	company_city?: {_id: string} | string;
-	company_sector?: {_id: string} | string;
-	company_type?: {_id: string} | string;
-	company_classification?: {_id: string} | string;
-	company_size?: {_id: string} | string;
-	cr_number?: string;
-	website_url?: string;
-	establishment_date?: string | Date;
-	company_email?: string;
-	profile_picture?: string;
-	cover_picture?: string;
-	address_line_1?: string;
-	address_line_2?: string;
-	p_o_box?: string;
-	mother_company_location?: {
-		mother_company_country?: {_id: string} | string;
-		mother_company_city?: {_id: string} | string;
-	};
-}
-
-export interface IEmployerProfileSection {
-	title?: string;
-	fields: InputSchema[];
-}
-
-export interface IUpdateEmployerProfileFormValues {
-	company_name: string;
-	company_country: string | {_id: string} | null;
-	company_city: string | {_id: string} | null;
-	company_sector: string | {_id: string} | null;
-	establishment_date: Date | null;
-	company_type: string | {_id: string} | null;
-	company_classification: string | {_id: string} | null;
-	company_size: string | {_id: string} | null;
-	cr_number: string;
-	website_url?: string;
-	mother_company_country?: string | {_id: string} | null;
-	mother_company_city?: string | {_id: string} | null;
-	first_name: string;
-	last_name: string;
-	phone_number: string;
-	address_line_1: string;
-	address_line_2?: string;
-	p_o_box?: string;
-	company_email: string;
-	email: string;
-	profile_picture?: string;
-	cover_picture?: string;
-}
-
 export interface IUpdateEmployerProfilePayload {
+	step: number;
 	company_name: string;
 	company_country: string;
 	company_city: string;
@@ -187,11 +112,9 @@ export interface IUpdateEmployerProfilePayload {
 	company_size: string;
 	cr_number: string;
 	website_url?: string;
-	mother_company_country?: string;
-	mother_company_city?: string;
 	mother_company_location?: {
-		mother_company_country?: string | null;
-		mother_company_city?: string | null;
+		mother_company_country: string | null;
+		mother_company_city: string | null;
 	};
 	first_name: string;
 	last_name: string;
@@ -203,6 +126,11 @@ export interface IUpdateEmployerProfilePayload {
 	email: string;
 	profile_picture?: string;
 	cover_picture?: string;
+}
+
+export interface IEmployerProfileSection {
+	title?: string;
+	fields: InputSchema[];
 }
 
 export interface IEnableMultiFactorAuthenticationResponse {

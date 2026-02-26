@@ -256,15 +256,6 @@
 		"user_not_found": "User Not Found",
 		"expired_system": "Your system license is expired please contact the administrator",
 		"account_banned": "This profile has been restricted. Please contact support for further information.",
-		"session_interrupted": "Session interrupted, please login again",
-		"save_changes": "Save Changes",
-		"no": "No",
-		"yes": "Yes",
-		"drag": "Drag and drop or",
-		"browse": "browse",
-		"your_files": "your files",
-		"update": "Update",
-		"drag_and_drop_or_browse": "Drag and drop or browse",
-		"file_upload_restrictions": "Only image files (JPG, PNG, WEBP, AVIF) with max size of 5MB are accepted"
+		"session_interrupted": "Session interrupted, please login again"
 	}
 }

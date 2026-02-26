@@ -15,11 +15,11 @@ export const useDeleteAccountSection = (): {
 	const [deleteAccountModalOpened, {open: openDeleteAccountModal, close: closeDeleteAccountModal}] =
 		useDisclosure(false);
 
-	const {deleteAccount, error, methods} = useChangePrivacySettings({});
+	const {deleteAccount, methods} = useChangePrivacySettings({});
 
 	const handleDeleteAccountSubmit = async (password: string) => {
-		await deleteAccount(password);
-		!error && closeDeleteAccountModal();
+		const success = await deleteAccount(password);
+		success && closeDeleteAccountModal();
 	};
 
 	return {
