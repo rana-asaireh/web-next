@@ -27,6 +27,10 @@ export const isJobSeeker = ({userType}: {userType: UserType}): boolean => {
 	return userType === USER_TYPE.JOBSEEKER;
 };
 
+export const isCompany = ({userType}: {userType: UserType}): boolean => {
+	return userType === USER_TYPE.COMPANY;
+};
+
 /**
  * Checks if a user has super admin privileges.
  * This function determines if the `super_admin` permission is present

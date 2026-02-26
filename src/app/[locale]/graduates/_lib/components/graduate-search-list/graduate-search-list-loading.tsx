@@ -1,12 +1,12 @@
 import React, {ReactNode} from 'react';
 import {Box, Flex, Grid, Group, SimpleGrid, Skeleton, Stack} from '@mantine/core';
-import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {isAdmin} from '@users/_lib/utils/user-type';
 
 const GraduateCardLoading = () => {
-	const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
-	const canAdminPerformAction = isAllowedUserTypeToPerformAction({userTypes: [USER_TYPE.ADMIN]});
+	const {userFullData} = useCurrentUserContext();
+	const canAdminPerformAction = isAdmin({userType: userFullData?.type!});
 
 	return (
 		<KbListPrimaryCard
