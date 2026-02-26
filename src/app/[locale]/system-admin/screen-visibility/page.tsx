@@ -6,11 +6,13 @@ import {useScreenVisibilityPrepareFormData} from '@system-admin/_lib/hooks/scree
 import {ScreenVisibilityFormLoading} from '@system-admin/_lib/components/screen-visibility/screen-visibility-form-loading';
 
 const ScreenVisibilityPage: React.FC = () => {
-	const {inputSchema, defaultValues, isLoading} = useScreenVisibilityPrepareFormData();
+	const {inputSchema, defaultScreenVisibilityValues, isLoading} = useScreenVisibilityPrepareFormData();
 
 	if (isLoading) return <ScreenVisibilityFormLoading />;
 
-	return <ScreenVisibilityForm inputSchema={inputSchema} defaultValues={defaultValues} />;
+	return (
+		<ScreenVisibilityForm inputSchema={inputSchema} defaultScreenVisibilityValues={defaultScreenVisibilityValues} />
+	);
 };
 
 export default ScreenVisibilityPage;
