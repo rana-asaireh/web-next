@@ -85,7 +85,7 @@ export const useUpdateEmployerProfile = (): {
 			company_classification: company_classification || '',
 			company_size: company_size || '',
 			cr_number: cr_number || '',
-			...(website_url && {website_url}),
+			website_url: website_url || '',
 			...(mother_company_location?.mother_company_country || mother_company_location?.mother_company_city
 				? {
 						mother_company_location: {
