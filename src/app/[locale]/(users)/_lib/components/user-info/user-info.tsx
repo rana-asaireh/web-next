@@ -6,10 +6,10 @@ import {Text, Stack, Box, Flex} from '@mantine/core';
 import {formatDate, getFieldTranslation, getUserFullAddress} from '@bloovo/web-core/utils';
 import CandidateTag from '@users/_lib/components/candidate-item-card/candidate-tag/candidate-tag';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {IUserInfo} from '@users/_lib/models/user.interface';
+import {IBaseCandidateInfo} from '@users/_lib/models/user.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
-const UserInfo = ({candidate, t}: {candidate?: IUserInfo; t: ITranslateFunction}): ReactNode => {
+const UserInfo = ({candidate, t}: {candidate?: IBaseCandidateInfo; t: ITranslateFunction}): ReactNode => {
 	const locale = useLocale();
 	const {
 		jssi,

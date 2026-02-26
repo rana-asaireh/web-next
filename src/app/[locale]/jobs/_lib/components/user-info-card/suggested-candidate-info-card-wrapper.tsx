@@ -5,7 +5,7 @@ import {Group} from '@mantine/core';
 import UserInfo from '@users/_lib/components/user-info/user-info';
 import UserPicture from '@users/_lib/components/user-info/user-picture';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
-import {IUserInfo} from '@users/_lib/models/user.interface';
+import {IBaseCandidateInfo} from '@users/_lib/models/user.interface';
 import {ISuggestedCandidates} from '@jobs/_lib/models/suggested-candidates';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
@@ -22,7 +22,7 @@ const SuggestedCandidateInfoCardWrapper = ({index, queryString}: {index: number;
 		sectorExperience: jobseeker?.sectorExperience,
 		currentCountryOfResidence: jobseeker?.currentCountryOfResidence,
 		currentCityOfResidence: jobseeker?.currentCityOfResidence
-	} as IUserInfo;
+	} as IBaseCandidateInfo;
 
 	return (
 		<Group my="md" align="flex-start">

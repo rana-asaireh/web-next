@@ -6,7 +6,7 @@ import UserInfo from '@users/_lib/components/user-info/user-info';
 import UserPicture from '@users/_lib/components/user-info/user-picture';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IJobApplications} from '@jobs/_lib/models/job-applications';
-import {IJobseeker, IUserInfo} from '@users/_lib/models/user.interface';
+import {IJobseeker, IBaseCandidateInfo} from '@users/_lib/models/user.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 const JobsUserInfoCardWrapper = ({index, queryString}: {index: number; queryString?: string}): ReactNode => {
@@ -22,7 +22,7 @@ const JobsUserInfoCardWrapper = ({index, queryString}: {index: number; queryStri
 		sectorExperience: (jobseeker as IJobseeker)?.sectorExperience,
 		currentCountryOfResidence: (jobseeker as IJobseeker)?.currentCountryOfResidence,
 		currentCityOfResidence: (jobseeker as IJobseeker)?.currentCityOfResidence
-	} as IUserInfo;
+	} as IBaseCandidateInfo;
 
 	return (
 		<Group my="md" align="flex-start">
