@@ -18,7 +18,8 @@ import {
 	SETTINGS_SURVEY_BUILDER_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES,
 	HIRING_PROGRAM_ROUTES,
-	SETTINGS_EVALUATION_FORM_ROUTES
+	SETTINGS_EVALUATION_FORM_ROUTES,
+	INVIEWS_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
@@ -384,7 +385,11 @@ export const getSettingsSideMenuLinks = ({
 			route: getRouteWithLocale({
 				route: QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST
 			}),
-			routesToActivate: [QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST],
+			routesToActivate: [
+				QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST,
+				QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER,
+				QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
+			],
 			...QUESTIONS_BUILDER_PERMISSIONS.canViewQuestionsBuilderPage()
 		},
 		{
@@ -423,7 +428,11 @@ export const getSettingsSideMenuLinks = ({
 		{
 			label: t('inviews'),
 			route: getRouteWithLocale({route: ADMIN_SETTINGS_ROUTES.INVIEWS}),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.INVIEWS],
+			routesToActivate: [
+				ADMIN_SETTINGS_ROUTES.INVIEWS,
+				INVIEWS_SETTINGS_ROUTES.ADD_INVIEWS_TARGET_PROFILE,
+				INVIEWS_SETTINGS_ROUTES.EDIT_INVIEWS_TARGET_PROFILE
+			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewInviewsSettingsPage({
 				user,
 				websiteSettings
@@ -487,7 +496,11 @@ export const getSettingsSideMenuLinks = ({
 			route: getRouteWithLocale({
 				route: JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS
 			}),
-			routesToActivate: [JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS],
+			routesToActivate: [
+				JOB_EXTRA_FIELDS_ROUTES.LIST_JOB_EXTRA_FIELDS,
+				JOB_EXTRA_FIELDS_ROUTES.CREATE_JOB_EXTRA_FIELDS,
+				JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS
+			],
 			...JOB_POST_EXTRA_FIELDS_PERMISSIONS.canViewJobPostExtraFieldsList()
 		},
 		{
