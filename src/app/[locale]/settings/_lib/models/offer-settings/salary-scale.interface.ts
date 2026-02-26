@@ -14,7 +14,7 @@ export interface ISalaryScaleUnitBase extends IKbListCardItem {
 	_id: string;
 	name: string;
 	parent?: string;
-	translations: ITranslations;
+	translations: Partial<ITranslations>;
 	deleted: boolean;
 	created_at: string;
 	created_by?: ICreatedBy;
