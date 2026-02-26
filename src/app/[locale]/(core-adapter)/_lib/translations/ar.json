@@ -20,7 +20,7 @@
 		"positive_validation": "يجب أن تكون القيمة موجبة",
 		"negative_validation": "يجب أن تكون القيمة سلبية",
 		"multiple_of_validation": "يجب أن تكون القيمة من مضاعفات {value}",
-		"location_text":"{cityName}، {countryName}",
+		"location_text":"{cityName}, {countryName}",
 		"date_validation": "تاريخ غير صالح",
 		"time_validation": "وقت غير صالح",
 		"match_validation": "القيمة لا تتطابق مع النمط المطلوب",

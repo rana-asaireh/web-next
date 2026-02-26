@@ -69,7 +69,10 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 					</Flex>
 
 					<Divider />
-					<Link href={AGENCY_ROUTES.AGENCY_DETAILS({agencyId: agency._id})} style={{textDecoration: 'none'}}>
+					<Link
+						href={AGENCY_ROUTES.AGENCY_DETAILS.replace('[agencyId]', agency._id)}
+						style={{textDecoration: 'none'}}
+					>
 						<Stack gap="xs">
 							{location && (
 								<Text size="sm" c={LAYOUT_COLORS.HEADING}>
