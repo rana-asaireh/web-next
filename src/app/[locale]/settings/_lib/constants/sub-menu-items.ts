@@ -127,7 +127,7 @@ export const getSettingsSideMenuLinks = ({
 				route: COMPANIES_ROUTES.COMPANY_LIST
 			}),
 			routesToActivate: [COMPANIES_ROUTES.COMPANY_LIST],
-			...COMPANIES_PERMISSIONS.canViewCompaniesList({user})
+			...COMPANIES_PERMISSIONS.canViewCompaniesList({user, websiteSettings})
 		},
 		{
 			label: t('access_requests'),
