@@ -27,6 +27,7 @@ export const getMessagesTranslationFromFilesBasedOnLocale = async ({
 		dashboardTranslation,
 		publicTranslation,
 		graduatesTranslation,
+		systemAdminTranslation,
 		companyTranslations
 	] = await Promise.all([
 		import(`@users/_lib/translations/${locale}.json`),
@@ -39,6 +40,7 @@ export const getMessagesTranslationFromFilesBasedOnLocale = async ({
 		import(`@dashboard/_lib/translations/${locale}.json`),
 		import(`@public-module/_lib/translations/${locale}.json`),
 		import(`@graduates/_lib/translations/${locale}.json`),
+		import(`@system-admin/_lib/translations/${locale}.json`),
 		import(`@company/_lib/translations/${locale}.json`)
 	]);
 
@@ -53,6 +55,7 @@ export const getMessagesTranslationFromFilesBasedOnLocale = async ({
 		...dashboardTranslation.default,
 		...publicTranslation.default,
 		...graduatesTranslation.default,
+		...systemAdminTranslation.default,
 		...companyTranslations.default
 	};
 };
