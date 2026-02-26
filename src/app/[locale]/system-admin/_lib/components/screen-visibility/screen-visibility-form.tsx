@@ -17,7 +17,7 @@ const ScreenVisibilityForm = ({
 	defaultValues
 }: {
 	inputSchema: InputSchema[];
-	defaultValues: Record<string, boolean>;
+	defaultValues?: Record<string, boolean>;
 }): ReactNode => {
 	const t = useTranslations('screen_visibility');
 	const form = useZodForm({
