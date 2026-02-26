@@ -1,5 +1,5 @@
-import {UploadedBy} from '@graduates/_lib/models/graduate-search-list.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {UploadedBy} from '@users/_lib/models/user.interface';
 
 export const getCandidateSourceLabel = ({uploadedBy, t}: {uploadedBy?: UploadedBy; t: ITranslateFunction}): string => {
 	if (!uploadedBy) return '';

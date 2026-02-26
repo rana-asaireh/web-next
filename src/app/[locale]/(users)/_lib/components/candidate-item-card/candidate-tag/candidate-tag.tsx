@@ -3,9 +3,9 @@
 import {Flex, Text, Box} from '@mantine/core';
 import {IconArrowDown, IconArrowUp} from '@tabler/icons-react';
 import {ReactNode} from 'react';
-import {UploadedBy} from '@graduates/_lib/models/graduate-search-list.interface';
 import {getCandidateSourceLabel} from '@search/utils/user-tag';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {UploadedBy} from '@users/_lib/models/user.interface';
 
 const CandidateTag = ({
 	isInternal,
