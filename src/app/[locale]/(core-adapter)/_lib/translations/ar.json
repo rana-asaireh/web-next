@@ -101,7 +101,8 @@
 		"deleted": "محذوف",
 		"close": "إغلاق",
 		"confirm": "تأكيد",
-		"preview": "معاينة"
+		"preview": "معاينة",
+       "import": "استيراد"
 	},
 	"filter": {
 		"search": "بحث",
