@@ -1,7 +1,7 @@
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {USERS_GUARD} from '@users/_lib/route-guards';
 import {DASHBOARD_GUARDS} from '@dashboard/_lib/route-guards';
-import {JOBS_GUARD} from '@jobs/_lib/route-guards';
+import {JOBS_GUARDS} from '@jobs/_lib/route-guards';
 import {SEARCH_GUARDS} from '@search/_lib/route-guards';
 import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
@@ -39,7 +39,7 @@ export const AUTH_ROUTES = [
 ];
 
 export const PROTECTED_ROUTES: IGuards = {
-	...JOBS_GUARD,
+	...JOBS_GUARDS,
 	...USERS_GUARD,
 	...DASHBOARD_GUARDS,
 	...SEARCH_GUARDS,

@@ -10,15 +10,24 @@ import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessAdminJobsList} from '../admin-list/_guards/guard';
 import {COURSES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 import {isAllowedToAccessCoursesList} from '@jobs/(main-layout-with-side-navigation)/courses/_guards/guards';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
-export const JOBS_GUARD: IGuards = {
-	'/jobs/[jobId]/applications': (user: IUserFullData) => isAllowedToAccessApplications({user}),
-	'/jobs/hiring-process/[jobApplicationId]': (user: IUserFullData) =>
-		isAllowedToAccessJobApplicationHiringProcess({user}),
-	[JOBS_ROUTES.JOBS()]: (user: IUserFullData) => isAllowedToAccessEmployerJobsList({user}),
-	'/jobs/[jobId]/suggested-candidates': (user: IUserFullData) => isAllowedToAccessEmployerSuggestedCandidates({user}),
-	[JOBS_ROUTES.ADD_JOB]: (user: IUserFullData) => isAllowedToAccessEmployerAddJob({user}),
-	'/jobs/edit-job/[jobId]': (user: IUserFullData) => isAllowedToAccessEmployerEditJob({user}),
-	[JOBS_ROUTES.ADMIN_JOBS]: (user: IUserFullData) => isAllowedToAccessAdminJobsList({user}),
-	[COURSES_ROUTES.COURSE_LIST]: (user: IUserFullData) => isAllowedToAccessCoursesList({user})
-};
+import {appendScreenVisibilityCheckToGuards} from '@auth/_lib/utils/routes-management';
+import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
+
+export const JOBS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
+	guards: {
+		'/jobs/[jobId]/applications': (user: IUserFullData) => isAllowedToAccessApplications({user}),
+		'/jobs/hiring-process/[jobApplicationId]': (user: IUserFullData) =>
+			isAllowedToAccessJobApplicationHiringProcess({user}),
+		[JOBS_ROUTES.JOBS()]: (user: IUserFullData) => isAllowedToAccessEmployerJobsList({user}),
+		'/jobs/[jobId]/suggested-candidates': (user: IUserFullData) =>
+			isAllowedToAccessEmployerSuggestedCandidates({user}),
+		[JOBS_ROUTES.ADD_JOB]: (user: IUserFullData) => isAllowedToAccessEmployerAddJob({user}),
+		'/jobs/edit-job/[jobId]': (user: IUserFullData) => isAllowedToAccessEmployerEditJob({user}),
+		[JOBS_ROUTES.ADMIN_JOBS]: (user: IUserFullData) => isAllowedToAccessAdminJobsList({user}),
+		[COURSES_ROUTES.COURSE_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+			isAllowedToAccessCoursesList({user, websiteSettings})
+	},
+	screenKey: SCREEN_KEYS.JOB
+});
