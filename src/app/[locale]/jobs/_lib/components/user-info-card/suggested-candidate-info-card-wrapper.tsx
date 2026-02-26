@@ -8,8 +8,10 @@ import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IBaseCandidateInfo} from '@users/_lib/models/user.interface';
 import {ISuggestedCandidates} from '@jobs/_lib/models/suggested-candidates';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {useTranslations} from 'next-intl';
 
 const SuggestedCandidateInfoCardWrapper = ({index, queryString}: {index: number; queryString?: string}): ReactNode => {
+	const t = useTranslations('jobs');
 	const {data} = useKbFetch<ISuggestedCandidates>({
 		url: JOBS_API_LINKS.SUGGESTED_CANDIDATES_LIST + queryString
 	});
@@ -27,7 +29,7 @@ const SuggestedCandidateInfoCardWrapper = ({index, queryString}: {index: number;
 	return (
 		<Group my="md" align="flex-start">
 			<UserPicture profilePicture={jobseeker?.profilePicture} />
-			<UserInfo candidate={jobseekerData} />
+			<UserInfo candidate={jobseekerData} t={t} />
 		</Group>
 	);
 };

@@ -8,8 +8,10 @@ import {CANDIDATE_SEARCH_API_LINKS} from '@search/_lib/constants/apis';
 import {ICandidateSearchList} from '@search/_lib/components/candidates-search-list/models/candidate-search-list-doc';
 import {IBaseCandidateInfo} from '@users/_lib/models/user.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {useTranslations} from 'next-intl';
 
 const CandidateListUserInfoWrapper = ({index, queryString}: {index: number; queryString?: string}): React.ReactNode => {
+	const t = useTranslations('jobs');
 	const {data} = useKbFetch<ICandidateSearchList>({
 		url: `${CANDIDATE_SEARCH_API_LINKS.CANDIDATE_SEARCH_LIST}${queryString}`,
 		shouldHitApi: !!queryString
@@ -37,7 +39,7 @@ const CandidateListUserInfoWrapper = ({index, queryString}: {index: number; quer
 	return (
 		<Group my="md" align="flex-start">
 			<UserPicture profilePicture={profilePicture} />
-			<UserInfo candidate={info} />
+			<UserInfo candidate={info} t={t} />
 		</Group>
 	);
 };
