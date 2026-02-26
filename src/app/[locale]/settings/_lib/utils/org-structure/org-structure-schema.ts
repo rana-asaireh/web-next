@@ -108,6 +108,8 @@ export const getOrgStructureLevelSchema = ({t, index}: {t: ITranslateFunction; i
 	};
 };
 
+import {getApproversArraySchema} from '../dynamic-levels-form/multi-selection-dropdown-approvers/multi-selection-dropdown-approvers-schema';
+
 export const getOrgUnitFormSchema = ({
 	t,
 	orgId,
@@ -121,7 +123,14 @@ export const getOrgUnitFormSchema = ({
 	selectedLevelId: string;
 	websiteSettings?: IWebsiteSettings;
 }): InputSchema[] => {
-	const {enable_business_partner, filter_by_org} = websiteSettings || {};
+	const {
+		enable_business_partner,
+		filter_by_org,
+		enable_multi_level_approvals,
+		approver_cycle_for_offer_requisition,
+		job_vacancy_approver_cycle_enabled,
+		can_assign_recruiter
+	} = websiteSettings || {};
 
 	const baseAdminApiUrl = ORG_STRUCTURE_API_LINKS.GET_ORG_APPROVERS;
 	const adminApiListUrl = filter_by_org ? `${baseAdminApiUrl}&org_structures=${orgId}` : baseAdminApiUrl;
@@ -224,6 +233,119 @@ export const getOrgUnitFormSchema = ({
 				api: adminApiListUrl,
 				searchTermKey: 'name'
 			}
+		});
+	}
+
+	if (enable_multi_level_approvals) {
+		schemas.push(
+			{
+				inputType: INPUT_TYPE.SWITCH,
+				name: 'approvers_multi_level',
+				label: t('multi_approval')
+			},
+			{
+				inputType: INPUT_TYPE.DROPDOWN,
+				name: 'approvers',
+				label: t('approvers'),
+				placeholder: t('select'),
+				clearable: true,
+				multiselect: true,
+				searchable: true,
+				SWRConfig,
+				options: ({data}) => formatApproversToOptions({data}),
+				dropdownConfig: {
+					api: adminApiListUrl,
+					searchTermKey: 'name'
+				}
+			},
+			getApproversArraySchema({
+				t,
+				name: 'approvers_levels',
+				counterName: 'approvers_counter',
+				dropdownConfig: {
+					api: adminApiListUrl,
+					searchTermKey: 'name'
+				},
+				formSchemaName: true
+			})
+		);
+	}
+
+	if (enable_multi_level_approvals && job_vacancy_approver_cycle_enabled) {
+		schemas.push(
+			{
+				inputType: INPUT_TYPE.SWITCH,
+				name: 'job_vacancy_approvers_multi_level',
+				label: t('multi_approval')
+			},
+			{
+				inputType: INPUT_TYPE.DROPDOWN,
+				name: 'job_vacancy_approvers',
+				label: t('job_vacancy_approvers'),
+				placeholder: t('select'),
+				clearable: true,
+				multiselect: true,
+				searchable: true,
+				SWRConfig,
+				options: ({data}) => formatApproversToOptions({data}),
+				dropdownConfig: {
+					api: adminApiListUrl,
+					searchTermKey: 'name'
+				}
+			},
+			getApproversArraySchema({
+				t,
+				name: 'job_vacancy_approvers_levels',
+				counterName: 'job_vacancy_approvers_counter',
+				dropdownConfig: {
+					api: adminApiListUrl,
+					searchTermKey: 'name'
+				},
+				formSchemaName: true
+			})
+		);
+	}
+
+	if (enable_multi_level_approvals && approver_cycle_for_offer_requisition) {
+		schemas.push(
+			{
+				inputType: INPUT_TYPE.SWITCH,
+				name: 'offer_requisition_approvers_multi_level',
+				label: t('multi_approval')
+			},
+			{
+				inputType: INPUT_TYPE.DROPDOWN,
+				name: 'offer_requisition_approvers',
+				label: t('offer_requisition_approvers'),
+				placeholder: t('select'),
+				clearable: true,
+				multiselect: true,
+				searchable: true,
+				SWRConfig,
+				options: ({data}) => formatApproversToOptions({data}),
+				dropdownConfig: {
+					api: adminApiListUrl,
+					searchTermKey: 'name'
+				}
+			},
+			getApproversArraySchema({
+				t,
+				name: 'offer_requisition_approvers_levels',
+				counterName: 'offer_requisition_approvers_counter',
+				dropdownConfig: {
+					api: adminApiListUrl,
+					searchTermKey: 'name'
+				},
+				formSchemaName: true
+			})
+		);
+	}
+
+	if (can_assign_recruiter) {
+		schemas.push({
+			inputType: INPUT_TYPE.SWITCH,
+			name: 'can_assign_recruiter',
+			label: t('can_assign_recruiter')
 		});
 	}
 

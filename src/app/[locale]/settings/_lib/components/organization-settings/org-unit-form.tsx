@@ -56,9 +56,28 @@ const OrgUnitForm = ({
 			<FormProvider {...form}>
 				<form onSubmit={handleSubmit}>
 					<Stack>
-						{schemas.map((schema: InputSchema) => (
-							<KbInputsRenderer key={schema.name} inputSchema={schema} />
-						))}
+						{schemas
+							.filter(
+								(schema: InputSchema) =>
+									![
+										'approvers',
+										'approvers_multi_level',
+										'approvers_levels',
+										'approvers_counter',
+										'job_vacancy_approvers',
+										'job_vacancy_approvers_multi_level',
+										'job_vacancy_approvers_levels',
+										'job_vacancy_approvers_counter',
+										'offer_requisition_approvers',
+										'offer_requisition_approvers_multi_level',
+										'offer_requisition_approvers_levels',
+										'offer_requisition_approvers_counter',
+										'can_assign_recruiter'
+									].includes(schema.name)
+							)
+							.map((schema: InputSchema) => (
+								<KbInputsRenderer key={schema.name} inputSchema={schema} />
+							))}
 
 						{enable_multi_level_approvals && <OrgUnitApprovers />}
 

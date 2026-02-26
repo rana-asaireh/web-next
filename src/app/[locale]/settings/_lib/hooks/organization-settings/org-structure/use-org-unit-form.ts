@@ -20,6 +20,7 @@ import {
 	mapOrgUnitInitialValuesToFormData,
 	mapOrgUnitFormDataToPayload
 } from '@settings/_lib/utils/org-structure/org-structure';
+import {handleFormErrors} from '@bloovo/web-core/error';
 
 export const useOrgUnitForm = ({
 	initialValues,
@@ -100,7 +101,7 @@ export const useOrgUnitForm = ({
 		orgId,
 		schemas,
 		websiteSettings: settings,
-		handleSubmit: form.handleSubmit(handleFormSubmit),
+		handleSubmit: form.handleSubmit(handleFormSubmit, handleFormErrors),
 		t
 	};
 };
