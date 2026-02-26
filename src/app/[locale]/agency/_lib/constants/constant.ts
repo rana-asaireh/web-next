@@ -1,22 +1,22 @@
 export const TABS_DETAILS = [
 	{
-		label: 'Shared Jobs',
+		label: 'shared_jobs_details',
 		value: '/shared-jobs'
 	},
 	{
-		label: 'Pending Shared Applicants',
+		label: 'pending_shared_applicants',
 		value: '/shared-applications/applications/pending'
 	},
 	{
-		label: 'Completed Shared Applicants',
+		label: 'completed_shared_applicants',
 		value: '/shared-applications/applications/completed'
 	},
 	{
-		label: 'Employees',
+		label: 'employees',
 		value: '/employees'
 	},
 	{
-		label: 'Shared Documents',
+		label: 'shared_documents',
 		value: '/shared-documents'
 	}
 ];

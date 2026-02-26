@@ -35,6 +35,13 @@
 		"create_new_agency": "Create New Agency",
 		"phone_number":"Phone number",
 		"email_id":"Email ID",
-		"select":"Select"
+		"select":"Select",
+		"details": "Details",
+		"shared_jobs_details": "Shared Jobs",
+		"pending_shared_applicants": "Pending Shared Applicants",
+		"completed_shared_applicants": "Completed Shared Applicants",
+		"employees": "Employees",
+		"shared_documents": "Shared Documents"
+
 	}
 }

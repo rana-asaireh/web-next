@@ -12,7 +12,7 @@ import {useRouter} from 'next/navigation';
 export const AgencyDetails = ({agencyId, queryString}: {agencyId: string; queryString: string}): React.ReactNode => {
 	const router = useRouter();
 
-	const {agency, handleChangeTab} = useAgencyDetails({agencyId, router});
+	const {agency, handleChangeTab, agencyTabs} = useAgencyDetails({agencyId, router});
 	if (!agency) return null;
 
 	return (
@@ -24,7 +24,7 @@ export const AgencyDetails = ({agencyId, queryString}: {agencyId: string; queryS
 				<AgencyItemDetails agency={agency} queryString={queryString} />
 			</Grid.Col>
 			<Grid.Col span={{base: 12, md: 9}}>
-				<AgencyDetailsTabs handleChangeTab={handleChangeTab} />
+				<AgencyDetailsTabs handleChangeTab={handleChangeTab} agencyTabs={agencyTabs} />
 			</Grid.Col>
 		</Grid>
 	);
