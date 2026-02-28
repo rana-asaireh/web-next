@@ -124,6 +124,7 @@
 		"courses": "الدورات",
 		"my_courses": "دوراتي",
 		"all_courses": "جميع الدورات",
+		"screen_visibility": "رؤية الشاشة",
 		"referral_relationship": "نوع العلاقة مع المرشح",
 		"candidate_search": "البحث عن المرشحين",
 		"algorithmus": "الخوارزمي",
@@ -262,7 +263,8 @@
 		"edit_landing_page": "تحرير الصفحة الرئيسية",
 		"sms_settings": "إعدادات الرسائل",
 		"login_providers": "مزودات تسجيل الدخول",
-		"customization": "المخصص"
+		"customization": "المخصص",
+		"email_log": "سجل البريد الإلكتروني"
 	},
 	"others": {
 		"offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",

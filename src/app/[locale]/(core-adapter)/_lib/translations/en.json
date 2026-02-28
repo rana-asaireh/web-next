@@ -121,6 +121,7 @@
 		"courses": "Courses",
 		"my_courses": "My Courses",
 		"all_courses": "All Courses",
+		"screen_visibility": "Screen Visibility",
 		"candidate_search": "Candidate Search",
 		"password_and_security": "Password & Security",
 		"settings": "Settings",
@@ -252,7 +253,8 @@
 		"edit_landing_page": "Edit Landing Page",
 		"sms_settings": "SMS Settings",
 		"login_providers": "Login Providers",
-		"customization": "Customization"
+		"customization": "Customization",
+		"email_log": "Email Log"
 	},
 	"others": {
 		"offline_error": "You're offline. Please check your internet connection.",

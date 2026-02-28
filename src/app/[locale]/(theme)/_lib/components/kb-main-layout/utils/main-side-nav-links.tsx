@@ -15,7 +15,9 @@ import {
 	IconSettings2,
 	IconTool,
 	IconUser,
-	IconWorld
+	IconWorld,
+	IconLayoutRows,
+	IconMail
 } from '@tabler/icons-react';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -43,10 +45,11 @@ import {
 	JOB_VACANCY_REQUISITION_ROUTES,
 	OFFER_SETTINGS_ROUTES,
 	USERS_SETTINGS_ROUTES,
-	ORG_STRUCTURE_SETTINGS_ROUTES
+	ORG_STRUCTURE_SETTINGS_ROUTES,
+	QUESTION_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {
-	SYSTEM_USER_ROUTES,
+	SYSTEM_ADMIN_ROUTES,
 	FORM_BUILDER_ROUTES,
 	SYSTEM_USER_CUSTOMIZATION_ROUTES
 } from '@system-admin/_lib/constants/routes.constants';
@@ -82,59 +85,66 @@ export const getMainSideNavLinks = ({
 	return [
 		...mainSideNavLinkAdminUser({t, websiteSettings, user: user!}),
 		...mainSideNavLinkJobSeekerUser({t, websiteSettings, user: user!}),
-		...mainSideNavLinksSystemUser({t}),
+		...mainSideNavLinksSystemUser({t, user}),
 		...mainSideNavLinkAgencyUser({t, user})
 	];
 };
 
-export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavItem[] => {
+export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; user: IUserFullData}): INavItem[] => {
 	return [
 		{
 			label: t('website_settings'),
 			icon: IconTool,
-			route: SYSTEM_USER_ROUTES.WEBSITE_SETTINGS,
+			route: SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('technical_support'),
 			icon: IconHexagonMinus2,
-			route: SYSTEM_USER_ROUTES.TECHNICAL_SUPPORT,
+			route: SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewTechnicalSupportTab(),
+			routesToActivate: []
+		},
+		{
+			label: t('screen_visibility'),
+			icon: IconLayoutRows,
+			route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY,
+			...SYSTEM_ADMIN_PERMISSIONS.canViewScreenVisibilityTab({user}),
 			routesToActivate: []
 		},
 		{
 			label: t('currency_exchange'),
 			icon: IconArrowsExchange,
-			route: SYSTEM_USER_ROUTES.CURRENCY_RATE,
+			route: SYSTEM_ADMIN_ROUTES.CURRENCY_RATE,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewCurrencyRateTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('edit_landing_page'),
 			icon: IconFilePencil,
-			route: SYSTEM_USER_ROUTES.EDIT_LANDING_PAGE,
+			route: SYSTEM_ADMIN_ROUTES.EDIT_LANDING_PAGE,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewEditLandingPageTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('sms_settings'),
 			icon: IconMessageCircle,
-			route: SYSTEM_USER_ROUTES.SMS_SETTINGS,
+			route: SYSTEM_ADMIN_ROUTES.SMS_SETTINGS,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewSmsSettingsTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('login_providers'),
 			icon: IconLogin2,
-			route: SYSTEM_USER_ROUTES.LOGIN_PROVIDERS,
+			route: SYSTEM_ADMIN_ROUTES.LOGIN_PROVIDERS,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewLoginProvidersTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('form_builder'),
 			icon: IconCashEdit,
-			route: SYSTEM_USER_ROUTES.FORM_BUILDER,
+			route: SYSTEM_ADMIN_ROUTES.FORM_BUILDER,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewFormBuilderTab(),
 			routesToActivate: [
 				FORM_BUILDER_ROUTES.FIELDS_BUILDER,
@@ -145,8 +155,15 @@ export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavIt
 		{
 			label: t('languages'),
 			icon: IconWorld,
-			route: SYSTEM_USER_ROUTES.LANGUAGES,
+			route: SYSTEM_ADMIN_ROUTES.LANGUAGES,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewLanguagesTab(),
+			routesToActivate: []
+		},
+		{
+			label: t('email_log'),
+			icon: IconMail,
+			route: SYSTEM_ADMIN_ROUTES.EMAIL_LOG,
+			...SYSTEM_ADMIN_PERMISSIONS.canViewEmailLogTab(),
 			routesToActivate: []
 		},
 		{
@@ -243,7 +260,7 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('dashboard'),
 			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user),
-			...DASHBOARD_PERMISSIONS.canViewDashboardPage(user),
+			isVisible: DASHBOARD_PERMISSIONS.canViewDashboardPage(user, websiteSettings).isVisible,
 			routesToActivate: [
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,
@@ -254,9 +271,10 @@ export const mainSideNavLinkAdminUser = ({
 			label: t('jobs'),
 			icon: IconBriefcase,
 			route: JOBS_ROUTES.JOBS(user),
-			...JOBS_PERMISSIONS.canViewJobsPage({
-				user
-			}),
+			isVisible: JOBS_PERMISSIONS.canViewJobsPage({
+				user,
+				websiteSettings
+			}).isVisible,
 			routesToActivate: [
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
@@ -285,23 +303,26 @@ export const mainSideNavLinkAdminUser = ({
 			icon: IconFolder,
 			route: FOLDER_ROUTES.FOLDER_LIST,
 			routesToActivate: [],
-			...FOLDERS_PERMISSIONS.canViewFolderPage()
+			isVisible: FOLDERS_PERMISSIONS.canViewFolderPage({websiteSettings, user}).isVisible
 		},
 		{
 			label: t('agencies'),
 			icon: IconBuilding,
 			route: AGENCY_ROUTES.AGENCY_LIST,
 			routesToActivate: [AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
-			...AGENCY_PERMISSIONS.canViewAgencyPage({
+			isVisible: AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
-			})
+			}).isVisible
 		},
 		{
 			label: t('candidate_search'),
 			icon: IconUser,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
-			...CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage(),
+			isVisible: CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage({
+				websiteSettings,
+				user
+			}).isVisible,
 			routesToActivate: []
 		},
 		{
@@ -368,10 +389,15 @@ export const mainSideNavLinkAdminUser = ({
 				USERS_SETTINGS_ROUTES.USERS_LIST,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
-				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST,
+				QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER,
+				QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
-			requiredPermissions: []
+			isVisible: ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
+				websiteSettings,
+				user
+			}).isVisible
 		}
 	];
 };
