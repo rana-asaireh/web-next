@@ -10,24 +10,23 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import CourseFormBasicSection from './course-form-basic-section';
 import CourseFormLanguagesSection from './course-form-language-section';
 import CourseFormAccessSettingsSection from './course-form-access-settings-section';
-import CourseFormApplicationStagesSection from './course-form-application-stages-section';
-import CourseFormDescriptionAndRequirementsSection from './course-form-description-and-requirements-section';
+import CourseFormDetailsSection from './course-form-details-section';
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import KbCardFormWrapperWithTitle from '@core-adapter/_lib/components/kb-card-form-wrapper-with-title/kb-card-form-wrapper-with-title';
+import ApplicationStages from '@jobs/_lib/components/application-stages/application-stages';
 
-const CourseForm = ({courseData, courseCodeSuggestion, defaultLanguage, languageTabs}: ICourseFormProps): ReactNode => {
+const CourseForm = ({courseData, courseIdSuggestion, defaultLanguage, languageTabs}: ICourseFormProps): ReactNode => {
 	const [activeTab, setActiveTab] = useState<string>(defaultLanguage);
 	const isDefaultLanguageTab = activeTab === defaultLanguage;
 	const t = useTranslations('courses');
 	const isUpdateMode = !!courseData?._id;
-	const {form, onSubmit} = useCoursesForm({
+	const {form, isSubmitting, onSubmit} = useCoursesForm({
 		courseData,
 		defaultLanguage,
-		courseCodeSuggestion
+		courseIdSuggestion
 	});
-	const isFormSubmitting = form.formState.isSubmitting;
 
 	return (
 		<FormProvider {...form}>
@@ -48,15 +47,15 @@ const CourseForm = ({courseData, courseCodeSuggestion, defaultLanguage, language
 					</KbCardFormWrapperWithTitle>
 					{isDefaultLanguageTab && <CourseFormLanguagesSection />}
 					{isDefaultLanguageTab && <CourseFormAccessSettingsSection />}
-					{isDefaultLanguageTab && <CourseFormApplicationStagesSection />}
-					<CourseFormDescriptionAndRequirementsSection activeTab={activeTab} />
+					{isDefaultLanguageTab && <ApplicationStages />}
+					<CourseFormDetailsSection activeTab={activeTab} isDefaultLanguage={isDefaultLanguageTab} />
 					<Flex justify="end">
 						<KbFormButtonWrapper>
 							<KbButton
 								schema={{
 									type: 'submit',
-									loading: isFormSubmitting,
-									disabled: isFormSubmitting,
+									loading: isSubmitting,
+									disabled: isSubmitting,
 									label: isUpdateMode ? t('update') : t('publish')
 								}}
 							/>

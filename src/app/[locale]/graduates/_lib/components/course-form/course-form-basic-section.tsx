@@ -3,6 +3,7 @@
 import React from 'react';
 import {Box, SimpleGrid} from '@mantine/core';
 import {useTranslations, useLocale} from 'next-intl';
+import {useWatch} from 'react-hook-form';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getCourseBasicDetailsSchema} from '@graduates/_lib/utils/courses.schema';
 
@@ -15,7 +16,15 @@ const CourseFormBasicSection = ({
 }): React.ReactElement => {
 	const t = useTranslations('courses');
 	const locale = useLocale();
-	const basicDetailsSchema = getCourseBasicDetailsSchema({t, locale, isDefaultLanguage, activeTab});
+	const locationTypeValue = useWatch({name: 'location_type'});
+
+	const basicDetailsSchema = getCourseBasicDetailsSchema({
+		t,
+		locale,
+		isDefaultLanguage,
+		activeTab,
+		isOnsite: locationTypeValue === 'onsite'
+	});
 
 	return (
 		<Box>

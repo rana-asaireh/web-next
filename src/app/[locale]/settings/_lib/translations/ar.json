@@ -802,7 +802,12 @@
 		"jobOffer_show_selected_documents": "عرض المستندات المختارة في العرض الوظيفي",
 		"jobOffer_show_hiring_process_documents_under_offer": "عرض مستندات التوظيف أسفل العرض الوظيفي",
 		"jobPost_list_applicants_weighted_forms_scores": "عرض درجات جميع المتقدمين",
-		"admins_import_users":"استيراد المستخدمين"
+		"admins_import_users":"استيراد المستخدمين",
+		"courses": "الدورات",
+		"courses_list": "الدورات - عرض",
+		"courses_create": "الدورات - إنشاء",
+		"courses_update": "الدورات - تعديل",
+		"courses_delete": "الدورات - حذف"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",

@@ -2,11 +2,9 @@ import {fontSizeControlItems, INPUT_TYPE, VALIDATION_RULES} from '@bloovo/web-co
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {Text} from '@mantine/core';
-import {STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
 import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import dayjs from 'dayjs';
 import {FunctionComponent} from 'react';
@@ -16,12 +14,14 @@ export const getCourseBasicDetailsSchema = ({
 	locale,
 	isDefaultLanguage = false,
 	activeTab,
+	isOnsite,
 	baseDate
 }: {
 	t: ITranslateFunction;
 	isDefaultLanguage?: boolean;
 	locale: string;
 	activeTab: string;
+	isOnsite?: boolean;
 	baseDate?: Date;
 }): InputSchema[] => {
 	const date = baseDate ?? new Date();
@@ -32,7 +32,7 @@ export const getCourseBasicDetailsSchema = ({
 		return [
 			{
 				inputType: INPUT_TYPE.TEXT,
-				name: `translations.${activeTab}.course_title`,
+				name: `translations.${activeTab}.title`,
 				label: t('course_title'),
 				placeholder: t('enter')
 			}
@@ -42,7 +42,7 @@ export const getCourseBasicDetailsSchema = ({
 	return [
 		{
 			inputType: INPUT_TYPE.TEXT,
-			name: `translations.${activeTab}.course_title`,
+			name: `translations.${activeTab}.title`,
 			label: t('course_title'),
 			placeholder: t('enter'),
 			validations: [{rule: VALIDATION_RULES.REQUIRED}]
@@ -56,49 +56,83 @@ export const getCourseBasicDetailsSchema = ({
 		},
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
-			name: 'country',
-			label: t('country'),
-			placeholder: t('select'),
-			validations: [{rule: 'required'}],
 			SWRConfig,
-			dropdownConfig: {
-				api: buildLookupUrl({
-					lookupType: 'job_post',
-					lookupValue: 'countries',
-					queryString: '',
-					listOrder: 'job_post:asc'
-				})
-			},
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return getLookupOptions({
-					data,
-					lookupType: 'job_post',
-					locale
-				});
-			}
+			searchable: false,
+			clearable: false,
+			name: 'location_type',
+			label: t('location'),
+			options: () => [
+				{id: 'online', value: 'online', label: t('online')},
+				{id: 'onsite', value: 'onsite', label: t('onsite')}
+			],
+			validations: [{rule: VALIDATION_RULES.REQUIRED}]
 		},
-		{
-			inputType: INPUT_TYPE.DROPDOWN,
-			name: 'city',
-			label: t('city'),
-			placeholder: t('select'),
-			SWRConfig,
-			dropdownConfig: {
-				api: buildLookupUrl({
-					lookupType: 'job_post',
-					lookupValue: 'cities',
-					queryString: '',
-					listOrder: 'job_post:asc'
-				})
-			},
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return getLookupOptions({
-					data,
-					lookupType: 'job_post',
-					locale
-				});
-			}
-		},
+		...(isOnsite
+			? [
+					{
+						inputType: INPUT_TYPE.DROPDOWN,
+						name: 'country',
+						label: t('country'),
+						placeholder: t('select'),
+						validations: [
+							{
+								rule: 'conditionalValidation',
+								dependsOn: ['location_type'],
+								conditionalValidation({formData}) {
+									return {isRequired: formData?.location_type === 'onsite'};
+								}
+							}
+						],
+						SWRConfig,
+						dropdownConfig: {
+							api: buildLookupUrl({
+								lookupType: 'job_post',
+								lookupValue: 'countries',
+								queryString: '',
+								listOrder: 'job_post:asc'
+							})
+						},
+						options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
+							return getLookupOptions({
+								data,
+								lookupType: 'job_post',
+								locale
+							});
+						}
+					} as InputSchema,
+					{
+						inputType: INPUT_TYPE.DROPDOWN,
+						name: 'city',
+						label: t('city'),
+						placeholder: t('select'),
+						validations: [
+							{
+								rule: 'conditionalValidation',
+								dependsOn: ['location_type'],
+								conditionalValidation({formData}) {
+									return {isRequired: formData?.location_type === 'onsite'};
+								}
+							}
+						],
+						SWRConfig,
+						dropdownConfig: {
+							api: buildLookupUrl({
+								lookupType: 'job_post',
+								lookupValue: 'cities',
+								queryString: '',
+								listOrder: 'job_post:asc'
+							})
+						},
+						options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
+							return getLookupOptions({
+								data,
+								lookupType: 'job_post',
+								locale
+							});
+						}
+					} as InputSchema
+				]
+			: []),
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
 			name: 'sector',
@@ -154,7 +188,7 @@ export const getCourseBasicDetailsSchema = ({
 			inputType: INPUT_TYPE.DATE_PICKER,
 			minDate: todayDate,
 			validations: [
-				{rule: 'required'},
+				{rule: VALIDATION_RULES.REQUIRED},
 				{
 					rule: 'dateEarlierThan',
 					message: t('field_must_be_less_than', {
@@ -183,6 +217,18 @@ export const getCourseBasicDetailsSchema = ({
 					isWithValue: true
 				}
 			]
+		},
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'training_partner',
+			label: t('training_partner'),
+			placeholder: t('enter')
+		},
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'program_duration',
+			label: t('program_duration'),
+			placeholder: t('enter')
 		}
 	];
 };
@@ -242,7 +288,7 @@ export const getCourseAccessSettingsSchema = ({t}: {t: ITranslateFunction}): Inp
 	return [
 		{
 			inputType: INPUT_TYPE.RADIO,
-			name: 'visible_to_candidates',
+			name: 'visible_to_jobseeker',
 			direction: 'row',
 			label: <Text fw="500">{t('visible_to_candidates')}</Text>,
 			options: [
@@ -252,7 +298,7 @@ export const getCourseAccessSettingsSchema = ({t}: {t: ITranslateFunction}): Inp
 		},
 		{
 			inputType: INPUT_TYPE.RADIO,
-			name: 'internal_courses',
+			name: 'internal_hiring',
 			direction: 'row',
 			label: <Text fw="500">{t('internal_courses')}</Text>,
 			options: [
@@ -264,98 +310,46 @@ export const getCourseAccessSettingsSchema = ({t}: {t: ITranslateFunction}): Inp
 	];
 };
 
-export const getCourseApplicationStagesSchema = ({
+export const getCourseDetailsSchema = ({
 	t,
-	locale
-}: {
-	t: ITranslateFunction;
-	locale: string;
-}): InputSchema[] => {
-	return [
-		{
-			inputType: INPUT_TYPE.DROPDOWN,
-			name: 'stage_template',
-			label: t('stage_template'),
-			placeholder: t('select'),
-			SWRConfig,
-			validations: [{rule: VALIDATION_RULES.REQUIRED}],
-			dropdownConfig: {
-				api: STAGE_TEMPLATES_API_LINKS.GET_STAGE_TEMPLATES
-			},
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return (data as {name: string; _id: string}[]).map((template) => ({
-					id: template._id,
-					value: template._id,
-					label: getFieldTranslation({field: template, locale})
-				}));
-			}
-		},
-		{
-			inputType: INPUT_TYPE.DROPDOWN,
-			name: 'application_stages',
-			label: t('select_stage_to_use'),
-			placeholder: t('select'),
-			SWRConfig,
-			validations: [{rule: VALIDATION_RULES.REQUIRED}],
-			multiselect: true,
-			dropdownConfig: {
-				api: STAGE_TEMPLATES_API_LINKS.GET_STAGE_TEMPLATE_APPLICATION_STAGES({templateId: '', limit: 4000}),
-				affectingFieldKey: 'stage_template',
-				affectingFieldQueryParamKey: 'template'
-			},
-			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-				return (data as {name: string; _id: string}[]).map((template) => ({
-					id: template._id,
-					value: template._id,
-					label: getFieldTranslation({field: template, locale})
-				}));
-			}
-		}
-	];
-};
-
-export const getCourseDescriptionSchema = ({activeTab}: {activeTab: string}): InputSchema => {
-	return {
-		name: `translations.${activeTab}.course_description`,
-		inputType: INPUT_TYPE.TEXT_EDITOR,
-		component: KbEditor as FunctionComponent<{schema: InputSchema}>,
-		excludedToolbarItems: [fontSizeControlItems]
-	};
-};
-
-export const getCourseRequirementsSchema = ({activeTab}: {activeTab: string}): InputSchema => {
-	return {
-		name: `translations.${activeTab}.course_requirements`,
-		inputType: INPUT_TYPE.TEXT_EDITOR,
-		component: KbEditor as FunctionComponent<{schema: InputSchema}>,
-		excludedToolbarItems: [fontSizeControlItems]
-	};
-};
-
-export const getCourseDescriptionAndRequirementsSchema = ({
-	t,
-	activeTab
+	activeTab,
+	isDefaultLanguage = false
 }: {
 	t: ITranslateFunction;
 	activeTab: string;
+	isDefaultLanguage?: boolean;
 }): {title: string; schema: InputSchema}[] => {
+	const requiredValidation = isDefaultLanguage ? [{rule: VALIDATION_RULES.REQUIRED}] : undefined;
+
 	return [
 		{
 			title: t('course_description'),
 			schema: {
-				name: `translations.${activeTab}.course_description`,
+				name: `translations.${activeTab}.description`,
 				inputType: INPUT_TYPE.TEXT_EDITOR,
 				component: KbEditor as FunctionComponent<{schema: InputSchema}>,
-				excludedToolbarItems: [fontSizeControlItems]
+				excludedToolbarItems: [fontSizeControlItems],
+				validations: requiredValidation
 			}
 		},
 		{
-			title: t('course_requirements'),
+			title: t('key_features'),
 			schema: {
-				name: `translations.${activeTab}.course_requirements`,
+				name: `translations.${activeTab}.key_features`,
 				inputType: INPUT_TYPE.TEXT_EDITOR,
 				component: KbEditor as FunctionComponent<{schema: InputSchema}>,
-				excludedToolbarItems: [fontSizeControlItems]
+				excludedToolbarItems: [fontSizeControlItems],
+				validations: requiredValidation
+			}
+		},
+		{
+			title: t('main_objectives'),
+			schema: {
+				name: `translations.${activeTab}.main_objectives`,
+				inputType: INPUT_TYPE.TEXT_EDITOR,
+				component: KbEditor as FunctionComponent<{schema: InputSchema}>,
+				excludedToolbarItems: [fontSizeControlItems],
+				validations: requiredValidation
 			}
 		}
 	];

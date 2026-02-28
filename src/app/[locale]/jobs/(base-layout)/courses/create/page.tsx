@@ -10,7 +10,7 @@ import React, {ReactNode} from 'react';
 
 const CoursesCreatePage = (): ReactNode => {
 	const t = useTranslations('courses');
-	const {courseCodeSuggestion, defaultLanguage, languageTabs, isLoading} = useCoursesFormData();
+	const {courseIdSuggestion, defaultLanguage, languageTabs, isLoading} = useCoursesFormData();
 
 	return isLoading ? (
 		<CourseFormLoading />
@@ -18,7 +18,7 @@ const CoursesCreatePage = (): ReactNode => {
 		<>
 			<KbBackWithTitle title={t('add_new_course')} withBack withLocale route={COURSES_ROUTES.LIST} />
 			<CourseForm
-				courseCodeSuggestion={courseCodeSuggestion}
+				courseIdSuggestion={courseIdSuggestion}
 				defaultLanguage={defaultLanguage}
 				languageTabs={languageTabs}
 			/>
