@@ -61,7 +61,7 @@ import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-ad
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {GRADUATE_SEARCH_PERMISSIONS} from '@graduates/_lib/permissions/graduate-search.permissions';
+import {GRADUATE_SEARCH_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
 import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 
 export const getMainSideNavLinks = ({
@@ -333,13 +333,13 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('graduated_candidates'),
 			route: getRouteWithLocale({
-				route: GRADUATES_ROUTES.list
+				route: GRADUATES_ROUTES.LIST
 			}),
 			icon: IconListDetails,
 			isVisible: GRADUATE_SEARCH_PERMISSIONS.canViewGraduateSearchPage({
 				user
 			}).isVisible,
-			routesToActivate: [GRADUATES_ROUTES.list]
+			routesToActivate: [GRADUATES_ROUTES.LIST]
 		},
 		{
 			label: t('multi-employer'),

@@ -8,7 +8,7 @@ import React from 'react';
 import {useDisclosure} from '@mantine/hooks';
 
 const UnlinkCandidateWithCompany = (): React.ReactNode => {
-	const t = useTranslations('graduate_search');
+	const t = useTranslations('graduates_search');
 	const [isOpenedUnlinkCandidateModal, {open: handleModalCloseOpen, close: handleModalClose}] = useDisclosure(false);
 	const {handleSubmit} = useCandidateCompanyActions({handleModalClose});
 

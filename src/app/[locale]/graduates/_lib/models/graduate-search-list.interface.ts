@@ -1,8 +1,7 @@
 import {Errors} from '@bloovo/web-core/models';
-import {IElasticResponse, ITranslatedEntity} from '@bloovo/web-core/ui';
-import {ISkill} from '@jobs/_lib/models/job-doc';
+import {IElasticResponse} from '@bloovo/web-core/ui';
 import {CandidateCompanyActionType} from '@graduates/_lib/models/candidate-company-action.type';
-import {IBaseCandidateInfo} from '@users/_lib/models/user.interface';
+import {ICandidateItem} from '@users/_lib/models/user.interface';
 
 export interface ILinkCandidateWithCompany {
 	note?: string;
@@ -28,11 +27,4 @@ export interface IGraduateCandidates extends IElasticResponse {
 	docs: IGraduateCandidate[];
 }
 
-export interface IGraduateCandidate extends IBaseCandidateInfo {
-	_id: string;
-	created_at: string;
-	nationality?: ITranslatedEntity;
-	profile_picture?: string;
-	highest_education: ITranslatedEntity;
-	skills: ISkill[];
-}
+export type IGraduateCandidate = ICandidateItem;

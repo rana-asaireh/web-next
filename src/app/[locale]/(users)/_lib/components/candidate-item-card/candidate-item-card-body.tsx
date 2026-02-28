@@ -6,12 +6,12 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {useLocale} from 'next-intl';
 import CandidateSkills from '@users/_lib/components/candidate-item-card/candidate-skills/candidate-skills';
 import CandidateGradientCard from '@users/_lib/components/candidate-item-card/candidate-gradient-card/candidate-gradient-card';
-import {IGraduateCandidate} from '@graduates/_lib/models/graduate-search-list.interface';
 import UserPicture from '@users/_lib/components/user-info/user-picture';
 import UserInfo from '@users/_lib/components/user-info/user-info';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ICandidateItem} from '@users/_lib/models/user.interface';
 
-const CandidateItemCardBody = ({candidate, t}: {candidate?: IGraduateCandidate; t: ITranslateFunction}): ReactNode => {
+const CandidateItemCardBody = ({candidate, t}: {candidate?: ICandidateItem; t: ITranslateFunction}): ReactNode => {
 	const locale = useLocale();
 	const theme = useMantineTheme();
 	const {skills, profile_picture: profilePicture, highest_education: highestEducation, nationality} = candidate || {};

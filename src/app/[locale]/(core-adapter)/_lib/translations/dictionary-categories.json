@@ -870,24 +870,13 @@
         }
       },
 		{
-			"key": "graduate_search",
+			"key": "graduates_search",
 			"translations": {
 				"AR": {
 					"name": "البحث عن الخريجين"
 				},
 				"EN": {
 					"name": "Graduate search"
-				}
-			}
-		},
-		{
-			"key": "candidate_item",
-			"translations": {
-				"AR": {
-					"name": "عنصر المرشح"
-				},
-				"EN": {
-					"name": "Candidate Item"
 				}
 			}
 		},

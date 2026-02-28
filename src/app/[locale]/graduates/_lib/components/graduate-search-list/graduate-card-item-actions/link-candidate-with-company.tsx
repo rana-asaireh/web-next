@@ -13,7 +13,7 @@ import React from 'react';
 import {useDisclosure} from '@mantine/hooks';
 
 const LinkCandidateWithCompany = (): React.ReactNode => {
-	const t = useTranslations('graduate_search');
+	const t = useTranslations('graduates_search');
 	const [isOpenedLinkCandidateModal, {open: handleModalOpen, close: handleModalClose}] = useDisclosure(false);
 	const {handleSubmit} = useCandidateCompanyActions({handleModalClose});
 	const graduateSearchCardActionsSchema = getGraduateSearchCardActionsSchema({t});

@@ -16,7 +16,7 @@ export const useCandidateCompanyActions = ({
 }: {
 	handleModalClose?: (opened: boolean) => void;
 }): IUseCandidateCompanyAction => {
-	const t = useTranslations('graduate_search');
+	const t = useTranslations('graduates_search');
 	const {setErrors, resetErrors} = useError();
 	const router = useRouter();
 	const CANDIDATE_COMPANY_ACTIONS_MAP: Record<CandidateCompanyActionType, {endpoint: string; message: string}> = {

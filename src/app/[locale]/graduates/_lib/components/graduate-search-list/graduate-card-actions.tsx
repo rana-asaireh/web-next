@@ -5,11 +5,11 @@ import {Flex, Text} from '@mantine/core';
 import {KbListPrimaryCardActionButtons} from '@bloovo/web-core/ui';
 import {IconLink} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import {getGraduateCardItemActionSchema} from '@graduates/_lib/utils/action-graduate-card-item';
+import {getGraduateCardItemActionSchema} from '@graduates/_lib/utils/graduate-card-item-actions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 const GraduateCardActions = (): React.ReactNode => {
-	const t = useTranslations('graduate_search');
+	const t = useTranslations('graduates_search');
 	const actionsCardSchema = getGraduateCardItemActionSchema();
 	const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 

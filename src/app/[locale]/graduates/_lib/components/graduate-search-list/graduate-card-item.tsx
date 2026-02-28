@@ -13,7 +13,7 @@ const GraduateCardItem = ({candidate}: {candidate?: IGraduateCandidate}): ReactN
 	const {userFullData} = useCurrentUserContext();
 	const canAdminPerformAction = isAdmin({userType: userFullData?.type!});
 
-	const t = useTranslations('graduate_search');
+	const t = useTranslations('graduates_search');
 
 	return (
 		<KbListPrimaryCard headerChildren={canAdminPerformAction && <GraduateCardActions />}>

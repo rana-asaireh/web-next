@@ -1,5 +1,5 @@
 {
-	"graduate_search": {
+	"graduates_search": {
 		"unlink_candidate_with_company": "إلغاء ربط المرشح بالشركة",
 		"link_to": "ربط مع: {name}",
 		"link_candidate_with_company": "ربط المرشح بالشركة",

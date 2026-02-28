@@ -26,12 +26,12 @@ const UserInfo = ({candidate, t}: {candidate?: IBaseCandidateInfo; t: ITranslate
 	const city = getFieldTranslation({
 		field: currentCityOfResidence,
 		locale,
-		translationKey: 'job_post'
+		translationKey: 'job_seeker'
 	});
 	const country = getFieldTranslation({
 		field: currentCountryOfResidence,
 		locale,
-		translationKey: 'job_post'
+		translationKey: 'job_seeker'
 	});
 	const location = getUserFullAddress({t, city, country});
 

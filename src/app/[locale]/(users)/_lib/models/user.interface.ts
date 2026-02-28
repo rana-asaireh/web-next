@@ -30,6 +30,15 @@ export interface UploadedBy {
 	from: string;
 	source: string;
 }
+export interface ICandidateItem extends IBaseCandidateInfo {
+	_id: string;
+	created_at: string;
+	nationality?: ITranslatedEntity;
+	profile_picture?: string;
+	highest_education: ITranslatedEntity;
+	skills: ISkill[];
+}
+
 export interface IJobseeker {
 	_id: string;
 	currentCityOfResidence: IEntity;

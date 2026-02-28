@@ -24,7 +24,7 @@ const CandidateSkills = ({skills, t}: {skills?: ISkill[]; t: ITranslateFunction}
 						const label = getFieldTranslation({
 							field: skill as ITranslatedEntity,
 							locale,
-							translationKey: 'job_post'
+							translationKey: 'job_seeker'
 						});
 
 						return <KbProgress key={label} level={level as Level} label={label} />;

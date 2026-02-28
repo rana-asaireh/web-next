@@ -60,12 +60,11 @@ export const PROTECTED_MODULE_ROUTES = [
 	'/jobseeker',
 	'/jobs',
 	'/graduates',
-	'/system-admin',
-	'/graduate-search'
+	'/system-admin'
 ];
 
 export const DEFAULT_ROUTES = {
 	ADMIN: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD,
 	JOBSEEKER: SETTINGS_ROUTES.SECURITY,
-	COMPANY: GRADUATES_ROUTES.list
+	COMPANY: GRADUATES_ROUTES.LIST
 };
