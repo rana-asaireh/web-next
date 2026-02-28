@@ -50,7 +50,7 @@ export const getAdminJobsSideMenuLinks = ({
 			label: t('courses'),
 			route: COURSES_ROUTES.LIST,
 			routesToActivate: [COURSES_ROUTES.LIST],
-			...COURSES_PERMISSIONS.canViewCoursesListPage()
+			...COURSES_PERMISSIONS.canViewCoursesListPage({user, websiteSettings})
 		},
 		{
 			label: t('interviews'),

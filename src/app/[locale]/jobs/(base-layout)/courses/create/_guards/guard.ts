@@ -1,9 +1,16 @@
 import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/courses.permissions';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
-export const isAllowedToAccessCoursesCreatePage = ({user}: {user: IUserFullData}): boolean => {
-	const {requiredPermissions = []} = COURSES_PERMISSIONS.canCreateCoursePage();
+export const isAllowedToAccessCoursesCreatePage = ({
+	user,
+	websiteSettings
+}: {
+	user?: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
+}): boolean => {
+	if (!user || !websiteSettings) return false;
+	const {isVisible = false} = COURSES_PERMISSIONS.canCreateCoursePage({user, websiteSettings});
 
-	return hasPermissions({requiredPermissions, userPermissions: user.permissions});
+	return isVisible;
 };
