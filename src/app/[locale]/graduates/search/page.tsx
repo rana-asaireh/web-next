@@ -1,14 +1,14 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import GraduateCardItem from '@graduates/_lib/components/graduate-search-list/graduate-card-item';
-import GraduateSearchListLoading from '@graduates/_lib/components/graduate-search-list/graduate-search-list-loading';
 import useGraduateSearchList from '@graduates/_lib/hooks/use-graduate-search-list';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import GraduateSearchListLoading from '@graduates/_lib/components/graduate-search-list/graduate-search-list-loading';
 import {GRADUATE_SEARCH_API_LINKS} from '@graduates/_lib/constants/apis';
 import {Stack} from '@mantine/core';
+import GraduateCardItem from '@graduates/_lib/components/graduate-search-list/graduate-card-item';
 
-const GraduateSearchList = (): ReactNode => {
+const GraduateSearchPage = (): ReactNode => {
 	const {graduateSearchListData, errorGraduateSearchList, isGraduateSearchListLoading} = useGraduateSearchList();
 	const {page, totalPages, totalDocs, docs: graduateSearchListDocs = []} = graduateSearchListData || {};
 
@@ -33,4 +33,4 @@ const GraduateSearchList = (): ReactNode => {
 	);
 };
 
-export default GraduateSearchList;
+export default GraduateSearchPage;
