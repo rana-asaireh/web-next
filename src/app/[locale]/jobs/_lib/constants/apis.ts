@@ -40,3 +40,24 @@ export const HIRING_PROCESS_API_LINKS = {
 	GET_DOCUMENTS: '',
 	DOWNLOAD_ALL_DOCUMENTS: ''
 };
+
+export const APPLICATION_STAGES_API_LINKS = {
+	GET_STAGE_TEMPLATES: '/stage-templates',
+	GET_STAGE_TEMPLATE_APPLICATION_STAGES: ({
+		templateId,
+		limit = 10,
+		sort = 'order:asc'
+	}: {
+		templateId: string;
+		limit?: number;
+		sort?: string;
+	}): string => {
+		const params = new URLSearchParams({
+			template: templateId,
+			limit: String(limit),
+			sort
+		});
+
+		return `/application-stages?${params.toString()}`;
+	}
+};
