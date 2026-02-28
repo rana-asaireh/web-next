@@ -3,11 +3,11 @@ import {useEffect, useRef} from 'react';
 import {useTranslations, useLocale} from 'next-intl';
 import {InputSchema, ValuesTypes} from '@bloovo/web-core/ui';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
 import {getDefaultApplicationStagesSchema} from '@jobs/_lib/utils/application-stages/application-stages.schema';
+import {APPLICATION_STAGES_API_LINKS} from '@jobs/_lib/constants/apis';
 import {
 	buildStagesDropdownOptions,
-	ensureFixedStagesIncluded,
+	getOnlyFixedStagesIds,
 	sortStageIdsByOriginalOrder,
 	hasStageSelectionChanged
 } from '@jobs/_lib/utils/application-stages/application-stages';
@@ -34,7 +34,7 @@ export const useApplicationStages = ({schema}: IApplicationStagesProps = {}): IU
 	const stagesCloneFieldName = stageCloneSchema.name;
 	const stageTemplateValue = useWatch({name: stageTemplateFieldName});
 	const {data, isLoading} = useKbFetch<{docs: IApplicationStage[]}>({
-		url: STAGE_TEMPLATES_API_LINKS.GET_STAGE_TEMPLATE_APPLICATION_STAGES({
+		url: APPLICATION_STAGES_API_LINKS.GET_STAGE_TEMPLATE_APPLICATION_STAGES({
 			templateId: stageTemplateValue,
 			limit: 4000
 		}),
@@ -66,7 +66,7 @@ export const useApplicationStages = ({schema}: IApplicationStagesProps = {}): IU
 		// we need to ensure that fixed stages are always included and the order of stages remains consistent with the template,
 		// even if the user deselects and reselects stages in a different order.
 		const selectedIds = inputValue as string[];
-		const fixedStagesIds = ensureFixedStagesIncluded({selectedIds, stages: stagesData});
+		const fixedStagesIds = getOnlyFixedStagesIds({selectedIds, stages: stagesData});
 		const sortedStagesIdsBasedOnOrder = sortStageIdsByOriginalOrder({
 			requiredIds: fixedStagesIds,
 			stages: stagesData

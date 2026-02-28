@@ -4,7 +4,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
+import {APPLICATION_STAGES_API_LINKS} from '@jobs/_lib/constants/apis';
 
 export const getDefaultApplicationStagesSchema = ({
 	t,
@@ -25,7 +25,7 @@ export const getDefaultApplicationStagesSchema = ({
 			SWRConfig,
 			validations: [{rule: VALIDATION_RULES.REQUIRED}],
 			dropdownConfig: {
-				api: STAGE_TEMPLATES_API_LINKS.GET_STAGE_TEMPLATES,
+				api: APPLICATION_STAGES_API_LINKS.GET_STAGE_TEMPLATES,
 				searchTermKey: 'query'
 			},
 			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {

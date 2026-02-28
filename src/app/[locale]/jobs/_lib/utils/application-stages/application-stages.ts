@@ -13,10 +13,10 @@ export const buildStagesDropdownOptions = ({
 	stages: IApplicationStage[];
 	locale: string;
 }): IKbOption[] => {
-	return stages.map(({_id, fixed, ...rest}) => ({
+	return stages.map(({_id, fixed, ...restStageData}) => ({
 		id: _id,
 		value: _id,
-		label: getFieldTranslation({field: {_id, fixed, ...rest}, locale}),
+		label: getFieldTranslation({field: restStageData, locale}),
 		disabled: fixed
 	}));
 };
@@ -26,7 +26,7 @@ export const buildStagesDropdownOptions = ({
  * even if the user's action accidentally excluded them.
  * Returns a Set of all IDs that should be selected.
  */
-export const ensureFixedStagesIncluded = ({
+export const getOnlyFixedStagesIds = ({
 	selectedIds,
 	stages
 }: {
