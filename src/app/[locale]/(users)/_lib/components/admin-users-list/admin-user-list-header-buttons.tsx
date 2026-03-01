@@ -41,7 +41,7 @@ const AdminUsersListHeaderButtons = (): React.ReactNode => {
 				wrap={{base: 'nowrap', md: 'wrap', xl: 'nowrap'}}
 			>
 				<KbProtected {...SETTINGS_USERS_PERMISSIONS.canImportAdminUsers()}>
-					<Box bg="white" w={{base: '100%', md: '49%', xl: 'auto'}}>
+					<Box w={{base: '100%', md: '49%', xl: 'auto'}}>
 						<KbButton schema={getImportAdminUsersButtonSchema({t})} onClick={openImportModal} />
 					</Box>
 				</KbProtected>
