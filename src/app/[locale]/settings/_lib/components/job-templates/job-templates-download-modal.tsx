@@ -4,9 +4,11 @@ import {FormProvider} from 'react-hook-form';
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useLocale, useTranslations} from 'next-intl';
-import {IDownloadJobTemplatesForm} from '@users/_lib/models/job-templates.interface';
+import {IDownloadJobTemplatesForm, IJobTemplatesDownloadModalProps} from '@users/_lib/models/job-templates.interface';
 import {Box, Text} from '@mantine/core';
 import {getJobTemplatesDownloadSchema} from '@settings/_lib/utils/job-templates/job-templates.schema';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 export const JobTemplatesDownloadModal = ({
 	closeDownloadModal,
@@ -14,13 +16,7 @@ export const JobTemplatesDownloadModal = ({
 	onSubmit,
 	isSubmitting,
 	error
-}: {
-	closeDownloadModal: () => void;
-	isDownloadModalOpened: boolean;
-	onSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
-	isSubmitting: boolean;
-	error: Error | null;
-}): ReactElement => {
+}: IJobTemplatesDownloadModalProps): ReactElement => {
 	const locale = useLocale();
 	const t = useTranslations('job_templates');
 	const inputSchema = getJobTemplatesDownloadSchema({t, locale});
@@ -37,20 +33,20 @@ export const JobTemplatesDownloadModal = ({
 				type: 'submit',
 				disabled: isSubmitting
 			}}
-			onSubmitClick={methods.handleSubmit(onSubmit)}
+			onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isSubmitting}
 			onCloseModal={closeDownloadModal}
 			opened={isDownloadModalOpened}
 		>
 			<FormProvider {...methods}>
-				<form onSubmit={methods.handleSubmit(onSubmit)}>
+				<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 					{inputSchema?.map((schema) => <KbInputsRenderer inputSchema={schema} key={schema.name} />)}
 				</form>
 			</FormProvider>
 			{error?.message && (
 				<Box mt="lg">
 					<KbBlockquoteMessage>
-						<Text c="danger.5">{error?.message}</Text>
+						<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>
 					</KbBlockquoteMessage>
 				</Box>
 			)}

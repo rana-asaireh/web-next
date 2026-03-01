@@ -33,46 +33,35 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 	return (
 		<>
 			<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>
-				<Flex
-					gap="sm"
-					justify={{base: 'flex-start', md: 'flex-end'}}
-					mb="sm"
-					direction={{base: 'column', md: 'row'}}
-					w="100%"
+				<Box
+					w={{
+						base: '100%',
+						sm: '100%',
+						md: 166
+					}}
+					miw={166}
 				>
-					<Box
-						w={{
-							base: '100%',
-							sm: '100%',
-							md: 166
-						}}
-						miw={166}
-					>
-						<DropdownStatusSearch
-							revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}
-							name="status"
+					<DropdownStatusSearch revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST} name="status" />
+				</Box>
+				<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canDownloadJobTemplates()}>
+					<KbButton schema={getJobTemplatesDownload({t, showButtonLabels})} onClick={openDownloadModal} />
+				</KbProtected>
+				<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canUploadJobTemplates()}>
+					<KbButton schema={getJobTemplatesImport({t, showButtonLabels})} onClick={openImportModal} />
+				</KbProtected>
+				<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canCreateJobTemplates()}>
+					<Box miw={136}>
+						<KbButton
+							schema={{
+								fullWidth: showButtonLabels,
+								label: t('create_new'),
+								leftSection: <IconPlus size={20} stroke={2} />,
+								size: 'lg'
+							}}
+							onClick={handleCreateDoc}
 						/>
 					</Box>
-					<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canDownloadJobTemplates()}>
-						<KbButton schema={getJobTemplatesDownload({t, showButtonLabels})} onClick={openDownloadModal} />
-					</KbProtected>
-					<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canUploadJobTemplates()}>
-						<KbButton schema={getJobTemplatesImport({t, showButtonLabels})} onClick={openImportModal} />
-					</KbProtected>
-					<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canCreateJobTemplates()}>
-						<Box miw={136}>
-							<KbButton
-								schema={{
-									fullWidth: showButtonLabels,
-									label: t('create_new'),
-									leftSection: <IconPlus size={20} stroke={2} />,
-									size: 'lg'
-								}}
-								onClick={handleCreateDoc}
-							/>
-						</Box>
-					</KbProtected>
-				</Flex>
+				</KbProtected>
 			</Flex>
 			<JobTemplatesDownloadModal
 				isDownloadModalOpened={isDownloadModalOpened}

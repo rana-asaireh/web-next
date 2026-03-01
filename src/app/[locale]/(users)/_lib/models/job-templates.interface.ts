@@ -1,7 +1,8 @@
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 import {Errors} from '@bloovo/web-core/models';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 export interface IJobTemplatesInterfaceList extends IElasticResponse {
 	docs: IJobTemplates[];
@@ -36,10 +37,6 @@ export interface IJobTemplatesActionsProps {
 export interface IJobTemplatesActionsReturns {
 	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => Promise<void>;
 	isSubmittingJobTemplates: boolean;
-}
-export interface IOrgItems {
-	name: string;
-	_id: string;
 }
 export interface IDownloadJobTemplatesForm {
 	orgStructureId: string;
@@ -86,4 +83,22 @@ export interface IBulkJobTemplateObject {
 	job_code?: string;
 	job_title?: string;
 	translations?: Record<string, {job_description?: string; job_requirements?: string; job_title?: string}>;
+}
+export interface IJobTemplatesDownloadModalProps {
+	closeDownloadModal: () => void;
+	isDownloadModalOpened: boolean;
+	onSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
+	isSubmitting: boolean;
+	error: Error | null;
+}
+export interface IJobTemplatesImportReturns {
+	onFileUpload: (values: IJobTemplatesDownload) => Promise<void>;
+	validationErrorsMessage: string[];
+	isImporting: boolean;
+	setValidationErrorsMessage: React.Dispatch<React.SetStateAction<string[]>>;
+	isUploading: boolean;
+	handleOnFileUploadStart: ({key}: {key: string}) => void;
+	onFileUploadEnd: ({key}: {key: string}) => void;
+	methods: ReturnType<typeof useZodForm<IJobTemplatesDownload>>;
+	inputSchema: InputSchema[];
 }

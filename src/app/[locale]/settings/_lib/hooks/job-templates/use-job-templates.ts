@@ -21,9 +21,9 @@ export const useJobTemplates = (): IJobTemplatesReturns => {
 		url: `${JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}?${queryString}`
 	});
 	const jobTemplatesRequiredPermissions = {
-		add: USER_JOB_TEMPLATE_PERMISSIONS.canCreateJobTemplates().requiredPermissions || [],
-		deleteRestore: USER_JOB_TEMPLATE_PERMISSIONS.canDeleteJobTemplates().requiredPermissions || [],
-		edit: USER_JOB_TEMPLATE_PERMISSIONS.canUpdateJobTemplates().requiredPermissions || []
+		add: USER_JOB_TEMPLATE_PERMISSIONS.canCreateJobTemplates().requiredPermissions ?? [],
+		deleteRestore: USER_JOB_TEMPLATE_PERMISSIONS.canDeleteJobTemplates().requiredPermissions ?? [],
+		edit: USER_JOB_TEMPLATE_PERMISSIONS.canUpdateJobTemplates().requiredPermissions ?? []
 	};
 	const onClickEditButton = ({jobTemplateId}: {jobTemplateId: string}) => {
 		router.push(JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE.replace('[jobTemplateId]', jobTemplateId));

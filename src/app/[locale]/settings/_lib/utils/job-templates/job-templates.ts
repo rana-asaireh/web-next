@@ -87,37 +87,22 @@ const parseRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObjec
 
 	return {
 		title,
-		sector: sector || undefined,
-		languages: languages
-			? languages
-					.split(',')
-					.map((item) => item.trim())
-					.filter((item) => item)
-			: [],
-		skills: skills
-			? skills
-					.split(',')
-					.map((item) => item.trim())
-					.filter((item) => item)
-			: [],
-		salary_scale_units: salaryScaleUnits
-			? salaryScaleUnits
-					.split(',')
-					.map((item) => item.trim())
-					.filter((item) => item)
-			: [],
-		functional_area: functionalArea || '',
-		minimum_education: minimumEducation || '',
-		years_of_experience_from: yearsOfExperienceFrom || undefined,
-		years_of_experience_to: yearsOfExperienceTo || undefined,
-		org_structure: orgStructure || undefined,
+		sector: sector ?? undefined,
+		languages: trimOptions({value: languages}),
+		skills: trimOptions({value: skills}),
+		salary_scale_units: trimOptions({value: salaryScaleUnits}),
+		functional_area: functionalArea ?? '',
+		minimum_education: minimumEducation ?? '',
+		years_of_experience_from: yearsOfExperienceFrom ?? undefined,
+		years_of_experience_to: yearsOfExperienceTo ?? undefined,
+		org_structure: orgStructure ?? undefined,
 		org_structure_units: orgStructureUnits.length ? orgStructureUnits : undefined,
 		approvers: approversOrgStructureUnits.length ? approversOrgStructureUnits : [],
 		hiring_managers: hiringManagersOrgStructureUnits.length ? hiringManagersOrgStructureUnits : [],
-		job_requirements: jobRequirements || undefined,
-		job_description: jobDescription || undefined,
-		job_code: jobCode || undefined,
-		job_title: jobTitle || undefined,
+		job_requirements: jobRequirements ?? undefined,
+		job_description: jobDescription ?? undefined,
+		job_code: jobCode ?? undefined,
+		job_title: jobTitle ?? undefined,
 		translations: generateTranslationsFromImports({headers, values}),
 		business_partners: businessPartnersOrgStructureUnits.length ? businessPartnersOrgStructureUnits : undefined
 	};
@@ -125,7 +110,6 @@ const parseRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObjec
 
 /**
  * Gets unit admin structure from unit and admins string
- * Ported from Angular's jobPostImportService.getUnitsAdmin
  */
 const getUnitsAdmin = (unit: string, admins: string): IExcelOrgStructureAdminsUnit => {
 	return {
@@ -139,8 +123,8 @@ const getUnitsAdmin = (unit: string, admins: string): IExcelOrgStructureAdminsUn
 
 /**
  * Fills org structure units data from Excel columns
- * Ported from Angular's jobPostImportService.fillUnitsData
- *
+
+
  * Data structure:
  * - index i: OrgStructureUnit
  * - index i+1: Approvers for i OrgStructureUnit
@@ -273,3 +257,11 @@ export const parseValidationErrors = (
 
 	return errorsMap;
 };
+
+export const trimOptions = ({value}: {value: string}): string[] =>
+	value
+		? value
+				.split(',')
+				.map((item) => item.trim())
+				.filter((item) => item)
+		: [];

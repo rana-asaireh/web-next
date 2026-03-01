@@ -41,7 +41,6 @@ export const JobTemplatesImportModal = ({
 			modalSchema={{
 				closeIcon: true,
 				title: t('import_job_template'),
-				type: 'submit',
 				submitLabel: tCore('import'),
 				disabled: isImporting || isUploading
 			}}

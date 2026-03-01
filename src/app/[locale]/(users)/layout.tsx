@@ -10,7 +10,6 @@ import KbProtectedMainLayout from '@theme/_lib/components/kb-main-layout/kb-prot
 const MainLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const t = useTranslations('side_navigation');
 	const {userFullData: user} = useCurrentUserContext();
-
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const settingsSideMenuLinks = getSettingsSideMenuLinks({
 		t,

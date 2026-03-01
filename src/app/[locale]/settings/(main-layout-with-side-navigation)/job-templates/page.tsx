@@ -58,10 +58,6 @@ const JobTemplates = (): React.ReactElement => {
 								actionType: actionType as ActionsType
 							})
 						}
-						actionsModalSchema={{
-							type: 'danger',
-							closeIcon: true
-						}}
 						onClickEditButton={() => onClickEditButton({jobTemplateId: jobTemplate._id})}
 						icon={<IconBriefcaseFilled stroke={1.5} size={20} />}
 						requiredPermissions={jobTemplatesRequiredPermissions}

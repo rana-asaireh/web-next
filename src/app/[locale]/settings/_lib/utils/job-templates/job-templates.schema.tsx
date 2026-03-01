@@ -1,8 +1,7 @@
-import {IKbButton, InputSchema} from '@bloovo/web-core/ui';
+import {IKbButton, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IOrgItems} from '@users/_lib/models/job-templates.interface';
 import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 import {IconArrowBarDown, IconArrowBarToUp} from '@tabler/icons-react';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
@@ -20,7 +19,7 @@ export const getJobTemplatesDownloadSchema = ({t, locale}: {t: ITranslateFunctio
 			searchable: false,
 			clearable: true,
 			options: ({data}) => {
-				const organisations = data as IOrgItems[];
+				const organisations = data as IKbListCardItem[];
 
 				return organisations.map((org) => ({
 					label: getFieldTranslation({
