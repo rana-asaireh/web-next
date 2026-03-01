@@ -14,6 +14,7 @@ import {
 	IApplicationStagesProps,
 	IUseApplicationStagesFormSelectorReturn
 } from '@jobs/_lib/models/application-stages.interface';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 export const useApplicationStagesFormSelector = ({
 	schema
@@ -21,11 +22,14 @@ export const useApplicationStagesFormSelector = ({
 	const t = useTranslations('jobs');
 	const locale = useLocale();
 	const {setValue} = useFormContext();
+	const {settings: {stage_templates_enabled: isStageTemplateEnabled = false} = {}} = useWebsiteSettings();
+
 	const activeSchema: InputSchema[] = schema
 		? schema
 		: getDefaultApplicationStagesSchema({
 				t,
 				locale,
+				isStageTemplateEnabled,
 				stagesOptions: () => buildStagesDropdownOptions({stages: stagesData, locale})
 			});
 
@@ -38,7 +42,7 @@ export const useApplicationStagesFormSelector = ({
 			templateId: stageTemplateValue,
 			limit: 4000
 		}),
-		shouldHitApi: !!stageTemplateValue
+		shouldHitApi: isStageTemplateEnabled && !!stageTemplateValue
 	});
 	const stagesData = data?.docs || [];
 	const isTemplateChangedByUserRef = useRef(false);
@@ -72,5 +76,11 @@ export const useApplicationStagesFormSelector = ({
 		}
 	};
 
-	return {stageTemplatesSchema, stageCloneSchema, onTemplateChange, onStagesCloneChange};
+	return {
+		stageTemplatesSchema: isStageTemplateEnabled ? stageTemplatesSchema : null,
+		stageCloneSchema,
+		isStageTemplateEnabled,
+		onTemplateChange,
+		onStagesCloneChange
+	};
 };

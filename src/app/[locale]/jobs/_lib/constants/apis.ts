@@ -43,6 +43,7 @@ export const HIRING_PROCESS_API_LINKS = {
 
 export const APPLICATION_STAGES_API_LINKS = {
 	GET_STAGE_TEMPLATES: '/stage-templates',
+	GET_APPLICATION_STAGES_FOR_JOB_POST: '/application-stages/for-job-post',
 	GET_STAGE_TEMPLATE_APPLICATION_STAGES: ({
 		templateId,
 		limit = 10,

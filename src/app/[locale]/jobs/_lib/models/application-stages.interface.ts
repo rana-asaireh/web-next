@@ -148,8 +148,9 @@ export interface IApplicationStagesProps {
 }
 
 export interface IUseApplicationStagesFormSelectorReturn {
-	stageTemplatesSchema: InputSchema;
+	stageTemplatesSchema: InputSchema | null;
 	stageCloneSchema: InputSchema;
+	isStageTemplateEnabled: boolean;
 	onTemplateChange: (params: {inputValue?: ValuesTypes}) => void;
 	onStagesCloneChange: (params: {inputValue?: ValuesTypes}) => void;
 }

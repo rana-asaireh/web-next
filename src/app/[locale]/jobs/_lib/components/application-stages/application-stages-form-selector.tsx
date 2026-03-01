@@ -18,7 +18,9 @@ const ApplicationStagesFormSelector = ({schema}: IApplicationStagesProps): React
 	return (
 		<KbCardFormWrapperWithTitle title={t('application_stages')}>
 			<Stack p="md">
-				<KbInputsRenderer inputSchema={stageTemplatesSchema} onInputChange={onTemplateChange} />
+				{stageTemplatesSchema && (
+					<KbInputsRenderer inputSchema={stageTemplatesSchema} onInputChange={onTemplateChange} />
+				)}
 				<KbInputsRenderer inputSchema={stageCloneSchema} onInputChange={onStagesCloneChange} />
 			</Stack>
 		</KbCardFormWrapperWithTitle>
