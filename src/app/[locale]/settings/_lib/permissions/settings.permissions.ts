@@ -4,11 +4,21 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {isEmployerSystem, isSuperAdmin} from '@users/_lib/utils/user-type';
+import {isAdmin, isEmployerSystem, isSuperAdmin} from '@users/_lib/utils/user-type';
+import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
+import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
 
 export const ADMIN_SETTINGS_PERMISSIONS = {
-	canViewAdminSettingsPage: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.ADMIN]
+	canViewAdminSettingsPage: ({
+		websiteSettings,
+		user
+	}: {
+		websiteSettings?: IWebsiteSettings;
+		user?: IUserFullData;
+	}): IKbProtectedItem => ({
+		isVisible:
+			isScreenVisible({screenVisibility: websiteSettings?.screen_visibility, key: SCREEN_KEYS.SETTINGS}) &&
+			isAdmin({userType: user?.type!})
 	}),
 	canViewAccessRequestSettingsPage: ({
 		user,
