@@ -79,7 +79,9 @@ export const useLayoutGuard = ({
 			value: `${pathname}${window.location.search}`,
 			withStringify: false
 		});
-		router.replace(getRouteWithLocale({route: userFullData?._id ? ROUTES.NOT_FOUND : ROUTES.LOGIN}));
+		const isAuthenticated = !!userFullData?.accessToken;
+
+		router.replace(getRouteWithLocale({route: isAuthenticated ? ROUTES.NOT_FOUND : ROUTES.LOGIN}));
 	};
 
 	if (pathnameWithoutLocale === '' || pathnameWithoutLocale === '/') {
