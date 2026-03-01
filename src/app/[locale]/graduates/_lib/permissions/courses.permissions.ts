@@ -25,7 +25,7 @@ export const COURSES_PERMISSIONS = {
 				})
 		};
 	},
-	canCreateCoursePage: ({
+	canViewCreateCoursePage: ({
 		user,
 		websiteSettings
 	}: {
@@ -43,7 +43,7 @@ export const COURSES_PERMISSIONS = {
 				})
 		};
 	},
-	canUpdateCoursePage: ({
+	canViewUpdateCoursePage: ({
 		user,
 		websiteSettings
 	}: {
@@ -61,22 +61,12 @@ export const COURSES_PERMISSIONS = {
 				})
 		};
 	},
-	canDeleteCoursePage: ({
-		user,
-		websiteSettings
-	}: {
-		user: IUserFullData;
-		websiteSettings: IWebsiteSettings;
-	}): IKbProtectedItem => {
-		const {screen_visibility} = websiteSettings || {};
-
+	canDeleteCourse: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		return {
-			isVisible:
-				isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.COURSES_SCREEN}) &&
-				hasPermissions({
-					requiredPermissions: [USER_PERMISSIONS.COURSES_DELETE],
-					userPermissions: user.permissions
-				})
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.COURSES_DELETE],
+				userPermissions: user.permissions
+			})
 		};
 	}
 };

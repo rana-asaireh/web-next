@@ -10,7 +10,7 @@ export const isAllowedToAccessCoursesCreatePage = ({
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
 	if (!user || !websiteSettings) return false;
-	const {isVisible = false} = COURSES_PERMISSIONS.canCreateCoursePage({user, websiteSettings});
+	const {isVisible = false} = COURSES_PERMISSIONS.canViewCreateCoursePage({user, websiteSettings});
 
 	return isVisible;
 };
