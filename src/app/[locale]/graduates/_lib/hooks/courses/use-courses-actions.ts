@@ -3,13 +3,18 @@ import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {useError} from '@bloovo/web-core/hooks';
+import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {COURSES_APIS} from '@graduates/_lib/constants/apis';
-import {ICoursesActionsProps, ICoursesActionsReturns} from '@graduates/_lib/models/courses.interface';
+import {ICoursesActionsReturns} from '@graduates/_lib/models/courses.interface';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
+import {COURSES_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {useRouter} from 'next/navigation';
 
-export const useCoursesActions = ({closeModal}: ICoursesActionsProps): ICoursesActionsReturns => {
+export const useCoursesActions = (): ICoursesActionsReturns => {
 	const t = useTranslations('courses');
+	const router = useRouter();
+	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const {setErrors} = useError();
 
 	const coursesActions = () => {
@@ -54,10 +59,12 @@ export const useCoursesActions = ({closeModal}: ICoursesActionsProps): ICoursesA
 			showSuccessToast({
 				message: successMessageMap[actionType](formValue.title)
 			});
+
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [`${COURSES_APIS.LIST}`]
+				keysToRevalidate: [COURSES_APIS.LIST()],
+				revalidate: ['update', 'create'].includes(actionType)
 			});
-			closeModal?.();
+			redirectToPreviousRoute({defaultRoute: getRouteWithLocale({route: COURSES_ROUTES.LIST})});
 		} catch (error) {
 			setErrors(error as Errors);
 		}

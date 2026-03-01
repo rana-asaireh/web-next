@@ -9,7 +9,8 @@ import {isAllowedToAccessCoursesList} from '@jobs/(main-layout-with-side-navigat
 export const JOBS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 	guards: {
 		[COURSES_ROUTES.CREATE]: (user, websiteSettings) => isAllowedToAccessCoursesCreatePage({user, websiteSettings}),
-		[COURSES_ROUTES.UPDATE]: (user, websiteSettings) => isAllowedToAccessCoursesUpdatePage({user, websiteSettings}),
+		[COURSES_ROUTES.UPDATE()]: (user, websiteSettings) =>
+			isAllowedToAccessCoursesUpdatePage({user, websiteSettings}),
 		[COURSES_ROUTES.LIST]: (user, websiteSettings) => isAllowedToAccessCoursesList({user, websiteSettings})
 	},
 	screenKey: SCREEN_KEYS.JOB

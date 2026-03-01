@@ -6,15 +6,15 @@ import {ReactNode} from 'react';
 import CourseItem from '@graduates/_lib/components/course/course-item';
 import CourseListHeader from '@graduates/_lib/components/course/course-list-header';
 import CourseListLoading from '@graduates/_lib/components/course/course-list-loading';
-import useCourseList from '@graduates/_lib/hooks/course/use-course-list';
+import useCoursesList from '@graduates/_lib/hooks/courses/use-courses-list';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {coursesListPrimaryFilterSchema} from '@graduates/_lib/utils/courses-list-primary-filter-schema';
-import {COURSE_APIS} from '@graduates/_lib/constants/apis';
+import {COURSES_APIS} from '@graduates/_lib/constants/apis';
 
 const CoursesListPage = (): ReactNode => {
 	const t = useTranslations('courses');
-	const {data, courses, totalDocs, isLoading, handleAdd, handleEdit, handleClickDeleteOrRestore} = useCourseList();
+	const {data, courses, totalDocs, isLoading, handleAdd, handleEdit, handleClickDeleteOrRestore} = useCoursesList();
 
 	return (
 		<KbPrimaryListLayout
@@ -26,10 +26,10 @@ const CoursesListPage = (): ReactNode => {
 			headerSecondaryChildren={<CourseListHeader onClickAdd={handleAdd} />}
 			contentLoading={<CourseListLoading />}
 			searchResetConfig={{
-				keysToRevalidate: [COURSE_APIS.LIST()]
+				keysToRevalidate: [COURSES_APIS.LIST()]
 			}}
 			filterSchemaProps={{
-				apiLink: COURSE_APIS.LIST(),
+				apiLink: COURSES_APIS.LIST(),
 				filterSchema: coursesListPrimaryFilterSchema({t})
 			}}
 		>

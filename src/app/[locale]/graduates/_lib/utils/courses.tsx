@@ -1,6 +1,6 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {ICourse} from '@graduates/_lib/models/course.interface';
+import {ICourseListItem} from '@graduates/_lib/models/courses.interface';
 import {IconClock, IconMapPin, IconStack, IconWorld} from '@tabler/icons-react';
 import {ReactNode} from 'react';
 
@@ -9,7 +9,7 @@ export const getCourseInfoFields = ({
 	locale,
 	t
 }: {
-	course: ICourse;
+	course: ICourseListItem;
 	locale: string;
 	t: ITranslateFunction;
 }): {label: string; value: string; icon: ReactNode}[] => {
@@ -27,7 +27,7 @@ export const getCourseInfoFields = ({
 		},
 		{
 			label: t('sector'),
-			value: getFieldTranslation({field: sector, translationKey: 'job_post', locale}) ?? t('not_found'),
+			value: sector ? getFieldTranslation({field: sector, translationKey: 'job_post', locale}) : t('not_found'),
 			icon: <IconStack color="var(--mantine-color-primary-filled)" size={20} stroke={2} />
 		},
 		{

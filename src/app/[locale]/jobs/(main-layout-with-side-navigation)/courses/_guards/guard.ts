@@ -1,4 +1,4 @@
-import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/course.permissions';
+import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/courses.permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 

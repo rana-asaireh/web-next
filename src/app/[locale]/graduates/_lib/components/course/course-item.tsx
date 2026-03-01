@@ -2,12 +2,12 @@
 
 import {ReactNode} from 'react';
 import {Card, Divider, Flex, SimpleGrid, Stack, Text, Title} from '@mantine/core';
-import {ICourseItemProps} from '@graduates/_lib/models/course.interface';
+import {ICourseItemProps} from '@graduates/_lib/models/courses.interface';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useLocale, useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import KbPillInfoItem from '@core-adapter/_lib/components/kb-pill-info-item/kb-pill-info-item';
-import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/course.permissions';
+import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/courses.permissions';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {getCourseInfoFields} from '@graduates/_lib/utils/courses';
 
@@ -43,7 +43,7 @@ const CourseItem = ({course, onEdit, onClickDeleteOrRestore}: ICourseItemProps):
 						requiredPermissions={{
 							add: [],
 							deleteRestore: COURSES_PERMISSIONS.canDeleteCourse().requiredPermissions ?? [],
-							edit: COURSES_PERMISSIONS.canUpdateCourse().requiredPermissions ?? []
+							edit: COURSES_PERMISSIONS.canViewUpdateCoursePage().requiredPermissions ?? []
 						}}
 						onClickEditButton={async () => onEdit(course)}
 						onClickDeleteButton={async ({actionType}: {actionType: string}) =>

@@ -5,7 +5,7 @@ import {ICourseFormProps} from '@graduates/_lib/models/courses.interface';
 import {FormProvider} from 'react-hook-form';
 import {Box, Flex, Stack} from '@mantine/core';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
-import {useCoursesForm} from '@graduates/_lib/hooks/course-form/use-courses-form';
+import {useCoursesForm} from '@graduates/_lib/hooks/courses/use-courses-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import CourseFormBasicSection from './course-form-basic-section';
 import CourseFormLanguagesSection from './course-form-language-section';

@@ -1,10 +1,9 @@
 import {useSearchParams, useRouter} from 'next/navigation';
-import {ICourse, IUseCourseListReturn} from '@graduates/_lib/models/course.interface';
-import {ICourseListResponse} from '@graduates/_lib/models/course.interface';
+import {ICourseListItem, ICourseListResponse, IUseCourseListReturn} from '@graduates/_lib/models/courses.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {COURSE_APIS} from '@graduates/_lib/constants/apis';
-import {COURSES_ROUTES} from '@graduates/_lib/constants/routes.constants';
-import {useCourseListActions} from './use-course-list-actions';
+import {COURSES_APIS} from '@graduates/_lib/constants/apis';
+import {COURSES_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {useCoursesActions} from './use-courses-actions';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
@@ -13,24 +12,30 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
  *
  * @returns {IUseCourseListReturn} The state and methods for the courses list page.
  */
-const useCourseList = (): IUseCourseListReturn => {
+const useCoursesList = (): IUseCourseListReturn => {
 	const router = useRouter();
 	const searchParams = useSearchParams();
 	const queryString = searchParams.toString();
 	const {data, isLoading} = useKbFetch<ICourseListResponse>({
-		url: COURSE_APIS.LIST({queryString})
+		url: `${COURSES_APIS.LIST({queryString})}`
 	});
-	const {onSubmit: submitAction} = useCourseListActions({queryString});
+	const {onSubmit: submitAction} = useCoursesActions();
 
 	const handleAdd = () => {
 		router.push(getRouteWithLocale({route: COURSES_ROUTES.CREATE}));
 	};
 
-	const handleEdit = (course: ICourse) => {
+	const handleEdit = (course: ICourseListItem) => {
 		router.push(getRouteWithLocale({route: COURSES_ROUTES.UPDATE(course._id)}));
 	};
 
-	const handleClickDeleteOrRestore = async ({actionType, course}: {actionType: ActionType; course: ICourse}) => {
+	const handleClickDeleteOrRestore = async ({
+		actionType,
+		course
+	}: {
+		actionType: ActionType;
+		course: ICourseListItem;
+	}) => {
 		await submitAction({
 			formValue: course,
 			actionType: actionType as 'delete' | 'restore'
@@ -56,4 +61,4 @@ const useCourseList = (): IUseCourseListReturn => {
 	};
 };
 
-export default useCourseList;
+export default useCoursesList;

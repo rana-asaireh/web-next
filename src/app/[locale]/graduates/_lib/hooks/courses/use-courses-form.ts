@@ -1,10 +1,6 @@
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ICoursesFormValues, IUseCoursesFormReturn} from '@graduates/_lib/models/courses.interface';
-import {useCoursesActions} from '@graduates/_lib/hooks/course-form/use-courses-actions';
-import {useRouteHistory} from '@bloovo/web-core/hooks';
-import {useRouter} from 'next/navigation';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {COURSES_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {useCoursesActions} from '@graduates/_lib/hooks/courses/use-courses-actions';
 import {useTranslations, useLocale} from 'next-intl';
 import {
 	getCourseAccessSettingsSchema,
@@ -25,10 +21,7 @@ export const useCoursesForm = ({
 }): IUseCoursesFormReturn => {
 	const t = useTranslations('courses');
 	const locale = useLocale();
-	const {onSubmit: onFormSubmit} = useCoursesActions({});
-	const router = useRouter();
-	const {redirectToPreviousRoute} = useRouteHistory({router});
-
+	const {onSubmit: onFormSubmit} = useCoursesActions();
 	const inputSchemas = [
 		...getCourseBasicDetailsSchema({
 			t,
@@ -67,7 +60,6 @@ export const useCoursesForm = ({
 			...(courseData ? {_id: courseData._id} : {})
 		};
 		await onFormSubmit({formValue: payload, actionType: courseData ? 'update' : 'create'});
-		redirectToPreviousRoute({defaultRoute: getRouteWithLocale({route: COURSES_ROUTES.LIST})});
 	};
 
 	return {
