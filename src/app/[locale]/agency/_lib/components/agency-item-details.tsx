@@ -1,4 +1,4 @@
-import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {Box, Divider, Flex, SimpleGrid, Stack, Text, useDirection} from '@mantine/core';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {AgencyActionType, IAgencyListItemProps} from '@agency/_lib/models/agency.interface';

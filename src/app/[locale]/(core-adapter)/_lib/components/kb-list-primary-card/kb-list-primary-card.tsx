@@ -1,6 +1,6 @@
 'use client';
 
-import {IKbListPrimaryCard, KbListPrimaryCard as KbListPrimaryCardCore} from '@bloovo/web-core/ui';
+import {KbListPrimaryCard as KbListPrimaryCardCore} from '@bloovo/web-core/ui';
 import React, {ReactNode} from 'react';
 
 /**
@@ -14,13 +14,7 @@ import React, {ReactNode} from 'react';
  * @returns {JSX.Element} - Returns a KbListPrimaryCard with the provided children.
  */
 
-export const KbListPrimaryCard = ({
-	children,
-	schema
-}: {
-	children: ReactNode;
-	schema?: IKbListPrimaryCard;
-}): React.ReactElement => {
+export const KbListPrimaryCard = ({children}: {children: ReactNode}): React.ReactElement => {
 	return (
 		<KbListPrimaryCardCore
 			schema={{
@@ -28,8 +22,7 @@ export const KbListPrimaryCard = ({
 				shadow: 'sm',
 				withBorder: false,
 				bdrs: 'lg',
-				h: '100%',
-				...schema
+				h: '100%'
 			}}
 		>
 			{children}

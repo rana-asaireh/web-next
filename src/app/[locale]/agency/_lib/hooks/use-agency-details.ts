@@ -23,7 +23,7 @@ export const useAgencyDetails = ({
 	});
 	const handleChangeTab = ({value}: {value: string}) => {
 		// when build the pages we need to make a switch case for each tab to push the right path
-		router.push(`${AGENCY_ROUTES.AGENCY_PASS_ROUTE(agencyId)}${value}`);
+		router.push(`${AGENCY_ROUTES.AGENCY_BASE_ROUTE(agencyId)}${value}`);
 	};
 	const agencyTabs = TABS_DETAILS.map((tab) => ({label: t(tab.label), value: tab.value}));
 
