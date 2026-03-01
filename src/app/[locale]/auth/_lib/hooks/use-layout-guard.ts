@@ -13,6 +13,7 @@ import {AUTH_ROUTES, PUBLIC_RESTRICTED_ROUTES, ROUTES} from '@auth/_lib/constant
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {setSessionStorage} from '@bloovo/web-core/utils';
 import {hasUserInStorage} from '@core-adapter/_lib/utils/client-storage-managment';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 
 /**
  * React hook to guard access to application routes based on user authentication and route protection rules.
@@ -80,7 +81,7 @@ export const useLayoutGuard = ({
 			withStringify: false
 		});
 		const isAuthenticated = !!userFullData?.accessToken;
-		router.replace(isAuthenticated ? getRouteWithLocale({route: ROUTES.NOT_FOUND}) : ROUTES.LOGIN);
+		router.replace(isAuthenticated ? getRouteWithLocale({route: ROUTES.NOT_FOUND}) : ANGULAR_ROUTES.AUTH);
 	};
 
 	if (pathnameWithoutLocale === '' || pathnameWithoutLocale === '/') {
