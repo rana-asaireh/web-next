@@ -43,7 +43,7 @@ const KbPrimaryListLayoutHeader = ({
 				</Flex>
 
 				{headerSecondaryChildren && (
-					<Box w={{base: '100%', md: 'auto'}}>
+					<Box w={{base: '100%', lg: 'auto'}}>
 						<Flex align="start" justify={{base: 'flex-start', md: 'flex-end'}} mb="sm" gap="sm" w="100%">
 							{headerSecondaryChildren}
 						</Flex>
