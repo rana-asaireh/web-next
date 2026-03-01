@@ -148,7 +148,7 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 		[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE]: (user, websiteSettings) =>
 			isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
 		[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user) => isAllowedToAccessOrganizationStructureSettings({user}),
-		[COMPANIES_ROUTES.COMPANY_LIST]: (user, websiteSettings) =>
+		[COMPANIES_ROUTES.COMPANIES_LIST]: (user, websiteSettings) =>
 			isAllowedToAccessCompaniesList({user, websiteSettings})
 	},
 	screenKey: SCREEN_KEYS.SETTINGS

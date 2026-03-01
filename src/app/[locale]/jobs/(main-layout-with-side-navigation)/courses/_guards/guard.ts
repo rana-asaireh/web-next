@@ -15,5 +15,5 @@ export const isAllowedToAccessCoursesList = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	return !!COURSES_PERMISSIONS.canViewCoursesList({user, websiteSettings}).isVisible;
+	return !!COURSES_PERMISSIONS.canViewCoursesListPage({user, websiteSettings}).isVisible;
 };

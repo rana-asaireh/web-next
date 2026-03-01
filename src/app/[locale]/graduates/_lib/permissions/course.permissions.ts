@@ -7,7 +7,7 @@ import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 export const COURSES_PERMISSIONS = {
-	canViewCoursesList: ({
+	canViewCoursesListPage: ({
 		user,
 		websiteSettings
 	}: {

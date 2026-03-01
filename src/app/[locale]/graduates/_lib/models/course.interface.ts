@@ -1,4 +1,4 @@
-import {IElasticResponse, IKbListCardItem, ITranslations, TranslationDetails} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {ICourseInternalHiring, ICourseLocationType} from './course.type';
@@ -25,18 +25,6 @@ export interface ICourseAuditUser {
 	full_name?: string;
 	type?: string;
 	at: string;
-}
-
-export interface ICourseTranslationFields extends TranslationDetails {
-	title?: string;
-	description?: string;
-	key_features?: string;
-	main_objectives?: string;
-}
-
-export interface ICourseTranslations extends ITranslations {
-	EN?: ICourseTranslationFields;
-	AR?: ICourseTranslationFields;
 }
 
 export interface ICourse extends IKbListCardItem {

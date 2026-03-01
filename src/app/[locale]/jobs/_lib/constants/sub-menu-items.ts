@@ -51,10 +51,10 @@ export const getAdminJobsSideMenuLinks = ({
 		{
 			label: t('courses'),
 			route: getRouteWithLocale({
-				route: COURSES_ROUTES.COURSE_LIST
+				route: COURSES_ROUTES.COURSES_LIST
 			}),
-			routesToActivate: [COURSES_ROUTES.COURSE_LIST],
-			...COURSES_PERMISSIONS.canViewCoursesList({user, websiteSettings})
+			routesToActivate: [COURSES_ROUTES.COURSES_LIST],
+			...COURSES_PERMISSIONS.canViewCoursesListPage({user, websiteSettings})
 		},
 		{
 			label: t('interviews'),

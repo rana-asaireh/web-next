@@ -9,7 +9,7 @@ import {isAllowedToAccessEmployerEditJob} from '@jobs/edit-job/[jobId]/_guards/g
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessAdminJobsList} from '../admin-list/_guards/guard';
 import {COURSES_ROUTES} from '@graduates/_lib/constants/routes.constants';
-import {isAllowedToAccessCoursesList} from '@jobs/(main-layout-with-side-navigation)/courses/_guards/guards';
+import {isAllowedToAccessCoursesList} from '@jobs/(main-layout-with-side-navigation)/courses/_guards/guard';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 import {appendScreenVisibilityCheckToGuards} from '@auth/_lib/utils/routes-management';
@@ -26,7 +26,7 @@ export const JOBS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 		[JOBS_ROUTES.ADD_JOB]: (user: IUserFullData) => isAllowedToAccessEmployerAddJob({user}),
 		'/jobs/edit-job/[jobId]': (user: IUserFullData) => isAllowedToAccessEmployerEditJob({user}),
 		[JOBS_ROUTES.ADMIN_JOBS]: (user: IUserFullData) => isAllowedToAccessAdminJobsList({user}),
-		[COURSES_ROUTES.COURSE_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		[COURSES_ROUTES.COURSES_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 			isAllowedToAccessCoursesList({user, websiteSettings})
 	},
 	screenKey: SCREEN_KEYS.JOB

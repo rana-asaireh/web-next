@@ -124,9 +124,9 @@ export const getSettingsSideMenuLinks = ({
 		{
 			label: t('companies'),
 			route: getRouteWithLocale({
-				route: COMPANIES_ROUTES.COMPANY_LIST
+				route: COMPANIES_ROUTES.COMPANIES_LIST
 			}),
-			routesToActivate: [COMPANIES_ROUTES.COMPANY_LIST],
+			routesToActivate: [COMPANIES_ROUTES.COMPANIES_LIST],
 			...COMPANIES_PERMISSIONS.canViewCompaniesList({user, websiteSettings})
 		},
 		{
