@@ -1,4 +1,4 @@
-import {IElasticResponse, ITranslations, InputSchema, ValuesTypes} from '@bloovo/web-core/ui';
+import {ITranslations, InputSchema, ValuesTypes} from '@bloovo/web-core/ui';
 
 export interface IApplicationStage {
 	_id: string;
@@ -125,14 +125,6 @@ export interface IStageTemplate {
 	created_at?: string;
 }
 
-export interface IStageTemplateList extends IElasticResponse {
-	docs: IStageTemplate[];
-}
-
-export interface IStagesList extends IElasticResponse {
-	docs: IApplicationStage[];
-}
-
 export interface IWeightedFormField {
 	weight: number;
 	auto_calculated?: boolean;
@@ -151,45 +143,11 @@ export interface ICriteriaField {
 	point: string;
 }
 
-export interface IStageDto {
-	name: string;
-	translations: ITranslations;
-	skippable: boolean;
-	inform_candidate_to_resign: boolean;
-	final_stage: boolean;
-	joining_date_required: boolean;
-	with_routing_doc: boolean;
-	candidate_signature_required: boolean;
-	initial_signature: boolean;
-	final_approver_signature_required: boolean;
-	action: string;
-	on_site_candidate_signature: boolean;
-	order: number;
-	cc_stakeholders: boolean;
-	bcc_stakeholders: boolean;
-	cc_stakeholders_on_reject: boolean;
-	allowed_joining_days: number[];
-	stage_template?: string;
-	offer_letters: string[];
-	salary_scale_approvers: boolean;
-	skip_candidate_action: boolean;
-	all_approvers_signature_required: boolean;
-	number_of_last_approvers_signature_required: number;
-	salary_to_be_offered: boolean;
-	custom_emails?: ICustomEmail[];
-	is_exportable: boolean;
-	cc_stakeholders_emails: string[];
-	cc_stakeholders_roles: string[];
-	bcc_stakeholders_emails: string[];
-	bcc_stakeholders_roles: string[];
-	weighted_form_fields?: IWeightedFormField[];
-}
-
 export interface IApplicationStagesProps {
 	schema?: InputSchema[];
 }
 
-export interface IUseApplicationStagesReturn {
+export interface IUseApplicationStagesFormSelectorReturn {
 	stageTemplatesSchema: InputSchema;
 	stageCloneSchema: InputSchema;
 	onTemplateChange: (params: {inputValue?: ValuesTypes}) => void;

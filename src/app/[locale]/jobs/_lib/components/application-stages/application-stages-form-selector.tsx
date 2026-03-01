@@ -5,14 +5,15 @@ import {useTranslations} from 'next-intl';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
 import KbCardFormWrapperWithTitle from '@core-adapter/_lib/components/kb-card-form-wrapper-with-title/kb-card-form-wrapper-with-title';
-import {useApplicationStages} from '@jobs/_lib/hooks/application-stages/use-application-stages';
+import {useApplicationStagesFormSelector} from '@jobs/_lib/hooks/application-stages/use-application-stages-form-selector';
 import {IApplicationStagesProps} from '@jobs/_lib/models/application-stages.interface';
 
-const ApplicationStages = ({schema}: IApplicationStagesProps): React.ReactElement => {
+const ApplicationStagesFormSelector = ({schema}: IApplicationStagesProps): React.ReactElement => {
 	const t = useTranslations('jobs');
-	const {stageTemplatesSchema, stageCloneSchema, onTemplateChange, onStagesCloneChange} = useApplicationStages({
-		schema
-	});
+	const {stageTemplatesSchema, stageCloneSchema, onTemplateChange, onStagesCloneChange} =
+		useApplicationStagesFormSelector({
+			schema
+		});
 
 	return (
 		<KbCardFormWrapperWithTitle title={t('application_stages')}>
@@ -24,4 +25,4 @@ const ApplicationStages = ({schema}: IApplicationStagesProps): React.ReactElemen
 	);
 };
 
-export default ApplicationStages;
+export default ApplicationStagesFormSelector;

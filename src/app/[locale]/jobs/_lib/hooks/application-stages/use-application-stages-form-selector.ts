@@ -7,17 +7,17 @@ import {getDefaultApplicationStagesSchema} from '@jobs/_lib/utils/application-st
 import {APPLICATION_STAGES_API_LINKS} from '@jobs/_lib/constants/apis';
 import {
 	buildStagesDropdownOptions,
-	getOnlyFixedStagesIds,
-	sortStageIdsByOriginalOrder,
-	hasStageSelectionChanged
+	getOrderedSelectedStageIds
 } from '@jobs/_lib/utils/application-stages/application-stages';
 import {
 	IApplicationStage,
 	IApplicationStagesProps,
-	IUseApplicationStagesReturn
+	IUseApplicationStagesFormSelectorReturn
 } from '@jobs/_lib/models/application-stages.interface';
 
-export const useApplicationStages = ({schema}: IApplicationStagesProps = {}): IUseApplicationStagesReturn => {
+export const useApplicationStagesFormSelector = ({
+	schema
+}: IApplicationStagesProps = {}): IUseApplicationStagesFormSelectorReturn => {
 	const t = useTranslations('jobs');
 	const locale = useLocale();
 	const {setValue} = useFormContext();
@@ -63,20 +63,11 @@ export const useApplicationStages = ({schema}: IApplicationStagesProps = {}): IU
 
 	const onStagesCloneChange = ({inputValue}: {inputValue?: ValuesTypes}) => {
 		if (!stagesData.length || !Array.isArray(inputValue)) return;
-		// we need to ensure that fixed stages are always included and the order of stages remains consistent with the template,
-		// even if the user deselects and reselects stages in a different order.
 		const selectedIds = inputValue as string[];
-		const fixedStagesIds = getOnlyFixedStagesIds({selectedIds, stages: stagesData});
-		const sortedStagesIdsBasedOnOrder = sortStageIdsByOriginalOrder({
-			requiredIds: fixedStagesIds,
-			stages: stagesData
-		});
-		const shouldReorderStageClones = hasStageSelectionChanged({
-			currentIds: selectedIds, // this is current order of selected stages (which can be changed by user)
-			correctedIds: sortedStagesIdsBasedOnOrder // this is the order of stages that we need to enforce based on template
-		});
+		const sortedStagesIdsBasedOnOrder = getOrderedSelectedStageIds({stages: stagesData, selectedIds});
 
-		if (shouldReorderStageClones) {
+		// Only update the form value if the order has changed to prevent unnecessary re-renders
+		if (JSON.stringify(selectedIds) !== JSON.stringify(sortedStagesIdsBasedOnOrder)) {
 			setValue(stagesCloneFieldName, sortedStagesIdsBasedOnOrder);
 		}
 	};

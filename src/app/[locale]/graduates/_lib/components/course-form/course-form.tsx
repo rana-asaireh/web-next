@@ -15,7 +15,7 @@ import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wr
 import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import KbCardFormWrapperWithTitle from '@core-adapter/_lib/components/kb-card-form-wrapper-with-title/kb-card-form-wrapper-with-title';
-import ApplicationStages from '@jobs/_lib/components/application-stages/application-stages';
+import ApplicationStagesFormSelector from '@jobs/_lib/components/application-stages/application-stages-form-selector';
 
 const CourseForm = ({courseData, courseIdSuggestion, defaultLanguage, languageTabs}: ICourseFormProps): ReactNode => {
 	const [activeTab, setActiveTab] = useState<string>(defaultLanguage);
@@ -47,7 +47,7 @@ const CourseForm = ({courseData, courseIdSuggestion, defaultLanguage, languageTa
 					</KbCardFormWrapperWithTitle>
 					{isDefaultLanguageTab && <CourseFormLanguagesSection />}
 					{isDefaultLanguageTab && <CourseFormAccessSettingsSection />}
-					{isDefaultLanguageTab && <ApplicationStages />}
+					{isDefaultLanguageTab && <ApplicationStagesFormSelector />}
 					<CourseFormDetailsSection activeTab={activeTab} isDefaultLanguage={isDefaultLanguageTab} />
 					<Flex justify="end">
 						<KbFormButtonWrapper>

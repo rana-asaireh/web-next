@@ -21,54 +21,12 @@ export const buildStagesDropdownOptions = ({
 	}));
 };
 
-/**
- * Guarantees fixed stages are always part of the selection,
- * even if the user's action accidentally excluded them.
- * Returns a Set of all IDs that should be selected.
- */
-export const getOnlyFixedStagesIds = ({
-	selectedIds,
-	stages
+export const getOrderedSelectedStageIds = ({
+	stages,
+	selectedIds
 }: {
+	stages: IApplicationStage[];
 	selectedIds: string[];
-	stages: IApplicationStage[];
-}): Set<string> => {
-	const result = new Set(selectedIds);
-	for (const stage of stages) {
-		if (stage.fixed) result.add(stage._id);
-	}
-
-	return result;
-};
-
-/**
- * Sorts stage IDs by their original order from the API response.
- * Stages that are not in the requiredIds set are excluded.
- * (The API returns stages sorted by `order:asc`, so filtering
- *  stagesData in array order preserves that sort.)
- */
-export const sortStageIdsByOriginalOrder = ({
-	requiredIds,
-	stages
-}: {
-	requiredIds: Set<string>;
-	stages: IApplicationStage[];
 }): string[] => {
-	return stages.filter((stage) => requiredIds.has(stage._id)).map((stage) => stage._id);
-};
-
-/**
- * Compares the current form value with the corrected value
- * to decide if a form update is needed (prevents infinite loops).
- */
-export const hasStageSelectionChanged = ({
-	currentIds,
-	correctedIds
-}: {
-	currentIds: string[];
-	correctedIds: string[];
-}): boolean => {
-	if (currentIds.length !== correctedIds.length) return true;
-
-	return correctedIds.some((id, index) => id !== currentIds[index]);
+	return stages.filter(({_id}) => selectedIds.includes(_id)).map(({_id}) => _id);
 };
