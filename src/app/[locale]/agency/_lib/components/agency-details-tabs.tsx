@@ -29,7 +29,7 @@ export const AgencyDetailsTabs = ({
 			<KbTabs
 				tabs={agencyTabs}
 				tabSchema={{
-					bg: 'white',
+					bg: '#ffffff',
 					p: 'md',
 					style: {
 						borderInlineEnd: '1px solid #eeeeee'

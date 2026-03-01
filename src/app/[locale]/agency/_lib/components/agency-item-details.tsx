@@ -29,9 +29,9 @@ export const AgencyItemDetails = ({agency, queryString}: IAgencyListItemProps): 
 					<Flex justify="space-between" gap="sm">
 						<Text style={{wordBreak: 'break-all'}}>
 							{agency?.name}
-							<span style={{display: 'inline-flex', verticalAlign: 'middle', marginInlineStart: 4}}>
+							<Text display="inline-flex" ms={'sm'} style={{verticalAlign: 'middle'}}>
 								<IconShieldCheckFilled color="#5bc039" width={18} height={18} />
-							</span>
+							</Text>
 						</Text>
 						<KbListSecondaryCardActions
 							item={{
