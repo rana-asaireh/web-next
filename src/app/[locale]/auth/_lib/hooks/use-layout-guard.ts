@@ -80,8 +80,7 @@ export const useLayoutGuard = ({
 			withStringify: false
 		});
 		const isAuthenticated = !!userFullData?.accessToken;
-
-		router.replace(getRouteWithLocale({route: isAuthenticated ? ROUTES.NOT_FOUND : ROUTES.LOGIN}));
+		router.replace(isAuthenticated ? getRouteWithLocale({route: ROUTES.NOT_FOUND}) : ROUTES.LOGIN);
 	};
 
 	if (pathnameWithoutLocale === '' || pathnameWithoutLocale === '/') {
