@@ -18,12 +18,12 @@ const CandidateItemCardBody = ({candidate, t}: {candidate?: ICandidateItem; t: I
 	const translatedHighestEducation = getFieldTranslation({
 		field: highestEducation,
 		locale,
-		translationKey: 'job_post'
+		translationKey: 'job_seeker'
 	});
 	const translatedNationality = getFieldTranslation({
 		field: nationality,
 		locale,
-		translationKey: 'job_post'
+		translationKey: 'job_seeker'
 	});
 	const dividerGradient = getGradient({deg: 180, from: 'primary.1', to: 'rgba(0,0,0,0)'}, theme);
 
