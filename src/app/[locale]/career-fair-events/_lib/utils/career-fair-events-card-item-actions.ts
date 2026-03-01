@@ -3,7 +3,13 @@ import CareerFairEventQr from '@career/_lib/components/career-fair-events-list/c
 import CareerFairEventShare from '@career/_lib/components/career-fair-events-list/career-fair-events-card-item-actions/career-fair-event-share';
 import CareerFaiEventViewDetails from '@career/_lib/components/career-fair-events-list/career-fair-events-card-item-actions/career-fair-event-view-details';
 
-export const getCareerFairEventsCardItemActionSchema = ({eventId}: {eventId: string}): IJobCardActionButton[] => {
+export const getCareerFairEventsCardItemActionSchema = ({
+	eventId,
+	canViewDetails
+}: {
+	eventId: string;
+	canViewDetails: boolean;
+}): IJobCardActionButton[] => {
 	return [
 		{
 			name: 'career-fair-event-qr',
@@ -23,7 +29,8 @@ export const getCareerFairEventsCardItemActionSchema = ({eventId}: {eventId: str
 			name: 'career-fair-event-view-details',
 			Component: CareerFaiEventViewDetails,
 			props: {
-				eventId
+				eventId,
+				canViewDetails
 			}
 		}
 	];

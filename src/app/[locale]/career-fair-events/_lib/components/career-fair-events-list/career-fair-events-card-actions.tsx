@@ -4,8 +4,11 @@ import {ICareerFairEventsCardExtraActions} from '@career/_lib/models/career-fair
 import {getCareerFairEventsCardItemActionSchema} from '@career/_lib/utils/career-fair-events-card-item-actions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
-const CareerFairEventsCardExtraActions = ({careerFairEvent}: ICareerFairEventsCardExtraActions): ReactElement => {
-	const actionsCardSchema = getCareerFairEventsCardItemActionSchema({eventId: careerFairEvent._id});
+const CareerFairEventsCardExtraActions = ({
+	careerFairEvent,
+	canViewDetails
+}: ICareerFairEventsCardExtraActions): ReactElement => {
+	const actionsCardSchema = getCareerFairEventsCardItemActionSchema({eventId: careerFairEvent._id, canViewDetails});
 	const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	return (
