@@ -8,7 +8,7 @@ export const getCareerFairEventsCardItemActionSchema = ({
 	canViewDetails
 }: {
 	eventId: string;
-	canViewDetails: boolean;
+	canViewDetails?: boolean;
 }): IJobCardActionButton[] => {
 	return [
 		{
