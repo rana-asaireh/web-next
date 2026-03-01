@@ -114,7 +114,18 @@
 		"accordion_role": "دور المستخدم",
 		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
 		"accordion_status": "الحالة",
-		"created_by": "تم الإنشاء بواسطة"
+		"created_by": "تم الإنشاء بواسطة",
+		"course_title": "عنوان الدورة",
+		"course_id": "معرّف الدورة",
+		"location_type": "الموقع",
+		"country": "الدولة",
+		"city": "المدينة",
+		"sector": "القطاع",
+		"language": "اللغة",
+		"start_date": "تاريخ بدء الدورة",
+		"end_date": "تاريخ انتهاء الدورة",
+		"visible_to_candidates": "مرئي للمرشحين",
+		"internal_course": "دورة داخلية"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",

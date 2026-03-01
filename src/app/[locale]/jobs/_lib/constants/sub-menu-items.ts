@@ -8,6 +8,7 @@ import {JOBS_INTERVIEWS_PERMISSIONS} from '../permissions/jobs.interviews.permis
 import {JOBS_OFFERS_PERMISSIONS} from '../permissions/jobs.offers.permissions';
 import {JOBS_ONBOARDING_PERMISSIONS} from '../permissions/jobs.onboarding.permissions';
 import {JOBS_JOBSEEKER_PERMISSIONS} from '../permissions/jobs.jobseeker.permissions';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/courses.permissions';
 
 export const getAdminJobsSideMenuLinks = ({
@@ -48,7 +49,9 @@ export const getAdminJobsSideMenuLinks = ({
 		},
 		{
 			label: t('courses'),
-			route: COURSES_ROUTES.LIST,
+			route: getRouteWithLocale({
+				route: COURSES_ROUTES.LIST
+			}),
 			routesToActivate: [COURSES_ROUTES.LIST],
 			...COURSES_PERMISSIONS.canViewCoursesListPage({user, websiteSettings})
 		},

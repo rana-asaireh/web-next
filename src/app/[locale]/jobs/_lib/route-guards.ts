@@ -4,11 +4,13 @@ import {isAllowedToAccessCoursesCreatePage} from '@jobs/(base-layout)/courses/cr
 import {isAllowedToAccessCoursesUpdatePage} from '@jobs/(base-layout)/courses/update/[id]/_guards/guard';
 import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
 import {appendScreenVisibilityCheckToGuards} from '@auth/_lib/utils/guard-utils';
+import {isAllowedToAccessCoursesList} from '@jobs/(main-layout-with-side-navigation)/courses/_guards/guard';
 
-export const JOBS_GUARD: IGuards = appendScreenVisibilityCheckToGuards({
+export const JOBS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 	guards: {
 		[COURSES_ROUTES.CREATE]: (user, websiteSettings) => isAllowedToAccessCoursesCreatePage({user, websiteSettings}),
-		[COURSES_ROUTES.UPDATE]: (user, websiteSettings) => isAllowedToAccessCoursesUpdatePage({user, websiteSettings})
+		[COURSES_ROUTES.UPDATE]: (user, websiteSettings) => isAllowedToAccessCoursesUpdatePage({user, websiteSettings}),
+		[COURSES_ROUTES.LIST]: (user, websiteSettings) => isAllowedToAccessCoursesList({user, websiteSettings})
 	},
 	screenKey: SCREEN_KEYS.JOB
 });

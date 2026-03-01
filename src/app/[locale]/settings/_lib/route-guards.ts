@@ -71,6 +71,8 @@ import {isAllowedToAccessGrantedUsersSettingsPage} from '@settings/(main-layout-
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
 import {appendScreenVisibilityCheckToGuards} from '@auth/_lib/utils/guard-utils';
 import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
+import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
+import {isAllowedToAccessCompaniesList} from '@settings/(main-layout-with-side-navigation)/companies/_guards/guards';
 
 export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 	guards: {
@@ -145,7 +147,9 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 			isAllowedToAccessRoutingDocsCreate({user, websiteSettings}),
 		[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE]: (user, websiteSettings) =>
 			isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
-		[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user) => isAllowedToAccessOrganizationStructureSettings({user})
+		[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user) => isAllowedToAccessOrganizationStructureSettings({user}),
+		[COMPANIES_ROUTES.COMPANIES_LIST]: (user, websiteSettings) =>
+			isAllowedToAccessCompaniesList({user, websiteSettings})
 	},
 	screenKey: SCREEN_KEYS.SETTINGS
 });
