@@ -16,10 +16,27 @@ export const AGENCY_PERMISSIONS = {
 
 		return {
 			isVisible:
+				!websiteSettings?.multi_employer_enabled &&
 				hasPermissions({
 					requiredPermissions: [USER_PERMISSIONS.AGENCY_LIST],
 					userPermissions: permissions
-				}) && !websiteSettings?.multi_employer_enabled
+				})
+		};
+	},
+
+	canCreateAgency: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.AGENCY_CREATE]
+		};
+	},
+	canUpdateAgency: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.AGENCY_UPDATE]
+		};
+	},
+	canDeleteRestoreAgency: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.AGENCY_DELETE]
 		};
 	}
 };

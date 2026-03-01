@@ -23,10 +23,6 @@ export interface IBaseLookup {
 	name?: string;
 }
 
-export interface ILookupPayload<T = IBaseLookup> extends IElasticResponse {
-	docs: T[];
-}
-
 export interface ILookupPermissions {
 	add?: string[];
 	edit?: string[];
