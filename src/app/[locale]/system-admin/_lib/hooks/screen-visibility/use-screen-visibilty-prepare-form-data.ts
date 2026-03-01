@@ -8,7 +8,7 @@ import {IScreenVisibility} from '@settings/_lib/models/website-settings.interfac
 
 export const useScreenVisibilityPrepareFormData = (): {
 	inputSchema: InputSchema[];
-	defaultValues?: Record<string, boolean>;
+	defaultScreenVisibilityValues?: Record<string, boolean>;
 	isLoading: boolean;
 } => {
 	const {settings: {screen_visibility} = {}, isLoadingSettings} = useWebsiteSettings();
@@ -24,7 +24,7 @@ export const useScreenVisibilityPrepareFormData = (): {
 
 	return {
 		inputSchema,
-		defaultValues: screen_visibility,
+		defaultScreenVisibilityValues: screen_visibility,
 		isLoading: isLoadingSettings || isLoadingScreens
 	};
 };

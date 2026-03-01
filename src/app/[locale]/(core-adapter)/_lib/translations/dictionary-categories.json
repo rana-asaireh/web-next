@@ -917,10 +917,10 @@
 			"key": "courses",
 			"translations": {
 				"AR": {
-					"name": "الدورة"
+					"name": "الدورات"
 				},
 				"EN": {
-					"name": "Course"
+					"name": "Courses"
 				}
 			}
 		},

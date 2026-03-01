@@ -72,7 +72,7 @@ import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-la
 import {appendScreenVisibilityCheckToGuards} from '@auth/_lib/utils/routes-management';
 import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
 import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
-import {isAllowedToAccessCompaniesList} from '@settings/(main-layout-with-side-navigation)/company/_guards/guards';
+import {isAllowedToAccessCompaniesList} from '@settings/(main-layout-with-side-navigation)/companies/_guards/guards';
 
 export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 	guards: {
@@ -148,7 +148,8 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 		[OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE]: (user, websiteSettings) =>
 			isAllowedToAccessRoutingDocsUpdate({user, websiteSettings}),
 		[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE]: (user) => isAllowedToAccessOrganizationStructureSettings({user}),
-		[COMPANIES_ROUTES.COMPANY_LIST]: (user) => isAllowedToAccessCompaniesList({user})
+		[COMPANIES_ROUTES.COMPANY_LIST]: (user, websiteSettings) =>
+			isAllowedToAccessCompaniesList({user, websiteSettings})
 	},
 	screenKey: SCREEN_KEYS.SETTINGS
 });
