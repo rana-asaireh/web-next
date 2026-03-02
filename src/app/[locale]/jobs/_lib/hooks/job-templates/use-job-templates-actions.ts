@@ -1,0 +1,86 @@
+import {useTransition} from 'react';
+import {useTranslations} from 'next-intl';
+import {FieldValues} from 'react-hook-form';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {Errors} from '@bloovo/web-core/models';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useError} from '@bloovo/web-core/hooks';
+import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
+import {
+	IJobTemplatesActionsProps,
+	IJobTemplatesActionsReturns
+} from '@jobs/_lib/models/job-templates/job-templates-interface';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
+
+export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps): IJobTemplatesActionsReturns => {
+	const t = useTranslations('users_group');
+	const [isSubmittingJobTemplates, setIsSubmittingJobTemplates] = useTransition();
+	const {setErrors} = useError();
+
+	const jobTemplatesActions = () => {
+		return {
+			delete: async ({...payload}: FieldValues) => {
+				await kbFetch(
+					JOB_TEMPLATES_APIS.DELETE_JOB_TEMPLATES_LIST({
+						jobTemplateId: payload._id,
+						isRestore: false
+					}),
+					{
+						method: 'DELETE'
+					}
+				);
+			},
+			restore: async ({...payload}: FieldValues) => {
+				await kbFetch(
+					JOB_TEMPLATES_APIS.DELETE_JOB_TEMPLATES_LIST({
+						jobTemplateId: payload._id,
+						isRestore: true
+					}),
+					{
+						method: 'DELETE'
+					}
+				);
+			},
+			create: async () => {
+				/*  add logic to create here */
+			},
+			update: async () => {
+				/*  add logic to update here */
+			}
+		};
+	};
+	// will handle actionType as ActionsType when implement create and update actions
+	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => {
+		setIsSubmittingJobTemplates(async () => {
+			try {
+				const actions = jobTemplatesActions();
+
+				await actions[actionType](formValue);
+
+				showSuccessToast({
+					message: successMessageMap[actionType](formValue.title)
+				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [`${JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}`]
+				});
+				closeModal?.();
+			} catch (error) {
+				setErrors(error as Errors);
+			}
+		});
+	};
+
+	const successMessageMap: Record<ActionType, (name: string) => string> = {
+		create: (name) => t('job_templates_created_successfully', {name}),
+		update: (name) => t('job_templates_update_successfully', {name}),
+		delete: (name) => t('job_templates_delete_successfully', {name}),
+		restore: (name) => t('job_templates_restored_successfully', {name})
+	};
+
+	return {
+		onSubmit,
+		isSubmittingJobTemplates
+	};
+};
+
+export default useJobTemplatesActions;

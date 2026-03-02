@@ -15,8 +15,6 @@
 	border-radius: 0;
 }
 
-
-
 .text-wrap {
 	word-break: break-all;
 	overflow-wrap: break-word;
@@ -26,3 +24,4 @@
 .grecaptcha-badge {
 	visibility: hidden;
 }
+

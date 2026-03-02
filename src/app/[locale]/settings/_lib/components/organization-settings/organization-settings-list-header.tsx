@@ -23,7 +23,6 @@ const OrganizationSettingsListHeader = (): React.ReactNode => {
 			align="flex-start"
 			justify={{base: 'flex-start', lg: 'flex-end'}}
 			wrap={{base: 'wrap', xl: 'nowrap'}}
-			mb="sm"
 			w="100%"
 		>
 			<KbProtected requiredPermissions={requiredPermissions.add}>

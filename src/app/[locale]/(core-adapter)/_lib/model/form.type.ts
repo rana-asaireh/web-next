@@ -1,7 +1,6 @@
 import {FieldValues} from 'react-hook-form';
 
 export type FormActionHandlerType = (payload: FieldValues) => Promise<void>;
-
 export type FormActionHandlers = {
 	create: FormActionHandlerType;
 	update: FormActionHandlerType;

@@ -5,6 +5,7 @@ import {useAdminUsersListCardActions} from '@users/_lib/hooks/admin-users-list/u
 import SubmitAdminUserModal from '@users/_lib/components/admin-users-list/submit-admin-user-modal/submit-admin-user-modal';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
 
 const UsersListCardActions = ({user}: {user: IAdminUserData & {deleted?: boolean}}): ReactNode => {
 	const t = useTranslations('users_list');
@@ -16,11 +17,13 @@ const UsersListCardActions = ({user}: {user: IAdminUserData & {deleted?: boolean
 		<>
 			<KbListSecondaryCardActions
 				requiredPermissions={requiredPermissions}
-				item={{
-					...user,
-					canDeleted: !user?.deleted && userLightData?.email !== user.email,
-					canRestore: user?.deleted
-				}}
+				item={
+					{
+						...user,
+						canDeleted: !user?.deleted && userLightData?.email !== user.email,
+						canRestore: user?.deleted
+					} as unknown as IKbListCardItem
+				}
 				itemTitle={user.full_name}
 				t={t}
 				onClickDeleteButton={({actionType}) => handleClickDeleteOrRestore({actionType})}
