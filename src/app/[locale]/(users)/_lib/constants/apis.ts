@@ -1,23 +1,3 @@
-export const ROLES_PERMISSIONS_APIS = {
-	GET_ROLES: '',
-	GET_GENERAL_PERMISSIONS: '',
-	GET_LOGGED_USER_ROLES_PERMISSIONS: ''
-};
-
-export const EMPLOYEES_APIS = {
-	CREATE_EMPLOYEE: '',
-	EDIT_EMPLOYEE: '',
-	DELETE_RESTORE_EMPLOYEE: '',
-	GET_EMPLOYEES_LIST: '',
-	GET_EMPLOYEE_DETAILS: '',
-	EXPORT_EMPLOYEES_LIST: '',
-	RESEND_EMPLOYEE_ACTIVATION: ''
-};
-
-export const PUBLIC_API_LINKS = {
-	SHARED_PROFILE_SETTINGS: ''
-};
-
 export const CURRENT_USER_APIS = {
 	ME: '/me',
 	CURRENT_USER_COOKIE_DATA: '/next-api/cookie?cookieName=CURRENT_USER',
@@ -52,5 +32,7 @@ export const ADMIN_USERS_APIS = {
 	IS_INTERNAL_CANDIDATE: '/admins/is-internal-candidate',
 	IMPORT_USERS: '/admins/bulk-users-update',
 	DOWNLOAD_USERS_TEMPLATE: '/admins/bulk-users-template',
-	UPDATE_USER_DELEGATION: ({userId}: {userId: string}): string => `/admins/${userId}/delegation`
+	UPDATE_USER_DELEGATION: ({userId}: {userId: string}): string => `/admins/${userId}/delegation`,
+	GET_USERS: '/admins',
+	GET_ADMINS_LIST: '/admins'
 };

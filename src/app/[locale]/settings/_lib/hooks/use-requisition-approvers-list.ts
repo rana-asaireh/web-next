@@ -23,15 +23,12 @@ export const useRequisitionApproversList = (): IUseRequisitionApproversListRetur
 		if (approversCount == null || approversCount < 0) return;
 
 		const currentLength = fields.length;
+		const diff = approversCount - currentLength;
 
-		if (approversCount > currentLength) {
-			for (let index = currentLength; index < approversCount; index++) {
-				append({approver_id: ''});
-			}
-		} else if (approversCount < currentLength) {
-			for (let index = currentLength - 1; index >= approversCount; index--) {
-				remove(index);
-			}
+		if (diff > 0) {
+			append({approver_id: ''});
+		} else if (diff < 0) {
+			remove(currentLength - 1);
 		}
 	};
 

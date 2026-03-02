@@ -32,8 +32,8 @@ const GrantedUsersBadgesList = ({
 						<KbBadge
 							{...(isClickable &&
 								!badgeItem?.fixed && {
-								onClick: () => handleRedirectToRoleView(badgeItem)
-							})}
+									onClick: () => handleRedirectToRoleView(badgeItem)
+								})}
 							key={badgeItem?._id || badgeItem?.name}
 							title={getChipTitle(badgeItem)}
 							miw={{base: '100%', md: '25%'}}
