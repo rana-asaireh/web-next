@@ -122,34 +122,8 @@ export interface ICourseAuditUser {
 	at: string;
 }
 
-export interface ICourseListItem extends IKbListCardItem {
-	_id: string;
-	course_number: number;
-	title: string;
-	course_id: string;
-	location_type: ICourseLocationType;
-	country: ITranslations;
-	city: ITranslations;
-	sector: ITranslations;
-	functional_area: ITranslations;
-	start_date: string;
-	end_date: string;
-	languages: ICourseLanguageEntry[];
-	visible_to_jobseeker: boolean;
-	internal_hiring: ICourseInternalHiring;
-	stages_clone?: ICourseStageClone[];
-	stage_template?: string;
-	description?: string;
-	key_features?: string;
-	main_objectives?: string;
-	translations: ITranslations;
-	created_by?: ICourseAuditUser;
-	updated_by?: ICourseAuditUser;
+export interface ICourseListItem extends Omit<ICourse, 'translations' | 'employer'>, IKbListCardItem {
 	deleted?: boolean;
-	created_at?: string;
-	updated_at?: string;
-	program_duration?: string;
-	canEdit?: boolean;
 }
 
 export interface ICourseListResponse extends IElasticResponse {

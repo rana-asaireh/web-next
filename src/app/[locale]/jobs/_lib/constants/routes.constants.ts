@@ -100,7 +100,8 @@ export const PUBLIC_JOBS_ROUTES = {
 export const COURSES_ROUTES = {
 	LIST: '/jobs/courses',
 	CREATE: '/jobs/courses/create',
-	UPDATE: (id = '[id]'): string => `/jobs/courses/update/${id}`
+	UPDATE: (id = '[id]'): string => `/jobs/courses/update/${id}`,
+	COURSE_APPLICATION: ({id}: {id: string}): string => `/admin/talent-acquisition/course-application/${id}`
 };
 
 export const JOBS_DYNAMIC_ROUTES = [
