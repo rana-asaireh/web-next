@@ -49,7 +49,7 @@ export const getCourseBasicDetailsSchema = ({
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,
-			name: 'course_id',
+			name: 'job_code',
 			label: t('course_id'),
 			placeholder: t('enter'),
 			validations: [{rule: VALIDATION_RULES.REQUIRED}]
@@ -59,7 +59,7 @@ export const getCourseBasicDetailsSchema = ({
 			SWRConfig,
 			searchable: false,
 			clearable: false,
-			name: 'location_type',
+			name: 'basic_details.location_type',
 			label: t('location'),
 			options: () => [
 				{id: 'online', value: 'online', label: t('online')},
@@ -71,15 +71,15 @@ export const getCourseBasicDetailsSchema = ({
 			? [
 					{
 						inputType: INPUT_TYPE.DROPDOWN,
-						name: 'country',
+						name: 'extra_details.job_country',
 						label: t('country'),
 						placeholder: t('select'),
 						validations: [
 							{
 								rule: 'conditionalValidation',
-								dependsOn: ['location_type'],
+								dependsOn: ['basic_details.location_type'],
 								conditionalValidation({formData}) {
-									return {isRequired: formData?.location_type === 'onsite'};
+									return {isRequired: formData?.basic_details?.location_type === 'onsite'};
 								}
 							}
 						],
@@ -102,15 +102,15 @@ export const getCourseBasicDetailsSchema = ({
 					} as InputSchema,
 					{
 						inputType: INPUT_TYPE.DROPDOWN,
-						name: 'city',
+						name: 'extra_details.job_city',
 						label: t('city'),
 						placeholder: t('select'),
 						validations: [
 							{
 								rule: 'conditionalValidation',
-								dependsOn: ['location_type'],
+								dependsOn: ['basic_details.location_type'],
 								conditionalValidation({formData}) {
-									return {isRequired: formData?.location_type === 'onsite'};
+									return {isRequired: formData?.basic_details?.location_type === 'onsite'};
 								}
 							}
 						],
@@ -135,7 +135,7 @@ export const getCourseBasicDetailsSchema = ({
 			: []),
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
-			name: 'sector',
+			name: 'extra_details.sector',
 			label: t('sector'),
 			placeholder: t('select'),
 			SWRConfig,
@@ -159,7 +159,7 @@ export const getCourseBasicDetailsSchema = ({
 		},
 		{
 			inputType: INPUT_TYPE.DROPDOWN,
-			name: 'functional_area',
+			name: 'extra_details.functional_area',
 			label: t('functional_area'),
 			placeholder: t('select'),
 			SWRConfig,
@@ -182,7 +182,7 @@ export const getCourseBasicDetailsSchema = ({
 			}
 		},
 		{
-			name: 'start_date',
+			name: 'extra_details.start_date',
 			label: t('start_date'),
 			placeholder: t('select'),
 			inputType: INPUT_TYPE.DATE_PICKER,
@@ -195,13 +195,13 @@ export const getCourseBasicDetailsSchema = ({
 						field: t('start_date'),
 						value: ''
 					}),
-					matchField: 'end_date',
+					matchField: 'extra_details.expiry_date',
 					isWithValue: true
 				}
 			]
 		},
 		{
-			name: 'end_date',
+			name: 'extra_details.expiry_date',
 			label: t('end_date'),
 			placeholder: t('select'),
 			inputType: INPUT_TYPE.DATE_PICKER,
@@ -213,20 +213,20 @@ export const getCourseBasicDetailsSchema = ({
 						field: t('end_date'),
 						value: ''
 					}),
-					matchField: 'start_date',
+					matchField: 'extra_details.start_date',
 					isWithValue: true
 				}
 			]
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,
-			name: 'training_partner',
+			name: 'basic_details.training_partner',
 			label: t('training_partner'),
 			placeholder: t('enter')
 		},
 		{
 			inputType: INPUT_TYPE.TEXT,
-			name: 'program_duration',
+			name: 'basic_details.program_duration',
 			label: t('program_duration'),
 			placeholder: t('enter')
 		}
@@ -244,7 +244,7 @@ export const getCourseLanguagesLevelsOptions = ({t}: {t: ITranslateFunction}): I
 export const getCourseLanguagesInputsSchema = ({locale, t}: {locale: string; t: ITranslateFunction}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.COMPOSITE,
-		name: 'languages',
+		name: 'preferable.languages',
 		children: [
 			{
 				inputType: INPUT_TYPE.DROPDOWN,
@@ -298,7 +298,7 @@ export const getCourseAccessSettingsSchema = ({t}: {t: ITranslateFunction}): Inp
 		},
 		{
 			inputType: INPUT_TYPE.RADIO,
-			name: 'internal_hiring',
+			name: 'extra_details.internal_hiring',
 			direction: 'row',
 			label: <Text fw="500">{t('internal_courses')}</Text>,
 			options: [

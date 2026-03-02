@@ -16,7 +16,7 @@ const CourseFormBasicSection = ({
 }): React.ReactElement => {
 	const t = useTranslations('courses');
 	const locale = useLocale();
-	const locationTypeValue = useWatch({name: 'location_type'});
+	const locationTypeValue = useWatch({name: 'basic_details.location_type'});
 
 	const basicDetailsSchema = getCourseBasicDetailsSchema({
 		t,

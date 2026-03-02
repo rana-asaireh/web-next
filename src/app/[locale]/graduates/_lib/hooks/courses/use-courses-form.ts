@@ -39,11 +39,17 @@ export const useCoursesForm = ({
 	const form = useZodForm<ICoursesFormValues>({
 		inputSchema: inputSchemas,
 		defaultValues: (courseData || {
-			course_id: courseIdSuggestion?.toString() || '',
-			location_type: 'online',
-			visible_to_jobseeker: 'yes',
-			internal_hiring: 'no',
-			languages: []
+			job_code: courseIdSuggestion?.toString() || '',
+			basic_details: {
+				location_type: 'online'
+			},
+			extra_details: {
+				internal_hiring: 'no'
+			},
+			preferable: {
+				languages: []
+			},
+			visible_to_jobseeker: 'yes'
 		}) as unknown as ICoursesFormValues,
 		validateDependencyFields: true
 	});
@@ -52,11 +58,18 @@ export const useCoursesForm = ({
 		const defaultLangData = data.translations?.[defaultLanguage] || {};
 		const payload = {
 			...data,
-			title: defaultLangData?.title || undefined,
-			description: defaultLangData?.description || undefined,
-			key_features: defaultLangData?.key_features || undefined,
-			main_objectives: defaultLangData?.main_objectives || undefined,
-			visible_to_jobseeker: data.visible_to_jobseeker === 'yes' ? true : false,
+			basic_details: {
+				...data.basic_details,
+				title: defaultLangData?.title || data.basic_details?.title || undefined,
+				description: defaultLangData?.description || data.basic_details?.description || undefined,
+				key_features: defaultLangData?.key_features || data.basic_details?.key_features || undefined,
+				main_objectives: defaultLangData?.main_objectives || data.basic_details?.main_objectives || undefined
+			},
+			extra_details: {
+				...data.extra_details,
+				job_city: data.extra_details?.job_city ? [data.extra_details.job_city] : []
+			},
+			visible_to_jobseeker: data.visible_to_jobseeker === 'yes',
 			...(courseData ? {_id: courseData._id} : {})
 		};
 		await onFormSubmit({formValue: payload, actionType: courseData ? 'update' : 'create'});
