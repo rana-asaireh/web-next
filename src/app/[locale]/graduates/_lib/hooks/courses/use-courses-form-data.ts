@@ -15,7 +15,7 @@ export const useCoursesFormData = ({
 		shouldHitApi: !!courseId
 	});
 	const {data: courseIdSuggestion, isLoading: isCourseIdSuggestionLoading} = useKbFetch<{job_code: number}>({
-		url: COURSES_APIS.ID_SUGGESTION,
+		url: COURSES_APIS.CODE_SUGGESTION,
 		shouldHitApi: !courseId
 	});
 
