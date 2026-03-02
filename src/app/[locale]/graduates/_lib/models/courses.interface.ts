@@ -35,12 +35,12 @@ export interface ICourseBasicDetails {
 }
 
 export interface ICourseExtraDetails<T = IBaseLookup> {
-	job_country: T;
-	job_city: T[];
-	sector: T;
-	functional_area: T;
+	job_country?: T;
+	job_city?: T[];
+	sector?: T;
+	functional_area?: T;
 	start_date: string;
-	expiry_date: string;
+	expiry_date?: string;
 	internal_hiring: string;
 }
 
@@ -71,7 +71,7 @@ export interface ICoursesFormValues {
 		languages: {language: string; level: string}[];
 	};
 	stages_clone: string[];
-	stage_template?: string;
+	stage_template: string;
 	visible_to_jobseeker: string;
 	translations: Record<string, ICourseTranslation>;
 }
