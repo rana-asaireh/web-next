@@ -54,6 +54,7 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.pe
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
+import {ALERT_TEMPLATES_ROUTES} from '@/app/[locale]/settings/_lib/constants/alert-templates.constant';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -350,7 +351,8 @@ export const mainSideNavLinkAdminUser = ({
 				USERS_SETTINGS_ROUTES.USERS_LIST,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
-				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES
 			],
 			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage(),
 			requiredPermissions: []
