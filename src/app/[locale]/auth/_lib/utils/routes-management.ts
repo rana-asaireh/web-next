@@ -1,7 +1,7 @@
 import {DEFAULT_ROUTES, PROTECTED_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {UserType} from '@users/_lib/models/user.type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {excludeLocaleFromPath, getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {excludeLocaleFromPath, getRouteWithLocale, isClient} from '@core-adapter/_lib/utils/general';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
@@ -9,6 +9,7 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {SETTINGS_DYNAMIC_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
+import {AGENCY_DYNAMIC_ROUTES} from '@agency/_lib/constants/routes.constants';
 
 export const getDefaultRoute = ({
 	type,
@@ -42,8 +43,8 @@ export const findMatchedDynamicRoute = ({route, path}: {route: string; path: str
 
 // Find the first route pattern that matches the current path
 export const getMatchedDynamicRoutesIndex = ({currentPath}: {currentPath: string}): string | undefined => {
-	return [...SETTINGS_DYNAMIC_ROUTES, ...USERS_DYNAMIC_ROUTES, ...JOBS_DYNAMIC_ROUTES].find((route) =>
-		findMatchedDynamicRoute({route, path: currentPath})
+	return [...SETTINGS_DYNAMIC_ROUTES, ...USERS_DYNAMIC_ROUTES, ...JOBS_DYNAMIC_ROUTES, ...AGENCY_DYNAMIC_ROUTES].find(
+		(route) => findMatchedDynamicRoute({route, path: currentPath})
 	);
 };
 
@@ -148,7 +149,13 @@ export const handleRouting = ({
 	router: AppRouterInstance;
 	withLocale?: boolean;
 }): void => {
-	const route = withLocale ? getRouteWithLocale({route: targetUrl}) : targetUrl;
+	// For Angular routes, we need to use window.location.href to ensure a full page reload
+	if (isClient && !withLocale) {
+		window.location.href = targetUrl;
+
+		return;
+	}
+	const route = getRouteWithLocale({route: targetUrl});
 	router.push(route);
 };
 

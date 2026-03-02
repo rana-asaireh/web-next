@@ -3,7 +3,7 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 
 const GrantedUsersSkeleton = (): React.ReactNode => {
 	return (
-		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+		<SimpleGrid cols={{base: 1, lg: 2}}>
 			{[...Array(10)].map((_, index) => (
 				<KbListPrimaryCard key={index}>
 					<Stack gap="md">
