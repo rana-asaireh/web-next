@@ -8,7 +8,8 @@ import {
 	IOrgUnitFormData,
 	IUseOrgUnitFormProps,
 	IOrgUnitResponse,
-	IUseOrgUnitFormReturn
+	IUseOrgUnitFormReturn,
+	IOrgUnitFormSchemas
 } from '@settings/_lib/models/org-structure/org-structure.interface';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
@@ -36,7 +37,7 @@ export const useOrgUnitForm = ({
 	const initialLevelId = initialValues?.level;
 	const [selectedLevelId, setSelectedLevelId] = useState<string | null>(initialLevelId || null);
 
-	const inputSchema = useMemo(
+	const formSchemas = useMemo(
 		() =>
 			getOrgUnitFormSchema({
 				t,
@@ -48,8 +49,13 @@ export const useOrgUnitForm = ({
 		[orgId, levels, showParent, selectedLevelId, settings]
 	);
 
+	const joinedSchemas = useMemo(
+		() => [...formSchemas.mainSchema, ...formSchemas.approverSchemas, ...formSchemas.recruiterSchema],
+		[formSchemas]
+	);
+
 	const form = useZodForm<IOrgUnitFormData>({
-		inputSchema,
+		inputSchema: joinedSchemas,
 		defaultValues: DEFAULT_ORG_UNIT_FORM_VALUES
 	});
 
@@ -63,8 +69,6 @@ export const useOrgUnitForm = ({
 		url: `${ORG_STRUCTURE_API_LINKS.GET_UNIT_PARENTS(selectedLevelId ?? '')}?limit=4000`,
 		shouldHitApi: !!selectedLevelId
 	});
-
-	const schemas = inputSchema;
 
 	useEffect(() => {
 		if (selectedLevelId) {
@@ -99,7 +103,7 @@ export const useOrgUnitForm = ({
 	return {
 		form,
 		orgId,
-		schemas,
+		schemas: formSchemas as unknown as IOrgUnitFormSchemas,
 		websiteSettings: settings,
 		handleSubmit: form.handleSubmit(handleFormSubmit, handleFormErrors),
 		t

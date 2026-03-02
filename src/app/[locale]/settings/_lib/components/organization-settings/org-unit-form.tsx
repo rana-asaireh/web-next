@@ -8,7 +8,6 @@ import {IOrgUnitFormProps} from '@settings/_lib/models/org-structure/org-structu
 import {useOrgUnitForm} from '@settings/_lib/hooks/organization-settings/org-structure/use-org-unit-form';
 import {FormProvider} from 'react-hook-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import OrgUnitApprovers from './org-unit-approvers';
 import OrgUnitJobVacancyApprovers from './org-unit-job-vacancy-approvers';
 import OrgUnitOfferRequisitionApprovers from './org-unit-offer-requisition-approvers';
@@ -31,12 +30,8 @@ const OrgUnitForm = ({
 		opened
 	});
 
-	const {
-		enable_multi_level_approvals,
-		approver_cycle_for_offer_requisition,
-		job_vacancy_approver_cycle_enabled,
-		can_assign_recruiter
-	} = websiteSettings || {};
+	const {enable_multi_level_approvals, approver_cycle_for_offer_requisition, job_vacancy_approver_cycle_enabled} =
+		websiteSettings || {};
 
 	return (
 		<KbModal
@@ -56,40 +51,15 @@ const OrgUnitForm = ({
 			<FormProvider {...form}>
 				<form onSubmit={handleSubmit}>
 					<Stack>
-						{schemas
-							.filter(
-								(schema: InputSchema) =>
-									![
-										'approvers',
-										'approvers_multi_level',
-										'approvers_levels',
-										'approvers_counter',
-										'job_vacancy_approvers',
-										'job_vacancy_approvers_multi_level',
-										'job_vacancy_approvers_levels',
-										'job_vacancy_approvers_counter',
-										'offer_requisition_approvers',
-										'offer_requisition_approvers_multi_level',
-										'offer_requisition_approvers_levels',
-										'offer_requisition_approvers_counter',
-										'can_assign_recruiter'
-									].includes(schema.name)
-							)
-							.map((schema: InputSchema) => (
-								<KbInputsRenderer key={schema.name} inputSchema={schema} />
-							))}
+						{schemas.mainSchema.map((schema: InputSchema) => (
+							<KbInputsRenderer key={schema.name} inputSchema={schema} />
+						))}
 
 						{enable_multi_level_approvals && <OrgUnitApprovers />}
 
-						{can_assign_recruiter && (
-							<KbInputsRenderer
-								inputSchema={{
-									inputType: INPUT_TYPE.SWITCH,
-									name: 'can_assign_recruiter',
-									label: t('can_assign_recruiter')
-								}}
-							/>
-						)}
+						{schemas.recruiterSchema.map((schema: InputSchema) => (
+							<KbInputsRenderer key={schema.name} inputSchema={schema} />
+						))}
 
 						{enable_multi_level_approvals && approver_cycle_for_offer_requisition && (
 							<OrgUnitOfferRequisitionApprovers />

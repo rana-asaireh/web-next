@@ -275,10 +275,16 @@ export interface IUseOrgUnitNodeReturn {
 	handleToggleExpand: () => Promise<void>;
 }
 
+export interface IOrgUnitFormSchemas {
+	mainSchema: InputSchema[];
+	approverSchemas: InputSchema[];
+	recruiterSchema: InputSchema[];
+}
+
 export interface IUseOrgUnitFormReturn {
 	form: UseFormReturn<IOrgUnitFormData>;
 	orgId: string;
-	schemas: InputSchema[];
+	schemas: IOrgUnitFormSchemas;
 	websiteSettings: IWebsiteSettings | undefined;
 	handleSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
 	t: ITranslateFunction;

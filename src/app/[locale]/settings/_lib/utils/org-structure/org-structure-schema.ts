@@ -110,7 +110,7 @@ export const getOrgStructureLevelSchema = ({t, index}: {t: ITranslateFunction; i
 
 import {getApproversArraySchema} from '../dynamic-levels-form/multi-selection-dropdown-approvers/multi-selection-dropdown-approvers-schema';
 
-export const getOrgUnitFormSchema = ({
+export const getOrgUnitMainSchema = ({
 	t,
 	orgId,
 	showParent = true,
@@ -123,14 +123,7 @@ export const getOrgUnitFormSchema = ({
 	selectedLevelId: string;
 	websiteSettings?: IWebsiteSettings;
 }): InputSchema[] => {
-	const {
-		enable_business_partner,
-		filter_by_org,
-		enable_multi_level_approvals,
-		approver_cycle_for_offer_requisition,
-		job_vacancy_approver_cycle_enabled,
-		can_assign_recruiter
-	} = websiteSettings || {};
+	const {enable_business_partner, filter_by_org} = websiteSettings || {};
 
 	const baseAdminApiUrl = ORG_STRUCTURE_API_LINKS.GET_ORG_APPROVERS;
 	const adminApiListUrl = filter_by_org ? `${baseAdminApiUrl}&org_structures=${orgId}` : baseAdminApiUrl;
@@ -235,6 +228,30 @@ export const getOrgUnitFormSchema = ({
 			}
 		});
 	}
+
+	return schemas;
+};
+
+export const getOrgUnitApproverSchemas = ({
+	t,
+	orgId,
+	websiteSettings
+}: {
+	t: ITranslateFunction;
+	orgId: string;
+	websiteSettings?: IWebsiteSettings;
+}): InputSchema[] => {
+	const {
+		filter_by_org,
+		enable_multi_level_approvals,
+		approver_cycle_for_offer_requisition,
+		job_vacancy_approver_cycle_enabled
+	} = websiteSettings || {};
+
+	const baseAdminApiUrl = ORG_STRUCTURE_API_LINKS.GET_ORG_APPROVERS;
+	const adminApiListUrl = filter_by_org ? `${baseAdminApiUrl}&org_structures=${orgId}` : baseAdminApiUrl;
+
+	const schemas: InputSchema[] = [];
 
 	if (enable_multi_level_approvals) {
 		schemas.push(
@@ -341,15 +358,43 @@ export const getOrgUnitFormSchema = ({
 		);
 	}
 
-	if (can_assign_recruiter) {
-		schemas.push({
-			inputType: INPUT_TYPE.SWITCH,
-			name: 'can_assign_recruiter',
-			label: t('can_assign_recruiter')
-		});
-	}
-
 	return schemas;
+};
+
+export const getOrgUnitRecruiterSchema = ({
+	t,
+	websiteSettings
+}: {
+	t: ITranslateFunction;
+	websiteSettings?: IWebsiteSettings;
+}): InputSchema | null => {
+	const {can_assign_recruiter} = websiteSettings || {};
+
+	if (!can_assign_recruiter) return null;
+
+	return {
+		inputType: INPUT_TYPE.SWITCH,
+		name: 'can_assign_recruiter',
+		label: t('can_assign_recruiter')
+	};
+};
+
+export const getOrgUnitFormSchema = (params: {
+	t: ITranslateFunction;
+	orgId: string;
+	showParent?: boolean;
+	selectedLevelId: string;
+	websiteSettings?: IWebsiteSettings;
+}): {mainSchema: InputSchema[]; approverSchemas: InputSchema[]; recruiterSchema: InputSchema[]} => {
+	const mainSchema = getOrgUnitMainSchema(params);
+	const approverSchemas = getOrgUnitApproverSchemas(params);
+	const recruiterSchema = getOrgUnitRecruiterSchema(params);
+
+	return {
+		mainSchema,
+		approverSchemas,
+		recruiterSchema: recruiterSchema ? [recruiterSchema] : []
+	};
 };
 
 export const getExtraApproverLevelSchema = ({
