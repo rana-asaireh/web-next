@@ -14,7 +14,7 @@ export const coursesListPrimaryFilterSchema = ({t}: {t: ITranslateFunction}): In
 	},
 	{
 		inputType: INPUT_TYPE.TEXT,
-		name: 'course_id',
+		name: 'job_code',
 		placeholder: t('enter_course_id'),
 		isDebounced: true,
 		filterConfig: {
