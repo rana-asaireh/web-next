@@ -11,20 +11,22 @@ import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/courses.permissio
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {getCourseInfoFields} from '@graduates/_lib/utils/courses';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {COURSES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 const CourseItem = ({course, onEdit, onClickDeleteOrRestore}: ICourseItemProps): ReactNode => {
 	const t = useTranslations('courses');
 	const locale = useLocale().toUpperCase();
-	const {_id, title, course_number, canEdit, deleted} = course ?? {};
+	const {_id, basic_details, job_code, canEdit, deleted} = course ?? {};
+	const {title} = basic_details ?? {};
 	const infoFields = getCourseInfoFields({course, locale, t});
 
 	return (
-		<KbLink href={`/admin/talent-acquisition/course-application/${_id}`}>
+		<KbLink href={COURSES_ROUTES.COURSE_APPLICATION({id: _id})}>
 			<Card radius="md" px={0}>
 				<Stack>
 					<Flex justify="space-between" align="center" px="md">
 						<Stack gap={0}>
-							<Text c="gray.7">#{course_number}</Text>
+							<Text c="gray.7">#{job_code}</Text>
 							<Title order={6} c={LAYOUT_COLORS.BLACK}>
 								{title ?? t('not_found')}
 							</Title>
