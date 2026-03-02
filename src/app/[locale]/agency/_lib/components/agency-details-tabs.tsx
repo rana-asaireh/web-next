@@ -5,13 +5,14 @@ import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
+import {IKbTab} from '@bloovo/web-core/ui';
 
 export const AgencyDetailsTabs = ({
 	handleChangeTab,
 	agencyTabs
 }: {
 	handleChangeTab: ({value}: {value: string}) => void;
-	agencyTabs: {label: string; value: string}[];
+	agencyTabs: IKbTab[];
 }): React.ReactNode => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('agency');
