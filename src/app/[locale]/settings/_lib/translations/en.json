@@ -959,7 +959,17 @@
 		"jobPost_eligible_candidates": "Job Post - Eligible Candidates",
 		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents",
 		"jobOffer_show_hiring_process_documents_under_offer":  "Job Offer - Show Hiring process Documents Under Offer",
-		"admins_import_users":"Admins - Import Users"
+		"admins_import_users":"Admins - Import Users",
+		"clients": "Companies",
+		"clients_list": "Companies - List",
+		"clients_create": "Companies - Create",
+		"clients_update": "Companies - Update",
+		"clients_delete": "Companies - Delete",
+		"courses": "Courses",
+		"courses_list": "Courses - List",
+		"courses_create": "Courses - Create",
+		"courses_update": "Courses - Update",
+		"courses_delete": "Courses - Delete"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",
@@ -1617,5 +1627,8 @@
 		"imported_file_is_empty": "The imported file is empty",
 		"header_mismatch_error": "Header mismatch: expected '{expected}' but found '{actual}'. Each column pair must have the same base name (e.g., 'Division_en', 'Division_ar')",
 		"invalid_header_format": "Invalid header format. Headers must come in pairs with matching names (e.g., 'Level1_en', 'Level1_ar')"
-  }
+  },
+	"job_templates": {
+
+	}
 }
