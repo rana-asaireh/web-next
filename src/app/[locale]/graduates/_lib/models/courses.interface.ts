@@ -24,47 +24,72 @@ export interface ICourseTranslation {
 	main_objectives?: string;
 }
 
-interface ICourseCommon {
-	course_id: string;
-	location_type: ICourseLocationType;
-	training_partner: string;
-	program_duration: string;
-	internal_hiring: string;
-	stage_template: string;
-	translations: Record<string, ICourseTranslation>;
-}
-
-export interface ICourse extends ICourseCommon {
-	_id: string;
-	course_number: number;
+export interface ICourseBasicDetails {
 	title: string;
-	country: IBaseLookup;
-	city: IBaseLookup;
-	sector: IBaseLookup;
-	functional_area: IBaseLookup;
-	start_date: string;
-	stages_clone: IApplicationStage[];
-	languages: ICourseLanguage[];
-	end_date: string;
-	visible_to_jobseeker: boolean | string;
 	description: string;
 	key_features: string;
 	main_objectives: string;
+	training_partner?: string;
+	program_duration?: string;
+	location_type: ICourseLocationType;
+}
+
+export interface ICourseExtraDetails {
+	job_country: IBaseLookup;
+	job_city: IBaseLookup[];
+	sector: IBaseLookup;
+	functional_area: IBaseLookup;
+	start_date: string;
+	expiry_date: string;
+	internal_hiring: string;
+}
+
+export interface ICoursePreferable {
+	languages: ICourseLanguage[];
+}
+
+export interface ICourse {
+	_id: string;
+	job_code: string;
+	job_post_number: number;
+	basic_details: ICourseBasicDetails;
+	extra_details: ICourseExtraDetails;
+	preferable: ICoursePreferable;
+	stages_clone: IApplicationStage[];
+	stage_template: string;
+	visible_to_jobseeker: boolean | string;
+	translations: Record<string, ICourseTranslation>;
 	employer: string;
 }
 
-export interface ICoursesFormValues extends ICourseCommon {
+export interface ICoursesFormValues {
 	_id?: string;
-	title: string;
-	country: string;
-	city: string;
-	sector: string;
-	languages: {language: string; level: string}[];
-	functional_area: string;
+	job_code: string;
+	basic_details: {
+		title?: string;
+		description?: string;
+		key_features?: string;
+		main_objectives?: string;
+		training_partner?: string;
+		program_duration?: string;
+		location_type: ICourseLocationType;
+	};
+	extra_details: {
+		job_country?: string;
+		job_city?: string;
+		sector?: string;
+		functional_area?: string;
+		start_date?: Date | string;
+		expiry_date?: Date | string;
+		internal_hiring: string;
+	};
+	preferable: {
+		languages: {language: string; level: string}[];
+	};
 	stages_clone: string[];
-	start_date: Date | string;
-	end_date: Date | string;
+	stage_template?: string;
 	visible_to_jobseeker: string;
+	translations: Record<string, ICourseTranslation>;
 }
 
 export interface IUseCoursesFormDataReturn {

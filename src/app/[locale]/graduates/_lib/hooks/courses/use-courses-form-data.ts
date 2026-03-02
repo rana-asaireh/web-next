@@ -14,7 +14,7 @@ export const useCoursesFormData = ({
 		url: COURSES_APIS.GET_BY_ID(courseId),
 		shouldHitApi: !!courseId
 	});
-	const {data: courseIdSuggestion, isLoading: isCourseIdSuggestionLoading} = useKbFetch<{course_id: number}>({
+	const {data: courseIdSuggestion, isLoading: isCourseIdSuggestionLoading} = useKbFetch<{job_code: number}>({
 		url: COURSES_APIS.ID_SUGGESTION,
 		shouldHitApi: !courseId
 	});
@@ -31,22 +31,38 @@ export const useCoursesFormData = ({
 				...courseData,
 				visible_to_jobseeker: courseData?.visible_to_jobseeker ? 'yes' : 'no',
 				stages_clone: courseData?.stages_clone?.map((stage) => stage._id) || [],
-				country: courseData?.country?._id,
-				city: courseData?.city?._id,
-				sector: courseData?.sector?._id,
-				functional_area: courseData?.functional_area?._id,
-				languages: courseData?.languages?.map(({language, level}) => ({language: language._id, level})) || []
+				extra_details: {
+					...courseData?.extra_details,
+					job_country: courseData?.extra_details?.job_country?._id,
+					job_city: courseData?.extra_details?.job_city?.[0]?._id,
+					sector: courseData?.extra_details?.sector?._id,
+					functional_area: courseData?.extra_details?.functional_area?._id
+				},
+				preferable: {
+					languages:
+						courseData?.preferable?.languages?.map(({language, level}) => ({
+							language: language._id,
+							level
+						})) || []
+				}
 			}
 		: {
-				course_id: courseIdSuggestion?.toString() || '',
-				location_type: 'online',
-				visible_to_jobseeker: 'yes',
-				internal_hiring: 'no'
+				job_code: courseIdSuggestion?.toString() || '',
+				basic_details: {
+					location_type: 'online'
+				},
+				extra_details: {
+					internal_hiring: 'no'
+				},
+				preferable: {
+					languages: []
+				},
+				visible_to_jobseeker: 'yes'
 			};
 
 	return {
 		courseData: courseDataDefaultValues as ICoursesFormValues,
-		courseIdSuggestion: courseIdSuggestion?.course_id,
+		courseIdSuggestion: courseIdSuggestion?.job_code,
 		defaultLanguage: defaultLanguage?.abbreviation || 'EN',
 		languageTabs,
 		isLoading
