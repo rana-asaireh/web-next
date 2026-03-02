@@ -26,12 +26,16 @@ export const useDownloadFile = (): {
 						getFileUrl: `${FILE_API_CONFIG.getFileUrl}${action ? `&public_action_id=${action}` : ''}`
 					}
 				});
-				await downloadFile({
+				const isDownloaded = await downloadFile({
 					fileUrl,
 					fileName: fileKey.split('_').splice(-1).join('_')
 				});
+
 				// Close the window after the download is initiated.
-				window?.close();
+				if (isDownloaded) setTimeout(() => window?.close(), 1000);
+				else {
+					setFileDownloadError(new Error('Failed to download the file. Please try again later.'));
+				}
 
 				return;
 			} catch (err) {

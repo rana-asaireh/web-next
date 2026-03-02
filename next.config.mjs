@@ -39,10 +39,6 @@ const nextConfig = {
 	bundlePagesRouterDependencies: true,
 	async headers() {
 		return [
-			{
-				source: '/download/:path*', 
-				headers: [{key: 'Cache-Control', value: 'no-store'}]
-			},
 			// TODO:: added for nginx and will be remove later all headers method
 			{
 				// Apply CORS headers to all routes
