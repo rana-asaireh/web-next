@@ -34,11 +34,11 @@ export interface ICourseBasicDetails {
 	location_type: ICourseLocationType;
 }
 
-export interface ICourseExtraDetails {
-	job_country: IBaseLookup;
-	job_city: IBaseLookup[];
-	sector: IBaseLookup;
-	functional_area: IBaseLookup;
+export interface ICourseExtraDetails<T = IBaseLookup> {
+	job_country: T;
+	job_city: T[];
+	sector: T;
+	functional_area: T;
 	start_date: string;
 	expiry_date: string;
 	internal_hiring: string;
@@ -65,24 +65,8 @@ export interface ICourse {
 export interface ICoursesFormValues {
 	_id?: string;
 	job_code: string;
-	basic_details: {
-		title?: string;
-		description?: string;
-		key_features?: string;
-		main_objectives?: string;
-		training_partner?: string;
-		program_duration?: string;
-		location_type: ICourseLocationType;
-	};
-	extra_details: {
-		job_country?: string;
-		job_city?: string;
-		sector?: string;
-		functional_area?: string;
-		start_date?: Date | string;
-		expiry_date?: Date | string;
-		internal_hiring: string;
-	};
+	basic_details: ICourseBasicDetails;
+	extra_details: ICourseExtraDetails<string>;
 	preferable: {
 		languages: {language: string; level: string}[];
 	};
