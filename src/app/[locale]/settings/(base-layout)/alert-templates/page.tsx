@@ -11,14 +11,14 @@ const AlertTemplatesPage = (): ReactNode => {
 
 	return (
 		<Grid>
-			<Grid.Col span={4}>
+			<Grid.Col span={{sm: 4}}>
 				<AlertTemplatesMenu
 					selectedTemplate={selectedTemplate}
 					onTemplateSelect={handleTemplateSelect}
 					onAddTemplate={handleAddTemplate}
 				/>
 			</Grid.Col>
-			<Grid.Col span={8}>
+			<Grid.Col span={{sm: 8}}>
 				<AlertTemplatesContainer selectedTemplate={selectedTemplate} isAddTemplateMode={isAddTemplateMode} />
 			</Grid.Col>
 		</Grid>
