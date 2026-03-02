@@ -34,6 +34,13 @@
 		"create_new_agency": "إنشاء وكالة جديدة",
 		"phone_number":"رقم الهاتف المحمول",
 		"select":"اختر",
-		"enter":"أدخل"
+		"enter":"أدخل",
+		"details": "التفاصيل",
+		"shared_jobs_details": "الوظائف المشاركة",
+		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
+		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
+		"employees": "الموظفين",
+		"shared_documents": "الوثائق المشاركة"
+
 	}
 }
