@@ -78,6 +78,7 @@
 		"delete_value_success": "Course {value} deleted successfully",
 		"restore_value_success": "Course {value} restored successfully",
 		"field_must_be_less_than": "{field} must be less than {value}",
-		"field_must_be_more_than": "{field} must be more than {value}"
+		"field_must_be_more_than": "{field} must be more than {value}",
+		"publish_course": "Publish Course"
 	}
 }

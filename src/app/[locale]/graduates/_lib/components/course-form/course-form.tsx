@@ -56,7 +56,7 @@ const CourseForm = ({courseData, courseIdSuggestion, defaultLanguage, languageTa
 									type: 'submit',
 									loading: isSubmitting,
 									disabled: isSubmitting,
-									label: isUpdateMode ? t('update') : t('publish')
+									label: isUpdateMode ? t('update_course') : t('publish_course')
 								}}
 							/>
 						</KbFormButtonWrapper>
