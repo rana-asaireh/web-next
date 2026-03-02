@@ -76,7 +76,7 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 						)}
 					</Box>
 					<Container fluid>
-						<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
+						<KbMainHeader sideNavList={sideNavList} opened={isNavbarOpened} toggle={toggle} />
 					</Container>
 				</AppShell.Header>
 				{!!sideNavList?.length && (
