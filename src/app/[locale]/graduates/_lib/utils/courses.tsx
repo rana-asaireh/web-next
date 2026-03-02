@@ -13,7 +13,10 @@ export const getCourseInfoFields = ({
 	locale: string;
 	t: ITranslateFunction;
 }): {label: string; value: string; icon: ReactNode}[] => {
-	const {location_type, sector, program_duration, languages} = course ?? {};
+	const {basic_details, extra_details, preferable} = course ?? {};
+	const {location_type, program_duration} = basic_details ?? {};
+	const {sector} = extra_details ?? {};
+	const {languages} = preferable ?? {};
 	const joinedLanguages =
 		languages
 			?.map((item) => getFieldTranslation({field: item.language, translationKey: 'job_post', locale}))
@@ -22,7 +25,7 @@ export const getCourseInfoFields = ({
 	return [
 		{
 			label: t('location_type'),
-			value: t(location_type) ?? t('not_found'),
+			value: !!location_type ? t(location_type) : t('not_found'),
 			icon: <IconMapPin color="var(--mantine-color-primary-filled)" size={20} stroke={2} />
 		},
 		{
