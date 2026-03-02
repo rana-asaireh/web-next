@@ -57,7 +57,7 @@ export const useCoursesActions = (): ICoursesActionsReturns => {
 			await actions[actionType](formValue);
 
 			showSuccessToast({
-				message: successMessageMap[actionType](formValue.title)
+				message: successMessageMap[actionType](formValue.basic_details?.title || formValue.title)
 			});
 
 			await revalidateByBaseApiKeys({

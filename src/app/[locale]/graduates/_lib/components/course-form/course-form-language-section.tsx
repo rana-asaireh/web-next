@@ -9,7 +9,7 @@ import React from 'react';
 import {useFieldArray} from 'react-hook-form';
 
 const CourseFormLanguagesSection = (): React.ReactNode => {
-	const {append, remove, fields} = useFieldArray({name: 'languages'});
+	const {append, remove, fields} = useFieldArray({name: 'preferable.languages'});
 	const t = useTranslations('courses');
 	const locale = useLocale();
 	const languagesInputsSchema = getCourseLanguagesInputsSchema({t, locale}).children;
@@ -21,7 +21,7 @@ const CourseFormLanguagesSection = (): React.ReactNode => {
 					<Flex key={field.id} justify="space-between" align="center" gap="xl">
 						<Flex mb="md" gap="md" w="100%">
 							{languagesInputsSchema?.map((inputSchema) => {
-								const inputName = `languages.${index}.${inputSchema.name}`;
+								const inputName = `preferable.languages.${index}.${inputSchema.name}`;
 
 								return (
 									<Box key={inputName} flex={1}>
