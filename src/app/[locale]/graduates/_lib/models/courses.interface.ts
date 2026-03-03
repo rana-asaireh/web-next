@@ -1,4 +1,5 @@
 import {IElasticResponse, IKbListCardItem, IKbTab, ITranslations} from '@bloovo/web-core/ui';
+import {ReactNode} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {UseFormReturn} from 'react-hook-form';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
@@ -52,6 +53,7 @@ export interface ICourse {
 	_id: string;
 	job_code: string;
 	job_post_number: number;
+	applied?: boolean;
 	basic_details: ICourseBasicDetails;
 	extra_details: ICourseExtraDetails;
 	preferable: ICoursePreferable;
@@ -134,6 +136,7 @@ export interface ICourseListResponse extends IElasticResponse {
 		}[];
 		total: {value: number; relation: string};
 	};
+	docs: ICourseListItem[];
 }
 
 export interface IUseCourseListReturn {
@@ -154,4 +157,33 @@ export interface ICourseItemProps {
 	course: ICourseListItem;
 	onEdit: (course: ICourseListItem) => void;
 	onClickDeleteOrRestore: (params: {actionType: ActionType; course: ICourseListItem}) => Promise<void>;
+}
+
+export interface IJobseekerCourseCardProps {
+	course: ICourseListItem;
+}
+
+export interface ICourseTranslationFields {
+	courseTitle: string;
+	courseDescription: string;
+	keyFeatures: string;
+	mainObjectives: string;
+	location: string | null;
+	languages: string;
+}
+
+export interface ICourseScheduleDetail {
+	label: string;
+	value: string;
+	icon: ReactNode;
+}
+
+export interface IJobseekerCourseDetailsSection {
+	key: string;
+	value: string | undefined;
+}
+
+export interface IJobseekerCourseDetailsSidebarField {
+	label: string;
+	value: string | ReactNode;
 }

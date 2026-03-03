@@ -1,82 +1,58 @@
 'use client';
 
-import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {KbButton, KbListPrimaryCard} from '@bloovo/web-core/ui';
-import {Box, Divider, Flex, SimpleGrid, Stack, Text} from '@mantine/core';
-import {IconClockHour5, IconLayoutGrid, IconWorld, IconLocation} from '@tabler/icons-react';
+import {formatDate} from '@bloovo/web-core/utils';
+import {KbPillInfoItem} from '@core-adapter/_lib/components/kb-pill-info-item/kb-pill-info-item';
+import {Box, Divider, Flex, SimpleGrid, Stack, Text, Title} from '@mantine/core';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
+import {useLocale, useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
+import {ICourse, IJobseekerCourseCardProps} from '@graduates/_lib/models/courses.interface';
+import {getCourseInfoFields, getCourseTranslationsFields} from '@graduates/_lib/utils/courses';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {handleRouting} from '@auth/_lib/utils/routes-management';
 
-const JobseekerCourseCard = (): ReactNode => {
-	const info = {
-		location: {
-			icon: IconLocation,
-			value: 'online'
-		},
-		sector: {
-			value: 'IT',
-			icon: IconLayoutGrid
-		},
-		duration: {
-			value: '3 months',
-			icon: IconClockHour5
-		},
-		language: {
-			value: 'Arabic',
-			icon: IconWorld
-		}
-	};
-
+const JobseekerCourseCard = ({course}: IJobseekerCourseCardProps): ReactNode => {
+	const t = useTranslations('courses');
+	const locale = useLocale();
 	const router = useRouter();
-	const handleViewAndApply = ({_id}: {_id: string}): void => {
-		router.push(JOBSEEKER_ROUTES.COURSE_DETAILS.replace('[id]', _id));
-		handleRouting({router, targetUrl: JOBSEEKER_ROUTES.COURSE_DETAILS.replace('[id]', _id)});
+	const {_id, extra_details} = course ?? {};
+	const {start_date, expiry_date} = extra_details ?? {};
+	const infoFields = getCourseInfoFields({course, locale, t});
+	const {courseTitle, location} = getCourseTranslationsFields({course: course as unknown as ICourse, locale, t});
+
+	const handleViewAndApply = (): void => {
+		handleRouting({router, targetUrl: JOBSEEKER_ROUTES.COURSE_DETAILS.replace('[id]', _id), withLocale: true});
 	};
 
 	return (
 		<KbListPrimaryCard schema={{p: 0, bd: 'none', shadow: 'none', bdrs: 'lg'}}>
 			<Stack gap="sm">
 				<Stack gap="sm" p="md">
-					<Text fw="700">Project Details</Text>
+					<Title order={6} c={LAYOUT_COLORS.BLACK}>
+						{courseTitle}
+					</Title>
 					<Flex justify="space-between" align="flex-start" gap="sm" direction={{base: 'column', sm: 'row'}}>
 						<Box>
+							{location && (
+								<Text fz="sm" c="gray.7">
+									{location}
+								</Text>
+							)}
 							<Text fz="sm" c="gray.7">
-								Tulkarm, Palestine
+								{t('posted_on', {date: formatDate({dateString: start_date, locale})})}
 							</Text>
-							<Text fz="sm" c="gray.7">
-								Posted On: 29 Aug, 2023
-							</Text>
-							<Text fz="sm" c="gray.7">
-								Closes On: 29 Sep, 2023
-							</Text>
+							{expiry_date && (
+								<Text fz="sm" c="gray.7">
+									{t('closes_on', {date: formatDate({dateString: expiry_date, locale})})}
+								</Text>
+							)}
 						</Box>
 						<SimpleGrid w={{base: '100%', sm: 'auto'}} cols={{base: 2, xl: 4}} spacing="md">
-							{Object.keys(info).map((key) => {
-								const item = info[key as keyof typeof info];
-								const Icon = item.icon;
-
-								return (
-									<Stack gap="xs" key={key}>
-										<Text c="gray.7" tt="uppercase">
-											{key}
-										</Text>
-										<Flex
-											key={key}
-											align="center"
-											bd="1px solid var(--mantine-color-disabled-border)"
-											bdrs="lg"
-											p="sm"
-											bg="gray.0"
-											gap="xs"
-											miw={{base: '50%', md: '161px'}}
-										>
-											<Icon size="18px" color="var(--mantine-primary-color-filled)" />
-											<Text>{item.value}</Text>
-										</Flex>
-									</Stack>
-								);
-							})}
+							{infoFields.map(({label, value, icon}) => (
+								<KbPillInfoItem key={label} label={label} value={value} icon={icon} />
+							))}
 						</SimpleGrid>
 					</Flex>
 				</Stack>
@@ -84,10 +60,10 @@ const JobseekerCourseCard = (): ReactNode => {
 				<Box px="md" pb="md">
 					<KbButton
 						schema={{
-							label: 'View & Apply',
+							label: t('view_and_apply'),
 							fullWidth: false
 						}}
-						onClick={() => handleViewAndApply({_id: '123'})}
+						onClick={handleViewAndApply}
 					/>
 				</Box>
 			</Stack>

@@ -1,98 +1,116 @@
 'use client';
 
-import {KbButton} from '@bloovo/web-core/ui';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {KbListPrimaryCard} from '@bloovo/web-core/ui';
+import useJobseekerCourseDetails from '@graduates/_lib/hooks/courses/use-jobseeker-course-details';
+import ApplyCourseButton from '@graduates/_lib/components/jobseeker-courses/apply-course-button';
 import {Box, Divider, Flex, Grid, SimpleGrid, Stack, Text, ThemeIcon} from '@mantine/core';
-import {IconCalendarEvent, IconCalendarX, IconClockHour5, IconMapPin} from '@tabler/icons-react';
+import {IconMapPin} from '@tabler/icons-react';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
-import {ReactNode} from 'react';
+import {useLocale, useTranslations} from 'next-intl';
+import React, {ReactNode} from 'react';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import JobSeekerCourseDetailsLoading from './job-seeker-course-details-loading';
+import {
+	getCourseContentSections,
+	getCourseScheduleDetails,
+	getCourseSidebarFields,
+	getCourseTranslationsFields
+} from '@graduates/_lib/utils/courses';
 
 const JobSeekerCoursesDetails = (): ReactNode => {
-	const info = {
-		date_created: {
-			icon: IconCalendarEvent,
-			value: '29 Aug, 2023'
-		},
-		date_closed: {
-			icon: IconCalendarX,
-			value: '29 Sep, 2023'
-		},
-		duration: {
-			icon: IconClockHour5,
-			value: '3 months'
-		}
-	};
+	const t = useTranslations('courses');
+	const locale = useLocale();
+	const defaultCardProps = {p: 0, bd: 'none', shadow: 'none', bdrs: 'lg'};
+	const {isLoading, course} = useJobseekerCourseDetails();
+	const {courseTitle, location} = getCourseTranslationsFields({course, locale, t});
+	const courseScheduleDetails = getCourseScheduleDetails({course, locale, t});
+	const sidebarFields = getCourseSidebarFields({course, locale, t});
+	const courseContentSections = getCourseContentSections({course, locale, t});
 
-	return (
-		<Stack>
-			<KbBackWithTitle title="Course Details" route={JOBSEEKER_ROUTES.ALL_COURSES} />
-			<KbListPrimaryCard>
-				<Stack>
-					<Box>
-						<Text>Course Title</Text>
-						<Text>
-							<IconMapPin /> hello
+	return isLoading ? (
+		<JobSeekerCourseDetailsLoading />
+	) : (
+		<>
+			<KbBackWithTitle title={t('course_details')} withBack withLocale route={JOBSEEKER_ROUTES.ALL_COURSES} />
+			<Stack>
+				<KbListPrimaryCard schema={{...defaultCardProps, p: 'md'}}>
+					<Box mb="md">
+						<Text tt="capitalize" fw="bold" fz="lg" c={LAYOUT_COLORS.BLACK}>
+							{courseTitle}
 						</Text>
-					</Box>
-					<Box>
-						<KbButton
-							schema={{
-								label: 'apply',
-								fullWidth: false
-							}}
-						/>
-					</Box>
-				</Stack>
-			</KbListPrimaryCard>
-			<SimpleGrid cols={3}>
-				{/* TODO: use khalid component pillinfo */}
-				{Object.keys(info).map((key) => {
-					const item = info[key as keyof typeof info];
-					const Icon = item.icon;
-
-					return (
-						<KbListPrimaryCard key={key}>
-							<Flex w="100%" align="center" gap="md">
-								<ThemeIcon size="md" variant="light">
-									<Icon />
-								</ThemeIcon>
-								<Box>
-									<Text fw="bold">{key}</Text>
-									<Text>{item.value}</Text>
-								</Box>
+						{location && (
+							<Flex align="center" gap="xs">
+								<IconMapPin size={16} color="var(--mantine-color-gray-6)" />
+								<Text fz="sm" c="gray.7">
+									{location}
+								</Text>
 							</Flex>
+						)}
+					</Box>
+					<ApplyCourseButton course={course} />
+				</KbListPrimaryCard>
+
+				<SimpleGrid cols={{base: 1, sm: 3}}>
+					{courseScheduleDetails.map(({label, value, icon}, index) => {
+						return (
+							<KbListPrimaryCard key={`${label}-${index}`} schema={{...defaultCardProps, p: 'md'}}>
+								<Flex w="100%" align="center" gap="md">
+									<ThemeIcon size="md" variant="light">
+										{icon}
+									</ThemeIcon>
+									<Box>
+										<Text fw="bold">{label}</Text>
+										<Text>{value}</Text>
+									</Box>
+								</Flex>
+							</KbListPrimaryCard>
+						);
+					})}
+				</SimpleGrid>
+
+				<Grid>
+					<Grid.Col span={{base: 12, lg: 8}}>
+						<Stack gap="md">
+							<KbListPrimaryCard schema={defaultCardProps}>
+								{courseContentSections.map(({key, value}, index) => (
+									<React.Fragment key={`${key}-${index}`}>
+										{index > 0 && <Divider />}
+										<Box px="md" py="md">
+											<Text fw="bold" mb="xs">
+												{t(key)}
+											</Text>
+
+											<Text fz="sm" c="gray.7">
+												{value ?? t('not_available')}
+											</Text>
+										</Box>
+									</React.Fragment>
+								))}
+							</KbListPrimaryCard>
+						</Stack>
+					</Grid.Col>
+
+					<Grid.Col span={{base: 12, lg: 4}}>
+						<KbListPrimaryCard schema={defaultCardProps}>
+							{sidebarFields.map(({label, value}, index) => (
+								<React.Fragment key={`${label}-${index}`}>
+									{index > 0 && <Divider />}
+									<Box px="md" py="md">
+										<Text fw="bold" mb="xs">
+											{label}
+										</Text>
+										<Text fz="sm" c="gray.7">
+											{value ?? t('not_available')}
+										</Text>
+									</Box>
+								</React.Fragment>
+							))}
 						</KbListPrimaryCard>
-					);
-				})}
-			</SimpleGrid>
-			<Grid>
-				<Grid.Col span={{base: 12, lg: 8}}>
-					<KbListPrimaryCard>
-						<Text>Course Description</Text>
-						<Text> hello</Text>
-						<Divider my="sm" />
-						<Text>Course Content</Text>
-						<Text> hello</Text>
-						<Divider my="sm" />
-						<Text>Instructor</Text>
-						<Text> hello</Text>
-					</KbListPrimaryCard>
-				</Grid.Col>
-				<Grid.Col span={{base: 12, lg: 4}}>
-					<KbListPrimaryCard>
-						<Text>Course Description</Text>
-						<Text> hello</Text>
-						<Divider my="sm" />
-						<Text>Course Content</Text>
-						<Text> hello</Text>
-						<Divider my="sm" />
-						<Text>Instructor</Text>
-						<Text> hello</Text>
-					</KbListPrimaryCard>
-				</Grid.Col>
-			</Grid>
-		</Stack>
+					</Grid.Col>
+				</Grid>
+			</Stack>
+		</>
 	);
 };
 

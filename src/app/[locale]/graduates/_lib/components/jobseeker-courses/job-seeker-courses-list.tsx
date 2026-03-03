@@ -1,24 +1,40 @@
-import JobseekerCoursesCard from '@graduates/_lib/components/jobseeker-courses/jobseeker-courses-card';
-import {SURVEY_BUILDER_API_LINKS} from '@settings/_lib/constants/api';
+'use client';
+
+import React from 'react';
+import {Stack} from '@mantine/core';
+import JobseekerCourseCard from '@graduates/_lib/components/jobseeker-courses/jobseeker-courses-card';
+import useJobseekerCoursesList from '@graduates/_lib/hooks/courses/use-jobseeker-courses-list';
+import {COURSES_APIS} from '@graduates/_lib/constants/apis';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import JobSeekerCoursesLoading from './job-seeker-courses-loading';
+import {getJobSeekerAllCoursesFilters} from '@graduates/_lib/utils/courses-list-primary-filter-schema';
+import {useTranslations} from 'next-intl';
 
 const JobSeekerCoursesList = (): React.ReactNode => {
+	const t = useTranslations('courses');
+	const {coursesList, error, isLoading} = useJobseekerCoursesList();
+	const {page, totalPages, totalDocs, docs: courseDocs = []} = coursesList || {};
+
 	return (
 		<KbPrimaryListLayout
-			// isLoading={true}
+			filterSchemaProps={{
+				filterSchema: getJobSeekerAllCoursesFilters({t}),
+				apiLink: COURSES_APIS.LIST()
+			}}
+			page={page}
+			error={error}
+			pages={totalPages}
+			isLoading={isLoading}
+			totalDocs={totalDocs}
 			contentLoading={<JobSeekerCoursesLoading />}
-			page={1}
-			pages={1}
-			totalDocs={0}
-			error={null}
-			// headerSecondaryChildren={<SurveyBuilderListHeader handleCreate={onClickCreateButton} />}
-			numberOfRightActions={2}
-			//TODO: change when the API is ready
-			searchResetConfig={{keysToRevalidate: [SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS]}}
-			searchCustomConfigs={{customSearchKey: 'name'}}
+			searchResetConfig={{keysToRevalidate: [COURSES_APIS.LIST()]}}
+			searchCustomConfigs={{customSearchKey: 'title'}}
 		>
-			<JobseekerCoursesCard />
+			<Stack gap="md">
+				{courseDocs.map((course) => (
+					<JobseekerCourseCard key={course._id} course={course} />
+				))}
+			</Stack>
 		</KbPrimaryListLayout>
 	);
 };

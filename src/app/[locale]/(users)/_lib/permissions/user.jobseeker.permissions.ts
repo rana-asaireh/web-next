@@ -1,6 +1,10 @@
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 import {IUserFullData} from '../models/user-data.interface';
+import {isJobSeeker} from '../utils/user-type';
+import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
 
 export const USER_JOBSEEKER_PERMISSIONS = {
 	canViewJobseekerProfilePage: (): IKbProtectedItem => ({
@@ -12,25 +16,55 @@ export const USER_JOBSEEKER_PERMISSIONS = {
 	canViewJobseekerSettingsPage: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.JOBSEEKER]
 	}),
-	canViewJobseekerAllCoursesPage: ({user: _user}: {user: IUserFullData}): IKbProtectedItem => ({
-		//TODO: Uncomment the below code and remove isVisible: false once the permissions are set for jobseeker courses page
-		// isVisible:
-		// 	isJobSeeker({userType: user.type}) &&
-		// 	hasPermissions({userPermissions: user.permissions, requiredPermissions: ['view_jobseeker_courses_page']})
-		isVisible: false
-	}),
-	canViewJobseekerCourseDetailsPage: ({user: _user}: {user: IUserFullData}): IKbProtectedItem => ({
-		//TODO: Uncomment the below code and remove isVisible: true once the permissions are set for jobseeker courses page
-		// isVisible:
-		// 	isJobSeeker({userType: user.type}) &&
-		// 	hasPermissions({userPermissions: user.permissions, requiredPermissions: ['view_jobseeker_courses_page']})
-		isVisible: false
-	}),
-	canViewJobseekerMyCoursesPage: ({user: _user}: {user: IUserFullData}): IKbProtectedItem => ({
-		//TODO: Uncomment the below code and remove isVisible: false once the permissions are set for jobseeker courses page
-		// isVisible:
-		// 	isJobSeeker({userType: user.type}) &&
-		// 	hasPermissions({userPermissions: user.permissions, requiredPermissions: ['view_jobseeker_courses_page']})
-		isVisible: false
-	})
+	canViewJobseekerAllCoursesPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {screen_visibility = {}} = websiteSettings || {};
+
+		return {
+			isVisible:
+				isScreenVisible({
+					screenVisibility: screen_visibility,
+					key: SCREEN_KEYS.COURSES_SCREEN
+				}) && isJobSeeker({userType: user.type})
+		};
+	},
+	canViewJobseekerCourseDetailsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {screen_visibility = {}} = websiteSettings || {};
+
+		return {
+			isVisible:
+				isScreenVisible({
+					screenVisibility: screen_visibility,
+					key: SCREEN_KEYS.COURSES_SCREEN
+				}) && isJobSeeker({userType: user.type})
+		};
+	},
+	canViewJobseekerMyCoursesPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {screen_visibility = {}} = websiteSettings || {};
+
+		return {
+			isVisible:
+				isScreenVisible({
+					screenVisibility: screen_visibility,
+					key: SCREEN_KEYS.COURSES_SCREEN
+				}) && isJobSeeker({userType: user.type})
+		};
+	}
 };
