@@ -978,6 +978,17 @@
 					"name": "Salary Scale Structure"
 				}
 			}
+		},
+		{
+			"key": "files",
+			"translations": {
+				"AR": {
+					"name": "الملفات"
+				},
+				"EN": {
+					"name": "Files"
+				}
+			}
 		}
 	]
 }
