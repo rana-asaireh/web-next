@@ -34,7 +34,7 @@ export interface IFeedbackFormCategoriesProps {
 
 export interface IFeedBackFormProps extends IFeedbackFormCategoriesProps {
 	recommendationOptions?: IRecommendationOption[];
-	title: string;
+	title?: string;
 	isInterviwerInformationShown?: boolean;
 }
 

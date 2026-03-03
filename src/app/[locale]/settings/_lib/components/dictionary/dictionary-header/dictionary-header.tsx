@@ -22,7 +22,7 @@ const DictionaryHeader = ({onClickAddButton}: {onClickAddButton: () => void}): R
 			justify="space-between"
 			w="100%"
 		>
-			<Flex gap="sm" w={{base: '100%', lg: 'auto'}} direction={{base: 'column', sm: 'row'}} mb="sm">
+			<Flex gap="sm" w={{base: '100%', lg: 'auto'}} direction={{base: 'column', sm: 'row'}}>
 				<KbProtected {...DICTIONARY_PERMISSIONS.canSyncDictionary()}>
 					<KbButton
 						schema={{

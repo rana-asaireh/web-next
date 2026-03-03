@@ -1,7 +1,9 @@
-import {Errors} from '@bloovo/web-core/models';
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
+import {IElasticResponse, IKbListCardItem, InputSchema, IKbTab} from '@bloovo/web-core/ui';
 import {TranslationValues} from 'next-intl';
-import {UseFormReturn} from 'react-hook-form';
+import {FieldArrayWithId, UseFormReturn} from 'react-hook-form';
+import {Dispatch, SetStateAction} from 'react';
+import {OrgStructureActionType} from './org-structure.type';
 
 export interface IOrganizationItemProps {
 	organization?: IOrgStructure;
@@ -29,21 +31,12 @@ export interface IOrgLevel {
 
 export interface IOrgLogo {
 	logo: string;
+	translations?: Record<string, string>;
 }
 
 export interface IOrgStructureItemActionsProps {
 	org: IOrgStructure;
 	deleted: boolean;
-}
-
-export interface IOrgStructureActionsHookReturn {
-	requiredPermissions: {
-		add: string[];
-		edit: string[];
-		deleteRestore: string[];
-	};
-	handleOrgStructureAction: ({actionType}: {actionType: string}) => Promise<void>;
-	getModalTranslations: (key: string, values?: TranslationValues) => string;
 }
 
 export interface IUseOrgStructureActions {
@@ -86,4 +79,51 @@ export interface IUseOrgStructureImport {
 	error: Errors | null;
 	resetErrors: () => void;
 	onSubmit: (values: IOrgStructureBulkImportFormData) => Promise<void>;
+}
+
+export interface IOrgStructureFormData {
+	translations: Record<string, {name: string}>;
+	logoTranslations: Record<string, string>;
+	orgLevelsCounter: number;
+	levels: {name: string}[];
+}
+
+export interface IOrgStructurePayload {
+	name: string;
+	orgLevelsCounter: number;
+	levels: {name: string; order: number}[];
+	logo: {logo: string; translations: Record<string, string>};
+	main: boolean;
+	translations: Record<string, {name: string}>;
+}
+
+export interface IUseOrgStructureActionsReturn {
+	t: ITranslateFunction;
+	methods: UseFormReturn<IOrgStructureFormData>;
+	levelsCount: number;
+	activeTab: string;
+	levels: IOrgStructureFormData['levels'];
+	fields: FieldArrayWithId<IOrgStructureFormData, 'levels', 'id'>[];
+	activeStep: string | number;
+	isLoading: boolean;
+	isUploading: boolean;
+	error: Error | null;
+	languages: IKbTab[];
+	nameSchema: InputSchema;
+	logoSchema: InputSchema;
+	defaultLangAbbr: string | undefined;
+	setActiveTab: Dispatch<SetStateAction<string>>;
+	setActiveStep: Dispatch<SetStateAction<string | number>>;
+	handleIncrement: () => void;
+	handleDecrement: () => void;
+	onSubmit: (data: IOrgStructureFormData) => Promise<void>;
+	requiredPermissions: {
+		add: string[];
+		edit: string[];
+		deleteRestore: string[];
+	};
+	handleOrgStructureAction: ({actionType}: {actionType: OrgStructureActionType}) => Promise<void>;
+	getModalTranslations: (key: string, values?: TranslationValues) => string;
+	onFileUploadStart: ({key}: {key: string}) => void;
+	onFileUploadEnd: ({key}: {key: string}) => void;
 }
