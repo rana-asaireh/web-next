@@ -98,7 +98,7 @@ export const OFFER_SETTINGS_ROUTES = {
 
 export const EVALUATION_FORM_ROUTES = {
 	LAYOUT: '/settings/evaluation-form/layout/list',
-	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`,
+	THEME: `/settings/evaluation-form/theme`,
 	EVALUATION_FORM_LAYOUTS_UPDATE: '/settings/evaluation-form/layout/update/[evaluationFormLayoutId]',
 	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create',
 	LIST: '/settings/evaluation-form/list',
