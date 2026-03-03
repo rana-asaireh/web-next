@@ -11,7 +11,8 @@ const KbTabs = ({
 	tabSchema,
 	activeTab,
 	pathname,
-	onTabChange
+	onTabChange,
+	tabListSchema
 }: IKbTabsExtendedProps): ReactNode => {
 	const router = useRouter();
 	const {bgType = 'none', bgRadius = false, ...restWrapperSchema} = tabsWrapperSchema ?? {};
@@ -57,6 +58,7 @@ const KbTabs = ({
 			activeTab={activeTab}
 			onTabChange={onTabChange}
 			{...routeMode}
+			tabListSchema={tabListSchema}
 		/>
 	);
 };

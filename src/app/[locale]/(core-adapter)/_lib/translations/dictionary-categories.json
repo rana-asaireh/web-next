@@ -264,16 +264,16 @@
 				}
 			}
 		},
-        {
-            "key": "exportable_fields",
-            "translations": {
-                "AR": {
-                    "name": "الحقول القابلة للتصدير"
-                },
-                "EN": {
-                    "name": "Exportable Fields"
-                }
-            }
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
 		},
 		{
 			"key": "face_to_face_interview",
@@ -285,7 +285,7 @@
 					"name": "Face to Face Interview Questions"
 				}
 			}
-        },
+		},
 		{
 			"key": "exportable_fields",
 			"translations": {
@@ -307,7 +307,7 @@
 					"name": "Customizing Interview Fields"
 				}
 			}
-        },
+		},
 		{
 			"key": "exportable_fields",
 			"translations": {
@@ -448,6 +448,17 @@
 				},
 				"AR": {
 					"name": "قائمة الحقول"
+				}
+			}
+		},
+		{
+			"key": "folders",
+			"translations": {
+				"EN": {
+					"name": "Folders"
+				},
+				"AR": {
+					"name": "المجلدات"
 				}
 			}
 		},
@@ -736,28 +747,28 @@
 					"name": "المصادقة"
 				}
 			}
-        },
-        {
-            "key": "job_vacancy_requisition",
-            "translations": {
-                "AR": {
-                    "name": "طلب شاغر وظيفي"
-                },
-                "EN": {
-                    "name": "Job Vacancy Requisition"
-                }
-            }
-        },
-        {
-            "key": "inviews",
-            "translations": {
-                "AR": {
-                    "name": "إنفيوز"
-                },
-                "EN": {
-                    "name": "Inviews"
-                }
-            }
+		},
+		{
+			"key": "job_vacancy_requisition",
+			"translations": {
+				"AR": {
+					"name": "طلب شاغر وظيفي"
+				},
+				"EN": {
+					"name": "Job Vacancy Requisition"
+				}
+			}
+		},
+		{
+			"key": "inviews",
+			"translations": {
+				"AR": {
+					"name": "إنفيوز"
+				},
+				"EN": {
+					"name": "Inviews"
+				}
+			}
 		},
 		{
 			"key": "job_vacancy_requisition",
@@ -858,38 +869,38 @@
 				}
 			}
 		},
+		{
+			"key": "routing_docs",
+			"translations": {
+				"AR": {
+					"name": "مستندات التوجيه"
+				},
+				"EN": {
+					"name": "Routing Docs"
+				}
+			}
+		},
       {
-        "key": "routing_docs",
+        "key": "career_fair_events",
         "translations": {
           "AR": {
-            "name": "مستندات التوجيه"
+            "name": "معارض الوظائف"
           },
           "EN": {
-            "name": "Routing Docs"
+            "name": "Career Fair Events"
           }
         }
       },
-	  {
-			"key": "career_fair_events",
+		{
+			"key": "granted_users",
 			"translations": {
 				"AR": {
-					"name": "معارض الوظائف"
+					"name": "المستخدمين الممنوحين"
 				},
 				"EN": {
-					"name": "Career Fair Events"
+					"name": "Granted Users"
 				}
 			}
-	  },
-      {
-        "key": "granted_users",
-        "translations": {
-          "AR": {
-            "name": "المستخدمين الممنوحين"
-          },
-          "EN": {
-            "name": "Granted Users"
-          }
-        }
 		},
 		{
 			"key": "org_structure_settings",
@@ -901,6 +912,94 @@
 					"name": "Org Structure Settings"
 				}
 			}
-      }
+		},
+		{
+			"key": "job_templates",
+			"translations": {
+				"AR": {
+					"name": " قوالب الوظائف"
+				},
+				"EN": {
+					"name": " Job Templates"
+				}
+			}
+		},
+		{
+			"key": "hiring_program",
+			"translations": {
+				"AR": {
+					"name": "برنامج التوظيف"
+				},
+				"EN": {
+					"name": "Hiring Program"
+				}
+			}
+		},
+		{
+			"key": "salary_range",
+			"translations": {
+				"AR": {
+					"name": "سلم الرواتب"
+				},
+				"EN": {
+					"name": "Salary Range"
+				}
+			}
+		},
+		{
+			"key": "offer_letter",
+			"translations": {
+				"AR": {
+					"name": "خطاب العرض"
+				},
+				"EN": {
+					"name": "offer letter"
+				}
+			}
+		},
+		{
+			"key": "evaluation_form",
+			"translations": {
+				"EN": {
+					"name": "Evaluation Form"
+				},
+				"AR": {
+					"name": "نموذج التقييم"
+				}
+			}
+		},
+		{
+			"key": "evaluation_form",
+			"translations": {
+				"EN": {
+					"name": "Evaluation Form"
+				},
+				"AR": {
+					"name": "نموذج التقييم"
+				}
+			}
+		},
+		{
+			"key": "salary_scale_structure",
+			"translations": {
+				"AR": {
+					"name": "هيكل سلم الرواتب"
+				},
+				"EN": {
+					"name": "Salary Scale Structure"
+				}
+			}
+		},
+		{
+			"key": "files",
+			"translations": {
+				"AR": {
+					"name": "الملفات"
+				},
+				"EN": {
+					"name": "Files"
+				}
+			}
+		}
 	]
 }

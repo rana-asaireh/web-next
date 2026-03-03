@@ -30,7 +30,7 @@ const QuestionBuilderList = (): React.ReactElement => {
 				keysToRevalidate: [QUESTION_BUILDER_API.LIST]
 			}}
 		>
-			<SimpleGrid cols={{base: 1, sm: 2, lg: 3}} spacing="sm">
+			<SimpleGrid cols={{base: 1, sm: 2, lg: 3}}>
 				{questionBuilderListData?.docs?.map((questionBuilder) => (
 					<QuestionBuilderListQuestionCard key={questionBuilder._id} questionBuilderData={questionBuilder} />
 				))}
