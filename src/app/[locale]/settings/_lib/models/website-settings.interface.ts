@@ -186,6 +186,7 @@ export interface IRecruitmentProcessSettings {
 	weighted_form_enabled: boolean;
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
+	allow_hiring_managers_group_as_interviewers: boolean;
 }
 
 export interface IJobSeekerSettings {

@@ -26,12 +26,14 @@ export const JOBS_INTERVIEWS_PERMISSIONS = {
 		return {
 			isVisible:
 				isInterviewsVisible &&
-				isSiteEmployer({user}) &&
-				hasPermissions({
-					userPermissions,
-					requiredPermissions: [USER_PERMISSIONS.INTERVIEW_SCHEDULE]
-				}) &&
-				hasRoles({userRoles, requiredRoles: [FIXED_ROLES_KEYS.INTERVIEWER.key]})
+				(hasRoles({userRoles, requiredRoles: [FIXED_ROLES_KEYS.INTERVIEWER.key]}) ||
+					isSiteEmployer({user}) ||
+					hasPermissions({
+						userPermissions,
+						requiredPermissions: [USER_PERMISSIONS.INTERVIEW_SCHEDULE]
+					}) ||
+					(!!websiteSettings?.allow_hiring_managers_group_as_interviewers &&
+						hasRoles({userRoles: user.roles, requiredRoles: [FIXED_ROLES_KEYS.HIRING_MANAGER.key]})))
 		};
 	},
 	canViewUpcomingInterviewsPage: ({
@@ -51,19 +53,19 @@ export const JOBS_INTERVIEWS_PERMISSIONS = {
 		return {
 			isVisible:
 				isInterviewsVisible &&
-				isSiteEmployer({user}) &&
-				hasPermissions({
-					userPermissions,
-					requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST]
-				}) &&
-				hasRoles({
-					userRoles,
-					requiredRoles: [
-						FIXED_ROLES_KEYS.RECRUITER.key,
-						FIXED_ROLES_KEYS.HIRING_MANAGER.key,
-						FIXED_ROLES_KEYS.INTERVIEWER.key
-					]
-				})
+				(isSiteEmployer({user}) ||
+					hasRoles({
+						userRoles,
+						requiredRoles: [
+							FIXED_ROLES_KEYS.RECRUITER.key,
+							FIXED_ROLES_KEYS.HIRING_MANAGER.key,
+							FIXED_ROLES_KEYS.INTERVIEWER.key
+						]
+					}) ||
+					hasPermissions({
+						userPermissions,
+						requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST]
+					}))
 		};
 	},
 	canViewScheduledInterviewsPage: ({
@@ -83,19 +85,19 @@ export const JOBS_INTERVIEWS_PERMISSIONS = {
 		return {
 			isVisible:
 				isInterviewsVisible &&
-				isSiteEmployer({user}) &&
-				hasPermissions({
-					userPermissions,
-					requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST]
-				}) &&
-				hasRoles({
-					userRoles,
-					requiredRoles: [
-						FIXED_ROLES_KEYS.RECRUITER.key,
-						FIXED_ROLES_KEYS.HIRING_MANAGER.key,
-						FIXED_ROLES_KEYS.INTERVIEWER.key
-					]
-				})
+				(isSiteEmployer({user}) ||
+					hasRoles({
+						userRoles,
+						requiredRoles: [
+							FIXED_ROLES_KEYS.RECRUITER.key,
+							FIXED_ROLES_KEYS.HIRING_MANAGER.key,
+							FIXED_ROLES_KEYS.INTERVIEWER.key
+						]
+					}) ||
+					hasPermissions({
+						userPermissions,
+						requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST]
+					}))
 		};
 	},
 	canViewSuggestedDatesRequestsPage: ({
@@ -105,9 +107,9 @@ export const JOBS_INTERVIEWS_PERMISSIONS = {
 		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
-		const {enable_interviewer_suggested_dates} = websiteSettings || {};
 		const {permissions: userPermissions} = user || {};
-		const {screen_visibility} = websiteSettings || {};
+		const {screen_visibility, allow_hiring_managers_group_as_interviewers, enable_interviewer_suggested_dates} =
+			websiteSettings || {};
 		const isInterviewsVisible = isScreenVisible({
 			screenVisibility: screen_visibility,
 			key: SCREEN_KEYS.INTERVIEWS_SCREEN
@@ -122,7 +124,9 @@ export const JOBS_INTERVIEWS_PERMISSIONS = {
 							userRoles: user.roles,
 							requiredRoles: [FIXED_ROLES_KEYS.INTERVIEWER.key]
 						}))) ||
-					isSuperAdmin({userPermissions}))
+					isSuperAdmin({userPermissions}) ||
+					(!!allow_hiring_managers_group_as_interviewers &&
+						hasRoles({userRoles: user.roles, requiredRoles: [FIXED_ROLES_KEYS.HIRING_MANAGER.key]})))
 		};
 	},
 	canViewPendingInterviewSchedulingPage: ({
@@ -165,19 +169,19 @@ export const JOBS_INTERVIEWS_PERMISSIONS = {
 		return {
 			isVisible:
 				isInterviewsVisible &&
-				isSiteEmployer({user}) &&
-				hasPermissions({
-					userPermissions,
-					requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST]
-				}) &&
-				hasRoles({
-					userRoles,
-					requiredRoles: [
-						FIXED_ROLES_KEYS.INTERVIEWER.key,
-						FIXED_ROLES_KEYS.HIRING_MANAGER.key,
-						FIXED_ROLES_KEYS.RECRUITER.key
-					]
-				})
+				(isSiteEmployer({user}) ||
+					hasRoles({
+						userRoles,
+						requiredRoles: [
+							FIXED_ROLES_KEYS.INTERVIEWER.key,
+							FIXED_ROLES_KEYS.HIRING_MANAGER.key,
+							FIXED_ROLES_KEYS.RECRUITER.key
+						]
+					}) ||
+					hasPermissions({
+						userPermissions,
+						requiredPermissions: [USER_PERMISSIONS.JOB_POST_LIST]
+					}))
 		};
 	}
 };
