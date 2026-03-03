@@ -119,7 +119,7 @@ const EmailTemplateDetails = ({
 							<Divider />
 						</>
 					)}
-					<Box px="md">
+					<Box px="md" py="sm" pos="sticky" top={76} bg="var(--mantine-color-body)" style={{zIndex: 100}}>
 						<EmailTemplateVariables variables={templateVariables} />
 					</Box>
 					<Divider />

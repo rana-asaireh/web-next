@@ -32,7 +32,7 @@ const AlertTemplatesContainer = ({
 	}
 
 	return (
-		<Card radius="md" px={0}>
+		<Card radius="md" px={0} style={{overflow: 'visible'}}>
 			<Title order={5} px="md">
 				{t('template_details')}
 			</Title>
