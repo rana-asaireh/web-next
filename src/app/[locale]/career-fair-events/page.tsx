@@ -1,3 +1,5 @@
+'use client';
+
 import React, {ReactNode} from 'react';
 import {CAREER_FAIR_EVENTS_API_LINKS} from '@career/_lib/constants/apis';
 import CareerFairEventsListLoading from '@career/_lib/components/career-fair-events-list/career-fair-events-list-loading';
