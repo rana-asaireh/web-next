@@ -138,8 +138,26 @@ export const getAdminJobsSideMenuLinks = ({
 		{
 			label: t('shared_applicants'),
 			route: ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
-			routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_APPLICANTS],
-			...JOBS_ONBOARDING_PERMISSIONS.canViewSharedApplicantsPage({user, websiteSettings})
+			routesToActivate: [
+				ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
+				ADMIN_JOBS_ROUTES.SHARED_APPLICANTS_PENDING,
+				ADMIN_JOBS_ROUTES.SHARED_APPLICANTS_COMPLETED
+			],
+			...JOBS_ONBOARDING_PERMISSIONS.canViewSharedApplicantsPage({user, websiteSettings}),
+			subItems: [
+				{
+					label: t('pending_shared_applicants'),
+					route: ADMIN_JOBS_ROUTES.SHARED_APPLICANTS_PENDING,
+					routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_APPLICANTS_PENDING],
+					isVisible: true
+				},
+				{
+					label: t('completed_shared_applicants'),
+					route: ADMIN_JOBS_ROUTES.SHARED_APPLICANTS_COMPLETED,
+					routesToActivate: [ADMIN_JOBS_ROUTES.SHARED_APPLICANTS_COMPLETED],
+					isVisible: true
+				}
+			]
 		}
 	];
 };

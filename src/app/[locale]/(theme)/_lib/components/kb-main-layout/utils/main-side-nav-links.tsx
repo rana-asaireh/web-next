@@ -250,6 +250,9 @@ export const mainSideNavLinkAdminUser = ({
 	websiteSettings?: IWebsiteSettings;
 	user: IUserFullData;
 }): INavItem[] => {
+	const defaultPageForJobs = JOBS_ROUTES.JOBS({t, user, websiteSettings});
+	const defaultPageFormSettings = USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({t, user, websiteSettings});
+
 	return [
 		{
 			label: t('dashboard'),
@@ -265,11 +268,12 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('jobs'),
 			icon: IconBriefcase,
-			route: JOBS_ROUTES.JOBS(user),
-			isVisible: JOBS_PERMISSIONS.canViewJobsPage({
-				user,
-				websiteSettings
-			}).isVisible,
+			route: defaultPageForJobs,
+			isVisible:
+				JOBS_PERMISSIONS.canViewJobsPage({
+					user,
+					websiteSettings
+				}).isVisible && !!defaultPageForJobs,
 			routesToActivate: [
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
@@ -339,11 +343,7 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('settings'),
 			icon: IconSettings,
-			route: USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({
-				t,
-				user,
-				websiteSettings
-			}),
+			route: defaultPageFormSettings,
 			routesToActivate: [
 				SETTINGS_ROUTES.SECURITY,
 				SETTINGS_ROUTES.DICTIONARY_SETTINGS,
@@ -386,10 +386,11 @@ export const mainSideNavLinkAdminUser = ({
 				QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER,
 				QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
 			],
-			isVisible: ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
-				websiteSettings,
-				user
-			}).isVisible
+			isVisible:
+				ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
+					websiteSettings,
+					user
+				}).isVisible && !!defaultPageFormSettings
 		}
 	];
 };
