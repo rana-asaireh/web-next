@@ -119,7 +119,13 @@ const EmailTemplateDetails = ({
 							<Divider />
 						</>
 					)}
-					<Stack pos="sticky" pt="sm" top={76} bg="var(--mantine-color-body)" style={{zIndex: 100}}>
+					<Stack
+						pos="sticky"
+						pt="sm"
+						top="var(--app-shell-header-height)"
+						bg="var(--mantine-color-body)"
+						style={{zIndex: 50}}
+					>
 						<Box px="md">
 							<EmailTemplateVariables variables={templateVariables} />
 						</Box>
