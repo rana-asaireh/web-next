@@ -1,6 +1,6 @@
 'use client';
 
-import {Stack} from '@mantine/core';
+import {Flex, Group, Stack, Text} from '@mantine/core';
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {ICareerFairEvent} from '@career/_lib/models/career-fair-events.interface';
@@ -8,9 +8,10 @@ import {CareerFairEventsCard} from '@career/_lib/components/career-fair-events-l
 import useCandidateSearchFetch from '@search/_lib/hooks/use-candidate-fetch';
 import CareerFairAppliedCandidates from '@career/_lib/components/career-fair-event-details/career-fair-applied-candidates';
 import {useCareerFairEventDetails} from '@career/_lib/hooks/career-fair-event-details/use-career-fair-event-details';
-import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {KbButton} from '@bloovo/web-core/ui';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
+import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
 
 const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
 	const t = useTranslations('career_fair_events');
@@ -25,17 +26,29 @@ const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}>
 
 	return (
 		<>
-			<KbBackWithTitle title={t('career_fair_Event_details')} withBack>
-				<KbButton
-					schema={{
-						label: t('download_career_fair_report'),
-						size: 'lg',
-						fullWidth: false,
-						loading: isDownloadCareerFairReportLoading
-					}}
-					onClick={handleDownloadCareerFairReport}
-				/>
-			</KbBackWithTitle>
+			<Flex
+				w="100%"
+				justify="space-between"
+				align={{base: 'flex-start', sm: 'center'}}
+				mb={{base: 'sm', sm: 'md'}}
+				direction={{base: 'column', sm: 'row'}}
+			>
+				<Text fw={700} fz={{base: 'md', sm: '18'}} mb={0}>
+					{t('career_fair_Event_details')}
+				</Text>
+				<Group gap="sm" justify="space-between" w={{base: '100%', sm: 'auto'}}>
+					<KbButton
+						schema={{
+							label: t('download_career_fair_report'),
+							size: 'lg',
+							fullWidth: false,
+							loading: isDownloadCareerFairReportLoading
+						}}
+						onClick={handleDownloadCareerFairReport}
+					/>
+					<KbBack route={CAREER_FAIR_EVENTS_ROUTES.LIST} withLocale />
+				</Group>
+			</Flex>
 			{!careerFairEventData ? (
 				<KbNoResultWrapper />
 			) : (
