@@ -7,7 +7,7 @@ const GrantedUsersList = ({usersListData}: {usersListData?: IGrantedUsersListRes
 	const {docs: grantedUsersList} = usersListData || {};
 
 	return (
-		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+		<SimpleGrid cols={{base: 1, lg: 2}}>
 			{grantedUsersList?.map((user: IAdminUserData) => <GrantedUsersCard user={user} key={user._id} />)}
 		</SimpleGrid>
 	);

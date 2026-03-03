@@ -28,15 +28,17 @@ import KbTestingModeBanner from './kb-testing-mode-banner';
  * @return {JSX.Element} The rendered KbProtectedBaseLayout component.
  */
 
-const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
+const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems, sideNavItems}) => {
 	const t = useTranslations('side_navigation');
 	const {userFullData: user} = useCurrentUserContext();
 	const {settings: websiteSettings} = useWebsiteSettings();
-	const sideNavList = getMainSideNavLinks({
-		t,
-		user,
-		websiteSettings
-	});
+	const sideNavList =
+		sideNavItems ||
+		getMainSideNavLinks({
+			t,
+			user,
+			websiteSettings
+		});
 	const [isNavbarOpened, {toggle}] = useDisclosure();
 	const {settings} = useWebsiteSettings();
 	const {enable_expired_system = false, system_remaining_days} = settings || {};
@@ -74,16 +76,18 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 						)}
 					</Box>
 					<Container fluid>
-						<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
+						<KbMainHeader sideNavList={sideNavList} opened={isNavbarOpened} toggle={toggle} />
 					</Container>
 				</AppShell.Header>
-				<AppShell.Navbar w="84" zIndex={1}>
-					<KbMainSideNavigationLinks
-						isNavbarOpened={isNavbarOpened}
-						navList={sideNavList}
-						subItems={subItems}
-					/>
-				</AppShell.Navbar>
+				{!!sideNavList?.length && (
+					<AppShell.Navbar w="84" zIndex={1}>
+						<KbMainSideNavigationLinks
+							isNavbarOpened={isNavbarOpened}
+							navList={sideNavList}
+							subItems={subItems}
+						/>
+					</AppShell.Navbar>
+				)}
 				<AppShell.Main bg="body">
 					<Container fluid m="0" p="md">
 						{children}

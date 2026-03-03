@@ -20,6 +20,7 @@ import {useSurveyBuilderListSchemas} from './use-survey-builder-list-schemas';
 import {useSurveyBuilderListFormValidation} from './use-survey-builder-list-form-validation';
 import {useSurveyBuilderListActions} from './use-survey-builder-list-actions';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 /**
  * Main form hook for the Survey Builder feature.
@@ -171,14 +172,12 @@ export const useSurveyBuilderListForm = ({
 			keysToRevalidate: [
 				SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS,
 				...(surveyData?._id ? [SURVEY_BUILDER_API_LINKS.GET_SURVEY_BY_ID(surveyData._id)] : [])
-			]
+			],
+			revalidate: true
 		});
 		const messageKey = isEditMode ? 'survey_updated_successfully' : 'survey_created_successfully';
 		showSuccessToast({message: t(messageKey)});
-
-		if (!isEditMode) {
-			redirectToPreviousRoute({defaultRoute: SETTINGS_SURVEY_BUILDER_ROUTES.LIST});
-		}
+		redirectToPreviousRoute({defaultRoute: getRouteWithLocale({route: SETTINGS_SURVEY_BUILDER_ROUTES.LIST})});
 	};
 
 	// Handles form submission for both create and update operations.
