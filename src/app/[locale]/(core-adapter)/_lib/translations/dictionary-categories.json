@@ -419,7 +419,7 @@
 			}
 		},
 		{
-			"key": "career_fair_events",
+			"key": "career_fair_event",
 			"translations": {
 				"EN": {
 					"name": "career_fair_events"

@@ -7,7 +7,7 @@ import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {IUseCareerFairEventCandidateItem} from '@career/_lib/models/career-fair-events.interface';
 
 export const useCareerFairEventCandidateItem = (candidateData: JobSeeker): IUseCareerFairEventCandidateItem => {
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const locale = useLocale();
 	const {full_name: fullName, profile_picture: profilePicture} = candidateData || {};
 	const careerFaiAppliedCandidateSchema = CareerFaiAppliedCandidateSchema({t, candidateData, locale});

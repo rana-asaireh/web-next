@@ -13,7 +13,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const useCareerFairEventActions = (): IUseCareerFairEventsActions => {
 	const router = useRouter();
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const [isPending, startTransition] = useTransition();
 
 	const careerFairEventsActions = ({id}: {id?: string}): FormActionHandlers => {

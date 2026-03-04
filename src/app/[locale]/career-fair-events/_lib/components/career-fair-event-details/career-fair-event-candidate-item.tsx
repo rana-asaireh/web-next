@@ -11,7 +11,7 @@ import {useTranslations} from 'next-intl';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 const CareerFairEventCandidateItem: React.FC<{candidateData: JobSeeker}> = ({candidateData}) => {
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const {fullName, imageSrc, careerFaiAppliedCandidateSchema, viewCandidateProfile} =
 		useCareerFairEventCandidateItem(candidateData);
 

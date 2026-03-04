@@ -13,7 +13,7 @@ import {CANDIDATE_SEARCH_API_LINKS} from '@search/_lib/constants/apis';
 import {getCareerFaiAppliedCandidateFilterSchema} from '@career/_lib/utils/career-fair-applied-candidate-schema';
 
 const CareerFairAppliedCandidates: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const careerFairEventId = careerFairEventData?._id;
 	const {candidateListData, errorCandidateList, isCandidateListLoading} = useCandidateSearchFetch({
 		careerFairEventId

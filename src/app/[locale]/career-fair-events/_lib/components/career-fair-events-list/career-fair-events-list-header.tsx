@@ -10,7 +10,7 @@ import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fa
 import useCareerFairEventActions from '@career/_lib/hooks/career-fair-events-list/use-career-fair-event-actions';
 
 export const CareerFairEventsListHeader = (): React.ReactElement => {
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const {onClickCreateButton} = useCareerFairEventActions();
 
 	return (

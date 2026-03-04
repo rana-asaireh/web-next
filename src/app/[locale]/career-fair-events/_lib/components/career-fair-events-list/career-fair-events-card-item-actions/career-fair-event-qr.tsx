@@ -11,7 +11,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useDisclosure} from '@mantine/hooks';
 
 const CareerFairEventQr = ({eventId = ''}: {eventId?: string}): React.ReactElement => {
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const {qrSource, handleDownload} = useQrCode({eventId});
 	const [openedQrCode, {open: openQrCode, close: closeQrCode}] = useDisclosure(false);
 

@@ -14,7 +14,7 @@ import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
 
 const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const careerFairEventId = careerFairEventData?._id || '';
 	const {canShowDeleteButton} = useCandidateSearchFetch({
 		careerFairEventId

@@ -17,7 +17,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const CareerFairEventForm: React.FC<{careerFairEventData?: ICareerFairEvent}> = ({careerFairEventData}) => {
 	const isEditMode = !!careerFairEventData?._id;
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const {methods, handleSubmit, careerFairEventFormFirstColSchema, careerFairEventFormSecondColSchema, error} =
 		useCareerFairEventForm({
 			careerFairEventData

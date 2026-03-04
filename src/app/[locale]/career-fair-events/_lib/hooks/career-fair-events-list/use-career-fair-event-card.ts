@@ -7,7 +7,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fair-events.permissions';
 
 const useCareerFairEventCard = ({careerFairEvent}: {careerFairEvent: ICareerFairEvent}): IUseCareerFairEventsCard => {
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const locale = useLocale();
 
 	const imageSrc = careerFairEvent.image

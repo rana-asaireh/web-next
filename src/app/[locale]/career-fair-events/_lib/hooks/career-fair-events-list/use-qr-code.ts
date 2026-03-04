@@ -6,7 +6,7 @@ import {IUseCareerFairEventQr} from '@career/_lib/models/career-fair-events.inte
 import {CAREER_FAIR_EVENTS_ROUTES} from '@career/_lib/constants/routes.constants';
 
 export const useQrCode = ({eventId}: {eventId: string}): IUseCareerFairEventQr => {
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const [qrSource, setQrSource] = useState<string>('');
 
 	useEffect(() => {

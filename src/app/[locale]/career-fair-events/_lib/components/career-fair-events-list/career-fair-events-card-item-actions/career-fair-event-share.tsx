@@ -12,7 +12,7 @@ import {useDisclosure} from '@mantine/hooks';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const CareerFairEventShare = ({eventId = ''}: {eventId?: string}): React.ReactElement => {
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const shareUrl = eventId
 		? `${isClient ? window.location.origin : ''}${CAREER_FAIR_EVENTS_ROUTES.REGISTRATION.replace('[id]', eventId)}`
 		: '';

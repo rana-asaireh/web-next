@@ -21,7 +21,7 @@ export const useCareerFairEventForm = ({
 }: {
 	careerFairEventData?: ICareerFairEvent;
 }): IUseCareerFairEventsFormReturn => {
-	const t = useTranslations('career_fair_events');
+	const t = useTranslations('career_fair_event');
 	const {error, setErrors, resetErrors} = useError();
 	const router = useRouter();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
