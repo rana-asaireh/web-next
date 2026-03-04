@@ -64,8 +64,8 @@ export const generateMetadata = async ({
 
 		const openGraphUrl = default_social_sharing_image
 			? getStreamableFileUrlByNextServer({
-				id: default_social_sharing_image
-			})
+					id: default_social_sharing_image
+				})
 			: logoUrl; // Use logo as fallback for OG image
 		const title = main_site_title || company_name || defaultTitle;
 		const titleResult = {

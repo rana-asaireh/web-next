@@ -3,7 +3,7 @@ import {VISA_MANAGEMENT_LINKS} from '@settings/_lib/constants/api';
 import {getStreamableFileUrl, kbFetch} from '@bloovo/web-core/utils';
 import {downloadFile} from '@bloovo/web-core/utils';
 import {IExportResponse} from '@settings/_lib/models/visa-management.interface';
-import {FILE_API_CONFIG} from '@/app/[locale]/(core-adapter)/_lib/constant/inputs';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {useSearchParams} from 'next/navigation';
 
 export const useVisaExport = (): {

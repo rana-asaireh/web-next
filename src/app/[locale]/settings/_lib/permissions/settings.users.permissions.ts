@@ -8,7 +8,7 @@ export const SETTINGS_USERS_PERMISSIONS = {
 	canViewUserRolesSettingsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.ROLES_LIST]
 	}),
-	canViewUserSettingsPage: ({
+	canViewUserSettingsList: ({
 		user,
 		websiteSettings
 	}: {
@@ -18,20 +18,59 @@ export const SETTINGS_USERS_PERMISSIONS = {
 		const {delegation_feature} = websiteSettings || {};
 
 		return {
-			requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST],
+			requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST, USER_PERMISSIONS.ROLES_LIST],
 			isVisible:
 				delegation_feature ||
 				hasPermissions({
-					requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST],
+					requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST, USER_PERMISSIONS.ROLES_LIST],
 					userPermissions: user.permissions || []
 				})
 		};
 	},
-	canViewGrantedUsersSettingsPage: ({websiteSettings}: {websiteSettings?: IWebsiteSettings}): IKbProtectedItem => {
+	canViewUserSettingsPage: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST]
+		};
+	},
+	canViewGrantedUsersSettingsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {permissions} = user || {};
 		const {delegation_feature} = websiteSettings || {};
 
 		return {
-			isVisible: !!delegation_feature
+			isVisible:
+				!!delegation_feature &&
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST],
+					userPermissions: permissions || []
+				})
 		};
-	}
+	},
+	canViewUserGroupsSettingsPage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.USERS_GROUP_LIST]
+	}),
+	//users list permissions
+	canUpdateAdminUser: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_UPDATE]
+	}),
+	canDeleteAdminUser: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_DELETE]
+	}),
+	canCreateAdminUser: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_CREATE]
+	}),
+	canExportAdminUsersToExcel: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_EXPORT]
+	}),
+	canImportAdminUsers: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_IMPORT]
+	}),
+	canEditGrantedUsers: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.ADMINS_UPDATE]
+	})
 };

@@ -22,7 +22,7 @@ import {useFileUpload} from '@bloovo/web-core/inputs';
 export const useLogoAndTheme = (): IUseLogoAndTheme => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
-	const {setErrors, resetErrors} = useError();
+	const {setErrors, resetErrors, error} = useError();
 	const {settings, isLoadingSettings, reValidateWebsiteSettings} = useWebsiteSettings();
 	const router = useRouter();
 	const {languages, defaultLanguage} = useLanguages();
@@ -102,12 +102,12 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 					inputSchema={
 						lang.is_default
 							? getLogoAndThemeInputEnSchema({
-								t
-							})
+									t
+								})
 							: getLogoAndThemeInputOtherLanguagesSchema({
-								t,
-								lang: lang.abbreviation
-							})
+									t,
+									lang: lang.abbreviation
+								})
 					}
 					onFileUploadStart={onFileUploadStart}
 					onFileUploadEnd={onFileUploadEnd}
@@ -126,6 +126,7 @@ export const useLogoAndTheme = (): IUseLogoAndTheme => {
 		defaultLanguage,
 		updateTheme,
 		onFormSubmitError,
-		getLanguageTabs
+		getLanguageTabs,
+		error
 	};
 };
