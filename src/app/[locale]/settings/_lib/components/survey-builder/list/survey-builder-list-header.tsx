@@ -17,7 +17,6 @@ export const SurveyBuilderListHeader = ({handleCreate}: {handleCreate: () => voi
 			align="flex-start"
 			justify={{base: 'flex-start', lg: 'flex-end'}}
 			wrap={{base: 'wrap', md: 'nowrap'}}
-			mb="sm"
 		>
 			<Box
 				w={{

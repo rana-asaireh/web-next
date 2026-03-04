@@ -42,7 +42,7 @@ export interface IJobseekerUserData extends IUserData {
 	is_user_switched: boolean;
 	consent_withdrawal_date?: string;
 }
-export interface IAdminUserData extends IUserData, Omit<IKbListCardItem, 'type'> {
+export interface IAdminUserData extends IUserData, Omit<IKbListCardItem, 'type' | 'employer'> {
 	phone_number: string;
 	full_name: string;
 	admin_org_structures: IRole[];
