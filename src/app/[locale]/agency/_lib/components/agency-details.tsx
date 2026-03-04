@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {Box, Grid} from '@mantine/core';
 import {useAgencyDetails} from '@agency/_lib/hooks/use-agency-details';
@@ -9,9 +7,8 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 
-export const AgencyDetails = ({agencyId, queryString}: {agencyId: string; queryString: string}): React.ReactNode => {
+export const AgencyDetails = ({agencyId}: {agencyId: string}): React.ReactNode => {
 	const router = useRouter();
-
 	const {agency, handleChangeTab, agencyTabs} = useAgencyDetails({agencyId, router});
 	if (!agency) return null;
 
@@ -21,7 +18,7 @@ export const AgencyDetails = ({agencyId, queryString}: {agencyId: string; queryS
 				<Box display={{md: 'none', base: 'block'}}>
 					<KbBackWithTitle title={'Details'} withBack route={AGENCY_ROUTES.AGENCY_LIST} />
 				</Box>
-				<AgencyItemDetails agency={agency} queryString={queryString} />
+				<AgencyItemDetails agency={agency} queryString={''} />
 			</Grid.Col>
 			<Grid.Col span={{base: 12, md: 9}}>
 				<AgencyDetailsTabs handleChangeTab={handleChangeTab} agencyTabs={agencyTabs} />

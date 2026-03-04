@@ -11,13 +11,18 @@ import {useDisclosure} from '@mantine/hooks';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {ReactNode} from 'react';
 import {IconShieldCheckFilled} from '@tabler/icons-react';
+import {useSearchParams} from 'next/navigation';
 
-export const AgencyItemDetails = ({agency, queryString}: IAgencyListItemProps): ReactNode => {
+export const AgencyItemDetails = ({agency}: IAgencyListItemProps): ReactNode => {
 	const t = useTranslations('agency');
 	const tCore = useTranslations('core');
 	const {dir} = useDirection();
 	const locale = useLocale();
-	const {onSubmit} = useAgencyListActions({queryString});
+	const {onSubmit} = useAgencyListActions({});
+	const searchParams = useSearchParams();
+	const searchParamsUrl = new URLSearchParams(searchParams);
+	if (!searchParamsUrl.get('page')) searchParamsUrl.set('page', '1');
+	const queryString = searchParamsUrl.toString();
 	const [opened, {open, close}] = useDisclosure(false);
 	const cityName = getFieldTranslation({field: agency?.city, locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: agency?.country, locale, translationKey: 'job_post'});
@@ -94,9 +99,9 @@ export const AgencyItemDetails = ({agency, queryString}: IAgencyListItemProps): 
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{agency.profiles_uploaded ?? 0}
+								{agency.jobs_active ?? 0}
 							</Text>
-							<Text size="sm">{t('profiles_uploaded')}</Text>
+							<Text size="sm">{t('jobs_active')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>

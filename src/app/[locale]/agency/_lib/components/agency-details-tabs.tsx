@@ -3,17 +3,16 @@ import React from 'react';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
-import {useScreen} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
+import {IKbTab} from '@bloovo/web-core/ui';
 
 export const AgencyDetailsTabs = ({
 	handleChangeTab,
 	agencyTabs
 }: {
 	handleChangeTab: ({value}: {value: string}) => void;
-	agencyTabs: {label: string; value: string}[];
+	agencyTabs: IKbTab[];
 }): React.ReactNode => {
-	const {isMediumScreen} = useScreen();
 	const t = useTranslations('agency');
 
 	return (
@@ -36,7 +35,6 @@ export const AgencyDetailsTabs = ({
 					}
 				}}
 				tabsWrapperSchema={{
-					orientation: isMediumScreen ? 'vertical' : 'horizontal',
 					w: '100%',
 					bdrs: 'lg',
 					bgRadius: true
@@ -45,7 +43,8 @@ export const AgencyDetailsTabs = ({
 				activeTab={'/shared-jobs'}
 				tabListSchema={{
 					grow: true,
-					w: '100%'
+					w: '100%',
+					mb: 'md'
 				}}
 			/>
 		</>

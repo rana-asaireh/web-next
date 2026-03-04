@@ -23,6 +23,7 @@ export interface IAgencySource {
 	created_at: string;
 	updated_at: string;
 	full_name: string;
+	jobs_active: number;
 }
 
 /**

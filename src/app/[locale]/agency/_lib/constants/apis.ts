@@ -6,5 +6,6 @@ export const AGENCY_APIS = {
 	CREATE: '/agencies',
 	UPDATE: ({agencyId}: {agencyId: string}): string => `/agencies/${agencyId}`,
 	DELETE: ({agencyId, isRestore = false}: {agencyId: string; isRestore?: boolean}): string =>
-		`/agencies/${agencyId}${isRestore ? '?_restore=true' : ''}`
+		`/agencies/${agencyId}${isRestore ? '?_restore=true' : ''}`,
+	GET_SHEARED_JOBS: ({agencyId}: {agencyId: string}): string => `/agencies/shared-jobs?agency=${agencyId}`
 };
