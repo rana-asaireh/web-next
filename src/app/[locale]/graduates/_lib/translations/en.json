@@ -80,9 +80,7 @@
 		"field_must_be_less_than": "{field} must be less than {value}",
 		"field_must_be_more_than": "{field} must be more than {value}",
 		"publish_course": "Publish Course"
-	}
-}
-
+	},
 	"graduates_search": {
 		"unlink_candidate_with_company": "Unlink candidate with company",
 		"link_to": "Link to: {name}",

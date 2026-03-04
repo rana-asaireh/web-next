@@ -80,9 +80,7 @@
 		"field_must_be_less_than": "{field} يجب أن يكون أقل من {value}",
 		"field_must_be_more_than": "{field} يجب أن يكون أكثر من {value}",
 		"publish_course": "نشر الدورة"
-	}
-}
-
+	},
 	"graduates_search": {
 		"unlink_candidate_with_company": "إلغاء ربط المرشح بالشركة",
 		"link_to": "ربط مع: {name}",
