@@ -52,6 +52,7 @@ export const getOrgStructureNameSchema = ({
 		name: `translations.${lang}.name`,
 		label: t('name_of_organization'),
 		placeholder: t('enter'),
+		isRequired: isDefaultLang,
 		validations: isDefaultLang ? [{rule: 'required'}] : []
 	};
 };
@@ -93,5 +94,31 @@ export const getOrgStructureLevelSchema = ({t, index}: {t: ITranslateFunction; i
 		placeholder: t('enter'),
 		validations: [{rule: 'required'}],
 		isDebounced: true
+	};
+};
+
+export const getOrgStructureLevelsArraySchema = ({
+	t,
+	name = 'levels',
+	counterName = 'orgLevelsCounter',
+	formSchemaName = false
+}: {
+	t: ITranslateFunction;
+	name?: string;
+	counterName?: string;
+	formSchemaName?: boolean;
+}): InputSchema => {
+	const levelSchema = getOrgStructureLevelSchema({t, index: 0});
+
+	return {
+		inputType: INPUT_TYPE.COMPOSITE,
+		name,
+		children: [
+			{
+				...levelSchema,
+				name: formSchemaName ? 'name' : levelSchema.name
+			},
+			{name: counterName, inputType: INPUT_TYPE.NUMBER}
+		]
 	};
 };
