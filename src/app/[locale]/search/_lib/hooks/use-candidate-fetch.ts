@@ -3,17 +3,41 @@ import {useSearchParams} from 'next/navigation';
 import {IUseCandidateListFetch, JobSeekers} from '@career/_lib/models/candidate-search-list.interface';
 import {CANDIDATE_SEARCH_API_LINKS} from '@search/_lib/constants/apis';
 import {appendAdditionalParamsIntoUrlQuery, appendQueryParam} from '@bloovo/web-core/utils';
+import {useEffect} from 'react';
 
-const useCandidateSearchFetch = ({careerFairEventId}: {careerFairEventId?: string}): IUseCandidateListFetch => {
+const useCandidateSearchFetch = ({
+	additionalParams
+}: {
+	additionalParams?: {
+		paramKey: string;
+		paramValue: string;
+	};
+}): IUseCandidateListFetch => {
 	const searchParams = useSearchParams();
-	const restQueryString = appendAdditionalParamsIntoUrlQuery({
-		additionalParams: appendQueryParam({
-			value: careerFairEventId,
-			key: 'career_fair_event',
-			includeAmpersandPrefix: Boolean(searchParams.toString())
-		}),
-		searchParams
-	});
+	let queryString = '';
+	const restQueryString = additionalParams?.paramKey
+		? appendAdditionalParamsIntoUrlQuery({
+				additionalParams: appendQueryParam({
+					value: additionalParams.paramValue,
+					key: additionalParams.paramKey,
+					includeAmpersandPrefix: Boolean(searchParams.toString())
+				}),
+				searchParams
+			})
+		: '';
+
+	const buildDynamicQueryString = () => {
+		const {paramKey, paramValue} = additionalParams || {};
+		if (paramKey) {
+			const params = new URLSearchParams(searchParams);
+			params.delete(paramKey);
+			queryString = !!params.toString() ? `&${paramKey}=${paramValue}` : `?${paramKey}=${paramValue}`;
+		}
+	};
+
+	useEffect(() => {
+		buildDynamicQueryString();
+	}, [searchParams]);
 
 	const {
 		data: candidateListData,
@@ -28,6 +52,7 @@ const useCandidateSearchFetch = ({careerFairEventId}: {careerFairEventId?: strin
 	);
 
 	return {
+		queryString,
 		canShowDeleteButton,
 		candidateListData,
 		isCandidateListLoading,

@@ -17,7 +17,10 @@ const CareerFairEventDetails: React.FC<{careerFairEventData?: ICareerFairEvent}>
 	const t = useTranslations('career_fair_event');
 	const careerFairEventId = careerFairEventData?._id || '';
 	const {canShowDeleteButton} = useCandidateSearchFetch({
-		careerFairEventId
+		additionalParams: {
+			paramKey: 'career_fair_event',
+			paramValue: careerFairEventId
+		}
 	});
 	const {isDownloadCareerFairReportLoading, handleDownloadCareerFairReport} = useCareerFairEventDetails({
 		careerFairEventId,
