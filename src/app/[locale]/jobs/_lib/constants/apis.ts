@@ -40,3 +40,36 @@ export const HIRING_PROCESS_API_LINKS = {
 	GET_DOCUMENTS: '',
 	DOWNLOAD_ALL_DOCUMENTS: ''
 };
+export const JOB_TEMPLATES_APIS = {
+	GET_JOB_TEMPLATES_LIST: '/job-templates',
+	DELETE_JOB_TEMPLATES_LIST: ({
+		jobTemplateId: jobTemplateId,
+		isRestore
+	}: {
+		jobTemplateId: string;
+		isRestore?: boolean;
+	}): string => `/job-templates/${jobTemplateId}?_restore=${isRestore}`,
+	GET_ORGANIZATIONS_LIST: '/org-structures/current-user?populate=false'
+};
+
+export const APPLICATION_STAGES_API_LINKS = {
+	GET_STAGE_TEMPLATES: '/stage-templates',
+	GET_APPLICATION_STAGES_FOR_JOB_POST: '/application-stages/for-job-post',
+	GET_STAGE_TEMPLATE_APPLICATION_STAGES: ({
+		templateId,
+		limit = 10,
+		sort = 'order:asc'
+	}: {
+		templateId: string;
+		limit?: number;
+		sort?: string;
+	}): string => {
+		const params = new URLSearchParams({
+			template: templateId,
+			limit: String(limit),
+			sort
+		});
+
+		return `/application-stages?${params.toString()}`;
+	}
+};

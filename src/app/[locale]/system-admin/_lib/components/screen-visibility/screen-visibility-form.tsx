@@ -14,15 +14,15 @@ import ScreenVisibilityItemSection from './screen-visibility-item-section';
 
 const ScreenVisibilityForm = ({
 	inputSchema,
-	defaultValues
+	defaultScreenVisibilityValues
 }: {
 	inputSchema: InputSchema[];
-	defaultValues?: Record<string, boolean>;
+	defaultScreenVisibilityValues?: Record<string, boolean>;
 }): ReactNode => {
 	const t = useTranslations('screen_visibility');
 	const form = useZodForm({
 		inputSchema,
-		defaultValues
+		defaultValues: defaultScreenVisibilityValues
 	});
 	const {onSubmit} = useScreenVisibilityForm();
 

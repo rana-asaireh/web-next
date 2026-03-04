@@ -53,7 +53,12 @@ import {
 	FORM_BUILDER_ROUTES,
 	SYSTEM_USER_CUSTOMIZATION_ROUTES
 } from '@system-admin/_lib/constants/routes.constants';
-import {JOBS_ROUTES, JOBSEEKER_JOB_ROUTES, ADMIN_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {
+	JOBS_ROUTES,
+	JOBSEEKER_JOB_ROUTES,
+	ADMIN_JOBS_ROUTES,
+	COURSES_ROUTES
+} from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
@@ -63,6 +68,7 @@ import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.const
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {GRADUATE_SEARCH_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
 import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -290,7 +296,10 @@ export const mainSideNavLinkAdminUser = ({
 				ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
 				ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES,
 				ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
-				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS
+				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
+				COURSES_ROUTES.LIST,
+				COURSES_ROUTES.CREATE,
+				COURSES_ROUTES.UPDATE()
 			]
 		},
 		{
@@ -396,6 +405,7 @@ export const mainSideNavLinkAdminUser = ({
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				COMPANIES_ROUTES.COMPANIES_LIST,
 				QUESTION_BUILDER_ROUTES.QUESTION_BUILDER_LIST,
 				QUESTION_BUILDER_ROUTES.CREATE_QUESTION_BUILDER,
 				QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER
