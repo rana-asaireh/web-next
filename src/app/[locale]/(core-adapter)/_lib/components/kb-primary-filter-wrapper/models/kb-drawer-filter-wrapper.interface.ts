@@ -6,4 +6,7 @@ export interface IKbDrawerFilterWrapperProps {
 	searchParamsUrl: Record<string, string | string[]>;
 	buttonSchema?: IKbButton;
 	updateOnSubmit?: boolean;
+	filterStaticSearchParams?: {
+		[key: string]: string;
+	};
 }

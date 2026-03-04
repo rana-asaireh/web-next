@@ -13,6 +13,7 @@ import KbPrimaryListLayoutHeader from './kb-primary-list-layout-header';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 import {KbNoRecordFound} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-record-found';
 import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-loading';
+import {IKbDrawerFilterWrapperProps} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/models/kb-drawer-filter-wrapper.interface';
 
 /**
  * KbPrimaryListLayout - A reusable layout component for base list pages
@@ -79,11 +80,21 @@ const KbPrimaryListLayout = ({
 	updateOnSubmit
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
+	const {filterStaticSearchParams} = filterSchemaProps as IKbDrawerFilterWrapperProps;
 
 	const searchParamsUrl: Record<string, string[]> = {};
 
 	if (searchParams) {
 		for (const [key, value] of searchParams.entries()) {
+			if (searchParamsUrl[key]) {
+				searchParamsUrl[key].push(value);
+			} else {
+				searchParamsUrl[key] = [value];
+			}
+		}
+	}
+	if (filterStaticSearchParams) {
+		for (const [key, value] of Object.entries(filterStaticSearchParams)) {
 			if (searchParamsUrl[key]) {
 				searchParamsUrl[key].push(value);
 			} else {

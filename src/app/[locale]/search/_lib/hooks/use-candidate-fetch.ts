@@ -10,7 +10,7 @@ const useCandidateSearchFetch = ({careerFairEventId}: {careerFairEventId?: strin
 		additionalParams: appendQueryParam({
 			value: careerFairEventId,
 			key: 'career_fair_event',
-			includeAmpersandPrefix: false
+			includeAmpersandPrefix: Boolean(searchParams.toString())
 		}),
 		searchParams
 	});
