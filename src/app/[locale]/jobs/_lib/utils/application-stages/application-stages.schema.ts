@@ -5,18 +5,15 @@ import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {APPLICATION_STAGES_API_LINKS} from '@jobs/_lib/constants/apis';
-import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface';
 
 export const getDefaultApplicationStagesSchema = ({
 	t,
 	locale,
-	stagesOptions,
-	isStageTemplateEnabled
+	stagesOptions
 }: {
 	t: ITranslateFunction;
 	locale: string;
 	stagesOptions?: OptionsCallback;
-	isStageTemplateEnabled?: boolean;
 }): InputSchema[] => {
 	const stageTemplateSchema: InputSchema = {
 		inputType: INPUT_TYPE.DROPDOWN,
@@ -47,21 +44,7 @@ export const getDefaultApplicationStagesSchema = ({
 		validations: [{rule: VALIDATION_RULES.REQUIRED}],
 		multiselect: true,
 		SWRConfig,
-		...(!isStageTemplateEnabled
-			? {
-					dropdownConfig: {
-						api: APPLICATION_STAGES_API_LINKS.GET_APPLICATION_STAGES_FOR_JOB_POST
-					},
-					options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
-						return (data as IApplicationStage[]).map((stage) => ({
-							id: stage._id,
-							value: stage._id,
-							label: getFieldTranslation({field: stage, locale}),
-							disabled: stage.fixed
-						}));
-					}
-				}
-			: {options: stagesOptions})
+		options: stagesOptions
 	};
 
 	return [stageTemplateSchema, stagesCloneSchema];

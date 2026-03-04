@@ -7,7 +7,8 @@ import {getDefaultApplicationStagesSchema} from '@jobs/_lib/utils/application-st
 import {APPLICATION_STAGES_API_LINKS} from '@jobs/_lib/constants/apis';
 import {
 	buildStagesDropdownOptions,
-	getOrderedSelectedStageIds
+	getOrderedSelectedStageIds,
+	getStagesIds
 } from '@jobs/_lib/utils/application-stages/application-stages';
 import {
 	IApplicationStage,
@@ -23,40 +24,64 @@ export const useApplicationStagesFormSelector = ({
 	const locale = useLocale();
 	const {setValue} = useFormContext();
 	const {settings: {stage_templates_enabled: isStageTemplateEnabled = false} = {}} = useWebsiteSettings();
-
 	const activeSchema: InputSchema[] = schema
 		? schema
 		: getDefaultApplicationStagesSchema({
 				t,
 				locale,
-				isStageTemplateEnabled,
-				stagesOptions: () => buildStagesDropdownOptions({stages: stagesData, locale})
+				stagesOptions: () =>
+					buildStagesDropdownOptions({
+						stages: isStageTemplateEnabled ? selectedTemplateStages : defaultStagesData,
+						locale
+					})
 			});
 
 	const [stageTemplatesSchema, stageCloneSchema] = activeSchema;
 	const stageTemplateFieldName = stageTemplatesSchema.name;
 	const stagesCloneFieldName = stageCloneSchema.name;
 	const stageTemplateValue = useWatch({name: stageTemplateFieldName});
-	const {data, isLoading} = useKbFetch<{docs: IApplicationStage[]}>({
+
+	// --- Template-based stages fetch (only when templates are enabled) ---
+	const {data: templateStagesData, isLoading: isTemplateStagesLoading} = useKbFetch<{
+		docs: IApplicationStage[];
+	}>({
 		url: APPLICATION_STAGES_API_LINKS.GET_STAGE_TEMPLATE_APPLICATION_STAGES({
 			templateId: stageTemplateValue,
 			limit: 4000
 		}),
 		shouldHitApi: isStageTemplateEnabled && !!stageTemplateValue
 	});
-	const stagesData = data?.docs || [];
+	const selectedTemplateStages = templateStagesData?.docs || [];
 	const isTemplateChangedByUserRef = useRef(false);
+
+	// --- Default stages fetch (only when templates are disabled) ---
+	const {data: defaultStagesData = [], isLoading: isDefaultStagesLoading} = useKbFetch<IApplicationStage[]>({
+		url: APPLICATION_STAGES_API_LINKS.GET_APPLICATION_STAGES_FOR_JOB_POST,
+		shouldHitApi: !isStageTemplateEnabled
+	});
 
 	// Auto-select all stages when a new template's data loads
 	// isTemplateChangedByUserRef is used to check if the stage template was changed by user,
 	// to not affect on form default values
 	useEffect(() => {
-		if (!isLoading && stagesData.length && isTemplateChangedByUserRef.current) {
-			const allStageIds = stagesData.map((stage) => stage._id);
+		if (
+			isStageTemplateEnabled &&
+			!isTemplateStagesLoading &&
+			selectedTemplateStages.length &&
+			isTemplateChangedByUserRef.current
+		) {
+			const allStageIds = getStagesIds(selectedTemplateStages);
 			setValue(stagesCloneFieldName, allStageIds);
 			isTemplateChangedByUserRef.current = false;
 		}
-	}, [stagesData, isLoading]);
+	}, [selectedTemplateStages, isTemplateStagesLoading]);
+
+	useEffect(() => {
+		if (!isStageTemplateEnabled && defaultStagesData.length) {
+			const defaultStageIds = getStagesIds(defaultStagesData);
+			setValue(stagesCloneFieldName, defaultStageIds);
+		}
+	}, [defaultStagesData, isDefaultStagesLoading, isStageTemplateEnabled]);
 
 	const onTemplateChange = ({inputValue}: {inputValue?: ValuesTypes}) => {
 		isTemplateChangedByUserRef.current = true;
@@ -66,9 +91,9 @@ export const useApplicationStagesFormSelector = ({
 	};
 
 	const onStagesCloneChange = ({inputValue}: {inputValue?: ValuesTypes}) => {
-		if (!stagesData.length || !Array.isArray(inputValue)) return;
+		if (!selectedTemplateStages.length || !Array.isArray(inputValue)) return;
 		const selectedIds = inputValue as string[];
-		const sortedStagesIdsBasedOnOrder = getOrderedSelectedStageIds({stages: stagesData, selectedIds});
+		const sortedStagesIdsBasedOnOrder = getOrderedSelectedStageIds({stages: selectedTemplateStages, selectedIds});
 
 		// Only update the form value if the order has changed to prevent unnecessary re-renders
 		if (JSON.stringify(selectedIds) !== JSON.stringify(sortedStagesIdsBasedOnOrder)) {
