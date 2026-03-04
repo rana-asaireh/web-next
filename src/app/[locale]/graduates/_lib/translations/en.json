@@ -64,7 +64,7 @@
 		"select_start_date": "Select start date",
 		"select_end_date": "Select end date",
 		"not_found": "N/A",
-		"comma_with_space": ", ",
+		"comma": ", ",
 		"delete_title": "Delete",
 		"delete_content": "Are you sure you want to delete {name}?",
 		"restore_title": "Restore",

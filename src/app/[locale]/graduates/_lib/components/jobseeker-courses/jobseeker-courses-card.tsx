@@ -1,9 +1,9 @@
 'use client';
 
-import {KbButton, KbListPrimaryCard} from '@bloovo/web-core/ui';
+import {KbButton, KbListPrimaryCard, KbTruncatedText} from '@bloovo/web-core/ui';
 import {formatDate} from '@bloovo/web-core/utils';
 import {KbPillInfoItem} from '@core-adapter/_lib/components/kb-pill-info-item/kb-pill-info-item';
-import {Box, Divider, Flex, SimpleGrid, Stack, Text, Title} from '@mantine/core';
+import {Box, Divider, Flex, SimpleGrid, Stack, Text} from '@mantine/core';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 import {useLocale, useTranslations} from 'next-intl';
@@ -30,9 +30,12 @@ const JobseekerCourseCard = ({course}: IJobseekerCourseCardProps): ReactNode => 
 		<KbListPrimaryCard schema={{p: 0, bd: 'none', shadow: 'none', bdrs: 'lg'}}>
 			<Stack gap="sm">
 				<Stack gap="sm" p="md">
-					<Title order={6} c={LAYOUT_COLORS.BLACK}>
+					<KbTruncatedText
+						tooltipText={courseTitle}
+						textSchema={{tt: 'capitalize', fw: 'bold', fz: 'md', c: LAYOUT_COLORS.BLACK}}
+					>
 						{courseTitle}
-					</Title>
+					</KbTruncatedText>
 					<Flex justify="space-between" align="flex-start" gap="sm" direction={{base: 'column', sm: 'row'}}>
 						<Box>
 							{location && (

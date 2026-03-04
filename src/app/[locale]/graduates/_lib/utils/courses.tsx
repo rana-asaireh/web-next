@@ -1,8 +1,8 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {
-	ICourse,
 	ICourseBasicDetails,
+	ICourseDetailsParams,
 	ICourseLanguage,
 	ICourseListItem,
 	ICourseScheduleDetail,
@@ -22,12 +22,6 @@ import {
 import {ReactNode} from 'react';
 import {TranslationDetails} from '@bloovo/web-core/ui';
 
-type ICourseDetailsParams = {
-	course: ICourse | undefined;
-	locale: string;
-	t: ITranslateFunction;
-};
-
 const getTranslatedLanguages = ({
 	languages,
 	locale,
@@ -39,7 +33,7 @@ const getTranslatedLanguages = ({
 }): string =>
 	languages
 		?.map((item) => getFieldTranslation({field: item.language, translationKey: 'job_post', locale}))
-		.join(t('comma_with_space')) || t('not_available');
+		.join(t('comma')) || t('not_available');
 
 export const getCourseTranslationsFields = ({course, locale, t}: ICourseDetailsParams): ICourseTranslationFields => {
 	const {basic_details, extra_details, preferable} = course ?? {};
@@ -67,7 +61,7 @@ export const getCourseTranslationsFields = ({course, locale, t}: ICourseDetailsP
 	const countryName = job_country
 		? getFieldTranslation({field: job_country, translationKey: 'job_post', locale: locale})
 		: undefined;
-	const location = [cityName, countryName].filter(Boolean).join(t('comma_with_space')) || null;
+	const location = [cityName, countryName].filter(Boolean).join(t('comma')) || null;
 	const languages = getTranslatedLanguages({languages: preferable?.languages, locale: locale, t});
 
 	return {courseTitle, courseDescription, keyFeatures, mainObjectives, location, languages};

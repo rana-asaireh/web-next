@@ -1,7 +1,7 @@
 'use client';
 
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
+import {KbListPrimaryCard, KbTruncatedText} from '@bloovo/web-core/ui';
 import useJobseekerCourseDetails from '@graduates/_lib/hooks/courses/use-jobseeker-course-details';
 import ApplyCourseButton from '@graduates/_lib/components/jobseeker-courses/apply-course-button';
 import {Box, Divider, Flex, Grid, SimpleGrid, Stack, Text, ThemeIcon} from '@mantine/core';
@@ -35,10 +35,13 @@ const JobSeekerCoursesDetails = (): ReactNode => {
 			<KbBackWithTitle title={t('course_details')} withBack withLocale route={JOBSEEKER_ROUTES.ALL_COURSES} />
 			<Stack>
 				<KbListPrimaryCard schema={{...defaultCardProps, p: 'md'}}>
-					<Box mb="md">
-						<Text tt="capitalize" fw="bold" fz="lg" c={LAYOUT_COLORS.BLACK}>
+					<Box mb="md" maw={{base: '100%', md: '50%'}}>
+						<KbTruncatedText
+							tooltipText={courseTitle}
+							textSchema={{tt: 'capitalize', fw: 'bold', fz: 'lg', c: LAYOUT_COLORS.BLACK}}
+						>
 							{courseTitle}
-						</Text>
+						</KbTruncatedText>
 						{location && (
 							<Flex align="center" gap="xs">
 								<IconMapPin size={16} color="var(--mantine-color-gray-6)" />

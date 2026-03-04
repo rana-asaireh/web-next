@@ -64,7 +64,7 @@
 		"select_start_date": "اختر تاريخ البدء",
 		"select_end_date": "اختر تاريخ الانتهاء",
 		"not_found": "غير متاح",
-		"comma_with_space": "، ",
+		"comma": "، ",
 		"delete_title": "حذف",
 		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
 		"restore_title": "استعادة",

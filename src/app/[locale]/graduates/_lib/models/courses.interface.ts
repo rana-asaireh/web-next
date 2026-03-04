@@ -5,6 +5,7 @@ import {UseFormReturn} from 'react-hook-form';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 // ── Shared Types ──
 
@@ -186,4 +187,10 @@ export interface IJobseekerCourseDetailsSection {
 export interface IJobseekerCourseDetailsSidebarField {
 	label: string;
 	value: string | ReactNode;
+}
+
+export interface ICourseDetailsParams {
+	course?: ICourse;
+	locale: string;
+	t: ITranslateFunction;
 }
