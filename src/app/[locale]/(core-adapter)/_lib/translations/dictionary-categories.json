@@ -989,6 +989,17 @@
 					"name": "Files"
 				}
 			}
+		},
+		{
+			"key": "stages_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ المراحل"
+				},
+				"EN": {
+					"name": "Stages Builder"
+				}
+			}
 		}
 	]
 }
