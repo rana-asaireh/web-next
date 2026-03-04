@@ -9,7 +9,7 @@ import {useJobTemplatesHeader} from '@settings/_lib/hooks/job-templates/use-job-
 import {JobTemplatesDownloadModal} from '@settings/_lib/components/job-templates/job-templates-download-modal';
 import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 import {useScreen} from '@bloovo/web-core/hooks';
-import {getJobTemplatesDownload, getJobTemplatesImport} from '@settings/_lib/utils/job-templates/job-templates.schema';
+import {getJobTemplatesDownload, getJobTemplatesImport} from '@settings/_lib/utils/job-templates/job-templates-schema';
 import {JobTemplatesImportModal} from '@settings/_lib/components/job-templates/job-templates-import-modal';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@users/_lib/constants/user.job-templete.permissions';
 

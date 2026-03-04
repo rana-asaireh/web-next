@@ -1,7 +1,6 @@
 import {KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {useEffect} from 'react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {Box, List} from '@mantine/core';
@@ -19,7 +18,6 @@ export const JobTemplatesImportModal = ({
 }): React.ReactElement => {
 	const {
 		isImporting,
-		setValidationErrorsMessage,
 		validationErrorsMessage,
 		onFileUpload,
 		isUploading,
@@ -27,14 +25,9 @@ export const JobTemplatesImportModal = ({
 		onFileUploadEnd,
 		inputSchema,
 		methods
-	} = useImportJobTemplates({closeImportModal, openValidationModal});
+	} = useImportJobTemplates({closeImportModal, openValidationModal, isImportModalOpened});
 	const t = useTranslations('job_templates');
 	const tCore = useTranslations('core');
-
-	useEffect(() => {
-		methods.reset();
-		setValidationErrorsMessage([]);
-	}, [isImportModalOpened]);
 
 	return (
 		<KbModal
@@ -59,7 +52,7 @@ export const JobTemplatesImportModal = ({
 							onFileUploadEnd={onFileUploadEnd}
 						/>
 					))}
-					{validationErrorsMessage && (
+					{!!validationErrorsMessage?.length && (
 						<Box mt="lg">
 							<KbBlockquoteMessage>
 								<List>

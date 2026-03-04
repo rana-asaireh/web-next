@@ -43,7 +43,7 @@ const parseRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObjec
 	const headers: string[] = (header?.values as string[]) || [];
 
 	// Find org structure column indices
-	const orgStructureColIndex = headers.findIndex((col) =>
+	const orgStructureColIndex = headers?.findIndex((col) =>
 		['Org Structure  / optional', 'الهياكل التنظيمية / اختياري']?.includes(col)
 	);
 	const salaryScaleColIndex = headers.findIndex((col) =>
