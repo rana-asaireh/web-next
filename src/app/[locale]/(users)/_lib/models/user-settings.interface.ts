@@ -1,5 +1,4 @@
-import {IElasticResponse} from '@bloovo/web-core/ui';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {IElasticResponse, InputSchema} from '@bloovo/web-core/ui';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
@@ -112,10 +111,8 @@ export interface IUpdateEmployerProfilePayload {
 	company_size: string;
 	cr_number: string;
 	website_url?: string;
-	mother_company_location?: {
-		mother_company_country: string | null;
-		mother_company_city: string | null;
-	};
+	mother_company_country?: string;
+	mother_company_city?: string;
 	first_name: string;
 	last_name: string;
 	phone_number: string;

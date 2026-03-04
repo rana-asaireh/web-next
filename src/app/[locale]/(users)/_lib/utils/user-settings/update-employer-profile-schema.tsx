@@ -160,7 +160,7 @@ export const getUpdateEmployerProfileSchema = ({
 				validations: [{rule: 'required'}]
 			},
 			{
-				inputType: INPUT_TYPE.TEXT,
+				inputType: INPUT_TYPE.URL,
 				name: 'website_url',
 				label: t('website_url'),
 				placeholder: t('enter'),
