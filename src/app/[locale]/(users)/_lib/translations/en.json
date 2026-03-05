@@ -133,8 +133,6 @@
 		"new_password": "New Password",
 		"confirm_new_password": "Confirm New Password",
 		"current_password": "Current Password",
-		"enter": "Enter",
-		"select": "Select",
 		"new_password_must_be_different_current_password": "New password must be different from current password",
 		"mfa_header": "Multi-factor Authentication",
 		"scan_qr_code": "Scan Qr code and enter the code using google authenticators app",
@@ -172,6 +170,8 @@
 		"po_box": "P.O Box",
 		"profile_picture": "Profile Picture",
 		"cover_picture": "Cover Picture",
+		"enter": "Enter",
+		"select": "Select",
 		"company_email": "Company Email",
 		"login_email": "Login Email",
 		"employer_profile_updated_successfully": "Employer profile updated successfully"

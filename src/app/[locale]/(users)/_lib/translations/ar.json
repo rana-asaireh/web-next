@@ -30,6 +30,7 @@
 		"user_roles_title": "أدوار المستخدم",
 		"org_structures_title": "الهياكل التنظيمية",
 		"no_organization_structure_assigned": "لا يوجد هيكل تنظيمي",
+		"no_roles_assigned":"لا يوجد ادوار",
 		"modal_first_name_label": "الاسم الأول",
 		"modal_last_name_label": "اسم العائلة",
 		"modal_email_id_label": "عنوان البريد الالكتروني",
@@ -132,7 +133,6 @@
 		"new_password": "كلمة المرور الجديدة",
 		"confirm_new_password": "تأكيد كلمة المرور الجديدة",
 		"current_password": "كلمة المرور الحالية",
-		"enter": "أدخل",
 		"new_password_must_be_different_current_password": "يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور الحالية",
 		"mfa_header": "مصادقة متعددة العوامل",
 		"scan_qr_code": "امسح رمز الاستجابة السريعة ضوئيًا وأدخل الرمز باستخدام تطبيق مصادقة جوجل",
@@ -173,7 +173,8 @@
 		"enter": "أدخل",
 		"select": "اختر",
 		"company_email": "البريد الإلكتروني للشركة",
-		"login_email": "البريد الإلكتروني لتسجيل الدخول"
+		"login_email": "البريد الإلكتروني لتسجيل الدخول",
+		"employer_profile_updated_successfully": "تم تحديث ملف صاحب العمل بنجاح"
 	},
 	"job_seeker": {
         "name_hint": "يمكن ان يحتوي على احرف، مسافة واحدة عالاكثر وعلامة الشرطة (-)"
