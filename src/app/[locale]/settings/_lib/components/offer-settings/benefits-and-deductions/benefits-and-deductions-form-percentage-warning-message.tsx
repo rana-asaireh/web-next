@@ -1,3 +1,4 @@
+import {isNullable} from '@bloovo/web-core/utils';
 import {Text} from '@mantine/core';
 import {IBenefitFormItem, IBenefitFormSubBenefit} from '@settings/_lib/models/benefits-and-deductions.interface';
 import {useTranslations} from 'next-intl';
@@ -12,7 +13,7 @@ const BenefitsAndDeductionsFormPercentageWarningMessage = ({
 	benefitPercentageItemIndex?: number;
 }): ReactNode => {
 	const t = useTranslations('benefits_and_deductions');
-	const isSubBenefit = benefitPercentageItemIndex !== undefined && !isNaN(benefitPercentageItemIndex);
+	const isSubBenefit = !isNullable({value: benefitPercentageItemIndex});
 	const inputToWatch = isSubBenefit
 		? `benefits.percentage.${benefitPercentageItemIndex}.sub_benefits`
 		: 'benefits.percentage';

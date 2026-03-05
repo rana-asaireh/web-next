@@ -8,7 +8,7 @@ import {
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {formatSalaryScaleLevelsDataToFormData} from '@settings/_lib/utils/salary-scales';
 
-export const useBenefitsAndDeductionsData = ({
+export const useBenefitsAndDeductionsPrepareFormData = ({
 	benefitId = ''
 }: {
 	benefitId?: string;

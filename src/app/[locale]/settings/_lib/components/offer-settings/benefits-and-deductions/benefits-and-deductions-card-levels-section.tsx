@@ -23,8 +23,7 @@ export const BenefitsAndDeductionsCardLevelsSection = ({
 					const levelName = salaryScaleUnit.level?.name || '';
 					const unitName = getFieldTranslation({
 						field: salaryScaleUnit,
-						locale,
-						translationKey: 'name'
+						locale
 					});
 
 					return (

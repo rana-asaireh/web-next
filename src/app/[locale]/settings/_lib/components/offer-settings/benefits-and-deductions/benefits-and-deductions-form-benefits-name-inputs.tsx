@@ -17,7 +17,7 @@ export const BenefitsAndDeductionsFormBenefitsNameInputs = ({
 }: IBenefitsAndDeductionsFormBenefitsNameInputsProps): ReactNode => {
 	const t = useTranslations('benefits_and_deductions');
 	const [opened, {open, close}] = useDisclosure(false);
-	const counterValue = fieldArrayIndex < 9 ? `0${fieldArrayIndex + 1}` : `${fieldArrayIndex + 1}`;
+	const counterValue = String(fieldArrayIndex + 1).padStart(2, '0');
 	const inputSchemas = getNameInputsSchema({
 		t,
 		namePrefix

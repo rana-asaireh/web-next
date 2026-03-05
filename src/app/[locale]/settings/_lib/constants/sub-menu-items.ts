@@ -291,7 +291,11 @@ export const getSettingsSideMenuLinks = ({
 						{
 							label: t('benefits_and_deductions'),
 							route: getRouteWithLocale({route: BENEFITS_AND_DEDUCTIONS_ROUTES.LIST}),
-							routesToActivate: [BENEFITS_AND_DEDUCTIONS_ROUTES.LIST],
+							routesToActivate: [
+								BENEFITS_AND_DEDUCTIONS_ROUTES.LIST,
+								BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE,
+								BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE
+							],
 							...BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canViewBenefitsAndDeductionsPage()
 						}
 					]

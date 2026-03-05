@@ -28,7 +28,6 @@ export const BenefitsAndDeductionsList = (): React.ReactElement => {
 			headerSecondaryChildren={<BenefitsAndDeductionsHeader />}
 			numberOfRightActions={2}
 			searchResetConfig={{keysToRevalidate: [BENEFITS_AND_DEDUCTIONS_API_LINKS.GET_ALL]}}
-			searchCustomConfigs={{customSearchKey: 'term'}}
 			contentLoading={<BenefitsAndDeductionsListSkeleton />}
 		>
 			<Stack gap="md">

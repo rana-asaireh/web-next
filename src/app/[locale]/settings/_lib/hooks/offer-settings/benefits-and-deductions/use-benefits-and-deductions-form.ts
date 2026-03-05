@@ -15,6 +15,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {BENEFITS_AND_DEDUCTIONS_API_LINKS} from '@settings/_lib/constants/api';
 import {Errors} from '@bloovo/web-core/models';
+import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
 
 export const useBenefitsAndDeductionsForm = ({
 	benefitData
@@ -73,8 +74,15 @@ export const useBenefitsAndDeductionsForm = ({
 		});
 	};
 
+	const submitButtonPermission = !!benefitData
+		? BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canUpdateBenefitsAndDeductions()
+		: BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canCreateBenefitsAndDeductions();
+	const submitLabel = benefitData ? t('update_benefits') : t('create_new_benefits');
+
 	return {
 		form,
+		submitButtonPermission,
+		submitLabel,
 		onSubmit
 	};
 };

@@ -4,6 +4,7 @@ import {ICreatedBy} from '@users/_lib/models/user-data.interface';
 import {IBaseLookup} from './lookups.interface';
 import {Errors} from '@bloovo/web-core/models';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 
 export interface IBenefitDetails {
 	percentage: string | null;
@@ -93,12 +94,6 @@ export interface IBenefitsAndDeductionsTabBenefitCardProps {
 	benefit: IBenefit;
 }
 
-export interface IBenefitsAndDeductionsListTabProps {
-	benefits: IBenefit[];
-	benefitType: string;
-	renderCard: (benefit: IBenefit) => React.ReactNode;
-}
-
 export interface IBenefitFormSubBenefit {
 	translations: ITranslations;
 	percentage: number | '';
@@ -148,6 +143,8 @@ export interface ISalaryScaleLevel {
 export interface IUseBenefitsAndDeductionsFormReturn {
 	form: UseFormReturn<IBenefitsAndDeductionsFormValues>;
 	onSubmit: (data: IBenefitsAndDeductionsFormValues) => Promise<void>;
+	submitButtonPermission: IKbProtectedItem;
+	submitLabel: string;
 }
 
 export interface IUseBenefitsFieldArrayReturn {

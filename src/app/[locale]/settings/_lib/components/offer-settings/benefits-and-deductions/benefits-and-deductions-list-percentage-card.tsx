@@ -14,7 +14,7 @@ export const BenefitsAndDeductionsListPercentageCard = ({
 	const t = useTranslations('benefits_and_deductions');
 	const locale = useLocale();
 	const {details, sub_benefits} = benefit;
-	const hasSubBenefits = sub_benefits && sub_benefits.length > 0;
+	const hasSubBenefits = !!sub_benefits?.length;
 
 	return (
 		<Paper withBorder radius="md" p="md">
@@ -34,8 +34,7 @@ export const BenefitsAndDeductionsListPercentageCard = ({
 							{sub_benefits.map((subBenefit) => {
 								const subBenefitName = getFieldTranslation({
 									field: subBenefit,
-									locale,
-									translationKey: 'name'
+									locale
 								});
 
 								return (

@@ -10,8 +10,6 @@ import {useBenefitsAndDeductionsForm} from '@settings/_lib/hooks/offer-settings/
 import {BenefitsAndDeductionsFormMainInputs} from './benefits-and-deductions-form-main-inputs';
 import {BenefitsAndDeductionsFormBenefitsSection} from './benefits-and-deductions-form-benefits-section';
 import {IBenefitItem, ISalaryScaleLevel} from '@settings/_lib/models/benefits-and-deductions.interface';
-import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
-import {useTranslations} from 'next-intl';
 import {handleFormErrors} from '@bloovo/web-core/error';
 
 export const BenefitsAndDeductionsForm = ({
@@ -21,14 +19,9 @@ export const BenefitsAndDeductionsForm = ({
 	benefitData?: IBenefitItem;
 	salaryScaleLevels: ISalaryScaleLevel[];
 }): React.ReactElement => {
-	const t = useTranslations('benefits_and_deductions');
-	const {form, onSubmit} = useBenefitsAndDeductionsForm({
+	const {form, submitButtonPermission, submitLabel, onSubmit} = useBenefitsAndDeductionsForm({
 		benefitData
 	});
-	const createViewSubmitButton = !!benefitData
-		? BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canUpdateBenefitsAndDeductions()
-		: BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canCreateBenefitsAndDeductions();
-	const submitLabel = benefitData ? t('update_benefits') : t('create_new_benefits');
 
 	return (
 		<FormProvider {...form}>
@@ -41,7 +34,7 @@ export const BenefitsAndDeductionsForm = ({
 						<KbListPrimaryCard>
 							<BenefitsAndDeductionsFormBenefitsSection
 								submitButton={
-									<KbProtected {...createViewSubmitButton}>
+									<KbProtected {...submitButtonPermission}>
 										<KbButton
 											schema={{
 												label: submitLabel,

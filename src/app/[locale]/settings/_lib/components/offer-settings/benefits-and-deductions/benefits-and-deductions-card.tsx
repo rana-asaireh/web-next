@@ -22,7 +22,7 @@ export const BenefitsAndDeductionsCard = ({benefitItem}: IBenefitsAndDeductionsC
 	const {name, salary_scale_units, benefits, deleted} = benefitItem;
 	const {location, nationalities} = useBenefitsAndDeductionsCard({benefitItem});
 	const salaryScaleUnits = salary_scale_units as IBenefitItemSalaryScaleUnit[];
-	const hasSalaryScaleLevels = salaryScaleUnits && salaryScaleUnits.length > 0;
+	const hasSalaryScaleLevels = !!salaryScaleUnits.length;
 	const actionsPermissionsConfig = {
 		add: [],
 		edit: BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canUpdateBenefitsAndDeductions().requiredPermissions || [],
@@ -56,6 +56,7 @@ export const BenefitsAndDeductionsCard = ({benefitItem}: IBenefitsAndDeductionsC
 								canRestore: deleted
 							}}
 							t={t}
+							itemTitle={name}
 							onClickDeleteButton={handleDeleteOrRestore}
 							onClickEditButton={handleNavigateToEdit}
 						/>

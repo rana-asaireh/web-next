@@ -88,9 +88,7 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 				message: successMessageMap[actionType](payload?.name)
 			});
 
-			if (onSuccess) {
-				await onSuccess();
-			}
+			await onSuccess?.();
 		} catch (e) {
 			setErrors(e as Error);
 		}
