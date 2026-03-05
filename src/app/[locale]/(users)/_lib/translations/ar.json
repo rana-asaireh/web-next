@@ -99,7 +99,7 @@
     "created_on": "أُنشى في ",
     "delete_title": "حذف",
     "delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
-    "restore_title": "استرجاع",
+    "restore_title": "استعادة",
     "restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
     "create_new": "إنشاء جديد",
     "org_structure": "الهياكل التنظيمية",
