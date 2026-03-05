@@ -5,6 +5,7 @@
 		"conditional_validation":"التحقق الشرطي",
 		"comma_with_space": "، ",
 		"select": "اختر",
+		"conditional_validation":"فشل التحقق",
 		"access_denied": "تم رفض الوصول.",
 		"invalid_type_validation": "نوع غير صالح",
 		"required_validation": "حقل إجباري",
@@ -102,7 +103,8 @@
 		"deleted": "محذوف",
 		"close": "إغلاق",
 		"confirm": "تأكيد",
-		"preview": "معاينة"
+		"preview": "معاينة",
+       "import": "استيراد"
 	},
 	"filter": {
 		"search": "بحث",
@@ -117,7 +119,15 @@
 		"accordion_role": "دور المستخدم",
 		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
 		"accordion_status": "الحالة",
-		"created_by": "تم الإنشاء بواسطة"
+		"created_by": "تم الإنشاء بواسطة",
+		"salary_range": " نطاق الراتب",
+		"first_name": "الاسم الأول",
+		"last_name": "اسم العائلة",
+		"email": "البريد الإلكتروني",
+		"phone_number": "رقم الهاتف",
+		"country": "دولة",
+		"city": "مدينة",
+		"agency_name": "اسم الوكالة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
@@ -269,6 +279,9 @@
 		"user_not_found": "لم يتم العثور على المستخدم",
 		"expired_system": "انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام",
 		"account_banned": "تم تقييد هذا الملف الشخصي. يرجى التواصل مع الدعم لمزيد من المعلومات.",
-		"session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول"
+		"session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول",
+		"on": "في",
+		"submit": "إرسال",
+		"close": "اغلاق"
 	}
 }

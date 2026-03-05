@@ -1,0 +1,30 @@
+{
+  "folders": {
+    "create_new": "Create New",
+    "create_new_folder": "Create New Folder",
+    "folder": "Folder",
+    "folder_name": "Folder Name",
+    "enter": "Enter",
+    "created_by": "Created by",
+    "created_at": "Created at",
+    "last_modified_by": "Last modified by",
+    "last_modified_at": "Last modified at",
+    "folder_added_successfully": "Folder {name} added successfully",
+    "folder_updated_successfully": "Folder {name} updated successfully",
+    "folder_deleted_successfully": "Folder {name} deleted successfully",
+    "folder_restored_successfully": "Folder {name} restored successfully",
+    "delete_title": "Delete",
+    "delete_content": "Are you sure you want to delete {name}?",
+    "restore_title": "Restore",
+    "restore_content": "Are you sure you want to restore {name}?",
+    "close": "Close",
+    "cancel": "Cancel",
+    "update": "Update",
+    "create": "Create",
+    "submit": "Submit"
+  }
+}
+
+
+
+
