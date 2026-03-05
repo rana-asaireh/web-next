@@ -32,12 +32,11 @@ export const parseJobTemplateExcelFile = async (file: File): Promise<IBulkJobTem
  */
 const parseRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObject => {
 	const values: string[] = [];
-	row.eachCell({includeEmpty: true}, (cell: ExcelJS.Cell) => {
-		let cellValue = cell.value;
-		if (cellValue === 'TRUE' || cellValue === 'FALSE') {
-			cellValue = cellValue === 'TRUE';
-		}
-		values.push(cellValue?.toString() || '');
+	row.eachCell({includeEmpty: true}, (cell) => {
+		const val = cell.value;
+		// Convert 'TRUE'/'FALSE' to boolean, then everything to string
+		const transformed = val === 'TRUE' || val === 'FALSE' ? val === 'TRUE' : val;
+		values.push(transformed?.toString() ?? '');
 	});
 
 	const headers: string[] = (header?.values as string[]) || [];

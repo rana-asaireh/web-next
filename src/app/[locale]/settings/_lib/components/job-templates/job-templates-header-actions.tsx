@@ -8,15 +8,12 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {useJobTemplatesHeader} from '@settings/_lib/hooks/job-templates/use-job-templates-header';
 import {JobTemplatesDownloadModal} from '@settings/_lib/components/job-templates/job-templates-download-modal';
 import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
-import {useScreen} from '@bloovo/web-core/hooks';
 import {getJobTemplatesDownload, getJobTemplatesImport} from '@settings/_lib/utils/job-templates/job-templates-schema';
 import {JobTemplatesImportModal} from '@settings/_lib/components/job-templates/job-templates-import-modal';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@users/_lib/constants/user.job-templete.permissions';
 
 export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('job_templates');
-	const {isMediumScreen, isXXXLScreen} = useScreen();
-	const showButtonLabels = isMediumScreen || isXXXLScreen;
 	const {
 		isDownloadModalOpened,
 		openDownloadModal,
@@ -31,38 +28,40 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 	} = useJobTemplatesHeader();
 
 	return (
-		<>
-			<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>
-				<Box
-					w={{
-						base: '100%',
-						sm: '100%',
-						md: 166
-					}}
-					miw={166}
-				>
-					<DropdownStatusSearch revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST} name="status" />
+		<Flex
+			gap="sm"
+			align="flex-start"
+			justify={{base: 'flex-start', lg: 'flex-end'}}
+			wrap={{base: 'wrap', xl: 'nowrap'}}
+			w="100%"
+		>
+			<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canDownloadJobTemplates()}>
+				<KbButton schema={getJobTemplatesDownload({t})} onClick={openDownloadModal} />
+			</KbProtected>
+			<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canUploadJobTemplates()}>
+				<KbButton schema={getJobTemplatesImport({t})} onClick={openImportModal} />
+			</KbProtected>
+			<Box
+				w={{
+					base: '100%',
+					xs: '50%'
+				}}
+				miw="166px"
+			>
+				<DropdownStatusSearch revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST} name="status" />
+			</Box>
+			<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canCreateJobTemplates()}>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
+					<KbButton
+						schema={{
+							label: t('create_new'),
+							leftSection: <IconPlus size={20} stroke={2} />,
+							size: 'lg'
+						}}
+						onClick={handleCreateDoc}
+					/>
 				</Box>
-				<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canDownloadJobTemplates()}>
-					<KbButton schema={getJobTemplatesDownload({t, showButtonLabels})} onClick={openDownloadModal} />
-				</KbProtected>
-				<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canUploadJobTemplates()}>
-					<KbButton schema={getJobTemplatesImport({t, showButtonLabels})} onClick={openImportModal} />
-				</KbProtected>
-				<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canCreateJobTemplates()}>
-					<Box miw={136}>
-						<KbButton
-							schema={{
-								fullWidth: showButtonLabels,
-								label: t('create_new'),
-								leftSection: <IconPlus size={20} stroke={2} />,
-								size: 'lg'
-							}}
-							onClick={handleCreateDoc}
-						/>
-					</Box>
-				</KbProtected>
-			</Flex>
+			</KbProtected>
 			<JobTemplatesDownloadModal
 				isDownloadModalOpened={isDownloadModalOpened}
 				closeDownloadModal={closeDownloadModal}
@@ -75,6 +74,6 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 				closeImportModal={closeImportModal}
 				openValidationModal={openValidationModal}
 			/>
-		</>
+		</Flex>
 	);
 };

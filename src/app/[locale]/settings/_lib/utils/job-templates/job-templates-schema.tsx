@@ -3,7 +3,7 @@ import {FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
-import {IconArrowBarDown, IconArrowBarToUp} from '@tabler/icons-react';
+import {IconArrowBarToDown, IconArrowBarUp} from '@tabler/icons-react';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 
@@ -37,69 +37,19 @@ export const getJobTemplatesDownloadSchema = ({t, locale}: {t: ITranslateFunctio
 	];
 };
 
-export const getJobTemplatesDownload = ({
-	t,
-	showButtonLabels
-}: {
-	t: ITranslateFunction;
-	showButtonLabels?: boolean;
-}): IKbButton => {
+export const getJobTemplatesDownload = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
-		fullWidth: showButtonLabels,
 		size: 'lg',
-		children: showButtonLabels ? (
-			t('download_job_templates')
-		) : (
-			<IconArrowBarToUp
-				size={20}
-				stroke={2}
-				style={{
-					transform: 'rotate(180deg)'
-				}}
-			/>
-		),
-		leftSection: showButtonLabels && (
-			<IconArrowBarToUp
-				size={20}
-				stroke={2}
-				style={{
-					transform: 'rotate(180deg)'
-				}}
-			/>
-		),
+		label: t('download_job_templates'),
+		rightSection: <IconArrowBarToDown size={20} stroke={2} />,
 		variant: 'light'
 	};
 };
-export const getJobTemplatesImport = ({
-	t,
-	showButtonLabels
-}: {
-	t: ITranslateFunction;
-	showButtonLabels?: boolean;
-}): IKbButton => {
+export const getJobTemplatesImport = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
-		fullWidth: showButtonLabels,
 		size: 'lg',
-		children: showButtonLabels ? (
-			t('download_job_templates')
-		) : (
-			<IconArrowBarDown
-				size={20}
-				stroke={2}
-				style={{
-					transform: 'rotate(180deg)'
-				}}
-			/>
-		),
-		leftSection: showButtonLabels && (
-			<IconArrowBarDown
-				size={20}
-				stroke={2}
-				style={{
-					transform: 'rotate(180deg)'
-				}}
-			/>
-		),
+		label: t('import_job_templates'),
+		rightSection: <IconArrowBarUp size={20} stroke={2} />,
 		variant: 'light'
 	};
 };
