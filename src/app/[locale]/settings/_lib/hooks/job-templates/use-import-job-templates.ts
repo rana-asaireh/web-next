@@ -38,6 +38,12 @@ export const useImportJobTemplates = ({
 				setValidationErrorsMessage([]);
 				const {import_file} = values || {};
 				const payload = await parseJobTemplateExcelFile(import_file);
+				if (!payload.length) {
+					setValidationErrorsMessage([t('job_template_imported_empty_file')]);
+					openValidationModal();
+
+					return;
+				}
 				await kbFetch(JOB_TEMPLATES_APIS.UPLOAD_JOB_TEMPLATE, {
 					method: 'POST',
 					payload

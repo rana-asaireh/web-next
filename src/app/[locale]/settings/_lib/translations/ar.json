@@ -1879,6 +1879,8 @@
     "import_job_template": "استيراد قالب الوظيفة",
     "job_template": "قالب الوظيفة",
     "upload_job_template": "رفع قالب الوظيفة",
-    "job_template_imported_successfully":"اكتمل التحميل المجمع بنجاح تحقق من بريدك الإلكتروني للحصول على تقرير مفصل"
+    "job_template_imported_successfully":"اكتمل التحميل المجمع بنجاح تحقق من بريدك الإلكتروني للحصول على تقرير مفصل",
+	  "job_template_imported_empty_file": "الملف المستورد فارغ"
+
   }
 }
