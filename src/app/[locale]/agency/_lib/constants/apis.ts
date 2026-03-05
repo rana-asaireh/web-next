@@ -7,5 +7,6 @@ export const AGENCY_APIS = {
 	UPDATE: ({agencyId}: {agencyId: string}): string => `/agencies/${agencyId}`,
 	DELETE: ({agencyId, isRestore = false}: {agencyId: string; isRestore?: boolean}): string =>
 		`/agencies/${agencyId}${isRestore ? '?_restore=true' : ''}`,
-	GET_SHEARED_JOBS: ({agencyId}: {agencyId: string}): string => `/agencies/shared-jobs?agency=${agencyId}`
+	GET_SHEARED_JOBS: ({agencyId}: {agencyId: string}): string => `/agencies/shared-jobs?agency=${agencyId}`,
+	GET_AGENCY_STATISTICS: ({agencyId}: {agencyId: string}): string => `/agencies/statistics?id=${agencyId}`
 };

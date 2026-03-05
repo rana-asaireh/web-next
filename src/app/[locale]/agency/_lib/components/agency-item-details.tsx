@@ -13,7 +13,7 @@ import {ReactNode} from 'react';
 import {IconShieldCheckFilled} from '@tabler/icons-react';
 import {useSearchParams} from 'next/navigation';
 
-export const AgencyItemDetails = ({agency}: IAgencyListItemProps): ReactNode => {
+export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): ReactNode => {
 	const t = useTranslations('agency');
 	const tCore = useTranslations('core');
 	const {dir} = useDirection();
@@ -29,7 +29,15 @@ export const AgencyItemDetails = ({agency}: IAgencyListItemProps): ReactNode => 
 
 	return (
 		<>
-			<KbListPrimaryCard schema={{h: 'fit-content'}}>
+			<KbListPrimaryCard
+				schema={{
+					p: 'md',
+					shadow: 'sm',
+					withBorder: false,
+					bdrs: 'lg',
+					h: 'fit-content'
+				}}
+			>
 				<Stack gap="md">
 					<Flex justify="space-between" gap="sm">
 						<Text style={{wordBreak: 'break-all'}}>
@@ -93,19 +101,19 @@ export const AgencyItemDetails = ({agency}: IAgencyListItemProps): ReactNode => 
 					<SimpleGrid cols={1} spacing="sm">
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{agency.jobs_assigned ?? 0}
+								{statistics?.jobs_assigned ?? 0}
 							</Text>
 							<Text size="sm">{t('jobs_assigned')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{agency.jobs_active ?? 0}
+								{statistics?.jobs_active ?? 0}
 							</Text>
 							<Text size="sm">{t('jobs_active')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{agency.profiles_uploaded ?? 0}
+								{statistics?.profiles_uploaded ?? 0}
 							</Text>
 							<Text size="sm">{t('profiles_uploaded')}</Text>
 						</Box>

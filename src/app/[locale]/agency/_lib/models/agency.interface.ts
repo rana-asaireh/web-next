@@ -47,6 +47,7 @@ export interface IAgencyList extends IElasticResponse {
 export interface IAgencyListItemProps {
 	agency: IAgency;
 	queryString: string;
+	statistics?: IAgencyDetailsStatistics | null;
 }
 
 /**
@@ -119,4 +120,11 @@ export interface IUseAgencyFormModalReturn {
 	isEditMode: boolean;
 	handleSubmit: () => void;
 	handleClose: () => void;
+}
+
+export interface IAgencyDetailsStatistics {
+	profiles_uploaded: number;
+	job_applications_uploaded: number;
+	jobs_assigned: number;
+	jobs_active: number;
 }
