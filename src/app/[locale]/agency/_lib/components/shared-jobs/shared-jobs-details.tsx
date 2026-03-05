@@ -6,6 +6,7 @@ import {useTranslations} from 'next-intl';
 import {getAgencySharedJobsFilterSchema} from '@agency/_lib/utils/agency-shared-jobs.schema';
 import {AGENCY_APIS} from '@agency/_lib/constants/apis';
 import {SharedJobsCard} from '@agency/_lib/components/shared-jobs/shared-jobs-card';
+import {SharedJobsCardSkeleton} from '@agency/_lib/components/shared-jobs/shared-jobs-card-skeleton';
 
 export const SharedJobsDetails = ({agencyId}: {agencyId: string}): React.ReactElement => {
 	const t = useTranslations('agency');
@@ -29,6 +30,7 @@ export const SharedJobsDetails = ({agencyId}: {agencyId: string}): React.ReactEl
 				}),
 				apiLink: AGENCY_APIS.GET_SHEARED_JOBS({agencyId})
 			}}
+			contentLoading={<SharedJobsCardSkeleton />}
 		>
 			<SimpleGrid cols={{base: 1}}>
 				{sharedJobs?.map((sharedJob) => <SharedJobsCard key={sharedJob._id} sharedJob={sharedJob} />)}
