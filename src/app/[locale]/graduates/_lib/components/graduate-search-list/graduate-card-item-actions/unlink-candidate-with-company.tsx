@@ -10,7 +10,7 @@ import {useDisclosure} from '@mantine/hooks';
 const UnlinkCandidateWithCompany = ({candidateId = ''}: {candidateId?: string}): React.ReactNode => {
 	const t = useTranslations('graduates_search');
 	const [isOpenedUnlinkCandidateModal, {open: handleModalCloseOpen, close: handleModalClose}] = useDisclosure(false);
-	const {handleSubmit} = useCandidateCompanyActions({handleModalClose, candidateId});
+	const {handleSubmit, isLoading} = useCandidateCompanyActions({handleModalClose, candidateId});
 
 	return (
 		<>
@@ -28,6 +28,7 @@ const UnlinkCandidateWithCompany = ({candidateId = ''}: {candidateId?: string}):
 					submitLabel: t('yes'),
 					closeLabel: t('no')
 				}}
+				isModalFooterDisabled={isLoading}
 				opened={isOpenedUnlinkCandidateModal}
 				setOpened={handleModalClose}
 				onCloseModal={handleModalClose}

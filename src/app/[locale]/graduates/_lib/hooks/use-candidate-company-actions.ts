@@ -9,6 +9,7 @@ import {
 } from '@graduates/_lib/models/graduate-search-list.interface';
 import {CandidateCompanyActionType} from '@graduates/_lib/models/candidate-company-action.type';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useState} from 'react';
 
 export const useCandidateCompanyActions = ({
 	handleModalClose,
@@ -19,6 +20,8 @@ export const useCandidateCompanyActions = ({
 }): IUseCandidateCompanyAction => {
 	const t = useTranslations('graduates_search');
 	const {setErrors, resetErrors} = useError();
+	const [isLoading, setIsLoading] = useState(false);
+
 	const CANDIDATE_COMPANY_ACTIONS_MAP: Record<
 		CandidateCompanyActionType,
 		{endpoint: (id: string) => string; message: string}
@@ -41,6 +44,8 @@ export const useCandidateCompanyActions = ({
 		payload?: ILinkCandidateWithCompany;
 	}) => {
 		resetErrors();
+		setIsLoading(true);
+
 		try {
 			const {endpoint, message} = CANDIDATE_COMPANY_ACTIONS_MAP[type];
 			await kbFetch(endpoint(candidateId), {
@@ -57,8 +62,10 @@ export const useCandidateCompanyActions = ({
 			});
 		} catch (error) {
 			setErrors(error as Errors);
+		} finally {
+			setIsLoading(false);
 		}
 	};
 
-	return {handleSubmit};
+	return {handleSubmit, isLoading};
 };

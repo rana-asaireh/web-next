@@ -16,6 +16,7 @@ export interface IUseCandidateCompanyAction {
 		type: CandidateCompanyActionType;
 		payload?: ILinkCandidateWithCompany;
 	}) => Promise<void>;
+	isLoading: boolean;
 }
 
 export interface IUseGraduateSearchList {

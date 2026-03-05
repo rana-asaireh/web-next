@@ -15,7 +15,7 @@ import {useDisclosure} from '@mantine/hooks';
 const LinkCandidateWithCompany = ({candidateId = ''}: {candidateId?: string}): React.ReactNode => {
 	const t = useTranslations('graduates_search');
 	const [isOpenedLinkCandidateModal, {open: handleModalOpen, close: handleModalClose}] = useDisclosure(false);
-	const {handleSubmit} = useCandidateCompanyActions({handleModalClose, candidateId});
+	const {handleSubmit, isLoading} = useCandidateCompanyActions({handleModalClose, candidateId});
 	const graduateSearchCardActionsSchema = getGraduateSearchCardActionsSchema({t});
 	const methods = useZodForm<ILinkCandidateWithCompany>({
 		inputSchema: graduateSearchCardActionsSchema
@@ -39,10 +39,9 @@ const LinkCandidateWithCompany = ({candidateId = ''}: {candidateId?: string}): R
 			<KbModal
 				modalSchema={{
 					closeIcon: true,
-					title: t('link_candidate_with_company'),
-					disabled: !methods.formState.isValid
+					title: t('link_candidate_with_company')
 				}}
-				isModalFooterDisabled={methods.formState.isLoading}
+				isModalFooterDisabled={methods.formState.isLoading || isLoading}
 				opened={isOpenedLinkCandidateModal}
 				setOpened={handleModalClose}
 				onCloseModal={handleCloseModal}

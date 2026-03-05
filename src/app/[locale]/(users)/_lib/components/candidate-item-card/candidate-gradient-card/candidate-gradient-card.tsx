@@ -3,7 +3,15 @@ import {Flex, Text} from '@mantine/core';
 import {KbGradientCard} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
-const CandidateGradientCard = ({label, value}: {label: string; value?: string}): ReactNode => {
+const CandidateGradientCard = ({
+	label,
+	value,
+	children
+}: {
+	label: string;
+	value?: string;
+	children?: ReactNode;
+}): ReactNode => {
 	return (
 		<KbGradientCard
 			mantineGradient={{
@@ -18,9 +26,13 @@ const CandidateGradientCard = ({label, value}: {label: string; value?: string}):
 		>
 			<Flex justify="space-between" align="center" gap="md">
 				<Text c={LAYOUT_COLORS.SUB_HEADING}>{label}</Text>
-				<Text fw="500" c={LAYOUT_COLORS.HEADING}>
-					{value || '-'}
-				</Text>
+				{children ? (
+					children
+				) : (
+					<Text fw="500" c={LAYOUT_COLORS.HEADING}>
+						{value || '-'}
+					</Text>
+				)}
 			</Flex>
 		</KbGradientCard>
 	);

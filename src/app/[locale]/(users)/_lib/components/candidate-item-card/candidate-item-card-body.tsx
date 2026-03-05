@@ -10,6 +10,7 @@ import UserPicture from '@users/_lib/components/user-info/user-picture';
 import UserInfo from '@users/_lib/components/user-info/user-info';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {ICandidateItem} from '@users/_lib/models/user.interface';
+import CandidateGradientCurrencySalaryCard from '@users/_lib/components/candidate-item-card/candidate-gradient-card/candidate-gradient-currency-salary-card';
 
 const CandidateItemCardBody = ({candidate, t}: {candidate?: ICandidateItem; t: ITranslateFunction}): ReactNode => {
 	const locale = useLocale();
@@ -19,6 +20,9 @@ const CandidateItemCardBody = ({candidate, t}: {candidate?: ICandidateItem; t: I
 		skills,
 		profile_picture: profilePicture,
 		highest_education: highestEducation,
+		expected_monthly_salary: expectedMonthlySalary,
+		expected_monthly_salary_to_sys_currency: expectedMonthlySalaryToSysCurrency,
+		preferred_currency: preferredCurrency,
 		nationality
 	} = candidate || {};
 	const translatedHighestEducation = getFieldTranslation({
@@ -51,6 +55,14 @@ const CandidateItemCardBody = ({candidate, t}: {candidate?: ICandidateItem; t: I
 						].map(({label, value}) => (
 							<CandidateGradientCard key={label} label={label} value={value} />
 						))}
+						<CandidateGradientCurrencySalaryCard
+							candidateCurrencySalary={{
+								expectedMonthlySalary,
+								expectedMonthlySalaryToSysCurrency,
+								preferredCurrency
+							}}
+							label={t('salary_expectations')}
+						/>
 						<CandidateGradientCard label="nationality" value={translatedNationality} />
 					</Stack>
 					<Divider visibleFrom="lg" w={1.3} bg={dividerGradient} />
