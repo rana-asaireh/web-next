@@ -22,7 +22,7 @@ export interface IBaseCandidateInfo {
 	company?: string;
 	current_country_of_residence?: ITranslatedEntity;
 	current_city_of_residence?: ITranslatedEntity;
-	work_experiences: IWorkExperience[];
+	work_experiences?: IWorkExperience[];
 	internal_database_fields?: IInternalDatabaseFields;
 	completed?: boolean;
 	is_internal?: boolean;
