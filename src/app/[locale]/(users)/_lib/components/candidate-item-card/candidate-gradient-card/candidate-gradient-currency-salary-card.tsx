@@ -20,26 +20,55 @@ const CandidateGradientCurrencySalaryCard = ({
 	const {expectedMonthlySalary, expectedMonthlySalaryToSysCurrency, preferredCurrency} =
 		candidateCurrencySalary || {};
 	const {decodedCurrency, isCustomSarCurrency} = useKbCurrencyDisplay({
-		currency: preferredCurrency
+		currency: preferredCurrency,
+		withTranslation: false
 	});
 
-	const {decodedCurrency: defaultCurrency, isCustomSarCurrency: isCustomSarDefaultCurrency} = useKbCurrencyDisplay(
-		{}
-	);
+	const {decodedCurrency: defaultCurrency, isCustomSarCurrency: isCustomSarDefaultCurrency} = useKbCurrencyDisplay({
+		withTranslation: false
+	});
 
 	return (
 		<CandidateGradientCard label={label}>
-			<Flex justify="flex-end" wrap="wrap" gap="xs">
-				<Text fw="500" c={LAYOUT_COLORS.HEADING} className={isCustomSarCurrency ? riyalSaudiFs.className : ''}>
-					{expectedMonthlySalary ? `${decodedCurrency} ${expectedMonthlySalary}` : '-'}
-				</Text>
-				{expectedMonthlySalaryToSysCurrency && decodedCurrency !== defaultCurrency && (
-					<Text fw="500" fz={13} fs="italic" c={LAYOUT_COLORS.SUB_HEADING}>
-						<Text component="span" className={isCustomSarDefaultCurrency ? riyalSaudiFs.className : ''}>
-							({defaultCurrency})
-						</Text>
-						{expectedMonthlySalaryToSysCurrency}
+			<Flex justify="flex-end" wrap="wrap" gap="xs" align="center" dir="ltr">
+				{!expectedMonthlySalary && (
+					<Text fw="500" c={LAYOUT_COLORS.HEADING}>
+						-
 					</Text>
+				)}
+				{expectedMonthlySalary && (
+					<>
+						<Flex gap={isCustomSarCurrency ? '' : 'xs'}>
+							<Text
+								c={LAYOUT_COLORS.HEADING}
+								component="span"
+								className={isCustomSarCurrency ? riyalSaudiFs.className : ''}
+								fw={isCustomSarCurrency ? '' : '500'}
+							>
+								{decodedCurrency}
+							</Text>
+							<Text component="span" fw="500" c={LAYOUT_COLORS.HEADING}>
+								{expectedMonthlySalary}
+							</Text>
+						</Flex>
+
+						{!!expectedMonthlySalaryToSysCurrency && decodedCurrency !== defaultCurrency && (
+							<Flex gap={0}>
+								<Text
+									component="span"
+									c={LAYOUT_COLORS.SUB_HEADING}
+									className={isCustomSarDefaultCurrency ? riyalSaudiFs.className : ''}
+									fz={13}
+									fw={isCustomSarDefaultCurrency ? '' : '500'}
+								>
+									({defaultCurrency})
+								</Text>
+								<Text component="span" fw="500" fz={13} fs="italic" c={LAYOUT_COLORS.SUB_HEADING}>
+									{expectedMonthlySalaryToSysCurrency}
+								</Text>
+							</Flex>
+						)}
+					</>
 				)}
 			</Flex>
 		</CandidateGradientCard>

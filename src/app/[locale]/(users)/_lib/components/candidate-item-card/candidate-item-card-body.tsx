@@ -63,7 +63,7 @@ const CandidateItemCardBody = ({candidate, t}: {candidate?: ICandidateItem; t: I
 							}}
 							label={t('salary_expectations')}
 						/>
-						<CandidateGradientCard label="nationality" value={translatedNationality} />
+						<CandidateGradientCard label={t('nationality')} value={translatedNationality} />
 					</Stack>
 					<Divider visibleFrom="lg" w={1.3} bg={dividerGradient} />
 				</Group>

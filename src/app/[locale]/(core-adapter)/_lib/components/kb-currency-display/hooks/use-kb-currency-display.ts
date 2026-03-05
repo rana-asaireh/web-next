@@ -5,17 +5,22 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {ICurrency} from '@settings/_lib/models/website-settings.interface';
 
 export const useKbCurrencyDisplay = ({
-	currency
+	currency,
+	withTranslation = true
 }: {
 	currency?: ICurrency;
+	withTranslation?: boolean;
 }): {
 	isCustomSarCurrency: boolean;
 	decodedCurrency: string;
 } => {
 	const {settings} = useWebsiteSettings();
 	const locale = useLocale().toLocaleUpperCase() as LANGUAGES_ABBREVIATION;
-	const data = currency || settings?.default_currency;
-	const currencySource = locale == 'AR' ? getFieldTranslation({locale, field: data}) : data?.abbreviation || '';
+	const currencyData = currency || settings?.default_currency;
+	const currencySource =
+		locale == 'AR' && withTranslation
+			? getFieldTranslation({locale, field: currencyData})
+			: currencyData?.abbreviation || '';
 	const shouldDecode = currencySource?.includes('&#x') || currencySource?.includes('&');
 
 	const decodeHtmlEntities = ({str}: {str: string}) => {
