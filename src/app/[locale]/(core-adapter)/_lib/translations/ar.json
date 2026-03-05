@@ -125,7 +125,10 @@
 		"phone_number": "رقم الهاتف",
 		"country": "دولة",
 		"city": "مدينة",
-		"agency_name": "اسم الوكالة"
+		"agency_name": "اسم الوكالة",
+		"sector": " قطاع",
+		"functional_area": " المجال الوظيفي",
+		"job_type": " نوع الوظيفة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",

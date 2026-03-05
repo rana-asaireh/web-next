@@ -1,73 +1,44 @@
 import {InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
-import {ICategory} from '@jobs/_lib/models/stages.interface';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
-export const getAgencySharedJobsFilterSchema = ({
-	// t,
-	locale
-}: {
-	// t: ITranslateFunction;
-	locale: string;
-}): InputSchema[] => {
+export const getAgencySharedJobsFilterSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{
-			name: 'roles',
 			inputType: INPUT_TYPE.DROPDOWN,
-			filterConfig: {
-				accordianLabel: 'accordion_role'
-			},
+			name: 'sector',
+			placeholder: t('select'),
+			multiselect: true,
 			SWRConfig,
-			dropdownConfig: {
-				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
-				searchTermKey: 'name'
-			},
-			options: ({data}) => {
-				return (data as ICategory[]).map(({_id, ...category}) => ({
-					id: _id,
-					value: _id,
-					label: getFieldTranslation({field: category, locale})
-				}));
+			options: () => [],
+			filterConfig: {
+				accordianLabel: 'sector',
+				isFilterInput: true
 			}
 		},
 		{
-			name: 'roles',
 			inputType: INPUT_TYPE.DROPDOWN,
-			filterConfig: {
-				accordianLabel: 'accordion_role'
-			},
+			name: 'functional_area',
+			placeholder: t('select'),
+			multiselect: true,
 			SWRConfig,
-			dropdownConfig: {
-				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
-				searchTermKey: 'name'
-			},
-			options: ({data}) => {
-				return (data as ICategory[]).map(({_id, ...category}) => ({
-					id: _id,
-					value: _id,
-					label: getFieldTranslation({field: category, locale})
-				}));
+			options: () => [],
+			filterConfig: {
+				accordianLabel: 'functional_area',
+				isFilterInput: true
 			}
 		},
 		{
-			name: 'roles',
 			inputType: INPUT_TYPE.DROPDOWN,
-			filterConfig: {
-				accordianLabel: 'accordion_role'
-			},
+			name: 'job_type',
+			placeholder: t('select'),
+			multiselect: true,
 			SWRConfig,
-			dropdownConfig: {
-				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
-				searchTermKey: 'name'
-			},
-			options: ({data}) => {
-				return (data as ICategory[]).map(({_id, ...category}) => ({
-					id: _id,
-					value: _id,
-					label: getFieldTranslation({field: category, locale})
-				}));
+			options: () => [],
+			filterConfig: {
+				accordianLabel: 'job_type',
+				isFilterInput: true
 			}
 		}
 	];

@@ -30,6 +30,7 @@ export const AgencyDetailsTabs = ({
 				tabSchema={{
 					bg: '#ffffff',
 					p: 'md',
+					mt: 'xs',
 					style: {
 						borderInlineEnd: '1px solid #eeeeee'
 					}
