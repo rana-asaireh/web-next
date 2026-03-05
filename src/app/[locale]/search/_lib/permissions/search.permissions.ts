@@ -21,7 +21,7 @@ export const CANDIDATE_SEARCH_PERMISSIONS = {
 			requiredPermissions: [USER_PERMISSIONS.CANDIDATE_SEARCH_LIST],
 			requiredRoles: [FIXED_ROLES_KEYS.RECRUITER.key],
 			isVisible:
-				isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.CANDIDATES}) &&
+				isScreenVisible({screenVisibility: screen_visibility, key: SCREEN_KEYS.CANDIDATES_SEARCH}) &&
 				hasPermissions({
 					requiredPermissions: [USER_PERMISSIONS.CANDIDATE_SEARCH_LIST],
 					userPermissions: user?.permissions || []
