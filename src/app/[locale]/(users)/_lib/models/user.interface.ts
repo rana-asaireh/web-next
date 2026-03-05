@@ -2,6 +2,9 @@ import {IEntity} from '@bloovo/web-core/models';
 import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
 import {IUserLightData, IUserFullData} from './user-data.interface';
+import {ICurrency} from '@settings/_lib/models/website-settings.interface';
+import {IInternalDatabaseFields} from '@users/_lib/models/internal-database.interface';
+import {IWorkExperience} from '@jobs/_lib/models/applicant.interface';
 
 export interface IProfileFileDetails {
 	_id: string;
@@ -19,6 +22,8 @@ export interface IBaseCandidateInfo {
 	company?: string;
 	current_country_of_residence?: ITranslatedEntity;
 	current_city_of_residence?: ITranslatedEntity;
+	work_experiences: IWorkExperience[];
+	internal_database_fields?: IInternalDatabaseFields;
 	completed?: boolean;
 	is_internal?: boolean;
 	uploaded_by?: UploadedBy;
@@ -34,6 +39,10 @@ export interface ICandidateItem extends IBaseCandidateInfo {
 	_id: string;
 	created_at: string;
 	nationality?: ITranslatedEntity;
+	years_of_experience: string;
+	preferred_currency?: ICurrency;
+	expected_monthly_salary: number;
+	expected_monthly_salary_to_sys_currency: number;
 	profile_picture?: string;
 	highest_education: ITranslatedEntity;
 	skills: ISkill[];

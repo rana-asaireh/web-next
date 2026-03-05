@@ -2,24 +2,27 @@ import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {useTranslations} from 'next-intl';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {revalidateJobList} from '@jobs/_lib/components/submit-job/utils/submit-job-utils';
 import {GRADUATE_SEARCH_API_LINKS} from '@graduates/_lib/constants/apis';
-import {useRouter} from 'next/navigation';
 import {
 	ILinkCandidateWithCompany,
 	IUseCandidateCompanyAction
 } from '@graduates/_lib/models/graduate-search-list.interface';
 import {CandidateCompanyActionType} from '@graduates/_lib/models/candidate-company-action.type';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useCandidateCompanyActions = ({
-	handleModalClose
+	handleModalClose,
+	candidateId
 }: {
-	handleModalClose?: (opened: boolean) => void;
+	handleModalClose: (opened: boolean) => void;
+	candidateId: string;
 }): IUseCandidateCompanyAction => {
 	const t = useTranslations('graduates_search');
 	const {setErrors, resetErrors} = useError();
-	const router = useRouter();
-	const CANDIDATE_COMPANY_ACTIONS_MAP: Record<CandidateCompanyActionType, {endpoint: string; message: string}> = {
+	const CANDIDATE_COMPANY_ACTIONS_MAP: Record<
+		CandidateCompanyActionType,
+		{endpoint: (id: string) => string; message: string}
+	> = {
 		link: {
 			endpoint: GRADUATE_SEARCH_API_LINKS.LINK_CANDIDATE_WITH_COMPANY,
 			message: 'successfully_linked'
@@ -40,17 +43,16 @@ export const useCandidateCompanyActions = ({
 		resetErrors();
 		try {
 			const {endpoint, message} = CANDIDATE_COMPANY_ACTIONS_MAP[type];
-			await kbFetch(endpoint, {
-				method: 'POST',
+			await kbFetch(endpoint(candidateId), {
+				method: 'PUT',
 				...(payload ? {payload} : {})
 			});
-			revalidateJobList({
-				router,
+			await revalidateByBaseApiKeys({
+				revalidate: true,
 				keysToRevalidate: [GRADUATE_SEARCH_API_LINKS.GRADUATE_SEARCH_LIST]
 			});
 			handleModalClose?.(false);
 			showSuccessToast({
-				t,
 				message: t(message)
 			});
 		} catch (error) {

@@ -25,8 +25,8 @@ const GraduateSearchPage = (): ReactNode => {
 			}}
 		>
 			<Stack>
-				{graduateSearchListDocs?.map((candidateData) => (
-					<GraduateCardItem key={candidateData._id} candidate={candidateData} />
+				{graduateSearchListDocs?.map((graduateCandidate) => (
+					<GraduateCardItem key={graduateCandidate._id} graduateCandidate={graduateCandidate} />
 				))}
 			</Stack>
 		</KbPrimaryListLayout>

@@ -110,6 +110,8 @@
 		"comma": "،",
 		"last_seen": "آخر ظهور",
 		"highest_education": "أعلى تعليم",
-		"nationality": "الجنسية"
+		"nationality": "الجنسية",
+		"salary_expectations": "توقعات الراتب",
+		"years_of_experience": "سنوات الخبرة"
 	}
 }

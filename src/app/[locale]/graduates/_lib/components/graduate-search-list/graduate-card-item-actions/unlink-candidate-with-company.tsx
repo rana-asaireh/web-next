@@ -7,10 +7,10 @@ import {IconLinkMinus} from '@tabler/icons-react';
 import React from 'react';
 import {useDisclosure} from '@mantine/hooks';
 
-const UnlinkCandidateWithCompany = (): React.ReactNode => {
+const UnlinkCandidateWithCompany = ({candidateId = ''}: {candidateId?: string}): React.ReactNode => {
 	const t = useTranslations('graduates_search');
 	const [isOpenedUnlinkCandidateModal, {open: handleModalCloseOpen, close: handleModalClose}] = useDisclosure(false);
-	const {handleSubmit} = useCandidateCompanyActions({handleModalClose});
+	const {handleSubmit} = useCandidateCompanyActions({handleModalClose, candidateId});
 
 	return (
 		<>

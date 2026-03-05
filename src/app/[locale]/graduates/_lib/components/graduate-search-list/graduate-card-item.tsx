@@ -9,15 +9,17 @@ import {useTranslations} from 'next-intl';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {isAdmin} from '@users/_lib/utils/user-type';
 
-const GraduateCardItem = ({candidate}: {candidate?: IGraduateCandidate}): ReactNode => {
+const GraduateCardItem = ({graduateCandidate}: {graduateCandidate: IGraduateCandidate}): ReactNode => {
 	const {userFullData} = useCurrentUserContext();
 	const canAdminPerformAction = isAdmin({userType: userFullData?.type!});
 
 	const t = useTranslations('graduates_search');
 
 	return (
-		<KbListPrimaryCard headerChildren={canAdminPerformAction && <GraduateCardActions />}>
-			<CandidateItemCardBody candidate={candidate} t={t} />
+		<KbListPrimaryCard
+			headerChildren={canAdminPerformAction && <GraduateCardActions graduateCandidate={graduateCandidate} />}
+		>
+			<CandidateItemCardBody candidate={graduateCandidate.jobseeker} t={t} />
 		</KbListPrimaryCard>
 	);
 };

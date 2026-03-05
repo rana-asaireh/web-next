@@ -12,10 +12,10 @@ import {IconLinkPlus} from '@tabler/icons-react';
 import React from 'react';
 import {useDisclosure} from '@mantine/hooks';
 
-const LinkCandidateWithCompany = (): React.ReactNode => {
+const LinkCandidateWithCompany = ({candidateId = ''}: {candidateId?: string}): React.ReactNode => {
 	const t = useTranslations('graduates_search');
 	const [isOpenedLinkCandidateModal, {open: handleModalOpen, close: handleModalClose}] = useDisclosure(false);
-	const {handleSubmit} = useCandidateCompanyActions({handleModalClose});
+	const {handleSubmit} = useCandidateCompanyActions({handleModalClose, candidateId});
 	const graduateSearchCardActionsSchema = getGraduateSearchCardActionsSchema({t});
 	const methods = useZodForm<ILinkCandidateWithCompany>({
 		inputSchema: graduateSearchCardActionsSchema
@@ -39,9 +39,10 @@ const LinkCandidateWithCompany = (): React.ReactNode => {
 			<KbModal
 				modalSchema={{
 					closeIcon: true,
-					title: t('link_candidate_with_company')
+					title: t('link_candidate_with_company'),
+					disabled: !methods.formState.isValid
 				}}
-				isModalFooterDisabled={methods.formState.isLoading || methods.formState.isValid}
+				isModalFooterDisabled={methods.formState.isLoading}
 				opened={isOpenedLinkCandidateModal}
 				setOpened={handleModalClose}
 				onCloseModal={handleCloseModal}

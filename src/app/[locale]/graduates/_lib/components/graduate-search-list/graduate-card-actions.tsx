@@ -7,19 +7,22 @@ import {IconLink} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {getGraduateCardItemActionSchema} from '@graduates/_lib/utils/graduate-card-item-actions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {IGraduateCandidate} from '@graduates/_lib/models/graduate-search-list.interface';
 
-const GraduateCardActions = (): React.ReactNode => {
+const GraduateCardActions = ({graduateCandidate}: {graduateCandidate: IGraduateCandidate}): React.ReactNode => {
 	const t = useTranslations('graduates_search');
-	const actionsCardSchema = getGraduateCardItemActionSchema();
+	const {linked_company: linkedCompany} = graduateCandidate || {};
+	const actionsCardSchema = getGraduateCardItemActionSchema({candidateId: graduateCandidate._id, linkedCompany});
 	const {isAllowedUserTypeToPerformAction} = useLoggedInUserPermissions();
 
 	return (
 		<Flex justify="flex-end" w="100%" gap="sm">
-			<Flex align="center" gap="xs" py="xs" px="sm" bg="primary.3" c="primary" bdrs="sm" w="fit-content">
-				<IconLink size={18} stroke={2} />
-				{/*TODO: Update when integration with BE */}
-				<Text>{t('link_to', {name: 'ABC Enterprise'})}</Text>
-			</Flex>
+			{linkedCompany && (
+				<Flex align="center" gap="xs" py="xs" px="sm" bg="primary.3" c="primary" bdrs="sm" w="fit-content">
+					<IconLink size={18} stroke={2} />
+					<Text>{t('link_to', {name: linkedCompany.company.company_name})}</Text>
+				</Flex>
+			)}
 			<KbListPrimaryCardActionButtons
 				actionsCardSchema={actionsCardSchema}
 				isAllowedUserTypeToPerformAction={isAllowedUserTypeToPerformAction}

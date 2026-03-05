@@ -11,7 +11,8 @@ const CandidateGradientCard = ({label, value}: {label: string; value?: string}):
 				to: 'rgba(240,239,250,0)',
 				deg: 90
 			}}
-			p="md"
+			p={14}
+			px="md"
 			bdrs="lg"
 			w="100%"
 		>

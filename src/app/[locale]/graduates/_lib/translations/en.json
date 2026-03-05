@@ -110,6 +110,8 @@
 		"comma": ",",
 		"last_seen": "Last Seen",
 		"highest_education": "Highest Education",
-		"nationality": "Nationality"
+		"nationality": "Nationality",
+		"salary_expectations": "Salary Expectations",
+		"years_of_experience": "Years of Experience"
 	}
 }

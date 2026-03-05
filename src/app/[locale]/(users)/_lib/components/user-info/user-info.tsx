@@ -8,6 +8,7 @@ import CandidateTag from '@users/_lib/components/candidate-item-card/candidate-t
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IBaseCandidateInfo} from '@users/_lib/models/user.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {getCurrentExperience} from '@users/_lib/utils/user.format';
 
 const UserInfo = ({candidate, t}: {candidate?: IBaseCandidateInfo; t: ITranslateFunction}): ReactNode => {
 	const locale = useLocale();
@@ -16,9 +17,9 @@ const UserInfo = ({candidate, t}: {candidate?: IBaseCandidateInfo; t: ITranslate
 		full_name: fullName,
 		current_city_of_residence: currentCityOfResidence,
 		current_country_of_residence: currentCountryOfResidence,
-		job_by_title,
-		company,
 		last_login_date: lastLoginDate,
+		work_experiences: workExperiences,
+		internal_database_fields: internalDatabaseFields,
 		is_internal: isInternal,
 		uploaded_by: uploadedBy,
 		completed
@@ -34,37 +35,34 @@ const UserInfo = ({candidate, t}: {candidate?: IBaseCandidateInfo; t: ITranslate
 		translationKey: 'job_seeker'
 	});
 	const location = getUserFullAddress({t, city, country});
+	const currentExperience = getCurrentExperience({
+		workExperiences,
+		latestPosition: internalDatabaseFields?.additional_info?.latest_position
+	});
 
 	return (
 		<Stack gap="sm">
 			<Box>
-				<Text c={LAYOUT_COLORS.SUB_HEADING}>{fullName}</Text>
-				<Text c={LAYOUT_COLORS.HEADING}>
+				<Text c="gray.9">{fullName}</Text>
+				<Text c={LAYOUT_COLORS.BLACK}>
 					{`${t('reference_id')}: `}
 					<Text component="span">#{jssi}</Text>
 				</Text>
 			</Box>
 			<Box>
-				{[job_by_title, company, location].map((value, index) => (
-					<Text c={LAYOUT_COLORS.HEADING} key={`${index}-${value}`}>
+				{[currentExperience?.job, currentExperience?.company, location].map((value, index) => (
+					<Text c={LAYOUT_COLORS.SUB_HEADING} key={`${index}-${value}`}>
 						{value}
 					</Text>
 				))}
 			</Box>
 			<Stack gap="sm">
 				{lastLoginDate && (
-					<Flex
-						align="center"
-						py="xs"
-						px="sm"
-						gap="xs"
-						c={LAYOUT_COLORS.HEADING}
-						bd="1px solid success"
-						bdrs="xl"
-						w="fit-content"
-					>
-						<Text size="sm">{t('last_seen')}</Text>
-						<Text size="sm" component="span">
+					<Flex align="center" py="xs" px="sm" gap="xs" bd="1px solid success" bdrs="xl" w="fit-content">
+						<Text size="sm" c={LAYOUT_COLORS.HEADING}>
+							{t('last_seen')}
+						</Text>
+						<Text size="sm" component="span" c="gray.9">
 							{formatDate({locale, dateString: lastLoginDate})}
 						</Text>
 					</Flex>

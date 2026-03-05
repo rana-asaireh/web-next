@@ -14,7 +14,13 @@ import {ICandidateItem} from '@users/_lib/models/user.interface';
 const CandidateItemCardBody = ({candidate, t}: {candidate?: ICandidateItem; t: ITranslateFunction}): ReactNode => {
 	const locale = useLocale();
 	const theme = useMantineTheme();
-	const {skills, profile_picture: profilePicture, highest_education: highestEducation, nationality} = candidate || {};
+	const {
+		years_of_experience: yearsOfExperience,
+		skills,
+		profile_picture: profilePicture,
+		highest_education: highestEducation,
+		nationality
+	} = candidate || {};
 	const translatedHighestEducation = getFieldTranslation({
 		field: highestEducation,
 		locale,
@@ -29,22 +35,23 @@ const CandidateItemCardBody = ({candidate, t}: {candidate?: ICandidateItem; t: I
 
 	return (
 		<Grid mt="md">
-			<Grid.Col span={{lg: 5}} pe="md">
+			<Grid.Col span={{lg: 4.9}} pe="md">
 				<Flex align="flex-start" gap="md" wrap={{base: 'wrap', lg: 'nowrap'}}>
 					<UserPicture profilePicture={profilePicture} />
 					<UserInfo candidate={candidate} t={t} />
 				</Flex>
 			</Grid.Col>
-			<Grid.Col span={{lg: 4}}>
+			<Grid.Col span={{lg: 4.1}}>
 				<Group align="stretch" gap="lg" h="100%">
 					<Divider visibleFrom="lg" w={1.3} bg={dividerGradient} />
 					<Stack flex={1} gap="sm">
 						{[
 							{label: t('highest_education'), value: translatedHighestEducation},
-							{label: t('nationality'), value: translatedNationality}
+							{label: t('years_of_experience'), value: yearsOfExperience}
 						].map(({label, value}) => (
 							<CandidateGradientCard key={label} label={label} value={value} />
 						))}
+						<CandidateGradientCard label="nationality" value={translatedNationality} />
 					</Stack>
 					<Divider visibleFrom="lg" w={1.3} bg={dividerGradient} />
 				</Group>

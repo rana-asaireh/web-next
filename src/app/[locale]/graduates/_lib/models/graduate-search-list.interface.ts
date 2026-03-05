@@ -27,4 +27,16 @@ export interface IGraduateCandidates extends IElasticResponse {
 	docs: IGraduateCandidate[];
 }
 
-export type IGraduateCandidate = ICandidateItem;
+export interface IGraduateCandidate {
+	_id: string;
+	jobseeker: ICandidateItem;
+	linked_company?: ILinkedCompany;
+}
+export interface ILinkedCompany {
+	company: {
+		_id: string;
+		company_name: string;
+		type: string;
+	};
+	note?: string;
+}

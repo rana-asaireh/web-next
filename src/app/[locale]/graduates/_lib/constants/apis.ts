@@ -7,8 +7,7 @@ export const COURSES_APIS = {
 	DELETE: (id: string, restore = false): string => `/courses/${id}?_restore=${restore}`
 };
 export const GRADUATE_SEARCH_API_LINKS = {
-	//TODO:Update when integration with BE
-	GRADUATE_SEARCH_LIST: '/candidate-search',
-	LINK_CANDIDATE_WITH_COMPANY: '',
-	UNLINK_CANDIDATE_WITH_COMPANY: ''
+	GRADUATE_SEARCH_LIST: '/course-applications',
+	LINK_CANDIDATE_WITH_COMPANY: (id: string): string => `/course-applications/${id}/link`,
+	UNLINK_CANDIDATE_WITH_COMPANY: (id: string): string => `/course-applications/${id}/unlink`
 };
