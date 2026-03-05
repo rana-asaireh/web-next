@@ -8,7 +8,7 @@ import {
 	getCourseDetailsSchema,
 	getCourseBasicDetailsSchema
 } from '@graduates/_lib/utils/courses.schema';
-import {getDefaultApplicationStagesSchema} from '@jobs/_lib/utils/application-stages/application-stages.schema';
+import {getDefaultApplicationStagesSchema} from '@jobs/_lib/utils/application-stages/application-stages-selector.schema';
 
 export const useCoursesForm = ({
 	courseData,

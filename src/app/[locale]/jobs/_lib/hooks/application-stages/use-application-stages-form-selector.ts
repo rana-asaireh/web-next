@@ -3,13 +3,13 @@ import {useEffect, useRef} from 'react';
 import {useTranslations, useLocale} from 'next-intl';
 import {InputSchema, ValuesTypes} from '@bloovo/web-core/ui';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {getDefaultApplicationStagesSchema} from '@jobs/_lib/utils/application-stages/application-stages.schema';
+import {getDefaultApplicationStagesSchema} from '@jobs/_lib/utils/application-stages/application-stages-selector.schema';
 import {APPLICATION_STAGES_API_LINKS} from '@jobs/_lib/constants/apis';
 import {
 	buildStagesDropdownOptions,
 	getOrderedSelectedStageIds,
 	getStagesIds
-} from '@jobs/_lib/utils/application-stages/application-stages';
+} from '@jobs/_lib/utils/application-stages/application-stages-selector';
 import {
 	IApplicationStage,
 	IApplicationStagesProps,
