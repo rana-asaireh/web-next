@@ -40,12 +40,10 @@ export const ADMIN_USERS_APIS = {
 export const USER_SETTINGS_APIS = {
 	CHANGE_PASSWORD: '/users/change-password',
 	UPDATE_PROFILE_PICTURE: '/users/profile-picture',
-	GET_LOGIN_ACTIVITY: ({userId, page}: {userId: string; page: number}): string =>
-		`/users/${userId}/user-session?page=${page}&sort=created_at:-1`,
-	GET_LOGIN_ACTIVITY_REVALIDATE_URL: ({userId}: {userId: string}): string => `/users/${userId}/user-session`,
-	LOGOUT_SESSION: ({userId, sessionId}: {userId: string; sessionId: string}): string =>
-		`/users/${userId}/logout-user-session?session_id=${sessionId}`,
-	LOGOUT_ALL_SESSIONS: ({userId}: {userId: string}): string => `/users/${userId}/logout-user-sessions`,
+	GET_LOGIN_ACTIVITY: ({page}: {page: number}): string => `/users/user-session?page=${page}&sort=created_at:-1`,
+	GET_LOGIN_ACTIVITY_REVALIDATE_URL: '/users/user-session',
+	LOGOUT_SESSION: ({sessionId}: {sessionId: string}): string => `/users/logout-user-session?session_id=${sessionId}`,
+	LOGOUT_ALL_SESSIONS: '/users/logout-user-sessions',
 	ENABLE_MULTI_FACTOR_AUTHENTICATION: '/auth/mfa/enable',
 	DISABLE_MULTI_FACTOR_AUTHENTICATION: '/auth/mfa/disable',
 	VERIFY_MULTI_FACTOR_AUTHENTICATION: '/auth/mfa/',

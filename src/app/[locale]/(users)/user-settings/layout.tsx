@@ -13,16 +13,14 @@ const SettingsBaseLayout: React.FC<{children: React.ReactNode}> = ({children}) =
 	return (
 		<KbProtectedBaseLayout>
 			<Paper mih={MAIN_SIDE_NAV_DEFAULT_HEIGHT}>
-				<Stack gap={0} style={{flex: 1}}>
-					<Stack>
-						<Title order={2} fz="md" fw="bolder" p="md">
-							{tUserSettings('user_settings')}
-						</Title>
-					</Stack>
-					<Divider />
-					<UserSettingsTabs />
-					<Box p="md">{children}</Box>
+				<Stack>
+					<Title order={2} fz="md" fw="bolder" p="md">
+						{tUserSettings('user_settings')}
+					</Title>
 				</Stack>
+				<Divider />
+				<UserSettingsTabs />
+				<Box p="md">{children}</Box>
 			</Paper>
 		</KbProtectedBaseLayout>
 	);
