@@ -15,17 +15,19 @@ import {BenefitsAndDeductionsCardTabsSection} from '@settings/_lib/components/of
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useBenefitsAndDeductionsCard} from '@settings/_lib/hooks/offer-settings/benefits-and-deductions/use-benefits-and-deductions-card';
 import {useBenefitsAndDeductionsActions} from '@settings/_lib/hooks/offer-settings/benefits-and-deductions/use-benefits-and-deductions-actions';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 export const BenefitsAndDeductionsCard = ({benefitItem}: IBenefitsAndDeductionsCardProps): React.ReactElement => {
 	const t = useTranslations('benefits_and_deductions');
 	const {handleNavigateToEdit, handleDeleteOrRestore} = useBenefitsAndDeductionsActions();
+	const {userFullData: user} = useCurrentUserContext();
 	const {name, salary_scale_units, benefits, deleted} = benefitItem;
 	const {location, nationalities} = useBenefitsAndDeductionsCard({benefitItem});
 	const salaryScaleUnits = salary_scale_units as IBenefitItemSalaryScaleUnit[];
 	const hasSalaryScaleLevels = !!salaryScaleUnits.length;
 	const actionsPermissionsConfig = {
 		add: [],
-		edit: BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canUpdateBenefitsAndDeductions().requiredPermissions || [],
+		edit: BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canUpdateBenefitsAndDeductionsPage({user}).requiredPermissions || [],
 		deleteRestore: BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canDeleteBenefitsAndDeductions().requiredPermissions || []
 	};
 	const basicInfo = [

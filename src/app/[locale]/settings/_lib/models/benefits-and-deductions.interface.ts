@@ -32,7 +32,7 @@ export interface IBenefitOrganizationStructure {
 }
 
 export interface ISalaryScaleUnitLevel {
-	_id?: string;
+	_id: string;
 	name: string;
 	order?: number;
 }

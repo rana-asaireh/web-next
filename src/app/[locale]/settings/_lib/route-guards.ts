@@ -95,9 +95,9 @@ import {isAllowedToAccessCreateOrganizationStructure} from '../(main-layout-with
 import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-side-navigation)/evaluation-form/theme/_guards/guard';
 import {isAllowedToAccessStagesBuilder} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
 import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {isAllowedToAccessBenefitsAndDeductionsList} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/_guards/guard';
-import {isAllowedToAccessBenefitsAndDeductionsCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/create/_guards/guard';
-import {isAllowedToAccessBenefitsAndDeductionsUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/update/[id]/_guards/guard';
+import {isAllowedToAccessBenefitsAndDeductionsListPage} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/_guards/guard';
+import {isAllowedToAccessBenefitsAndDeductionsCreatePage} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/create/_guards/guard';
+import {isAllowedToAccessBenefitsAndDeductionsUpdatePage} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/update/[id]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -226,9 +226,10 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS]: (user: IUserFullData) => isAllowedToAccessSalaryScaleUnits({user}),
 	[STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessStagesBuilder({user, websiteSettings}),
-	[BENEFITS_AND_DEDUCTIONS_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessBenefitsAndDeductionsList({user}),
+	[BENEFITS_AND_DEDUCTIONS_ROUTES.LIST]: (user: IUserFullData) =>
+		isAllowedToAccessBenefitsAndDeductionsListPage({user}),
 	[BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE]: (user: IUserFullData) =>
-		isAllowedToAccessBenefitsAndDeductionsCreate({user}),
+		isAllowedToAccessBenefitsAndDeductionsCreatePage({user}),
 	[BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE]: (user: IUserFullData) =>
-		isAllowedToAccessBenefitsAndDeductionsUpdate({user})
+		isAllowedToAccessBenefitsAndDeductionsUpdatePage({user})
 };

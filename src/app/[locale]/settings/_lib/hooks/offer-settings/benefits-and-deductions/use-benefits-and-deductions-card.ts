@@ -46,7 +46,7 @@ export const useBenefitsAndDeductionsCard = ({
 			.map((nationality) => {
 				return getFieldTranslation({field: nationality as IBaseLookup, locale, translationKey: 'job_post'});
 			})
-			.join(tCore('comma_with_space'));
+			.join(tCore('comma'));
 
 		return nationalities;
 	};

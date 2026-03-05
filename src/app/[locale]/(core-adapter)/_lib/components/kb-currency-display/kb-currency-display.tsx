@@ -1,5 +1,5 @@
 import {riyalSaudiFs} from '@public/fonts/fonts';
-import {Flex, Text} from '@mantine/core';
+import {Flex, MantineFontSize, MantineStyleProps, Text} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {useKbCurrencyDisplay} from '@core-adapter/_lib/components/kb-currency-display/hooks/use-kb-currency-display';
 
@@ -11,8 +11,8 @@ import {useKbCurrencyDisplay} from '@core-adapter/_lib/components/kb-currency-di
  * @param {Function} props.t - Translation function for internationalization.
  * @param {Object} props.labelSchema - Schema for the label to be displayed alongside the currency.
  * @param {string} props.labelSchema.label - The label key to display (will be translated).
- * @param {string} [props.labelSchema.fz] - Optional font size for the label and currency.
- * @param {number|string} [props.labelSchema.fw] - Optional font weight for the label and currency.
+ * @param {MantineFontSize} [props.labelSchema.fz] - Optional font size for the label and currency.
+ * @param {MantineStyleProps['fw']} [props.labelSchema.fw] - Optional font weight for the label and currency.
  *
  * @returns {React.ReactElement} - Returns a Flex container with the translated label and the decoded currency value.
  */
@@ -23,7 +23,7 @@ import {useKbCurrencyDisplay} from '@core-adapter/_lib/components/kb-currency-di
  * */
 
 export const KbCurrencyDisplay = ({
-	t,
+	t, //TODO:: to be removed as prop and passed translated directly like button component
 	labelSchema,
 	wrapCurrencyWithParentheses = true
 }: {
@@ -31,8 +31,8 @@ export const KbCurrencyDisplay = ({
 	wrapCurrencyWithParentheses?: boolean;
 	labelSchema: {
 		label: string;
-		fz?: string;
-		fw?: number | string;
+		fz?: MantineFontSize;
+		fw?: MantineStyleProps['fw'];
 	};
 }): React.ReactElement => {
 	const {isCustomSarCurrency, decodedCurrency} = useKbCurrencyDisplay();

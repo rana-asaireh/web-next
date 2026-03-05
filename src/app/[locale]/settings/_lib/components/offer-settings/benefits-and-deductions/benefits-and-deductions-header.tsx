@@ -12,9 +12,11 @@ import {IconPlus} from '@tabler/icons-react';
 import {BENEFITS_AND_DEDUCTIONS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {useRouter} from 'next/navigation';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 export const BenefitsAndDeductionsHeader = (): React.ReactElement => {
 	const t = useTranslations('benefits_and_deductions');
+	const {userFullData: user} = useCurrentUserContext();
 	const router = useRouter();
 	const handleNavigateToCreate = (): void => {
 		handleRouting({
@@ -40,7 +42,7 @@ export const BenefitsAndDeductionsHeader = (): React.ReactElement => {
 			>
 				<DropdownStatusSearch revalidateApiKey={BENEFITS_AND_DEDUCTIONS_API_LINKS.GET_ALL} />
 			</Box>
-			<KbProtected {...BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canCreateBenefitsAndDeductions()}>
+			<KbProtected {...BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canCreateBenefitsAndDeductionsPage({user})}>
 				<Box
 					w={{
 						base: '100%',

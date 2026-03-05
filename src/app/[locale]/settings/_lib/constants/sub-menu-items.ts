@@ -296,7 +296,7 @@ export const getSettingsSideMenuLinks = ({
 								BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE,
 								BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE
 							],
-							...BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canViewBenefitsAndDeductionsPage()
+							...BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canViewBenefitsAndDeductionsListPage({user})
 						}
 					]
 				}

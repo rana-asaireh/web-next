@@ -1,9 +1,7 @@
 {
 	"core": {
 		"create_option": "إنشاء {value}",
-		"comma": "،",
-		"conditional_validation":"التحقق الشرطي",
-		"comma_with_space": "، ",
+		"comma": "، ",
 		"select": "اختر",
 		"conditional_validation":"فشل التحقق",
 		"access_denied": "تم رفض الوصول.",

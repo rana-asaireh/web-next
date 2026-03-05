@@ -20,7 +20,7 @@ export const BenefitsAndDeductionsCardLevelsSection = ({
 			<Text fw={500}>{t('levels')}</Text>
 			<SimpleGrid cols={{base: 1, md: 2, lg: 3}} spacing="sm">
 				{salaryScaleUnits.map((salaryScaleUnit, index) => {
-					const levelName = salaryScaleUnit.level?.name || '';
+					const levelName = salaryScaleUnit.level.name;
 					const unitName = getFieldTranslation({
 						field: salaryScaleUnit,
 						locale

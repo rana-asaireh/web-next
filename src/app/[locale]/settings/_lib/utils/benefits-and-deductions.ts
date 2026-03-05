@@ -118,7 +118,7 @@ export const hasDuplicateBenefitNames = (benefits: IBenefitsFormCategorized): bo
 		const benefitName = translations?.EN?.name || translations?.AR?.name || '';
 		if (!benefitName) return false;
 
-		const normalizedName = benefitName.toLowerCase();
+		const normalizedName = benefitName.trim().toLowerCase();
 		if (seenNames.has(normalizedName)) return true;
 		seenNames.add(normalizedName);
 

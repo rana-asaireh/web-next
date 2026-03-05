@@ -16,6 +16,7 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {BENEFITS_AND_DEDUCTIONS_API_LINKS} from '@settings/_lib/constants/api';
 import {Errors} from '@bloovo/web-core/models';
 import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 export const useBenefitsAndDeductionsForm = ({
 	benefitData
@@ -23,6 +24,7 @@ export const useBenefitsAndDeductionsForm = ({
 	benefitData?: IBenefitItem;
 }): IUseBenefitsAndDeductionsFormReturn => {
 	const t = useTranslations('benefits_and_deductions');
+	const {userFullData: user} = useCurrentUserContext();
 	const router = useRouter();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const {onSubmit: handleAction, setErrors} = useBenefitsAndDeductionsActions();
@@ -75,8 +77,8 @@ export const useBenefitsAndDeductionsForm = ({
 	};
 
 	const submitButtonPermission = !!benefitData
-		? BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canUpdateBenefitsAndDeductions()
-		: BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canCreateBenefitsAndDeductions();
+		? BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canUpdateBenefitsAndDeductionsPage({user})
+		: BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canCreateBenefitsAndDeductionsPage({user});
 	const submitLabel = benefitData ? t('update_benefits') : t('create_new_benefits');
 
 	return {

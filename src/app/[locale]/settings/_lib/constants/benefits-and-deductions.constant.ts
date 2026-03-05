@@ -16,12 +16,12 @@ export const BENEFIT_TYPES = {
 } as const;
 
 // Numeric type values for API payload
-export const BENEFIT_TYPE_VALUES = {
-	PERCENTAGE: 1,
-	AMOUNT: 2,
-	FREE_TEXT: 3,
-	COMBINED: 4
-} as const;
+export enum BENEFIT_TYPE_VALUES {
+	PERCENTAGE = 1,
+	AMOUNT = 2,
+	FREE_TEXT = 3,
+	COMBINED = 4
+}
 
 // Formula validation constants
 export const SALARY_TO_BE_OFFERED_VARIABLE = '${salary_to_be_offered}';
