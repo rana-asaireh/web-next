@@ -81,7 +81,7 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 			await actions[actionType](payload);
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [BENEFITS_AND_DEDUCTIONS_API_LINKS.GET_ALL],
-				revalidate: true
+				revalidate: ['create', 'update'].includes(actionType)
 			});
 
 			showSuccessToast({
