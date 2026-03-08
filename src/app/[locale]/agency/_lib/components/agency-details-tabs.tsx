@@ -5,6 +5,7 @@ import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {useTranslations} from 'next-intl';
 import {IKbTab} from '@bloovo/web-core/ui';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const AgencyDetailsTabs = ({
 	handleChangeTab,
@@ -18,7 +19,11 @@ export const AgencyDetailsTabs = ({
 	return (
 		<>
 			<Box display={{md: 'block', base: 'none'}}>
-				<KbBackWithTitle title={t('details')} withBack route={AGENCY_ROUTES.AGENCY_LIST} />
+				<KbBackWithTitle
+					title={t('details')}
+					withBack
+					route={getRouteWithLocale({route: AGENCY_ROUTES.AGENCY_LIST})}
+				/>
 			</Box>
 			<Flex w="100%" justify="space-between" align="center" display={{base: 'block', md: 'none'}}>
 				<Text fw={700} fz={{base: 'md', sm: '18'}} mb={0}>

@@ -12,6 +12,7 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 	const {number_of_vacancies, org_structure, title} = basic_details || {};
 	const {job_city, job_country} = extra_details || {};
 	const tCore = useTranslations('core');
+	const t = useTranslations('agency');
 	const locale = useLocale();
 	const cityName = getFieldTranslation({field: job_city?.[0], locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: job_country, locale, translationKey: 'job_post'});
@@ -33,7 +34,6 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 					>
 						#{job_post_number}
 					</Text>
-
 					<KbTruncatedText
 						tooltipText={title}
 						textSchema={{
@@ -47,17 +47,21 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 					<KbTruncatedText
 						tooltipText={org_structure?.name}
 						textSchema={{
-							tt: 'capitalize'
+							tt: 'capitalize',
+							fw: 'normal',
+							size: '14px'
 						}}
 					>
 						{org_structure?.name}
 					</KbTruncatedText>
-					<Text size="sm" c={LAYOUT_COLORS.HEADING} tt="capitalize">
+					<Text size="sm" c={LAYOUT_COLORS.BLACK} tt="capitalize">
 						{tCore('location_text', {countryName, cityName})}
 					</Text>
-					<Text>{`Assigned on ${formatDate({dateString: created_at, locale})}`}</Text>
+					<Text
+						fz="14px"
+						fw="normal"
+					>{`${t('assigned_on')} ${formatDate({dateString: created_at, locale})}`}</Text>
 				</Flex>
-
 				<Flex gap="md" h={'100%'} w={'100%'} direction={{base: 'column', md: 'row'}}>
 					<Flex
 						align="center"
@@ -74,7 +78,7 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 							{cvs_uploaded}
 						</Text>
 						<Text fz={'12px'} c={LAYOUT_COLORS.HEADING} ta="center">
-							No. Of Uploaded CVs
+							{t('no_of_uploaded_cvs')}
 						</Text>
 					</Flex>
 
@@ -93,7 +97,7 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 							{number_of_vacancies}
 						</Text>
 						<Text fz="12px" c={LAYOUT_COLORS.HEADING} ta="center">
-							Number Of Vacancies
+							{t('number_of_vacancies')}
 						</Text>
 					</Flex>
 				</Flex>

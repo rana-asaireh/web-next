@@ -41,7 +41,9 @@
 		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
 		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
 		"employees": "الموظفين",
-		"shared_documents": "الوثائق المشاركة"
-
+		"shared_documents": "الوثائق المشاركة",
+		"no_of_uploaded_cvs": "عدد السير الذاتية المرفوعة",
+		"number_of_vacancies": "عدد الشواغر",
+		"assigned_on": "تم التعيين في"
 	}
 }

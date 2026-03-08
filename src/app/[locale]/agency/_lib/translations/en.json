@@ -42,7 +42,9 @@
 		"pending_shared_applicants": "Pending Shared Applicants",
 		"completed_shared_applicants": "Completed Shared Applicants",
 		"employees": "Employees",
-		"shared_documents": "Shared Documents"
-
+		"shared_documents": "Shared Documents",
+		"no_of_uploaded_cvs": "No. Of Uploaded CVs",
+		"number_of_vacancies": "Number Of Vacancies",
+		"assigned_on": "Assigned on"
 	}
 }

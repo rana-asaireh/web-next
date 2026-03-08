@@ -30,6 +30,7 @@ export const useAgencyDetails = ({
 	const handleChangeTab = ({value}: {value: string}) => {
 		// when build the pages we need to make a switch case for each tab to push the right path
 		if (value === '/shared-jobs') return;
+		// getRouteWithLocale({route: `${AGENCY_ROUTES.AGENCY_BASE_ROUTE(agencyId)}${value}`});
 		router.push(`${AGENCY_ROUTES.AGENCY_BASE_ROUTE(agencyId)}${value}`);
 	};
 
