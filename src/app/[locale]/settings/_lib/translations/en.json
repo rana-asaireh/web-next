@@ -1862,5 +1862,24 @@
 		"import_failed": "Salary scale structure import failed",
 		"upload_salary_scale_structure": "Upload Salary Scale",
 		"invalid_file": "Invalid file. Please upload a file that matches the required format and try again."
+	},
+	"stages_builder": {
+		"delete_title": "Delete",
+		"delete_content": "Are you sure you want to delete {name}?",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore {name}?",
+		"submit": "Submit",
+		"cancel": "Cancel",
+		"create_new": "Create new",
+		"create_new_template": "Create New Template",
+		"template_created_msg": "Template {name} added successfully",
+		"template_delete_successfully": "Template {name} deleted successfully",
+		"template_restore_successfully": "Template {name} restored successfully",
+		"ar_name": "Name in Arabic",
+		"en_name": "Name in English",
+		"copy_template": "Copy Template",
+		"copied_successfully": "Template {name} copied successfully",
+		"created_on": "Created On",
+		"enter": "Enter"
 	}
 }

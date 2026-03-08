@@ -285,7 +285,7 @@
 					"name": "Face to Face Interview Questions"
 				}
 			}
-        },
+		},
 		{
 			"key": "exportable_fields",
 			"translations": {
@@ -307,7 +307,7 @@
 					"name": "Customizing Interview Fields"
 				}
 			}
-        },
+		},
 		{
 			"key": "exportable_fields",
 			"translations": {
@@ -912,7 +912,7 @@
 					"name": "Org Structure Settings"
 				}
 			}
-      },
+		},
 		{
 			"key": "job_templates",
 			"translations": {
@@ -998,6 +998,17 @@
 				},
 				"EN": {
 					"name": "Files"
+				}
+			}
+		},
+		{
+			"key": "stages_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ المراحل"
+				},
+				"EN": {
+					"name": "Stages Builder"
 				}
 			}
 		},

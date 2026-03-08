@@ -95,6 +95,8 @@ import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-na
 import {isAllowedToAccessCreateOrganizationStructure} from '../(main-layout-with-side-navigation)/org-structure/create/_guards/guard';
 import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-side-navigation)/evaluation-form/theme/_guards/guard';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {isAllowedToAccessStagesBuilder} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
+import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 	guards: {
@@ -199,7 +201,9 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 		[SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST]: (user) => isAllowedToAccessSurveyBuilderThemeList({user}),
 		[SETTINGS_EVALUATION_FORM_ROUTES.LIST_THEMES]: (user) => isAllowedToAccessEvaluationFormThemeList({user}),
 		[OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE]: (user) => isAllowedToAccessSalaryScaleStructure({user}),
-		[OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS]: (user) => isAllowedToAccessSalaryScaleUnits({user})
+		[OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS]: (user) => isAllowedToAccessSalaryScaleUnits({user}),
+		[STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST]: (user, websiteSettings?: IWebsiteSettings) =>
+			isAllowedToAccessStagesBuilder({user, websiteSettings})
 	},
 	screenKey: SCREEN_KEYS.SETTINGS
 });
