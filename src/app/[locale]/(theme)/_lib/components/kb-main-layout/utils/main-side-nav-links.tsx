@@ -362,7 +362,8 @@ export const mainSideNavLinkAdminUser = ({
 			}),
 			icon: IconListDetails,
 			isVisible: GRADUATE_SEARCH_PERMISSIONS.canViewGraduateSearchPage({
-				user
+				user,
+				websiteSettings
 			}).isVisible,
 			routesToActivate: [GRADUATES_ROUTES.LIST]
 		},
