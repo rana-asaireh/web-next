@@ -25,5 +25,14 @@ export const FOLDERS_PERMISSIONS = {
 					userPermissions: user?.permissions || []
 				})
 		};
-	}
+	},
+	canCreateFolder: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.FOLDERS_CREATE]
+	}),
+	canUpdateFolder: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.FOLDERS_UPDATE]
+	}),
+	canDeleteFolder: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.FOLDERS_DELETE]
+	})
 };

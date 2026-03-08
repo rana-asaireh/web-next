@@ -452,6 +452,17 @@
 			}
 		},
 		{
+			"key": "folders",
+			"translations": {
+				"EN": {
+					"name": "Folders"
+				},
+				"AR": {
+					"name": "المجلدات"
+				}
+			}
+		},
+		{
 			"key": "forget_password",
 			"translations": {
 				"EN": {
@@ -858,38 +869,38 @@
 				}
 			}
 		},
-      {
-        "key": "routing_docs",
-        "translations": {
-          "AR": {
-            "name": "مستندات التوجيه"
-          },
-          "EN": {
-            "name": "Routing Docs"
-          }
-        }
-      },
 		{
-			"key": "graduates_search",
+			"key": "routing_docs",
 			"translations": {
 				"AR": {
-					"name": "البحث عن الخريجين"
+					"name": "مستندات التوجيه"
 				},
 				"EN": {
-					"name": "Graduates Search"
+					"name": "Routing Docs"
 				}
 			}
 		},
       {
-        "key": "granted_users",
+        "key": "graduates_search",
         "translations": {
           "AR": {
-            "name": "المستخدمين الممنوحين"
+            "name": "البحث عن الخريجين"
           },
           "EN": {
-            "name": "Granted Users"
+            "name": "Graduates Search"
           }
         }
+      },
+		{
+			"key": "granted_users",
+			"translations": {
+				"AR": {
+					"name": "المستخدمين الممنوحين"
+				},
+				"EN": {
+					"name": "Granted Users"
+				}
+			}
 		},
 		{
 			"key": "org_structure_settings",
@@ -910,6 +921,83 @@
 				},
 				"EN": {
 					"name": " Job Templates"
+				}
+			}
+		},
+		{
+			"key": "hiring_program",
+			"translations": {
+				"AR": {
+					"name": "برنامج التوظيف"
+				},
+				"EN": {
+					"name": "Hiring Program"
+				}
+			}
+		},
+		{
+			"key": "salary_range",
+			"translations": {
+				"AR": {
+					"name": "سلم الرواتب"
+				},
+				"EN": {
+					"name": "Salary Range"
+				}
+			}
+		},
+		{
+			"key": "offer_letter",
+			"translations": {
+				"AR": {
+					"name": "خطاب العرض"
+				},
+				"EN": {
+					"name": "offer letter"
+				}
+			}
+		},
+		{
+			"key": "evaluation_form",
+			"translations": {
+				"EN": {
+					"name": "Evaluation Form"
+				},
+				"AR": {
+					"name": "نموذج التقييم"
+				}
+			}
+		},
+		{
+			"key": "evaluation_form",
+			"translations": {
+				"EN": {
+					"name": "Evaluation Form"
+				},
+				"AR": {
+					"name": "نموذج التقييم"
+				}
+			}
+		},
+		{
+			"key": "salary_scale_structure",
+			"translations": {
+				"AR": {
+					"name": "هيكل سلم الرواتب"
+				},
+				"EN": {
+					"name": "Salary Scale Structure"
+				}
+			}
+		},
+		{
+			"key": "files",
+			"translations": {
+				"AR": {
+					"name": "الملفات"
+				},
+				"EN": {
+					"name": "Files"
 				}
 			}
 		},
@@ -943,17 +1031,6 @@
 				},
 				"EN": {
 					"name": "Screen Visibility"
-				}
-			}
-		},
-		{
-			"key": "courses",
-			"translations": {
-				"AR": {
-					"name": "الدورات"
-				},
-				"EN": {
-					"name": "Courses"
 				}
 			}
 		}

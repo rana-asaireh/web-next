@@ -9,10 +9,8 @@ import {IKbDrawerFilterWrapperProps} from './models/kb-drawer-filter-wrapper.int
  * KbDrawerFilterWrapper component renders a KbDrawerFilterWrapper with primary filters.
  * It allows for custom filter schemas and handles search parameter changes.
  * @param {object} props - The component's props.
- * @param {InputSchema[]} props.filterSchema - The schema for the primary filters.
  * @param {string} props.apiLink - The API link to fetch data.
  * @param {Record<string, string | string[]>} props.searchParamsUrl - The search parameters from the URL.
- * @param {IKbButton} [props.buttonSchema] - Optional schema to customize the filter button.
  * @return {React.ReactElement} The rendered component.
  * @example
  * <KbDrawerFilterWrapper

@@ -30,6 +30,7 @@
 		"user_roles_title":"أدوار المستخدم",
 		"org_structures_title":"الهياكل التنظيمية",
 		"no_organization_structure_assigned":"لا يوجد هيكل تنظيمي",
+		"no_roles_assigned":"لا يوجد ادوار",
 		"modal_first_name_label":"الاسم الأول",
 		"modal_last_name_label":"اسم العائلة",
 		"modal_email_id_label":"عنوان البريد الالكتروني",
@@ -90,5 +91,8 @@
 		"field_must_be_less_than":"{field} يجب أن يكون أقل من {value}",
 		"field_must_be_more_than":"{field} يجب أن يكون أكثر من {value}",
 		"updated_successfully":"تم تحديث المستخدم بنجاح"
+	},
+	"job_seeker": {
+        "name_hint": "يمكن ان يحتوي على احرف، مسافة واحدة عالاكثر وعلامة الشرطة (-)"
 	}
 }

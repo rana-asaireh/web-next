@@ -29,7 +29,7 @@ const DraggableLookupsList = ({
 
 			{isLoading && <LookupsCustomItemCardLoading />}
 
-			<Stack gap="0">
+			<Stack gap="10px">
 				{!!items.length && (
 					<KbDraggableList<ILookup>
 						items={items}
