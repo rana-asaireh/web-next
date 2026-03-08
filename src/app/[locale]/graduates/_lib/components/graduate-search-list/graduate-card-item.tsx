@@ -8,17 +8,22 @@ import CandidateItemCardBody from '@users/_lib/components/candidate-item-card/ca
 import {useTranslations} from 'next-intl';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {isAdmin} from '@users/_lib/utils/user-type';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 
 const GraduateCardItem = ({graduateCandidate}: {graduateCandidate: IGraduateCandidate}): ReactNode => {
 	const {userFullData} = useCurrentUserContext();
 	const canAdminPerformAction = isAdmin({userType: userFullData?.type!});
 	const t = useTranslations('graduates_search');
+	const {jobseeker} = graduateCandidate || {};
 
 	return (
 		<KbListPrimaryCard
 			headerChildren={canAdminPerformAction && <GraduateCardActions graduateCandidate={graduateCandidate} />}
 		>
-			<CandidateItemCardBody candidate={graduateCandidate.jobseeker} t={t} />
+			<KbLink href={JOBSEEKER_ROUTES.JOBSEEKER_PROFILE.replace('[jobseekerId]', jobseeker._id)} target="_blank">
+				<CandidateItemCardBody candidate={jobseeker} t={t} />
+			</KbLink>
 		</KbListPrimaryCard>
 	);
 };
