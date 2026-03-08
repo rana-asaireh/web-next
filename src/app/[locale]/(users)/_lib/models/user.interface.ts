@@ -3,7 +3,7 @@ import {ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
 import {IUserLightData, IUserFullData} from './user-data.interface';
 import {ICurrency} from '@settings/_lib/models/website-settings.interface';
-import {IInternalDatabaseFields} from '@users/_lib/models/internal-database.interface';
+import {IInternalDataHubFields} from '@users/_lib/models/internal-data-hub.interface';
 import {IWorkExperience} from '@jobs/_lib/models/applicant.interface';
 
 export interface IProfileFileDetails {
@@ -23,7 +23,7 @@ export interface IBaseCandidateInfo {
 	current_country_of_residence?: ITranslatedEntity;
 	current_city_of_residence?: ITranslatedEntity;
 	work_experiences?: IWorkExperience[];
-	internal_database_fields?: IInternalDatabaseFields;
+	internal_database_fields?: IInternalDataHubFields;
 	completed?: boolean;
 	is_internal?: boolean;
 	uploaded_by?: UploadedBy;

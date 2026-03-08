@@ -8,7 +8,7 @@ import CandidateTag from '@users/_lib/components/candidate-item-card/candidate-t
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IBaseCandidateInfo} from '@users/_lib/models/user.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {getCurrentExperience} from '@users/_lib/utils/user.format';
+import {getCurrentExperience} from '@users/_lib/utils/user.formatter';
 
 const UserInfo = ({candidate, t}: {candidate?: IBaseCandidateInfo; t: ITranslateFunction}): ReactNode => {
 	const locale = useLocale();

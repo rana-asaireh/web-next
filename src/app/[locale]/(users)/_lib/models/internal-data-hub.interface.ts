@@ -1,4 +1,4 @@
-export interface IInternalDatabaseFields {
+export interface IInternalDataHubFields {
 	additional_info: IAdditionalInfo;
 	_id: string;
 }

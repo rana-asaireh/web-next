@@ -1,5 +1,5 @@
 export const JOBSEEKER_ROUTES = {
-	JOBSEEKER_PROFILE: '', //TODO: to be deleted but for now it used in many unneeded files
+	JOBSEEKER_PROFILE: '/admin/talent-acquisition/candidate-search/profile/[jobseekerId]',
 	PROFILE: '/job-seeker/profile',
 	ALL_JOBS: '/job-seeker/jobs/all-jobs',
 	ALL_COURSES: '/jobseeker/courses/all-courses',

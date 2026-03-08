@@ -12,7 +12,6 @@ import {isAdmin} from '@users/_lib/utils/user-type';
 const GraduateCardItem = ({graduateCandidate}: {graduateCandidate: IGraduateCandidate}): ReactNode => {
 	const {userFullData} = useCurrentUserContext();
 	const canAdminPerformAction = isAdmin({userType: userFullData?.type!});
-
 	const t = useTranslations('graduates_search');
 
 	return (
