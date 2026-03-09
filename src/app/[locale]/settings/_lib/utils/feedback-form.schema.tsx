@@ -27,7 +27,8 @@ export const getCriteriaOptions = ({
 	options,
 	disabled,
 	isScoreShown,
-	weight
+	weight,
+	required
 }: {
 	label: string;
 	categoryIndex: number;
@@ -36,6 +37,7 @@ export const getCriteriaOptions = ({
 	options: IKbOption[];
 	isScoreShown?: boolean;
 	weight?: number;
+	required?: boolean;
 }): InputSchema => {
 	return {
 		name: `submitted_survey.categories.${categoryIndex}.criteria.${criteriaIndex}.value`,
@@ -47,9 +49,11 @@ export const getCriteriaOptions = ({
 					label: (
 						<Text fz="h5" fw={500}>
 							{label}
-							<Text component="span" mx="xs" c="danger">
-								*
-							</Text>
+							{required && (
+								<Text component="span" mx="xs" c="danger">
+									*
+								</Text>
+							)}
 							<KbProtected isVisible={isScoreShown}>
 								<ConvertedWeight textSchema={{fz: 'h5'}} weight={weight!} />
 							</KbProtected>

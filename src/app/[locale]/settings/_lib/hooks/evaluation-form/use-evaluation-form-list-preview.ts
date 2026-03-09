@@ -21,18 +21,16 @@ import {useEvaluationFormListFormValidation} from './use-evaluation-form-list-fo
  * @returns Preview state and handlers
  */
 export const useEvaluationFormListPreview = (): IUseEvaluationFormListPreviewReturn => {
-	const {control, getValues, trigger} = useFormContext<IEvaluationForm>();
+	const {control, trigger} = useFormContext<IEvaluationForm>();
 	const [isPreviewModalOpen, {open, close}] = useDisclosure(false);
-	const categories = useWatch({
-		control: control,
-		name: 'categories'
-	});
+	const evaluationFormData = useWatch({
+		control: control
+	}) as IEvaluationForm;
 	const {data: layoutData} = useKbFetch<IEvaluationFormLayout>({
 		url: EVALUATION_FORM_API_LINKS.GET_ACTIVE_LAYOUT,
 		shouldHitApi: isPreviewModalOpen
 	});
-	const evaluationFormData = getValues();
-	const canShowPreview = categories && categories.length > 0;
+	const canShowPreview = !!evaluationFormData.categories && evaluationFormData.categories.length > 0;
 	const {validate} = useEvaluationFormListFormValidation();
 	const closePreviewModal = close;
 	const layoutContent = layoutData?.content;
