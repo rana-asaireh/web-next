@@ -3,7 +3,7 @@ export const CURRENT_USER_APIS = {
 	CURRENT_USER_COOKIE_DATA: '/next-api/cookie?cookieName=CURRENT_USER',
 	SWITCH_USER: '/users/switch',
 	DELEGATE_USER: '/admins/switch',
-	LOGOUT_USER_SESSION: (): string => `/users/logout-user-session`
+	LOGOUT_USER_SESSION: '/users/logout-user-session'
 };
 
 export const USERS_GROUP_APIS = {
