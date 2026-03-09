@@ -19,10 +19,7 @@ const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, clo
 	});
 
 	const handleSubmit = async (data: IMfaVerificationFormValues): Promise<void> => {
-		const success = await onVerify({code: data.code});
-		if (success) {
-			handleClose();
-		}
+		await onVerify({code: data.code, close: () => handleClose()});
 	};
 
 	const handleClose = (): void => {

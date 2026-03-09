@@ -14,7 +14,7 @@ import LoginActivityLogoutModal from '@users/_lib/components/user-settings/login
 const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session}) => {
 	const t = useTranslations('user_settings');
 	const locale = useLocale();
-	const {loading, openModal, closeModal, handleLogout, isOpenLogoutModal} = useLogoutSession();
+	const {isPending, openModal, closeModal, handleLogout, isOpenLogoutModal} = useLogoutSession();
 
 	const {status, is_current: isCurrentSession, country, ip, created_at: createdAt} = session;
 	const isActiveSession = status === 'active';
@@ -73,7 +73,7 @@ const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session}) => {
 				onSubmit={handleSubmit}
 				title={t('logout_modal_title')}
 				body={t('logout_modal_body')}
-				loading={loading}
+				isPending={isPending}
 			/>
 		</Box>
 	);

@@ -3,7 +3,7 @@ export const CURRENT_USER_APIS = {
 	CURRENT_USER_COOKIE_DATA: '/next-api/cookie?cookieName=CURRENT_USER',
 	SWITCH_USER: '/users/switch',
 	DELEGATE_USER: '/admins/switch',
-	LOGOUT_USER_SESSION: ({userId}: {userId: string}): string => `/users/${userId}/logout-user-session`
+	LOGOUT_USER_SESSION: (): string => `/users/logout-user-session`
 };
 
 export const USERS_GROUP_APIS = {
@@ -42,7 +42,6 @@ export const USER_SETTINGS_APIS = {
 	UPDATE_PROFILE_PICTURE: '/users/profile-picture',
 	GET_LOGIN_ACTIVITY: ({page}: {page: number}): string => `/users/user-session?page=${page}&sort=created_at:-1`,
 	GET_LOGIN_ACTIVITY_LIST: '/users/user-session',
-	GET_LOGIN_ACTIVITY_LIST_URL: ({queryString}: {queryString: string}): string => `/users/user-session?${queryString}`,
 	LOGOUT_SESSION: ({sessionId}: {sessionId: string}): string => `/users/logout-user-session?session_id=${sessionId}`,
 	LOGOUT_ALL_SESSIONS: '/users/logout-user-sessions',
 	ENABLE_MULTI_FACTOR_AUTHENTICATION: '/auth/mfa/enable',

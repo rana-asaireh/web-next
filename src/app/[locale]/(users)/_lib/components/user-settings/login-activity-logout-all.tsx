@@ -8,7 +8,7 @@ import LoginActivityLogoutModal from '@users/_lib/components/user-settings/login
 
 export const LoginActivityLogoutAll = (): React.ReactElement => {
 	const t = useTranslations('user_settings');
-	const {loading, openModal, closeModal, handleLogout, isOpenLogoutModal} = useLogoutAll();
+	const {isPending, openModal, closeModal, handleLogout, isOpenLogoutModal} = useLogoutAll();
 
 	return (
 		<>
@@ -27,7 +27,7 @@ export const LoginActivityLogoutAll = (): React.ReactElement => {
 				onSubmit={handleLogout}
 				title={t('logout_all_modal_title')}
 				body={t('logout_all_modal_body')}
-				loading={loading}
+				isPending={isPending}
 			/>
 		</>
 	);

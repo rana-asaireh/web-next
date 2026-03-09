@@ -19,8 +19,8 @@ export const useChangePrivacySettings = ({
 }): {
 	loading: boolean;
 	methods: ReturnType<typeof useZodForm<IWithdrawConsentFormValues>>;
-	withdrawConsent: (password: string) => Promise<boolean>;
-	deleteAccount: (password: string) => Promise<boolean>;
+	withdrawConsent: ({password, close}: {password: string; close: () => void}) => Promise<void>;
+	deleteAccount: ({password, close}: {password: string; close: () => void}) => Promise<void>;
 } => {
 	const {setErrors, resetErrors} = useError();
 	const methods = useZodForm<IWithdrawConsentFormValues>({
@@ -29,7 +29,7 @@ export const useChangePrivacySettings = ({
 	});
 	const loading = methods.formState.isSubmitting;
 
-	const withdrawConsent = async (password: string): Promise<boolean> => {
+	const withdrawConsent = async ({password, close}: {password: string; close: () => void}): Promise<void> => {
 		resetErrors();
 		try {
 			const encryptedPassword = await encryptPassword({password});
@@ -41,16 +41,13 @@ export const useChangePrivacySettings = ({
 				}
 			});
 			await logout();
-
-			return true;
+			close();
 		} catch (error) {
 			setErrors(error as Errors);
-
-			return false;
 		}
 	};
 
-	const deleteAccount = async (password: string): Promise<boolean> => {
+	const deleteAccount = async ({password, close}: {password: string; close: () => void}): Promise<void> => {
 		resetErrors();
 		try {
 			const encryptedPassword = await encryptPassword({password});
@@ -61,12 +58,9 @@ export const useChangePrivacySettings = ({
 				}
 			});
 			await logout();
-
-			return true;
+			close();
 		} catch (error) {
 			setErrors(error as Errors);
-
-			return false;
 		}
 	};
 

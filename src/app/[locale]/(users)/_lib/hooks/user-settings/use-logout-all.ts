@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useTransition} from 'react';
 import {useError} from '@bloovo/web-core/hooks';
 import {useDisclosure} from '@mantine/hooks';
 import {kbFetch} from '@bloovo/web-core/utils';
@@ -11,30 +11,29 @@ import {Errors} from '@bloovo/web-core/models';
 
 export const useLogoutAll = (): IUseLogoutReturn => {
 	const {error, setErrors, resetErrors} = useError();
-	const [loading, setLoading] = useState(false);
+	const [isPending, startTransition] = useTransition();
 	const [isOpenLogoutModal, {open: openModal, close: closeModal}] = useDisclosure(false);
 
 	const handleLogout = async (): Promise<void> => {
-		resetErrors();
-		setLoading(true);
+		startTransition(async () => {
+			resetErrors();
 
-		try {
-			await kbFetch(USER_SETTINGS_APIS.LOGOUT_ALL_SESSIONS, {
-				method: 'PUT'
-			});
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [USER_SETTINGS_APIS.GET_LOGIN_ACTIVITY_LIST]
-			});
-			closeModal();
-		} catch (error) {
-			setErrors(error as Errors);
-		} finally {
-			setLoading(false);
-		}
+			try {
+				await kbFetch(USER_SETTINGS_APIS.LOGOUT_ALL_SESSIONS, {
+					method: 'PUT'
+				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [USER_SETTINGS_APIS.GET_LOGIN_ACTIVITY_LIST]
+				});
+				closeModal();
+			} catch (error) {
+				setErrors(error as Errors);
+			}
+		});
 	};
 
 	return {
-		loading,
+		isPending,
 		error,
 		openModal,
 		closeModal,

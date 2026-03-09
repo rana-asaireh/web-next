@@ -11,8 +11,16 @@ import MfaVerificationModal from '@users/_lib/components/user-settings/mfa-verif
 const ChangeSecuritySettings = (): React.ReactElement => {
 	const t = useTranslations('user_settings');
 	const {userFullData} = useCurrentUserContext();
-	const {isPending, isMfaEnabled, handleEnable, handleDisable, isMFAModalOpened, qrCode, handleClose, handleVerify} =
-		useMfaVerificationModal({t, userFullData});
+	const {
+		isPendingEnable,
+		isMfaEnabled,
+		handleEnable,
+		handleDisable,
+		isMFAModalOpened,
+		qrCode,
+		handleClose,
+		handleVerify
+	} = useMfaVerificationModal({t, userFullData});
 
 	return (
 		<>
@@ -28,8 +36,8 @@ const ChangeSecuritySettings = (): React.ReactElement => {
 								: t('multi_factor_authentication_enable_button_label'),
 							size: 'lg',
 							fullWidth: false,
-							loading: isPending,
-							disabled: isPending
+							loading: isPendingEnable,
+							disabled: isPendingEnable
 						}}
 						onClick={isMfaEnabled ? handleDisable : handleEnable}
 					/>

@@ -48,8 +48,7 @@ export const useWithdrawConsentSection = (): IUseWithdrawConsentSectionReturn =>
 	};
 
 	const handleWithdrawConsentSubmit = async (password: string) => {
-		const success = await withdrawConsent(password);
-		success && closeWithdrawConsentModal();
+		await withdrawConsent({password, close: closeWithdrawConsentModal});
 	};
 
 	return {

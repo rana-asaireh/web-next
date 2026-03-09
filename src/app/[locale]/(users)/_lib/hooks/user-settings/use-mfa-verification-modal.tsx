@@ -20,6 +20,7 @@ export const useMfaVerificationModal = ({
 	userFullData
 }: IUseMfaVerificationModalParams): IUseMfaVerificationModalReturn => {
 	const [isPending, startTransition] = useTransition();
+	const [isPendingEnable, startTransitionEnable] = useTransition();
 	const {setErrors, resetErrors} = useError();
 	const {executeRecaptcha} = useRecaptcha({
 		action: RecaptchaActionEnum.VERIFY_TOKEN
@@ -34,112 +35,104 @@ export const useMfaVerificationModal = ({
 		setQrCode(undefined);
 	};
 
-	const handleMultiFactorAuthentication = async ({
-		actionType,
+	const verifyMultiFactorAuthentication = async ({
 		code,
-		token
+		token,
+		close
 	}: {
-		actionType: 'enable' | 'disable' | 'verify';
-		code?: string;
-		token?: string;
-	}): Promise<IEnableMultiFactorAuthenticationResponse | boolean | undefined> => {
-		try {
-			const apiMap = {
-				enable: USER_SETTINGS_APIS.ENABLE_MULTI_FACTOR_AUTHENTICATION,
-				disable: USER_SETTINGS_APIS.DISABLE_MULTI_FACTOR_AUTHENTICATION,
-				verify: USER_SETTINGS_APIS.VERIFY_MULTI_FACTOR_AUTHENTICATION
-			};
+		code: string;
+		token: string;
+		close: () => void;
+	}): Promise<void> => {
+		if (!userFullData?._id) return;
 
-			const payloadMap = {
-				enable: {user: userFullData},
-				disable: {id: userFullData!._id, code: code!},
-				verify: {id: userFullData!._id, code: code?.trim() || '', token: token!}
-			};
-
-			const successMessageMap = {
-				enable: '',
-				disable: t('multi_factor_authentication_disabled_successfully'),
-				verify: t('multi_factor_authentication_enabled_successfully')
-			};
-
-			if (actionType === 'enable') {
-				const data = await kbFetch<IEnableMultiFactorAuthenticationResponse>(apiMap[actionType], {
-					method: 'PUT',
-					payload: payloadMap[actionType]
-				});
-
-				return data;
-			}
-
-			await kbFetch(apiMap[actionType], {
-				method: 'PUT',
-				payload: payloadMap[actionType]
-			});
-
-			startTransition(() => {
+		startTransition(async () => {
+			resetErrors();
+			try {
+				await kbFetch<IEnableMultiFactorAuthenticationResponse>(
+					USER_SETTINGS_APIS.VERIFY_MULTI_FACTOR_AUTHENTICATION,
+					{
+						method: 'PUT',
+						payload: {id: userFullData!._id, code: code?.trim() || '', token}
+					}
+				);
 				showSuccessToast({
-					message: successMessageMap[actionType]
+					message: t('multi_factor_authentication_enabled_successfully')
 				});
-			});
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [CURRENT_USER_APIS.ME]
-			});
-
-			return true;
-		} catch (err) {
-			setErrors(err as Errors);
-
-			return false;
-		}
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [CURRENT_USER_APIS.ME]
+				});
+				close();
+			} catch (err) {
+				setErrors(err as Errors);
+			}
+		});
 	};
 
-	const verifyMultiFactorAuthentication = async ({code, token}: {code: string; token: string}): Promise<boolean> => {
-		if (!userFullData?._id) return false;
-		resetErrors();
-		const result = await handleMultiFactorAuthentication({actionType: 'verify', code, token});
-
-		return typeof result === 'boolean' ? result : false;
-	};
-
-	const handleVerify = async ({code}: {code: string}): Promise<boolean> => {
-		resetErrors();
-		if (isMfaEnabled) {
-			if (!userFullData?._id) return false;
-			const result = await handleMultiFactorAuthentication({actionType: 'disable', code});
-
-			return typeof result === 'boolean' ? result : false;
-		}
-		const token = await executeRecaptcha();
-
-		return await verifyMultiFactorAuthentication({code, token});
+	const handleVerify = async ({code, close}: {code: string; close: () => void}): Promise<void> => {
+		startTransition(async () => {
+			resetErrors();
+			if (isMfaEnabled) {
+				if (!userFullData?._id) return;
+				try {
+					await kbFetch<IEnableMultiFactorAuthenticationResponse>(
+						USER_SETTINGS_APIS.DISABLE_MULTI_FACTOR_AUTHENTICATION,
+						{
+							method: 'PUT',
+							payload: {id: userFullData!._id, code}
+						}
+					);
+					showSuccessToast({
+						message: t('multi_factor_authentication_disabled_successfully')
+					});
+					await revalidateByBaseApiKeys({
+						keysToRevalidate: [CURRENT_USER_APIS.ME]
+					});
+					close();
+				} catch (err) {
+					setErrors(err as Errors);
+				}
+			} else {
+				const token = await executeRecaptcha();
+				await verifyMultiFactorAuthentication({code, token, close});
+			}
+		});
 	};
 
 	const handleEnable = async (): Promise<void> => {
-		resetErrors();
-		try {
-			const data = await handleMultiFactorAuthentication({actionType: 'enable'});
-			if (data && typeof data === 'object' && 'qr_code' in data) {
-				startTransition(() => {
-					setQrCode(data.qr_code);
+		startTransitionEnable(async () => {
+			resetErrors();
+			try {
+				const data = await kbFetch<IEnableMultiFactorAuthenticationResponse>(
+					USER_SETTINGS_APIS.ENABLE_MULTI_FACTOR_AUTHENTICATION,
+					{
+						method: 'PUT',
+						payload: {user: userFullData}
+					}
+				);
+				if (data) {
+					setQrCode(data?.qr_code);
 					openMfaModal();
+				}
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [CURRENT_USER_APIS.ME]
 				});
+			} catch (err) {
+				setErrors(err as Errors);
 			}
-		} catch (err) {
-			setErrors(err as Errors);
-		}
+		});
 	};
 
 	const handleDisable = (): void => {
-		startTransition(() => {
-			setQrCode(undefined);
-			openMfaModal();
-		});
+		setQrCode(undefined);
+		openMfaModal();
 	};
 
 	return {
 		handleEnable,
 		handleDisable,
 		isPending,
+		isPendingEnable,
 		isMfaEnabled,
 		isMFAModalOpened,
 		qrCode,

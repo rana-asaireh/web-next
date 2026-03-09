@@ -12,7 +12,7 @@ const LoginActivityLogoutModal: React.FC<ILoginActivityLogoutModalProps> = ({
 	onSubmit,
 	title,
 	body,
-	loading
+	isPending
 }) => {
 	const t = useTranslations('user_settings');
 	const tCore = useTranslations('core');
@@ -27,7 +27,7 @@ const LoginActivityLogoutModal: React.FC<ILoginActivityLogoutModalProps> = ({
 			opened={opened}
 			onCloseModal={onClose}
 			onSubmitClick={onSubmit}
-			isModalFooterDisabled={loading}
+			isModalFooterDisabled={isPending}
 		>
 			<Text>{body}</Text>
 		</KbModal>

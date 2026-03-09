@@ -19,10 +19,9 @@ export const useLoginActivity = ({
 	const urlParams = new URLSearchParams(queryString);
 	urlParams.set('page', page.toString());
 	urlParams.set('sort', 'created_at:-1');
-	const url = USER_SETTINGS_APIS.GET_LOGIN_ACTIVITY_LIST_URL({queryString: urlParams.toString()});
+	const url = `${USER_SETTINGS_APIS.GET_LOGIN_ACTIVITY_LIST}?${urlParams.toString()}`;
 	const {data, error, isLoading} = useKbFetch<ILoginActivityResponse>({
-		url,
-		shouldHitApi: true
+		url
 	});
 
 	return {

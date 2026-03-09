@@ -24,7 +24,7 @@ export interface ILoginActivityLogoutModalProps {
 	onSubmit: () => Promise<void>;
 	title: string;
 	body: string;
-	loading: boolean;
+	isPending: boolean;
 }
 
 export interface ILoginActivityItemProps {
@@ -32,7 +32,7 @@ export interface ILoginActivityItemProps {
 }
 
 export interface IUseLogoutReturn {
-	loading: boolean;
+	isPending: boolean;
 	error: Errors | null;
 	openModal: () => void;
 	closeModal: () => void;
@@ -54,7 +54,7 @@ export interface IMfaVerificationModalProps {
 	opened: boolean;
 	close: () => void;
 	qrCode?: string;
-	onVerify: ({code}: {code: string}) => Promise<boolean>;
+	onVerify: ({code, close}: {code: string; close: () => void}) => Promise<void>;
 }
 
 export interface IPasswordVerificationModalProps {
@@ -75,11 +75,12 @@ export interface IUseMfaVerificationModalReturn {
 	handleEnable: () => Promise<void>;
 	handleDisable: () => void;
 	isPending: boolean;
+	isPendingEnable: boolean;
 	isMfaEnabled: boolean;
 	isMFAModalOpened: boolean;
 	qrCode: string | undefined;
 	handleClose: () => void;
-	handleVerify: ({code}: {code: string}) => Promise<boolean>;
+	handleVerify: ({code, close}: {code: string; close: () => void}) => Promise<void>;
 }
 
 export interface IChangePasswordFormPayload {
@@ -139,9 +140,6 @@ export interface IUseUpdateEmployerProfileReturn {
 	loading: boolean;
 	error: Errors | null;
 	methods: UseFormReturn<IUpdateEmployerProfileFormData>;
-	companyBasicDetails: IEmployerProfileSection;
-	motherCompanyLocation: IEmployerProfileSection;
-	employerDetailsSchema: IEmployerProfileSection;
 	handleUpdateProfile: (data: IUpdateEmployerProfileFormData) => Promise<void>;
 	t: ReturnType<typeof useTranslations<'user_settings'>>;
 }
