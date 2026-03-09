@@ -10,7 +10,7 @@ import {JobTemplatesDownloadModal} from '@settings/_lib/components/job-templates
 import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 import {getJobTemplatesDownload, getJobTemplatesImport} from '@settings/_lib/utils/job-templates/job-templates-schema';
 import {JobTemplatesImportModal} from '@settings/_lib/components/job-templates/job-templates-import-modal';
-import {USER_JOB_TEMPLATE_PERMISSIONS} from '@users/_lib/constants/user.job-templete.permissions';
+import {USER_JOB_TEMPLATE_PERMISSIONS} from '@settings/_lib/permissions/settings.job-templete.permissions';
 
 export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('job_templates');

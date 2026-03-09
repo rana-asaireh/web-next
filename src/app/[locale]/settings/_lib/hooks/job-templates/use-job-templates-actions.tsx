@@ -6,8 +6,8 @@ import {Errors} from '@bloovo/web-core/models';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {useError} from '@bloovo/web-core/hooks';
-import {IJobTemplatesActionsProps, IJobTemplatesActionsReturns} from '@users/_lib/models/job-templates.interface';
 import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
+import {IJobTemplatesActionsProps, IJobTemplatesActionsReturns} from '@settings/_lib/models/job-templates.interface';
 
 export const useJobTemplatesActions = ({
 	queryString,

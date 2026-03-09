@@ -94,15 +94,5 @@
 	},
 	"job_seeker": {
 		"name_hint": "Must only contain alphabetical characters, up to one space or hyphens (-)"
-	},
-  "job_templates": {
-    "created_on": "Created on",
-    "delete_title": "Delete",
-    "delete_content": "Are you sure you want to delete {name}?",
-    "restore_title": "Restore",
-    "restore_content": "Are you sure you want to restore {name}?",
-    "create_new": "Create New",
-    "org_structure": "Org Structure",
-    "select": "Select"
-  }
+	}
 }
