@@ -1,7 +1,7 @@
 import React from 'react';
 import {Stack, SimpleGrid, Grid, Skeleton} from '@mantine/core';
 
-const JobSeekerCourseDetailsLoading: React.FC = () => {
+const CourseDetailsLoading: React.FC = () => {
 	return (
 		<Stack>
 			<Skeleton h={200} radius="md" />
@@ -22,4 +22,4 @@ const JobSeekerCourseDetailsLoading: React.FC = () => {
 	);
 };
 
-export default JobSeekerCourseDetailsLoading;
+export default CourseDetailsLoading;

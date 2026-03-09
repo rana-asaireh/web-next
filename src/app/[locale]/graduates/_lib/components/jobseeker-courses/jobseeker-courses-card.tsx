@@ -4,7 +4,6 @@ import {KbButton, KbListPrimaryCard, KbTruncatedText} from '@bloovo/web-core/ui'
 import {formatDate} from '@bloovo/web-core/utils';
 import {KbPillInfoItem} from '@core-adapter/_lib/components/kb-pill-info-item/kb-pill-info-item';
 import {Box, Divider, Flex, SimpleGrid, Stack, Text} from '@mantine/core';
-import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 import {useLocale, useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
@@ -12,6 +11,7 @@ import {ICourse, IJobseekerCourseCardProps} from '@graduates/_lib/models/courses
 import {getCourseInfoFields, getCourseTranslationsFields} from '@graduates/_lib/utils/courses';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
+import {COURSES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 const JobseekerCourseCard = ({course}: IJobseekerCourseCardProps): ReactNode => {
 	const t = useTranslations('courses');
@@ -23,7 +23,7 @@ const JobseekerCourseCard = ({course}: IJobseekerCourseCardProps): ReactNode => 
 	const {courseTitle, location} = getCourseTranslationsFields({course: course as unknown as ICourse, locale, t});
 
 	const handleViewAndApply = (): void => {
-		handleRouting({router, targetUrl: JOBSEEKER_ROUTES.COURSE_DETAILS.replace('[id]', _id), withLocale: true});
+		handleRouting({router, targetUrl: COURSES_ROUTES.DETAILS(_id), withLocale: true});
 	};
 
 	return (

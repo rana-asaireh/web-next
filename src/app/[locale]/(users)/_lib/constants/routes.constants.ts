@@ -3,8 +3,7 @@ export const JOBSEEKER_ROUTES = {
 	PROFILE: '/job-seeker/profile',
 	ALL_JOBS: '/job-seeker/jobs/all-jobs',
 	ALL_COURSES: '/jobseeker/courses/all-courses',
-	COURSE_DETAILS: '/jobseeker/courses/[id]',
 	MY_COURSES: '/job-seeker/courses/my-courses'
 };
 
-export const USERS_DYNAMIC_ROUTES = [JOBSEEKER_ROUTES.COURSE_DETAILS];
+export const USERS_DYNAMIC_ROUTES = [];

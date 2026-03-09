@@ -9,12 +9,29 @@ import {useDisclosure} from '@mantine/hooks';
 import {IconCheck} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {ICourse} from '@graduates/_lib/models/courses.interface';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {useRouter} from 'next/navigation';
+import {handleRouting} from '@auth/_lib/utils/routes-management';
+import {setLocalStorage} from '@bloovo/web-core/utils';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 
 const ApplyCourseButton = ({course}: {course?: ICourse}): ReactNode => {
 	const t = useTranslations('courses');
 	const {_id = '', applied = false} = course || {};
 	const {applyToCourse, isApplying} = useApplyToCourse();
+	const {userFullData: user} = useCurrentUserContext();
+	const router = useRouter();
+	const isLoggedIn = !!user;
 	const [opened, {open, close}] = useDisclosure(false);
+
+	const handleApplyToCourse = (): void => {
+		if (isLoggedIn) {
+			open();
+		} else {
+			setLocalStorage({name: 'redirectAfterLogin', value: window.location.pathname, withStringify: false});
+			handleRouting({targetUrl: ANGULAR_ROUTES.AUTH, router, withLocale: false});
+		}
+	};
 
 	return (
 		<Box>
@@ -26,11 +43,11 @@ const ApplyCourseButton = ({course}: {course?: ICourse}): ReactNode => {
 					loading: isApplying,
 					disabled: applied || isApplying
 				}}
-				onClick={open}
+				onClick={handleApplyToCourse}
 			/>
 			<KbModal
 				opened={opened}
-				setOpened={close}
+				onCloseModal={close}
 				onSubmitClick={() => {
 					applyToCourse(_id);
 					close();
