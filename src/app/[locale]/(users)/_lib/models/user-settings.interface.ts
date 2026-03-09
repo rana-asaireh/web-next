@@ -1,6 +1,7 @@
 import {IElasticResponse, InputSchema} from '@bloovo/web-core/ui';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
+import {useTranslations} from 'next-intl';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 
@@ -17,10 +18,6 @@ export interface ILoginActivityResponse extends IElasticResponse {
 	docs: ISession[];
 }
 
-export interface ILoginActivityItemProps extends IUseLogoutParams {
-	session: ISession;
-}
-
 export interface ILoginActivityLogoutModalProps {
 	opened: boolean;
 	onClose: () => void;
@@ -30,8 +27,8 @@ export interface ILoginActivityLogoutModalProps {
 	loading: boolean;
 }
 
-export interface IUseLogoutParams {
-	revalidateUrl: string;
+export interface ILoginActivityItemProps {
+	session: ISession;
 }
 
 export interface IUseLogoutReturn {
@@ -57,7 +54,7 @@ export interface IMfaVerificationModalProps {
 	opened: boolean;
 	close: () => void;
 	qrCode?: string;
-	onVerify: ({code}: {code: string}) => Promise<void>;
+	onVerify: ({code}: {code: string}) => Promise<boolean>;
 }
 
 export interface IPasswordVerificationModalProps {
@@ -77,19 +74,22 @@ export interface IUseMfaVerificationModalParams {
 export interface IUseMfaVerificationModalReturn {
 	handleEnable: () => Promise<void>;
 	handleDisable: () => void;
-	loading: boolean;
-	error: Errors | null;
+	isPending: boolean;
 	isMfaEnabled: boolean;
-	opened: boolean;
+	isMFAModalOpened: boolean;
 	qrCode: string | undefined;
 	handleClose: () => void;
-	handleVerify: ({code}: {code: string}) => Promise<void>;
+	handleVerify: ({code}: {code: string}) => Promise<boolean>;
 }
 
 export interface IChangePasswordFormPayload {
 	old_password: string;
 	password: string;
 	confirmation_password: string;
+}
+
+export interface IUseChangeProfilePictureParams {
+	onFileUploadEnd: ({key}: {key: string}) => void;
 }
 
 export interface IUseChangeProfilePictureReturn {
@@ -128,6 +128,22 @@ export interface IUpdateEmployerProfilePayload {
 export interface IEmployerProfileSection {
 	title?: string;
 	fields: InputSchema[];
+}
+
+export interface IUpdateEmployerProfileFormData
+	extends Partial<Omit<IUpdateEmployerProfilePayload, 'establishment_date'>> {
+	establishment_date?: Date | null;
+}
+
+export interface IUseUpdateEmployerProfileReturn {
+	loading: boolean;
+	error: Errors | null;
+	methods: UseFormReturn<IUpdateEmployerProfileFormData>;
+	companyBasicDetails: IEmployerProfileSection;
+	motherCompanyLocation: IEmployerProfileSection;
+	employerDetailsSchema: IEmployerProfileSection;
+	handleUpdateProfile: (data: IUpdateEmployerProfileFormData) => Promise<void>;
+	t: ReturnType<typeof useTranslations<'user_settings'>>;
 }
 
 export interface IEnableMultiFactorAuthenticationResponse {

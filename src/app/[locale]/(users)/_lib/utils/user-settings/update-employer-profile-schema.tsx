@@ -10,6 +10,8 @@ import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
 import {getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
 
+export const OUTPUT_DATE_FORMAT_PATTERN = 'YYYY-MM-DD';
+
 export const getUpdateEmployerProfileSchema = ({
 	t,
 	locale = 'EN'
@@ -92,7 +94,8 @@ export const getUpdateEmployerProfileSchema = ({
 				label: t('establishment_date'),
 				placeholder: t('select'),
 				columnsSpan: {lg: 6},
-				validations: [{rule: 'required'}]
+				validations: [{rule: 'required'}],
+				outputDateFormatPattern: OUTPUT_DATE_FORMAT_PATTERN
 			},
 			{
 				inputType: INPUT_TYPE.DROPDOWN,

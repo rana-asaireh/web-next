@@ -14,9 +14,8 @@ import {getChangePasswordSchema} from '@users/_lib/utils/user-settings/change-pa
 import {IChangePasswordFormPayload} from '@users/_lib/models/user-settings.interface';
 
 export const ChangePassword = (): React.ReactNode => {
-	const t = useTranslations();
-	const tUserSettings = useTranslations('user_settings');
-	const changePasswordSchema = getChangePasswordSchema({t: tUserSettings, tValidation: tUserSettings});
+	const t = useTranslations('user_settings');
+	const changePasswordSchema = getChangePasswordSchema({t});
 	const methods = useZodForm<IChangePasswordFormPayload>({
 		inputSchema: changePasswordSchema,
 		validateDependencyFields: true
@@ -43,7 +42,7 @@ export const ChangePassword = (): React.ReactNode => {
 							<KbFormButtonWrapper>
 								<KbButton
 									schema={{
-										label: t('user_settings.change_password'),
+										label: t('change_password'),
 										type: 'submit',
 										size: 'lg',
 										fullWidth: false,

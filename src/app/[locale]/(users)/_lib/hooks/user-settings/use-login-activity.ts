@@ -13,15 +13,13 @@ export const useLoginActivity = ({
 	data: ILoginActivityResponse | undefined;
 	error: Errors | null;
 	isLoading: boolean;
-	revalidateUrl: string;
 } => {
 	const params = new URLSearchParams(queryString);
 	const page = params.get('page') || '1';
 	const urlParams = new URLSearchParams(queryString);
 	urlParams.set('page', page.toString());
 	urlParams.set('sort', 'created_at:-1');
-	const url = `/users/user-session?${urlParams.toString()}`;
-	const revalidateUrl = `${USER_SETTINGS_APIS.GET_LOGIN_ACTIVITY_REVALIDATE_URL}?${urlParams.toString()}`;
+	const url = USER_SETTINGS_APIS.GET_LOGIN_ACTIVITY_LIST_URL({queryString: urlParams.toString()});
 	const {data, error, isLoading} = useKbFetch<ILoginActivityResponse>({
 		url,
 		shouldHitApi: true
@@ -30,7 +28,6 @@ export const useLoginActivity = ({
 	return {
 		data,
 		error,
-		isLoading,
-		revalidateUrl
+		isLoading
 	};
 };

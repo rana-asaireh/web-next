@@ -6,11 +6,9 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {useLogoutAll} from '@users/_lib/hooks/user-settings/use-logout-all';
 import LoginActivityLogoutModal from '@users/_lib/components/user-settings/login-activity-logout-modal';
 
-export const LoginActivityLogoutAll = ({revalidateUrl}: {revalidateUrl: string}): React.ReactElement => {
+export const LoginActivityLogoutAll = (): React.ReactElement => {
 	const t = useTranslations('user_settings');
-	const {loading, openModal, closeModal, handleLogout, isOpenLogoutModal} = useLogoutAll({
-		revalidateUrl
-	});
+	const {loading, openModal, closeModal, handleLogout, isOpenLogoutModal} = useLogoutAll();
 
 	return (
 		<>

@@ -38,7 +38,7 @@ export const useChangePasswordForm = ({
 				}
 			});
 			showSuccessToast({
-				message: t('user_settings.password_changed_successfully')
+				message: t('password_changed_successfully')
 			});
 			methods.reset();
 		} catch (error) {

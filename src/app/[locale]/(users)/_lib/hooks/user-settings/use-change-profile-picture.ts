@@ -8,17 +8,20 @@ import {USER_SETTINGS_APIS} from '@users/_lib/constants/apis';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {getChangeProfilePictureSchema} from '@users/_lib/utils/user-settings/change-profile-picture-schema';
-import {IUseChangeProfilePictureReturn} from '@users/_lib/models/user-settings.interface';
+import {
+	IUseChangeProfilePictureReturn,
+	IUseChangeProfilePictureParams
+} from '@users/_lib/models/user-settings.interface';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useCurrentUserContext} from '@providers/current-user-provider';
-import {useFileUpload} from '@bloovo/web-core/inputs';
 import {updateUserDataInStorage} from '@users/_lib/utils/users-storage';
 
-export const useChangeProfilePicture = (): IUseChangeProfilePictureReturn => {
+export const useChangeProfilePicture = ({
+	onFileUploadEnd
+}: IUseChangeProfilePictureParams): IUseChangeProfilePictureReturn => {
 	const t = useTranslations();
 	const {userFullData} = useCurrentUserContext();
 	const {error, setErrors, resetErrors} = useError();
-	const {onFileUploadEnd} = useFileUpload();
 	const changeProfilePictureSchema = getChangeProfilePictureSchema();
 	const methods = useZodForm({
 		inputSchema: changeProfilePictureSchema,

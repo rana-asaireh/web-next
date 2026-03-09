@@ -14,7 +14,7 @@ const LoginActivity = (): React.ReactElement => {
 	const t = useTranslations('user_settings');
 	const searchParams = useSearchParams();
 	const queryString = searchParams.toString();
-	const {data, error, isLoading, revalidateUrl} = useLoginActivity({queryString});
+	const {data, error, isLoading} = useLoginActivity({queryString});
 
 	const {docs: sessions = [], totalPages = 0, page: currentPage = 1} = data || {};
 
@@ -33,12 +33,12 @@ const LoginActivity = (): React.ReactElement => {
 					<Text fw={500} size="lg">
 						{t('current_session')}
 					</Text>
-					{revalidateUrl && <LoginActivityLogoutAll revalidateUrl={revalidateUrl} />}
+					<LoginActivityLogoutAll />
 				</Flex>
 				<Box>
 					{sessions.map((session, index) => (
 						<React.Fragment key={session._id}>
-							<LoginActivityItem session={session} revalidateUrl={revalidateUrl} />
+							<LoginActivityItem session={session} />
 							{index < sessions.length - 1 && <Divider />}
 						</React.Fragment>
 					))}

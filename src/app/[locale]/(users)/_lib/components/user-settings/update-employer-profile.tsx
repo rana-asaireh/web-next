@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Flex, Grid, Stack, Title} from '@mantine/core';
+import {Box, Flex, Grid, GridCol, Stack, Title} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbInputsRenderer, KbButton} from '@bloovo/web-core/ui';
@@ -18,46 +18,42 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 		t
 	} = useUpdateEmployerProfile();
 
+	const sections = [companyBasicDetails, motherCompanyLocation, employerDetailsSchema];
+	const tFields = t;
+
 	return (
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(handleUpdateProfile, handleFormErrors)}>
 				<Stack>
-					<Box>
-						<Grid gutter={{base: 'md', lg: '2rem'}}>
-							{companyBasicDetails.fields.map((field) => (
-								<Grid.Col key={field.name} span={field.columnsSpan ?? {lg: 12}}>
-									<KbInputsRenderer inputSchema={field} />
-								</Grid.Col>
-							))}
-						</Grid>
-					</Box>
-					<Box py="md">
-						{motherCompanyLocation.title && (
-							<Title order={3} fz="md" mb="md" fw={600}>
-								{motherCompanyLocation.title}
-							</Title>
-						)}
-						<Box p="lg" bg="var(--mantine-color-gray-0)" bdrs="var(--mantine-radius-lg)">
-							<Grid gutter={{base: 'md', lg: '2rem'}}>
-								{motherCompanyLocation.fields.map((field) => (
-									<Grid.Col key={field.name} span={field.columnsSpan ?? {lg: 12}}>
+					{sections.map((section, index) => (
+						<Box
+							key={index}
+							w="100%"
+							{...(section.title === tFields('mother_company_location') ? {py: 'md'} : {})}
+						>
+							{section.title && (
+								<Title order={3} fz="md" mb="md" fw={600}>
+									{section.title}
+								</Title>
+							)}
+							<Grid
+								gutter={{base: 'md', lg: '2rem'}}
+								{...(section.title == tFields('mother_company_location')
+									? {
+											p: 'lg',
+											bg: 'var(--mantine-color-gray-0)',
+											bdrs: 'var(--mantine-radius-lg)'
+										}
+									: {})}
+							>
+								{section.fields.map((field) => (
+									<GridCol key={field.name} span={field.columnsSpan}>
 										<KbInputsRenderer inputSchema={field} />
-									</Grid.Col>
+									</GridCol>
 								))}
 							</Grid>
 						</Box>
-					</Box>
-					<Box>
-						<Box py="md">
-							<Grid gutter={{base: 'md', lg: '2rem'}}>
-								{employerDetailsSchema.fields.map((field) => (
-									<Grid.Col key={field.name} span={field.columnsSpan}>
-										<KbInputsRenderer inputSchema={field} />
-									</Grid.Col>
-								))}
-							</Grid>
-						</Box>
-					</Box>
+					))}
 					<Flex justify="flex-end">
 						<KbButton
 							schema={{

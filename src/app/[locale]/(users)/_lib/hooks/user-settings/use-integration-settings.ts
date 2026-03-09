@@ -1,6 +1,6 @@
 'use client';
 
-import {useState, useEffect} from 'react';
+import {useEffect, useState} from 'react';
 import {useSearchParams, useRouter, usePathname} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
@@ -60,13 +60,9 @@ export const useIntegrationSettings = (): IUseIntegrationSettingsReturn => {
 	}, [code, error, errorDescription, handleMicrosoftAuth, t]);
 
 	const redirectToMicrosoftLogin = () => {
-		const requiredFields = websiteSettings?.microsoft_settings?.required_fields as
-			| {
-					client_id?: string;
-					scope?: string;
-			  }
-			| undefined;
+		const requiredFields = websiteSettings?.microsoft_settings?.required_fields;
 		if (!requiredFields || !requiredFields.client_id || !requiredFields.scope) return;
+		setLoading(true);
 		// Use current pathname for redirect_uri to match what's registered in Azure AD
 		const redirectUri = location.origin + pathname;
 		const authUrl = MICROSOFT_API_KEY({

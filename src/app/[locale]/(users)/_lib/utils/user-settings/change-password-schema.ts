@@ -3,13 +3,7 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 
-export const getChangePasswordSchema = ({
-	t,
-	tValidation
-}: {
-	t: ITranslateFunction;
-	tValidation: ITranslateFunction;
-}): InputSchema[] => {
+export const getChangePasswordSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	const currentPasswordLabel = t('current_password');
 	const newPasswordLabel = t('new_password');
 	const confirmPasswordLabel = t('confirm_new_password');
@@ -23,12 +17,12 @@ export const getChangePasswordSchema = ({
 			validations: [
 				{
 					rule: 'required',
-					message: `${currentPasswordLabel} ${tValidation('is_required')}`
+					message: `${currentPasswordLabel} ${t('is_required')}`
 				},
 				{
 					rule: 'min',
 					value: 8,
-					message: `${currentPasswordLabel} ${tValidation('should_be_at_least_characters', {value: 8})}`
+					message: `${currentPasswordLabel} ${t('should_be_at_least_characters', {value: 8})}`
 				}
 			]
 		},
@@ -41,17 +35,17 @@ export const getChangePasswordSchema = ({
 			validations: [
 				{
 					rule: 'required',
-					message: `${newPasswordLabel} ${tValidation('is_required')}`
+					message: `${newPasswordLabel} ${t('is_required')}`
 				},
 				{
 					rule: 'min',
 					value: 8,
-					message: `${newPasswordLabel} ${tValidation('should_be_at_least_characters', {value: 8})}`
+					message: `${newPasswordLabel} ${t('should_be_at_least_characters', {value: 8})}`
 				},
 				{
 					rule: 'regex',
 					value: PASSWORD_REGEX_PATTERN,
-					message: tValidation('password_strength_validation_new')
+					message: t('password_strength_validation_new')
 				},
 				{
 					rule: 'notMatch',
@@ -68,17 +62,17 @@ export const getChangePasswordSchema = ({
 			validations: [
 				{
 					rule: 'required',
-					message: `${confirmPasswordLabel} ${tValidation('is_required')}`
+					message: `${confirmPasswordLabel} ${t('is_required')}`
 				},
 				{
 					rule: 'min',
 					value: 8,
-					message: `${confirmPasswordLabel} ${tValidation('should_be_at_least_characters', {value: 8})}`
+					message: `${confirmPasswordLabel} ${t('should_be_at_least_characters', {value: 8})}`
 				},
 				{
 					rule: 'match',
 					matchField: 'password',
-					message: `${confirmPasswordLabel} ${tValidation('should_match')} ${newPasswordLabel}`
+					message: `${confirmPasswordLabel} ${t('should_match')} ${newPasswordLabel}`
 				}
 			]
 		}

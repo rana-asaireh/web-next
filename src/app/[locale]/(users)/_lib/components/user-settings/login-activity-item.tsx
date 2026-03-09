@@ -11,12 +11,10 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useLogoutSession} from '@users/_lib/hooks/user-settings/use-logout-session';
 import LoginActivityLogoutModal from '@users/_lib/components/user-settings/login-activity-logout-modal';
 
-const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session, revalidateUrl}) => {
+const LoginActivityItem: React.FC<ILoginActivityItemProps> = ({session}) => {
 	const t = useTranslations('user_settings');
 	const locale = useLocale();
-	const {loading, openModal, closeModal, handleLogout, isOpenLogoutModal} = useLogoutSession({
-		revalidateUrl
-	});
+	const {loading, openModal, closeModal, handleLogout, isOpenLogoutModal} = useLogoutSession();
 
 	const {status, is_current: isCurrentSession, country, ip, created_at: createdAt} = session;
 	const isActiveSession = status === 'active';

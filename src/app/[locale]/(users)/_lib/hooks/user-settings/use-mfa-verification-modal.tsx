@@ -20,16 +20,17 @@ export const useMfaVerificationModal = ({
 	userFullData
 }: IUseMfaVerificationModalParams): IUseMfaVerificationModalReturn => {
 	const [isPending, startTransition] = useTransition();
-	const {error, setErrors, resetErrors} = useError();
+	const {setErrors, resetErrors} = useError();
 	const {executeRecaptcha} = useRecaptcha({
 		action: RecaptchaActionEnum.VERIFY_TOKEN
 	});
-	const [opened, {open, close}] = useDisclosure(false);
+	const [isMFAModalOpened, {open: openMfaModal, close: closeMfaModal}] = useDisclosure(false);
 	const [qrCode, setQrCode] = useState<string | undefined>(undefined);
 	const isMfaEnabled = !!userFullData?.multi_factor_authentication_enabled;
 
 	const handleClose = (): void => {
-		close();
+		resetErrors();
+		closeMfaModal();
 		setQrCode(undefined);
 	};
 
@@ -41,12 +42,8 @@ export const useMfaVerificationModal = ({
 		actionType: 'enable' | 'disable' | 'verify';
 		code?: string;
 		token?: string;
-	}): Promise<IEnableMultiFactorAuthenticationResponse | undefined> => {
+	}): Promise<IEnableMultiFactorAuthenticationResponse | boolean | undefined> => {
 		try {
-			startTransition(() => {
-				// Mark transition start for isPending
-			});
-
 			const apiMap = {
 				enable: USER_SETTINGS_APIS.ENABLE_MULTI_FACTOR_AUTHENTICATION,
 				disable: USER_SETTINGS_APIS.DISABLE_MULTI_FACTOR_AUTHENTICATION,
@@ -87,60 +84,45 @@ export const useMfaVerificationModal = ({
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [CURRENT_USER_APIS.ME]
 			});
+
+			return true;
 		} catch (err) {
 			setErrors(err as Errors);
+
+			return false;
 		}
 	};
 
-	const enableMultiFactorAuthentication = async (): Promise<IEnableMultiFactorAuthenticationResponse | undefined> => {
+	const verifyMultiFactorAuthentication = async ({code, token}: {code: string; token: string}): Promise<boolean> => {
+		if (!userFullData?._id) return false;
 		resetErrors();
-		try {
-			return await handleMultiFactorAuthentication({actionType: 'enable'});
-		} catch (err) {
-			setErrors(err as Errors);
-		}
+		const result = await handleMultiFactorAuthentication({actionType: 'verify', code, token});
+
+		return typeof result === 'boolean' ? result : false;
 	};
 
-	const disableMultiFactorAuthentication = async ({code}: {code: string}): Promise<void> => {
-		if (!userFullData?._id) return;
+	const handleVerify = async ({code}: {code: string}): Promise<boolean> => {
 		resetErrors();
-		try {
-			await handleMultiFactorAuthentication({actionType: 'disable', code});
-		} catch (err) {
-			setErrors(err as Errors);
-		}
-	};
-
-	const verifyMultiFactorAuthentication = async ({code, token}: {code: string; token: string}): Promise<void> => {
-		if (!userFullData?._id) return;
-		resetErrors();
-		try {
-			await handleMultiFactorAuthentication({actionType: 'verify', code, token});
-		} catch (err) {
-			setErrors(err as Errors);
-		}
-	};
-
-	const handleVerify = async ({code}: {code: string}): Promise<void> => {
 		if (isMfaEnabled) {
-			await disableMultiFactorAuthentication({code});
-		} else {
-			// Get recaptcha token for verify only
-			const token = await executeRecaptcha();
-			await verifyMultiFactorAuthentication({code, token});
+			if (!userFullData?._id) return false;
+			const result = await handleMultiFactorAuthentication({actionType: 'disable', code});
+
+			return typeof result === 'boolean' ? result : false;
 		}
+		const token = await executeRecaptcha();
+
+		return await verifyMultiFactorAuthentication({code, token});
 	};
 
 	const handleEnable = async (): Promise<void> => {
+		resetErrors();
 		try {
-			startTransition(() => {
-				// Transition started for loading state
-			});
-
-			const data = await enableMultiFactorAuthentication();
-			if (data) {
-				setQrCode(data.qr_code);
-				open();
+			const data = await handleMultiFactorAuthentication({actionType: 'enable'});
+			if (data && typeof data === 'object' && 'qr_code' in data) {
+				startTransition(() => {
+					setQrCode(data.qr_code);
+					openMfaModal();
+				});
 			}
 		} catch (err) {
 			setErrors(err as Errors);
@@ -148,17 +130,18 @@ export const useMfaVerificationModal = ({
 	};
 
 	const handleDisable = (): void => {
-		setQrCode(undefined);
-		open();
+		startTransition(() => {
+			setQrCode(undefined);
+			openMfaModal();
+		});
 	};
 
 	return {
 		handleEnable,
 		handleDisable,
-		loading: isPending,
-		error,
+		isPending,
 		isMfaEnabled,
-		opened,
+		isMFAModalOpened,
 		qrCode,
 		handleClose,
 		handleVerify

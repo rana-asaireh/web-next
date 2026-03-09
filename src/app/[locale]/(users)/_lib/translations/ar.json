@@ -123,7 +123,6 @@
 		"enter_your_password_to_confirm": "أدخل كلمة المرور لتأكيد هذا الإجراء",
 		"password_placeholder": "أدخل كلمة المرور",
 		"password_changed_successfully": "!تم تغيير كلمة المرور بنجاح",
-		"session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول",
 		"save_changes": "حفظ التغييرات",
 		"no": "لا",
 		"yes": "نعم",

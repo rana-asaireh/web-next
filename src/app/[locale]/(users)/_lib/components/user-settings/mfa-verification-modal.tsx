@@ -4,8 +4,6 @@ import React from 'react';
 import {Text, Flex} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
-import {useError} from '@bloovo/web-core/hooks';
-import {Errors} from '@bloovo/web-core/models';
 import {InputSchema, KbInputsRenderer, KbImage} from '@bloovo/web-core/ui';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
@@ -15,25 +13,20 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 
 const MfaVerificationModal: React.FC<IMfaVerificationModalProps> = ({opened, close, qrCode, onVerify}) => {
 	const t = useTranslations('user_settings');
-	const {setErrors, resetErrors} = useError();
 	const mfaVerificationSchema = getMfaVerificationSchema({t});
 	const methods = useZodForm<IMfaVerificationFormValues>({
 		inputSchema: mfaVerificationSchema
 	});
 
 	const handleSubmit = async (data: IMfaVerificationFormValues): Promise<void> => {
-		resetErrors();
-		try {
-			await onVerify({code: data.code});
+		const success = await onVerify({code: data.code});
+		if (success) {
 			handleClose();
-		} catch (error) {
-			setErrors(error as Errors);
 		}
 	};
 
 	const handleClose = (): void => {
 		methods.reset();
-		resetErrors();
 		close();
 	};
 

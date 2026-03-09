@@ -6,10 +6,10 @@ import {useDisclosure} from '@mantine/hooks';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {USER_SETTINGS_APIS} from '@users/_lib/constants/apis';
-import {IUseLogoutParams, IUseLogoutReturn} from '@users/_lib/models/user-settings.interface';
+import {IUseLogoutReturn} from '@users/_lib/models/user-settings.interface';
 import {Errors} from '@bloovo/web-core/models';
 
-export const useLogoutSession = ({revalidateUrl}: IUseLogoutParams): IUseLogoutReturn => {
+export const useLogoutSession = (): IUseLogoutReturn => {
 	const {error, setErrors, resetErrors} = useError();
 	const [loading, setLoading] = useState(false);
 	const [isOpenLogoutModal, {open: openModal, close: closeModal}] = useDisclosure(false);
@@ -28,7 +28,7 @@ export const useLogoutSession = ({revalidateUrl}: IUseLogoutParams): IUseLogoutR
 				}
 			);
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [revalidateUrl]
+				keysToRevalidate: [USER_SETTINGS_APIS.GET_LOGIN_ACTIVITY_LIST]
 			});
 			closeModal();
 		} catch (error) {
