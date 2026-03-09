@@ -17,7 +17,7 @@ import {
 	getCourseTranslationsFields
 } from '@graduates/_lib/utils/courses';
 import {useCurrentUserContext} from '@providers/current-user-provider';
-import {isAdmin} from '@users/_lib/utils/user-type';
+import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {KbProtected} from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {COURSES_ROUTES} from '@jobs/_lib/constants/routes.constants';
@@ -28,6 +28,7 @@ const CourseDetails = (): ReactNode => {
 	const {userFullData: user} = useCurrentUserContext();
 	const isLoggedIn = !!user;
 	const isAdminUser = isLoggedIn && isAdmin({userType: user?.type});
+	const isJobSeekerUser = isLoggedIn && isJobSeeker({userType: user?.type});
 	const locale = useLocale();
 	const router = useRouter();
 	const defaultCardProps = {p: 0, bd: 'none', shadow: 'none', bdrs: 'lg'};
@@ -63,7 +64,7 @@ const CourseDetails = (): ReactNode => {
 							</Flex>
 						)}
 					</Box>
-					<KbProtected isVisible={!isAdminUser}>
+					<KbProtected isVisible={!isLoggedIn || isJobSeekerUser}>
 						<ApplyCourseButton course={course} />
 					</KbProtected>
 					<KbProtected isVisible={isAdminUser}>
