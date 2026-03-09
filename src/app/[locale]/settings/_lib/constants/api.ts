@@ -361,3 +361,12 @@ export const JOB_TEMPLATES_APIS = {
 	GET_FILE_BLOB: ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`,
 	UPLOAD_JOB_TEMPLATE: '/job-templates/bulk-job-template-upload?suppressErrors=true'
 };
+
+export const STAGES_TEMPLATE_APIS = {
+	GET_ALL_TEMPLATES: '/stage-templates',
+	CREATE_TEMPLATE: '/stage-templates',
+	COPY_TEMPLATE: '/stage-templates/copy-stage-template',
+	UPDATE_TEMPLATE: (id: string): string => `/stage-templates/${id}`,
+	DELETE_TEMPLATE: (id: string, restore?: boolean): string =>
+		`/stage-templates/${id}${restore ? '?_restore=' + restore : ''}`
+};

@@ -12,7 +12,7 @@ import {AgencyActionType, IAgencyListItemProps} from '@agency/_lib/models/agency
 import AgencyFormModal from './agency-form-modal';
 import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
-import Link from 'next/link';
+import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 
 export function AgencyListItem({agency, queryString}: IAgencyListItemProps): ReactNode {
 	const t = useTranslations('agency');
@@ -69,7 +69,7 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 					</Flex>
 
 					<Divider />
-					<Link href={AGENCY_ROUTES.AGENCY_DETAILS({agencyId: agency._id})} style={{textDecoration: 'none'}}>
+					<KbLink href={AGENCY_ROUTES.AGENCY_DETAILS.replace('[agencyId]', agency._id)} underline={'never'}>
 						<Stack gap="xs">
 							{location && (
 								<Text size="sm" c={LAYOUT_COLORS.HEADING}>
@@ -92,7 +92,7 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 								</Text>
 							)}
 						</Stack>
-					</Link>
+					</KbLink>
 					<SimpleGrid cols={2} spacing="sm">
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
