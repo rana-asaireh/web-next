@@ -92,6 +92,8 @@ import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-na
 import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-navigation)/hiring-program/update/[id]/_guards/guard';
 import {isAllowedToAccessCreateOrganizationStructure} from '../(main-layout-with-side-navigation)/org-structure/create/_guards/guard';
 import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-side-navigation)/evaluation-form/theme/_guards/guard';
+import {isAllowedToAccessStagesBuilder} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
+import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessEvaluationFormList} from '../(main-layout-with-side-navigation)/evaluation-form/list/_guards/guard';
 import {isAllowedToAccessEvaluationFormUpdate} from '../(main-layout-with-side-navigation)/evaluation-form/list/update/[id]/_guards/guard';
 import {isAllowedToAccessEvaluationFormCreate} from '../(main-layout-with-side-navigation)/evaluation-form/list/create/_guards/guard';
@@ -221,6 +223,8 @@ export const SETTINGS_GUARDS: IGuards = {
 	[OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE]: (user: IUserFullData) =>
 		isAllowedToAccessSalaryScaleStructure({user}),
 	[OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS]: (user: IUserFullData) => isAllowedToAccessSalaryScaleUnits({user}),
+	[STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessStagesBuilder({user, websiteSettings}),
 	[EVALUATION_FORM_ROUTES.LIST]: (user: IUserFullData) => isAllowedToAccessEvaluationFormList({user}),
 	[EVALUATION_FORM_ROUTES.CREATE]: (user: IUserFullData) => isAllowedToAccessEvaluationFormCreate({user}),
 	[EVALUATION_FORM_ROUTES.UPDATE]: (user: IUserFullData) => isAllowedToAccessEvaluationFormUpdate({user})
