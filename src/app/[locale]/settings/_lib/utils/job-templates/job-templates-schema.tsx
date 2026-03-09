@@ -2,10 +2,10 @@ import {IKbButton, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 import {IconArrowBarToDown, IconArrowBarUp} from '@tabler/icons-react';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 
 export const getJobTemplatesDownloadSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema[] => {
 	return [
