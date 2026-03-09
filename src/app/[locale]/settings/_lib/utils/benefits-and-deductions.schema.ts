@@ -296,3 +296,13 @@ export const getValidationInputsSchemas = ({t}: {t: ITranslateFunction}): InputS
 		}
 	];
 };
+
+export const getBenefitsCopyInputSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
+	return {
+		inputType: INPUT_TYPE.TEXT,
+		name: 'name',
+		label: t('benefit_name'),
+		placeholder: t('enter'),
+		validations: [{rule: VALIDATION_RULES.REQUIRED}]
+	};
+};

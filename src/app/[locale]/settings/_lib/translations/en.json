@@ -1924,6 +1924,8 @@
 		"own_variable_error": "You can't use the same benefit variable",
 		"delete":"Delete",
 		"confirm":"Confirm",
-		"close":"Close"
+		"close":"Close",
+		"copy_benefit": "Copy Benefit",
+		"benefit_copied_successfully": "Benefit copied successfully"
 	}
 }

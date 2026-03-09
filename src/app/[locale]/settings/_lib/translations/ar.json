@@ -1944,6 +1944,8 @@
 		"own_variable_error": "لا يمكنك استخدام نفس متغير الميزة",
 		"delete": "حذف",
 		"confirm": "تأكيد",
-		"close":"إغلاق"
+		"close":"إغلاق",
+		"copy_benefit": "نسخ الميزة",
+		"benefit_copied_successfully": "تم نسخ الميزة بنجاح"
 	}
 }

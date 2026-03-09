@@ -2,7 +2,7 @@ import React from 'react';
 import {Flex, Paper, SimpleGrid, Skeleton, Stack} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
-export const BenefitsAndDeductionsListSkeleton = (): React.ReactElement => {
+export const BenefitsAndDeductionsListLoading = (): React.ReactElement => {
 	return (
 		<Stack gap="md">
 			{[...Array(2)].map((_, index) => (
@@ -17,7 +17,8 @@ export const BenefitsAndDeductionsListSkeleton = (): React.ReactElement => {
 									</Stack>
 								))}
 							</Stack>
-							<Flex gap="md" align="center">
+							<Flex gap="xs" align="center">
+								<Skeleton w={36} height={36} />
 								<Skeleton w={36} height={36} />
 								<Skeleton w={36} height={36} />
 							</Flex>

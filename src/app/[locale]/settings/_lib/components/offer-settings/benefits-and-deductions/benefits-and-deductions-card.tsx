@@ -16,6 +16,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useBenefitsAndDeductionsCard} from '@settings/_lib/hooks/offer-settings/benefits-and-deductions/use-benefits-and-deductions-card';
 import {useBenefitsAndDeductionsActions} from '@settings/_lib/hooks/offer-settings/benefits-and-deductions/use-benefits-and-deductions-actions';
 import {useCurrentUserContext} from '@providers/current-user-provider';
+import {BenefitsAndDeductionsListItemCopyAction} from '@settings/_lib/components/offer-settings/benefits-and-deductions/benefits-and-deductions-list-item-copy-action';
 
 export const BenefitsAndDeductionsCard = ({benefitItem}: IBenefitsAndDeductionsCardProps): React.ReactElement => {
 	const t = useTranslations('benefits_and_deductions');
@@ -61,6 +62,9 @@ export const BenefitsAndDeductionsCard = ({benefitItem}: IBenefitsAndDeductionsC
 							itemTitle={name}
 							onClickDeleteButton={handleDeleteOrRestore}
 							onClickEditButton={handleNavigateToEdit}
+							{...(!deleted && {
+								extraActions: <BenefitsAndDeductionsListItemCopyAction benefitItem={benefitItem} />
+							})}
 						/>
 					</Flex>
 				</Flex>

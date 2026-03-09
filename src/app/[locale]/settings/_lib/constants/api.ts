@@ -359,6 +359,7 @@ export const STAGES_TEMPLATE_APIS = {
 export const BENEFITS_AND_DEDUCTIONS_API_LINKS = {
 	GET_ALL: '/v2/job-benefits?sort=created_at:-1',
 	CREATE: '/v2/job-benefits',
+	COPY: '/v2/job-benefits/copy',
 	GET_BY_ID: (id: string): string => `/v2/job-benefits/${id}`,
 	UPDATE: (id: string): string => `/v2/job-benefits/${id}`,
 	DELETE: (id: string, restore = false): string => `/job-benefits/${id}?_restore=${restore}`

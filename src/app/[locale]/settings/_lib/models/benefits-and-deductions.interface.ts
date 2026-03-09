@@ -1,5 +1,6 @@
 import {IElasticResponse, IKbListCardItem, ITranslations} from '@bloovo/web-core/ui';
-import {ActionType, FormActionHandlers} from '@core-adapter/_lib/model/form.type';
+import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
+import {BenefitsAndDeductionsActionType} from './benefits-and-deductions.types';
 import {ICreatedBy} from '@users/_lib/models/user-data.interface';
 import {IBaseLookup} from './lookups.interface';
 import {Errors} from '@bloovo/web-core/models';
@@ -80,10 +81,10 @@ export interface IUseBenefitsAndDeductionsActionsReturn {
 		onSuccess
 	}: {
 		payload: FieldValues | IKbListCardItem;
-		actionType: ActionType;
+		actionType: BenefitsAndDeductionsActionType;
 		onSuccess?: () => Promise<void>;
 	}) => Promise<void>;
-	successMessageMap: Record<ActionType, (name: string) => string>;
+	successMessageMap: Record<BenefitsAndDeductionsActionType, (name: string) => string>;
 }
 
 export interface IBenefitsAndDeductionsCardProps {
@@ -166,8 +167,13 @@ export interface IBenefitsAndDeductionsFormPercentageSubBenefitsItemProps {
 	fieldArrayIndex: number;
 	onRemove: (index: number) => void;
 }
+
 export type BenefitCategory = 'free_text' | 'amount' | 'percentage' | 'combined';
 export interface IBenefitVariable {
 	name: string;
 	variable: string;
+}
+
+export interface IBenefitsCopyFormValues {
+	name: string;
 }

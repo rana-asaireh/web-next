@@ -8,7 +8,7 @@ import {BENEFITS_AND_DEDUCTIONS_ROUTES} from '@settings/_lib/constants/routes.co
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {IUseBenefitsAndDeductionsActionsReturn} from '@settings/_lib/models/benefits-and-deductions.interface';
-import {ActionType} from '@core-adapter/_lib/model/form.type';
+import {BenefitsAndDeductionsActionType} from '@settings/_lib/models/benefits-and-deductions.types';
 import {useError} from '@bloovo/web-core/hooks';
 
 export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActionsReturn => {
@@ -41,6 +41,12 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 					method: 'DELETE',
 					payload
 				});
+			},
+			copy: async (payload: FieldValues) => {
+				await kbFetch(BENEFITS_AND_DEDUCTIONS_API_LINKS.COPY, {
+					method: 'POST',
+					payload
+				});
 			}
 		};
 	};
@@ -55,15 +61,16 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 	const handleDeleteOrRestore = async ({item, actionType}: {item: IKbListCardItem; actionType: string}) => {
 		await onSubmit({
 			payload: item,
-			actionType: actionType as ActionType
+			actionType: actionType as BenefitsAndDeductionsActionType
 		});
 	};
 
-	const successMessageMap: Record<ActionType, (name: string) => string> = {
+	const successMessageMap: Record<BenefitsAndDeductionsActionType, (name: string) => string> = {
 		create: () => t('benefit_created_successfully'),
 		update: () => t('benefit_updated_successfully'),
 		delete: (name) => t('delete_value_success', {name}),
-		restore: (name) => t('restore_value_success', {name})
+		restore: (name) => t('restore_value_success', {name}),
+		copy: () => t('benefit_copied_successfully')
 	};
 
 	const onSubmit = async ({
@@ -72,7 +79,7 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 		onSuccess
 	}: {
 		payload: FieldValues | IKbListCardItem;
-		actionType: ActionType;
+		actionType: BenefitsAndDeductionsActionType;
 		onSuccess?: () => Promise<void>;
 	}): Promise<void> => {
 		try {

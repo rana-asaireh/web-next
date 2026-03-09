@@ -7,7 +7,7 @@ import {useBenefitsAndDeductionsList} from '@settings/_lib/hooks/offer-settings/
 import {BENEFITS_AND_DEDUCTIONS_API_LINKS} from '@settings/_lib/constants/api';
 import {IBenefitItem} from '@settings/_lib/models/benefits-and-deductions.interface';
 import {BenefitsAndDeductionsHeader} from '@settings/_lib/components/offer-settings/benefits-and-deductions/benefits-and-deductions-header';
-import {BenefitsAndDeductionsListSkeleton} from '@settings/_lib/components/offer-settings/benefits-and-deductions/benefits-and-deductions-list-skeleton';
+import {BenefitsAndDeductionsListLoading} from '@settings/_lib/components/offer-settings/benefits-and-deductions/benefits-and-deductions-list-loading';
 import {BenefitsAndDeductionsCard} from '@settings/_lib/components/offer-settings/benefits-and-deductions/benefits-and-deductions-card';
 
 const BenefitsAndDeductionsListPage = (): React.ReactElement => {
@@ -24,7 +24,7 @@ const BenefitsAndDeductionsListPage = (): React.ReactElement => {
 			headerSecondaryChildren={<BenefitsAndDeductionsHeader />}
 			numberOfRightActions={2}
 			searchResetConfig={{keysToRevalidate: [BENEFITS_AND_DEDUCTIONS_API_LINKS.GET_ALL]}}
-			contentLoading={<BenefitsAndDeductionsListSkeleton />}
+			contentLoading={<BenefitsAndDeductionsListLoading />}
 		>
 			<Stack gap="md">
 				{benefitItems.map((benefitItem: IBenefitItem) => (
