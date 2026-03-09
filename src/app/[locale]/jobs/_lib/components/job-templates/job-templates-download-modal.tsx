@@ -6,8 +6,8 @@ import {useTranslations} from 'next-intl';
 import {Box, Text} from '@mantine/core';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {useDownloadJobTemplates} from '@settings/_lib/hooks/job-templates/use-download-job-templates';
-import {IJobTemplatesDownloadModalProps} from '@settings/_lib/models/job-templates.interface';
+import {IJobTemplatesDownloadModalProps} from '@jobs/_lib/models/job-templates/job-templates-interface';
+import {useDownloadJobTemplates} from '@jobs/_lib/hooks/job-templates/use-download-job-templates';
 
 export const JobTemplatesDownloadModal = ({
 	closeDownloadModal,

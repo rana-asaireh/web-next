@@ -1,10 +1,13 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useRouter, useSearchParams} from 'next/navigation';
-import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
 import {JOB_TEMPLATES_ROUTES} from '@settings/_lib/constants/routes.constants';
-import useJobTemplatesActions from '@settings/_lib/hooks/job-templates/use-job-templates-actions';
-import {USER_JOB_TEMPLATE_PERMISSIONS} from '@settings/_lib/permissions/settings.job-templete.permissions';
-import {IJobTemplatesInterfaceList, IJobTemplatesReturns} from '@settings/_lib/models/job-templates.interface';
+import {
+	IJobTemplatesInterfaceList,
+	IJobTemplatesReturns
+} from '@jobs/_lib/models/job-templates/job-templates-interface';
+import useJobTemplatesActions from '@jobs/_lib/hooks/job-templates/use-job-templates-actions';
+import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
+import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 
 export const useJobTemplates = (): IJobTemplatesReturns => {
 	const searchParams = useSearchParams();

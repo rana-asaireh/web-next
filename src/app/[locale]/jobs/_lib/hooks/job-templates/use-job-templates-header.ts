@@ -2,8 +2,11 @@ import {useDisclosure} from '@mantine/hooks';
 import {useTransition} from 'react';
 import {downloadBlob, kbFetch} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
-import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
-import {IDownloadJobTemplatesForm, IJobTemplatesHeaderReturns} from '@settings/_lib/models/job-templates.interface';
+import {
+	IDownloadJobTemplatesForm,
+	IJobTemplatesHeaderReturns
+} from '@jobs/_lib/models/job-templates/job-templates-interface';
+import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 
 export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 	const [isDownloadModalOpened, {open: openDownloadModal, close: closeDownloadModal}] = useDisclosure(false);

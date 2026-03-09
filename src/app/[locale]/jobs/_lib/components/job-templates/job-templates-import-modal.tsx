@@ -5,7 +5,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {Box, List} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {useImportJobTemplates} from '@settings/_lib/hooks/job-templates/use-import-job-templates';
+import {useImportJobTemplates} from '@jobs/_lib/hooks/job-templates/use-import-job-templates';
 
 export const JobTemplatesImportModal = ({
 	isImportModalOpened,

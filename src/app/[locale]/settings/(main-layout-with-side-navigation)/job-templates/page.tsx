@@ -7,10 +7,10 @@ import {formatDate} from '@bloovo/web-core/utils';
 import {IconBriefcaseFilled} from '@tabler/icons-react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';
-import {useJobTemplates} from '@settings/_lib/hooks/job-templates/use-job-templates';
-import {JobTemplatesHeaderActions} from '@settings/_lib/components/job-templates/job-templates-header-actions';
-import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
+import {JobTemplatesHeaderActions} from '@jobs/_lib/components/job-templates/job-templates-header-actions';
 import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
+import {useJobTemplates} from '@jobs/_lib/hooks/job-templates/use-job-templates';
+import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 
 const JobTemplates = (): React.ReactElement => {
 	const locale = useLocale();

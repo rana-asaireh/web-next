@@ -5,12 +5,12 @@ import {Box, Flex} from '@mantine/core';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {KbButton} from '@bloovo/web-core/ui';
-import {useJobTemplatesHeader} from '@settings/_lib/hooks/job-templates/use-job-templates-header';
-import {JobTemplatesDownloadModal} from '@settings/_lib/components/job-templates/job-templates-download-modal';
-import {JOB_TEMPLATES_APIS} from '@settings/_lib/constants/api';
+import {JobTemplatesDownloadModal} from '@jobs/_lib/components/job-templates/job-templates-download-modal';
 import {getJobTemplatesDownload, getJobTemplatesImport} from '@settings/_lib/utils/job-templates/job-templates-schema';
-import {JobTemplatesImportModal} from '@settings/_lib/components/job-templates/job-templates-import-modal';
-import {USER_JOB_TEMPLATE_PERMISSIONS} from '@settings/_lib/permissions/settings.job-templete.permissions';
+import {JobTemplatesImportModal} from '@jobs/_lib/components/job-templates/job-templates-import-modal';
+import {useJobTemplatesHeader} from '@jobs/_lib/hooks/job-templates/use-job-templates-header';
+import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
+import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 
 export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
 	const t = useTranslations('job_templates');

@@ -1,6 +1,9 @@
 import ExcelJS from 'exceljs';
 import {getArrayBufferFromInput} from '@core-adapter/_lib/utils/excel';
-import {IBulkJobTemplateObject, IExcelOrgStructureAdminsUnit} from '@settings/_lib/models/job-templates.interface';
+import {
+	IBulkJobTemplateObject,
+	IExcelOrgStructureAdminsUnit
+} from '@jobs/_lib/models/job-templates/job-templates-interface';
 
 /**
  * Parses an Excel file and extracts job template data

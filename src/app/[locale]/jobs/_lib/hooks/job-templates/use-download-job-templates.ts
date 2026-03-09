@@ -4,7 +4,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
 import {getJobTemplatesDownloadSchema} from '@settings/_lib/utils/job-templates/job-templates-schema';
-import {IDownloadJobTemplatesForm} from '@settings/_lib/models/job-templates.interface';
+import {IDownloadJobTemplatesForm} from '@jobs/_lib/models/job-templates/job-templates-interface';
 
 export const useDownloadJobTemplates = ({
 	isDownloadModalOpened
