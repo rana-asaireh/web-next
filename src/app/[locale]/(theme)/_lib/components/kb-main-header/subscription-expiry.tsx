@@ -13,6 +13,7 @@ import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@theme/permissions/subscription-e
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import KbCutoutCard from '@theme/_lib/components/kb-cutout-card/kb-cutout-card';
 import dayjs from 'dayjs';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
 
 export const getDaysDifference = ({endDate}: {endDate: string}): number => {
 	const targetDay = dayjs(endDate).startOf('day');
@@ -38,7 +39,7 @@ const SubscriptionExpiry = (): ReactNode => {
 				justify="flex-start"
 				direction={{base: 'column', md: 'row'}}
 				align={{base: 'start', md: 'center'}}
-				gap="sm"
+				gap="md"
 			>
 				<KbCutoutCard>
 					<Stack p={'sm'} gap={0}>
@@ -46,7 +47,7 @@ const SubscriptionExpiry = (): ReactNode => {
 							{t('subscription_details')}
 						</Text>
 
-						<Divider w="123px" />
+						<Divider w="123px" m={2} />
 
 						<Group gap="xs">
 							<Text size="xs">{t('start_date')}:</Text>
@@ -85,11 +86,12 @@ const SubscriptionExpiry = (): ReactNode => {
 					<Text fw="bold" size="sm">
 						{t('account_manager')}
 					</Text>
-
-					<Text size="xs" c="dimmed">
+					<KbTruncatedText
+						textSchema={{maw: 370, size: 'xs', c: 'dimmed'}}
+						tooltipText={subscriptionExpiryData?.account_manager?.name}
+					>
 						{subscriptionExpiryData?.account_manager?.name}
-					</Text>
-
+					</KbTruncatedText>
 					<Flex>
 						<Flex wrap="nowrap" gap="xs">
 							<Text size="xs">{t('mob')}:</Text>
@@ -104,9 +106,12 @@ const SubscriptionExpiry = (): ReactNode => {
 
 						<Flex wrap="nowrap" gap="xs">
 							<Text size="xs">{t('email')}:</Text>
-							<Text size="xs" c="dimmed">
+							<KbTruncatedText
+								textSchema={{maw: 210, size: 'xs', c: 'dimmed'}}
+								tooltipText={subscriptionExpiryData?.account_manager?.email}
+							>
 								{subscriptionExpiryData?.account_manager?.email}
-							</Text>
+							</KbTruncatedText>
 						</Flex>
 					</Flex>
 				</Stack>
