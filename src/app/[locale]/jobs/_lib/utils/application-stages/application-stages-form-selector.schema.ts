@@ -9,10 +9,12 @@ import {APPLICATION_STAGES_API_LINKS} from '@jobs/_lib/constants/apis';
 export const getDefaultApplicationStagesSchema = ({
 	t,
 	locale,
-	stagesOptions
+	stagesOptions,
+	isStageTemplateEnabled
 }: {
-	t: ITranslateFunction;
 	locale: string;
+	isStageTemplateEnabled?: boolean;
+	t: ITranslateFunction;
 	stagesOptions?: OptionsCallback;
 }): InputSchema[] => {
 	const stageTemplateSchema: InputSchema = {
@@ -47,5 +49,5 @@ export const getDefaultApplicationStagesSchema = ({
 		options: stagesOptions
 	};
 
-	return [stageTemplateSchema, stagesCloneSchema];
+	return isStageTemplateEnabled ? [stageTemplateSchema, stagesCloneSchema] : [stagesCloneSchema];
 };

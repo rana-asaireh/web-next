@@ -29,6 +29,7 @@ export const useApplicationStagesFormSelector = ({
 		: getDefaultApplicationStagesSchema({
 				t,
 				locale,
+				isStageTemplateEnabled,
 				stagesOptions: () =>
 					buildStagesDropdownOptions({
 						stages: isStageTemplateEnabled ? selectedTemplateStages : defaultStagesData,
@@ -36,10 +37,11 @@ export const useApplicationStagesFormSelector = ({
 					})
 			});
 
-	const [stageTemplatesSchema, stageCloneSchema] = activeSchema;
-	const stageTemplateFieldName = stageTemplatesSchema.name;
-	const stagesCloneFieldName = stageCloneSchema.name;
-	const stageTemplateValue = useWatch({name: stageTemplateFieldName});
+	const stageTemplatesSchema = isStageTemplateEnabled ? activeSchema[0] : null;
+	const stageCloneSchema = isStageTemplateEnabled ? activeSchema[1] : activeSchema[0];
+	const stageTemplateFieldName = stageTemplatesSchema?.name || '';
+	const stagesCloneFieldName = stageCloneSchema?.name;
+	const stageTemplateValue = useWatch({name: stageTemplateFieldName, disabled: !isStageTemplateEnabled});
 
 	// --- Template-based stages fetch (only when templates are enabled) ---
 	const {data: templateStagesData, isLoading: isTemplateStagesLoading} = useKbFetch<{

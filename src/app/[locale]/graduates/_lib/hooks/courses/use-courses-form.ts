@@ -9,6 +9,7 @@ import {
 	getCourseBasicDetailsSchema
 } from '@graduates/_lib/utils/courses.schema';
 import {getDefaultApplicationStagesSchema} from '@jobs/_lib/utils/application-stages/application-stages-form-selector.schema';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 export const useCoursesForm = ({
 	courseData,
@@ -21,6 +22,7 @@ export const useCoursesForm = ({
 }): IUseCoursesFormReturn => {
 	const t = useTranslations('courses');
 	const locale = useLocale();
+	const {settings: {stage_templates_enabled: isStageTemplateEnabled} = {}} = useWebsiteSettings();
 	const {onSubmit: onFormSubmit} = useCoursesActions();
 	const inputSchemas = [
 		...getCourseBasicDetailsSchema({
@@ -31,7 +33,7 @@ export const useCoursesForm = ({
 			isOnsite: true
 		}),
 		...getCourseAccessSettingsSchema({t}),
-		...getDefaultApplicationStagesSchema({t, locale}),
+		...getDefaultApplicationStagesSchema({t, locale, isStageTemplateEnabled}),
 		getCourseLanguagesInputsSchema({locale, t}),
 		...getCourseDetailsSchema({t, activeTab: defaultLanguage, isDefaultLanguage: true}).map((x) => x.schema)
 	];
