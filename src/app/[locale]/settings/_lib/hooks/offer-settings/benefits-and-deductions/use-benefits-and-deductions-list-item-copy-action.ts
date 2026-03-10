@@ -32,8 +32,8 @@ export const useBenefitsAndDeductionsListItemCopyAction = ({
 
 	useEffect(() => {
 		if (!isOpenCopyModal) return;
-		reset({name: ''});
-	}, [isOpenCopyModal, reset]);
+		reset();
+	}, [isOpenCopyModal]);
 
 	const onSubmit = async (values: IBenefitsCopyFormValues): Promise<void> => {
 		await submitAction({
