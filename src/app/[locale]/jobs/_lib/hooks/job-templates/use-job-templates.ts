@@ -31,9 +31,6 @@ export const useJobTemplates = (): IJobTemplatesReturns => {
 	const onClickEditButton = ({jobTemplateId}: {jobTemplateId: string}) => {
 		router.push(JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE.replace('[jobTemplateId]', jobTemplateId));
 	};
-	const handleCreateDoc = () => {
-		router.push(JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE);
-	};
 
 	return {
 		jobTemplatesData,
@@ -41,7 +38,6 @@ export const useJobTemplates = (): IJobTemplatesReturns => {
 		jobTemplatesError,
 		jobTemplatesRequiredPermissions,
 		onClickEditButton,
-		handleCreateDoc,
 		onSubmit,
 		isSubmittingJobTemplates
 	};

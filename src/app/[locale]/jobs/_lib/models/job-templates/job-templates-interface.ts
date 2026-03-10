@@ -25,7 +25,6 @@ export interface IJobTemplatesReturns {
 		edit: string[];
 	};
 	onClickEditButton: ({jobTemplateId}: {jobTemplateId: string}) => void;
-	handleCreateDoc: () => void;
 	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => Promise<void>;
 	isSubmittingJobTemplates: boolean;
 }
@@ -45,14 +44,10 @@ export interface IJobTemplatesDownloadModalProps {
 	closeDownloadModal: () => void;
 	isDownloadModalOpened: boolean;
 	onSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
-	isSubmitting: boolean;
 	error: Error | null;
 }
 export interface IJobTemplatesHeaderReturns extends IJobTemplatesDownloadModalProps {
 	openDownloadModal: () => void;
-	isImportModalOpened: boolean;
-	openImportModal: () => void;
-	closeImportModal: () => void;
 }
 export interface IJobTemplatesDownload {
 	import_file: File;

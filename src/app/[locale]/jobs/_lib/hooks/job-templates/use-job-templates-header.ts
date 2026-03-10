@@ -1,5 +1,4 @@
 import {useDisclosure} from '@mantine/hooks';
-import {useTransition} from 'react';
 import {downloadBlob, kbFetch} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
 import {
@@ -11,26 +10,20 @@ import {GET_FILE_URL} from '@core-adapter/_lib/constant/general';
 
 export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 	const [isDownloadModalOpened, {open: openDownloadModal, close: closeDownloadModal}] = useDisclosure(false);
-	const [isImportModalOpened, {open: openImportModal, close: closeImportModal}] = useDisclosure(false);
 	const {error, setErrors, resetErrors} = useError();
-	const [isSubmitting, setIsSubmitting] = useTransition();
 
-	const onSubmit = ({orgStructureId}: IDownloadJobTemplatesForm) => {
+	const onSubmit = async ({orgStructureId}: IDownloadJobTemplatesForm) => {
 		resetErrors();
-		setIsSubmitting(async () => {
-			try {
-				const {file_key} = (await kbFetch(
-					JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_ORG_TEMPLATE({orgStructureId})
-				)) as {
-					file_key: string;
-				};
-				const fileBlob = await kbFetch<Blob>(GET_FILE_URL({file_key}));
-				downloadBlob({blob: fileBlob, name: `${file_key}`});
-				closeDownloadModal();
-			} catch (error) {
-				setErrors(error as Error);
-			}
-		});
+		try {
+			const {file_key} = (await kbFetch(JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_ORG_TEMPLATE({orgStructureId}))) as {
+				file_key: string;
+			};
+			const fileBlob = await kbFetch<Blob>(GET_FILE_URL({file_key}));
+			downloadBlob({blob: fileBlob, name: `${file_key}`});
+			closeDownloadModal();
+		} catch (error) {
+			setErrors(error as Error);
+		}
 	};
 
 	return {
@@ -38,10 +31,6 @@ export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 		openDownloadModal,
 		closeDownloadModal,
 		onSubmit,
-		isSubmitting,
-		error,
-		closeImportModal,
-		openImportModal,
-		isImportModalOpened
+		error
 	};
 };

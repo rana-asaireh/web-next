@@ -147,12 +147,12 @@ const parseOrgStructureUnitsFromExcelColumns = (
 	const hiringManagersOrgStructureUnits: IExcelOrgStructureAdminsUnit[] = [];
 	const businessPartnersOrgStructureUnits: IExcelOrgStructureAdminsUnit[] = [];
 
-	let i = 0;
-	while (i < data.length) {
-		const unit = data[i];
-		const approver = data[i + 1];
-		const hiringManager = data[i + 2];
-		const businessPartner = data[i + 3];
+	let currentIndex = 0;
+	while (currentIndex < data.length) {
+		const unit = data[currentIndex];
+		const approver = data[currentIndex + 1];
+		const hiringManager = data[currentIndex + 2];
+		const businessPartner = data[currentIndex + 3];
 
 		if (unit) {
 			orgStructureUnits.push(unit);
@@ -168,9 +168,9 @@ const parseOrgStructureUnitsFromExcelColumns = (
 			}
 		}
 
-		i += 3; // Move by 3 for standard chunk
+		currentIndex += 3; // Move by 3 for standard chunk
 		if (businessPartner !== undefined) {
-			i += 1; // Move by an extra 1 if there is a business partner column
+			currentIndex += 1; // Move by an extra 1 if there is a business partner column
 		}
 	}
 
@@ -184,7 +184,6 @@ const parseOrgStructureUnitsFromExcelColumns = (
 
 /**
  * Generates translations from header and values
- * Ported from Angular's generateTranslationsFromImports
  */
 const generateTranslationsFromImports = ({
 	headers,
@@ -217,6 +216,7 @@ const generateTranslationsFromImports = ({
 				const headerValueIndex = headers.findIndex((item) => item === header) - 1;
 				// Follow custom template format to extract language from header
 				// Format: "... - LANG" (e.g., "Job Title - EN", "Job Description - AR")
+				// So we get the substring after the last '-' and trim it to get the language code
 				const langIndex = header.lastIndexOf('-') + 2;
 				const lang = header.slice(langIndex).trim();
 

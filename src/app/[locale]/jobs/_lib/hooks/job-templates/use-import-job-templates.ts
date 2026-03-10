@@ -54,8 +54,7 @@ export const useImportJobTemplates = ({
 			closeImportModal();
 		} catch (error) {
 			const errors = (error as IJobTemplatesError)?.errors || [];
-			const errorMessages = getImportTemplateErrorMessages({errors}) || [];
-
+			const errorMessages = getImportTemplateErrorMessages({errors});
 			setValidationErrorsMessage(errorMessages);
 		}
 	};
