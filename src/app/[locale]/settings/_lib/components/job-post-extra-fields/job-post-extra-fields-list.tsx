@@ -29,7 +29,7 @@ export const JobPostExtraFieldsList = (): React.ReactElement => {
 				keysToRevalidate: [JOB_POST_EXTRA_FIELDS_API_LINKS.GET_ALL]
 			}}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{extraFields?.map((extraField: IInputBuilderData) => (
 					<JobPostExtraFieldsCard key={extraField._id} extraField={extraField} />
 				))}

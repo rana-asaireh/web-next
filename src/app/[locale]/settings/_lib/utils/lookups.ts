@@ -65,11 +65,12 @@ export const getLookupOptions = ({
 	const lookupOptions = lookupData?.map((lookup) => ({
 		id: lookup._id,
 		value: lookup._id,
-		label: getFieldTranslation({
-			field: lookup,
-			locale,
-			translationKey: lookupTypeKey
-		})
+		label:
+			getFieldTranslation({
+				field: lookup,
+				locale,
+				translationKey: lookupTypeKey
+			}) || lookup.name
 	}));
 
 	return [...lookupOptions, ...initialOptions];
@@ -238,13 +239,15 @@ export const getSharedLookupItemProps = ({
 export const buildLookupUrl = ({
 	lookupType,
 	lookupValue,
-	queryString,
-	listOrder = 'created_at:desc'
+	queryString = '',
+	listOrder = 'created_at:asc',
+	pageLimit = '10'
 }: {
 	lookupType?: LookupsType;
 	lookupValue?: LookupsValues;
-	queryString: string;
+	queryString?: string;
 	listOrder?: string;
+	pageLimit?: string;
 }): string => {
 	// Base API path
 	const baseLink = SETTINGS_LOOKUPS_API_LINKS.GET_LOOKUPS({
@@ -260,7 +263,7 @@ export const buildLookupUrl = ({
 
 	// Add default parameters
 	params.set('sort', listOrder);
-	params.set('limit', '50');
+	params.set('limit', pageLimit);
 	params.set('page', '1');
 
 	// Merge queryString overrides (page=2, filters, etc.)
