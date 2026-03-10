@@ -1,13 +1,14 @@
 import {fontSizeControlItems, INPUT_TYPE, VALIDATION_RULES} from '@bloovo/web-core/constants';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {Text} from '@mantine/core';
+import {Flex, Text, Title} from '@mantine/core';
 import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import dayjs from 'dayjs';
-import {FunctionComponent} from 'react';
+import {FunctionComponent, ReactNode} from 'react';
 
 export const getCourseBasicDetailsSchema = ({
 	t,
@@ -318,12 +319,22 @@ export const getCourseDetailsSchema = ({
 	t: ITranslateFunction;
 	activeTab: string;
 	isDefaultLanguage?: boolean;
-}): {title: string; schema: InputSchema}[] => {
+}): {title: ReactNode; schema: InputSchema}[] => {
 	const requiredValidation = isDefaultLanguage ? [{rule: VALIDATION_RULES.REQUIRED}] : undefined;
+	const getCourseDetailTitle = (key: string): ReactNode => {
+		return (
+			<Flex gap="xs">
+				<Title c={LAYOUT_COLORS.BLACK} order={6}>
+					{t(key)}
+				</Title>
+				{isDefaultLanguage && <Text c={LAYOUT_COLORS.DANGER_COLOR}>*</Text>}
+			</Flex>
+		);
+	};
 
 	return [
 		{
-			title: t('course_description'),
+			title: getCourseDetailTitle('course_description'),
 			schema: {
 				name: `translations.${activeTab}.description`,
 				inputType: INPUT_TYPE.TEXT_EDITOR,
@@ -333,7 +344,7 @@ export const getCourseDetailsSchema = ({
 			}
 		},
 		{
-			title: t('key_features'),
+			title: getCourseDetailTitle('key_features'),
 			schema: {
 				name: `translations.${activeTab}.key_features`,
 				inputType: INPUT_TYPE.TEXT_EDITOR,
@@ -343,7 +354,7 @@ export const getCourseDetailsSchema = ({
 			}
 		},
 		{
-			title: t('main_objectives'),
+			title: getCourseDetailTitle('main_objectives'),
 			schema: {
 				name: `translations.${activeTab}.main_objectives`,
 				inputType: INPUT_TYPE.TEXT_EDITOR,
