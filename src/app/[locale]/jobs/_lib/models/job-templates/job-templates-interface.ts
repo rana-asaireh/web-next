@@ -41,13 +41,15 @@ export interface IJobTemplatesActionsReturns {
 export interface IDownloadJobTemplatesForm {
 	orgStructureId: string;
 }
-export interface IJobTemplatesHeaderReturns {
-	isDownloadModalOpened: boolean;
-	openDownloadModal: () => void;
+export interface IJobTemplatesDownloadModalProps {
 	closeDownloadModal: () => void;
-	onDownloadSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
+	isDownloadModalOpened: boolean;
+	onSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
 	isSubmitting: boolean;
 	error: Error | null;
+}
+export interface IJobTemplatesHeaderReturns extends IJobTemplatesDownloadModalProps {
+	openDownloadModal: () => void;
 	isImportModalOpened: boolean;
 	openImportModal: () => void;
 	closeImportModal: () => void;
@@ -81,13 +83,7 @@ export interface IBulkJobTemplateObject {
 	job_title?: string;
 	translations?: Record<string, {job_description?: string; job_requirements?: string; job_title?: string}>;
 }
-export interface IJobTemplatesDownloadModalProps {
-	closeDownloadModal: () => void;
-	isDownloadModalOpened: boolean;
-	onSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
-	isSubmitting: boolean;
-	error: Error | null;
-}
+
 export interface IJobTemplatesImportReturns {
 	onFileUpload: (values: IJobTemplatesDownload) => Promise<void>;
 	validationErrorsMessage: string[];
@@ -97,4 +93,7 @@ export interface IJobTemplatesImportReturns {
 	onFileUploadEnd: ({key}: {key: string}) => void;
 	methods: ReturnType<typeof useZodForm<IJobTemplatesDownload>>;
 	inputSchema: InputSchema[];
+}
+export interface IJobTemplatesError {
+	errors?: Array<{error: {message?: string; row?: number}}> | string[];
 }

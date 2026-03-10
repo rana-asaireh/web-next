@@ -2,8 +2,10 @@ import ExcelJS from 'exceljs';
 import {getArrayBufferFromInput} from '@core-adapter/_lib/utils/excel';
 import {
 	IBulkJobTemplateObject,
-	IExcelOrgStructureAdminsUnit
+	IExcelOrgStructureAdminsUnit,
+	IJobTemplatesError
 } from '@jobs/_lib/models/job-templates/job-templates-interface';
+import {convertStringsWithCommasIntoArray} from '@bloovo/web-core/utils';
 
 /**
  * Parses an Excel file and extracts job template data
@@ -89,9 +91,9 @@ const parseJobTemplateExcelDataRow = (row: ExcelJS.Row, header?: ExcelJS.Row): I
 	return {
 		title,
 		sector: sector ?? undefined,
-		languages: splitAndTrimCommaSeparatedValues({value: languages}),
-		skills: splitAndTrimCommaSeparatedValues({value: skills}),
-		salary_scale_units: splitAndTrimCommaSeparatedValues({value: salaryScaleUnits}),
+		languages: convertStringsWithCommasIntoArray({value: languages}),
+		skills: convertStringsWithCommasIntoArray({value: skills}),
+		salary_scale_units: convertStringsWithCommasIntoArray({value: salaryScaleUnits}),
 		functional_area: functionalArea ?? '',
 		minimum_education: minimumEducation ?? '',
 		years_of_experience_from: yearsOfExperienceFrom ?? undefined,
@@ -145,26 +147,30 @@ const parseOrgStructureUnitsFromExcelColumns = (
 	const hiringManagersOrgStructureUnits: IExcelOrgStructureAdminsUnit[] = [];
 	const businessPartnersOrgStructureUnits: IExcelOrgStructureAdminsUnit[] = [];
 
-	// Process data in chunks of 3 (or 4 with business partners)
-	// index i: OrgStructureUnit
-	// index i+1: Approvers
-	// index i+2: HiringManagers
-	// index i+3: BusinessPartners (optional)
-	for (let i = 0; i <= data.length - 3; i += 3) {
-		if (data[i]) {
-			orgStructureUnits.push(data[i]);
+	let i = 0;
+	while (i < data.length) {
+		const unit = data[i];
+		const approver = data[i + 1];
+		const hiringManager = data[i + 2];
+		const businessPartner = data[i + 3];
 
-			if (data[i + 1]) {
-				approversOrgStructureUnits.push(buildOrgStructureAdminsUni(data[i], data[i + 1]));
-			}
+		if (unit) {
+			orgStructureUnits.push(unit);
 
-			if (data[i + 2]) {
-				hiringManagersOrgStructureUnits.push(buildOrgStructureAdminsUni(data[i], data[i + 2]));
+			if (approver) {
+				approversOrgStructureUnits.push(buildOrgStructureAdminsUni(unit, approver));
 			}
+			if (hiringManager) {
+				hiringManagersOrgStructureUnits.push(buildOrgStructureAdminsUni(unit, hiringManager));
+			}
+			if (businessPartner) {
+				businessPartnersOrgStructureUnits.push(buildOrgStructureAdminsUni(unit, businessPartner));
+			}
+		}
 
-			if (data[i + 3]) {
-				businessPartnersOrgStructureUnits.push(buildOrgStructureAdminsUni(data[i], data[i + 3]));
-			}
+		i += 3; // Move by 3 for standard chunk
+		if (businessPartner !== undefined) {
+			i += 1; // Move by an extra 1 if there is a business partner column
 		}
 	}
 
@@ -229,9 +235,7 @@ const generateTranslationsFromImports = ({
 /**
  * Parses validation errors from API response and formats them for display
  */
-export const getImportTemplateErrorMessages = (
-	errors: Array<{error: {message?: string; row?: number}}> | string[]
-): string[] => {
+export const getImportTemplateErrorMessages = ({errors}: IJobTemplatesError): string[] => {
 	const errorsMap = new Map<number, string[]>();
 	errors?.forEach((error) => {
 		let message: string;
@@ -264,11 +268,3 @@ export const getImportTemplateErrorMessages = (
 
 	return errorMessages;
 };
-
-export const splitAndTrimCommaSeparatedValues = ({value}: {value: string}): string[] =>
-	value
-		? value
-				.split(',')
-				.map((item) => item.trim())
-				.filter((item) => item)
-		: [];

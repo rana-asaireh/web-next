@@ -9,7 +9,7 @@ import {JobTemplatesDownloadModal} from '@jobs/_lib/components/job-templates/job
 
 export const JobTemplatesDownloadButton = (): React.ReactElement => {
 	const t = useTranslations('job_templates');
-	const {isDownloadModalOpened, openDownloadModal, closeDownloadModal, onDownloadSubmit, isSubmitting, error} =
+	const {isDownloadModalOpened, openDownloadModal, closeDownloadModal, onSubmit, isSubmitting, error} =
 		useJobTemplatesHeader();
 
 	return (
@@ -20,7 +20,7 @@ export const JobTemplatesDownloadButton = (): React.ReactElement => {
 			<JobTemplatesDownloadModal
 				isDownloadModalOpened={isDownloadModalOpened}
 				closeDownloadModal={closeDownloadModal}
-				onSubmit={onDownloadSubmit}
+				onSubmit={onSubmit}
 				isSubmitting={isSubmitting}
 				error={error}
 			/>

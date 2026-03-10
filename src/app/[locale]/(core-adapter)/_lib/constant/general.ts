@@ -25,4 +25,4 @@ export const IMAGE_MIME_TYPES = [
 	'image/tif',
 	'image/tiff'
 ];
-export const GET_FILE_BLOB = ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`;
+export const GET_FILE_URL = ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`;

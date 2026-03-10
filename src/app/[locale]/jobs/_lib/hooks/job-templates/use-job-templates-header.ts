@@ -7,7 +7,7 @@ import {
 	IJobTemplatesHeaderReturns
 } from '@jobs/_lib/models/job-templates/job-templates-interface';
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
-import {GET_FILE_BLOB} from '@core-adapter/_lib/constant/general';
+import {GET_FILE_URL} from '@core-adapter/_lib/constant/general';
 
 export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 	const [isDownloadModalOpened, {open: openDownloadModal, close: closeDownloadModal}] = useDisclosure(false);
@@ -15,7 +15,7 @@ export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 	const {error, setErrors, resetErrors} = useError();
 	const [isSubmitting, setIsSubmitting] = useTransition();
 
-	const onDownloadSubmit = ({orgStructureId}: IDownloadJobTemplatesForm) => {
+	const onSubmit = ({orgStructureId}: IDownloadJobTemplatesForm) => {
 		resetErrors();
 		setIsSubmitting(async () => {
 			try {
@@ -24,7 +24,7 @@ export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 				)) as {
 					file_key: string;
 				};
-				const fileBlob = await kbFetch<Blob>(GET_FILE_BLOB({file_key}));
+				const fileBlob = await kbFetch<Blob>(GET_FILE_URL({file_key}));
 				downloadBlob({blob: fileBlob, name: `${file_key}`});
 				closeDownloadModal();
 			} catch (error) {
@@ -37,7 +37,7 @@ export const useJobTemplatesHeader = (): IJobTemplatesHeaderReturns => {
 		isDownloadModalOpened,
 		openDownloadModal,
 		closeDownloadModal,
-		onDownloadSubmit,
+		onSubmit,
 		isSubmitting,
 		error,
 		closeImportModal,

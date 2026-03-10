@@ -8,6 +8,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {
 	IJobTemplatesDownload,
+	IJobTemplatesError,
 	IJobTemplatesImportReturns
 } from '@jobs/_lib/models/job-templates/job-templates-interface';
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
@@ -52,11 +53,8 @@ export const useImportJobTemplates = ({
 			await revalidateByBaseApiKeys({keysToRevalidate: [JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST]});
 			closeImportModal();
 		} catch (error) {
-			const errors =
-				(error as {errors?: Array<{error: {message?: string; row?: number}}> | string[]})?.errors || [];
-			const errorMessages =
-				getImportTemplateErrorMessages(errors as Array<{error: {message?: string; row?: number}}> | string[]) ||
-				[];
+			const errors = (error as IJobTemplatesError)?.errors || [];
+			const errorMessages = getImportTemplateErrorMessages({errors}) || [];
 
 			setValidationErrorsMessage(errorMessages);
 		}
