@@ -83,6 +83,7 @@ export const getCompanyFormSchema = ({
 		SWRConfig,
 		name: 'sector',
 		label: t('sector'),
+		placeholder: t('select'),
 		dropdownConfig: {
 			api: buildLookupUrl({
 				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
