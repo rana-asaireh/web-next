@@ -42,8 +42,8 @@ export const useBenefitsAndDeductionsActions = (): IUseBenefitsAndDeductionsActi
 					payload
 				});
 			},
-			copy: async (payload: FieldValues) => {
-				await kbFetch(BENEFITS_AND_DEDUCTIONS_API_LINKS.COPY, {
+			copy: async ({benefit_id, ...payload}: FieldValues) => {
+				await kbFetch(BENEFITS_AND_DEDUCTIONS_API_LINKS.COPY(benefit_id), {
 					method: 'POST',
 					payload
 				});
