@@ -1,5 +1,5 @@
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getJobTemplateAdminRoleSchema} from '@jobs/_lib/utils/job-templates/job-templates.schema';
+import {getJobTemplateAdminRoleSchema} from '@jobs/_lib/utils/job-templates/job-templates-schema';
 import {Box, Divider, SimpleGrid, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';

@@ -7,7 +7,7 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {
 	getJobTemplateBasicDetailsSchema,
 	getJobTemplateExperienceSchema
-} from '@jobs/_lib/utils/job-templates/job-templates.schema';
+} from '@jobs/_lib/utils/job-templates/job-templates-schema';
 
 const JobTemplatesFormBasicSection = ({
 	isDefaultLanguage,

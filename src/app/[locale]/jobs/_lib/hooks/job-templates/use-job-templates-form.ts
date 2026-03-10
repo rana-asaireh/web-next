@@ -9,7 +9,7 @@ import {
 	getJobTemplateBasicDetailsSchema,
 	getJobTemplateExperienceSchema,
 	getJobTemplateLanguagesInputsSchema
-} from '@jobs/_lib/utils/job-templates/job-templates.schema';
+} from '@jobs/_lib/utils/job-templates/job-templates-schema';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
@@ -17,7 +17,7 @@ import {useRouteHistory} from '@bloovo/web-core/hooks';
 import {
 	convertSelectedUnitsObjectToArrayAndExtractNonEmptyValues,
 	mapAdminsByLevel
-} from '@jobs/_lib/utils/job-templates';
+} from '@jobs/_lib/utils/job-templates/job-templates';
 
 export const useJobTemplatesForm = ({
 	templateData,

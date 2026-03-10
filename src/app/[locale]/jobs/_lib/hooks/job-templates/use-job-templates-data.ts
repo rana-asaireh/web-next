@@ -2,7 +2,7 @@ import {IKbTab} from '@bloovo/web-core/ui';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 import {IJobTemplates, IUseJobTemplatesDataReturn} from '@jobs/_lib/models/job-templates/job-templates-interface';
-import {formatJobTemplateData} from '@jobs/_lib/utils/job-templates';
+import {formatJobTemplateData} from '@jobs/_lib/utils/job-templates/job-templates';
 import {OFFER_API_LINKS, ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
 import {useLanguages} from '@settings/_lib/hooks/use-languages';
 import {IDependentDropdownsItem} from '@settings/_lib/models/dynamic-levels-form/dependent-dropdowns-levels';

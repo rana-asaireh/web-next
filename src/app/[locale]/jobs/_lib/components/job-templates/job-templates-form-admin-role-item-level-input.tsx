@@ -1,5 +1,5 @@
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getJobTemplateAdminRoleSchema} from '@jobs/_lib/utils/job-templates/job-templates.schema';
+import {getJobTemplateAdminRoleSchema} from '@jobs/_lib/utils/job-templates/job-templates-schema';
 import {IOrgLevel} from '@settings/_lib/models/org-structure/org-structure.interface';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';

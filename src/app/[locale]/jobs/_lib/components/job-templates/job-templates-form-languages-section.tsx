@@ -1,7 +1,7 @@
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {getJobTemplateLanguagesInputsSchema} from '@jobs/_lib/utils/job-templates/job-templates.schema';
+import {getJobTemplateLanguagesInputsSchema} from '@jobs/_lib/utils/job-templates/job-templates-schema';
 import {ActionIcon, Box, Divider, Flex, Stack, Text} from '@mantine/core';
 import {IconTrash} from '@tabler/icons-react';
 import {useLocale, useTranslations} from 'next-intl';
