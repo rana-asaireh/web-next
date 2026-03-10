@@ -9,23 +9,21 @@ import {useImportJobTemplates} from '@jobs/_lib/hooks/job-templates/use-import-j
 
 export const JobTemplatesImportModal = ({
 	isImportModalOpened,
-	closeImportModal,
-	openValidationModal
+	closeImportModal
 }: {
 	isImportModalOpened: boolean;
 	closeImportModal: () => void;
-	openValidationModal: () => void;
 }): React.ReactElement => {
 	const {
-		isImporting,
 		validationErrorsMessage,
 		onFileUpload,
 		isUploading,
-		handleOnFileUploadStart,
+		handleFileUploadStart,
 		onFileUploadEnd,
 		inputSchema,
 		methods
-	} = useImportJobTemplates({closeImportModal, openValidationModal, isImportModalOpened});
+	} = useImportJobTemplates({closeImportModal, isImportModalOpened});
+	const isImporting = methods.formState.isSubmitting;
 	const t = useTranslations('job_templates');
 	const tCore = useTranslations('core');
 
@@ -48,7 +46,7 @@ export const JobTemplatesImportModal = ({
 						<KbInputsRenderer
 							key={schema.name}
 							inputSchema={schema}
-							onFileUploadStart={handleOnFileUploadStart}
+							onFileUploadStart={handleFileUploadStart}
 							onFileUploadEnd={onFileUploadEnd}
 						/>
 					))}

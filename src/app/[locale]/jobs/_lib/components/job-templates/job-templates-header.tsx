@@ -6,14 +6,20 @@ import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {KbButton} from '@bloovo/web-core/ui';
 import {JobTemplatesDownloadModal} from '@jobs/_lib/components/job-templates/job-templates-download-modal';
-import {getJobTemplatesDownload, getJobTemplatesImport} from '@settings/_lib/utils/job-templates/job-templates-schema';
+import {
+	getJobTemplatesDownloadButtonSchema,
+	getJobTemplatesImportButtonSchema
+} from '@jobs/_lib/utils/job-templates/job-templates-schema';
 import {JobTemplatesImportModal} from '@jobs/_lib/components/job-templates/job-templates-import-modal';
 import {useJobTemplatesHeader} from '@jobs/_lib/hooks/job-templates/use-job-templates-header';
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
+import {useRouter} from 'next/navigation';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
-export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: () => void}): React.ReactElement => {
+export const JobTemplatesHeader = (): React.ReactElement => {
 	const t = useTranslations('job_templates');
+	const router = useRouter();
 	const {
 		isDownloadModalOpened,
 		openDownloadModal,
@@ -23,8 +29,7 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 		error,
 		closeImportModal,
 		openImportModal,
-		isImportModalOpened,
-		openValidationModal
+		isImportModalOpened
 	} = useJobTemplatesHeader();
 
 	return (
@@ -36,10 +41,10 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 			w="100%"
 		>
 			<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canDownloadJobTemplates()}>
-				<KbButton schema={getJobTemplatesDownload({t})} onClick={openDownloadModal} />
+				<KbButton schema={getJobTemplatesDownloadButtonSchema({t})} onClick={openDownloadModal} />
 			</KbProtected>
 			<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canUploadJobTemplates()}>
-				<KbButton schema={getJobTemplatesImport({t})} onClick={openImportModal} />
+				<KbButton schema={getJobTemplatesImportButtonSchema({t})} onClick={openImportModal} />
 			</KbProtected>
 			<Box
 				w={{
@@ -48,7 +53,7 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 				}}
 				miw="166px"
 			>
-				<DropdownStatusSearch revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST} name="status" />
+				<DropdownStatusSearch revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST} />
 			</Box>
 			<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canCreateJobTemplates()}>
 				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
@@ -58,7 +63,7 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 							leftSection: <IconPlus size={20} stroke={2} />,
 							size: 'lg'
 						}}
-						onClick={handleCreateDoc}
+						onClick={() => router.push(JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE)}
 					/>
 				</Box>
 			</KbProtected>
@@ -69,11 +74,7 @@ export const JobTemplatesHeaderActions = ({handleCreateDoc}: {handleCreateDoc: (
 				isSubmitting={isSubmitting}
 				error={error}
 			/>
-			<JobTemplatesImportModal
-				isImportModalOpened={isImportModalOpened}
-				closeImportModal={closeImportModal}
-				openValidationModal={openValidationModal}
-			/>
+			<JobTemplatesImportModal isImportModalOpened={isImportModalOpened} closeImportModal={closeImportModal} />
 		</Flex>
 	);
 };

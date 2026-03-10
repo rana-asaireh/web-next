@@ -3,7 +3,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useLocale, useTranslations} from 'next-intl';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
-import {getJobTemplatesDownloadSchema} from '@settings/_lib/utils/job-templates/job-templates-schema';
+import {getJobTemplatesDownloadSchema} from '@jobs/_lib/utils/job-templates/job-templates-schema';
 import {IDownloadJobTemplatesForm} from '@jobs/_lib/models/job-templates/job-templates-interface';
 
 export const useDownloadJobTemplates = ({

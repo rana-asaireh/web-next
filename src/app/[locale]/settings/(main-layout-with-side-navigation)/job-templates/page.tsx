@@ -7,10 +7,10 @@ import {formatDate} from '@bloovo/web-core/utils';
 import {IconBriefcaseFilled} from '@tabler/icons-react';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {useLocale, useTranslations} from 'next-intl';
-import {JobTemplatesHeaderActions} from '@jobs/_lib/components/job-templates/job-templates-header-actions';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
+import {JobTemplatesHeader} from '@jobs/_lib/components/job-templates/job-templates-header';
 import {useJobTemplates} from '@jobs/_lib/hooks/job-templates/use-job-templates';
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 const JobTemplates = (): React.ReactElement => {
 	const locale = useLocale();
@@ -21,8 +21,7 @@ const JobTemplates = (): React.ReactElement => {
 		jobTemplatesError,
 		onSubmit,
 		onClickEditButton,
-		jobTemplatesRequiredPermissions,
-		handleCreateDoc
+		jobTemplatesRequiredPermissions
 	} = useJobTemplates();
 	const {docs: jobTemplates, totalDocs, page, pages} = jobTemplatesData || {};
 
@@ -32,7 +31,7 @@ const JobTemplates = (): React.ReactElement => {
 			page={page}
 			pages={pages}
 			totalDocs={totalDocs}
-			headerSecondaryChildren={<JobTemplatesHeaderActions handleCreateDoc={handleCreateDoc} />}
+			headerSecondaryChildren={<JobTemplatesHeader />}
 			searchResetConfig={{
 				keepQueryParams: ['status', 'name'],
 				keysToRevalidate: [JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST]
@@ -40,12 +39,14 @@ const JobTemplates = (): React.ReactElement => {
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			error={jobTemplatesError}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="md">
+			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{jobTemplates?.map((jobTemplate) => (
 					<KbListSecondaryCard
 						t={t}
 						title={jobTemplate.title}
-						subTitle={`${t('created_on')} ${formatDate({dateString: jobTemplate.created_by?.at, locale})}`}
+						subTitle={t('created_on', {
+							date: formatDate({dateString: jobTemplate.created_by?.at, locale})
+						})}
 						item={{
 							...jobTemplate,
 							canDeleted: !jobTemplate?.deleted,
@@ -55,7 +56,7 @@ const JobTemplates = (): React.ReactElement => {
 						onClickDeleteButton={({item, actionType}) =>
 							onSubmit({
 								formValue: item,
-								actionType: actionType as ActionsType
+								actionType: actionType as ActionType
 							})
 						}
 						onClickEditButton={() => onClickEditButton({jobTemplateId: jobTemplate._id})}

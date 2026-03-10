@@ -19,8 +19,7 @@ import {
 	JOB_EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	SETTINGS_EVALUATION_FORM_ROUTES,
-	ORG_STRUCTURE_SETTINGS_ROUTES,
-	JOB_TEMPLATES_ROUTES
+	ORG_STRUCTURE_SETTINGS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
@@ -96,6 +95,7 @@ import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-sid
 import {isAllowedToAccessStagesBuilder} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
 import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatePage} from '@settings/(main-layout-with-side-navigation)/job-templates/_guard/guard';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),

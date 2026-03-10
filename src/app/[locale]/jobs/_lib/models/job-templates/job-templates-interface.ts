@@ -1,8 +1,8 @@
 import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
 import {Errors} from '@bloovo/web-core/models';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export interface IJobTemplatesInterfaceList extends IElasticResponse {
 	docs: IJobTemplates[];
@@ -26,7 +26,7 @@ export interface IJobTemplatesReturns {
 	};
 	onClickEditButton: ({jobTemplateId}: {jobTemplateId: string}) => void;
 	handleCreateDoc: () => void;
-	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => Promise<void>;
+	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => Promise<void>;
 	isSubmittingJobTemplates: boolean;
 }
 
@@ -35,7 +35,7 @@ export interface IJobTemplatesActionsProps {
 	closeModal?: () => void;
 }
 export interface IJobTemplatesActionsReturns {
-	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionsType}) => Promise<void>;
+	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => Promise<void>;
 	isSubmittingJobTemplates: boolean;
 }
 export interface IDownloadJobTemplatesForm {
@@ -48,12 +48,9 @@ export interface IJobTemplatesHeaderReturns {
 	onDownloadSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
 	isSubmitting: boolean;
 	error: Error | null;
-	isValidationModalOpened: boolean;
-	closeValidationModal: () => void;
 	isImportModalOpened: boolean;
 	openImportModal: () => void;
 	closeImportModal: () => void;
-	openValidationModal: () => void;
 }
 export interface IJobTemplatesDownload {
 	import_file: File;
@@ -94,10 +91,9 @@ export interface IJobTemplatesDownloadModalProps {
 export interface IJobTemplatesImportReturns {
 	onFileUpload: (values: IJobTemplatesDownload) => Promise<void>;
 	validationErrorsMessage: string[];
-	isImporting: boolean;
 	setValidationErrorsMessage: React.Dispatch<React.SetStateAction<string[]>>;
 	isUploading: boolean;
-	handleOnFileUploadStart: ({key}: {key: string}) => void;
+	handleFileUploadStart: ({key}: {key: string}) => void;
 	onFileUploadEnd: ({key}: {key: string}) => void;
 	methods: ReturnType<typeof useZodForm<IJobTemplatesDownload>>;
 	inputSchema: InputSchema[];

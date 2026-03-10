@@ -230,8 +230,3 @@ export const STAGES_BUILDER_ROUTES = {
 	STAGES_BUILDER_TEMPLATE_UPDATE: (templateId: string): string =>
 		`/admin/stages-builder/templates/update/${templateId}`
 };
-export const JOB_TEMPLATES_ROUTES = {
-	JOB_TEMPLATES: '/settings/job-templates',
-	JOB_TEMPLATES_CREATE: '/admin/job-templates/create',
-	JOB_TEMPLATES_UPDATE: `/admin/job-templates/[jobTemplateId]`
-};

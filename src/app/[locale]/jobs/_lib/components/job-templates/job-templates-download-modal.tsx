@@ -23,9 +23,7 @@ export const JobTemplatesDownloadModal = ({
 		<KbModal
 			modalSchema={{
 				closeIcon: true,
-				title: t('job_templates_download_title'),
-				type: 'submit',
-				disabled: isSubmitting
+				title: t('job_templates_download_title')
 			}}
 			onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
 			isModalFooterDisabled={isSubmitting}

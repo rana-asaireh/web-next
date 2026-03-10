@@ -11,17 +11,15 @@ import {
 export const parseJobTemplateExcelFile = async (file: File): Promise<IBulkJobTemplateObject[]> => {
 	const ExcelJS = await import('exceljs');
 	const buffer = await getArrayBufferFromInput({input: file});
-
 	const workbook = new ExcelJS.Workbook();
 	await workbook.xlsx.load(buffer);
 	const sheet = workbook.worksheets[0];
-
 	const rows = [] as IBulkJobTemplateObject[];
 	let header: ExcelJS.Row | undefined;
 
 	sheet.eachRow((row, index) => {
 		if (index > 1) {
-			rows.push(parseRow(row, header));
+			rows.push(parseJobTemplateExcelDataRow(row, header));
 		} else {
 			header = row;
 		}
@@ -33,7 +31,7 @@ export const parseJobTemplateExcelFile = async (file: File): Promise<IBulkJobTem
 /**
  * Parses a single row from the Excel file
  */
-const parseRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObject => {
+const parseJobTemplateExcelDataRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObject => {
 	const values: string[] = [];
 	row.eachCell({includeEmpty: true}, (cell) => {
 		const val = cell.value;
@@ -69,7 +67,7 @@ const parseRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObjec
 		approversOrgStructureUnits,
 		hiringManagersOrgStructureUnits,
 		businessPartnersOrgStructureUnits
-	} = fillUnitsData(orgStructureUnitsData);
+	} = parseOrgStructureUnitsFromExcelColumns(orgStructureUnitsData);
 
 	const [
 		title,
@@ -91,9 +89,9 @@ const parseRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObjec
 	return {
 		title,
 		sector: sector ?? undefined,
-		languages: trimOptions({value: languages}),
-		skills: trimOptions({value: skills}),
-		salary_scale_units: trimOptions({value: salaryScaleUnits}),
+		languages: splitAndTrimCommaSeparatedValues({value: languages}),
+		skills: splitAndTrimCommaSeparatedValues({value: skills}),
+		salary_scale_units: splitAndTrimCommaSeparatedValues({value: salaryScaleUnits}),
 		functional_area: functionalArea ?? '',
 		minimum_education: minimumEducation ?? '',
 		years_of_experience_from: yearsOfExperienceFrom ?? undefined,
@@ -114,7 +112,7 @@ const parseRow = (row: ExcelJS.Row, header?: ExcelJS.Row): IBulkJobTemplateObjec
 /**
  * Gets unit admin structure from unit and admins string
  */
-const getUnitsAdmin = (unit: string, admins: string): IExcelOrgStructureAdminsUnit => {
+const buildOrgStructureAdminsUni = (unit: string, admins: string): IExcelOrgStructureAdminsUnit => {
 	return {
 		unit_id: unit,
 		admins: admins
@@ -134,7 +132,7 @@ const getUnitsAdmin = (unit: string, admins: string): IExcelOrgStructureAdminsUn
  * - index i+2: HiringManagers for i OrgStructureUnit
  * - index i+3: BusinessPartners for i OrgStructureUnit (optional)
  */
-const fillUnitsData = (
+const parseOrgStructureUnitsFromExcelColumns = (
 	data: string[]
 ): {
 	orgStructureUnits: string[];
@@ -157,15 +155,15 @@ const fillUnitsData = (
 			orgStructureUnits.push(data[i]);
 
 			if (data[i + 1]) {
-				approversOrgStructureUnits.push(getUnitsAdmin(data[i], data[i + 1]));
+				approversOrgStructureUnits.push(buildOrgStructureAdminsUni(data[i], data[i + 1]));
 			}
 
 			if (data[i + 2]) {
-				hiringManagersOrgStructureUnits.push(getUnitsAdmin(data[i], data[i + 2]));
+				hiringManagersOrgStructureUnits.push(buildOrgStructureAdminsUni(data[i], data[i + 2]));
 			}
 
 			if (data[i + 3]) {
-				businessPartnersOrgStructureUnits.push(getUnitsAdmin(data[i], data[i + 3]));
+				businessPartnersOrgStructureUnits.push(buildOrgStructureAdminsUni(data[i], data[i + 3]));
 			}
 		}
 	}
@@ -231,9 +229,9 @@ const generateTranslationsFromImports = ({
 /**
  * Parses validation errors from API response and formats them for display
  */
-export const parseValidationErrors = (
+export const getImportTemplateErrorMessages = (
 	errors: Array<{error: {message?: string; row?: number}}> | string[]
-): Map<number, string[]> => {
+): string[] => {
 	const errorsMap = new Map<number, string[]>();
 	errors?.forEach((error) => {
 		let message: string;
@@ -257,11 +255,17 @@ export const parseValidationErrors = (
 			errorsMap.set(rowNumber, existing);
 		}
 	});
+	let errorMessages = [] as string[];
+	if (errorsMap) {
+		for (const errs of errorsMap.values()) {
+			errorMessages.push(...errs);
+		}
+	}
 
-	return errorsMap;
+	return errorMessages;
 };
 
-export const trimOptions = ({value}: {value: string}): string[] =>
+export const splitAndTrimCommaSeparatedValues = ({value}: {value: string}): string[] =>
 	value
 		? value
 				.split(',')

@@ -45,7 +45,6 @@ import {
 	EVALUATION_FORM_ROUTES,
 	USERS_SETTINGS_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES,
-	JOB_TEMPLATES_ROUTES,
 	HIRING_PROGRAM_ROUTES,
 	SETTINGS_SURVEY_BUILDER_ROUTES,
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
@@ -60,7 +59,12 @@ import {
 	FORM_BUILDER_ROUTES,
 	SYSTEM_USER_CUSTOMIZATION_ROUTES
 } from '@system-admin/_lib/constants/routes.constants';
-import {JOBS_ROUTES, JOBSEEKER_JOB_ROUTES, ADMIN_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {
+	JOBS_ROUTES,
+	JOBSEEKER_JOB_ROUTES,
+	ADMIN_JOBS_ROUTES,
+	JOB_TEMPLATES_ROUTES
+} from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';

@@ -37,7 +37,7 @@ export const getJobTemplatesDownloadSchema = ({t, locale}: {t: ITranslateFunctio
 	];
 };
 
-export const getJobTemplatesDownload = ({t}: {t: ITranslateFunction}): IKbButton => {
+export const getJobTemplatesDownloadButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		size: 'lg',
 		label: t('download_job_templates'),
@@ -45,7 +45,7 @@ export const getJobTemplatesDownload = ({t}: {t: ITranslateFunction}): IKbButton
 		variant: 'light'
 	};
 };
-export const getJobTemplatesImport = ({t}: {t: ITranslateFunction}): IKbButton => {
+export const getJobTemplatesImportButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		size: 'lg',
 		label: t('import_job_templates'),
