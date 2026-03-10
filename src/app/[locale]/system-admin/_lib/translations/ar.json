@@ -20,19 +20,6 @@
     "field_must_be_more_than": "{field} يجب ان يكون اكبر من",
     "phone_number": "رقم الهاتف",
     "name": "الاسم",
-    "enter": "ادخل",
-    "set_reminder": "اضافة تذكير",
-    "will_start_before": "سوف يبدأ قبل",
-    "will_repeat_every": "سوف تتكرر كل",
-    "hour_day_month": "ساعة / يوم / شهر",
-    "time_value": "المدة الزمنية",
-    "start_from_value": "وقت البدء",
-    "hour": "ساعة",
-    "day": "يوم",
-    "month": "شهر",
-    "year": "سنة",
-    "subscription_details": "تفاصيل الاشتراك",
-    "expiry_date": "تاريخ الانتهاء",
-    "mob": "الجوال"
+    "enter": "ادخل"
   }
 }

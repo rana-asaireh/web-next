@@ -12,7 +12,6 @@ import {
 	ISubscriptionExpiry,
 	ISubscriptionExpiryFormValues
 } from '@system-admin/_lib/models/subscription-expiry.interface';
-import {getRepeatSchema, getStartFromSchema} from '@settings/_lib/utils/reminder-schema';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 export const useSubscriptionExpiryForm = (): {
@@ -30,16 +29,12 @@ export const useSubscriptionExpiryForm = (): {
 	});
 	const subscriptionExpiryDateSchema = getSubscriptionExpiryDateSchema({t});
 	const subscriptionExpiryAccountManagerSchema = getSubscriptionExpiryAccountManagerSchema({t});
-	const startFromSchema = getStartFromSchema({t});
-	const repeatSchema = getRepeatSchema({t});
 	const contactEmailsSchema = getContactEmailsSchema({t});
 	const formSchemas = [
 		subscriptionExpiryRolesSchema,
 		...subscriptionExpiryDateSchema,
 		contactEmailsSchema,
-		...subscriptionExpiryAccountManagerSchema,
-		...startFromSchema,
-		...repeatSchema
+		...subscriptionExpiryAccountManagerSchema
 	];
 
 	const methods = useZodForm<ISubscriptionExpiryFormValues>({

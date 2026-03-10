@@ -5,14 +5,21 @@ import {useLocale, useTranslations} from 'next-intl';
 import React, {ReactNode} from 'react';
 import {Group, Flex, Stack} from '@mantine/core';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {formatDate, getDaysDifference} from '@bloovo/web-core/utils';
+import {formatDate} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {ISubscriptionExpiry} from '@system-admin/_lib/models/subscription-expiry.interface';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@theme/permissions/subscription-expiry.permission';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import KbCutoutCard from '@theme/_lib/components/kb-cutout-card/kb-cutout-card';
+import dayjs from 'dayjs';
 
+export const getDaysDifference = ({endDate}: {endDate: string}): number => {
+	const targetDay = dayjs(endDate).startOf('day');
+	const today = dayjs().startOf('day');
+
+	return targetDay.diff(today, 'day');
+};
 const SubscriptionExpiry = (): ReactNode => {
 	const locale = useLocale();
 	const t = useTranslations('settings');

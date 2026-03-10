@@ -20,18 +20,6 @@
 		"field_must_be_less_than": "{field} must be less than",
 		"phone_number": "Phone Number",
 		"name": "Name",
-		"enter": "Enter",
-		"set_reminder": "Set Reminder",
-		"will_start_before": "Will Start Before",
-		"will_repeat_every": "Will Repeat Every",
-		"reminder_unit_label": "Hour / Day / Month",
-		"hour_day_month": "Hour/Day/Month",
-		"start_from_value": "Start From Value",
-		"time_value": "Time Value",
-		"hour": "Hour/s",
-		"day": "Day/s",
-		"month": "Month/s",
-		"year": "Year/s"
-
+		"enter": "Enter"
 	}
 }

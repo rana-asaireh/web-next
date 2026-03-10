@@ -1,8 +1,3 @@
-export interface IReminderScheduleValue {
-	unit: string | number;
-	value: string | number;
-}
-
 export interface IAccountManagerDetails {
 	name: string;
 	email: string;
@@ -18,8 +13,6 @@ export interface ISubscriptionExpiryPayload {
 	contact_emails: string[];
 	days_after_expiry: number;
 	account_manager: IAccountManagerDetails;
-	start_from: IReminderScheduleValue;
-	frequency: IReminderScheduleValue;
 }
 
 export type ISubscriptionExpiry = ISubscriptionExpiryPayload;
@@ -37,8 +30,6 @@ export interface ISubscriptionExpiryFormValues {
 	end_date: string;
 	days_after_expiry: number;
 	account_manager: IAccountManagerDetails;
-	start_from: IReminderScheduleValue;
-	frequency: IReminderScheduleValue;
 }
 
 export const createContactEmailField = (value = ''): IContactEmailFormValue => ({
