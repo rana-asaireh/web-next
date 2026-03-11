@@ -34,6 +34,8 @@ export const getLevelsFormSchema = ({
 		disabled
 	};
 };
+// TODO (future): Move Excel file extensions to a shared constant in the core package
+// (e.g., EXCEL_FILE_EXTENSIONS = ['.xlsx', '.xls']) since this will likely be reused
 export const getSalaryScaleStructureSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
 		{

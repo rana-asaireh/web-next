@@ -12,7 +12,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {GET_FILE_URL} from '@files/_lib/constants/apis';
 
-export const useJobTemplatesDownloadHeader = (): IJobTemplatesHeaderReturns => {
+export const useJobTemplatesDownload = (): IJobTemplatesHeaderReturns => {
 	const locale = useLocale();
 	const t = useTranslations('job_templates');
 	const inputSchema = getJobTemplatesDownloadSchema({t, locale});

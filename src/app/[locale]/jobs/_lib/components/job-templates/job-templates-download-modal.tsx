@@ -1,5 +1,5 @@
 import React from 'react';
-import {useJobTemplatesDownloadHeader} from '@jobs/_lib/hooks/job-templates/use-job-templates-download-header';
+import {useJobTemplatesDownload} from '@jobs/_lib/hooks/job-templates/use-job-templates-download';
 import {useTranslations} from 'next-intl';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
@@ -14,7 +14,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 export const JobTemplatesDownloadModal = (): React.ReactElement => {
 	const t = useTranslations('job_templates');
 	const {isDownloadModalOpened, openDownloadModal, closeDownloadModal, onSubmit, error, methods, inputSchema} =
-		useJobTemplatesDownloadHeader();
+		useJobTemplatesDownload();
 
 	return (
 		<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canDownloadJobTemplates()}>
