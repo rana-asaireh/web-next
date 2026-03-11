@@ -3,7 +3,7 @@ import {downloadBlob, kbFetch} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
 import {
 	IDownloadJobTemplatesForm,
-	IJobTemplatesHeaderReturns
+	IJobTemplatesDownloadModalReturns
 } from '@jobs/_lib/models/job-templates/job-templates-interface';
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 import {getJobTemplatesDownloadSchema} from '@jobs/_lib/utils/job-templates/job-templates-schema';
@@ -12,7 +12,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {GET_FILE_URL} from '@files/_lib/constants/apis';
 
-export const useJobTemplatesDownload = (): IJobTemplatesHeaderReturns => {
+export const useJobTemplatesDownload = (): IJobTemplatesDownloadModalReturns => {
 	const locale = useLocale();
 	const t = useTranslations('job_templates');
 	const inputSchema = getJobTemplatesDownloadSchema({t, locale});

@@ -40,7 +40,8 @@ export interface IJobTemplatesActionsReturns {
 export interface IDownloadJobTemplatesForm {
 	orgStructureId: string;
 }
-export interface IJobTemplatesHeaderReturns {
+
+export interface IJobTemplatesDownloadModalReturns {
 	openDownloadModal: () => void;
 	methods: UseFormReturn<IDownloadJobTemplatesForm>;
 	inputSchema: InputSchema;
