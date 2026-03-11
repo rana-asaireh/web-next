@@ -1,5 +1,5 @@
 import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
-import {FieldValues} from 'react-hook-form';
+import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {Errors} from '@bloovo/web-core/models';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
@@ -48,6 +48,8 @@ export interface IJobTemplatesDownloadModalProps {
 }
 export interface IJobTemplatesHeaderReturns extends IJobTemplatesDownloadModalProps {
 	openDownloadModal: () => void;
+	methods: UseFormReturn<IDownloadJobTemplatesForm>;
+	inputSchema: InputSchema;
 }
 export interface IJobTemplatesDownload {
 	import_file: File;
@@ -87,7 +89,7 @@ export interface IJobTemplatesImportReturns {
 	handleFileUploadStart: ({key}: {key: string}) => void;
 	onFileUploadEnd: ({key}: {key: string}) => void;
 	methods: ReturnType<typeof useZodForm<IJobTemplatesDownload>>;
-	inputSchema: InputSchema[];
+	inputSchema: InputSchema;
 }
 export interface IJobTemplatesError {
 	errors?: Array<{error: {message?: string; row?: number}}> | string[];

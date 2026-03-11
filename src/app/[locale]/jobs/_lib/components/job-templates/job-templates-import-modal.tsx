@@ -12,7 +12,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useImportJobTemplates} from '@jobs/_lib/hooks/job-templates/use-import-job-templates';
 import {useDisclosure} from '@mantine/hooks';
 
-export const JobTemplatesImportModalButton = (): React.ReactElement => {
+export const JobTemplatesImportModal = (): React.ReactElement => {
 	const t = useTranslations('job_templates');
 	const tCore = useTranslations('core');
 	const [isImportModalOpened, {open: openImportModal, close: closeImportModal}] = useDisclosure(false);
@@ -44,14 +44,12 @@ export const JobTemplatesImportModalButton = (): React.ReactElement => {
 			>
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit((values) => onFileUpload(values), handleFormErrors)}>
-						{inputSchema?.map((schema) => (
-							<KbInputsRenderer
-								key={schema.name}
-								inputSchema={schema}
-								onFileUploadStart={handleFileUploadStart}
-								onFileUploadEnd={onFileUploadEnd}
-							/>
-						))}
+						<KbInputsRenderer
+							inputSchema={inputSchema}
+							onFileUploadStart={handleFileUploadStart}
+							onFileUploadEnd={onFileUploadEnd}
+						/>
+
 						{!!validationErrorsMessage?.length && (
 							<Box mt="lg">
 								<KbBlockquoteMessage>

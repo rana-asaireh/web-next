@@ -26,7 +26,7 @@ export const useImportJobTemplates = ({
 	const t = useTranslations('job_templates');
 	const inputSchema = getJobTemplatesUploadSchema({t});
 	const methods = useZodForm<IJobTemplatesDownload>({
-		inputSchema
+		inputSchema: [inputSchema]
 	});
 	useEffect(() => {
 		methods.reset();

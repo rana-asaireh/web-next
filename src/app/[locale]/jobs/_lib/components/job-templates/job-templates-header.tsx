@@ -9,8 +9,8 @@ import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 import {useRouter} from 'next/navigation';
 import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
-import {JobTemplatesImportModalButton} from '@jobs/_lib/components/job-templates/job-templates-import-modal-button';
-import {JobTemplatesDownloadModalButton} from '@jobs/_lib/components/job-templates/job-templates-download-modal-button';
+import {JobTemplatesImportModal} from '@jobs/_lib/components/job-templates/job-templates-import-modal';
+import {JobTemplatesDownloadModal} from '@jobs/_lib/components/job-templates/job-templates-download-modal';
 
 export const JobTemplatesHeader = (): React.ReactElement => {
 	const t = useTranslations('job_templates');
@@ -24,8 +24,8 @@ export const JobTemplatesHeader = (): React.ReactElement => {
 			wrap={{base: 'wrap', xl: 'nowrap'}}
 			w="100%"
 		>
-			<JobTemplatesDownloadModalButton />
-			<JobTemplatesImportModalButton />
+			<JobTemplatesDownloadModal />
+			<JobTemplatesImportModal />
 			<Box
 				w={{
 					base: '100%',

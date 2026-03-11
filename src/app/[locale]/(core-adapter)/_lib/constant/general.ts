@@ -9,20 +9,3 @@ export const LANGUAGES = {
 };
 
 export const FETCH_API_INTERCEPTOR_PREFIX = '/be-api';
-
-export const IMAGE_MIME_TYPES = [
-	'image/apng',
-	'image/png',
-	'image/avif',
-	'image/jpg',
-	'image/jpeg',
-	'image/gif',
-	'image/jfif',
-	'image/pjpeg',
-	'image/pjp',
-	'image/bmp',
-	'image/cur',
-	'image/tif',
-	'image/tiff'
-];
-export const GET_FILE_URL = ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`;
