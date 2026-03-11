@@ -22,7 +22,13 @@ import SubscriptionExpiryAccountManager from '@system-admin/_lib/components/subs
 const SubscriptionExpiryPage = (): React.ReactElement => {
 	const {onSubmit, isLoading, error} = useSubscriptionExpiry();
 	const t = useTranslations('subscription_expiry');
-	const {methods} = useSubscriptionExpiryForm();
+	const {
+		methods,
+		subscriptionExpiryRolesSchema,
+		subscriptionExpiryDateSchema,
+		contactEmailsSchema,
+		subscriptionExpiryAccountManagerSchema
+	} = useSubscriptionExpiryForm();
 
 	const handleFormSubmit = async (values: ISubscriptionExpiryFormValues): Promise<void> => {
 		const payload: ISubscriptionExpiryPayload = {
@@ -40,13 +46,17 @@ const SubscriptionExpiryPage = (): React.ReactElement => {
 			<form onSubmit={methods.handleSubmit(handleFormSubmit, handleFormErrors)}>
 				<KbListPrimaryCard>
 					<Stack w={{xxl: '60%'}} gap="md">
-						<SubscriptionExpiryNotificationSettings />
+						<SubscriptionExpiryNotificationSettings
+							subscriptionExpiryRolesSchema={subscriptionExpiryRolesSchema}
+						/>
 						<Divider />
-						<SubscriptionExpiryDate />
+						<SubscriptionExpiryDate subscriptionExpiryDateSchema={subscriptionExpiryDateSchema} />
 						<Divider />
-						<SubscriptionExpiryContactEmails />
+						<SubscriptionExpiryContactEmails contactEmailsSchema={contactEmailsSchema} />
 						<Divider />
-						<SubscriptionExpiryAccountManager />
+						<SubscriptionExpiryAccountManager
+							subscriptionExpiryAccountManagerSchema={subscriptionExpiryAccountManagerSchema}
+						/>
 						{error?.message && (
 							<KbError>
 								<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error?.message}</Text>

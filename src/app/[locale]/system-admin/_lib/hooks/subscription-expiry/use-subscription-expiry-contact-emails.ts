@@ -1,16 +1,29 @@
+import {useEffect} from 'react';
+import {useFieldArray} from 'react-hook-form';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {
 	ISubscriptionExpiryFormValues,
 	ISubscriptionExpiryPayload,
-	createContactEmailField
+	IUseSubscriptionExpiryContactEmails
 } from '@system-admin/_lib/models/subscription-expiry.interface';
+import {createContactEmailField} from '../../utils/subscription-expiry-schema';
 
-const useSubscriptionExpiryContactEmails = (): {
-	getFieldArray: ({schema, index}: {schema: InputSchema; index: number}) => InputSchema;
-	buildContactEmailFields: (
-		emails?: ISubscriptionExpiryPayload['contact_emails']
-	) => ISubscriptionExpiryFormValues['contact_emails'];
-} => {
+const useSubscriptionExpiryContactEmails = (): IUseSubscriptionExpiryContactEmails => {
+	const {fields, append, remove} = useFieldArray({name: 'contact_emails'});
+
+	useEffect(() => {
+		if (!fields.length) {
+			append(createContactEmailField());
+		}
+	}, [append, fields.length]);
+
+	const handleAddEmail = (): void => {
+		append(createContactEmailField());
+	};
+
+	const handleRemoveEmail = (index: number): void => {
+		remove(index);
+	};
 	const getFieldArray = ({schema, index}: {schema: InputSchema; index: number}): InputSchema => {
 		return {
 			...schema,
@@ -24,7 +37,13 @@ const useSubscriptionExpiryContactEmails = (): {
 		return emails?.length ? emails.map((email) => createContactEmailField(email)) : [createContactEmailField()];
 	};
 
-	return {getFieldArray, buildContactEmailFields};
+	return {
+		fields,
+		handleAddEmail,
+		handleRemoveEmail,
+		getFieldArray,
+		buildContactEmailFields
+	};
 };
 
 export default useSubscriptionExpiryContactEmails;

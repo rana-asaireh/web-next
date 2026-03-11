@@ -1,17 +1,14 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {useTranslations} from 'next-intl';
-import {getSubscriptionExpiryDateSchema} from '../../utils/subscription-expiry-schema';
 import {Grid} from '@mantine/core';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 
-const SubscriptionExpiryDate = (): ReactNode => {
-	const t = useTranslations('subscription_expiry');
-	const subscriptionExpiryDateSchema = getSubscriptionExpiryDateSchema({
-		t
-	});
-
+const SubscriptionExpiryDate = ({
+	subscriptionExpiryDateSchema
+}: {
+	subscriptionExpiryDateSchema: InputSchema[];
+}): ReactNode => {
 	return (
 		<Grid gutter="md">
 			{subscriptionExpiryDateSchema?.map((schema) => (

@@ -1,3 +1,6 @@
+import {InputSchema} from '@bloovo/web-core/ui';
+import {FieldArrayWithId, FieldValues} from 'react-hook-form';
+
 export interface IAccountManagerDetails {
 	name: string;
 	email: string;
@@ -32,6 +35,12 @@ export interface ISubscriptionExpiryFormValues {
 	account_manager: IAccountManagerDetails;
 }
 
-export const createContactEmailField = (value = ''): IContactEmailFormValue => ({
-	value
-});
+export interface IUseSubscriptionExpiryContactEmails {
+	fields: FieldArrayWithId<FieldValues, string, 'id'>[];
+	handleAddEmail: () => void;
+	handleRemoveEmail: (index: number) => void;
+	getFieldArray: ({schema, index}: {schema: InputSchema; index: number}) => InputSchema;
+	buildContactEmailFields: (
+		emails?: ISubscriptionExpiryPayload['contact_emails']
+	) => ISubscriptionExpiryFormValues['contact_emails'];
+}

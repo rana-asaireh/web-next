@@ -2,15 +2,15 @@
 
 import {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
-import {getSubscriptionExpiryAccountManagerSchema} from '../../utils/subscription-expiry-schema';
 import {Grid, Stack, Text} from '@mantine/core';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 
-const SubscriptionExpiryAccountManager = (): ReactNode => {
+const SubscriptionExpiryAccountManager = ({
+	subscriptionExpiryAccountManagerSchema
+}: {
+	subscriptionExpiryAccountManagerSchema: InputSchema[];
+}): ReactNode => {
 	const t = useTranslations('subscription_expiry');
-	const subscriptionExpiryAccountManagerSchema = getSubscriptionExpiryAccountManagerSchema({
-		t
-	});
 
 	return (
 		<Stack gap="md">

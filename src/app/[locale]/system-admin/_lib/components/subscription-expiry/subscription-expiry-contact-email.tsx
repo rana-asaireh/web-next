@@ -1,35 +1,17 @@
 'use client';
 
-import {ReactNode, useEffect} from 'react';
+import {ReactNode} from 'react';
 import {Box, Grid, Stack, Text} from '@mantine/core';
 import {IconPlus, IconTrash} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import {useFieldArray} from 'react-hook-form';
-import {createContactEmailField} from '@system-admin/_lib/models/subscription-expiry.interface';
-import {KbInputsRenderer, KbCardActionButton, KbButton} from '@bloovo/web-core/ui';
-import {getContactEmailsSchema} from '@system-admin/_lib/utils/subscription-expiry-schema';
+import {KbInputsRenderer, KbCardActionButton, KbButton, InputSchema} from '@bloovo/web-core/ui';
 import useSubscriptionExpiryContactEmails from '../../hooks/subscription-expiry/use-subscription-expiry-contact-emails';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
-const SubscriptionExpiryContactEmails = (): ReactNode => {
+const SubscriptionExpiryContactEmails = ({contactEmailsSchema}: {contactEmailsSchema: InputSchema}): ReactNode => {
 	const t = useTranslations('subscription_expiry');
-	const {fields, append, remove} = useFieldArray({name: 'contact_emails'});
-	const contactEmailsSchema = getContactEmailsSchema({t});
 	const renderedSchemaFields = contactEmailsSchema?.children?.length ? contactEmailsSchema?.children : [];
-	const {getFieldArray} = useSubscriptionExpiryContactEmails();
-
-	useEffect(() => {
-		if (!fields.length) {
-			append(createContactEmailField(), {shouldFocus: false});
-		}
-	}, [append, fields.length]);
-
-	const handleAddEmail = (): void => {
-		append(createContactEmailField(), {shouldFocus: true});
-	};
-	const handleRemoveEmail = (index: number): void => {
-		remove(index);
-	};
+	const {fields, handleAddEmail, handleRemoveEmail, getFieldArray} = useSubscriptionExpiryContactEmails();
 
 	return (
 		<Stack gap="md">

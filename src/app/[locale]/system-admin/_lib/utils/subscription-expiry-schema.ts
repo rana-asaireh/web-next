@@ -6,6 +6,7 @@ import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {IRole} from '@users/_lib/models/user-data.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import dayjs from 'dayjs';
+import {IContactEmailFormValue} from '@system-admin/_lib/models/subscription-expiry.interface';
 
 export const getSubscriptionExpiryRolesSchema = ({
 	t,
@@ -43,9 +44,16 @@ export const getSubscriptionExpiryRolesSchema = ({
 	};
 };
 
-export const getSubscriptionExpiryDateSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
-	const todayDate = dayjs(new Date()).toDate();
-	const tomorrowDate = dayjs(new Date()).add(1, 'day').toDate();
+export const getSubscriptionExpiryDateSchema = ({
+	t,
+	baseDate
+}: {
+	t: ITranslateFunction;
+	baseDate?: string;
+}): InputSchema[] => {
+	const date = baseDate ?? new Date();
+	const todayDate = dayjs(date).toDate();
+	const tomorrowDate = dayjs(date).add(1, 'day').toDate();
 
 	return [
 		{
@@ -57,13 +65,6 @@ export const getSubscriptionExpiryDateSchema = ({t}: {t: ITranslateFunction}): I
 			columnsSpan: {lg: 6},
 			validations: [
 				{rule: 'required'},
-				{
-					rule: 'minDate',
-					value: todayDate,
-					message: t('minimum_date_is_date', {
-						date: todayDate
-					})
-				},
 				{
 					rule: 'dateEarlierThan',
 					message: t('field_must_be_less_than', {
@@ -84,13 +85,6 @@ export const getSubscriptionExpiryDateSchema = ({t}: {t: ITranslateFunction}): I
 			columnsSpan: {lg: 6},
 			validations: [
 				{rule: 'required'},
-				{
-					rule: 'minDate',
-					value: tomorrowDate,
-					message: t('minimum_date_is_date', {
-						date: tomorrowDate
-					})
-				},
 				{
 					rule: 'dateLaterThan',
 					message: t('field_must_be_more_than', {
@@ -176,3 +170,7 @@ export const getSubscriptionExpiryAccountManagerSchema = ({
 		}
 	];
 };
+
+export const createContactEmailField = (value = ''): IContactEmailFormValue => ({
+	value
+});

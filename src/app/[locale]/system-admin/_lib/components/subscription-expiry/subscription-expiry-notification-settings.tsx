@@ -1,19 +1,17 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {useLocale, useTranslations} from 'next-intl';
-import {getSubscriptionExpiryRolesSchema} from '../../utils/subscription-expiry-schema';
+import {useTranslations} from 'next-intl';
 import {Grid, Text, Stack} from '@mantine/core';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 
-const SubscriptionExpiryNotificationSettings = (): ReactNode => {
+const SubscriptionExpiryNotificationSettings = ({
+	subscriptionExpiryRolesSchema
+}: {
+	subscriptionExpiryRolesSchema: InputSchema;
+}): ReactNode => {
 	const t = useTranslations('subscription_expiry');
-	const locale = useLocale();
-	const subscriptionExpiryRolesSchema = getSubscriptionExpiryRolesSchema({
-		t,
-		locale
-	});
 
 	return (
 		<Grid gutter="md">
