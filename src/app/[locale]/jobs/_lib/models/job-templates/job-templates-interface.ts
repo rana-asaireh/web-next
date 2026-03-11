@@ -40,16 +40,14 @@ export interface IJobTemplatesActionsReturns {
 export interface IDownloadJobTemplatesForm {
 	orgStructureId: string;
 }
-export interface IJobTemplatesDownloadModalProps {
+export interface IJobTemplatesHeaderReturns {
+	openDownloadModal: () => void;
+	methods: UseFormReturn<IDownloadJobTemplatesForm>;
+	inputSchema: InputSchema;
 	closeDownloadModal: () => void;
 	isDownloadModalOpened: boolean;
 	onSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
 	error: Error | null;
-}
-export interface IJobTemplatesHeaderReturns extends IJobTemplatesDownloadModalProps {
-	openDownloadModal: () => void;
-	methods: UseFormReturn<IDownloadJobTemplatesForm>;
-	inputSchema: InputSchema;
 }
 export interface IJobTemplatesDownload {
 	import_file: File;
