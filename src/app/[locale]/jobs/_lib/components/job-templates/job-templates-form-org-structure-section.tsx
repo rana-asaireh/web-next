@@ -5,6 +5,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 import JobTemplatesFormOrgStructureUnitsSection from './job-templates-form-org-structure-units-section';
 import {useFormContext} from 'react-hook-form';
+import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 
 const JobTemplatesFormOrgStructureSection = (): ReactNode => {
 	const t = useTranslations('job_templates');
@@ -12,9 +13,8 @@ const JobTemplatesFormOrgStructureSection = (): ReactNode => {
 	const orgStructuresSchema = getJobTemplateOrgStructureSchema({locale, t});
 	const {setValue} = useFormContext();
 	const handleOrgStructureChange = () => {
-		['org_structure_units', 'hiring_managers', 'approvers', 'business_partners', 'recruiters'].forEach((field) =>
-			setValue(field, {})
-		);
+		setValue('org_structure_units', []);
+		setValue(FIXED_ROLES_KEYS.RECRUITER.pluralKey, []);
 	};
 
 	return (

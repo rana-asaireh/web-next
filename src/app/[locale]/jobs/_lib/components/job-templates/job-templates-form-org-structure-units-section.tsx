@@ -6,6 +6,7 @@ import {IOrgStructure} from '@settings/_lib/models/org-structure/org-structure.i
 import {ReactNode} from 'react';
 import {useFormContext, useWatch} from 'react-hook-form';
 import JobTemplatesFormOrgStructureUnitsLoadingSection from './job-templates-form-org-structure-units-loading-section';
+import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 
 const JobTemplatesFormOrgStructureUnitsSection = (): ReactNode => {
 	const selectedOrgStructure = useWatch({name: 'org_structure'});
@@ -17,9 +18,11 @@ const JobTemplatesFormOrgStructureUnitsSection = (): ReactNode => {
 	const orgStructureLevels = data?.levels;
 	const handleLevelChange = ({level}: {level?: IDependentDropdownsItem}) => {
 		if (!level) return;
-		['org_structure_units', 'hiring_managers', 'approvers', 'business_partners'].forEach((field) =>
-			setValue(`${field}.${level._id}`, {})
-		);
+		[
+			FIXED_ROLES_KEYS.HIRING_MANAGER.pluralKey,
+			FIXED_ROLES_KEYS.BUSINESS_PARTNER.pluralKey,
+			FIXED_ROLES_KEYS.APPROVER.pluralKey
+		].forEach((field) => setValue(`${field}.${level._id}`, ''));
 	};
 
 	return !selectedOrgStructure ? null : isLoading ? (

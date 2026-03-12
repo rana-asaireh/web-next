@@ -5,10 +5,10 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
 import {getLanguagesAndSkillsLevelsOptions} from '@core-adapter/_lib/utils/form.utils';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {FE_TO_API_ROLE_KEY_MAP} from '@jobs/_lib/constants/job-templates.constants';
 import {ICategory} from '@jobs/_lib/models/stages.interface';
 import {getLookupDropdownConfig} from '@settings/_lib/utils/lookups';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
+import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {IUserData} from '@users/_lib/models/user-data.interface';
 import {FunctionComponent} from 'react';
 
@@ -228,7 +228,8 @@ export const getJobTemplateAdminRoleSchema = ({
 	label?: string;
 	isRecruiterRole?: boolean;
 }): InputSchema => {
-	const roleApiName = FE_TO_API_ROLE_KEY_MAP[role as keyof typeof FE_TO_API_ROLE_KEY_MAP];
+	// FIXED_ROLES_KEYS always contains the role, so find() will not return undefined
+	const roleApiName = Object.values(FIXED_ROLES_KEYS).find(({pluralKey}) => pluralKey === role)!.key;
 
 	return {
 		inputType: INPUT_TYPE.DROPDOWN,
