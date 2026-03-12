@@ -4,6 +4,7 @@ import {IPermission} from './permissions.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {MantineStyleProps} from '@mantine/core';
 import {IGrantedUserRecord} from './granted-users.interface';
+import {IEmployerCompanyInfo} from '@users/_lib/models/user-settings.interface';
 
 export interface IUserData {
 	_id: string;
@@ -29,7 +30,9 @@ export interface IUserData {
 		refresh_token?: string;
 		at: string;
 	};
+	employer_company?: IEmployerCompanyInfo;
 }
+
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;
 	completed: boolean;

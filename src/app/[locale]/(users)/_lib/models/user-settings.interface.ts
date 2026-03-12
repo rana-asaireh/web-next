@@ -100,30 +100,58 @@ export interface IUseChangeProfilePictureReturn {
 	handleFileDeleted: ({fileId}: {fileId: string}) => void;
 }
 
-export interface IUpdateEmployerProfilePayload {
+export interface ICommonEmployerCompanyInfo {
+	cover_picture?: string;
+	cr_number: string;
+	establishment_date: string;
+	mother_company_city?: string;
+	mother_company_country?: string;
+	profile_picture?: string;
+	website_url?: string;
+}
+
+export interface IEmployerCompanyInfo extends ICommonEmployerCompanyInfo {
+	name: string;
+	city: string;
+	classification: string;
+	country: string;
+	email: string;
+	sector: string;
+	size: string;
+	type: string;
+}
+
+export interface IEmployerInfo {
+	employer_company?: IEmployerCompanyInfo;
+	p_o_box?: string;
+	address_line_1: string;
+	address_line_2?: string;
+}
+
+export interface IAdminData {
+	first_name: string;
+	last_name: string;
+	phone_number: string;
+	email: string;
+}
+
+export interface IUpdateEmployerProfilePayloadStorage extends IEmployerInfo, IEmployerCompanyInfo, IAdminData {
+	step: number;
+}
+
+export interface IUpdateEmployerProfilePayloadBackend extends ICommonEmployerCompanyInfo, IAdminData {
 	step: number;
 	company_name: string;
 	company_country: string;
 	company_city: string;
 	company_sector: string;
-	establishment_date: string;
 	company_type: string;
 	company_classification: string;
 	company_size: string;
-	cr_number: string;
-	website_url?: string;
-	mother_company_country?: string;
-	mother_company_city?: string;
-	first_name: string;
-	last_name: string;
-	phone_number: string;
+	company_email: string;
 	address_line_1: string;
 	address_line_2?: string;
 	p_o_box?: string;
-	company_email: string;
-	email: string;
-	profile_picture?: string;
-	cover_picture?: string;
 }
 
 export interface IEmployerProfileSection {
@@ -132,8 +160,9 @@ export interface IEmployerProfileSection {
 }
 
 export interface IUpdateEmployerProfileFormData
-	extends Partial<Omit<IUpdateEmployerProfilePayload, 'establishment_date'>> {
+	extends Partial<Omit<IUpdateEmployerProfilePayloadStorage, 'establishment_date'>> {
 	establishment_date?: Date | null;
+	login_email: string;
 }
 
 export interface IUseUpdateEmployerProfileReturn {

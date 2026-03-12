@@ -25,7 +25,7 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.TEXT,
 				label: t('company_name'),
-				name: 'company_name',
+				name: 'name',
 				placeholder: t('enter'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}]
@@ -34,7 +34,7 @@ export const getUpdateEmployerProfileSchema = ({
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
 				label: t('country'),
-				name: 'company_country',
+				name: 'country',
 				placeholder: t('select'),
 				columnsSpan: {lg: 6},
 				options: ({data}) => {
@@ -52,7 +52,7 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
-				name: 'company_city',
+				name: 'city',
 				label: t('city'),
 				placeholder: t('select'),
 				columnsSpan: {lg: 6},
@@ -65,14 +65,14 @@ export const getUpdateEmployerProfileSchema = ({
 				},
 				dropdownConfig: {
 					api: LOOKUP_LINKS.CITIES({lookupType: 'job_seeker'}),
-					affectingFieldKey: 'company_country'
+					affectingFieldKey: 'country'
 				},
 				validations: [{rule: 'required'}]
 			},
 			{
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
-				name: 'company_sector',
+				name: 'sector',
 				label: t('sector'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}],
@@ -100,7 +100,7 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
-				name: 'company_type',
+				name: 'type',
 				label: t('company_type'),
 				placeholder: t('select'),
 				columnsSpan: {lg: 6},
@@ -119,7 +119,7 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
-				name: 'company_classification',
+				name: 'classification',
 				label: t('classification'),
 				placeholder: t('select'),
 				columnsSpan: {lg: 6},
@@ -138,7 +138,7 @@ export const getUpdateEmployerProfileSchema = ({
 			{
 				inputType: INPUT_TYPE.DROPDOWN,
 				SWRConfig,
-				name: 'company_size',
+				name: 'size',
 				label: t('number_of_employees'),
 				placeholder: t('select'),
 				validations: [{rule: 'required'}],
@@ -272,7 +272,7 @@ export const getUpdateEmployerProfileSchema = ({
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
-				name: 'company_email',
+				name: 'email',
 				label: t('company_email'),
 				placeholder: t('enter'),
 				columnsSpan: {lg: 6},
@@ -280,7 +280,7 @@ export const getUpdateEmployerProfileSchema = ({
 			},
 			{
 				inputType: INPUT_TYPE.TEXT,
-				name: 'email',
+				name: 'login_email',
 				label: t('login_email'),
 				placeholder: t('enter'),
 				disabled: true,
