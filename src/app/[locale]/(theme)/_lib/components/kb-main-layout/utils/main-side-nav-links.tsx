@@ -290,7 +290,7 @@ export const mainSideNavLinkAdminUser = ({
 			routesToActivate: [
 				AGENCY_ROUTES.AGENCY_LIST,
 				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
-				AGENCY_ROUTES.AGENCY_DETAILS
+				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS
 			],
 			...AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,

@@ -19,6 +19,7 @@ export interface IUserData {
 	profile_picture: string;
 	reset_password_token: string;
 	country: string;
+	city: string;
 	is_internal: boolean;
 	accessToken: string;
 	refreshToken: string;

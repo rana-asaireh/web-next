@@ -12,6 +12,7 @@ export const AgencyDetails = ({agencyId}: {agencyId: string}): React.ReactNode =
 	const router = useRouter();
 	const t = useTranslations('agency');
 	const {agency, handleChangeTab, agencyTabs, statistics} = useAgencyDetails({agencyId, router});
+
 	if (!agency) return null;
 
 	return (

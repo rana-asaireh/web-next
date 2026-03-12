@@ -72,7 +72,7 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 					<Divider />
 					<KbLink
 						href={getRouteWithLocale({
-							route: AGENCY_ROUTES.AGENCY_DETAILS.replace('[agencyId]', agency._id)
+							route: AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS.replace('[agencyId]', agency._id)
 						})}
 						underline={'never'}
 					>

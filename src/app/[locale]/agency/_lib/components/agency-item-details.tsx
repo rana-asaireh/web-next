@@ -18,14 +18,15 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 	const tCore = useTranslations('core');
 	const {dir} = useDirection();
 	const locale = useLocale();
+	const {country, city, name, deleted, email, phone_number} = agency || {};
 	const {onSubmit} = useAgencyListActions({});
 	const searchParams = useSearchParams();
 	const searchParamsUrl = new URLSearchParams(searchParams);
 	if (!searchParamsUrl.get('page')) searchParamsUrl.set('page', '1');
 	const queryString = searchParamsUrl.toString();
 	const [opened, {open, close}] = useDisclosure(false);
-	const cityName = getFieldTranslation({field: agency?.city, locale, translationKey: 'job_post'});
-	const countryName = getFieldTranslation({field: agency?.country, locale, translationKey: 'job_post'});
+	const cityName = getFieldTranslation({field: city, locale, translationKey: 'job_post'});
+	const countryName = getFieldTranslation({field: country, locale, translationKey: 'job_post'});
 
 	return (
 		<>
@@ -41,7 +42,7 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 				<Stack gap="md">
 					<Flex justify="space-between" gap="sm">
 						<Text style={{wordBreak: 'break-all'}}>
-							{agency?.name}
+							{name}
 							<Text display="inline-flex" ms={'sm'} style={{verticalAlign: 'middle'}}>
 								<IconShieldCheckFilled color="#5bc039" width={18} height={18} />
 							</Text>
@@ -49,10 +50,10 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 						<KbListSecondaryCardActions
 							item={{
 								...agency,
-								canDeleted: !agency?.deleted,
-								canRestore: agency?.deleted
+								canDeleted: !deleted,
+								canRestore: deleted
 							}}
-							itemTitle={agency?.name}
+							itemTitle={name}
 							t={t}
 							actionsModalSchema={{
 								type: 'danger',
@@ -80,19 +81,19 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 								{tCore('location_text', {cityName, countryName})}
 							</Text>
 						)}
-						{agency.email && (
+						{email && (
 							<Text size="sm" c={LAYOUT_COLORS.HEADING}>
-								{agency.email}
+								{email}
 							</Text>
 						)}
-						{agency.phone_number && (
+						{phone_number && (
 							<Text
 								className="phone-unicode"
 								ta={dir === 'ltr' ? 'start' : 'end'}
 								size="sm"
 								c={LAYOUT_COLORS.HEADING}
 							>
-								{agency.phone_number}
+								{phone_number}
 							</Text>
 						)}
 					</Stack>
@@ -103,7 +104,7 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
 								{statistics?.jobs_assigned ?? 0}
 							</Text>
-							<Text size="sm">{t('jobs_assigned')}</Text>
+							<Text size="sm">{t('no_of_jobs_assigned')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
