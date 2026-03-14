@@ -31,6 +31,7 @@ export interface IUserData {
 		at: string;
 	};
 	employer_company?: IEmployerCompanyInfo;
+	address_line_1?: string;
 }
 
 export interface IJobseekerUserData extends IUserData {
@@ -97,6 +98,12 @@ export interface IRole {
 }
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
+
+export interface IUserStorageValue {
+	user?: IUserFullData;
+	token: string;
+	refresh_token: string;
+}
 
 export interface IUserLightData
 	extends Pick<

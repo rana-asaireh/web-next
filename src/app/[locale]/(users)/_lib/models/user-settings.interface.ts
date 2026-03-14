@@ -160,7 +160,7 @@ export interface IEmployerProfileSection {
 }
 
 export interface IUpdateEmployerProfileFormData
-	extends Partial<Omit<IUpdateEmployerProfilePayloadStorage, 'establishment_date'>> {
+	extends Omit<IUpdateEmployerProfilePayloadStorage, 'establishment_date' | 'step'> {
 	establishment_date?: Date | null;
 	login_email: string;
 }

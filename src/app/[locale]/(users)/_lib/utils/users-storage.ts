@@ -1,28 +1,23 @@
 'use client';
 
-import {getLocalStorage} from '@bloovo/web-core/utils';
-import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
+import {getUserDataStorage, setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {setCurrentUser, getCurrentUser} from './users-management';
 
 /**
- * Updates user data in both cookie and local storage.
+ * Updates user data in both cookie and storage (local or session based on rememberMe).
  *
  * @param newUserData - Partial user data to update
  */
-export const updateUserDataInStorage = async ({newUserData}: {newUserData: Partial<IUserFullData>}): Promise<void> => {
-	//update cookie
+export const updateUserDataInStorage = async ({newUserData}: {newUserData: IUserFullData}): Promise<void> => {
 	const currentUserCookie = await getCurrentUser();
+	const remember = !!currentUserCookie?.rememberMe;
+
 	await setCurrentUser({
 		userData: {...currentUserCookie, ...newUserData},
-		remember: !!currentUserCookie?.rememberMe
+		remember
 	});
-	// Update local storage
-	const currentUserStorage = getLocalStorage({name: 'user'}) as {
-		user: IUserFullData;
-		token: string;
-		refresh_token: string;
-	};
+	const currentUserStorage = getUserDataStorage({remember});
 
 	setUserDataStorage({
 		user: {
@@ -30,6 +25,6 @@ export const updateUserDataInStorage = async ({newUserData}: {newUserData: Parti
 			token: currentUserStorage?.token,
 			refresh_token: currentUserStorage?.refresh_token
 		},
-		remember: !!currentUserCookie?.rememberMe
+		remember
 	});
 };
