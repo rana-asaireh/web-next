@@ -25,7 +25,8 @@ const CourseForm = ({courseData, courseIdSuggestion, defaultLanguage, languageTa
 	const {form, isSubmitting, onSubmit} = useCoursesForm({
 		courseData,
 		defaultLanguage,
-		courseIdSuggestion
+		courseIdSuggestion,
+		languageTabs
 	});
 
 	return (
@@ -47,7 +48,9 @@ const CourseForm = ({courseData, courseIdSuggestion, defaultLanguage, languageTa
 					</KbCardFormWrapperWithTitle>
 					{isDefaultLanguageTab && <CourseFormLanguagesSection />}
 					{isDefaultLanguageTab && <CourseFormAccessSettingsSection />}
-					{isDefaultLanguageTab && <ApplicationStagesFormSelector />}
+					{isDefaultLanguageTab && (
+						<ApplicationStagesFormSelector isDisabled={!!courseData?.applicants_count} />
+					)}
 					<CourseFormDetailsSection activeTab={activeTab} isDefaultLanguage={isDefaultLanguageTab} />
 					<Flex justify="end">
 						<KbFormButtonWrapper>

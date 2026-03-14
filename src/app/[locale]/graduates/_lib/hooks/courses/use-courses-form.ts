@@ -6,53 +6,46 @@ import {
 	getCourseAccessSettingsSchema,
 	getCourseLanguagesInputsSchema,
 	getCourseDetailsSchema,
-	getCourseBasicDetailsSchema
+	getCourseBasicDetailsSchema,
+	getCourseDefaultValues
 } from '@graduates/_lib/utils/courses.schema';
 import {getDefaultApplicationStagesSchema} from '@jobs/_lib/utils/application-stages/application-stages-form-selector.schema';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {IKbTab} from '@bloovo/web-core/ui';
 
 export const useCoursesForm = ({
 	courseData,
 	courseIdSuggestion,
-	defaultLanguage
+	defaultLanguage,
+	languageTabs
 }: {
 	courseData?: ICoursesFormValues;
 	courseIdSuggestion?: number;
 	defaultLanguage: string;
+	languageTabs: IKbTab[];
 }): IUseCoursesFormReturn => {
 	const t = useTranslations('courses');
 	const locale = useLocale();
 	const {settings: {stage_templates_enabled: isStageTemplateEnabled} = {}} = useWebsiteSettings();
 	const {onSubmit: onFormSubmit} = useCoursesActions();
 	const inputSchemas = [
-		...getCourseBasicDetailsSchema({
-			t,
-			locale,
-			isDefaultLanguage: true,
-			activeTab: defaultLanguage,
-			isOnsite: true
-		}),
+		...languageTabs.flatMap(({value}) =>
+			getCourseBasicDetailsSchema({
+				t,
+				locale,
+				isDefaultLanguage: value === defaultLanguage,
+				activeTab: value,
+				isOnsite: true
+			})
+		),
 		...getCourseAccessSettingsSchema({t}),
 		...getDefaultApplicationStagesSchema({t, locale, isStageTemplateEnabled}),
 		getCourseLanguagesInputsSchema({locale, t}),
-		...getCourseDetailsSchema({t, activeTab: defaultLanguage, isDefaultLanguage: true}).map((x) => x.schema)
+		...getCourseDetailsSchema({t, activeTab: defaultLanguage, isDefaultLanguage: true}).map(({schema}) => schema)
 	];
-
 	const form = useZodForm<ICoursesFormValues>({
 		inputSchema: inputSchemas,
-		defaultValues: (courseData || {
-			job_code: courseIdSuggestion?.toString() || '',
-			basic_details: {
-				location_type: 'online'
-			},
-			extra_details: {
-				internal_hiring: 'no'
-			},
-			preferable: {
-				languages: []
-			},
-			visible_to_jobseeker: 'yes'
-		}) as unknown as ICoursesFormValues,
+		defaultValues: getCourseDefaultValues({languageTabs, courseData, courseIdSuggestion}),
 		validateDependencyFields: true
 	});
 

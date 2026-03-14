@@ -2,9 +2,10 @@ import {fontSizeControlItems, INPUT_TYPE, VALIDATION_RULES} from '@bloovo/web-co
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
+import {IKbOption, IKbTab, InputSchema} from '@bloovo/web-core/ui';
 import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {ICoursesFormValues} from '@graduates/_lib/models/courses.interface';
 import {Flex, Text, Title} from '@mantine/core';
 import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import dayjs from 'dayjs';
@@ -364,4 +365,41 @@ export const getCourseDetailsSchema = ({
 			}
 		}
 	];
+};
+
+export const getCourseDefaultValues = ({
+	languageTabs,
+	courseData,
+	courseIdSuggestion
+}: {
+	languageTabs: IKbTab[];
+	courseData?: ICoursesFormValues;
+	courseIdSuggestion?: number;
+}): ICoursesFormValues => {
+	const defaultTranslations: Record<string, object> = {};
+	// TODO: Workaround for validation error when submitting without visiting all language tabs.
+	// The Zod schema (via addToShape in web-core form-schema.validation.ts) creates required
+	// intermediate objects for nested paths (e.g. translations.TH). Unvisited tabs never register
+	// fields, so translations.TH is undefined and validation fails with "expected object, received undefined".
+	// Pre-populating empty translation objects here ensures the expected structure exists on submit.
+	// FIX: Make intermediate z.object() nodes optional in addToShape (web-core) so this workaround is no longer needed.
+	// But the Fix needs to be tested and make sure it doesn't break other validation scenarios.
+	for (const {value} of languageTabs) {
+		defaultTranslations[value] = {};
+	}
+
+	return (courseData || {
+		translations: defaultTranslations,
+		job_code: courseIdSuggestion?.toString() || '',
+		basic_details: {
+			location_type: 'online'
+		},
+		extra_details: {
+			internal_hiring: 'no'
+		},
+		preferable: {
+			languages: []
+		},
+		visible_to_jobseeker: 'yes'
+	}) as unknown as ICoursesFormValues;
 };

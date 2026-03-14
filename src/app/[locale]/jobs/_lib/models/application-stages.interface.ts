@@ -145,6 +145,7 @@ export interface ICriteriaField {
 
 export interface IApplicationStagesProps {
 	schema?: InputSchema[];
+	isDisabled?: boolean;
 }
 
 export interface IUseApplicationStagesFormSelectorReturn {
