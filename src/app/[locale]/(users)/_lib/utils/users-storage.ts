@@ -9,7 +9,7 @@ import {setCurrentUser, getCurrentUser} from './users-management';
  *
  * @param newUserData - Partial user data to update
  */
-export const updateUserDataInStorage = async ({newUserData}: {newUserData: IUserFullData}): Promise<void> => {
+export const updateUserDataInStorage = async ({newUserData}: {newUserData: Partial<IUserFullData>}): Promise<void> => {
 	const currentUserCookie = await getCurrentUser();
 	const remember = !!currentUserCookie?.rememberMe;
 
@@ -21,7 +21,7 @@ export const updateUserDataInStorage = async ({newUserData}: {newUserData: IUser
 
 	setUserDataStorage({
 		user: {
-			user: {...currentUserStorage?.user, ...newUserData},
+			user: {...currentUserStorage?.user, ...newUserData} as IUserFullData,
 			token: currentUserStorage?.token,
 			refresh_token: currentUserStorage?.refresh_token
 		},
