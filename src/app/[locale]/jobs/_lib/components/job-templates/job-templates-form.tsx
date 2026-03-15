@@ -32,7 +32,8 @@ const JobTemplatesForm = ({
 	const {form, isSubmitting, onSubmit} = useJobTemplatesForm({
 		templateData: jobTemplateData,
 		defaultLanguage,
-		jobCodeSuggestion
+		jobCodeSuggestion,
+		languageTabs
 	});
 
 	return (

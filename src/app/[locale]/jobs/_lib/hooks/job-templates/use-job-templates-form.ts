@@ -18,36 +18,47 @@ import {
 	convertSelectedUnitsObjectToArrayAndExtractNonEmptyValues,
 	mapAdminsByLevel
 } from '@jobs/_lib/utils/job-templates/job-templates';
+import {IKbTab} from '@bloovo/web-core/ui';
 
 export const useJobTemplatesForm = ({
 	templateData,
 	jobCodeSuggestion,
-	defaultLanguage
+	defaultLanguage,
+	languageTabs
 }: {
 	templateData?: IJobTemplateFormValues;
 	jobCodeSuggestion?: number;
 	defaultLanguage: string;
+	languageTabs: IKbTab[];
 }): IUseJobTemplatesFormReturn => {
 	const t = useTranslations('job_templates');
 	const {onSubmit: onFormSubmit, isSubmittingJobTemplates} = useJobTemplatesActions({});
 	const router = useRouter();
 	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const inputSchemas = [
-		...getJobTemplateBasicDetailsSchema({
-			t,
-			isDefaultLanguage: true,
-			locale: defaultLanguage,
-			activeTab: defaultLanguage
-		}),
+		...languageTabs?.flatMap(({value}) =>
+			getJobTemplateBasicDetailsSchema({
+				t,
+				locale: defaultLanguage,
+				isDefaultLanguage: value === defaultLanguage,
+				activeTab: value
+			})
+		),
 		...getJobTemplateExperienceSchema({t}),
 		getJobTemplateLanguagesInputsSchema({t, locale: defaultLanguage})
 	];
+	// Add default empty object for all language tabs,
+	// to avoid issues with validation
+	const defaultTranslations: Record<string, object> = Object.fromEntries(languageTabs.map(({value}) => [value, {}]));
 	const form = useZodForm<IJobTemplateFormValues>({
-		defaultValues: (templateData || {
-			title: '',
-			job_code: jobCodeSuggestion?.toString() || '',
-			languages: []
-		}) as IJobTemplateFormValues,
+		defaultValues: templateData
+			? {...templateData, translations: {...defaultTranslations, ...templateData?.translations}}
+			: ({
+					title: '',
+					job_code: jobCodeSuggestion?.toString() || '',
+					languages: [],
+					translations: defaultTranslations
+				} as IJobTemplateFormValues),
 		inputSchema: inputSchemas,
 		validateDependencyFields: true
 	});
