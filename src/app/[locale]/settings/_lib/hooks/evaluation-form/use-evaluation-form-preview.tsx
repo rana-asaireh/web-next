@@ -2,6 +2,7 @@
 
 import React, {useRef} from 'react';
 import {useForm, FormProvider} from 'react-hook-form';
+import {Center} from '@mantine/core';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {FeedBackForm} from '@settings/_lib/components/feedback-form/feedback-form';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
@@ -31,7 +32,18 @@ export const useEvaluationFormPreview = ({
 	} = evaluationFormData;
 
 	const evaluationFormLayoutVariables = {
-		logo: <KbLogo />,
+		logo: (
+			<Center
+				w="100%"
+				py="md"
+				style={{
+					borderTop: '1px solid var(--mantine-color-gray-2)',
+					borderBottom: '1px solid var(--mantine-color-gray-2)'
+				}}
+			>
+				<KbLogo />
+			</Center>
+		),
 		content: (
 			<FormProvider {...methods}>
 				<FeedBackForm
