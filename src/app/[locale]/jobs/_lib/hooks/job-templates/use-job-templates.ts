@@ -8,6 +8,7 @@ import useJobTemplatesActions from '@jobs/_lib/hooks/job-templates/use-job-templ
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const useJobTemplates = (): IJobTemplatesReturns => {
 	const searchParams = useSearchParams();
@@ -29,7 +30,11 @@ export const useJobTemplates = (): IJobTemplatesReturns => {
 		edit: USER_JOB_TEMPLATE_PERMISSIONS.canUpdateJobTemplates().requiredPermissions ?? []
 	};
 	const onClickEditButton = ({jobTemplateId}: {jobTemplateId: string}) => {
-		router.push(JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE.replace('[jobTemplateId]', jobTemplateId));
+		router.push(
+			getRouteWithLocale({
+				route: JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE.replace('[id]', jobTemplateId)
+			})
+		);
 	};
 
 	return {

@@ -11,6 +11,7 @@ import {useRouter} from 'next/navigation';
 import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {JobTemplatesImportModal} from '@jobs/_lib/components/job-templates/job-templates-import-modal';
 import {JobTemplatesDownloadModal} from '@jobs/_lib/components/job-templates/job-templates-download-modal';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const JobTemplatesHeader = (): React.ReactElement => {
 	const t = useTranslations('job_templates');
@@ -43,7 +44,9 @@ export const JobTemplatesHeader = (): React.ReactElement => {
 							leftSection: <IconPlus size={20} stroke={2} />,
 							size: 'lg'
 						}}
-						onClick={() => router.push(JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE)}
+						onClick={() =>
+							router.push(getRouteWithLocale({route: JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE}))
+						}
 					/>
 				</Box>
 			</KbProtected>

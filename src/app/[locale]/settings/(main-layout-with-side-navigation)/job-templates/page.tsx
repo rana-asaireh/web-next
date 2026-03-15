@@ -11,6 +11,7 @@ import {JobTemplatesHeader} from '@jobs/_lib/components/job-templates/job-templa
 import {useJobTemplates} from '@jobs/_lib/hooks/job-templates/use-job-templates';
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
 
 const JobTemplates = (): React.ReactElement => {
 	const locale = useLocale();
@@ -47,11 +48,13 @@ const JobTemplates = (): React.ReactElement => {
 						subTitle={t('created_on', {
 							date: formatDate({dateString: jobTemplate.created_by?.at, locale})
 						})}
-						item={{
-							...jobTemplate,
-							canDeleted: !jobTemplate?.deleted,
-							canRestore: jobTemplate?.deleted
-						}}
+						item={
+							{
+								...jobTemplate,
+								canDeleted: !jobTemplate?.deleted,
+								canRestore: jobTemplate?.deleted
+							} as IKbListCardItem
+						}
 						key={jobTemplate._id}
 						onClickDeleteButton={({item, actionType}) =>
 							onSubmit({
