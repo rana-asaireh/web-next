@@ -73,10 +73,6 @@
 		"course_updated_successfully": "Course {name} updated successfully",
 		"course_deleted_successfully": "Course {name} deleted successfully",
 		"course_restored_successfully": "Course {name} restored successfully",
-		"create_value_success": "Course {value} created successfully",
-		"update_value_success": "Course {value} updated successfully",
-		"delete_value_success": "Course {value} deleted successfully",
-		"restore_value_success": "Course {value} restored successfully",
 		"field_must_be_less_than": "{field} must be less than {value}",
 		"field_must_be_more_than": "{field} must be more than {value}",
 		"publish_course": "Publish Course"

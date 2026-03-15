@@ -388,18 +388,20 @@ export const getCourseDefaultValues = ({
 		defaultTranslations[value] = {};
 	}
 
-	return (courseData || {
-		translations: defaultTranslations,
-		job_code: courseIdSuggestion?.toString() || '',
-		basic_details: {
-			location_type: 'online'
-		},
-		extra_details: {
-			internal_hiring: 'no'
-		},
-		preferable: {
-			languages: []
-		},
-		visible_to_jobseeker: 'yes'
-	}) as unknown as ICoursesFormValues;
+	return courseData
+		? {...courseData, translations: {...defaultTranslations, ...courseData.translations}}
+		: ({
+				translations: defaultTranslations,
+				job_code: courseIdSuggestion?.toString() || '',
+				basic_details: {
+					location_type: 'online'
+				},
+				extra_details: {
+					internal_hiring: 'no'
+				},
+				preferable: {
+					languages: []
+				},
+				visible_to_jobseeker: 'yes'
+			} as unknown as ICoursesFormValues);
 };
