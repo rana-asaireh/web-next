@@ -26,7 +26,7 @@ export const useJobTemplatesData = ({
 		shouldHitApi: !templateId
 	});
 	const {data: selectedOrgStructures, isLoading: isSelectedOrgStructuresLoading} = useKbFetch<{levels: IOrgLevel[]}>({
-		url: ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE_BY_ID(jobTemplateData?.org_structure),
+		url: ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE_BY_ID(jobTemplateData?.org_structure || ''),
 		shouldHitApi: !!jobTemplateData?.org_structure
 	});
 
