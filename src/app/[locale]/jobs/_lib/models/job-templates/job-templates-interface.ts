@@ -41,7 +41,7 @@ export interface IJobTemplates extends Omit<IKbListCardItem, 'translations'>, IJ
 	business_partners?: ILevelAdmins[];
 	recruiters?: IUserData[];
 	deleted: boolean;
-	created_by?: {
+	created_by: {
 		_id: string;
 		name: string;
 		at: string;
