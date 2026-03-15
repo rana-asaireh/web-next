@@ -22,6 +22,7 @@ const CourseForm = ({courseData, courseIdSuggestion, defaultLanguage, languageTa
 	const isDefaultLanguageTab = activeTab === defaultLanguage;
 	const t = useTranslations('courses');
 	const isUpdateMode = !!courseData?._id;
+	const applicantsCount = courseData?.applicants_count;
 	const {form, isSubmitting, onSubmit} = useCoursesForm({
 		courseData,
 		defaultLanguage,
@@ -49,7 +50,10 @@ const CourseForm = ({courseData, courseIdSuggestion, defaultLanguage, languageTa
 					{isDefaultLanguageTab && <CourseFormLanguagesSection />}
 					{isDefaultLanguageTab && <CourseFormAccessSettingsSection />}
 					{isDefaultLanguageTab && (
-						<ApplicationStagesFormSelector isDisabled={!!courseData?.applicants_count} />
+						<ApplicationStagesFormSelector
+							shouldResetOnDeletedTemplate={!applicantsCount}
+							isDisabled={!!applicantsCount}
+						/>
 					)}
 					<CourseFormDetailsSection activeTab={activeTab} isDefaultLanguage={isDefaultLanguageTab} />
 					<Flex justify="end">

@@ -8,6 +8,7 @@ import {APPLICATION_STAGES_API_LINKS} from '@jobs/_lib/constants/apis';
 import {
 	IApplicationStage,
 	IApplicationStagesProps,
+	IStageTemplate,
 	IUseApplicationStagesFormSelectorReturn
 } from '@jobs/_lib/models/application-stages.interface';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
@@ -18,30 +19,27 @@ import {
 } from '@jobs/_lib/utils/application-stages/application-stages-form-selector.';
 
 export const useApplicationStagesFormSelector = ({
-	schema
+	schema,
+	shouldResetOnDeletedTemplate
 }: IApplicationStagesProps = {}): IUseApplicationStagesFormSelectorReturn => {
 	const t = useTranslations('jobs');
 	const locale = useLocale();
 	const {setValue} = useFormContext();
 	const {settings: {stage_templates_enabled: isStageTemplateEnabled = false} = {}} = useWebsiteSettings();
-	const activeSchema: InputSchema[] = schema
-		? schema
-		: getDefaultApplicationStagesSchema({
-				t,
-				locale,
-				isStageTemplateEnabled,
-				stagesOptions: () =>
-					buildStagesDropdownOptions({
-						stages: isStageTemplateEnabled ? selectedTemplateStages : defaultStagesData,
-						locale
-					})
-			});
-
-	const stageTemplatesSchema = isStageTemplateEnabled ? activeSchema[0] : null;
-	const stageCloneSchema = isStageTemplateEnabled ? activeSchema[1] : activeSchema[0];
-	const stageTemplateFieldName = stageTemplatesSchema?.name || '';
-	const stagesCloneFieldName = stageCloneSchema?.name;
+	const stageTemplateFieldName =
+		schema && isStageTemplateEnabled
+			? (schema[0]?.name as string) || ''
+			: isStageTemplateEnabled
+				? 'stage_template'
+				: '';
+	const stagesCloneFieldName = schema
+		? (isStageTemplateEnabled ? (schema[1]?.name as string) : (schema[0]?.name as string)) || 'stages_clone'
+		: 'stages_clone';
 	const stageTemplateValue = useWatch({name: stageTemplateFieldName, disabled: !isStageTemplateEnabled});
+	const {data: stageTemplateData} = useKbFetch<IStageTemplate>({
+		url: APPLICATION_STAGES_API_LINKS.GET_STAGE_TEMPLATE_BY_ID(stageTemplateValue),
+		shouldHitApi: isStageTemplateEnabled && !!stageTemplateValue
+	});
 
 	// --- Template-based stages fetch (only when templates are enabled) ---
 	const {data: templateStagesData, isLoading: isTemplateStagesLoading} = useKbFetch<{
@@ -61,6 +59,30 @@ export const useApplicationStagesFormSelector = ({
 		url: APPLICATION_STAGES_API_LINKS.GET_APPLICATION_STAGES_FOR_JOB_POST,
 		shouldHitApi: !isStageTemplateEnabled
 	});
+
+	const activeSchema: InputSchema[] = schema
+		? schema
+		: getDefaultApplicationStagesSchema({
+				t,
+				locale,
+				isStageTemplateEnabled,
+				stagesOptions: () =>
+					buildStagesDropdownOptions({
+						stages: isStageTemplateEnabled ? selectedTemplateStages : defaultStagesData,
+						locale
+					}),
+				deletedSelectedTemplate:
+					stageTemplateData?.deleted && !shouldResetOnDeletedTemplate ? stageTemplateData : undefined
+			});
+	const stageTemplatesSchema = isStageTemplateEnabled ? activeSchema[0] : null;
+	const stageCloneSchema = isStageTemplateEnabled ? activeSchema[1] : activeSchema[0];
+
+	useEffect(() => {
+		if (shouldResetOnDeletedTemplate && stageTemplateData?.deleted) {
+			setValue(stageTemplateFieldName, '');
+			setValue(stagesCloneFieldName, []);
+		}
+	}, [stageTemplateData]);
 
 	// Auto-select all stages when a new template's data loads
 	// isTemplateChangedByUserRef is used to check if the stage template was changed by user,
