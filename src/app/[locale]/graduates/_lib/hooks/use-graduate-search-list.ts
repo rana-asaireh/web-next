@@ -8,11 +8,17 @@ const useGraduateSearchList = (): IUseGraduateSearchList => {
 	const searchParams = useSearchParams();
 
 	const restQueryString = appendAdditionalParamsIntoUrlQuery({
-		additionalParams: appendQueryParam({
-			value: 'CourseApplication',
-			key: 'type',
-			includeAmpersandPrefix: Boolean(searchParams.toString())
-		}),
+		additionalParams:
+			appendQueryParam({
+				value: 'CourseApplication',
+				key: 'type',
+				includeAmpersandPrefix: Boolean(searchParams.toString())
+			}) +
+			appendQueryParam({
+				value: 'true',
+				key: 'is_gradute',
+				includeAmpersandPrefix: true
+			}),
 		searchParams
 	});
 
