@@ -52,6 +52,7 @@ export interface ICourse {
 	_id: string;
 	job_code: string;
 	job_post_number: number;
+	applicants_count: number;
 	basic_details: ICourseBasicDetails;
 	extra_details: ICourseExtraDetails;
 	preferable: ICoursePreferable;
@@ -143,13 +144,7 @@ export interface ICourseListItem extends Omit<ICourse, 'translations' | 'employe
 }
 
 export interface ICourseListResponse extends IElasticResponse {
-	hits?: {
-		hits: {
-			_id: string;
-			_source: ICourseListItem;
-		}[];
-		total: {value: number; relation: string};
-	};
+	docs: ICourseListItem[];
 }
 
 export interface IUseCourseListReturn {

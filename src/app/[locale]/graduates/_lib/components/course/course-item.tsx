@@ -17,7 +17,7 @@ import {KbTruncatedText} from '@bloovo/web-core/ui';
 const CourseItem = ({course, onEdit, onClickDeleteOrRestore}: ICourseItemProps): ReactNode => {
 	const t = useTranslations('courses');
 	const locale = useLocale().toUpperCase();
-	const {_id, basic_details, job_code, canEdit, deleted} = course ?? {};
+	const {_id, basic_details, job_code, canEdit, applicants_count, deleted} = course ?? {};
 	const {title} = basic_details ?? {};
 	const infoFields = getCourseInfoFields({course, locale, t});
 
@@ -45,7 +45,7 @@ const CourseItem = ({course, onEdit, onClickDeleteOrRestore}: ICourseItemProps):
 								item={{
 									...course,
 									name: title ?? '',
-									canDeleted: !deleted,
+									canDeleted: !deleted && !applicants_count,
 									canRestore: !!deleted,
 									canEdit: canEdit ?? true
 								}}
