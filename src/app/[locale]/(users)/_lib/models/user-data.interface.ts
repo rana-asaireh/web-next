@@ -99,12 +99,6 @@ export interface IRole {
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
-export interface IUserStorageValue {
-	user?: IUserFullData;
-	token: string;
-	refresh_token: string;
-}
-
 export interface IUserLightData
 	extends Pick<
 		IUserData,

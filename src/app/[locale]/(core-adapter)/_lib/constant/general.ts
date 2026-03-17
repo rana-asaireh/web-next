@@ -25,3 +25,5 @@ export const IMAGE_MIME_TYPES = [
 	'image/tif',
 	'image/tiff'
 ];
+
+export const STANDARD_DATE_FORMAT = 'YYYY-MM-DD';

@@ -5,11 +5,8 @@ import {useState} from 'react';
 import dayjs from 'dayjs';
 import {FieldValues, useFormContext} from 'react-hook-form';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
-import {
-	kbFetch,
-	showDangerToast,
-	showSuccessToast
-} from '@bloovo/web-core/utils';
+import {STANDARD_DATE_FORMAT} from '@core-adapter/_lib/constant/general';
+import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
 
 export const useDashboardReport = ({
 	t
@@ -21,7 +18,7 @@ export const useDashboardReport = ({
 } => {
 	const [loading, setLoading] = useState(false);
 	const searchParams = useSearchParams();
-	const currentDate = dayjs().format('YYYY-MM-DD');
+	const currentDate = dayjs().format(STANDARD_DATE_FORMAT);
 	const {watch} = useFormContext<IDashboardFormData>();
 	const [jobStatus, vacancyAnalysisType, vacancyAnalysisYear] = watch([
 		'jobStatus',
@@ -30,11 +27,7 @@ export const useDashboardReport = ({
 	]);
 
 	const removeNullableFields = ({fields}: {fields: FieldValues}) => {
-		return Object.fromEntries(
-			Object.entries(fields).filter(
-				([_, value]) => value != null && value !== ''
-			)
-		);
+		return Object.fromEntries(Object.entries(fields).filter(([_, value]) => value != null && value !== ''));
 	};
 	const exportData = async () => {
 		try {
@@ -54,9 +47,7 @@ export const useDashboardReport = ({
 				...additionalParams
 			}).toString();
 
-			await kbFetch(
-				`${API_LINKS.DASHBOARD_REPORT}?${generateExportDashboardQuery}`
-			);
+			await kbFetch(`${API_LINKS.DASHBOARD_REPORT}?${generateExportDashboardQuery}`);
 			showSuccessToast({
 				title: t('generate_report'),
 				message: t('generate_report_description'),

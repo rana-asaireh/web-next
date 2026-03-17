@@ -1,4 +1,4 @@
-import {IUserStorageValue} from '@users/_lib/models/user-data.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {
 	getLocalStorage,
 	getSessionStorage,
@@ -9,16 +9,16 @@ import {
 } from '@bloovo/web-core/utils';
 
 /**
- * Gets user data from localStorage (if remember=true) or sessionStorage (if remember=false).
- */
-export const getUserDataStorage = ({remember}: {remember: boolean}): IUserStorageValue =>
-	(remember ? getLocalStorage : getSessionStorage)({name: 'user'}) as IUserStorageValue;
-
-/**
  * Stores user in either localStorage (if remember=true)
  * or sessionStorage (if remember=false).
  */
-export const setUserDataStorage = ({user, remember}: {user: IUserStorageValue; remember: boolean}): void => {
+export const setUserDataStorage = ({
+	user,
+	remember
+}: {
+	user: {user?: IUserFullData; token: string; refresh_token: string};
+	remember: boolean;
+}): void => {
 	if (remember) {
 		// Set user data in local storage to sync with angular project
 		setLocalStorage({

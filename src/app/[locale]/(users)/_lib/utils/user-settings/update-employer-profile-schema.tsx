@@ -9,8 +9,7 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
 import {getLookupOptions} from '@settings/_lib/utils/lookups';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
-
-export const OUTPUT_DATE_FORMAT_PATTERN = 'YYYY-MM-DD';
+import {STANDARD_DATE_FORMAT} from '@core-adapter/_lib/constant/general';
 
 export const getUpdateEmployerProfileSchema = ({
 	t,
@@ -95,7 +94,7 @@ export const getUpdateEmployerProfileSchema = ({
 				placeholder: t('select'),
 				columnsSpan: {lg: 6},
 				validations: [{rule: 'required'}],
-				outputDateFormatPattern: OUTPUT_DATE_FORMAT_PATTERN
+				outputDateFormatPattern: STANDARD_DATE_FORMAT
 			},
 			{
 				inputType: INPUT_TYPE.DROPDOWN,

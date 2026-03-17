@@ -37,7 +37,7 @@ export const useChangeProfilePicture = ({
 				profile_picture: fileKey
 			}
 		});
-		await updateUserDataInStorage({newUserData: {profile_picture: fileKey}});
+		await updateUserDataInStorage({user: userFullData, newUserData: {profile_picture: fileKey}});
 		await revalidateByBaseApiKeys({
 			keysToRevalidate: [CURRENT_USER_APIS.ME]
 		});

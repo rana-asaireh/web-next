@@ -10,18 +10,15 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import {USER_SETTINGS_APIS, CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {IAdminUserData, IUserData} from '@users/_lib/models/user-data.interface';
 import {
-	IUpdateEmployerProfilePayloadStorage,
 	IUseUpdateEmployerProfileReturn,
 	IUpdateEmployerProfileFormData,
 	IEmployerInfo,
 	IEmployerCompanyInfo,
 	IUpdateEmployerProfilePayloadBackend
 } from '@users/_lib/models/user-settings.interface';
-import {
-	getUpdateEmployerProfileSchema,
-	OUTPUT_DATE_FORMAT_PATTERN
-} from '@users/_lib/utils/user-settings/update-employer-profile-schema';
+import {getUpdateEmployerProfileSchema} from '@users/_lib/utils/user-settings/update-employer-profile-schema';
 import dayjs from 'dayjs';
+import {STANDARD_DATE_FORMAT} from '@core-adapter/_lib/constant/general';
 import {updateUserDataInStorage} from '@users/_lib/utils/users-storage';
 
 export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
@@ -34,21 +31,17 @@ export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 	const allFields = sections.flatMap((section) => section.fields);
 
 	const getDefaultValues = () => {
-		const employerInfo = (adminData?.employer_info as IEmployerInfo) ?? {};
-		const employerCompany = (employerInfo.employer_company as IEmployerCompanyInfo) ?? {};
-		const {first_name, last_name, phone_number, email} = adminData;
+		const employerInfo = adminData?.employer_info as IEmployerInfo;
+		const employerCompany = employerInfo?.employer_company as IEmployerCompanyInfo;
 
 		const formData: IUpdateEmployerProfileFormData = {
+			...adminData,
 			...employerInfo,
 			...employerCompany,
-			first_name,
-			last_name,
-			phone_number,
-			login_email: email,
-			establishment_date:
-				employerCompany.establishment_date && employerCompany.establishment_date !== ''
-					? dayjs(employerCompany.establishment_date).toDate()
-					: null
+			login_email: adminData.email,
+			establishment_date: !!employerCompany.establishment_date
+				? dayjs(employerCompany.establishment_date).toDate()
+				: null
 		};
 
 		prepareFormData(formData, locale as LANGUAGES_ABBREVIATION, '');
@@ -65,25 +58,25 @@ export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 	const handleUpdateProfile = async (data: IUpdateEmployerProfileFormData): Promise<void> => {
 		resetErrors();
 		const formData = {...data};
-		const formattedData: IUpdateEmployerProfilePayloadStorage = {
+		const formattedData = {
 			step: 2,
 			...formData,
 			establishment_date: formatDateByPattern({
 				date: formData.establishment_date,
-				pattern: OUTPUT_DATE_FORMAT_PATTERN
+				pattern: STANDARD_DATE_FORMAT
 			})
 		};
 		const formattedDataBackEnd: IUpdateEmployerProfilePayloadBackend = {
 			...formattedData,
-			company_name: formData.name,
-			company_country: formData.country,
-			company_city: formData.city,
-			company_sector: formData.sector,
-			company_type: formData.type,
-			company_classification: formData.classification,
-			company_size: formData.size,
-			company_email: formData.email,
-			email: formData.login_email
+			company_name: formattedData.name,
+			company_country: formattedData.country,
+			company_city: formattedData.city,
+			company_sector: formattedData.sector,
+			company_type: formattedData.type,
+			company_classification: formattedData.classification,
+			company_size: formattedData.size,
+			company_email: formattedData.email,
+			email: formattedData.login_email
 		};
 		try {
 			const employerId = userFullData!._id;
@@ -92,63 +85,25 @@ export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 				payload: formattedDataBackEnd
 			});
 
-			const {employer_info: existingEmployerInfo, ...restAdminData} = adminData as IAdminUserData;
-			const {
-				name,
-				country,
-				city,
-				sector,
-				type,
-				classification,
-				size,
-				cr_number,
-				website_url,
-				mother_company_country,
-				mother_company_city,
-				profile_picture,
-				cover_picture,
-				email,
-				establishment_date,
-				address_line_1,
-				address_line_2,
-				p_o_box,
-				first_name,
-				last_name,
-				phone_number
-			} = formattedData;
-			const updatedEmployerInfo = {
-				...(existingEmployerInfo as IUserData),
+			const {first_name, last_name, phone_number, establishment_date} = formattedData;
+			const employerInfo = (formattedData as {employer_infoLookupInfo?: Array<{id?: unknown}>})
+				?.employer_infoLookupInfo?.[0]?.id as IUserData;
+			const employer_info = {
+				...employerInfo,
 				employer_company: {
-					...((existingEmployerInfo as IUserData)?.employer_company ?? {}),
-					name,
-					country,
-					city,
-					sector,
-					type,
-					classification,
-					size,
-					cr_number,
-					website_url,
-					mother_company_country,
-					mother_company_city,
-					profile_picture,
-					cover_picture,
-					email,
+					...employerInfo?.employer_company,
 					establishment_date
-				},
-				address_line_1,
-				address_line_2,
-				p_o_box
-			};
+				}
+			} as IUserData;
 
 			await updateUserDataInStorage({
+				user: userFullData,
 				newUserData: {
-					...restAdminData,
 					first_name,
 					last_name,
 					full_name: `${first_name} ${last_name}`,
 					phone_number,
-					employer_info: updatedEmployerInfo
+					employer_info
 				}
 			});
 			await revalidateByBaseApiKeys({

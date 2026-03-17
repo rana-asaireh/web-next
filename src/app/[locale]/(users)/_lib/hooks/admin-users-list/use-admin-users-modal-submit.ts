@@ -9,6 +9,7 @@ import {
 	IUseUserModalSubmitReturn
 } from '@users/_lib/models/admin-users-list.interface';
 import {useError} from '@bloovo/web-core/hooks';
+import {STANDARD_DATE_FORMAT} from '@core-adapter/_lib/constant/general';
 
 /**
  * Handles form submission logic for the admin user create/edit modal.
@@ -58,7 +59,7 @@ export const useAdminUsersModalSubmit = ({
 		if (delegation_from) {
 			granted.delegation_from = formatDateByPattern({
 				date: delegation_from,
-				pattern: 'YYYY-MM-DD',
+				pattern: STANDARD_DATE_FORMAT,
 				isUTC: true
 			});
 		}
@@ -66,7 +67,7 @@ export const useAdminUsersModalSubmit = ({
 		if (!delegation_not_specified && delegation_to) {
 			granted.delegation_to = formatDateByPattern({
 				date: delegation_to,
-				pattern: 'YYYY-MM-DD',
+				pattern: STANDARD_DATE_FORMAT,
 				isUTC: true
 			});
 		}

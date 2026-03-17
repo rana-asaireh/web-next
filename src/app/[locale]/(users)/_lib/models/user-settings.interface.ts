@@ -135,11 +135,15 @@ export interface IAdminData {
 	email: string;
 }
 
-export interface IUpdateEmployerProfilePayloadStorage extends IEmployerInfo, IEmployerCompanyInfo, IAdminData {
-	step: number;
+export interface IUpdateEmployerProfileFormData
+	extends IEmployerInfo,
+		Omit<IEmployerCompanyInfo, 'establishment_date'>,
+		IAdminData {
+	establishment_date?: Date | null;
+	login_email: string;
 }
 
-export interface IUpdateEmployerProfilePayloadBackend extends ICommonEmployerCompanyInfo, IAdminData {
+export interface IUpdateEmployerProfilePayloadBackend extends IEmployerInfo, ICommonEmployerCompanyInfo, IAdminData {
 	step: number;
 	company_name: string;
 	company_country: string;
@@ -149,20 +153,11 @@ export interface IUpdateEmployerProfilePayloadBackend extends ICommonEmployerCom
 	company_classification: string;
 	company_size: string;
 	company_email: string;
-	address_line_1: string;
-	address_line_2?: string;
-	p_o_box?: string;
 }
 
 export interface IEmployerProfileSection {
 	title?: string;
 	fields: InputSchema[];
-}
-
-export interface IUpdateEmployerProfileFormData
-	extends Omit<IUpdateEmployerProfilePayloadStorage, 'establishment_date' | 'step'> {
-	establishment_date?: Date | null;
-	login_email: string;
 }
 
 export interface IUseUpdateEmployerProfileReturn {

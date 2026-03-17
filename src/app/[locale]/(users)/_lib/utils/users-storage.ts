@@ -1,15 +1,21 @@
 'use client';
 
-import {getUserDataStorage, setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {setCurrentUser, getCurrentUser} from './users-management';
+import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 
 /**
  * Updates user data in both cookie and storage (local or session based on rememberMe).
  *
  * @param newUserData - Partial user data to update
  */
-export const updateUserDataInStorage = async ({newUserData}: {newUserData: Partial<IUserFullData>}): Promise<void> => {
+export const updateUserDataInStorage = async ({
+	newUserData,
+	user
+}: {
+	newUserData: Partial<IUserFullData>;
+	user?: IUserFullData;
+}): Promise<void> => {
 	const currentUserCookie = await getCurrentUser();
 	const remember = !!currentUserCookie?.rememberMe;
 
@@ -17,13 +23,12 @@ export const updateUserDataInStorage = async ({newUserData}: {newUserData: Parti
 		userData: {...currentUserCookie, ...newUserData},
 		remember
 	});
-	const currentUserStorage = getUserDataStorage({remember});
 
 	setUserDataStorage({
 		user: {
-			user: {...currentUserStorage?.user, ...newUserData} as IUserFullData,
-			token: currentUserStorage?.token,
-			refresh_token: currentUserStorage?.refresh_token
+			user: {...user, ...newUserData} as IUserFullData,
+			token: currentUserCookie?.accessToken ?? '',
+			refresh_token: currentUserCookie?.refreshToken ?? ''
 		},
 		remember
 	});

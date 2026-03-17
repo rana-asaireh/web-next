@@ -3,6 +3,7 @@ import {FieldValues} from 'react-hook-form';
 import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {IUserDelegationPayload} from '@users/_lib/models/granted-users.interface';
 import {formatDateByPattern} from '@bloovo/web-core/utils';
+import {STANDARD_DATE_FORMAT} from '@core-adapter/_lib/constant/general';
 
 /**
  * Transforms form data into a user delegation API payload.
@@ -19,14 +20,14 @@ export const generateUserDelegationPayload = (formData: FieldValues): IUserDeleg
 		delegation_from: formData.delegation_from
 			? formatDateByPattern({
 					date: formData.delegation_from,
-					pattern: 'YYYY-MM-DD'
+					pattern: STANDARD_DATE_FORMAT
 				})
 			: '',
 		...(!notSpecified &&
 			formData.delegation_to && {
 				delegation_to: formatDateByPattern({
 					date: formData.delegation_to,
-					pattern: 'YYYY-MM-DD'
+					pattern: STANDARD_DATE_FORMAT
 				})
 			}),
 		not_specified: notSpecified
