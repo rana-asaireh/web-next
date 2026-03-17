@@ -346,3 +346,12 @@ export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
 export const CUSTOM_DROPDOWN_API = {
 	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
 };
+
+export const STAGES_TEMPLATE_APIS = {
+	GET_ALL_TEMPLATES: '/stage-templates',
+	CREATE_TEMPLATE: '/stage-templates',
+	COPY_TEMPLATE: '/stage-templates/copy-stage-template',
+	UPDATE_TEMPLATE: (id: string): string => `/stage-templates/${id}`,
+	DELETE_TEMPLATE: (id: string, restore?: boolean): string =>
+		`/stage-templates/${id}${restore ? '?_restore=' + restore : ''}`
+};
