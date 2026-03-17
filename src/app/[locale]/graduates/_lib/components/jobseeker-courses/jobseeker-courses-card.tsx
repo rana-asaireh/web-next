@@ -19,8 +19,8 @@ const JobseekerCourseCard = ({course}: IJobseekerCourseCardProps): ReactNode => 
 	const t = useTranslations('courses');
 	const locale = useLocale();
 	const router = useRouter();
-	const {_id, extra_details} = course ?? {};
-	const {start_date, expiry_date} = extra_details ?? {};
+	const {_id, extra_details, created_at} = course ?? {};
+	const {expiry_date} = extra_details ?? {};
 	const infoFields = getCourseInfoFields({course, locale, t});
 	const {courseTitle, location} = getCourseTranslationsFields({course: course as unknown as ICourse, locale, t});
 
@@ -52,7 +52,7 @@ const JobseekerCourseCard = ({course}: IJobseekerCourseCardProps): ReactNode => 
 									</Text>
 								)}
 								<Text fz="sm" c="gray.7">
-									{t('posted_on', {date: formatDate({dateString: start_date, locale})})}
+									{t('posted_on', {date: formatDate({dateString: created_at, locale})})}
 								</Text>
 								{expiry_date && (
 									<Text fz="sm" c="gray.7">

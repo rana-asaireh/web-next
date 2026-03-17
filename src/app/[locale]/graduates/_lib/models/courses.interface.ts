@@ -63,6 +63,7 @@ export interface ICourse {
 	visible_to_jobseeker: boolean | string;
 	translations: Record<string, ICourseTranslation>;
 	employer: string;
+	created_at: string;
 }
 
 export interface ICoursesFormValues {
