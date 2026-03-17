@@ -123,7 +123,9 @@ export const getCourseBasicDetailsSchema = ({
 								lookupValue: 'cities',
 								queryString: '',
 								listOrder: 'job_post:asc'
-							})
+							}),
+							affectingFieldKey: 'extra_details.job_country',
+							affectingFieldQueryParamKey: 'country'
 						},
 						options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
 							return getLookupOptions({
