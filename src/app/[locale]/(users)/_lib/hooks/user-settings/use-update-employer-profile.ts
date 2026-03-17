@@ -84,26 +84,63 @@ export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 				method: 'PUT',
 				payload: formattedDataBackEnd
 			});
-
-			const {first_name, last_name, phone_number, establishment_date} = formattedData;
-			const employerInfo = (formattedData as {employer_infoLookupInfo?: Array<{id?: unknown}>})
-				?.employer_infoLookupInfo?.[0]?.id as IUserData;
-			const employer_info = {
-				...employerInfo,
+			const {employer_info: existingEmployerInfo, ...restAdminData} = adminData as IAdminUserData;
+			const {
+				name,
+				country,
+				city,
+				sector,
+				type,
+				classification,
+				size,
+				cr_number,
+				website_url,
+				mother_company_country,
+				mother_company_city,
+				profile_picture,
+				cover_picture,
+				email,
+				establishment_date,
+				address_line_1,
+				address_line_2,
+				p_o_box,
+				first_name,
+				last_name,
+				phone_number
+			} = formattedData;
+			const updatedEmployerInfo = {
+				...(existingEmployerInfo as IUserData),
 				employer_company: {
-					...employerInfo?.employer_company,
+					...(existingEmployerInfo as IUserData)?.employer_company,
+					name,
+					country,
+					city,
+					sector,
+					type,
+					classification,
+					size,
+					cr_number,
+					website_url,
+					mother_company_country,
+					mother_company_city,
+					profile_picture,
+					cover_picture,
+					email,
 					establishment_date
-				}
-			} as IUserData;
-
+				},
+				address_line_1,
+				address_line_2,
+				p_o_box
+			};
 			await updateUserDataInStorage({
 				user: userFullData,
 				newUserData: {
+					...restAdminData,
 					first_name,
 					last_name,
 					full_name: `${first_name} ${last_name}`,
 					phone_number,
-					employer_info
+					employer_info: updatedEmployerInfo
 				}
 			});
 			await revalidateByBaseApiKeys({
