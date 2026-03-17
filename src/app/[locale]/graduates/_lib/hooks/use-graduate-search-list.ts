@@ -16,7 +16,7 @@ const useGraduateSearchList = (): IUseGraduateSearchList => {
 			}) +
 			appendQueryParam({
 				value: 'true',
-				key: 'is_gradute',
+				key: 'is_graduate',
 				includeAmpersandPrefix: true
 			}),
 		searchParams
