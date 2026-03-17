@@ -83,7 +83,7 @@
 		"view_and_apply": "عرض والتقديم",
 		"apply": "تقديم الآن",
 		"course_details": "تفاصيل الدورة",
-		"start_date_on": "تاريخ البدء: {date}",
+		"posted_on": "نشرت في {date}",
 		"closes_on": "تاريخ الإغلاق: {date}",
 		"expiry_date": "تاريخ الانتهاء",
 		"apply_success": "تم التقديم على الدورة بنجاح",

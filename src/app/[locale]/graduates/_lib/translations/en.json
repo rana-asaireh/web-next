@@ -83,7 +83,7 @@
 		"view_and_apply": "View & Apply",
 		"apply": "Apply Now",
 		"course_details": "Course Details",
-		"start_date_on": "Start Date: {date}",
+		"posted_on": "Posted On {date}",
 		"closes_on": "Closes On: {date}",
 		"expiry_date": "Expiry Date",
 		"apply_success": "Successfully applied to course",

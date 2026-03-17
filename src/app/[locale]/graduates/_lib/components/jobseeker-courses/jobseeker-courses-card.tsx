@@ -52,7 +52,7 @@ const JobseekerCourseCard = ({course}: IJobseekerCourseCardProps): ReactNode => 
 									</Text>
 								)}
 								<Text fz="sm" c="gray.7">
-									{t('start_date_on', {date: formatDate({dateString: start_date, locale})})}
+									{t('posted_on', {date: formatDate({dateString: start_date, locale})})}
 								</Text>
 								{expiry_date && (
 									<Text fz="sm" c="gray.7">
