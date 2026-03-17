@@ -43,7 +43,8 @@ export const AgencyDetailsTabs = ({
 				tabsWrapperSchema={{
 					w: '100%',
 					bdrs: 'lg',
-					bgRadius: true
+					bgRadius: true,
+					fw: 300
 				}}
 				onTabChange={(value) => handleChangeTab({value})}
 				activeTab={'/shared-jobs'}

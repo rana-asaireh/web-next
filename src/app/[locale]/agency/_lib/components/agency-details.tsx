@@ -1,12 +1,12 @@
 import React from 'react';
 import {Box, Grid} from '@mantine/core';
-import {useAgencyDetails} from '@agency/_lib/hooks/use-agency-details';
 import {AgencyItemDetails} from '@agency/_lib/components/agency-item-details';
 import {AgencyDetailsTabs} from '@agency/_lib/components/agency-details-tabs';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 import {useTranslations} from 'next-intl';
+import {useAgencyDetails} from '@agency/_lib/hooks/use-agency-details';
 
 export const AgencyDetails = ({agencyId}: {agencyId: string}): React.ReactNode => {
 	const router = useRouter();

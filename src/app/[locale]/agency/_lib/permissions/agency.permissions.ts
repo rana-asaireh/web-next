@@ -3,6 +3,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {hasPermissions, hasSuperAdminPermission} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {isAgency} from '@users/_lib/utils/user-type';
 
 export const AGENCY_PERMISSIONS = {
 	canViewAgencyPage: ({
@@ -41,9 +42,10 @@ export const AGENCY_PERMISSIONS = {
 	},
 	canViewAgencyDetails: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		const {permissions: userPermissions, type} = user || {};
+		const isAgencyUser = isAgency({userType: type});
 
 		return {
-			isVisible: hasSuperAdminPermission({userPermissions}) || type === 'Agency'
+			isVisible: hasSuperAdminPermission({userPermissions}) || isAgencyUser
 		};
 	}
 };

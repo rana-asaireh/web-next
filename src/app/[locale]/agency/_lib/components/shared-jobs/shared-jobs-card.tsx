@@ -5,15 +5,23 @@ import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useLocale, useTranslations} from 'next-intl';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
+import {isAgency} from '@users/_lib/utils/user-type';
+import {UploadCvModal} from '@agency/_lib/components/shared-jobs/upload-cv-modal';
+import {ImportBulkCv} from '@agency/_lib/components/shared-jobs/import-bulk-cv';
 
 export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.ReactElement => {
-	const {job_post, created_at, cvs_uploaded} = sharedJob || {};
-	const {job_post_number, basic_details, extra_details} = job_post || {};
-	const {number_of_vacancies, org_structure, title} = basic_details || {};
-	const {job_city, job_country} = extra_details || {};
 	const tCore = useTranslations('core');
 	const t = useTranslations('agency');
 	const locale = useLocale();
+	const {userFullData} = useCurrentUserContext();
+	const {type: userType} = (userFullData as IAdminUserData & IJobseekerUserData) || {};
+	const isAgencyUser = isAgency({userType});
+	const {job_post, created_at, cvs_uploaded} = sharedJob || {};
+	const {job_post_number, basic_details, extra_details, _id} = job_post || {};
+	const {number_of_vacancies, org_structure, title} = basic_details || {};
+	const {job_city, job_country} = extra_details || {};
 	const cityName = getFieldTranslation({field: job_city?.[0], locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: job_country, locale, translationKey: 'job_post'});
 
@@ -61,6 +69,12 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 						fz="14px"
 						fw="normal"
 					>{`${t('assigned_on')} ${formatDate({dateString: created_at, locale})}`}</Text>
+					{isAgencyUser && (
+						<Flex gap="md" mt="md" direction={{base: 'column', md: 'row'}}>
+							<UploadCvModal jobPostId={_id} />
+							<ImportBulkCv jobPostId={_id} />
+						</Flex>
+					)}
 				</Flex>
 				<Flex gap="md" h={'100%'} w={'100%'} direction={{base: 'column', md: 'row'}}>
 					<Flex

@@ -8,5 +8,12 @@ export const AGENCY_APIS = {
 	DELETE: ({agencyId, isRestore = false}: {agencyId: string; isRestore?: boolean}): string =>
 		`/agencies/${agencyId}${isRestore ? '?_restore=true' : ''}`,
 	GET_SHEARED_JOBS: ({agencyId}: {agencyId: string}): string => `/agencies/shared-jobs?agency=${agencyId}`,
-	GET_AGENCY_STATISTICS: ({agencyId}: {agencyId: string}): string => `/agencies/statistics?id=${agencyId}`
+	GET_AGENCY_STATISTICS: ({agencyId}: {agencyId: string}): string => `/agencies/statistics?id=${agencyId}`,
+	// Bulk CV operations
+	BULK_CVS_TEMPLATE: '/agencies/bulk-cvs-template',
+	BULK_CANDIDATE_TEMPLATE: '/agencies/bulk-candidate-template',
+	VALIDATE_BULK_CVS: '/agencies/bulk-cvs-upload',
+	VALIDATE_BULK_CANDIDATE: '/agencies/bulk-candidate-upload',
+	// Apply to job
+	ADD_CANDIDATE: '/agencies/add-candidate'
 };

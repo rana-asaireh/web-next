@@ -7,10 +7,15 @@ import {getAgencySharedJobsFilterSchema} from '@agency/_lib/utils/agency-shared-
 import {AGENCY_APIS} from '@agency/_lib/constants/apis';
 import {SharedJobsCard} from '@agency/_lib/components/shared-jobs/shared-jobs-card';
 import {SharedJobsCardSkeleton} from '@agency/_lib/components/shared-jobs/shared-jobs-card-skeleton';
+import {KbButton} from '@bloovo/web-core/ui';
+import {IconFileSpreadsheet} from '@tabler/icons-react';
+import {useScreen} from '@bloovo/web-core/hooks';
 
 export const SharedJobsDetails = ({agencyId}: {agencyId: string}): React.ReactElement => {
 	const t = useTranslations('agency');
-	const {sharedJobsData, sharedJobsError, isLoading} = useSharedJobsDetails({agencyId});
+	const {isMediumScreen} = useScreen();
+	const {sharedJobsData, sharedJobsError, isLoading, downloadBulkCvTemplate, isDownloadingSharedJobsTemplate} =
+		useSharedJobsDetails({agencyId});
 	const {docs: sharedJobs, page, pages, totalDocs} = sharedJobsData || {};
 
 	return (
@@ -31,6 +36,19 @@ export const SharedJobsDetails = ({agencyId}: {agencyId: string}): React.ReactEl
 				apiLink: AGENCY_APIS.GET_SHEARED_JOBS({agencyId})
 			}}
 			contentLoading={<SharedJobsCardSkeleton />}
+			headerSecondaryChildren={
+				<KbButton
+					schema={{
+						size: 'lg',
+						label: t('download_cv_template'),
+						rightSection: <IconFileSpreadsheet size={20} stroke={2} />,
+						variant: 'light',
+						fullWidth: !!isMediumScreen,
+						loading: isDownloadingSharedJobsTemplate
+					}}
+					onClick={downloadBulkCvTemplate}
+				/>
+			}
 		>
 			<SimpleGrid cols={{base: 1}}>
 				{sharedJobs?.map((sharedJob) => <SharedJobsCard key={sharedJob._id} sharedJob={sharedJob} />)}
