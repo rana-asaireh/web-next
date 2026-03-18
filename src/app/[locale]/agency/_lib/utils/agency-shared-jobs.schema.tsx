@@ -167,7 +167,6 @@ export const getUploadCvSchema = ({t}: {t: ITranslateFunction}): InputSchema[] =
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
 			accept: [MIME_TYPES.png, MIME_TYPES.jpeg, MIME_TYPES.avif, 'apng'],
 			variant: 'outline',
-			validations: [{rule: 'required'}],
 			dropzoneProps: {
 				maxFiles: 1,
 				maxSize: 3,
@@ -186,7 +185,6 @@ export const getUploadCvSchema = ({t}: {t: ITranslateFunction}): InputSchema[] =
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
 			accept: ['pdf', 'doc', 'docx'],
 			variant: 'outline',
-			validations: [{rule: 'required'}],
 			dropzoneProps: {
 				maxFiles: 1,
 				maxSize: 3,
