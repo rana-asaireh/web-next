@@ -2,7 +2,7 @@ import {InputSchema} from '@bloovo/web-core/ui';
 import {FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
+import {FILE_API_CONFIG, FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
 import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
 import {MIME_TYPES} from '@mantine/dropzone';
 
@@ -190,7 +190,7 @@ export const getUploadCvSchema = ({t}: {t: ITranslateFunction}): InputSchema[] =
 				maxSize: 3,
 				deleteOnSubmit: true
 			},
-			fileApiConfig: FILE_API_CONFIG_PUBLIC_BUCKET,
+			fileApiConfig: FILE_API_CONFIG,
 			multiple: false,
 			columnsSpan: {md: 12, lg: 6}
 		}

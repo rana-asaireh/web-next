@@ -25,6 +25,9 @@ export interface ISharedJob extends Omit<IKbListCardItem, 'job_post'> {
 			};
 		};
 	};
+	agency: {
+		_id: string;
+	};
 }
 export interface ISharedJobsList extends IElasticResponse {
 	docs: ISharedJob[];
