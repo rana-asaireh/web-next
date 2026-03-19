@@ -113,6 +113,7 @@
 		"current_session": "Current Session",
 		"active": "Active",
 		"expired": "Expired",
+		"force_logout": "Forced Logout",
 		"logout_modal_title": "Logout Session",
 		"logout_modal_body": "Are you sure you want to logout from this session?",
 		"logout_all_modal_title": "Logout from All Sessions",

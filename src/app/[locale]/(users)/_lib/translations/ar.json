@@ -113,6 +113,7 @@
 		"current_session": "الجلسة الحالية",
 		"active": "نشطة",
 		"expired": "منتهية",
+		"force_logout": "إنهاء إجباري",
 		"logout_modal_title": "تسجيل الخروج من الجلسة",
 		"logout_modal_body": " هل أنت متأكد أنك تريد تسجيل الخروج من هذه الجلسة؟",
 		"logout_all_modal_title": "تسجيل الخروج من جميع الجلسات؟",

@@ -9,7 +9,7 @@ export interface ISession {
 	_id: string;
 	ip: string;
 	country: IBaseLookup;
-	status: 'active' | 'expired';
+	status: 'active' | 'expired' | 'force_logout';
 	is_current: boolean;
 	created_at: string;
 }
