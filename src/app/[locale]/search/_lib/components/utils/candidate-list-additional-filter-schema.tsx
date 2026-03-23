@@ -2,7 +2,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {INPUT_TYPE, PRIMARY_FILTER_ACTIONS} from '@bloovo/web-core/constants';
 
 export const getCandidateListAdditionalFilterSchema = ({
 	t,
@@ -113,7 +113,16 @@ export const getCandidateListAdditionalFilterSchema = ({
 			placeholder: t('select'),
 			isDebounced: true,
 			outputDateFormatPattern: 'YYYY-MM-DD',
-			filterConfig: {accordianLabel: 'graduation_date_from', isFilterInput: true}
+			filterConfig: {
+				accordianLabel: 'graduation_date_from',
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MAX_DATE,
+						params: {affectingField: 'graduation_date_to'}
+					}
+				]
+			}
 		},
 		{
 			inputType: INPUT_TYPE.DATE_PICKER,
@@ -121,7 +130,16 @@ export const getCandidateListAdditionalFilterSchema = ({
 			placeholder: t('select'),
 			isDebounced: true,
 			outputDateFormatPattern: 'YYYY-MM-DD',
-			filterConfig: {accordianLabel: 'graduation_date_to', isFilterInput: true}
+			filterConfig: {
+				accordianLabel: 'graduation_date_to',
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MIN_DATE,
+						params: {affectingField: 'graduation_date_from'}
+					}
+				]
+			}
 		},
 
 		{

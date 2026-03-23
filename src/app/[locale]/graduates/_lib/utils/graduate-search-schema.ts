@@ -58,13 +58,12 @@ export const getGraduateSearchListPrimaryFilterSchema = ({
 
 	return [
 		{
-			inputType: INPUT_TYPE.CHECKBOX,
+			inputType: INPUT_TYPE.RADIO,
 			name: 'company_association',
 			options: [
 				{id: 'true', label: t('linked_to_company'), value: 'true'},
 				{id: 'false', label: t('not_linked_to_any_company'), value: 'false'}
 			],
-			size: 'xs',
 			isFilterInput: true,
 			filterConfig: {
 				accordianLabel: 'company_association'
