@@ -23,19 +23,15 @@ import {useSurveyBuilderListFormValidation} from './use-survey-builder-list-form
  * @returns Preview state and handlers
  */
 export const useSurveyBuilderListPreview = (): IUseSurveyBuilderListPreviewReturn => {
-	const {control, getValues, trigger} = useFormContext<ISurvey>();
+	const {trigger} = useFormContext<ISurvey>();
 	const [isPreviewModalOpen, {open, close}] = useDisclosure(false);
 	const contentRef = useRef<HTMLDivElement>(null);
-	const categories = useWatch({
-		control: control,
-		name: 'categories'
-	});
 	const {data: layoutData} = useKbFetch<ISurveyLayout>({
 		url: SURVEY_BUILDER_API_LINKS.GET_ACTIVE_LAYOUT,
 		shouldHitApi: isPreviewModalOpen
 	});
-	const formData = getValues();
-	const canShowPreview = categories && categories.length > 0;
+	const formData = useWatch();
+	const canShowPreview = formData.categories && formData.categories.length > 0;
 	const {validate} = useSurveyBuilderListFormValidation();
 	const closePreviewModal = close;
 	const layoutContent = layoutData?.content;
@@ -48,7 +44,7 @@ export const useSurveyBuilderListPreview = (): IUseSurveyBuilderListPreviewRetur
 
 	const openPreviewModal = () => {
 		trigger().then((isValid) => {
-			if (isValid && validate(formData)) {
+			if (isValid && validate(formData as ISurvey)) {
 				open();
 			}
 		});

@@ -7,7 +7,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 export const FOLDERS_PERMISSIONS = {
-	canViewFolderPage: ({
+	canViewFoldersPage: ({
 		websiteSettings,
 		user
 	}: {
@@ -25,5 +25,14 @@ export const FOLDERS_PERMISSIONS = {
 					userPermissions: user?.permissions || []
 				})
 		};
-	}
+	},
+	canCreateFolder: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.FOLDERS_CREATE]
+	}),
+	canUpdateFolder: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.FOLDERS_UPDATE]
+	}),
+	canDeleteFolder: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.FOLDERS_DELETE]
+	})
 };
