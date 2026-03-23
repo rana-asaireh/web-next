@@ -24,6 +24,7 @@ export interface ICurrency {
 	name: string;
 	symbol: string;
 	abbreviation: string;
+	translations: ITranslations;
 }
 
 export interface ISocialMediaSettings {
@@ -290,6 +291,7 @@ export interface IGeneralSettings {
 	enable_testing_mode: boolean;
 	career_fair_enabled: boolean;
 	enable_business_partner: boolean;
+	currencyLabel: string;
 }
 
 export interface IScreenVisibility {

@@ -452,6 +452,17 @@
 			}
 		},
 		{
+			"key": "folders",
+			"translations": {
+				"EN": {
+					"name": "Folders"
+				},
+				"AR": {
+					"name": "المجلدات"
+				}
+			}
+		},
+		{
 			"key": "forget_password",
 			"translations": {
 				"EN": {
@@ -892,6 +903,127 @@
 			}
 		},
 		{
+			"key": "job_templates",
+			"translations": {
+				"AR": {
+					"name": " قوالب الوظائف"
+				},
+				"EN": {
+					"name": " Job Templates"
+				}
+			}
+		},
+		{
+			"key": "hiring_program",
+			"translations": {
+				"AR": {
+					"name": "برنامج التوظيف"
+				},
+				"EN": {
+					"name": "Hiring Program"
+				}
+			}
+		},
+		{
+			"key": "salary_range",
+			"translations": {
+				"AR": {
+					"name": "سلم الرواتب"
+				},
+				"EN": {
+					"name": "Salary Range"
+				}
+			}
+		},
+		{
+			"key": "offer_letter",
+			"translations": {
+				"AR": {
+					"name": "خطاب العرض"
+				},
+				"EN": {
+					"name": "offer letter"
+				}
+			}
+		},
+		{
+			"key": "evaluation_form",
+			"translations": {
+				"EN": {
+					"name": "Evaluation Form"
+				},
+				"AR": {
+					"name": "نموذج التقييم"
+				}
+			}
+		},
+		{
+			"key": "evaluation_form",
+			"translations": {
+				"EN": {
+					"name": "Evaluation Form"
+				},
+				"AR": {
+					"name": "نموذج التقييم"
+				}
+			}
+		},
+		{
+			"key": "salary_scale_structure",
+			"translations": {
+				"AR": {
+					"name": "هيكل سلم الرواتب"
+				},
+				"EN": {
+					"name": "Salary Scale Structure"
+				}
+			}
+		},
+		{
+			"key": "files",
+			"translations": {
+				"AR": {
+					"name": "الملفات"
+				},
+				"EN": {
+					"name": "Files"
+				}
+			}
+		},
+		{
+			"key": "stages_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ المراحل"
+				},
+				"EN": {
+					"name": "Stages Builder"
+				}
+			}
+		},
+		{
+			"key": "companies",
+			"translations": {
+				"AR": {
+					"name": "الشركات"
+				},
+				"EN": {
+					"name": "Companies"
+				}
+			}
+		},
+		{
+			"key": "courses",
+			"translations": {
+				"AR": {
+					"name": "الدورات"
+				},
+				"EN": {
+					"name": "Courses"
+				}
+			}
+		},
+		{
 			"key": "screen_visibility",
 			"translations": {
 				"AR": {
@@ -899,6 +1031,17 @@
 				},
 				"EN": {
 					"name": "Screen Visibility"
+				}
+			}
+		},
+		{
+			"key": "courses",
+			"translations": {
+				"AR": {
+					"name": "الدورات"
+				},
+				"EN": {
+					"name": "Courses"
 				}
 			}
 		}

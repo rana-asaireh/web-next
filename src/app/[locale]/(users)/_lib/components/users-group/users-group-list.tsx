@@ -35,7 +35,7 @@ const UsersGroupList = (): React.ReactNode => {
 		>
 			<UserGroupModal modalState={modalState} onClose={closeModal} queryString={queryString} />
 			{/* Render user groups list in 2-column grid */}
-			<SimpleGrid cols={{base: 1, sm: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, sm: 2}}>
 				{usersGroupDocs.map((userGroup: IUserGroup) => (
 					<UserGroupItem
 						key={userGroup._id}

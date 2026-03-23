@@ -40,7 +40,7 @@ export const DynamicDocumentsList = (): React.ReactElement => {
 			searchCustomConfigs={{customSearchKey: 'name'}}
 			error={documentsError}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{documents?.map((doc: IDynamicDocument) => (
 					<KbListSecondaryCard
 						t={t}
