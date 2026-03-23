@@ -223,7 +223,7 @@ export const mainSideNavLinkJobSeekerUser = ({
 		{
 			label: t('jobs'),
 			icon: IconBriefcase,
-			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerJobsPage(),
+			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerJobsPage({user, websiteSettings}),
 			route: JOBS_ROUTES.JOBSEEKER_JOBS(websiteSettings),
 			routesToActivate: [
 				JOBSEEKER_JOB_ROUTES.JOBSEEKER_ALL_JOBS,
@@ -267,6 +267,9 @@ export const mainSideNavLinkAdminUser = ({
 	websiteSettings?: IWebsiteSettings;
 	user: IUserFullData;
 }): INavItem[] => {
+	const defaultPageForJobs = JOBS_ROUTES.JOBS({t, user, websiteSettings});
+	const defaultPageFormSettings = USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({t, user, websiteSettings});
+
 	return [
 		{
 			label: t('dashboard'),
@@ -282,11 +285,12 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('jobs'),
 			icon: IconBriefcase,
-			route: JOBS_ROUTES.JOBS(user),
-			isVisible: JOBS_PERMISSIONS.canViewJobsPage({
-				user,
-				websiteSettings
-			}).isVisible,
+			route: defaultPageForJobs,
+			isVisible:
+				JOBS_PERMISSIONS.canViewJobsPage({
+					user,
+					websiteSettings
+				}).isVisible && !!defaultPageForJobs,
 			routesToActivate: [
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
@@ -365,11 +369,7 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('settings'),
 			icon: IconSettings,
-			route: USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({
-				t,
-				user,
-				websiteSettings
-			}),
+			route: defaultPageFormSettings,
 			routesToActivate: [
 				SETTINGS_ROUTES.SECURITY,
 				SETTINGS_ROUTES.DICTIONARY_SETTINGS,
@@ -453,11 +453,12 @@ export const mainSideNavLinkAdminUser = ({
 				EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE,
 				COMPANIES_ROUTES.COMPANIES_LIST
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
-				t,
-				user,
-				websiteSettings
-			})
+			isVisible:
+				ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
+					t,
+					websiteSettings,
+					user
+				}).isVisible && !!defaultPageFormSettings
 		}
 	];
 };

@@ -20,6 +20,21 @@ export const isScreenVisible = ({
 	return screenVisibility?.[key] ?? true;
 };
 
+/**
+ * Checks if all sub-screens (children) are disabled.
+ */
+export const checkIfAllSubScreensAreDisabled = ({
+	childNames,
+	parentInputName,
+	getValues
+}: {
+	childNames: string[];
+	getValues: (name: string) => unknown;
+	parentInputName: string;
+}): boolean => {
+	return childNames.every((name) => (name === parentInputName ? true : !getValues(name)));
+};
+
 const mapScreenToInputSchema = ({
 	screen,
 	locale,

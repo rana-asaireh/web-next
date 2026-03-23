@@ -284,7 +284,9 @@
 		"sms_settings": "إعدادات الرسائل",
 		"login_providers": "مزودات تسجيل الدخول",
 		"customization": "المخصص",
-		"email_log": "سجل البريد الإلكتروني"
+		"email_log": "سجل البريد الإلكتروني",
+		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
+		"completed_shared_applicants": "المتقدمون المشاركون المكتملون"
 	},
 	"others": {
 		"offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",
