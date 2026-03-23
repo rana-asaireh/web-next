@@ -2,7 +2,8 @@
 
 import React from 'react';
 import {FormProvider} from 'react-hook-form';
-import {Grid} from '@mantine/core';
+import {Grid, Title} from '@mantine/core';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useCompanyFormModal} from '@company/_lib/hooks/use-company-form-modal';
@@ -36,9 +37,18 @@ const CompanyFormModal = ({opened, onClose, company, queryString}: ICompanyFormM
 				<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
 					<Grid gutter="md">
 						{inputSchema.map((schema) => (
-							<Grid.Col key={schema.name} span={schema.columnsSpan ?? 12}>
-								<KbInputsRenderer inputSchema={schema} />
-							</Grid.Col>
+							<React.Fragment key={schema.name}>
+								{schema.name === 'contact_person_name' && (
+									<Grid.Col span={12} mb="-sm">
+										<Title order={6} c={LAYOUT_COLORS.BLACK}>
+											{t('contact_person_details')}
+										</Title>
+									</Grid.Col>
+								)}
+								<Grid.Col span={schema.columnsSpan ?? 12}>
+									<KbInputsRenderer inputSchema={schema} />
+								</Grid.Col>
+							</React.Fragment>
 						))}
 					</Grid>
 				</form>
