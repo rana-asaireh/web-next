@@ -21,8 +21,8 @@ export interface IKbPrimaryListLayoutProps {
 	searchResetConfig: IResetConfig;
 	searchCustomConfigs?: ITopSearchPrimaryConfigs;
 	customPageKey?: string;
-	updateOnSubmit?: boolean;
 	numberOfLoadingActions?: number;
+	updateOnSubmit?: boolean;
 	additionalParams?: Record<string, string | string[]>;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
