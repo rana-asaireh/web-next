@@ -93,17 +93,33 @@ export const getCandidateListAdditionalFilterSchema = ({
 						inputType: INPUT_TYPE.DATE_PICKER,
 						name: 'demob_date_from',
 						placeholder: t('select'),
-						isDebounced: true,
 						outputDateFormatPattern: 'YYYY-MM-DD',
-						filterConfig: {accordianLabel: 'demob_date_from', isFilterInput: true}
+						filterConfig: {
+							accordianLabel: 'demob_date_from',
+							isFilterInput: true,
+							actions: [
+								{
+									name: PRIMARY_FILTER_ACTIONS.SET_MAX_DATE,
+									params: {affectingField: 'demob_date_to'}
+								}
+							]
+						}
 					},
 					{
 						inputType: INPUT_TYPE.DATE_PICKER,
 						name: 'demob_date_to',
 						placeholder: t('select'),
-						isDebounced: true,
 						outputDateFormatPattern: 'YYYY-MM-DD',
-						filterConfig: {accordianLabel: 'demob_date_to', isFilterInput: true}
+						filterConfig: {
+							accordianLabel: 'demob_date_to',
+							isFilterInput: true,
+							actions: [
+								{
+									name: PRIMARY_FILTER_ACTIONS.SET_MIN_DATE,
+									params: {affectingField: 'demob_date_from'}
+								}
+							]
+						}
 					}
 				]
 			: []),
@@ -111,7 +127,6 @@ export const getCandidateListAdditionalFilterSchema = ({
 			inputType: INPUT_TYPE.DATE_PICKER,
 			name: 'graduation_date_from',
 			placeholder: t('select'),
-			isDebounced: true,
 			outputDateFormatPattern: 'YYYY-MM-DD',
 			filterConfig: {
 				accordianLabel: 'graduation_date_from',
@@ -128,7 +143,6 @@ export const getCandidateListAdditionalFilterSchema = ({
 			inputType: INPUT_TYPE.DATE_PICKER,
 			name: 'graduation_date_to',
 			placeholder: t('select'),
-			isDebounced: true,
 			outputDateFormatPattern: 'YYYY-MM-DD',
 			filterConfig: {
 				accordianLabel: 'graduation_date_to',
@@ -146,17 +160,33 @@ export const getCandidateListAdditionalFilterSchema = ({
 			inputType: INPUT_TYPE.DATE_PICKER,
 			name: 'registration_date_from',
 			placeholder: t('select'),
-			isDebounced: true,
 			outputDateFormatPattern: 'YYYY-MM-DD',
-			filterConfig: {accordianLabel: 'registration_date_from', isFilterInput: true}
+			filterConfig: {
+				accordianLabel: 'registration_date_from',
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MAX_DATE,
+						params: {affectingField: 'registration_date_to'}
+					}
+				]
+			}
 		},
 		{
 			inputType: INPUT_TYPE.DATE_PICKER,
 			name: 'registration_date_to',
 			placeholder: t('select'),
-			isDebounced: true,
 			outputDateFormatPattern: 'YYYY-MM-DD',
-			filterConfig: {accordianLabel: 'registration_date_to', isFilterInput: true}
+			filterConfig: {
+				accordianLabel: 'registration_date_to',
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MIN_DATE,
+						params: {affectingField: 'registration_date_from'}
+					}
+				]
+			}
 		},
 		...(internal_database
 			? [
