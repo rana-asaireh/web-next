@@ -17,17 +17,19 @@ import {
 	getCourseTranslationsFields
 } from '@graduates/_lib/utils/courses';
 import {useCurrentUserContext} from '@providers/current-user-provider';
-import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
+import {isJobSeeker, isSuperAdmin} from '@users/_lib/utils/user-type';
 import {KbProtected} from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {COURSES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
+import {isRecruiter} from '@users/_lib/utils/user-roles';
 
 const CourseDetails = (): ReactNode => {
 	const t = useTranslations('courses');
 	const {userFullData: user} = useCurrentUserContext();
 	const isLoggedIn = !!user;
-	const isAdminUser = isLoggedIn && isAdmin({userType: user?.type});
+	const isAdminUser =
+		isLoggedIn && (isSuperAdmin({userPermissions: user?.permissions}) || isRecruiter({roles: user?.roles}));
 	const isJobSeekerUser = isLoggedIn && isJobSeeker({userType: user?.type});
 	const locale = useLocale();
 	const router = useRouter();
