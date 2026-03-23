@@ -18,7 +18,7 @@ import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 const CandidateSearchList = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const t = useTranslations('search');
 	const {settings} = useWebsiteSettings();
-	const candidateListFilterSchema = getCandidateListFilterSchema({t, settings});
+	const candidateListFilterSchema = getCandidateListFilterSchema({t, settings: settings!});
 	const searchParams = updateSearchParamsWithValidLimit({
 		searchParams: use(props.searchParams)
 	});
