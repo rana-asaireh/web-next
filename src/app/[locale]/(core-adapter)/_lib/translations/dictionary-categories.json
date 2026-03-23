@@ -1000,6 +1000,50 @@
 					"name": "Stages Builder"
 				}
 			}
+		},
+		{
+			"key": "companies",
+			"translations": {
+				"AR": {
+					"name": "الشركات"
+				},
+				"EN": {
+					"name": "Companies"
+				}
+			}
+		},
+		{
+			"key": "courses",
+			"translations": {
+				"AR": {
+					"name": "الدورات"
+				},
+				"EN": {
+					"name": "Courses"
+				}
+			}
+		},
+		{
+			"key": "screen_visibility",
+			"translations": {
+				"AR": {
+					"name": "إظهار الشاشات"
+				},
+				"EN": {
+					"name": "Screen Visibility"
+				}
+			}
+		},
+		{
+			"key": "courses",
+			"translations": {
+				"AR": {
+					"name": "الدورات"
+				},
+				"EN": {
+					"name": "Courses"
+				}
+			}
 		}
 	]
 }

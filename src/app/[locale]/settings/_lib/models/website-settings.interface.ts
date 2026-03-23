@@ -280,6 +280,7 @@ export interface IGeneralSettings {
 	disable_skills_validation: boolean;
 	enable_share_with_client: boolean;
 	maintenance_details: IMaintenanceDetails;
+	screen_visibility: Record<string, boolean>;
 	enable_internal_data_hub: boolean;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
@@ -290,6 +291,14 @@ export interface IGeneralSettings {
 	career_fair_enabled: boolean;
 	enable_business_partner: boolean;
 	currencyLabel: string;
+}
+
+export interface IScreenVisibility {
+	_id: string;
+	key: string;
+	translations: ITranslations;
+	visible: boolean;
+	sub_screens: IScreenVisibility[];
 }
 
 // Refactored IWebsiteSettings

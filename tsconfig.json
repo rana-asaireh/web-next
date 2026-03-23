@@ -82,6 +82,9 @@
       "@files/*": [
         "./src/app/[locale]/files/*"
       ],
+      "@company/*": [
+        "./src/app/[locale]/company/*"
+      ],
       "@locale/*": [
         "./src/app/[locale]/*"
       ],

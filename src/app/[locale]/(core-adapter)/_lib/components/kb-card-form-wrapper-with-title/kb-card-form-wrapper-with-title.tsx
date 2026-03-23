@@ -9,7 +9,7 @@ const KbCardFormWrapperWithTitle = ({
 	cardActions
 }: {
 	children: React.ReactNode;
-	title: string;
+	title: ReactNode;
 	cardActions?: React.ReactNode;
 }): ReactNode => {
 	return (

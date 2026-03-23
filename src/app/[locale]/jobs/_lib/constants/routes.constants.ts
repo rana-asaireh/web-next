@@ -96,11 +96,20 @@ export const JOBSEEKER_JOB_ROUTES = {
 export const PUBLIC_JOBS_ROUTES = {
 	ALL_PUBLIC_JOBS: '/all-jobs'
 };
+
+export const COURSES_ROUTES = {
+	LIST: '/jobs/courses',
+	CREATE: '/jobs/courses/create',
+	UPDATE: (id = '[id]'): string => `/jobs/courses/update/${id}`,
+	COURSE_APPLICATION: ({id}: {id: string}): string => `/admin/talent-acquisition/course-application/${id}`
+};
+
 export const JOBS_DYNAMIC_ROUTES = [
 	'/jobs/[jobId]/applications',
 	'/jobs/[jobId]/suggested-candidates',
 	'/jobs/edit-job/[jobId]',
-	'/jobs/hiring-process/[jobApplicationId]'
+	'/jobs/hiring-process/[jobApplicationId]',
+	COURSES_ROUTES.UPDATE()
 ];
 
 export const JOB_TEMPLATES_ROUTES = {
