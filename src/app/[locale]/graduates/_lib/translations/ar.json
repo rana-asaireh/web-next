@@ -112,6 +112,17 @@
 		"highest_education": "أعلى تعليم",
 		"nationality": "الجنسية",
 		"salary_expectations": "توقعات الراتب",
-		"years_of_experience": "سنوات الخبرة"
+		"years_of_experience": "سنوات الخبرة",
+		"not_linked_to_any_company": "غير مرتبط بأي شركة",
+		"linked_to_company": "مرتبط بشركة",
+		"profile_pic": "الصورة الشخصية",
+		"elevator_pitch": "الخطوة التالية",
+		"driving_license": "رخصة قيادة",
+		"blacklisted":"مدرج في قائمة الحجب",
+		"active_complete": "النشاط - تمّ",
+		"active_incomplete": "النشاط - لم يتمّ",
+		"inactive": "غير نشط",
+		"internal_database": "قاعدة البيانات الداخلية",
+		"internal_data_hub" : "مركز البيانات الداخلي"
 	}
 }

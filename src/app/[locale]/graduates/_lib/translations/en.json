@@ -112,6 +112,18 @@
 		"highest_education": "Highest Education",
 		"nationality": "Nationality",
 		"salary_expectations": "Salary Expectations",
-		"years_of_experience": "Years of Experience"
+		"years_of_experience": "Years of Experience",
+		"enter_last_active_in_days": "enter_last_active_in_days",
+		"profile_pic": "Profile Picture",
+		"elevator_pitch": "Elevator Pitch",
+		"driving_license": "Driving Licence",
+		"blacklisted":"Blacklisted",
+		"active_complete": "Active - Complete",
+		"active_incomplete": "Active - InComplete",
+		"inactive": "Inactive",
+		"internal_database": "Internal Database",
+		"internal_data_hub" : "Internal Data Hub",
+		"not_linked_to_any_company": "Not Linked to Any Company",
+		"linked_to_company": "Linked to a Company"
 	}
 }
