@@ -12,16 +12,13 @@ import {KbPrimaryFilterCardWrapper} from '@core-adapter/_lib/components/kb-prima
 import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
-import {
-	updateSearchParamsWithValidLimit,
-	convertSearchParamsToQueryString
-} from '@bloovo/web-core/utils';
+import {updateSearchParamsWithValidLimit, convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
-const CandidateSearchList = (props: {
-	searchParams: Promise<Record<string, string | string[]>>;
-}): React.ReactNode => {
+const CandidateSearchList = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const t = useTranslations('search');
-	const candidateListFilterSchema = getCandidateListFilterSchema({t});
+	const {settings} = useWebsiteSettings();
+	const candidateListFilterSchema = getCandidateListFilterSchema({t, settings});
 	const searchParams = updateSearchParamsWithValidLimit({
 		searchParams: use(props.searchParams)
 	});
@@ -41,18 +38,14 @@ const CandidateSearchList = (props: {
 					<KbPrimaryFilterCardWrapper
 						filterSchema={candidateListFilterSchema}
 						searchParamsUrl={searchParams}
-						apiLink={
-							CANDIDATE_SEARCH_API_LINKS.CANDIDATE_SEARCH_LIST
-						}
+						apiLink={CANDIDATE_SEARCH_API_LINKS.CANDIDATE_SEARCH_LIST}
 					/>
 				</Stack>
 			</GridCol>
 			<GridCol span={{xs: 7, lg: 9}} pt={0}>
 				<Stack gap={0} h="100%">
 					<CandidateSearchListCards searchParams={searchParams} />
-					{!data?.docs?.length && !isLoading && (
-						<KbNoResultWrapper label={t('no_result_found')} />
-					)}
+					{!data?.docs?.length && !isLoading && <KbNoResultWrapper label={t('no_result_found')} />}
 				</Stack>
 			</GridCol>
 		</Grid>
