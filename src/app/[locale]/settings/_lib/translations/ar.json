@@ -1896,7 +1896,7 @@
 		"sms_templates": "قوالب رسائل الموبايل",
 		"notifications_templates": "قوالب الإشعارات",
 		"template_editor": "محرر القالب",
-		"template_variables_hint": "متغير قالب البريد الإلكتروني: مثال: `${متغير}`",
+		"template_variables_hint": "متغير قالب البريد الإلكتروني: مثال: $'{متغير}",
 		"subject": "الموضوع",
 		"notification_title": "عنوان الإشعار",
 		"sms_content": "محتوى الرسالة النصية",
