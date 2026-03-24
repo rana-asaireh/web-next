@@ -17,23 +17,24 @@ import {
 	getCourseTranslationsFields
 } from '@graduates/_lib/utils/courses';
 import {useCurrentUserContext} from '@providers/current-user-provider';
-import {isJobSeeker, isSuperAdmin} from '@users/_lib/utils/user-type';
+import {isJobSeeker} from '@users/_lib/utils/user-type';
 import {KbProtected} from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {COURSES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
-import {isRecruiter} from '@users/_lib/utils/user-roles';
+import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/courses.permissions';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 const CourseDetails = (): ReactNode => {
 	const t = useTranslations('courses');
 	const {userFullData: user} = useCurrentUserContext();
+	const {settings} = useWebsiteSettings();
 	const isLoggedIn = !!user;
-	const isAdminUser =
-		isLoggedIn && (isSuperAdmin({userPermissions: user?.permissions}) || isRecruiter({roles: user?.roles}));
 	const isJobSeekerUser = isLoggedIn && isJobSeeker({userType: user?.type});
 	const locale = useLocale();
 	const router = useRouter();
 	const defaultCardProps = {p: 0, bd: 'none', shadow: 'none', bdrs: 'lg'};
+	const canUpdateCourse = COURSES_PERMISSIONS.canViewUpdateCoursePage({user, websiteSettings: settings}).isVisible;
 	const {isLoading, course} = useJobseekerCourseDetails();
 	const {courseTitle, location} = getCourseTranslationsFields({course, locale, t});
 	const courseScheduleDetails = getCourseScheduleDetails({course, locale, t});
@@ -69,7 +70,7 @@ const CourseDetails = (): ReactNode => {
 					<KbProtected isVisible={!isLoggedIn || isJobSeekerUser}>
 						<ApplyCourseButton course={course} />
 					</KbProtected>
-					<KbProtected isVisible={isAdminUser}>
+					<KbProtected isVisible={canUpdateCourse}>
 						<Box>
 							<KbButton
 								schema={{
