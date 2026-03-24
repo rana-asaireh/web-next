@@ -10,7 +10,7 @@
 		"contact_person_details": "Contact Person Details",
 		"title": "Title",
 		"phone_number": "Phone Number",
-		"email_id": "Email Id",
+		"email_id": "Email",
 		"name": "Name",
 		"add": "Create New",
 		"create_new_company": "Create New Company",
@@ -29,6 +29,7 @@
 		"update_value_success": "Company {value} updated successfully",
 		"delete_value_success": "Company {value} deleted successfully",
 		"restore_value_success": "Company {value} restored successfully",
-		"not_found": "N/A"
+		"not_found": "N/A",
+		"comma": ", "
 	}
 }

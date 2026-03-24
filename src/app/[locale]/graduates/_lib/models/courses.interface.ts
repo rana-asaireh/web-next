@@ -68,6 +68,7 @@ export interface ICourse {
 
 export interface ICoursesFormValues {
 	_id?: string;
+	applicants_count: number;
 	job_code: string;
 	basic_details: ICourseBasicDetails;
 	extra_details: ICourseExtraDetails<string>;

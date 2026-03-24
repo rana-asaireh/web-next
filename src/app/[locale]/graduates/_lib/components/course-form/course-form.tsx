@@ -22,10 +22,12 @@ const CourseForm = ({courseData, courseIdSuggestion, defaultLanguage, languageTa
 	const isDefaultLanguageTab = activeTab === defaultLanguage;
 	const t = useTranslations('courses');
 	const isUpdateMode = !!courseData?._id;
+	const applicantsCount = courseData?.applicants_count;
 	const {form, isSubmitting, onSubmit} = useCoursesForm({
 		courseData,
 		defaultLanguage,
-		courseIdSuggestion
+		courseIdSuggestion,
+		languageTabs
 	});
 
 	return (
@@ -47,7 +49,12 @@ const CourseForm = ({courseData, courseIdSuggestion, defaultLanguage, languageTa
 					</KbCardFormWrapperWithTitle>
 					{isDefaultLanguageTab && <CourseFormLanguagesSection />}
 					{isDefaultLanguageTab && <CourseFormAccessSettingsSection />}
-					{isDefaultLanguageTab && <ApplicationStagesFormSelector />}
+					{isDefaultLanguageTab && (
+						<ApplicationStagesFormSelector
+							shouldResetOnDeletedTemplate={!applicantsCount}
+							isDisabled={!!applicantsCount}
+						/>
+					)}
 					<CourseFormDetailsSection activeTab={activeTab} isDefaultLanguage={isDefaultLanguageTab} />
 					<Flex justify="end">
 						<KbFormButtonWrapper>

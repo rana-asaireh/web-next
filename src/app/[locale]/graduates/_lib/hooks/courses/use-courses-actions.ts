@@ -2,7 +2,7 @@ import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {revalidateByBaseApiKeys, revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {COURSES_APIS} from '@graduates/_lib/constants/apis';
 import {ICoursesActionsReturns} from '@graduates/_lib/models/courses.interface';
@@ -60,11 +60,22 @@ export const useCoursesActions = (): ICoursesActionsReturns => {
 				message: successMessageMap[actionType](formValue.basic_details?.title || formValue.title)
 			});
 
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [COURSES_APIS.LIST()],
-				revalidate: ['update', 'create'].includes(actionType)
-			});
-			redirectToPreviousRoute({defaultRoute: getRouteWithLocale({route: COURSES_ROUTES.LIST})});
+			if (['update', 'create'].includes(actionType)) {
+				await revalidateByExactMatchApiKeys({
+					keysToRevalidate: [COURSES_APIS.LIST()],
+					revalidate: true
+				});
+				if (actionType === 'update') {
+					await revalidateByExactMatchApiKeys({
+						keysToRevalidate: [COURSES_APIS.GET_BY_ID(formValue._id)]
+					});
+				}
+				redirectToPreviousRoute({defaultRoute: getRouteWithLocale({route: COURSES_ROUTES.LIST})});
+			} else if (['delete', 'restore'].includes(actionType)) {
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [COURSES_APIS.LIST()]
+				});
+			}
 		} catch (error) {
 			setErrors(error as Errors);
 		}

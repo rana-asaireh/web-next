@@ -1,14 +1,6 @@
 'use client';
 
-import {
-	Center,
-	Flex,
-	Skeleton,
-	Stack,
-	CardSection,
-	SimpleGrid,
-	Box
-} from '@mantine/core';
+import {Center, Flex, Skeleton, Stack, CardSection, SimpleGrid, Box} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 const UserRolesListLoading = (): React.ReactNode => {
@@ -33,9 +25,7 @@ const UserRolesListLoading = (): React.ReactNode => {
 
 	return (
 		<Stack gap="sm">
-			<SimpleGrid cols={{base: 1, sm: 2, md: 3, xl: 4}} spacing="sm">
-				{skeletonCards}
-			</SimpleGrid>
+			<SimpleGrid cols={{base: 1, sm: 2, md: 3, xl: 4}}>{skeletonCards}</SimpleGrid>
 		</Stack>
 	);
 };

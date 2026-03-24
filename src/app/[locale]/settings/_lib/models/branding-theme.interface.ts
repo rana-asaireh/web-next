@@ -2,6 +2,7 @@ import {InputSchema, IKbTab} from '@bloovo/web-core/ui';
 import {FieldErrors, FieldValues, UseFormReturn} from 'react-hook-form';
 import {ILogoTheme, IWebsiteSettings} from './website-settings.interface';
 import {ILanguage} from './language';
+import {Errors} from '@bloovo/web-core/models';
 
 export interface ILogoAndThemeFormValues {
 	favicon: string | null;
@@ -29,6 +30,7 @@ export interface IUseLogoAndTheme {
 	updateTheme: ({data}: {data: FieldValues}) => Promise<void>;
 	onFormSubmitError: ({error}: {error: FieldErrors<FieldValues>}) => void;
 	getLanguageTabs: () => IKbTab[];
+	error: Errors | null;
 }
 
 export interface IBrandingThemeColorBoxProps {
