@@ -14,30 +14,25 @@ export const CAREER_FAIR_EVENTS_PERMISSIONS = {
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
 		const {permissions} = user || {};
+		const {career_fair_enabled} = websiteSettings || {};
 
 		return {
 			isVisible:
-				(!isEmployerUser({user}) &&
+				!!career_fair_enabled &&
+				((!isEmployerUser({user}) &&
 					hasPermissions({
-						requiredPermissions: [
-							USER_PERMISSIONS.CAREER_FAIR_EVENTS_LIST
-						],
+						requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_LIST],
 						userPermissions: permissions
 					})) ||
-				(isEmployerUser({user}) &&
-					hasPermissions({
-						requiredPermissions: [
-							USER_PERMISSIONS.CAREER_FAIR_FEATURE_ENABLED
-						],
-						userPermissions: permissions
-					}) &&
-					hasPermissions({
-						requiredPermissions: [
-							USER_PERMISSIONS.CAREER_FAIR_EVENTS_LIST
-						],
-						userPermissions: permissions
-					}) &&
-					websiteSettings?.career_fair_enabled)
+					(isEmployerUser({user}) &&
+						hasPermissions({
+							requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_FEATURE_ENABLED],
+							userPermissions: permissions
+						}) &&
+						hasPermissions({
+							requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_LIST],
+							userPermissions: permissions
+						})))
 		};
 	}
 };
