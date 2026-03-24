@@ -87,17 +87,10 @@ export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 					payload: formattedDataBackEnd
 				}
 			)) as {employer_info: IUserData};
-			const {first_name, last_name, phone_number} = formattedData;
 
 			await updateUserDataInStorage({
 				user: userFullData,
-				newUserData: {
-					first_name,
-					last_name,
-					full_name: `${first_name} ${last_name}`,
-					phone_number,
-					employer_info: updateEmployerProfileResponse.employer_info
-				}
+				newUserData: updateEmployerProfileResponse
 			});
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [CURRENT_USER_APIS.ME]
