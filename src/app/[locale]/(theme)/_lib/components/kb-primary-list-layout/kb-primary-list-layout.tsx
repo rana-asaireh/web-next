@@ -54,9 +54,9 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  *  totalDocs={docs.length}
  *  searchCustomConfigs={{ customSearchKey: 'query' }}
  *  additionalParams={{
- *		type: ['CourseApplication'],
- *		is_graduate: ['true']
- *  }}
+ * 		type: ['CourseApplication'],
+ * 		is_graduate: ['true']
+ * }}
  * >
  *  <ItemList items={items} />
  * </KbPrimaryListLayout>

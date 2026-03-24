@@ -1,4 +1,5 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
@@ -15,7 +16,12 @@ export const isAllowedToAccessFoldersList = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	const {isVisible} = FOLDERS_PERMISSIONS.canViewFolderPage({user, websiteSettings});
+	if (!user || !user?.permissions) return false;
+	const {permissions: userPermissions} = user;
+	const {requiredPermissions = []} = FOLDERS_PERMISSIONS.canViewFoldersPage({websiteSettings, user});
 
-	return !!isVisible;
+	return hasPermissions({
+		requiredPermissions,
+		userPermissions
+	});
 };

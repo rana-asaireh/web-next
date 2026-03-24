@@ -2,7 +2,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import KbCardFormWrapperWithTitle from '@core-adapter/_lib/components/kb-card-form-wrapper-with-title/kb-card-form-wrapper-with-title';
 import {getCourseLanguagesInputsSchema} from '@graduates/_lib/utils/courses.schema';
-import {ActionIcon, Box, Flex, Stack} from '@mantine/core';
+import {ActionIcon, Box, Flex, InputError} from '@mantine/core';
 import {IconTrash} from '@tabler/icons-react';
 import {useLocale, useTranslations} from 'next-intl';
 import React from 'react';
@@ -16,7 +16,7 @@ const CourseFormLanguagesSection = (): React.ReactNode => {
 
 	return (
 		<KbCardFormWrapperWithTitle title={t('languages')}>
-			<Stack p="md">
+			<Box p="md">
 				{fields.map((field, index) => (
 					<Flex key={field.id} justify="space-between" align="center" gap="xl">
 						<Flex mb="md" gap="md" w="100%">
@@ -41,7 +41,8 @@ const CourseFormLanguagesSection = (): React.ReactNode => {
 						</ActionIcon>
 					</Flex>
 				))}
-				<Box>
+				<InputError id="preferable.languages" />
+				<Box mt="md">
 					<KbButton
 						onClick={() => append({language: '', level: ''})}
 						schema={{
@@ -51,7 +52,7 @@ const CourseFormLanguagesSection = (): React.ReactNode => {
 						}}
 					/>
 				</Box>
-			</Stack>
+			</Box>
 		</KbCardFormWrapperWithTitle>
 	);
 };

@@ -1,7 +1,7 @@
 export const SCREEN_KEYS = {
 	DASHBOARD: 'dashboard',
 	JOB: 'job',
-	CANDIDATES: 'candidates',
+	CANDIDATES_SEARCH: 'candidates_search',
 	AGENCIES: 'agencies',
 	GRADUATES: 'graduates',
 	FOLDERS: 'folders',
