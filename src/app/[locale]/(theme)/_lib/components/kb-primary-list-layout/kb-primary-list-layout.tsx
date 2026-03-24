@@ -30,7 +30,7 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param page - Current page number for pagination
  * @param pages - Total number of pages available
  * @param isLoading - Loading state indicator
- * @param additionalParams - Static parameters as a record of string arrays to be added to the query URL.
+ * @param additionalParams - additional parameters as a record of string arrays to be added to the query URL.
  * @param totalDocs - Number of documents/items in the current result set
  * @param contentLoading - Custom loading component for the content area
  * @param numberOfCards - Number of loading cards to display during loading state
