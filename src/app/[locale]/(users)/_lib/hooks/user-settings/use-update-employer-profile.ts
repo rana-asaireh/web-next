@@ -58,25 +58,22 @@ export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 	const handleUpdateProfile = async (data: IUpdateEmployerProfileFormData): Promise<void> => {
 		resetErrors();
 		const formData = {...data};
-		const formattedData = {
+		const formattedDataBackEnd: IUpdateEmployerProfilePayloadBackend = {
 			step: 2,
 			...formData,
 			establishment_date: formatDateByPattern({
 				date: formData.establishment_date,
 				pattern: STANDARD_DATE_FORMAT
-			})
-		};
-		const formattedDataBackEnd: IUpdateEmployerProfilePayloadBackend = {
-			...formattedData,
-			company_name: formattedData.name,
-			company_country: formattedData.country,
-			company_city: formattedData.city,
-			company_sector: formattedData.sector,
-			company_type: formattedData.type,
-			company_classification: formattedData.classification,
-			company_size: formattedData.size,
-			company_email: formattedData.email,
-			email: formattedData.login_email
+			}),
+			company_name: formData.name,
+			company_country: formData.country,
+			company_city: formData.city,
+			company_sector: formData.sector,
+			company_type: formData.type,
+			company_classification: formData.classification,
+			company_size: formData.size,
+			company_email: formData.email,
+			email: formData.login_email
 		};
 		try {
 			const employerId = userFullData!._id;
