@@ -80,67 +80,23 @@ export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 		};
 		try {
 			const employerId = userFullData!._id;
-			await kbFetch(USER_SETTINGS_APIS.UPDATE_EMPLOYER_PROFILE({employerId}), {
-				method: 'PUT',
-				payload: formattedDataBackEnd
-			});
-			const {employer_info: existingEmployerInfo, ...restAdminData} = adminData as IAdminUserData;
-			const {
-				name,
-				country,
-				city,
-				sector,
-				type,
-				classification,
-				size,
-				cr_number,
-				website_url,
-				mother_company_country,
-				mother_company_city,
-				profile_picture,
-				cover_picture,
-				email,
-				establishment_date,
-				address_line_1,
-				address_line_2,
-				p_o_box,
-				first_name,
-				last_name,
-				phone_number
-			} = formattedData;
-			const updatedEmployerInfo = {
-				...(existingEmployerInfo as IUserData),
-				employer_company: {
-					...(existingEmployerInfo as IUserData)?.employer_company,
-					name,
-					country,
-					city,
-					sector,
-					type,
-					classification,
-					size,
-					cr_number,
-					website_url,
-					mother_company_country,
-					mother_company_city,
-					profile_picture,
-					cover_picture,
-					email,
-					establishment_date
-				},
-				address_line_1,
-				address_line_2,
-				p_o_box
-			};
+			const updateEmployerProfileResponse = (await kbFetch(
+				USER_SETTINGS_APIS.UPDATE_EMPLOYER_PROFILE({employerId}),
+				{
+					method: 'PUT',
+					payload: formattedDataBackEnd
+				}
+			)) as {employer_info: IUserData};
+			const {first_name, last_name, phone_number} = formattedData;
+
 			await updateUserDataInStorage({
 				user: userFullData,
 				newUserData: {
-					...restAdminData,
 					first_name,
 					last_name,
 					full_name: `${first_name} ${last_name}`,
 					phone_number,
-					employer_info: updatedEmployerInfo
+					employer_info: updateEmployerProfileResponse.employer_info
 				}
 			});
 			await revalidateByBaseApiKeys({
