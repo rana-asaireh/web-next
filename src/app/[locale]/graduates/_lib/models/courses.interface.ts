@@ -1,9 +1,11 @@
 import {IElasticResponse, IKbListCardItem, IKbTab, ITranslations} from '@bloovo/web-core/ui';
+import {ReactNode} from 'react';
 import {FieldValues} from 'react-hook-form';
 import {UseFormReturn} from 'react-hook-form';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 // ── Shared Types ──
 
@@ -34,13 +36,13 @@ export interface ICourseBasicDetails {
 	location_type: ICourseLocationType;
 }
 
-export interface ICourseExtraDetails {
-	job_country: IBaseLookup;
-	job_city: IBaseLookup[];
-	sector: IBaseLookup;
-	functional_area: IBaseLookup;
+export interface ICourseExtraDetails<T = IBaseLookup> {
+	job_country?: T;
+	job_city?: T[];
+	sector?: T;
+	functional_area?: T;
 	start_date: string;
-	expiry_date: string;
+	expiry_date?: string;
 	internal_hiring: string;
 }
 
@@ -52,6 +54,7 @@ export interface ICourse {
 	_id: string;
 	job_code: string;
 	job_post_number: number;
+	applied?: boolean;
 	basic_details: ICourseBasicDetails;
 	extra_details: ICourseExtraDetails;
 	preferable: ICoursePreferable;
@@ -60,35 +63,20 @@ export interface ICourse {
 	visible_to_jobseeker: boolean | string;
 	translations: Record<string, ICourseTranslation>;
 	employer: string;
+	created_at: string;
 }
 
 export interface ICoursesFormValues {
 	_id?: string;
 	applicants_count: number;
 	job_code: string;
-	basic_details: {
-		title?: string;
-		description?: string;
-		key_features?: string;
-		main_objectives?: string;
-		training_partner?: string;
-		program_duration?: string;
-		location_type: ICourseLocationType;
-	};
-	extra_details: {
-		job_country?: string;
-		job_city?: string;
-		sector?: string;
-		functional_area?: string;
-		start_date?: Date | string;
-		expiry_date?: Date | string;
-		internal_hiring: string;
-	};
+	basic_details: ICourseBasicDetails;
+	extra_details: ICourseExtraDetails<string>;
 	preferable: {
 		languages: {language: string; level: string}[];
 	};
 	stages_clone: string[];
-	stage_template?: string;
+	stage_template: string;
 	visible_to_jobseeker: string;
 	translations: Record<string, ICourseTranslation>;
 }
@@ -151,6 +139,7 @@ export interface ICourseListResponse extends IElasticResponse {
 		}[];
 		total: {value: number; relation: string};
 	};
+	docs: ICourseListItem[];
 }
 
 export interface IUseCourseListReturn {
@@ -171,4 +160,39 @@ export interface ICourseItemProps {
 	course: ICourseListItem;
 	onEdit: (course: ICourseListItem) => void;
 	onClickDeleteOrRestore: (params: {actionType: ActionType; course: ICourseListItem}) => Promise<void>;
+}
+
+export interface IJobseekerCourseCardProps {
+	course: ICourseListItem;
+}
+
+export interface ICourseTranslationFields {
+	courseTitle: string;
+	courseDescription: string;
+	keyFeatures: string;
+	mainObjectives: string;
+	location: string | null;
+	languages: string;
+}
+
+export interface ICourseScheduleDetail {
+	label: string;
+	value: string;
+	icon: ReactNode;
+}
+
+export interface IJobseekerCourseDetailsSection {
+	key: string;
+	value: string | undefined;
+}
+
+export interface IJobseekerCourseDetailsSidebarField {
+	label: string;
+	value: string | ReactNode;
+}
+
+export interface ICourseDetailsParams {
+	course?: ICourse;
+	locale: string;
+	t: ITranslateFunction;
 }

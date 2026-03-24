@@ -236,7 +236,7 @@ export const mainSideNavLinkJobSeekerUser = ({
 			label: t('courses'),
 			icon: IconListDetails,
 			route: JOBSEEKER_ROUTES.ALL_COURSES,
-			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerAllCoursesPage({user}), // TODO: will be edited after implement permissions for courses
+			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerAllCoursesPage({user, websiteSettings}),
 			routesToActivate: [JOBSEEKER_ROUTES.ALL_COURSES, JOBSEEKER_ROUTES.MY_COURSES]
 		},
 		{

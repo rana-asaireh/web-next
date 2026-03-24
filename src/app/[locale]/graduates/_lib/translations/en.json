@@ -75,6 +75,22 @@
 		"course_restored_successfully": "Course {name} restored successfully",
 		"field_must_be_less_than": "{field} must be less than {value}",
 		"field_must_be_more_than": "{field} must be more than {value}",
-		"publish_course": "Publish Course"
+		"publish_course": "Publish Course",
+		"view_and_apply": "View & Apply",
+		"apply": "Apply Now",
+		"course_details": "Course Details",
+		"posted_on": "Posted On {date}",
+		"closes_on": "Closes On: {date}",
+		"expiry_date": "Expiry Date",
+		"apply_success": "Successfully applied to course",
+		"apply_error": "Failed to apply to course",
+		"apply_confirm_title": "Confirm Application",
+		"apply_confirm_message": "Are you sure you want to apply to this course?",
+		"confirm": "Confirm",
+		"applied": "Applied",
+		"no_courses_found": "No courses found",
+		"all_courses": "All Courses",
+		"not_available": "N/A",
+		"description": "Description"
 	}
 }

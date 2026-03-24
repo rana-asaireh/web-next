@@ -75,6 +75,22 @@
 		"course_restored_successfully": "تم استعادة دورة {name} بنجاح",
 		"field_must_be_less_than": "{field} يجب أن يكون أقل من {value}",
 		"field_must_be_more_than": "{field} يجب أن يكون أكثر من {value}",
-		"publish_course": "نشر الدورة"
+		"publish_course": "نشر الدورة",
+		"view_and_apply": "عرض والتقديم",
+		"apply": "تقديم الآن",
+		"course_details": "تفاصيل الدورة",
+		"posted_on": "نشرت في {date}",
+		"closes_on": "تاريخ الإغلاق: {date}",
+		"expiry_date": "تاريخ الانتهاء",
+		"apply_success": "تم التقديم على الدورة بنجاح",
+		"apply_error": "فشل التقديم على الدورة",
+		"apply_confirm_title": "تأكيد التقديم",
+		"apply_confirm_message": "هل أنت متأكد أنك تريد التقديم على هذه الدورة؟",
+		"confirm": "تأكيد",
+		"applied": "تم التقديم",
+		"no_courses_found": "لم يتم العثور على دورات",
+		"all_courses": "جميع الدورات",
+		"not_available": "غير متاح",
+		"description": "الوصف"
 	}
 }

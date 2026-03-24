@@ -71,6 +71,7 @@ export const PUBLIC_JOBS_ROUTES = {
 export const COURSES_ROUTES = {
 	LIST: '/jobs/courses',
 	CREATE: '/jobs/courses/create',
+	DETAILS: (id = '[id]'): string => `/public/courses/${id}`,
 	UPDATE: (id = '[id]'): string => `/jobs/courses/update/${id}`,
 	COURSE_APPLICATION: ({id}: {id: string}): string => `/admin/talent-acquisition/course-application/${id}`
 };
