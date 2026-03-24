@@ -37,8 +37,8 @@ const GraduateSearchPage = (): ReactNode => {
 			totalDocs={totalDocs}
 			contentLoading={<GraduateSearchListLoading />}
 			additionalParams={{
-				type: 'CourseApplication',
-				is_graduate: 'true'
+				type: ['CourseApplication'],
+				is_graduate: ['true']
 			}}
 			searchResetConfig={{
 				keysToRevalidate: [GRADUATE_SEARCH_API_LINKS.GRADUATE_SEARCH_LIST]

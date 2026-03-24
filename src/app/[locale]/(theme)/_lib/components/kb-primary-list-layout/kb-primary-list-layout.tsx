@@ -30,7 +30,7 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param page - Current page number for pagination
  * @param pages - Total number of pages available
  * @param isLoading - Loading state indicator
- * @param additionalParams - Static parameters as record of string or string array to be added to query URL
+ * @param additionalParams - Static parameters as a record of string arrays to be added to the query URL.
  * @param totalDocs - Number of documents/items in the current result set
  * @param contentLoading - Custom loading component for the content area
  * @param numberOfCards - Number of loading cards to display during loading state
@@ -54,8 +54,8 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  *  totalDocs={docs.length}
  *  searchCustomConfigs={{ customSearchKey: 'query' }}
  *  additionalParams={{
- *		type: 'CourseApplication',
- *		is_graduate: 'true'
+ *		type: ['CourseApplication'],
+ *		is_graduate: ['true']
  *  }}
  * >
  *  <ItemList items={items} />
@@ -86,7 +86,7 @@ const KbPrimaryListLayout = ({
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 
-	const searchParamsUrl: Record<string, string[]> = {};
+	let searchParamsUrl: Record<string, string[]> = {};
 
 	if (searchParams) {
 		for (const [key, value] of searchParams.entries()) {
@@ -97,14 +97,10 @@ const KbPrimaryListLayout = ({
 			}
 		}
 	}
-	// Merge static additionalParams into searchParamsUrl while ensuring unique parameter values
-	if (additionalParams) {
-		Object.entries(additionalParams).forEach(([key, value]) => {
-			const arrayValue = Array.isArray(value) ? value : [value];
-			searchParamsUrl[key] = [...new Set([...(searchParamsUrl[key] || []), ...arrayValue])];
-		});
-	}
-
+	searchParamsUrl = {
+		...searchParamsUrl,
+		...additionalParams
+	};
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: searchParamsUrl
 	});
