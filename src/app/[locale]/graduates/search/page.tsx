@@ -10,22 +10,15 @@ import GraduateCardItem from '@graduates/_lib/components/graduate-search-list/gr
 import {useTranslations} from 'next-intl';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {getGraduateSearchListPrimaryFilterSchema} from '@graduates/_lib/utils/graduate-search-schema';
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
+import {hasSuperAdminPermission} from '@users/_lib/utils/user-permissions';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 const GraduateSearchPage = (): ReactNode => {
 	const t = useTranslations('graduates_search');
 	const {userFullData} = useCurrentUserContext();
 	const {settings} = useWebsiteSettings();
-
 	const {graduateSearchListData, errorGraduateSearchList, isGraduateSearchListLoading} = useGraduateSearchList();
-	const isAdmin =
-		userFullData &&
-		hasPermissions({
-			requiredPermissions: [],
-			userPermissions: userFullData.permissions
-		});
-
+	const isAdmin = hasSuperAdminPermission({userPermissions: userFullData!.permissions});
 	const {page, totalPages, totalDocs, docs: graduateSearchListDocs = []} = graduateSearchListData || {};
 
 	return (
