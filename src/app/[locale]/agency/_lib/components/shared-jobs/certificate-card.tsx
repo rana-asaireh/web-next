@@ -51,7 +51,6 @@ export const CertificateCard = ({
 					/>
 				</Flex>
 				<Flex direction="column" gap="sm">
-					{/*<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canUpdateSalaryRangeSettings()}>*/}
 					<KbCardActionButton
 						color={LAYOUT_COLORS.HEADING}
 						icon={IconPencilMinus}
@@ -62,8 +61,7 @@ export const CertificateCard = ({
 							});
 						}}
 					/>
-					{/*</KbProtected>*/}
-					{/*<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canDeleteSalaryRangeSettings()}>*/}
+
 					<KbCardActionButton
 						color={LAYOUT_COLORS.DANGER_COLOR}
 						icon={IconTrash}
@@ -71,7 +69,6 @@ export const CertificateCard = ({
 							removeCertificate();
 						}}
 					/>
-					{/*</KbProtected>*/}
 				</Flex>
 			</Flex>
 		</Grid.Col>

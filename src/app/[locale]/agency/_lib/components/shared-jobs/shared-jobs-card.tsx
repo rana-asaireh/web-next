@@ -12,12 +12,15 @@ import {UploadCvModal} from '@agency/_lib/components/shared-jobs/upload-cv-modal
 import {ImportBulkCv} from '@agency/_lib/components/shared-jobs/import-bulk-cv';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.ReactElement => {
 	const tCore = useTranslations('core');
 	const t = useTranslations('agency');
 	const locale = useLocale();
 	const {userFullData} = useCurrentUserContext();
+	const {settings: websiteSettings} = useWebsiteSettings();
+	const isAgencyCandidateProtectedWorkFlow = websiteSettings?.apply_new_agency_work_flow ?? false;
 	const {type: userType} = (userFullData as IAdminUserData & IJobseekerUserData) || {};
 	const isAgencyUser = isAgency({userType});
 	const {job_post, created_at, cvs_uploaded, agency} = sharedJob || {};
@@ -30,7 +33,15 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 
 	return (
 		<KbLink
-			href={AGENCY_ROUTES.UPLOADED_JOB_APPLICATION({jobId: _id, jobTitle: title, id: agencyId})}
+			href={
+				isAgencyCandidateProtectedWorkFlow
+					? AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES({
+							jobId: _id,
+							jobTitle: title,
+							id: agencyId
+						})
+					: AGENCY_ROUTES.UPLOADED_JOB_APPLICATION({jobId: _id, jobTitle: title, id: agencyId})
+			}
 			underline={'never'}
 		>
 			<KbListPrimaryCard>
