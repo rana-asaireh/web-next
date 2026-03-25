@@ -9,12 +9,12 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useImportBulkCv} from '@agency/_lib/hooks/use-import-bulk-cv';
-import {IImportBulkCvProps} from '@agency/_lib/models/agency-shared-jobs.interface';
 
-export const ImportBulkCv = ({jobPostId}: IImportBulkCvProps): React.ReactElement => {
+export const ImportBulkCv = ({jobPostId, agencyId}: {jobPostId?: string; agencyId: string}): React.ReactElement => {
 	const {isMediumScreen} = useScreen();
 	const tCore = useTranslations('core');
 	const t = useTranslations('agency');
+
 	const {
 		methods,
 		inputSchema,
@@ -26,7 +26,7 @@ export const ImportBulkCv = ({jobPostId}: IImportBulkCvProps): React.ReactElemen
 		openImportModal,
 		closeImportModal,
 		isValidating
-	} = useImportBulkCv({jobPostId});
+	} = useImportBulkCv({jobPostId, agencyId});
 	const isImporting = methods.formState.isSubmitting || isValidating;
 	const errorMassage = error?.message || error?.errors?.[0]?.error?.message;
 

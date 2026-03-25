@@ -11,19 +11,38 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {Box, Grid, GridCol, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {AddCertificateModal} from '@agency/_lib/components/shared-jobs/add-certificate-modal';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {CertificateCard} from '@agency/_lib/components/shared-jobs/certificate-card';
 
-interface IUploadCvModalProps {
-	jobPostId?: string;
-	onSuccess?: () => void;
-}
-
-export const UploadCvModal = ({jobPostId}: IUploadCvModalProps): React.ReactElement => {
+export const UploadCvModal = ({jobPostId, agencyId}: {jobPostId?: string; agencyId: string}): React.ReactElement => {
 	const {isMediumScreen} = useScreen();
-	const {methods, inputSchema, onSubmit, isUploadCvModalOpened, openUploadCvModal, closeUploadCvModal, error} =
-		useUploadCv({
-			jobPostId
-		});
 	const t = useTranslations('agency');
+	const {settings: websiteSettings} = useWebsiteSettings();
+	const isAgencyCandidateProtectedWorkFlow = websiteSettings?.apply_new_agency_work_flow ?? false;
+
+	const {
+		methods,
+		inputSchema,
+		onSubmit,
+		isUploadCvModalOpened,
+		openUploadCvModal,
+		closeUploadCvModal,
+		error,
+		closeAddCertificateModal,
+		openAddCertificateModal,
+		isAddCertificateModalOpened,
+		addCertificate,
+		removeCertificate,
+		updateCertificate,
+		fields,
+		certificateData,
+		handleUpdateCertificate,
+		setCertificateData
+	} = useUploadCv({
+		jobPostId,
+		agencyId
+	});
 
 	return (
 		<>
@@ -58,6 +77,32 @@ export const UploadCvModal = ({jobPostId}: IUploadCvModalProps): React.ReactElem
 								</GridCol>
 							))}
 						</Grid>
+						{!isAgencyCandidateProtectedWorkFlow && (
+							<>
+								<Grid>
+									{fields?.map((certificateItem, index) => {
+										return (
+											<CertificateCard
+												certificateItem={certificateItem}
+												key={index}
+												removeCertificate={removeCertificate}
+												handleUpdateCertificate={handleUpdateCertificate}
+												index={index}
+											/>
+										);
+									})}
+								</Grid>
+								<AddCertificateModal
+									addCertificate={addCertificate}
+									updateCertificate={updateCertificate}
+									isAddCertificateModalOpened={isAddCertificateModalOpened}
+									openAddCertificateModal={openAddCertificateModal}
+									closeAddCertificateModal={closeAddCertificateModal}
+									certificateData={certificateData}
+									setCertificateData={setCertificateData}
+								/>
+							</>
+						)}
 						{error?.message && (
 							<Box mt="lg">
 								<KbBlockquoteMessage>

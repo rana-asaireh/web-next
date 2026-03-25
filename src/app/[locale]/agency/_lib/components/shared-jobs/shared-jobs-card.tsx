@@ -77,9 +77,17 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 							fw="normal"
 						>{`${t('assigned_on')} ${formatDate({dateString: created_at, locale})}`}</Text>
 						{isAgencyUser && (
-							<Flex gap="md" mt="md" direction={{base: 'column', md: 'row'}}>
-								<UploadCvModal jobPostId={_id} />
-								<ImportBulkCv jobPostId={_id} />
+							<Flex
+								gap="md"
+								mt="md"
+								direction={{base: 'column', md: 'row'}}
+								onClick={(e) => {
+									e.preventDefault();
+									e.stopPropagation();
+								}}
+							>
+								<UploadCvModal jobPostId={_id} agencyId={agencyId} />
+								<ImportBulkCv jobPostId={_id} agencyId={agencyId} />
 							</Flex>
 						)}
 					</Flex>

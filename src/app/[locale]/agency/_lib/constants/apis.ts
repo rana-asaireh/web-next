@@ -15,5 +15,7 @@ export const AGENCY_APIS = {
 	VALIDATE_BULK_CVS: '/agencies/bulk-cvs-upload',
 	VALIDATE_BULK_CANDIDATE: '/agencies/bulk-candidate-upload',
 	// Apply to job
-	ADD_CANDIDATE: '/agencies/add-candidate'
+	ADD_CANDIDATE: '/agencies/add-candidate',
+	APPLY_TO_JOB: '/agencies/apply-to-job',
+	FIELD_CUSTOMIZATION: '/field-customization/fields-visibility?type=upload_cv'
 };

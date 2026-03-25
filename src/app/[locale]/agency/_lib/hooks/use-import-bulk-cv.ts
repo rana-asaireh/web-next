@@ -11,19 +11,21 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {LANGUAGES} from '@bloovo/web-core/constants';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useError} from '@bloovo/web-core/hooks';
-import {
-	IBulkCvData,
-	IBulkCVObject,
-	IImportBulkCvProps,
-	IUseImportBulkCvReturn
-} from '@agency/_lib/models/agency-shared-jobs.interface';
+import {IBulkCvData, IBulkCVObject, IUseImportBulkCvReturn} from '@agency/_lib/models/agency-shared-jobs.interface';
 import {parseRow} from '@agency/_lib/utils/agency-shared-jobs';
 import {BULK_CANDIDATE_UPLOAD_SHEET_NAME, BULK_UPLOAD_SHEET_NAME} from '@agency/_lib/constants/constant';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 /**
  * Hook to manage bulk CV import functionality
  */
-export const useImportBulkCv = ({jobPostId}: IImportBulkCvProps = {}): IUseImportBulkCvReturn => {
+export const useImportBulkCv = ({
+	jobPostId,
+	agencyId
+}: {
+	jobPostId?: string;
+	agencyId: string;
+}): IUseImportBulkCvReturn => {
 	const t = useTranslations('agency');
 	const locale = useLocale();
 	const {settings: websiteSettings} = useWebsiteSettings();
@@ -37,6 +39,7 @@ export const useImportBulkCv = ({jobPostId}: IImportBulkCvProps = {}): IUseImpor
 	const methods = useZodForm<IBulkCvData>({
 		inputSchema: [inputSchema]
 	});
+
 	useEffect(() => {
 		return () => {
 			methods.reset({});
@@ -56,6 +59,7 @@ export const useImportBulkCv = ({jobPostId}: IImportBulkCvProps = {}): IUseImpor
 				method: 'PATCH',
 				payload: rows
 			});
+			await revalidateByBaseApiKeys({keysToRevalidate: [AGENCY_APIS.GET_SHEARED_JOBS({agencyId})]});
 		} catch (error) {
 			setErrors(error as Error);
 		}
