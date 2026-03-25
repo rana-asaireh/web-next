@@ -20,6 +20,7 @@ import {
 } from '@settings/_lib/utils/alert-templates/email-template-details.schema';
 import {
 	getDefaultEmailTemplateFormValues,
+	getDefaultAutomatedEmailConfigsValues,
 	extractTemplateFormData,
 	formatLanguagesAsTabs,
 	formatTemplateVariables,
@@ -69,6 +70,11 @@ export const useEmailTemplateForm = ({
 	const layoutTemplate = emailTemplates?.general?.find((template) => template.name === 'layout');
 	const layoutContent = layoutTemplate?.content;
 
+	const [toggles, setToggles] = useState({
+		delay_enabled: selectedTemplate?.is_delay ?? false,
+		schedule_email_enabled: selectedTemplate?.schedule_email_enabled ?? false
+	});
+
 	// Build form schemas based on usage type and selected language
 	const inputSchema = buildEmailTemplateInputSchema({
 		t,
@@ -76,7 +82,9 @@ export const useEmailTemplateForm = ({
 		alertType,
 		selectedLanguage,
 		isAddTemplateMode,
-		isCustomTemplate
+		isCustomTemplate,
+		delayEnabled: toggles.delay_enabled,
+		scheduleEmailEnabled: toggles.schedule_email_enabled
 	});
 	const enabledSchema = getEmailTemplateEnabledSchema({alertType});
 	const customTemplateSchema = getCustomTemplateSchema({t, locale});
@@ -85,13 +93,27 @@ export const useEmailTemplateForm = ({
 	const automatedEmailToggleSchema = getAutomatedEmailToggleSchema({t});
 	const emailTimingSchema = getEmailTimingSchema({t});
 	const referencePointSchema = getReferencePointSchema({t});
-	const methods = useZodForm<IEmailTemplateFormData>({inputSchema});
+	const methods = useZodForm<IEmailTemplateFormData>({
+		inputSchema
+	});
+
+	// Watch toggles and update local state to trigger schema rebuild
+	const watchedDelayEnabled = useWatch({control: methods.control, name: 'delay_enabled'});
+	const watchedScheduleEmailEnabled = useWatch({control: methods.control, name: 'schedule_email_enabled'});
+
+	useEffect(() => {
+		setToggles({
+			delay_enabled: !!watchedDelayEnabled,
+			schedule_email_enabled: !!watchedScheduleEmailEnabled
+		});
+	}, [watchedDelayEnabled, watchedScheduleEmailEnabled]);
 
 	// Determine if delay section should be shown based on template properties
 	const isDelayShown = Boolean(selectedTemplate?.is_delay && !selectedTemplate?.is_delay_hidden);
 
 	// Watch delay_enabled for conditional rendering
 	const delayEnabled = useWatch({control: methods.control, name: 'delay_enabled'});
+	const scheduleEmailEnabled = useWatch({control: methods.control, name: 'schedule_email_enabled'});
 
 	// Format languages for tab display
 	const languageTabs = formatLanguagesAsTabs({languages});
@@ -113,6 +135,24 @@ export const useEmailTemplateForm = ({
 			setSelectedLanguage(defaultLanguage.abbreviation.toUpperCase());
 		}
 	}, [defaultLanguage]);
+
+	// Handle delay toggle: reset newly entered data or restore original data
+	useEffect(() => {
+		if (delayEnabled && selectedTemplate?.delay) {
+			methods.setValue('delay', String(selectedTemplate.delay));
+		} else if (!delayEnabled && !selectedTemplate?.delay) {
+			methods.setValue('delay', '');
+		}
+	}, [delayEnabled, selectedTemplate, methods]);
+
+	// Handle schedule toggle: reset newly entered data or restore original template data
+	useEffect(() => {
+		if (scheduleEmailEnabled && selectedTemplate?.schedule_email_config) {
+			methods.setValue('schedule_email_config', {...selectedTemplate.schedule_email_config});
+		} else if (!scheduleEmailEnabled && !selectedTemplate?.schedule_email_enabled) {
+			methods.setValue('schedule_email_config', getDefaultAutomatedEmailConfigsValues());
+		}
+	}, [scheduleEmailEnabled, selectedTemplate, methods]);
 
 	// Reset form when template changes or when creating new template
 	useEffect(() => {

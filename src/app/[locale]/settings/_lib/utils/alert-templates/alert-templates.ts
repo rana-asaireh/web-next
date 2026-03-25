@@ -12,7 +12,12 @@ import {
 	getEmailTemplateEnabledSchema,
 	getEmailTemplateSubjectSchema,
 	getEmailTemplateContentSchema,
-	getCustomTemplateSchema
+	getCustomTemplateSchema,
+	getDelayEnabledToggleSchema,
+	getDelaySchema,
+	getAutomatedEmailToggleSchema,
+	getEmailTimingSchema,
+	getReferencePointSchema
 } from '@settings/_lib/utils/alert-templates/email-template-details.schema';
 import {AlertTemplatesTabValues} from '@settings/_lib/models/alert-templates/alert-templates.type';
 
@@ -24,7 +29,7 @@ const getDefaultTemplateValues = (): IEmailTemplateFields => ({
 	notification_content: ''
 });
 
-const getDefaultAutomatedEmailConfigsValues = () => ({
+export const getDefaultAutomatedEmailConfigsValues = (): IEmailTemplateFormData['schedule_email_config'] => ({
 	when: '',
 	reference_point: '',
 	days: 0,
@@ -199,7 +204,9 @@ export const buildEmailTemplateInputSchema = ({
 	alertType,
 	selectedLanguage,
 	isAddTemplateMode,
-	isCustomTemplate = false
+	isCustomTemplate = false,
+	delayEnabled = true,
+	scheduleEmailEnabled = true
 }: {
 	t: ITranslateFunction;
 	locale: string;
@@ -207,20 +214,30 @@ export const buildEmailTemplateInputSchema = ({
 	selectedLanguage: string;
 	isAddTemplateMode: boolean;
 	isCustomTemplate?: boolean;
+	delayEnabled?: boolean;
+	scheduleEmailEnabled?: boolean;
 }): InputSchema[] => {
 	const schemas: InputSchema[] = [];
-
 	// Include custom template fields for both creating and editing custom templates
 	if (isAddTemplateMode || isCustomTemplate) {
 		schemas.push(...getCustomTemplateSchema({t, locale}));
 	}
-
 	schemas.push(getEmailTemplateEnabledSchema({alertType}));
 	const subjectSchema = getEmailTemplateSubjectSchema({t, alertType, selectedLanguage});
 	if (subjectSchema) {
 		schemas.push(subjectSchema);
 	}
 	schemas.push(getEmailTemplateContentSchema({t, alertType, selectedLanguage}));
+	// Include delay and automated email configuration fields for validation if enabled
+	schemas.push(getDelayEnabledToggleSchema());
+	if (delayEnabled) {
+		schemas.push(getDelaySchema({t}));
+	}
+	schemas.push(getAutomatedEmailToggleSchema({t}));
+	if (scheduleEmailEnabled) {
+		schemas.push(getEmailTimingSchema({t}));
+		schemas.push(getReferencePointSchema({t}));
+	}
 
 	return schemas;
 };
@@ -386,7 +403,6 @@ const buildEmailUpdatePayload = ({
 		delay: calculateDelay(selectedTemplate, delay_enabled, delay),
 		schedule_email_enabled
 	};
-
 	updateCustomTemplateFields(payload, selectedTemplate, name, action);
 
 	if (schedule_email_enabled) {
@@ -453,7 +469,6 @@ const buildNotificationUpdatePayload = ({
 		notification_translations: notification_translations as IAlertTemplatesTranslations,
 		delay: calculateDelay(selectedTemplate, delay_enabled, delay)
 	};
-
 	updateCustomTemplateFields(payload, selectedTemplate, name, action);
 
 	return payload;

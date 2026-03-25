@@ -16,9 +16,7 @@ export const useAutomatedEmailConfigs = ({
 	const [isModalOpen, {open, close}] = useDisclosure(false);
 	const scheduleEmailEnabled = useWatch({control: methods.control, name: 'schedule_email_enabled'});
 	const scheduleEmailConfig = useWatch({control: methods.control, name: 'schedule_email_config'});
-	const emailScheduleLabel = scheduleEmailConfig
-		? `${scheduleEmailConfig.days}d, ${scheduleEmailConfig.hours}hr`
-		: '';
+	const emailScheduleLabel = `${scheduleEmailConfig?.days ?? 0}d, ${scheduleEmailConfig?.hours ?? 0}hr`;
 
 	const handleDateTimeSubmit = useCallback(
 		(values: {days: number; hours: number}) => {
