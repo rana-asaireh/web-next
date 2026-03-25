@@ -128,6 +128,7 @@ export interface IUploadCvReturn {
 	certificateData: IUpdateCertificateData;
 	handleUpdateCertificate: ({index, data}: {index: number; data: ICertificatesData}) => void;
 	setCertificateData: React.Dispatch<React.SetStateAction<IUpdateCertificateData>>;
+	fileUploadFields: InputSchema[];
 }
 
 /**

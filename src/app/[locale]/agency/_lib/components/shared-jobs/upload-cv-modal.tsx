@@ -8,7 +8,7 @@ import {useScreen} from '@bloovo/web-core/hooks';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useUploadCv} from '@agency/_lib/hooks/use-upload-cv';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {Box, Grid, GridCol, Text} from '@mantine/core';
+import {Box, Flex, Grid, GridCol, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {AddCertificateModal} from '@agency/_lib/components/shared-jobs/add-certificate-modal';
@@ -38,7 +38,8 @@ export const UploadCvModal = ({jobPostId, agencyId}: {jobPostId?: string; agency
 		fields,
 		certificateData,
 		handleUpdateCertificate,
-		setCertificateData
+		setCertificateData,
+		fileUploadFields
 	} = useUploadCv({
 		jobPostId,
 		agencyId
@@ -77,6 +78,16 @@ export const UploadCvModal = ({jobPostId, agencyId}: {jobPostId?: string; agency
 								</GridCol>
 							))}
 						</Grid>
+						<Flex bg="#f6f7fb" my="md" p="md" direction={'column'} bdrs={'md'}>
+							{!isAgencyCandidateProtectedWorkFlow && <Text>{t('summary')}</Text>}
+							<Grid gutter="md" mt="md">
+								{fileUploadFields?.map((schema) => (
+									<GridCol key={schema.name} span={schema.columnsSpan}>
+										<KbInputsRenderer inputSchema={schema} />
+									</GridCol>
+								))}
+							</Grid>
+						</Flex>
 						{!isAgencyCandidateProtectedWorkFlow && (
 							<>
 								<Grid>

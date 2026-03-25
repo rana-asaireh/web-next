@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import {getUploadCvSchema} from '@agency/_lib/utils/agency-shared-jobs.schema';
+import {getFileUploadFields, getUploadCvSchema} from '@agency/_lib/utils/agency-shared-jobs.schema';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useDisclosure} from '@mantine/hooks';
 import {
@@ -38,8 +38,9 @@ export const useUploadCv = ({jobPostId, agencyId}: {jobPostId?: string; agencyId
 		url: `${AGENCY_APIS.FIELD_CUSTOMIZATION}`
 	});
 	const inputSchema = getUploadCvSchema({t, isAgencyCandidateProtectedWorkFlow, fieldsValidations});
+	const fileUploadFields = getFileUploadFields({fieldsValidations, isAgencyCandidateProtectedWorkFlow, t});
 	const methods = useZodForm<IUploadCvData>({
-		inputSchema
+		inputSchema: [...inputSchema, ...fileUploadFields]
 	});
 	const {
 		append: addCertificate,
@@ -108,6 +109,7 @@ export const useUploadCv = ({jobPostId, agencyId}: {jobPostId?: string; agencyId
 		fields,
 		certificateData,
 		handleUpdateCertificate,
-		setCertificateData
+		setCertificateData,
+		fileUploadFields
 	};
 };

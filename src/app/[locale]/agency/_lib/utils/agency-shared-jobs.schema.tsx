@@ -309,21 +309,46 @@ export const getUploadCvSchema = ({
 					columnsSpan: DEFAULT_COLUMN_SPAN,
 					validations: getRequiredValidation(fieldsValidations, 'visa_expiry_date'),
 					outputDateFormatPattern: 'YYYY-MM-DD'
-				},
-				{
-					name: 'summary',
-					inputType: INPUT_TYPE.TEXT_AREA,
-					placeholder: t('summary'),
-					label: t('summary'),
-					minRows: 7,
-					validations: getRequiredValidation(fieldsValidations, 'summary'),
-					columnsSpan: FULL_WIDTH_COLUMN_SPAN
 				}
 			]
 		: [];
 
 	// File upload fields (always shown)
-	const fileUploadFields: InputSchema[] = [
+
+	// Combine all fields in the correct order
+	return [
+		...baseFields,
+		...dateOfBirthField,
+		...commonLookupFields,
+		...locationFields,
+		...experienceField,
+		...salaryAndAvailabilityFields,
+		...phoneField,
+		...visaAndSummaryFields
+	];
+};
+export const getFileUploadFields = ({
+	t,
+	isAgencyCandidateProtectedWorkFlow,
+	fieldsValidations = {}
+}: {
+	t: ITranslateFunction;
+	isAgencyCandidateProtectedWorkFlow: boolean;
+	fieldsValidations?: IFieldCustomization;
+}): InputSchema[] => {
+	return [
+		...(!isAgencyCandidateProtectedWorkFlow
+			? [
+					{
+						name: 'summary',
+						inputType: INPUT_TYPE.TEXT_AREA,
+						placeholder: t('summary'),
+						minRows: 7,
+						validations: getRequiredValidation(fieldsValidations, 'summary'),
+						columnsSpan: FULL_WIDTH_COLUMN_SPAN
+					}
+				]
+			: []),
 		{
 			name: 'profile_picture',
 			inputType: INPUT_TYPE.FILE_UPLOAD,
@@ -336,7 +361,7 @@ export const getUploadCvSchema = ({
 			dropzoneProps: {maxFiles: 1, maxSize: 3, deleteOnSubmit: true},
 			fileApiConfig: FILE_API_CONFIG_PUBLIC_BUCKET,
 			multiple: false,
-			columnsSpan: FULL_WIDTH_COLUMN_SPAN,
+			columnsSpan: isAgencyCandidateProtectedWorkFlow ? {md: 12, lg: 6} : FULL_WIDTH_COLUMN_SPAN,
 			validations: getRequiredValidation(fieldsValidations, 'profile_picture')
 		},
 		{
@@ -351,22 +376,9 @@ export const getUploadCvSchema = ({
 			dropzoneProps: {maxFiles: 1, maxSize: 3, deleteOnSubmit: true},
 			fileApiConfig: {...FILE_API_CONFIG, withLocalApiServer: true},
 			multiple: false,
-			columnsSpan: FULL_WIDTH_COLUMN_SPAN,
+			columnsSpan: isAgencyCandidateProtectedWorkFlow ? {md: 12, lg: 6} : FULL_WIDTH_COLUMN_SPAN,
 			validations: getRequiredValidation(fieldsValidations, 'cv')
 		}
-	];
-
-	// Combine all fields in the correct order
-	return [
-		...baseFields,
-		...dateOfBirthField,
-		...commonLookupFields,
-		...locationFields,
-		...experienceField,
-		...salaryAndAvailabilityFields,
-		...phoneField,
-		...visaAndSummaryFields,
-		...fileUploadFields
 	];
 };
 export const addCertificatesSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
