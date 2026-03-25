@@ -11,9 +11,9 @@ import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {useRouter} from 'next/navigation';
-import SubscriptionExpiry from '@theme/_lib/components/kb-main-header/subscription-expiry';
+import SubscriptionExpiry from '@system-admin/_lib/components/subscription-expiry/subscription-expiry';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@theme/permissions/subscription-expiry.permission';
+import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@/app/[locale]/system-admin/_lib/permissions/subscription-expiry.permission';
 
 const KbMainHeader = ({opened, toggle}: {opened?: boolean; toggle?: () => void}): ReactNode => {
 	const {userFullData, loading} = useCurrentUserContext();

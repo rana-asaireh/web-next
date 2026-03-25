@@ -11,7 +11,7 @@ import HeaderUserMenuMobileHeaderDrawer from './header-user-menu-mobile-header-d
 import {handleMenuItemClick} from '@theme/_lib/utils/header';
 import HeaderUserMenuList from './header-user-menu-list';
 import {HeaderLanguageSelector} from '@theme/_lib/components/kb-main-header/header-language-selector';
-import SubscriptionExpiry from '@theme/_lib/components/kb-main-header/subscription-expiry';
+import SubscriptionExpiry from '@system-admin/_lib/components/subscription-expiry/subscription-expiry';
 
 const HeaderUserMenuMobileDrawer = (): ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
@@ -27,7 +27,7 @@ const HeaderUserMenuMobileDrawer = (): ReactNode => {
 			</Group>
 			<KbDrawer onClose={close} withHeader={false} opened={opened} size="sm">
 				<HeaderUserMenuMobileHeaderDrawer close={close} userRoles={userRoles} />
-				<Box p="md" style={{'--cutout-card-bg': 'var(--mantine-color-white)'}}>
+				<Box p="md">
 					<SubscriptionExpiry />
 					<HeaderUserMenuList
 						menuItems={userMenuItems}

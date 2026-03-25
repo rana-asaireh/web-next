@@ -59,7 +59,7 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 						<KbMaintenanceBanner />
 						{<KbTestingModeBanner />}
 					</Box>
-					<Container fluid ref={headerRef} style={{'--cutout-card-bg': 'var(--mantine-color-white)'}}>
+					<Container fluid ref={headerRef}>
 						<KbMainHeader opened={isNavbarOpened} toggle={toggle} />
 					</Container>
 				</AppShell.Header>

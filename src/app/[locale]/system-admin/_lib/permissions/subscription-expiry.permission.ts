@@ -30,7 +30,7 @@ export const SUBSCRIPTION_EXPIRY_PERMISSIONS = {
 			userType &&
 			isAllowedUserTypeToPerformActions({
 				userType,
-				userTypes: [USER_TYPE.ADMIN, USER_TYPE.SYSTEM]
+				userTypes: [USER_TYPE.SYSTEM]
 			});
 
 		return {

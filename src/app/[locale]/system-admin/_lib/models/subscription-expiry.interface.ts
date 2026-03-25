@@ -40,7 +40,4 @@ export interface IUseSubscriptionExpiryContactEmails {
 	handleAddEmail: () => void;
 	handleRemoveEmail: (index: number) => void;
 	getFieldArray: ({schema, index}: {schema: InputSchema; index: number}) => InputSchema;
-	buildContactEmailFields: (
-		emails?: ISubscriptionExpiryPayload['contact_emails']
-	) => ISubscriptionExpiryFormValues['contact_emails'];
 }

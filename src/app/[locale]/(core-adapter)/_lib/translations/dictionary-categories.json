@@ -111,6 +111,17 @@
 			}
 		},
 		{
+			"key": "subscription_expiry",
+			"translations": {
+				"AR": {
+					"name": "انتهاء الاشتراك"
+				},
+				"EN": {
+					"name": "Subscription Expiry"
+				}
+			}
+		},
+		{
 			"key": "notifications",
 			"translations": {
 				"AR": {

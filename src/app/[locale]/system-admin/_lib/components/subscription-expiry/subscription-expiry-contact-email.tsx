@@ -1,12 +1,10 @@
-'use client';
-
 import {ReactNode} from 'react';
 import {Box, Grid, Stack, Text} from '@mantine/core';
 import {IconPlus, IconTrash} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {KbInputsRenderer, KbCardActionButton, KbButton, InputSchema} from '@bloovo/web-core/ui';
-import useSubscriptionExpiryContactEmails from '../../hooks/subscription-expiry/use-subscription-expiry-contact-emails';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import useSubscriptionExpiryContactEmails from '@system-admin/_lib/hooks/subscription-expiry/use-subscription-expiry-contact-emails';
 
 const SubscriptionExpiryContactEmails = ({contactEmailsSchema}: {contactEmailsSchema: InputSchema}): ReactNode => {
 	const t = useTranslations('subscription_expiry');
@@ -21,8 +19,8 @@ const SubscriptionExpiryContactEmails = ({contactEmailsSchema}: {contactEmailsSc
 					return (
 						<Grid.Col span={{base: 12, md: 4}} key={field.id}>
 							<Grid gutter="xs">
-								{renderedSchemaFields.map((schemaField, schemaIndex) => (
-									<Grid.Col span="auto" key={`${field.id}-${schemaField?.name ?? schemaIndex}`}>
+								{renderedSchemaFields.map((schemaField) => (
+									<Grid.Col span="auto" key={`${field.id}-${schemaField?.name}`}>
 										<KbInputsRenderer
 											inputSchema={getFieldArray({
 												schema: schemaField,
@@ -51,8 +49,7 @@ const SubscriptionExpiryContactEmails = ({contactEmailsSchema}: {contactEmailsSc
 						label: t('add_contact_email'),
 						variant: 'outline',
 						leftSection: <IconPlus size={16} />,
-						fullWidth: false,
-						type: 'button'
+						fullWidth: false
 					}}
 					onClick={handleAddEmail}
 				/>

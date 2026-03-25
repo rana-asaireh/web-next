@@ -15,7 +15,7 @@ import {
 import {KbButton, KbError} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useSubscriptionExpiry} from '@system-admin/_lib/hooks/subscription-expiry/use-subscription-expiry';
-import useSubscriptionExpiryForm from '@system-admin/_lib/hooks/subscription-expiry/use-subscription-expiry-form';
+import useSubscriptionExpiryFormSubmit from '@system-admin/_lib/hooks/subscription-expiry/use-subscription-expiry-form-submit';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import SubscriptionExpiryAccountManager from '@system-admin/_lib/components/subscription-expiry/subscription-expiry-account-manager';
 
@@ -28,7 +28,7 @@ const SubscriptionExpiryPage = (): React.ReactElement => {
 		subscriptionExpiryDateSchema,
 		contactEmailsSchema,
 		subscriptionExpiryAccountManagerSchema
-	} = useSubscriptionExpiryForm();
+	} = useSubscriptionExpiryFormSubmit();
 
 	const handleFormSubmit = async (values: ISubscriptionExpiryFormValues): Promise<void> => {
 		const payload: ISubscriptionExpiryPayload = {
@@ -45,7 +45,7 @@ const SubscriptionExpiryPage = (): React.ReactElement => {
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(handleFormSubmit, handleFormErrors)}>
 				<KbListPrimaryCard>
-					<Stack w={{xxl: '60%'}} gap="md">
+					<Stack w={{xxl: '70%'}} gap="md">
 						<SubscriptionExpiryNotificationSettings
 							subscriptionExpiryRolesSchema={subscriptionExpiryRolesSchema}
 						/>

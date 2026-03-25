@@ -6,7 +6,11 @@ import {ROLES_LINKS} from '@settings/_lib/constants/api';
 import {IRole} from '@users/_lib/models/user-data.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import dayjs from 'dayjs';
-import {IContactEmailFormValue} from '@system-admin/_lib/models/subscription-expiry.interface';
+import {
+	IContactEmailFormValue,
+	ISubscriptionExpiryFormValues,
+	ISubscriptionExpiryPayload
+} from '@system-admin/_lib/models/subscription-expiry.interface';
 
 export const getSubscriptionExpiryRolesSchema = ({
 	t,
@@ -171,6 +175,9 @@ export const getSubscriptionExpiryAccountManagerSchema = ({
 	];
 };
 
-export const createContactEmailField = (value = ''): IContactEmailFormValue => ({
-	value
-});
+export const createContactEmailField = (value = ''): IContactEmailFormValue => ({value});
+export const buildContactEmailFields = (
+	emails?: ISubscriptionExpiryPayload['contact_emails']
+): ISubscriptionExpiryFormValues['contact_emails'] => {
+	return emails?.length ? emails.map((email) => createContactEmailField(email)) : [createContactEmailField()];
+};

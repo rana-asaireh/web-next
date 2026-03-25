@@ -1,6 +1,6 @@
-import {isAllowedUserTypeToPerformActions} from '@/app/[locale]/(users)/_lib/utils/user-permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {isAllowedUserTypeToPerformActions} from '@users/_lib/utils/user-permissions';
 
 /**
  * Checks if the user is allowed to access Subscription Expiry settings page.

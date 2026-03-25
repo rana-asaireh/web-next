@@ -1,4 +1,4 @@
-.subscriptionExpiryCard {
+.subscriptionExpiryCutoutCard {
 	/* ------------------------ CSS Variables ------------------------ */
 	--w: 100px; /* Width of the corner inner box */
 	--h: 30px; /* Height of the corner inner box */
@@ -41,7 +41,7 @@
 	}
 }
 
-:dir(rtl) .subscriptionExpiryCard {
+:dir(rtl) .subscriptionExpiryCutoutCard {
 	--cnr: right bottom;
 	--w: 80px;
 	min-width: 225px;
