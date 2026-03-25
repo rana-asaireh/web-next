@@ -2,7 +2,8 @@ import {
 	AGENCY_CANDIDATE_FIELDS_MAP_ARABIC,
 	AGENCY_CANDIDATE_FIELDS_MAP_ENGLISH,
 	FIELDS_MAP_ARABIC,
-	FIELDS_MAP_ENGLISH
+	FIELDS_MAP_ENGLISH,
+	SPISICAL_FIELD_KEYS
 } from '@agency/_lib/constants/constant';
 import {formatDate} from '@bloovo/web-core/utils';
 import {
@@ -50,11 +51,17 @@ export const parseRow = ({
 		const cellData = getCellValue(firstRow, row, fieldLabel);
 		const textValue = cellData?.text || undefined;
 
-		if (key === 'job_post') {
+		if (key === SPISICAL_FIELD_KEYS.JOB_POST) {
 			newRow[key] = jobPostId;
-		} else if (key === 'cvs' || key === 'certificates') {
-			newRow[key as 'cvs' | 'certificates'] = textValue?.split(',').map((s) => s.trim());
-		} else if (key === 'date_of_birth' || key === 'availability' || key === 'visa_expiry_date') {
+		} else if (key === SPISICAL_FIELD_KEYS.CVS || key === SPISICAL_FIELD_KEYS.CERTIFICATE) {
+			newRow[key as typeof SPISICAL_FIELD_KEYS.CVS | typeof SPISICAL_FIELD_KEYS.CERTIFICATE] = textValue
+				?.split(',')
+				.map((s) => s.trim());
+		} else if (
+			key === SPISICAL_FIELD_KEYS.DATE_OF_BIRTH ||
+			key === SPISICAL_FIELD_KEYS.AVAILABILITY ||
+			key === SPISICAL_FIELD_KEYS.VISA_EXPIRY_DATE
+		) {
 			const value = cellData?.value;
 			(newRow as Record<string, string | undefined>)[key] = formatDate({
 				dateString: value as string,

@@ -1,4 +1,4 @@
-import {IElasticResponse, IKbListCardItem, InputSchema, ITranslations} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, IKbTab, InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {
 	FieldArrayWithId,
@@ -10,30 +10,33 @@ import {
 import React from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {addCertificatesSchema} from '@agency/_lib/utils/agency-shared-jobs.schema';
+import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import {IAgency, IAgencyDetailsStatistics} from '@agency/_lib/models/agency.interface';
 
+export interface IJobPost {
+	_id: string;
+	job_post_number: string;
+	basic_details: {
+		number_of_vacancies: number;
+		org_structure: {
+			name: string;
+		};
+		title: string;
+	};
+	extra_details: {
+		job_city: {
+			translations: ITranslations;
+		}[];
+		job_country: {
+			translations: ITranslations;
+		};
+	};
+}
 export interface ISharedJob extends Omit<IKbListCardItem, 'job_post'> {
 	search_field: string;
 	created_at: string;
 	cvs_uploaded: number;
-	job_post: {
-		_id: string;
-		job_post_number: string;
-		basic_details: {
-			number_of_vacancies: number;
-			org_structure: {
-				name: string;
-			};
-			title: string;
-		};
-		extra_details: {
-			job_city: {
-				translations: ITranslations;
-			}[];
-			job_country: {
-				translations: ITranslations;
-			};
-		};
-	};
+	job_post: IJobPost;
 	agency: {
 		_id: string;
 	};
@@ -238,4 +241,14 @@ export interface ICertificateCardProps {
 	removeCertificate: () => void;
 	handleUpdateCertificate: ({index, data}: {index: number; data: ICertificatesData}) => void;
 	index: number;
+}
+export interface IAgencySharedJobsDetailsReturn {
+	agency: IAgency | null;
+	handleChangeTab: ({value}: {value: string}) => void;
+	agencyTabs: IKbTab[];
+	statistics?: IAgencyDetailsStatistics | null;
+}
+export interface IAgencySharedJobsDetailsProps {
+	agencyId: string;
+	router: AppRouterInstance;
 }

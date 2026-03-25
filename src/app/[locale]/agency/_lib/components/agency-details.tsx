@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import {Box, Grid} from '@mantine/core';
 import {AgencyItemDetails} from '@agency/_lib/components/agency-item-details';

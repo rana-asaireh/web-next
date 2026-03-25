@@ -100,3 +100,11 @@ export const AGENCY_CANDIDATE_FIELDS_MAP_ARABIC: IAgencyCandidateFieldsMap = {
  */
 export const BULK_UPLOAD_SHEET_NAME = 'CV Upload';
 export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Candidate Upload';
+export const SPISICAL_FIELD_KEYS = {
+	JOB_POST: 'job_post',
+	CVS: 'cvs',
+	CERTIFICATE: 'certificates',
+	DATE_OF_BIRTH: 'date_of_birth',
+	AVAILABILITY: 'availability',
+	VISA_EXPIRY_DATE: 'visa_expiry_date'
+} as const;

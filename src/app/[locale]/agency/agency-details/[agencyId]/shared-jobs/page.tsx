@@ -1,5 +1,3 @@
-'use client';
-
 import React, {use} from 'react';
 import {AgencyDetails} from '@agency/_lib/components/agency-details';
 

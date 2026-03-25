@@ -22,6 +22,12 @@ import {USER_PERMISSIONS} from '../constants/user-permissions.constant';
 export const isAdmin = ({userType}: {userType: UserType}): boolean => {
 	return userType === USER_TYPE.ADMIN;
 };
+
+/**
+ * Checks if the user is an agency.
+ * @param userType - The type of the user.
+ * @returns boolean if the user is an agency
+ */
 export const isAgency = ({userType}: {userType: UserType}): boolean => {
 	return userType === USER_TYPE.AGENCY;
 };
