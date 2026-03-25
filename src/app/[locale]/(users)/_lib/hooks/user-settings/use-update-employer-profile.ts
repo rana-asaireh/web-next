@@ -96,7 +96,7 @@ export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 				keysToRevalidate: [CURRENT_USER_APIS.ME]
 			});
 			showSuccessToast({
-				message: t('employer_profile_updated_successfully')
+				message: t('profile_updated_successfully')
 			});
 		} catch (error) {
 			setErrors(error as Errors);
