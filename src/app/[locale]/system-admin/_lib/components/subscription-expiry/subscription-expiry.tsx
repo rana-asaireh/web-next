@@ -38,7 +38,6 @@ const SubscriptionExpiry = (): ReactNode => {
 				direction={{base: 'column', md: 'row'}}
 				align={{base: 'start', md: 'center'}}
 				gap="md"
-				style={{'--cutout-card-bg': 'var(--mantine-color-white)'}}
 			>
 				<SubscriptionDetailsCard>
 					<Stack p={'sm'} gap={0}>
