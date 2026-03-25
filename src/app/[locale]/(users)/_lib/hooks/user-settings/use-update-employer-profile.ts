@@ -33,12 +33,15 @@ export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 	const getDefaultValues = () => {
 		const employerInfo = adminData?.employer_info as IEmployerInfo;
 		const employerCompany = employerInfo?.employer_company as IEmployerCompanyInfo;
+		const {first_name, last_name, phone_number, email} = adminData;
 
 		const formData: IUpdateEmployerProfileFormData = {
-			...adminData,
+			first_name,
+			last_name,
+			phone_number,
+			login_email: email,
 			...employerInfo,
 			...employerCompany,
-			login_email: adminData.email,
 			establishment_date: !!employerCompany.establishment_date
 				? dayjs(employerCompany.establishment_date).toDate()
 				: null
