@@ -45,7 +45,7 @@ const JobseekerCourseCard = ({course}: IJobseekerCourseCardProps): ReactNode => 
 							gap="sm"
 							direction={{base: 'column', sm: 'row'}}
 						>
-							<Box>
+							<Box miw="20%">
 								{location && (
 									<Text fz="sm" c="gray.7">
 										{location}
@@ -60,7 +60,7 @@ const JobseekerCourseCard = ({course}: IJobseekerCourseCardProps): ReactNode => 
 									</Text>
 								)}
 							</Box>
-							<SimpleGrid w={{base: '100%', sm: 'auto'}} cols={{base: 2, xl: 4}} spacing="md">
+							<SimpleGrid w={{base: '100%', sm: '80%'}} cols={{base: 2, xl: 4}} spacing="md">
 								{infoFields.map(({label, value, icon}) => (
 									<KbPillInfoItem key={label} label={label} value={value} icon={icon} />
 								))}
