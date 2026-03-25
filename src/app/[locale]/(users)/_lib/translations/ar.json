@@ -174,7 +174,7 @@
 		"select": "اختر",
 		"company_email": "البريد الإلكتروني للشركة",
 		"login_email": "البريد الإلكتروني لتسجيل الدخول",
-		"employer_profile_updated_successfully": "تم تحديث ملف صاحب العمل بنجاح"
+		"employer_profile_updated_successfully": "تم تعديل الملف بنجاح!"
 	},
 	"job_seeker": {
         "name_hint": "يمكن ان يحتوي على احرف، مسافة واحدة عالاكثر وعلامة الشرطة (-)"

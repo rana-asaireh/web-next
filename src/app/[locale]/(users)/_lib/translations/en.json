@@ -174,7 +174,7 @@
 		"select": "Select",
 		"company_email": "Company Email",
 		"login_email": "Login Email",
-		"employer_profile_updated_successfully": "Employer profile updated successfully"
+		"employer_profile_updated_successfully": "Profile updated successfully!"
 	},
 	"job_seeker": {
 		"name_hint": "Must only contain alphabetical characters, up to one space or hyphens (-)"
