@@ -42,13 +42,8 @@ const useCoursesList = (): IUseCourseListReturn => {
 		});
 	};
 
-	const courses =
-		data?.hits?.hits?.map((hit) => ({
-			...hit._source,
-			_id: hit._id
-		})) ?? [];
-
-	const totalDocs = data?.hits?.total?.value ?? 0;
+	const courses = data?.docs || [];
+	const totalDocs = data?.totalDocs || 0;
 
 	return {
 		data,
