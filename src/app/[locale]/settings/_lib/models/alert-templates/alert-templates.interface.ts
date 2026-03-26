@@ -77,7 +77,7 @@ export interface IEmailTemplate extends ICommonEmailStatuses, IAuditMetadata {
 	delay?: number | null;
 	action?: string;
 	schedule_email_enabled?: boolean;
-	schedule_email_config?: IScheduleEmailConfig;
+	schedule_email_config?: IScheduleEmailConfig | null;
 	enable_send_email?: boolean;
 	dateTime?: string;
 }

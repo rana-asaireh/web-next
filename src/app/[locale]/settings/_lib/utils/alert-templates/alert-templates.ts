@@ -321,9 +321,7 @@ const buildCreatePayload = ({
 		schedule_email_enabled
 	};
 
-	if (schedule_email_enabled) {
-		payload.schedule_email_config = {when, reference_point, days, hours};
-	}
+	payload.schedule_email_config = schedule_email_enabled ? {when, reference_point, days, hours} : null;
 
 	return payload;
 };
@@ -405,9 +403,7 @@ const buildEmailUpdatePayload = ({
 	};
 	updateCustomTemplateFields(payload, selectedTemplate, name, action);
 
-	if (schedule_email_enabled) {
-		payload.schedule_email_config = {when, reference_point, days, hours};
-	}
+	payload.schedule_email_config = schedule_email_enabled ? {when, reference_point, days, hours} : null;
 
 	return payload;
 };
