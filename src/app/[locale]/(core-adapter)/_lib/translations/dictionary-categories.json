@@ -880,6 +880,17 @@
 				}
 			}
 		},
+      {
+        "key": "graduates_search",
+        "translations": {
+          "AR": {
+            "name": "البحث عن الخريجين"
+          },
+          "EN": {
+            "name": "Graduates Search"
+          }
+        }
+      },
 		{
 			"key": "granted_users",
 			"translations": {
@@ -1009,17 +1020,6 @@
 				},
 				"EN": {
 					"name": "Companies"
-				}
-			}
-		},
-		{
-			"key": "courses",
-			"translations": {
-				"AR": {
-					"name": "الدورات"
-				},
-				"EN": {
-					"name": "Courses"
 				}
 			}
 		},

@@ -7,3 +7,8 @@ export const COURSES_APIS = {
 	DELETE: (id: string, restore = false): string => `/courses/${id}?_restore=${restore}`,
 	APPLY_COURSE: '/course-applications'
 };
+export const GRADUATE_SEARCH_API_LINKS = {
+	GRADUATE_SEARCH_LIST: '/job-applications',
+	LINK_CANDIDATE_WITH_COMPANY: (id: string): string => `/course-applications/${id}/link`,
+	UNLINK_CANDIDATE_WITH_COMPANY: (id: string): string => `/course-applications/${id}/unlink`
+};

@@ -73,6 +73,8 @@ import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permi
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
+import {GRADUATE_SEARCH_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
+import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
@@ -356,6 +358,18 @@ export const mainSideNavLinkAdminUser = ({
 				websiteSettings
 			}),
 			routesToActivate: []
+		},
+		{
+			label: t('graduated_candidates'),
+			route: getRouteWithLocale({
+				route: GRADUATES_ROUTES.LIST
+			}),
+			icon: IconListDetails,
+			isVisible: GRADUATE_SEARCH_PERMISSIONS.canViewGraduateSearchPage({
+				user,
+				websiteSettings
+			}).isVisible,
+			routesToActivate: [GRADUATES_ROUTES.LIST]
 		},
 		{
 			label: t('multi-employer'),
