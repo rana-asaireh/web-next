@@ -11,6 +11,7 @@ import {FILES_GUARDS} from '@files/_lib/route-guards';
 import {AGENCY_GUARDS} from '@agency/_lib/route-guards';
 import {SYSTEM_ADMIN_GUARDS} from '@system-admin/_lib/route-guards';
 import {GRADUATES_GUARDS} from '@graduates/_lib/route-guards';
+import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 
 export const ROUTES = {
 	LANDING_PAGE: '/',
