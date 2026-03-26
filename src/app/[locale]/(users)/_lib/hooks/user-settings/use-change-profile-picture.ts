@@ -14,7 +14,7 @@ import {
 } from '@users/_lib/models/user-settings.interface';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useCurrentUserContext} from '@providers/current-user-provider';
-import {updateUserDataInStorage} from '@users/_lib/utils/users-storage';
+import {updateUserDataInStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 
 export const useChangeProfilePicture = ({
 	onFileUploadEnd

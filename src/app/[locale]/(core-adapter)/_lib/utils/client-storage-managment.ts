@@ -7,6 +7,7 @@ import {
 	setLocalStorage,
 	setSessionStorage
 } from '@bloovo/web-core/utils';
+import {setCurrentUser, getCurrentUser} from '@users/_lib/utils/users-management';
 
 /**
  * Stores user in either localStorage (if remember=true)
@@ -47,4 +48,37 @@ export const hasUserInStorage = (): boolean => {
 	const sessionUser = getSessionStorage({name: 'user'});
 
 	return !!(localUser || sessionUser);
+};
+
+/**
+ * Updates user data in both cookie and storage (local or session based on rememberMe).
+ *
+ * @param newUserData - Partial user data to update
+ * @param user - current user data
+ */
+export const updateUserDataInStorage = async ({
+	newUserData,
+	user
+}: {
+	newUserData: Partial<IUserFullData>;
+	user?: IUserFullData;
+}): Promise<void> => {
+	const currentUserCookie = await getCurrentUser();
+	const remember = !!currentUserCookie?.rememberMe;
+
+	if (!currentUserCookie) return;
+
+	await setCurrentUser({
+		userData: {...currentUserCookie, ...newUserData},
+		remember
+	});
+
+	setUserDataStorage({
+		user: {
+			user: {...user, ...newUserData} as IUserFullData,
+			token: currentUserCookie.accessToken,
+			refresh_token: currentUserCookie.refreshToken
+		},
+		remember
+	});
 };

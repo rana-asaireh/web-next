@@ -19,7 +19,7 @@ import {
 import {getUpdateEmployerProfileSchema} from '@users/_lib/utils/user-settings/update-employer-profile-schema';
 import dayjs from 'dayjs';
 import {STANDARD_DATE_FORMAT} from '@core-adapter/_lib/constant/general';
-import {updateUserDataInStorage} from '@users/_lib/utils/users-storage';
+import {updateUserDataInStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 
 export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 	const t = useTranslations('user_settings');
