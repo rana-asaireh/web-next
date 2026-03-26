@@ -85,16 +85,11 @@ import {isAllowedToAccessSurveyBuilderLayoutList} from '@settings/(main-layout-w
 import {isAllowedToAccessSurveyBuilderLayoutCreate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/create/_guards/guard';
 import {isAllowedToAccessSurveyBuilderLayoutUpdate} from '@settings/(main-layout-with-side-navigation)/survey-builder/layout/update/[id]/_guards/guard';
 import {isAllowedToAccessOrganizationStructureSettings} from '@settings/(main-layout-with-side-navigation)/org-structure/_guards/guard';
-import {appendScreenVisibilityCheckToGuards} from '@auth/_lib/utils/guard-utils';
-import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
-import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
-import {isAllowedToAccessCompaniesList} from '@settings/(main-layout-with-side-navigation)/companies/_guards/guards';
 import {isAllowedToAccessHiringProgram} from '../(main-layout-with-side-navigation)/hiring-program/_guards/guard';
 import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-navigation)/hiring-program/create/_guards/guard';
 import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-navigation)/hiring-program/update/[id]/_guards/guard';
 import {isAllowedToAccessCreateOrganizationStructure} from '../(main-layout-with-side-navigation)/org-structure/create/_guards/guard';
 import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-side-navigation)/evaluation-form/theme/_guards/guard';
-import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {isAllowedToAccessStagesBuilder} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
 import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {appendScreenVisibilityCheckToGuards} from '@auth/_lib/utils/guard-utils';
