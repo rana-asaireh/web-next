@@ -136,6 +136,7 @@
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
+		"courses": "Courses",
 		"jobs": "Jobs",
 		"courses": "Courses",
 		"my_courses": "My Courses",
@@ -162,6 +163,8 @@
 		"countries_cities": "Countries & Cities",
 		"education_level": "Education Levels",
 		"universities": "Universities",
+	    "pending_shared_applicants":"Pending Shared Applicants",
+        "completed_shared_applicants":"Completed Shared Applicants",
 		"study_major": "Study Majors",
 		"experience_level": "Experience Levels",
 		"gender": "Gender",

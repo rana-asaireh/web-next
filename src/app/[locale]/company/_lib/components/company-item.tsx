@@ -51,19 +51,14 @@ const CompanyItem = ({company, onEdit, onClickDeleteOrRestore}: ICompanyItemProp
 				<Stack gap="sm" px="md">
 					<CompanyInfoItem label={t('cr_number')} value={cr_number ?? t('not_found')} />
 					<CompanyInfoItem
-						label={t('country')}
+						label={t('location')}
 						value={
-							!!country
-								? getFieldTranslation({field: country, locale, translationKey: 'job_post'})
-								: t('not_found')
-						}
-					/>
-					<CompanyInfoItem
-						label={t('city')}
-						value={
-							!!city
-								? getFieldTranslation({field: city, locale, translationKey: 'job_post'})
-								: t('not_found')
+							<>
+								{!!city && getFieldTranslation({field: city, locale, translationKey: 'job_post'})}
+								{!!city && !!country && t('comma')}
+								{!!country && getFieldTranslation({field: country, locale, translationKey: 'job_post'})}
+								{!city && !country && t('not_found')}
+							</>
 						}
 					/>
 					<CompanyInfoItem

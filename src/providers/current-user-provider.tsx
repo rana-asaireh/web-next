@@ -28,7 +28,7 @@ export const UserProvider = ({
 }): JSX.Element => {
 	const {currentUserPermissions: permissions, userLightData, userFullData, loading} = useCurrentUser();
 	const {isAllowedToAccessRoute, isPermissionCheckComplete} = useLayoutGuard({
-		userFullData: {...userFullData, permissions} as IUserFullData
+		userFullData: {...userFullData, permissions, accessToken: userLightData?.accessToken} as IUserFullData
 	});
 	const pathname = usePathname();
 

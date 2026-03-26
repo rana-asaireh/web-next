@@ -2,11 +2,11 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 
-export const coursesListPrimaryFilterSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => [
+export const getJobSeekerAllCoursesFilters = ({t}: {t: ITranslateFunction}): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'title',
-		placeholder: t('enter_course_title'),
+		placeholder: t('enter'),
 		isDebounced: true,
 		filterConfig: {
 			accordianLabel: 'course_title'
@@ -15,7 +15,7 @@ export const coursesListPrimaryFilterSchema = ({t}: {t: ITranslateFunction}): In
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'job_code',
-		placeholder: t('enter_course_id'),
+		placeholder: t('enter'),
 		isDebounced: true,
 		filterConfig: {
 			accordianLabel: 'course_id'
@@ -65,11 +65,15 @@ export const coursesListPrimaryFilterSchema = ({t}: {t: ITranslateFunction}): In
 			isFilterInput: true,
 			accordianLabel: 'language'
 		}
-	},
+	}
+];
+
+export const coursesListPrimaryFilterSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => [
+	...getJobSeekerAllCoursesFilters({t}),
 	{
 		inputType: INPUT_TYPE.DATE_PICKER,
 		name: 'start_date',
-		placeholder: t('select_start_date'),
+		placeholder: t('select'),
 		outputDateFormatPattern: 'YYYY-MM-DD',
 		type: 'range',
 		isDebounced: true,
@@ -82,7 +86,7 @@ export const coursesListPrimaryFilterSchema = ({t}: {t: ITranslateFunction}): In
 	{
 		inputType: INPUT_TYPE.DATE_PICKER,
 		name: 'end_date',
-		placeholder: t('select_end_date'),
+		placeholder: t('select'),
 		outputDateFormatPattern: 'YYYY-MM-DD',
 		type: 'range',
 		isDebounced: true,

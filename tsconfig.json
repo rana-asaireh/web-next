@@ -79,11 +79,11 @@
       "@graduates/*": [
         "./src/app/[locale]/graduates/*"
       ],
-      "@company/*": [
-        "./src/app/[locale]/company/*"
-      ],
       "@files/*": [
         "./src/app/[locale]/files/*"
+      ],
+      "@company/*": [
+        "./src/app/[locale]/company/*"
       ],
       "@locale/*": [
         "./src/app/[locale]/*"

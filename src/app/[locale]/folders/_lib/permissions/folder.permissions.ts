@@ -7,7 +7,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 export const FOLDERS_PERMISSIONS = {
-	canViewFolderPage: ({
+	canViewFoldersPage: ({
 		websiteSettings,
 		user
 	}: {

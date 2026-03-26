@@ -13,6 +13,7 @@ import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IJobApplications} from '@jobs/_lib/models/job-applications';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {KbStepperTabs} from '@bloovo/web-core/ui';
 import {updateQueryString} from '@bloovo/web-core/utils';
@@ -30,6 +31,7 @@ export const StepperWrapper = (): React.ReactNode => {
 	});
 	const jobPostId = jobPostData?._id;
 	const {userFullData: userData} = useCurrentUserContext();
+	const {settings: websiteSettings} = useWebsiteSettings();
 
 	const [stage, setStage] = useState<string | null>(null);
 	const lang = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
@@ -39,8 +41,8 @@ export const StepperWrapper = (): React.ReactNode => {
 				stageId === ALL_APPLICATIONS_STAGE_NAME
 					? {}
 					: {
-						stage: stageId
-					},
+							stage: stageId
+						},
 			pathname,
 			router
 		});
@@ -59,7 +61,7 @@ export const StepperWrapper = (): React.ReactNode => {
 		<>
 			{jobPostData && (
 				<Stack>
-					<KbBack route={JOBS_ROUTES.JOBS(userData)} />
+					<KbBack route={JOBS_ROUTES.JOBS({t, user: userData, websiteSettings})} />
 					<KbStepperTabs
 						tabsList={[
 							{

@@ -15,15 +15,15 @@ export const getUserRoles = ({
 }): string => {
 	return roles?.length
 		? (roles as IRole[])
-			.map((role: IRole) => {
-				const translation = getFieldTranslation({
-					locale,
-					field: role
-				});
+				.map((role: IRole) => {
+					const translation = getFieldTranslation({
+						locale,
+						field: role
+					});
 
-				return translation;
-			})
-			.join(`${t('comma')} `)
+					return translation;
+				})
+				.join(`${t('comma')} `)
 		: t(userType?.toLowerCase() || '');
 };
 

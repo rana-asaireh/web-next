@@ -24,20 +24,21 @@ export const getCompanyFormSchema = ({
 		name: 'company_name',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('company_name'),
-		placeholder: t('select'),
+		placeholder: t('enter'),
 		validations: [{rule: 'required'}]
 	},
 	{
 		name: 'cr_number',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('cr_number'),
-		placeholder: t('select')
+		placeholder: t('enter')
 	},
 	{
 		inputType: INPUT_TYPE.DROPDOWN,
 		SWRConfig,
 		name: 'country',
 		label: t('country'),
+		placeholder: t('select'),
 		columnsSpan: 6,
 		dropdownConfig: {
 			api: buildLookupUrl({
@@ -59,6 +60,7 @@ export const getCompanyFormSchema = ({
 		SWRConfig,
 		name: 'city',
 		label: t('city'),
+		placeholder: t('select'),
 		columnsSpan: 6,
 		dropdownConfig: {
 			api: buildLookupUrl({
@@ -81,6 +83,7 @@ export const getCompanyFormSchema = ({
 		SWRConfig,
 		name: 'sector',
 		label: t('sector'),
+		placeholder: t('select'),
 		dropdownConfig: {
 			api: buildLookupUrl({
 				lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
@@ -100,21 +103,21 @@ export const getCompanyFormSchema = ({
 		name: 'contact_person_name',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('name'),
-		placeholder: t('select'),
+		placeholder: t('enter'),
 		validations: [{rule: 'required'}]
 	},
 	{
 		name: 'contact_person_title',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('title'),
-		placeholder: t('select'),
+		placeholder: t('enter'),
 		columnsSpan: 6
 	},
 	{
 		name: 'email',
 		inputType: INPUT_TYPE.TEXT,
 		label: t('email_id'),
-		placeholder: t('select'),
+		placeholder: t('enter'),
 		columnsSpan: 6,
 		validations: [{rule: 'required'}, {rule: 'email'}]
 	},
@@ -122,7 +125,7 @@ export const getCompanyFormSchema = ({
 		name: 'contact_person_phone',
 		inputType: INPUT_TYPE.PHONE,
 		label: t('phone_number'),
-		placeholder: t('select'),
+		placeholder: t('enter'),
 		validations: [{rule: 'required'}]
 	}
 ];

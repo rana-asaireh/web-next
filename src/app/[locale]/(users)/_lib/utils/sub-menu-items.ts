@@ -1,4 +1,5 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
@@ -7,7 +8,8 @@ import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker
 
 export const getJobseekerCoursesSideMenuLinks = ({
 	t,
-	user
+	user,
+	websiteSettings
 }: {
 	t: ITranslateFunction;
 	websiteSettings?: IWebsiteSettings;
@@ -15,14 +17,16 @@ export const getJobseekerCoursesSideMenuLinks = ({
 }): INavItem[] => [
 	{
 		label: t('all_courses'),
-		route: JOBSEEKER_ROUTES.ALL_COURSES,
+		route: getRouteWithLocale({
+			route: JOBSEEKER_ROUTES.ALL_COURSES
+		}),
 		routesToActivate: [JOBSEEKER_ROUTES.ALL_COURSES],
-		...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerAllCoursesPage({user})
+		...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerAllCoursesPage({user, websiteSettings})
 	},
 	{
 		label: t('my_courses'),
 		route: JOBSEEKER_ROUTES.MY_COURSES,
 		routesToActivate: [JOBSEEKER_ROUTES.MY_COURSES],
-		...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerMyCoursesPage({user})
+		...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerMyCoursesPage({user, websiteSettings})
 	}
 ];

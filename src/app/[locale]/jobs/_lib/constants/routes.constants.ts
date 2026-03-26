@@ -1,54 +1,23 @@
-import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
-import {hasPermissions, hasRoles} from '@users/_lib/utils/user-permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {findFirstAccessibleRoute} from '@auth/_lib/utils/accessible-routes';
+import {getAdminJobsSideMenuLinks} from './sub-menu-items';
 
 export const JOBS_ROUTES = {
-	JOBS: (user?: IUserFullData): string => {
-		const {roles: userRoles, permissions} = user || {};
-		if (userRoles) {
-			if (
-				hasRoles({
-					userRoles,
-					requiredRoles: [FIXED_ROLES_KEYS.HIRING_MANAGER.key]
-				}) &&
-				!hasRoles({
-					userRoles,
-					requiredRoles: [FIXED_ROLES_KEYS.RECRUITER.key]
-				})
-			) {
-				return ADMIN_JOBS_ROUTES.SHARED_PROFILES;
-			} else if (
-				hasRoles({
-					userRoles,
-					requiredRoles: [FIXED_ROLES_KEYS.RECRUITER.key]
-				}) ||
-				(permissions &&
-					hasPermissions({
-						userPermissions: permissions,
-						requiredPermissions: [USER_PERMISSIONS.JOB_POST_TAB_VIEW]
-					}))
-			) {
-				return ADMIN_JOBS_ROUTES.BUDGET_VACANCIES;
-			} else if (
-				hasRoles({
-					userRoles,
-					requiredRoles: [FIXED_ROLES_KEYS.OFFICER.key]
-				})
-			) {
-				return ADMIN_JOBS_ROUTES.SHARED_APPLICANTS;
-			} else if (
-				hasRoles({
-					userRoles,
-					requiredRoles: [FIXED_ROLES_KEYS.INTERVIEWER.key]
-				})
-			) {
-				return ADMIN_JOBS_ROUTES.INTERVIEWS_UPCOMING;
-			}
-		}
+	JOBS: ({
+		t,
+		user,
+		websiteSettings
+	}: {
+		t: ITranslateFunction;
+		user?: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): string => {
+		if (!user) return '';
+		const items = getAdminJobsSideMenuLinks({t, user, websiteSettings});
 
-		return ADMIN_JOBS_ROUTES.BUDGET_VACANCIES;
+		return findFirstAccessibleRoute(items, user) || '';
 	},
 	JOBSEEKER_JOBS: (websiteSettings?: IWebsiteSettings): string => {
 		if (!websiteSettings?.hide_jobs_from_candidate_side) {
@@ -83,7 +52,9 @@ export const ADMIN_JOBS_ROUTES = {
 	SHARED_PROFILES: '/admin/man-power-plan/shared-profiles',
 	SHARED_OFFERS_REQUISITIONS: '/admin/man-power-plan/shared-offers/offer-requisitions',
 	SHARED_OFFERS_WITH_CANDIDATES: '/admin/man-power-plan/shared-offers/with-candidates',
-	SHARED_APPLICANTS: '/admin/man-power-plan/shared-applicants'
+	SHARED_APPLICANTS: '/admin/man-power-plan/shared-applicants',
+	SHARED_APPLICANTS_PENDING: '/admin/man-power-plan/shared-applicants/pending',
+	SHARED_APPLICANTS_COMPLETED: '/admin/man-power-plan/shared-applicants/completed'
 } as const;
 
 export const JOBSEEKER_JOB_ROUTES = {
@@ -100,6 +71,7 @@ export const PUBLIC_JOBS_ROUTES = {
 export const COURSES_ROUTES = {
 	LIST: '/jobs/courses',
 	CREATE: '/jobs/courses/create',
+	DETAILS: (id = '[id]'): string => `/public/courses/${id}`,
 	UPDATE: (id = '[id]'): string => `/jobs/courses/update/${id}`,
 	COURSE_APPLICATION: ({id}: {id: string}): string => `/admin/talent-acquisition/course-application/${id}`
 };

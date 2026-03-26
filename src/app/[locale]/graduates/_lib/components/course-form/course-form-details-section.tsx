@@ -18,7 +18,7 @@ const CourseFormDetailsSection = ({
 	const courseDetailsSchemas = getCourseDetailsSchema({t, activeTab, isDefaultLanguage});
 
 	return courseDetailsSchemas.map(({title, schema}) => (
-		<KbCardFormWrapperWithTitle key={`${title}-${activeTab}`} title={title}>
+		<KbCardFormWrapperWithTitle key={`${schema.name}-${activeTab}`} title={title}>
 			<Box p="md">
 				<KbInputsRenderer inputSchema={schema} />
 			</Box>

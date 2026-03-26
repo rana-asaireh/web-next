@@ -30,3 +30,5 @@ export const getOrderedSelectedStageIds = ({
 }): string[] => {
 	return stages.filter(({_id}) => selectedIds.includes(_id)).map(({_id}) => _id);
 };
+
+export const getStagesIds = (stages: IApplicationStage[]): string[] => stages.map(({_id}) => _id);

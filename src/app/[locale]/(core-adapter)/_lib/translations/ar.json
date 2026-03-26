@@ -123,12 +123,12 @@
 		"last_name": "اسم العائلة",
 		"email": "البريد الإلكتروني",
 		"phone_number": "رقم الهاتف",
-		"country": "دولة",
-		"city": "مدينة",
 		"agency_name": "اسم الوكالة",
 		"course_title": "عنوان الدورة",
 		"course_id": "معرّف الدورة",
 		"location_type": "الموقع",
+		"country": "الدولة",
+		"city": "المدينة",
 		"sector": "القطاع",
 		"language": "اللغة",
 		"start_date": "تاريخ بدء الدورة",
@@ -138,6 +138,7 @@
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
+		"courses": "الدورات",
 		"dashboard": "لوحة التحكم",
 		"jobs": "الوظائف",
 		"courses": "الدورات",
@@ -284,7 +285,9 @@
 		"sms_settings": "إعدادات الرسائل",
 		"login_providers": "مزودات تسجيل الدخول",
 		"customization": "المخصص",
-		"email_log": "سجل البريد الإلكتروني"
+		"email_log": "سجل البريد الإلكتروني",
+		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
+		"completed_shared_applicants": "المتقدمون المشاركون المكتملون"
 	},
 	"others": {
 		"offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",
