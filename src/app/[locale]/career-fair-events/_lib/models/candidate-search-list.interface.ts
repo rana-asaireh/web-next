@@ -5,7 +5,6 @@ export interface IUseCandidateListFetch {
 	candidateListData: JobSeekers | undefined;
 	isCandidateListLoading: boolean;
 	errorCandidateList?: Errors | null;
-	queryString?: string;
 	canShowDeleteButton: boolean;
 }
 export interface JobSeekers extends IElasticResponse {

@@ -15,7 +15,7 @@ import {getCareerFaiAppliedCandidateFilterSchema} from '@career/_lib/utils/caree
 const CareerFairAppliedCandidates: React.FC<{careerFairEventData: ICareerFairEvent}> = ({careerFairEventData}) => {
 	const t = useTranslations('career_fair_event');
 	const careerFairEventId = careerFairEventData?._id;
-	const {candidateListData, errorCandidateList, isCandidateListLoading, queryString} = useCandidateSearchFetch({
+	const {candidateListData, errorCandidateList, isCandidateListLoading} = useCandidateSearchFetch({
 		additionalParams: {
 			paramKey: 'career_fair_event',
 			paramValue: careerFairEventId
@@ -34,9 +34,12 @@ const CareerFairAppliedCandidates: React.FC<{careerFairEventData: ICareerFairEve
 				pages={totalPages}
 				error={errorCandidateList}
 				totalDocs={totalDocs}
+				additionalParams={{
+					career_fair_event: [careerFairEventId]
+				}}
 				filterSchemaProps={{
 					filterSchema: getCareerFaiAppliedCandidateFilterSchema({t}),
-					apiLink: `${CANDIDATE_SEARCH_API_LINKS.CANDIDATE_SEARCH_LIST}${queryString}`
+					apiLink: CANDIDATE_SEARCH_API_LINKS.CANDIDATE_SEARCH_LIST
 				}}
 				contentLoading={<CareerFairAppliedCandidatesLoading />}
 				searchResetConfig={{

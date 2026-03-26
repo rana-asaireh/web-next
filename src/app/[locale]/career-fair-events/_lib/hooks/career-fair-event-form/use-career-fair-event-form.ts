@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import {showSuccessToast} from '@bloovo/web-core/utils';
+import {formatDateByPattern, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors, LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {useLocale, useTranslations} from 'next-intl';
@@ -40,7 +40,15 @@ export const useCareerFairEventForm = ({
 	const defaultFormValues = careerFairEventData
 		? {
 				...careerFairEventData,
-				active: `${careerFairEventData.active}`
+				active: `${careerFairEventData.active}`,
+				start_date: formatDateByPattern({
+					date: careerFairEventData.start_date,
+					pattern: 'YYYY-MM-DD'
+				}),
+				end_date: formatDateByPattern({
+					date: careerFairEventData.end_date,
+					pattern: 'YYYY-MM-DD'
+				})
 			}
 		: {};
 

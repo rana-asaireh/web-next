@@ -3,7 +3,6 @@ import {useSearchParams} from 'next/navigation';
 import {IUseCandidateListFetch, JobSeekers} from '@career/_lib/models/candidate-search-list.interface';
 import {CANDIDATE_SEARCH_API_LINKS} from '@search/_lib/constants/apis';
 import {appendAdditionalParamsIntoUrlQuery, appendQueryParam} from '@bloovo/web-core/utils';
-import {useEffect} from 'react';
 
 const useCandidateSearchFetch = ({
 	additionalParams
@@ -14,7 +13,6 @@ const useCandidateSearchFetch = ({
 	};
 }): IUseCandidateListFetch => {
 	const searchParams = useSearchParams();
-	let queryString = '';
 	const restQueryString = additionalParams?.paramKey
 		? appendAdditionalParamsIntoUrlQuery({
 				additionalParams: appendQueryParam({
@@ -25,19 +23,6 @@ const useCandidateSearchFetch = ({
 				searchParams
 			})
 		: '';
-
-	const buildDynamicQueryString = () => {
-		const {paramKey, paramValue} = additionalParams || {};
-		if (paramKey) {
-			const params = new URLSearchParams(searchParams);
-			params.delete(paramKey);
-			queryString = !!params.toString() ? `&${paramKey}=${paramValue}` : `?${paramKey}=${paramValue}`;
-		}
-	};
-
-	useEffect(() => {
-		buildDynamicQueryString();
-	}, [searchParams]);
 
 	const {
 		data: candidateListData,
@@ -52,7 +37,6 @@ const useCandidateSearchFetch = ({
 	);
 
 	return {
-		queryString,
 		canShowDeleteButton,
 		candidateListData,
 		isCandidateListLoading,
