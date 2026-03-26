@@ -14,11 +14,10 @@ export const CAREER_FAIR_EVENTS_PERMISSIONS = {
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
 		const {permissions} = user || {};
-		const {career_fair_enabled} = websiteSettings || {};
 
 		return {
 			isVisible:
-				!!career_fair_enabled &&
+				!!websiteSettings?.career_fair_enabled &&
 				((!isEmployerUser({user}) &&
 					hasPermissions({
 						requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_LIST],
