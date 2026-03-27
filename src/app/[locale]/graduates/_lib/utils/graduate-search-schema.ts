@@ -82,3 +82,34 @@ export const getGraduateSearchListPrimaryFilterSchema = ({
 		...standardFilters
 	];
 };
+
+export const getGraduateBulkSelectionSchema = ({
+	t
+}: {
+	t: ITranslateFunction;
+}): {selectFirstPage: InputSchema; selectAllPages: InputSchema} => {
+	return {
+		selectFirstPage: {
+			inputType: INPUT_TYPE.CHECKBOX,
+			name: 'selectFirstPage',
+			options: [
+				{
+					id: 'selectFirstPage',
+					label: t('select_current_page'),
+					value: 'selectFirstPage'
+				}
+			]
+		},
+		selectAllPages: {
+			inputType: INPUT_TYPE.CHECKBOX,
+			name: 'selectAllPages',
+			options: [
+				{
+					id: 'selectAllPages',
+					label: t('select_all_pages'),
+					value: 'selectAllPages'
+				}
+			]
+		}
+	};
+};

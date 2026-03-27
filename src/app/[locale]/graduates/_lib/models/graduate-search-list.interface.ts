@@ -1,4 +1,4 @@
-import {Errors} from '@bloovo/web-core/models';
+import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {IElasticResponse} from '@bloovo/web-core/ui';
 import {CandidateCompanyActionType} from '@graduates/_lib/models/candidate-company-action.type';
 import {ICandidateItem} from '@users/_lib/models/user.interface';
@@ -40,4 +40,25 @@ export interface ILinkedCompany {
 		type: string;
 	};
 	note?: string;
+}
+
+export interface IUseBulkLinkCandidateSearchReturn {
+	opened: boolean;
+	error: Errors | null;
+	isSubmitted: boolean;
+	open: () => void;
+	handleClose: () => void;
+	handleSubmit: ({
+		payload,
+		isSelectAllPagesSelected,
+		candidatesIds,
+		onSuccessClearSelection,
+		t
+	}: {
+		payload: ILinkCandidateWithCompany;
+		isSelectAllPagesSelected?: boolean;
+		candidatesIds: string[];
+		onSuccessClearSelection?: () => void;
+		t: ITranslateFunction;
+	}) => Promise<void>;
 }

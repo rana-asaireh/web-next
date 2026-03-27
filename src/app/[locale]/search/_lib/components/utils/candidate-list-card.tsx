@@ -3,16 +3,10 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema, IMiniInfoCard} from '@bloovo/web-core/ui';
 import {formatFloatNumber} from '@bloovo/web-core/utils';
 
-export const getCandidateCheckboxSchema = ({
-	candidateId
-}: {
-	candidateId: string;
-}): InputSchema => {
+export const getCandidateCheckboxSchema = ({candidateId}: {candidateId: string}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.CHECKBOX,
 		name: 'listCheckboxCards',
-		size: 'xs',
-		radius: 'xs',
 		options: [
 			{
 				id: candidateId,
@@ -48,8 +42,8 @@ export const candidateMiniInfoCards = ({
 		{
 			value: expectedMonthSalary
 				? formatFloatNumber({
-					value: expectedMonthSalary
-				})
+						value: expectedMonthSalary
+					})
 				: '-',
 			label: t('expected_monthly_salary')
 		},

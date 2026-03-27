@@ -113,13 +113,15 @@
 		"profile_pic": "Profile Picture",
 		"elevator_pitch": "Elevator Pitch",
 		"driving_license": "Driving Licence",
-		"blacklisted":"Blacklisted",
+		"blacklisted": "Blacklisted",
 		"active_complete": "Active - Complete",
 		"active_incomplete": "Active - InComplete",
 		"inactive": "Inactive",
 		"internal_database": "Internal Database",
-		"internal_data_hub" : "Internal Data Hub",
+		"internal_data_hub": "Internal Data Hub",
 		"not_linked_to_any_company": "Not Linked to Any Company",
-		"linked_to_company": "Linked to a Company"
+		"linked_to_company": "Linked to a Company",
+		"link_selected_candidates": "Link Selected Candidates",
+		"selected_candidates_count": "{count} Candidates Selected"
 	}
 }

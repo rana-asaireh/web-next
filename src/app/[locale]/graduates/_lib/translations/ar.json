@@ -114,11 +114,13 @@
 		"profile_pic": "الصورة الشخصية",
 		"elevator_pitch": "الخطوة التالية",
 		"driving_license": "رخصة قيادة",
-		"blacklisted":"مدرج في قائمة الحجب",
+		"blacklisted": "مدرج في قائمة الحجب",
 		"active_complete": "النشاط - تمّ",
 		"active_incomplete": "النشاط - لم يتمّ",
 		"inactive": "غير نشط",
 		"internal_database": "قاعدة البيانات الداخلية",
-		"internal_data_hub" : "مركز البيانات الداخلي"
+		"internal_data_hub": "مركز البيانات الداخلي",
+		"link_selected_candidates": "ربط المرشحين المحددين",
+		"selected_candidates_count": "تم اختيار {count} مرشحاً"
 	}
 }
