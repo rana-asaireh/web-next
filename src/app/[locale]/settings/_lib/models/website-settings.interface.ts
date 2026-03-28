@@ -290,6 +290,7 @@ export interface IGeneralSettings {
 	career_fair_enabled: boolean;
 	enable_business_partner: boolean;
 	currencyLabel: string;
+	is_all_share_options_off?: boolean;
 }
 
 // Refactored IWebsiteSettings

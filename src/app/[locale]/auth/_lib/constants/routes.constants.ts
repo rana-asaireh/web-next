@@ -62,6 +62,8 @@ export const PUBLIC_RESTRICTED_ROUTES: IGuards = {
 };
 export const PUBLIC_RESTRICTED_MODULE_ROUTES = ['/files'];
 
+export const PUBLIC_MODULE_ROUTES = ['/jobs/public'];
+
 export const PROTECTED_MODULE_ROUTES = [
 	'/admin',
 	'/dashboard',
