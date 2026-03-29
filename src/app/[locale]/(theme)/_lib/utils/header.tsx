@@ -73,7 +73,7 @@ export const getMainHeaderUserMenuItems = ({
 	delegateUser,
 	router,
 	pathname
-}: IGetUserMenuItems & {pathname: string}): IUserMenuItem[] => {
+}: IGetUserMenuItems): IUserMenuItem[] => {
 	const {
 		type: userType,
 		delegated_users: delegationUsersList,
