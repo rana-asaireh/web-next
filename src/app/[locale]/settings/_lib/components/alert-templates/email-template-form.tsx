@@ -35,6 +35,7 @@ const EmailTemplateForm = ({
 	const {subjectSchema, contentSchema, isResetModalOpen, openResetModal, closeResetModal, handleResetConfirm} =
 		useEmailTemplateFormActions({alertType, selectedLanguage, onReset});
 	const isEmailAlertType = alertType === 'email-templates';
+	const isNotificationAlertType = alertType === 'notifications-templates';
 
 	return (
 		<>
@@ -64,7 +65,7 @@ const EmailTemplateForm = ({
 								/>
 							</KbFormButtonWrapper>
 						)}
-						{isEmailAlertType && (
+						{(isEmailAlertType || isNotificationAlertType) && (
 							<KbFormButtonWrapper>
 								<KbButton
 									schema={{

@@ -12,7 +12,8 @@ const EmailTemplatePreview = ({
 	content,
 	isCustom,
 	layoutContent,
-	onExitPreview
+	onExitPreview,
+	selectedLanguage
 }: IEmailTemplatePreviewProps): ReactNode => {
 	const t = useTranslations('alert_templates');
 	const {displaySubject, displayContent, processedLayoutContent} = useEmailTemplatePreview({
@@ -22,16 +23,18 @@ const EmailTemplatePreview = ({
 		layoutContent,
 		t
 	});
+	const isEn = selectedLanguage === 'EN';
+	const direction = isEn ? 'ltr' : undefined;
 
 	const renderCustomPreview = (): ReactNode => (
 		<Stack gap="lg">
 			<Flex justify="center">
 				<KbLogo />
 			</Flex>
-			<Title order={6} ta="center">
+			<Title order={6} ta="center" style={{direction}}>
 				{displaySubject}
 			</Title>
-			<Box p="md">
+			<Box p="md" style={{direction}}>
 				<KbSafeHtml html={displayContent} />
 			</Box>
 		</Stack>
@@ -40,7 +43,7 @@ const EmailTemplatePreview = ({
 	const renderNonCustomPreview = (): ReactNode => {
 		if (processedLayoutContent) {
 			return (
-				<Stack gap="xl">
+				<Stack gap="xl" style={{direction}}>
 					<Flex justify="flex-end">
 						<KbLogo />
 					</Flex>
@@ -53,7 +56,11 @@ const EmailTemplatePreview = ({
 		}
 
 		// Fallback if no layout content
-		return <KbSafeHtml html={displayContent} />;
+		return (
+			<Box style={{direction}}>
+				<KbSafeHtml html={displayContent} />
+			</Box>
+		);
 	};
 
 	return (

@@ -56,6 +56,7 @@ const EmailTemplateDetails = ({
 				isCustom={isCustomTemplate}
 				layoutContent={layoutContent}
 				onExitPreview={onExitPreview}
+				selectedLanguage={selectedLanguage}
 			/>
 		);
 	}

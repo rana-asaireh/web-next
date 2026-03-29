@@ -121,6 +121,7 @@ export interface IEmailTemplateDetailsProps {
 export interface IEmailTemplatePreviewProps extends IPreviewFields {
 	onExitPreview: () => void;
 	isCustom: boolean;
+	selectedLanguage?: string;
 }
 export interface IDateTimeCounterModalProps extends IDateTimeCounterBase {
 	opened: boolean;
