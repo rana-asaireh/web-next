@@ -1,9 +1,6 @@
 import {useLocale, useTranslations} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {
-	IAdminUserData,
-	IJobseekerUserData
-} from '@users/_lib/models/user-data.interface';
+import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 import {usePathname, useRouter} from 'next/navigation';
 import {getMainHeaderUserMenuItems} from '@theme/_lib/utils/header';
 import {IUserMenuItem} from '@theme/_lib/model/header.interface';
@@ -41,8 +38,7 @@ export const useHeaderUserMenu = (): {
 	} = settings || {};
 
 	const {userFullData} = useCurrentUserContext();
-	const {roles, type: userType} =
-		(userFullData as IAdminUserData & IJobseekerUserData) || {};
+	const {roles, type: userType} = (userFullData as IAdminUserData & IJobseekerUserData) || {};
 
 	const isAdminUser = isAdmin({userType});
 	const isPublicPage = isPublicRoute({
@@ -58,25 +54,26 @@ export const useHeaderUserMenu = (): {
 	// Build the user menu items for the header
 	const userMenuItems = userFullData
 		? getMainHeaderUserMenuItems({
-			userFullData,
-			isPublicPage,
-			isDelegationFeatureEnabled,
-			jobseekerViewEnabled,
-			t,
-			switchUser: toggleUserAccountType,
-			delegateUser,
-			router
-		})
+				userFullData,
+				isPublicPage,
+				isDelegationFeatureEnabled,
+				jobseekerViewEnabled,
+				t,
+				switchUser: toggleUserAccountType,
+				delegateUser,
+				router,
+				pathname
+			})
 		: [];
 
 	// Format user roles for display (admin only)
 	const userRoles = isAdminUser
 		? getUserRoles({
-			roles,
-			userType,
-			locale,
-			t: tCore
-		})
+				roles,
+				userType,
+				locale,
+				t: tCore
+			})
 		: '';
 
 	return {
