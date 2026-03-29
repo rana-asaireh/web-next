@@ -24,7 +24,6 @@ const InviewTargetProfileList = ({searchParams}: {searchParams: Record<string, s
 			numberOfCards={12}
 			span={{base: 12, sm: 6, lg: 4}}
 			searchResetConfig={{
-				keepQueryParams: ['status', 'name'],
 				keysToRevalidate: [`${INVIEWS_API_LINKS.GET_INVIEWS_TARGET_PROFILES}?page=1`]
 			}}
 			searchCustomConfigs={{
@@ -35,7 +34,7 @@ const InviewTargetProfileList = ({searchParams}: {searchParams: Record<string, s
 			}
 		>
 			{!!targetProfiles?.length && (
-				<SimpleGrid spacing="sm" cols={{base: 1, sm: 2, lg: 3}}>
+				<SimpleGrid cols={{base: 1, sm: 2, lg: 3}}>
 					{targetProfiles.map((item: IInviewsTargetProfile) => (
 						<InviewsTargetProfileCard
 							key={item._id}

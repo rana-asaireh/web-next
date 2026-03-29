@@ -1,3 +1,4 @@
+import {ITranslations} from '@bloovo/web-core/ui';
 import {ISubscriptionExpiry} from '@system-admin/_lib/models/subscription-expiry.interface';
 
 export const ENABLE_SHARE_WITH_CLIENT_KEY = 'share_with_client';
@@ -24,6 +25,7 @@ export interface ICurrency {
 	name: string;
 	symbol: string;
 	abbreviation: string;
+	translations: ITranslations;
 }
 
 export interface ISocialMediaSettings {
@@ -286,6 +288,8 @@ export interface IGeneralSettings {
 	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
 	career_fair_enabled: boolean;
+	enable_business_partner: boolean;
+	currencyLabel: string;
 }
 
 // Refactored IWebsiteSettings

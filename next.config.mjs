@@ -9,6 +9,7 @@ const internalApiBaseUrl = new URL(env.NEXT_PUBLIC_INTERNAL_API_SERVER);
 
 const nextConfig = {
 	images: {
+		dangerouslyAllowLocalIP: true,
 		remotePatterns: [
 			{
 				protocol: apiBaseUrl.protocol.split(':')[0],
@@ -37,8 +38,8 @@ const nextConfig = {
 	// This helps Next.js ignore heavy node_modules during the trace phase
 	bundlePagesRouterDependencies: true,
 	async headers() {
-		// TODO:: added for nginx and will be remove later all headers method
 		return [
+			// TODO:: added for nginx and will be remove later all headers method
 			{
 				// Apply CORS headers to all routes
 				source: '/(.*)',

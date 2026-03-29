@@ -11,11 +11,20 @@ import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {useRouter} from 'next/navigation';
+import {INavItem} from '../kb-main-layout/models/kb-main-layout.interface';
 import SubscriptionExpiry from '@system-admin/_lib/components/subscription-expiry/subscription-expiry';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@/app/[locale]/system-admin/_lib/permissions/subscription-expiry.permission';
 
-const KbMainHeader = ({opened, toggle}: {opened?: boolean; toggle?: () => void}): ReactNode => {
+const KbMainHeader = ({
+	opened,
+	toggle,
+	sideNavList
+}: {
+	opened?: boolean;
+	toggle?: () => void;
+	sideNavList?: INavItem[];
+}): ReactNode => {
 	const {userFullData, loading} = useCurrentUserContext();
 	const isLogged = !!userFullData?._id;
 	const router = useRouter();
@@ -42,7 +51,7 @@ const KbMainHeader = ({opened, toggle}: {opened?: boolean; toggle?: () => void})
 			})}
 		>
 			<Flex align="center" wrap="nowrap" gap={{base: 'sm', sm: 'lg'}}>
-				{toggle && (
+				{toggle && !!sideNavList?.length && (
 					<ActionIcon hiddenFrom="md" color="misc.2" radius="md" size="sm" variant="outline" component={Box}>
 						<Burger opened={opened} onClick={toggle} size="sm" />
 					</ActionIcon>

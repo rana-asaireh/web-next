@@ -11,7 +11,7 @@ import {useRouter} from 'next/navigation';
 import {useLocale} from 'next-intl';
 import {VISA_MANAGEMENT_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {IUseVisaManagementFormProps, IVisaFormData} from '@settings/_lib/models/visa-management.interface';
-import {getRouteWithLocale} from '@/app/[locale]/(core-adapter)/_lib/utils/general';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {prepareFormData} from '@bloovo/web-core/utils';
 import {LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';

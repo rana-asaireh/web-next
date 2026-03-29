@@ -40,13 +40,7 @@ const AssessmentBuilderForm: React.FC<{assessmentData?: IAssessment}> = ({assess
 					<Grid.Col hiddenFrom="md" span={12}>
 						<KbBackWithTitle withBack withLocale title="" route={ASSESSMENT_BUILDER_ROUTES.LIST} />
 					</Grid.Col>
-					<Grid.Col
-						span={{base: 12, md: 4}}
-						h={{
-							base: 'auto',
-							md: '100vh'
-						}}
-					>
+					<Grid.Col span={{base: 12, md: 4}}>
 						<AssessmentBuilderNameInputSection editMode={isEditMode} />
 					</Grid.Col>
 					<Grid.Col span={{base: 12, md: 8}}>

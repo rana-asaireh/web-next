@@ -6,6 +6,8 @@ import {removeUserDataFromStorage} from '@core-adapter/_lib/utils/client-storage
 import {kbFetch} from '@bloovo/web-core/utils';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
+import {broadcast} from '@core-adapter/_lib/utils/broadcast';
+import {ROUTES} from '../constants/routes.constants';
 
 export const removeUserCookie = async (): Promise<void> => {
 	await fetchServerApi({
@@ -17,17 +19,18 @@ export const removeUserCookie = async (): Promise<void> => {
 	});
 };
 
-const logoutFromApi = async ({userId, refreshToken}: {userId: string; refreshToken: string}) => {
-	await kbFetch(CURRENT_USER_APIS.LOGOUT_USER_SESSION({userId}), {
+const logoutFromApi = async ({refreshToken}: {refreshToken: string}) => {
+	await kbFetch(CURRENT_USER_APIS.LOGOUT_USER_SESSION, {
 		method: 'PUT',
 		payload: {refresh_token: refreshToken}
 	});
 };
 
 export const logout = async (): Promise<void> => {
-	const {refreshToken, _id: userId} = (await getCurrentUser()) as IUserLightData;
-	await logoutFromApi({userId, refreshToken});
+	const {refreshToken} = (await getCurrentUser()) as IUserLightData;
+	await logoutFromApi({refreshToken});
 	await clearLoggedInUserData();
+	broadcast('auth-change', {redirectTo: ROUTES.LOGIN});
 	location.href = ANGULAR_ROUTES.AUTH;
 };
 

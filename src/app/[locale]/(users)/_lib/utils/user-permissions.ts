@@ -1,7 +1,5 @@
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {IRole} from '../models/user-data.interface';
-import {permission} from '@auth/_lib/utils/permission';
-import {IPermission} from '../models/permissions.interface';
 
 // Method to check if the user has super admin permission
 export const hasSuperAdminPermission = ({userPermissions}: {userPermissions: string[] | null}): boolean => {
@@ -46,10 +44,6 @@ export const hasRoles = ({requiredRoles, userRoles}: {requiredRoles: string[]; u
 	const roles = getUserRoleKeys({userRoles});
 
 	return requiredRoles.some((role) => roles.includes(role));
-};
-
-export const extractUserPermissionsKeys = ({permissions}: {permissions: IPermission[]}): string[] => {
-	return permission({permissionsList: permissions});
 };
 
 export function getAllUserPermissionNames({roles}: {roles: IRole[]}): string[] {
