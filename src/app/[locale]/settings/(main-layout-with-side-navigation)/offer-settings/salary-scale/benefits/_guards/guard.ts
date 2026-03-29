@@ -9,7 +9,7 @@ import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/se
  * @returns {boolean} - Returns true if the user is allowed to access benefits and deductions list.
  */
 export const isAllowedToAccessBenefitsAndDeductionsListPage = ({user}: {user: IUserFullData}): boolean => {
-	const {isVisible = false} = BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canCreateBenefitsAndDeductionsPage({user});
+	const {isVisible = false} = BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canViewBenefitsAndDeductionsListPage({user});
 
 	return isVisible;
 };
