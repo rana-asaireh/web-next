@@ -17,7 +17,9 @@ import {
 	OFFER_SETTINGS_ROUTES,
 	QUESTION_BUILDER_ROUTES,
 	JOB_EXTRA_FIELDS_ROUTES,
-	ORG_STRUCTURE_SETTINGS_ROUTES
+	EVALUATION_FORM_ROUTES,
+	ORG_STRUCTURE_SETTINGS_ROUTES,
+	SETTINGS_EVALUATION_FORM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
@@ -28,6 +30,9 @@ import {isAllowedToAccessVisaManagementList} from '@settings/(main-layout-with-s
 import {isAllowedToAccessVisaManagementCreate} from '@settings/(main-layout-with-side-navigation)/visa-management/create/_guards/guard';
 import {isAllowedToAccessVisaManagementUpdate} from '@settings/(main-layout-with-side-navigation)/visa-management/update/[id]/_guards/guard';
 import {isAllowedToAccessUpdateDynamicDocument} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/update/_guards/gaurd';
+import {isAllowedToAccessEvaluationFormLayoutsList} from '@settings/(main-layout-with-side-navigation)/evaluation-form/layout/list/_guards/guard';
+import {isAllowedToAccessCreateEvaluationFormLayout} from '@settings/(main-layout-with-side-navigation)/evaluation-form/layout/create/_guards/guard';
+import {isAllowedToAccessUpdateEvaluationFormLayout} from '@settings/(main-layout-with-side-navigation)/evaluation-form/layout/update/_guards/guard';
 import {isAllowedToAccessRoles} from '@settings/(main-layout-with-side-navigation)/roles/_guards/guard';
 import {isAllowedToAccessCreateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/create/_guards/guard';
 import {isAllowedToAccessUpdateRolePage} from '@settings/(main-layout-with-side-navigation)/roles/update/[id]/_guards/guard';
@@ -67,6 +72,8 @@ import {isAllowedToAccessSalaryRange} from '@settings/(main-layout-with-side-nav
 import {isAllowedToAccessOfferLetterList} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/_guards/guard';
 import {isAllowedToAccessOfferLetterCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/create/_guards/guard';
 import {isAllowedToAccessOfferLetterUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/offer-letter/update/_guards/guard';
+import {isAllowedToAccessSalaryScaleStructure} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/structure/_guards/guard';
+import {isAllowedToAccessSalaryScaleUnits} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/units/_guards/guard';
 import {isAllowedToAccessRoutingDocsList} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/_guards/guard';
 import {isAllowedToAccessRoutingDocsCreate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/create/_guards/guard';
 import {isAllowedToAccessRoutingDocsUpdate} from '@settings/(main-layout-with-side-navigation)/offer-settings/routing-docs/update/_guards/guard';
@@ -84,6 +91,9 @@ import {isAllowedToAccessHiringProgram} from '../(main-layout-with-side-navigati
 import {isAllowedToAccessHiringProgramCreate} from '../(main-layout-with-side-navigation)/hiring-program/create/_guards/guard';
 import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-navigation)/hiring-program/update/[id]/_guards/guard';
 import {isAllowedToAccessCreateOrganizationStructure} from '../(main-layout-with-side-navigation)/org-structure/create/_guards/guard';
+import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-side-navigation)/evaluation-form/theme/_guards/guard';
+import {isAllowedToAccessStagesBuilder} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
+import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 
 export const SETTINGS_GUARDS: IGuards = {
 	[SETTINGS_ROUTES.DICTIONARY_SETTINGS]: (user: IUserFullData) => isAllowedToAccessAdminDictionary({user}),
@@ -104,6 +114,11 @@ export const SETTINGS_GUARDS: IGuards = {
 		isAllowedToAccessCreateDynamicDocument({user}),
 	[ADMIN_SETTINGS_ROUTES.DYNAMIC_DOCUMENTS_UPDATE]: (user: IUserFullData) =>
 		isAllowedToAccessUpdateDynamicDocument({user}),
+	[EVALUATION_FORM_ROUTES.LAYOUT]: (user: IUserFullData) => isAllowedToAccessEvaluationFormLayoutsList({user}),
+	[EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE]: (user: IUserFullData) =>
+		isAllowedToAccessCreateEvaluationFormLayout({user}),
+	[EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE]: (user: IUserFullData) =>
+		isAllowedToAccessUpdateEvaluationFormLayout({user}),
 	[SETTINGS_ROUTES.QUESTION_BUILDER]: (user: IUserFullData) => isAllowedToAccessCreateQuestionBuilder({user}),
 	[ADMIN_SETTINGS_ROUTES.BANNED_CANDIDATES]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessBannedCandidates({user, websiteSettings}),
@@ -199,5 +214,12 @@ export const SETTINGS_GUARDS: IGuards = {
 	[ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE]: (user: IUserFullData) =>
 		isAllowedToAccessCreateOrganizationStructure({user}),
 	[SETTINGS_SURVEY_BUILDER_ROUTES.THEME_LIST]: (user: IUserFullData) =>
-		isAllowedToAccessSurveyBuilderThemeList({user})
+		isAllowedToAccessSurveyBuilderThemeList({user}),
+	[SETTINGS_EVALUATION_FORM_ROUTES.LIST_THEMES]: (user: IUserFullData) =>
+		isAllowedToAccessEvaluationFormThemeList({user}),
+	[OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE]: (user: IUserFullData) =>
+		isAllowedToAccessSalaryScaleStructure({user}),
+	[OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS]: (user: IUserFullData) => isAllowedToAccessSalaryScaleUnits({user}),
+	[STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessStagesBuilder({user, websiteSettings})
 };

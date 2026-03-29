@@ -8,7 +8,8 @@ import {
 	getAdminUsersHiringManagerConfigSchema,
 	getAdminUserModalBaseSchema
 } from '@users/_lib/utils/admin-users-list-settings-schema';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 
 /**
  * Manages form state and delegation logic for the admin user modal.
@@ -24,8 +25,9 @@ import {useTranslations} from 'next-intl';
  */
 export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormReturn => {
 	const t = useTranslations('users_list');
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	// Initialize schema configurations for different form sections
-	const baseSchema = getAdminUserModalBaseSchema({t});
+	const baseSchema = getAdminUserModalBaseSchema({t, locale});
 	const hiringManagerSchema = getAdminUsersHiringManagerConfigSchema({t});
 	const delegationToggleSchema = getAdminUsersDelegationToggleSchema({t});
 	// Initialize form with combined schemas from all sections
@@ -37,7 +39,8 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 			...getAdminUsersDelegationFormSchema({
 				t,
 				isNotSpecified: false,
-				selectedUserRoles: []
+				selectedUserRoles: [],
+				locale
 			})
 		],
 		shouldUnregister: false
@@ -59,7 +62,8 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 				isNotSpecified: isDelegationNotSpecified,
 				selectedUserRoles: Array.isArray(selectedUserRoles) ? selectedUserRoles : [],
 				delegationFrom,
-				delegatedUserId
+				delegatedUserId,
+				locale
 			}),
 		[t, isDelegationNotSpecified, selectedUserRoles, delegationFrom]
 	);

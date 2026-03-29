@@ -177,6 +177,18 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string => `/dynamic-documents/${id}`
 };
 
+export const EVALUATION_FORM_API_LINKS = {
+	EVALUATION_FORM_LAYOUTS_LIST: '/evaluation-form-layouts',
+	EVALUATION_FORM_LAYOUTS_DELETE: ({_id, deleted}: {_id: string; deleted: boolean}): string =>
+		`/evaluation-form-layouts/${_id}?_restore=${deleted}`,
+	EVALUATION_FORM_LAYOUTS_CREATE: '/evaluation-form-layouts',
+	EVALUATION_FORM_LAYOUTS_UPDATE: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
+	EVALUATION_FORM_LAYOUTS_GET_BY_ID: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
+	GET_ALL_THEMES: '/evaluation-form-themes',
+	GET_ACTIVE_LAYOUT: '/evaluation-form-layouts/active-layout',
+	SET_THEME_AS_ACTIVE: (themeId: string): string => `/evaluation-form-themes/${themeId}`
+};
+
 export const VISA_MANAGEMENT_LINKS = {
 	GET_ALL_VISA_LIST: '/visa-management',
 	CREATE_VISA: '/visa-management',
@@ -234,7 +246,18 @@ export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
 	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
 	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
 };
-
+export const SALARY_SCALE_API_LINKS = {
+	GET_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	GET_SALARY_SCALE_UNITS_BY_LEVEL: ({levelId}: {levelId: string}): string => `/salary-scale-levels/${levelId}/units`,
+	GET_SALARY_SCALE_UNITS: '/salary-scale-units',
+	DELETE_SALARY_SCALE_UNITS: (unitId: string, restore: boolean): string =>
+		`/salary-scale-units/${unitId}?_restore=${restore}`,
+	CREATE_SALARY_SCALE_UNITS: '/salary-scale-units',
+	UPDATE_SALARY_SCALE_UNITS: (unitId: string): string => `/salary-scale-units/${unitId}`,
+	BULK_SALARY_SCALE_TEMPLATE: '/salary-scale-units/bulk-salary-scale-template',
+	BULK_SALARY_SCALE_TEMPLATE_FILE: ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`,
+	IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE: '/salary-scale-units/bulk-salary-scale-import'
+};
 export const OFFER_API_LINKS = {
 	ROUTING_DOCS_LIST: '/routing-docs?limit=12&sort=created_at:desc&',
 	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string => `/routing-docs/${id}`,
@@ -322,4 +345,13 @@ export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
 
 export const CUSTOM_DROPDOWN_API = {
 	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
+};
+
+export const STAGES_TEMPLATE_APIS = {
+	GET_ALL_TEMPLATES: '/stage-templates',
+	CREATE_TEMPLATE: '/stage-templates',
+	COPY_TEMPLATE: '/stage-templates/copy-stage-template',
+	UPDATE_TEMPLATE: (id: string): string => `/stage-templates/${id}`,
+	DELETE_TEMPLATE: (id: string, restore?: boolean): string =>
+		`/stage-templates/${id}${restore ? '?_restore=' + restore : ''}`
 };

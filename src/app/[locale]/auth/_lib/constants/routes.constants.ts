@@ -7,6 +7,7 @@ import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {FOLDERS_GUARDS} from '@folders/_lib/route-guards';
 import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {FILES_GUARDS} from '@files/_lib/route-guards';
 import {AGENCY_GUARDS} from '@agency/_lib/route-guards';
 
 export const ROUTES = {
@@ -48,6 +49,18 @@ export const PROTECTED_ROUTES: IGuards = {
 	...FOLDERS_GUARDS,
 	...AGENCY_GUARDS
 };
+
+/**
+ * Routes that are publicly accessible only when specific conditions are met (e.g., certain query params are present).
+ * **Behavior:**
+ * - If the user is **unauthenticated** and the guard passes (e.g., required query params exist), the route is accessible.
+ * - If the user is **authenticated**, the guard is evaluated normally — access is granted only if conditions are met.
+ * - If the guard **fails**, the user is redirected to the login page (unauthenticated) or the 404 page (authenticated).
+ */
+export const PUBLIC_RESTRICTED_ROUTES: IGuards = {
+	...FILES_GUARDS
+};
+export const PUBLIC_RESTRICTED_MODULE_ROUTES = ['/files'];
 
 export const PROTECTED_MODULE_ROUTES = [
 	'/admin',
