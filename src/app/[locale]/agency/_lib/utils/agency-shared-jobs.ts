@@ -5,7 +5,6 @@ import {
 	FIELDS_MAP_ENGLISH,
 	SPISICAL_FIELD_KEYS
 } from '@agency/_lib/constants/constant';
-import {formatDate} from '@bloovo/web-core/utils';
 import {
 	IAgencyCandidateFieldsMap,
 	IBulkCVFieldsMap,
@@ -33,15 +32,13 @@ export const parseRow = ({
 	row,
 	jobPostId,
 	isAgencyCandidateProtectedWorkFlow,
-	isArabic,
-	locale
+	isArabic
 }: {
 	firstRow: {eachCell: (callback: (cell: {value: unknown}, columnNumber: number) => void) => void};
 	row: {getCell: (index: number) => {text?: string; value?: unknown}};
 	jobPostId?: string;
 	isAgencyCandidateProtectedWorkFlow: boolean;
 	isArabic: boolean;
-	locale: string;
 }): IBulkCVObject => {
 	const newRow: IBulkCVObject = {};
 	const fields = getFieldsMap({isAgencyCandidateProtectedWorkFlow, isArabic});
@@ -49,8 +46,7 @@ export const parseRow = ({
 	Object.keys(fields).forEach((key) => {
 		const fieldLabel = fields[key as keyof typeof fields];
 		const cellData = getCellValue(firstRow, row, fieldLabel);
-		const textValue = cellData?.text || undefined;
-
+		const textValue = cellData?.text;
 		if (key === SPISICAL_FIELD_KEYS.JOB_POST) {
 			newRow[key] = jobPostId;
 		} else if (key === SPISICAL_FIELD_KEYS.CVS || key === SPISICAL_FIELD_KEYS.CERTIFICATE) {
@@ -62,11 +58,7 @@ export const parseRow = ({
 			key === SPISICAL_FIELD_KEYS.AVAILABILITY ||
 			key === SPISICAL_FIELD_KEYS.VISA_EXPIRY_DATE
 		) {
-			const value = cellData?.value;
-			(newRow as Record<string, string | undefined>)[key] = formatDate({
-				dateString: value as string,
-				locale
-			});
+			(newRow as Record<string, string | undefined>)[key] = cellData?.value as string;
 		} else {
 			(newRow as Record<string, string | undefined>)[key] = textValue;
 		}

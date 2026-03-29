@@ -73,7 +73,7 @@ export const useUploadCv = ({jobPostId, agencyId}: {jobPostId?: string; agencyId
 						]
 					: []
 			};
-			const apiUrl = isAgencyCandidateProtectedWorkFlow ? AGENCY_APIS.ADD_CANDIDATE : AGENCY_APIS.APPLY_TO_JOB;
+			const apiUrl = !isAgencyCandidateProtectedWorkFlow ? AGENCY_APIS.ADD_CANDIDATE : AGENCY_APIS.APPLY_TO_JOB;
 			await kbFetch(apiUrl, {
 				method: 'POST',
 				payload

@@ -14,13 +14,14 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {AddCertificateModal} from '@agency/_lib/components/shared-jobs/add-certificate-modal';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {CertificateCard} from '@agency/_lib/components/shared-jobs/certificate-card';
+import {useFileUpload} from '@bloovo/web-core/inputs';
 
 export const UploadCvModal = ({jobPostId, agencyId}: {jobPostId?: string; agencyId: string}): React.ReactElement => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('agency');
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const isAgencyCandidateProtectedWorkFlow = websiteSettings?.apply_new_agency_work_flow ?? false;
-
+	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const {
 		methods,
 		inputSchema,
@@ -62,7 +63,8 @@ export const UploadCvModal = ({jobPostId, agencyId}: {jobPostId?: string; agency
 					closeIcon: true,
 					title: t('upload_cv'),
 					submitLabel: t('upload_now'),
-					size: 'xl'
+					size: 'xl',
+					disabled: isUploading
 				}}
 				onSubmitClick={methods.handleSubmit(onSubmit, handleFormErrors)}
 				onCloseModal={closeUploadCvModal}
@@ -83,7 +85,11 @@ export const UploadCvModal = ({jobPostId, agencyId}: {jobPostId?: string; agency
 							<Grid gutter="md" mt="md">
 								{fileUploadFields?.map((schema) => (
 									<GridCol key={schema.name} span={schema.columnsSpan}>
-										<KbInputsRenderer inputSchema={schema} />
+										<KbInputsRenderer
+											inputSchema={schema}
+											onFileUploadStart={onFileUploadStart}
+											onFileUploadEnd={onFileUploadEnd}
+										/>
 									</GridCol>
 								))}
 							</Grid>

@@ -405,7 +405,8 @@ export const addCertificatesSchema = ({t}: {t: ITranslateFunction}): InputSchema
 			label: t('start_date'),
 			placeholder: t('enter'),
 			columnsSpan: {md: 12, lg: 6},
-			outputDateFormatPattern: 'YYYY-MM-DD'
+			outputDateFormatPattern: 'YYYY-MM-DD',
+			validations: [{rule: 'required'}]
 		},
 		{
 			inputType: INPUT_TYPE.DATE_PICKER,
@@ -425,8 +426,9 @@ export const addCertificatesSchema = ({t}: {t: ITranslateFunction}): InputSchema
 			accept: ['pdf'],
 			variant: 'outline',
 			dropzoneProps: {maxFiles: 1, maxSize: 3, deleteOnSubmit: true},
-			fileApiConfig: {...FILE_API_CONFIG, withLocalApiServer: true},
-			multiple: false
+			fileApiConfig: {...FILE_API_CONFIG_PUBLIC_BUCKET, withLocalApiServer: true},
+			multiple: false,
+			validations: [{rule: 'required'}]
 		}
 	];
 };

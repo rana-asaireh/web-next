@@ -59,7 +59,9 @@ export const useImportBulkCv = ({
 				method: 'PATCH',
 				payload: rows
 			});
+			showSuccessToast({message: t('bulk_cv_inprogress')});
 			await revalidateByBaseApiKeys({keysToRevalidate: [AGENCY_APIS.GET_SHEARED_JOBS({agencyId})]});
+			closeImportModal();
 		} catch (error) {
 			setErrors(error as Error);
 		}
@@ -102,9 +104,7 @@ export const useImportBulkCv = ({
 
 			sheet.eachRow((row: {getCell: (index: number) => {text?: string; value?: unknown}}, index: number) => {
 				if (index > 1) {
-					rows.push(
-						parseRow({firstRow, row, jobPostId, locale, isArabic, isAgencyCandidateProtectedWorkFlow})
-					);
+					rows.push(parseRow({firstRow, row, jobPostId, isArabic, isAgencyCandidateProtectedWorkFlow}));
 				}
 			});
 
@@ -115,8 +115,6 @@ export const useImportBulkCv = ({
 			}
 
 			await validateBulkCvs(rows);
-			showSuccessToast({message: t('bulk_cv_inprogress')});
-			closeImportModal();
 		} catch (err) {
 			setErrors(err as Errors);
 		} finally {

@@ -7,6 +7,7 @@ import {FormProvider} from 'react-hook-form';
 import {ICertificateModalProps} from '@agency/_lib/models/agency-shared-jobs.interface';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useAddCertificateModal} from '@agency/_lib/hooks/use-add-certificate-modal';
+import {useFileUpload} from '@bloovo/web-core/inputs';
 
 export const AddCertificateModal = ({
 	addCertificate,
@@ -24,6 +25,7 @@ export const AddCertificateModal = ({
 		closeAddCertificateModal,
 		setCertificateData
 	});
+	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const t = useTranslations('agency');
 
 	return (
@@ -42,7 +44,8 @@ export const AddCertificateModal = ({
 					closeIcon: true,
 					title: t('upload_cv'),
 					submitLabel: t('update'),
-					size: 'xl'
+					size: 'xl',
+					disabled: isUploading
 				}}
 				onSubmitClick={addCertificateMethods.handleSubmit(handleAddCertificate, handleFormErrors)}
 				onCloseModal={() => {
@@ -62,7 +65,11 @@ export const AddCertificateModal = ({
 					<Grid gutter="md" mt="md">
 						{inputSchema?.map((schema) => (
 							<GridCol key={schema.name} span={schema.columnsSpan}>
-								<KbInputsRenderer inputSchema={schema} />
+								<KbInputsRenderer
+									inputSchema={schema}
+									onFileUploadStart={onFileUploadStart}
+									onFileUploadEnd={onFileUploadEnd}
+								/>
 							</GridCol>
 						))}
 					</Grid>

@@ -30,6 +30,7 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 	const {job_city, job_country} = extra_details || {};
 	const cityName = getFieldTranslation({field: job_city?.[0], locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: job_country, locale, translationKey: 'job_post'});
+	const encodedJobTitle = encodeURIComponent(title);
 
 	return (
 		<KbLink
@@ -37,10 +38,10 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 				isAgencyCandidateProtectedWorkFlow
 					? AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES({
 							jobId: _id,
-							jobTitle: title,
+							jobTitle: encodedJobTitle,
 							id: agencyId
 						})
-					: AGENCY_ROUTES.UPLOADED_JOB_APPLICATION({jobId: _id, jobTitle: title, id: agencyId})
+					: AGENCY_ROUTES.UPLOADED_JOB_APPLICATION({jobId: _id, jobTitle: encodedJobTitle, id: agencyId})
 			}
 			underline={'never'}
 		>
