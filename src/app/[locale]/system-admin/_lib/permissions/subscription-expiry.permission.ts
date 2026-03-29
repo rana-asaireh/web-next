@@ -16,7 +16,7 @@ export const SUBSCRIPTION_EXPIRY_PERMISSIONS = {
 		const {
 			enable_expired_system,
 			notification_enabled,
-			roles: requiredRoles
+			roles: requiredRoles = []
 		} = (websiteSettings?.subscription_expiry as ISubscriptionExpiry) || {};
 		const {roles: userRoles, type: userType} = user || {};
 		const showSubscriptionExpiry = notification_enabled && enable_expired_system;
