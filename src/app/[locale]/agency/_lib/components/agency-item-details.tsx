@@ -11,24 +11,38 @@ import {useDisclosure} from '@mantine/hooks';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {ReactNode} from 'react';
 import {IconShieldCheckFilled} from '@tabler/icons-react';
+import {useSearchParams} from 'next/navigation';
 
-export const AgencyItemDetails = ({agency, queryString}: IAgencyListItemProps): ReactNode => {
+export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): ReactNode => {
 	const t = useTranslations('agency');
 	const tCore = useTranslations('core');
 	const {dir} = useDirection();
 	const locale = useLocale();
-	const {onSubmit} = useAgencyListActions({queryString});
+	const {country, city, name, deleted, email, phone_number} = agency || {};
+	const {onSubmit} = useAgencyListActions({});
+	const searchParams = useSearchParams();
+	const searchParamsUrl = new URLSearchParams(searchParams);
+	if (!searchParamsUrl.get('page')) searchParamsUrl.set('page', '1');
+	const queryString = searchParamsUrl.toString();
 	const [opened, {open, close}] = useDisclosure(false);
-	const cityName = getFieldTranslation({field: agency?.city, locale, translationKey: 'job_post'});
-	const countryName = getFieldTranslation({field: agency?.country, locale, translationKey: 'job_post'});
+	const cityName = getFieldTranslation({field: city, locale, translationKey: 'job_post'});
+	const countryName = getFieldTranslation({field: country, locale, translationKey: 'job_post'});
 
 	return (
 		<>
-			<KbListPrimaryCard schema={{h: 'fit-content'}}>
+			<KbListPrimaryCard
+				schema={{
+					p: 'md',
+					shadow: 'sm',
+					withBorder: false,
+					bdrs: 'lg',
+					h: 'fit-content'
+				}}
+			>
 				<Stack gap="md">
 					<Flex justify="space-between" gap="sm">
 						<Text style={{wordBreak: 'break-all'}}>
-							{agency?.name}
+							{name}
 							<Text display="inline-flex" ms={'sm'} style={{verticalAlign: 'middle'}}>
 								<IconShieldCheckFilled color="#5bc039" width={18} height={18} />
 							</Text>
@@ -36,10 +50,10 @@ export const AgencyItemDetails = ({agency, queryString}: IAgencyListItemProps): 
 						<KbListSecondaryCardActions
 							item={{
 								...agency,
-								canDeleted: !agency?.deleted,
-								canRestore: agency?.deleted
+								canDeleted: !deleted,
+								canRestore: deleted
 							}}
-							itemTitle={agency?.name}
+							itemTitle={name}
 							t={t}
 							actionsModalSchema={{
 								type: 'danger',
@@ -67,19 +81,19 @@ export const AgencyItemDetails = ({agency, queryString}: IAgencyListItemProps): 
 								{tCore('location_text', {cityName, countryName})}
 							</Text>
 						)}
-						{agency.email && (
+						{email && (
 							<Text size="sm" c={LAYOUT_COLORS.HEADING}>
-								{agency.email}
+								{email}
 							</Text>
 						)}
-						{agency.phone_number && (
+						{phone_number && (
 							<Text
 								className="phone-unicode"
 								ta={dir === 'ltr' ? 'start' : 'end'}
 								size="sm"
 								c={LAYOUT_COLORS.HEADING}
 							>
-								{agency.phone_number}
+								{phone_number}
 							</Text>
 						)}
 					</Stack>
@@ -88,19 +102,19 @@ export const AgencyItemDetails = ({agency, queryString}: IAgencyListItemProps): 
 					<SimpleGrid cols={1} spacing="sm">
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{agency.jobs_assigned ?? 0}
+								{statistics?.jobs_assigned ?? 0}
 							</Text>
-							<Text size="sm">{t('jobs_assigned')}</Text>
+							<Text size="sm">{t('no_of_jobs_assigned')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{agency.profiles_uploaded ?? 0}
+								{statistics?.jobs_active ?? 0}
 							</Text>
-							<Text size="sm">{t('profiles_uploaded')}</Text>
+							<Text size="sm">{t('jobs_active')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{agency.profiles_uploaded ?? 0}
+								{statistics?.profiles_uploaded ?? 0}
 							</Text>
 							<Text size="sm">{t('profiles_uploaded')}</Text>
 						</Box>
