@@ -11,6 +11,7 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
 import {broadcast} from '@core-adapter/_lib/utils/broadcast';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 
 /**
  * Filters out the current acting user from the list of delegation users.
@@ -70,8 +71,9 @@ export const getMainHeaderUserMenuItems = ({
 	t,
 	switchUser,
 	delegateUser,
-	router
-}: IGetUserMenuItems): IUserMenuItem[] => {
+	router,
+	pathname
+}: IGetUserMenuItems & {pathname: string}): IUserMenuItem[] => {
 	const {
 		type: userType,
 		delegated_users: delegationUsersList,
@@ -96,7 +98,8 @@ export const getMainHeaderUserMenuItems = ({
 	// 3. Delegation feature is enabled
 	// Note: If user is delegated, menu shows "back to my account" option even with no other delegations
 	const showDelegationMenu = !isJobseeker && (!!delegationUsers?.length || isDelegated) && isDelegationFeatureEnabled;
-	const showGoToSystem = isAdminUser && isPublicPage;
+	const isNotFoundPage = pathname === ROUTES.NOT_FOUND;
+	const showGoToSystem = (isAdminUser && isPublicPage) || (!isJobseeker && !isNotFoundPage);
 	const showSettings = (isJobseeker && isProfileCompleted) || isAdminUser;
 
 	return [
