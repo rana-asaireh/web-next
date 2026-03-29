@@ -404,5 +404,6 @@ export const USER_PERMISSIONS = {
 	COURSES_LIST: 'courses_list',
 	COURSES_CREATE: 'courses_create',
 	COURSES_UPDATE: 'courses_update',
-	COURSES_DELETE: 'courses_delete'
+	COURSES_DELETE: 'courses_delete',
+	COURSES_APPLICATIONS_BULK_LINK: 'courseApplications_bulk_link'
 };
