@@ -127,7 +127,7 @@ const EmailTemplateDetails = ({
 						style={{zIndex: 50}}
 					>
 						<Box px="md">
-							<EmailTemplateVariables variables={templateVariables} />
+							<EmailTemplateVariables variables={templateVariables} alertType={alertType} />
 						</Box>
 						<Divider />
 					</Stack>
