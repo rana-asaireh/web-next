@@ -36,6 +36,7 @@ export const BenefitsAndDeductionsCard = ({benefitItem}: IBenefitsAndDeductionsC
 		{label: 'project_location', value: location},
 		{label: 'candidate_nationality', value: nationalities}
 	];
+	const canCopyBenefit = BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canCreateBenefitsAndDeductionsPage({user}).isVisible;
 
 	return (
 		<KbListPrimaryCard>
@@ -62,9 +63,10 @@ export const BenefitsAndDeductionsCard = ({benefitItem}: IBenefitsAndDeductionsC
 							itemTitle={name}
 							onClickDeleteButton={handleDeleteOrRestore}
 							onClickEditButton={handleNavigateToEdit}
-							{...(!deleted && {
-								extraActions: <BenefitsAndDeductionsListItemCopyAction benefitItem={benefitItem} />
-							})}
+							{...(!deleted &&
+								canCopyBenefit && {
+									extraActions: <BenefitsAndDeductionsListItemCopyAction benefitItem={benefitItem} />
+								})}
 						/>
 					</Flex>
 				</Flex>
