@@ -1,5 +1,5 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {IAgency, IAgencyDetailsStatistics} from '@agency/_lib/models/agency.interface';
+import {IAgency} from '@agency/_lib/models/agency.interface';
 import {AGENCY_APIS} from '@agency/_lib/constants/apis';
 import {useTranslations} from 'next-intl';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
@@ -9,11 +9,12 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import {isAdmin} from '@users/_lib/utils/user-type';
 import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 import {
-	IAgencySharedJobsDetailsProps,
-	IAgencySharedJobsDetailsReturn
-} from '@agency/_lib/models/agency-shared-jobs.interface';
+	IAgencyDetailsProps,
+	IAgencyDetailsReturn,
+	IAgencyDetailsStatistics
+} from '@agency/_lib/models/agency-details.interface';
 
-export const useAgencyDetails = ({agencyId, router}: IAgencySharedJobsDetailsProps): IAgencySharedJobsDetailsReturn => {
+export const useAgencyDetails = ({agencyId, router}: IAgencyDetailsProps): IAgencyDetailsReturn => {
 	const t = useTranslations('agency');
 	const agencyTabs = getAgencyTabs({t, agencyId});
 	const {userFullData} = useCurrentUserContext();
