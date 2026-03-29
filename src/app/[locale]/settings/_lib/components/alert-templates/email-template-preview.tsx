@@ -6,14 +6,14 @@ import {useTranslations} from 'next-intl';
 import {IEmailTemplatePreviewProps} from '@settings/_lib/models/alert-templates/alert-templates.interface';
 import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {useEmailTemplatePreview} from '@settings/_lib/hooks/alert-templates/use-email-template-preview';
+import {detectTextDirection} from '@bloovo/web-core/utils';
 
 const EmailTemplatePreview = ({
 	subject,
 	content,
 	isCustom,
 	layoutContent,
-	onExitPreview,
-	selectedLanguage
+	onExitPreview
 }: IEmailTemplatePreviewProps): ReactNode => {
 	const t = useTranslations('alert_templates');
 	const {displaySubject, displayContent, processedLayoutContent} = useEmailTemplatePreview({
@@ -23,18 +23,18 @@ const EmailTemplatePreview = ({
 		layoutContent,
 		t
 	});
-	const isEn = selectedLanguage === 'EN';
-	const direction = isEn ? 'ltr' : undefined;
+	const subjectDirection = detectTextDirection({text: subject});
+	const contentDirection = detectTextDirection({text: content});
 
 	const renderCustomPreview = (): ReactNode => (
 		<Stack gap="lg">
 			<Flex justify="center">
 				<KbLogo />
 			</Flex>
-			<Title order={6} ta="center" style={{direction}}>
+			<Title order={6} ta="center" style={{direction: subjectDirection}}>
 				{displaySubject}
 			</Title>
-			<Box p="md" style={{direction}}>
+			<Box p="md" style={{direction: contentDirection}}>
 				<KbSafeHtml html={displayContent} />
 			</Box>
 		</Stack>
@@ -43,21 +43,23 @@ const EmailTemplatePreview = ({
 	const renderNonCustomPreview = (): ReactNode => {
 		if (processedLayoutContent) {
 			return (
-				<Stack gap="xl" style={{direction}}>
+				<Stack gap="xl">
 					<Flex justify="flex-end">
 						<KbLogo />
 					</Flex>
-					<Title order={6} ta="center">
+					<Title order={6} ta="center" style={{direction: subjectDirection}}>
 						{displaySubject}
 					</Title>
-					<KbSafeHtml html={processedLayoutContent} />
+					<Box style={{direction: contentDirection}}>
+						<KbSafeHtml html={processedLayoutContent} />
+					</Box>
 				</Stack>
 			);
 		}
 
 		// Fallback if no layout content
 		return (
-			<Box style={{direction}}>
+			<Box style={{direction: contentDirection}}>
 				<KbSafeHtml html={displayContent} />
 			</Box>
 		);
