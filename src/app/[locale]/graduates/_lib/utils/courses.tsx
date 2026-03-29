@@ -127,8 +127,8 @@ export const getCourseContentSections = ({
 
 	return [
 		{key: 'description', value: courseDescription},
-		{key: 'main_objectives', value: mainObjectives},
-		{key: 'key_features', value: keyFeatures}
+		{key: 'key_features', value: keyFeatures},
+		{key: 'main_objectives', value: mainObjectives}
 	];
 };
 
