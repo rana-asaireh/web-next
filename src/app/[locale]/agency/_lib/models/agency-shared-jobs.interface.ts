@@ -1,4 +1,4 @@
-import {IElasticResponse, IKbListCardItem, IKbTab, InputSchema, ITranslations} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {Errors} from '@bloovo/web-core/models';
 import {
 	FieldArrayWithId,
@@ -10,8 +10,6 @@ import {
 import React from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {addCertificatesSchema} from '@agency/_lib/utils/agency-shared-jobs.schema';
-import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
-import {IAgency, IAgencyDetailsStatistics} from '@agency/_lib/models/agency.interface';
 
 export interface IJobPost {
 	_id: string;
@@ -241,14 +239,4 @@ export interface ICertificateCardProps {
 	removeCertificate: () => void;
 	handleUpdateCertificate: ({index, data}: {index: number; data: ICertificatesData}) => void;
 	index: number;
-}
-export interface IAgencySharedJobsDetailsReturn {
-	agency: IAgency | null;
-	handleChangeTab: ({value}: {value: string}) => void;
-	agencyTabs: IKbTab[];
-	statistics?: IAgencyDetailsStatistics | null;
-}
-export interface IAgencySharedJobsDetailsProps {
-	agencyId: string;
-	router: AppRouterInstance;
 }
