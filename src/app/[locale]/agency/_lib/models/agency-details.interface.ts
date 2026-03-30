@@ -8,7 +8,6 @@ export interface IAgencyDetailsProps {
 }
 export interface IAgencyDetailsStatistics {
 	profiles_uploaded: number;
-	job_applications_uploaded: number;
 	jobs_assigned: number;
 	jobs_active: number;
 }

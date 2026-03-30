@@ -19,6 +19,11 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 	const {dir} = useDirection();
 	const locale = useLocale();
 	const {country, city, name, deleted, email, phone_number} = agency || {};
+	const {jobs_assigned, jobs_active, profiles_uploaded} = statistics || {
+		jobs_assigned: 0,
+		jobs_active: 0,
+		profiles_uploaded: 0
+	};
 	const {onSubmit} = useAgencyListActions({});
 	const searchParams = useSearchParams();
 	const searchParamsUrl = new URLSearchParams(searchParams);
@@ -102,19 +107,19 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 					<SimpleGrid cols={1} spacing="sm">
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{statistics?.jobs_assigned ?? 0}
+								{jobs_assigned}
 							</Text>
 							<Text size="sm">{t('no_of_jobs_assigned')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{statistics?.jobs_active ?? 0}
+								{jobs_active}
 							</Text>
 							<Text size="sm">{t('jobs_active')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{statistics?.profiles_uploaded ?? 0}
+								{profiles_uploaded}
 							</Text>
 							<Text size="sm">{t('profiles_uploaded')}</Text>
 						</Box>
