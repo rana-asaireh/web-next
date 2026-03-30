@@ -8,7 +8,7 @@ export const hasSuperAdminPermission = ({userPermissions}: {userPermissions: str
 
 // Method to check if the user has at least one of the required permissions
 export const hasPermissions = ({
-	requiredPermissions,
+	requiredPermissions = [],
 	userPermissions
 }: {
 	requiredPermissions: string[];
