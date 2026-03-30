@@ -3,7 +3,8 @@ export const FIXED_ROLES_KEYS = {
 	RECRUITER: {key: 'recruiter'},
 	INTERVIEWER: {key: 'interviewer'},
 	APPROVER: {key: 'approver'},
-	OFFICER: {key: 'onboarding_officer'}
+	OFFICER: {key: 'onboarding_officer'},
+	BUSINESS_PARTNER: {key: 'business_partner'}
 };
 
 export const SUPER_ADMIN = {key: 'super_admin'};

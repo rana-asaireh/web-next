@@ -891,6 +891,17 @@
 				}
 			}
 		},
+      {
+        "key": "graduates_search",
+        "translations": {
+          "AR": {
+            "name": "البحث عن الخريجين"
+          },
+          "EN": {
+            "name": "Graduates Search"
+          }
+        }
+      },
 		{
 			"key": "granted_users",
 			"translations": {
@@ -1009,6 +1020,39 @@
 				},
 				"EN": {
 					"name": "Stages Builder"
+				}
+			}
+		},
+		{
+			"key": "companies",
+			"translations": {
+				"AR": {
+					"name": "الشركات"
+				},
+				"EN": {
+					"name": "Companies"
+				}
+			}
+		},
+		{
+			"key": "screen_visibility",
+			"translations": {
+				"AR": {
+					"name": "إظهار الشاشات"
+				},
+				"EN": {
+					"name": "Screen Visibility"
+				}
+			}
+		},
+		{
+			"key": "courses",
+			"translations": {
+				"AR": {
+					"name": "الدورات"
+				},
+				"EN": {
+					"name": "Courses"
 				}
 			}
 		}

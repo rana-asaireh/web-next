@@ -1,4 +1,9 @@
 {
+    "screen_visibility": {
+        "screen_visibility": "إظهار الشاشات",
+        "submit": "حفظ",
+        "updated_successfully": "تم تحديث إظهار الشاشات بنجاح"
+    },
   "subscription_expiry": {
     "subscription_expiry_date": "تاريخ انتهاء الاشتراك",
     "display_the_notification": "عرض الإشعار",
