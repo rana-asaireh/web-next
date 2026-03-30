@@ -57,6 +57,8 @@ import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/sett
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
 import {SETTINGS_EVALUATION_FORM_PERMISSIONS} from '@settings/_lib/permissions/settings.evaluation-form.permissions';
+import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
+import {COMPANIES_PERMISSIONS} from '@company/_lib/permissions/company.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -123,6 +125,14 @@ export const getSettingsSideMenuLinks = ({
 					}
 				]
 			})
+		},
+		{
+			label: t('companies'),
+			route: getRouteWithLocale({
+				route: COMPANIES_ROUTES.COMPANIES_LIST
+			}),
+			routesToActivate: [COMPANIES_ROUTES.COMPANIES_LIST],
+			...COMPANIES_PERMISSIONS.canViewCompaniesList({user, websiteSettings})
 		},
 		{
 			label: t('access_requests'),

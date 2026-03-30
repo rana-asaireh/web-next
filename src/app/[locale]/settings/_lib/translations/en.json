@@ -813,7 +813,6 @@
 		"benefits": "Benefits",
 		"ageGroups": "Age Groups",
 		"ageGroups_create": "Age Groups - Create",
-
 		"ageGroups_update": "Age Groups - Update",
 		"ageGroups_delete": "Age Groups - Delete",
 		"description": "Description",
@@ -965,7 +964,17 @@
 		"jobPost_eligible_candidates": "Job Post - Eligible Candidates",
 		"jobOffer_show_selected_documents": "Job Offer - Show Selected Documents",
 		"jobOffer_show_hiring_process_documents_under_offer": "Job Offer - Show Hiring process Documents Under Offer",
-		"admins_import_users": "Admins - Import Users"
+		"admins_import_users": "Admins - Import Users",
+		"clients": "Companies",
+		"clients_list": "Companies - List",
+		"clients_create": "Companies - Create",
+		"clients_update": "Companies - Update",
+		"clients_delete": "Companies - Delete",
+		"courses": "Courses",
+		"courses_list": "Courses - List",
+		"courses_create": "Courses - Create",
+		"courses_update": "Courses - Update",
+		"courses_delete": "Courses - Delete"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",

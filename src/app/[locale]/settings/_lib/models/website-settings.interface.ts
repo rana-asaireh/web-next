@@ -187,6 +187,7 @@ export interface IRecruitmentProcessSettings {
 	weighted_form_enabled: boolean;
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
+	allow_hiring_managers_group_as_interviewers: boolean;
 }
 
 export interface IJobSeekerSettings {
@@ -280,6 +281,7 @@ export interface IGeneralSettings {
 	disable_skills_validation: boolean;
 	enable_share_with_client: boolean;
 	maintenance_details: IMaintenanceDetails;
+	screen_visibility: Record<string, boolean>;
 	enable_internal_data_hub: boolean;
 	hiring_program_enabled: boolean;
 	is_custom_dropdown_enabled?: boolean;
@@ -291,6 +293,14 @@ export interface IGeneralSettings {
 	currencyLabel: string;
 	enable_business_partner?: boolean;
 	enable_multi_level_approvals?: boolean;
+}
+
+export interface IScreenVisibility {
+	_id: string;
+	key: string;
+	translations: ITranslations;
+	visible: boolean;
+	sub_screens: IScreenVisibility[];
 }
 
 // Refactored IWebsiteSettings

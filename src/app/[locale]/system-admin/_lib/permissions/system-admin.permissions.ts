@@ -1,5 +1,7 @@
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
+import {isSystemAdmin} from '@users/_lib/utils/user-type';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewWebsiteSettingsTab: (): IKbProtectedItem => ({
@@ -37,5 +39,11 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	}),
 	canViewCvCustomizationPage: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewEmailLogTab: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewScreenVisibilityTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	})
 };

@@ -7,6 +7,7 @@ import {
 	IconFilePencil,
 	IconFolder,
 	IconHexagonMinus2,
+	IconListDetails,
 	IconLogin2,
 	IconMessageCircle,
 	IconSchool,
@@ -14,7 +15,9 @@ import {
 	IconSettings2,
 	IconTool,
 	IconUser,
-	IconWorld
+	IconWorld,
+	IconLayoutRows,
+	IconMail
 } from '@tabler/icons-react';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -55,18 +58,26 @@ import {
 	ASSESSMENT_BUILDER_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {
-	SYSTEM_USER_ROUTES,
+	SYSTEM_ADMIN_ROUTES,
 	FORM_BUILDER_ROUTES,
 	SYSTEM_USER_CUSTOMIZATION_ROUTES
 } from '@system-admin/_lib/constants/routes.constants';
-import {JOBS_ROUTES, JOBSEEKER_JOB_ROUTES, ADMIN_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {
+	JOBS_ROUTES,
+	JOBSEEKER_JOB_ROUTES,
+	ADMIN_JOBS_ROUTES,
+	COURSES_ROUTES
+} from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.contstants';
 import {MULTI_EMPLOYER_ROUTES} from '@multi-employer/_lib/constants/routes.constants';
+import {GRADUATE_SEARCH_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
+import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -86,60 +97,67 @@ export const getMainSideNavLinks = ({
 
 	return [
 		...mainSideNavLinkAdminUser({t, websiteSettings, user: user!}),
-		...mainSideNavLinkJobSeekerUser({t, websiteSettings}),
-		...mainSideNavLinksSystemUser({t}),
+		...mainSideNavLinkJobSeekerUser({t, websiteSettings, user: user!}),
+		...mainSideNavLinksSystemUser({t, user}),
 		...mainSideNavLinkAgencyUser({t, user})
 	];
 };
 
-export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavItem[] => {
+export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; user: IUserFullData}): INavItem[] => {
 	return [
 		{
 			label: t('website_settings'),
 			icon: IconTool,
-			route: SYSTEM_USER_ROUTES.WEBSITE_SETTINGS,
+			route: SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('technical_support'),
 			icon: IconHexagonMinus2,
-			route: SYSTEM_USER_ROUTES.TECHNICAL_SUPPORT,
+			route: SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewTechnicalSupportTab(),
+			routesToActivate: []
+		},
+		{
+			label: t('screen_visibility'),
+			icon: IconLayoutRows,
+			route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY,
+			...SYSTEM_ADMIN_PERMISSIONS.canViewScreenVisibilityTab({user}),
 			routesToActivate: []
 		},
 		{
 			label: t('currency_exchange'),
 			icon: IconArrowsExchange,
-			route: SYSTEM_USER_ROUTES.CURRENCY_RATE,
+			route: SYSTEM_ADMIN_ROUTES.CURRENCY_RATE,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewCurrencyRateTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('edit_landing_page'),
 			icon: IconFilePencil,
-			route: SYSTEM_USER_ROUTES.EDIT_LANDING_PAGE,
+			route: SYSTEM_ADMIN_ROUTES.EDIT_LANDING_PAGE,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewEditLandingPageTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('sms_settings'),
 			icon: IconMessageCircle,
-			route: SYSTEM_USER_ROUTES.SMS_SETTINGS,
+			route: SYSTEM_ADMIN_ROUTES.SMS_SETTINGS,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewSmsSettingsTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('login_providers'),
 			icon: IconLogin2,
-			route: SYSTEM_USER_ROUTES.LOGIN_PROVIDERS,
+			route: SYSTEM_ADMIN_ROUTES.LOGIN_PROVIDERS,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewLoginProvidersTab(),
 			routesToActivate: []
 		},
 		{
 			label: t('form_builder'),
 			icon: IconCashEdit,
-			route: SYSTEM_USER_ROUTES.FORM_BUILDER,
+			route: SYSTEM_ADMIN_ROUTES.FORM_BUILDER,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewFormBuilderTab(),
 			routesToActivate: [
 				FORM_BUILDER_ROUTES.FIELDS_BUILDER,
@@ -150,8 +168,15 @@ export const mainSideNavLinksSystemUser = ({t}: {t: ITranslateFunction}): INavIt
 		{
 			label: t('languages'),
 			icon: IconWorld,
-			route: SYSTEM_USER_ROUTES.LANGUAGES,
+			route: SYSTEM_ADMIN_ROUTES.LANGUAGES,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewLanguagesTab(),
+			routesToActivate: []
+		},
+		{
+			label: t('email_log'),
+			icon: IconMail,
+			route: SYSTEM_ADMIN_ROUTES.EMAIL_LOG,
+			...SYSTEM_ADMIN_PERMISSIONS.canViewEmailLogTab(),
 			routesToActivate: []
 		},
 		{
@@ -182,23 +207,25 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 
 export const mainSideNavLinkJobSeekerUser = ({
 	t,
+	user,
 	websiteSettings
 }: {
 	t: ITranslateFunction;
+	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): INavItem[] => {
 	return [
 		{
 			label: t('profile'),
 			icon: IconUser,
-			route: JOBSEEKER_ROUTES.JOBSEEKER_PROFILE,
+			route: JOBSEEKER_ROUTES.PROFILE,
 			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerProfilePage(),
 			routesToActivate: []
 		},
 		{
 			label: t('jobs'),
 			icon: IconBriefcase,
-			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerJobsPage(),
+			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerJobsPage({user, websiteSettings}),
 			route: JOBS_ROUTES.JOBSEEKER_JOBS(websiteSettings),
 			routesToActivate: [
 				JOBSEEKER_JOB_ROUTES.JOBSEEKER_ALL_JOBS,
@@ -206,6 +233,13 @@ export const mainSideNavLinkJobSeekerUser = ({
 				JOBSEEKER_JOB_ROUTES.JOBSEEKER_REFERRED_CANDIDATES,
 				JOBSEEKER_JOB_ROUTES.JOBSEEKER_SUGGESTED_JOBS
 			]
+		},
+		{
+			label: t('courses'),
+			icon: IconListDetails,
+			route: JOBSEEKER_ROUTES.ALL_COURSES,
+			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerAllCoursesPage({user, websiteSettings}),
+			routesToActivate: [JOBSEEKER_ROUTES.ALL_COURSES, JOBSEEKER_ROUTES.MY_COURSES]
 		},
 		{
 			label: t('settings'),
@@ -235,12 +269,15 @@ export const mainSideNavLinkAdminUser = ({
 	websiteSettings?: IWebsiteSettings;
 	user: IUserFullData;
 }): INavItem[] => {
+	const defaultPageForJobs = JOBS_ROUTES.JOBS({t, user, websiteSettings});
+	const defaultPageFormSettings = USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({t, user, websiteSettings});
+
 	return [
 		{
 			label: t('dashboard'),
 			icon: IconDashboard,
 			route: DASHBOARD_ROUTES.DASHBOARD(user),
-			...DASHBOARD_PERMISSIONS.canViewDashboardPage(user),
+			isVisible: DASHBOARD_PERMISSIONS.canViewDashboardPage(user, websiteSettings).isVisible,
 			routesToActivate: [
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS,
@@ -250,10 +287,12 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('jobs'),
 			icon: IconBriefcase,
-			route: JOBS_ROUTES.JOBS(user),
-			...JOBS_PERMISSIONS.canViewJobsPage({
-				user
-			}),
+			route: defaultPageForJobs,
+			isVisible:
+				JOBS_PERMISSIONS.canViewJobsPage({
+					user,
+					websiteSettings
+				}).isVisible && !!defaultPageForJobs,
 			routesToActivate: [
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
@@ -271,7 +310,10 @@ export const mainSideNavLinkAdminUser = ({
 				ADMIN_JOBS_ROUTES.SHARED_OFFERS_REQUISITIONS,
 				ADMIN_JOBS_ROUTES.SHARED_OFFERS_WITH_CANDIDATES,
 				ADMIN_JOBS_ROUTES.SHARED_APPLICANTS,
-				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS
+				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
+				COURSES_ROUTES.LIST,
+				COURSES_ROUTES.CREATE,
+				COURSES_ROUTES.UPDATE()
 			]
 		},
 		{
@@ -279,7 +321,7 @@ export const mainSideNavLinkAdminUser = ({
 			icon: IconFolder,
 			route: getRouteWithLocale({route: FOLDER_ROUTES.FOLDER_LIST}),
 			routesToActivate: [FOLDER_ROUTES.FOLDER_LIST],
-			...FOLDERS_PERMISSIONS.canViewFoldersPage()
+			isVisible: FOLDERS_PERMISSIONS.canViewFoldersPage({websiteSettings, user}).isVisible
 		},
 		{
 			label: t('agencies'),
@@ -292,16 +334,19 @@ export const mainSideNavLinkAdminUser = ({
 				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
 				AGENCY_ROUTES.AGENCY_DETAILS
 			],
-			...AGENCY_PERMISSIONS.canViewAgencyPage({
+			isVisible: AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
-			})
+			}).isVisible
 		},
 		{
 			label: t('candidate_search'),
 			icon: IconUser,
 			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
-			...CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage(),
+			isVisible: CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage({
+				websiteSettings,
+				user
+			}).isVisible,
 			routesToActivate: []
 		},
 		{
@@ -315,6 +360,18 @@ export const mainSideNavLinkAdminUser = ({
 			routesToActivate: []
 		},
 		{
+			label: t('graduated_candidates'),
+			route: getRouteWithLocale({
+				route: GRADUATES_ROUTES.LIST
+			}),
+			icon: IconListDetails,
+			isVisible: GRADUATE_SEARCH_PERMISSIONS.canViewGraduateSearchPage({
+				user,
+				websiteSettings
+			}).isVisible,
+			routesToActivate: [GRADUATES_ROUTES.LIST]
+		},
+		{
 			label: t('multi-employer'),
 			route: MULTI_EMPLOYER_ROUTES.MULTI_EMPLOYER_COMPANY,
 			icon: IconBuilding,
@@ -326,11 +383,7 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('settings'),
 			icon: IconSettings,
-			route: USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({
-				t,
-				user,
-				websiteSettings
-			}),
+			route: defaultPageFormSettings,
 			routesToActivate: [
 				SETTINGS_ROUTES.SECURITY,
 				SETTINGS_ROUTES.DICTIONARY_SETTINGS,
@@ -410,6 +463,7 @@ export const mainSideNavLinkAdminUser = ({
 				EVALUATION_FORM_ROUTES.LAYOUT,
 				EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 				EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE,
+				COMPANIES_ROUTES.COMPANIES_LIST,
 				EVALUATION_FORM_ROUTES.LIST,
 				EVALUATION_FORM_ROUTES.CREATE,
 				EVALUATION_FORM_ROUTES.UPDATE,
@@ -420,11 +474,12 @@ export const mainSideNavLinkAdminUser = ({
 				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
 				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE
 			],
-			...ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
-				t,
-				user,
-				websiteSettings
-			})
+			isVisible:
+				ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
+					t,
+					websiteSettings,
+					user
+				}).isVisible && !!defaultPageFormSettings
 		}
 	];
 };
