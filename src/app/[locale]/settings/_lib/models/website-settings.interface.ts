@@ -288,8 +288,9 @@ export interface IGeneralSettings {
 	switch_exchange_currency_to_automatic_mode: boolean;
 	enable_testing_mode: boolean;
 	career_fair_enabled: boolean;
-	enable_business_partner: boolean;
 	currencyLabel: string;
+	enable_business_partner?: boolean;
+	enable_multi_level_approvals?: boolean;
 }
 
 // Refactored IWebsiteSettings

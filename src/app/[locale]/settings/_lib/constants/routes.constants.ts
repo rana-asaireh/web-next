@@ -186,6 +186,13 @@ export const SETTINGS_EVALUATION_FORM_ROUTES = {
 	LIST_THEMES: '/settings/evaluation-form/theme'
 };
 
+export const ORG_STRUCTURE_SETTINGS_ROUTES = {
+	ORG_STRUCTURE: '/settings/org-structure',
+	CREATE_ORG_STRUCTURE: '/settings/org-structure/create',
+	ORG_STRUCTURE_UNITS_UPDATE: '/settings/org-structure/units/[id]',
+	ORG_STRUCTURE_UPDATE: '/settings/org-structure/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -208,14 +215,10 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
-	EVALUATION_FORM_ROUTES.UPDATE
+	EVALUATION_FORM_ROUTES.UPDATE,
+	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
+	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE
 ];
-
-export const ORG_STRUCTURE_SETTINGS_ROUTES = {
-	ORG_STRUCTURE: '/settings/org-structure',
-	CREATE_ORG_STRUCTURE: '/settings/org-structure/create',
-	ORG_STRUCTURE_UPDATE: '/admin/org-structure/units/[id]'
-};
 
 const STAGES_BUILDER_TEMPLATE_LIST = '/settings/stages-builder';
 const STAGES_BUILDER_LIST = '/admin/stages-builder';
