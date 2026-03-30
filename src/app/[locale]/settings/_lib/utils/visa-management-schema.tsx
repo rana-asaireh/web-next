@@ -14,7 +14,6 @@ import {IBaseLookup} from '../models/lookups.interface';
 export const getAddNewVisaButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('create_new_visa_button'),
-		fullWidth: true,
 		leftSection: <IconPlus size={20} stroke={2} />,
 		size: 'lg'
 	};
@@ -24,7 +23,6 @@ export const getExportToExcelButtonSchema = ({t}: {t: ITranslateFunction}): IKbB
 	return {
 		label: t('export_to_excel'),
 		variant: 'light',
-		fullWidth: true,
 		size: 'lg',
 		leftSection: <IconFileExcel size={20} stroke={2} />
 	};

@@ -16,7 +16,13 @@ export const RoutingDocsHeaderActions = ({
 	const t = useTranslations('routing_docs');
 
 	return (
-		<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>
+		<Flex
+			gap="sm"
+			align="flex-start"
+			justify={{base: 'flex-start', lg: 'flex-end'}}
+			wrap={{base: 'wrap', md: 'nowrap'}}
+			w="100%"
+		>
 			<Box
 				w={{
 					base: '100%',
@@ -26,18 +32,18 @@ export const RoutingDocsHeaderActions = ({
 			>
 				<DropdownStatusSearch revalidateApiKey={OFFER_API_LINKS.ROUTING_DOCS_LIST} name={'status'} />
 			</Box>
-			<Box>
-				<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocsSettings()}>
+			<KbProtected {...SETTINGS_OFFERS_PERMISSIONS.canCreateRoutingDocsSettings()}>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						onClick={onClickCreateButton}
 						schema={{
 							label: t('create_new'),
-							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg'
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 					/>
-				</KbProtected>
-			</Box>
+				</Box>
+			</KbProtected>
 		</Flex>
 	);
 };

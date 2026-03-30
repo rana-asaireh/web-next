@@ -17,7 +17,6 @@ export const JobPostExtraFieldsHeaderActions = ({handleCreate}: {handleCreate: (
 			align="flex-start"
 			justify={{base: 'flex-start', lg: 'flex-end'}}
 			wrap={{base: 'wrap', md: 'nowrap'}}
-			mb="sm"
 			w="100%"
 		>
 			<Box
@@ -26,7 +25,6 @@ export const JobPostExtraFieldsHeaderActions = ({handleCreate}: {handleCreate: (
 					sm: '50%',
 					md: 166
 				}}
-				miw={100}
 			>
 				<DropdownStatusSearch revalidateApiKey={JOB_POST_EXTRA_FIELDS_API_LINKS.GET_ALL} name="status" />
 			</Box>
@@ -35,9 +33,8 @@ export const JobPostExtraFieldsHeaderActions = ({handleCreate}: {handleCreate: (
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
-							fullWidth: true,
-							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg'
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 						onClick={handleCreate}
 					/>

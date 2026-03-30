@@ -1,0 +1,7 @@
+{
+	"files": {
+		"access_denied": "Access Denied",
+		"access_denied_download_desc": "You don't have permission to download this file, or the link is invalid.",
+		"access_denied_view_desc": "You don't have permission to view this file, or the link is invalid."
+	}
+}

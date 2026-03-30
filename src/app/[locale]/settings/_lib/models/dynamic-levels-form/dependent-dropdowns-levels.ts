@@ -29,3 +29,5 @@ export interface ICreatedBy {
 	_id: string;
 	name: string;
 }
+
+export type onLevelChangeType = ({inputName, level}: {inputName: string; level?: IDependentDropdownsItem}) => void;
