@@ -400,13 +400,23 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('evaluation_forms_new'),
-			routesToActivate: [SETTINGS_EVALUATION_FORM_ROUTES.LIST_THEMES],
+			routesToActivate: [
+				EVALUATION_FORM_ROUTES.LIST,
+				EVALUATION_FORM_ROUTES.CREATE,
+				EVALUATION_FORM_ROUTES.UPDATE
+			],
 			...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage(),
 			subItems: [
 				{
 					label: t('evaluation_forms_list'),
-					route: EVALUATION_FORM_ROUTES.LIST,
-					routesToActivate: [EVALUATION_FORM_ROUTES.LIST],
+					route: getRouteWithLocale({
+						route: EVALUATION_FORM_ROUTES.LIST
+					}),
+					routesToActivate: [
+						EVALUATION_FORM_ROUTES.LIST,
+						EVALUATION_FORM_ROUTES.CREATE,
+						EVALUATION_FORM_ROUTES.UPDATE
+					],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage()
 				},
 				{

@@ -97,11 +97,13 @@ export const OFFER_SETTINGS_ROUTES = {
 };
 
 export const EVALUATION_FORM_ROUTES = {
-	LIST: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/list`,
 	LAYOUT: '/settings/evaluation-form/layout/list',
-	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`,
+	THEME: `/settings/evaluation-form/theme`,
 	EVALUATION_FORM_LAYOUTS_UPDATE: '/settings/evaluation-form/layout/update/[evaluationFormLayoutId]',
-	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create'
+	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create',
+	LIST: '/settings/evaluation-form/list',
+	CREATE: '/settings/evaluation-form/list/create',
+	UPDATE: '/settings/evaluation-form/list/update/[id]'
 };
 
 // TODO:: TO BE REMOVED
@@ -205,7 +207,8 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
 	EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
-	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE
+	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
+	EVALUATION_FORM_ROUTES.UPDATE
 ];
 
 export const ORG_STRUCTURE_SETTINGS_ROUTES = {

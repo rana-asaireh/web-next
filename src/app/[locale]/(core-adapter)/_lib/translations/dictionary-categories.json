@@ -958,17 +958,6 @@
 			}
 		},
 		{
-			"key": "evaluation_form",
-			"translations": {
-				"EN": {
-					"name": "Evaluation Form"
-				},
-				"AR": {
-					"name": "نموذج التقييم"
-				}
-			}
-		},
-		{
 			"key": "salary_scale_structure",
 			"translations": {
 				"AR": {
