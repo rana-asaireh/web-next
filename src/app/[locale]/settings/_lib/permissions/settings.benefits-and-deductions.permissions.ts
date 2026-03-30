@@ -33,5 +33,13 @@ export const BENEFITS_AND_DEDUCTIONS_PERMISSIONS = {
 		return {
 			requiredPermissions: [USER_PERMISSIONS.SALARY_BENEFITS_DELETE]
 		};
+	},
+	canViewCombinedBenefit: ({user}: {user?: IUserFullData}): IKbProtectedItem => {
+		return {
+			isVisible: hasPermissions({
+				requiredPermissions: [USER_PERMISSIONS.SALARY_BENEFITS_COMBINED],
+				userPermissions: user?.permissions || []
+			})
+		};
 	}
 };

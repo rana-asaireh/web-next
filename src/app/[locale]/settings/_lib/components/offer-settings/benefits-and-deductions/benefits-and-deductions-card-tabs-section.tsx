@@ -5,13 +5,11 @@ import {SimpleGrid, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IKbTab} from '@bloovo/web-core/ui';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
-import {
-	BENEFIT_TYPE_CARDS,
-	BENEFIT_TYPE_TABS,
-	DEFAULT_BENEFIT_TAB
-} from '@settings/_lib/constants/benefits-and-deductions.constant';
+import {BENEFIT_TYPE_CARDS, DEFAULT_BENEFIT_TAB} from '@settings/_lib/constants/benefits-and-deductions.constant';
 import {IBenefitsCategorized} from '@settings/_lib/models/benefits-and-deductions.interface';
 import BenefitsAndDeductionsCardTabNoBenefitAdded from './benefits-and-deductions-card-tab-no-benefit-added';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {getVisibleBenefitTabs} from '@settings/_lib/utils/benefits-and-deductions';
 
 /**
  * Tabs section component for Benefits and Deductions card
@@ -23,6 +21,7 @@ export const BenefitsAndDeductionsCardTabsSection = ({
 	benefits: IBenefitsCategorized;
 }): React.ReactElement => {
 	const t = useTranslations('benefits_and_deductions');
+	const {userFullData: user} = useCurrentUserContext();
 
 	const getTabContent = (type: string) => {
 		const CardComponent = BENEFIT_TYPE_CARDS[type as keyof typeof BENEFIT_TYPE_CARDS];
@@ -42,7 +41,7 @@ export const BenefitsAndDeductionsCardTabsSection = ({
 		);
 	};
 
-	const tabs: IKbTab[] = BENEFIT_TYPE_TABS.map((tabKey) => ({
+	const tabs: IKbTab[] = getVisibleBenefitTabs(user).map((tabKey) => ({
 		value: tabKey,
 		label: t(tabKey),
 		component: getTabContent(tabKey)

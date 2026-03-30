@@ -4,9 +4,16 @@ import {
 	IBenefitVariable
 } from '@settings/_lib/models/benefits-and-deductions.interface';
 import {ITranslations, IConditionalValidationResult} from '@bloovo/web-core/ui';
-import {FORMULA_VARIABLE_REGEX, SALARY_TO_BE_OFFERED_VARIABLE} from '../constants/benefits-and-deductions.constant';
+import {
+	FORMULA_VARIABLE_REGEX,
+	SALARY_TO_BE_OFFERED_VARIABLE,
+	BENEFIT_TYPE_TABS,
+	BENEFIT_TYPES
+} from '@settings/_lib/constants/benefits-and-deductions.constant';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {convertToVariablePlaceholder, getFieldTranslation} from '@bloovo/web-core/utils';
+import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Collects all benefit variables from the form for display in Combined benefits table
@@ -141,4 +148,19 @@ export const hasDuplicateBenefitNames = (benefits: IBenefitsFormCategorized): bo
 	);
 
 	return hasDuplicateCombined;
+};
+
+/**
+ * Filter the tabs based on user permissions
+ */
+export const getVisibleBenefitTabs = (user?: IUserFullData): string[] => {
+	const hasCombinedPermission = BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canViewCombinedBenefit({user}).isVisible;
+
+	return BENEFIT_TYPE_TABS.filter((tabKey) => {
+		if (tabKey === BENEFIT_TYPES.COMBINED && !hasCombinedPermission) {
+			return false;
+		}
+
+		return true;
+	});
 };
