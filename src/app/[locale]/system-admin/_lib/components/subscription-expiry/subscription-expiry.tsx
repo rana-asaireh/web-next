@@ -11,8 +11,8 @@ import {ISubscriptionExpiry} from '@system-admin/_lib/models/subscription-expiry
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@/app/[locale]/system-admin/_lib/permissions/subscription-expiry.permission';
 import {useCurrentUserContext} from '@providers/current-user-provider';
-import SubscriptionDetailsCard from '@system-admin/_lib/components/subscription-expiry/subscription-details-card';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
+import SubscriptionDetailsCard from '@system-admin/_lib/components/subscription-expiry/subscription-details-card/subscription-details-card';
 
 const SubscriptionExpiry = (): ReactNode => {
 	const locale = useLocale() as LanguagesAbbreviations;

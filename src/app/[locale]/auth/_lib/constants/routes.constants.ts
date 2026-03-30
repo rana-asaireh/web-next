@@ -5,7 +5,6 @@ import {JOBS_GUARDS} from '@jobs/_lib/route-guards';
 import {SEARCH_GUARDS} from '@search/_lib/route-guards';
 import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {FOLDERS_GUARDS} from '@folders/_lib/route-guards';
-import {SYSTEM_ADMIN_GUARDS} from '@system-admin/_lib/route-guards';
 import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {FILES_GUARDS} from '@files/_lib/route-guards';
