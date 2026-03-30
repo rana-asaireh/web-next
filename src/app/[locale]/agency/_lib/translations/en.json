@@ -5,6 +5,7 @@
 		"name": "Agency Name",
 		"create_new": "Create New",
 		"jobs_assigned": "No. Of Jobs Assigned",
+		"jobs_active": "No. of Jobs Active",
 		"profiles_uploaded": "No. Of Profiles Uploaded",
 		"shared_jobs": "Shared Jobs",
 		"shared_applications": "Shared Applications",
@@ -41,7 +42,17 @@
 		"pending_shared_applicants": "Pending Shared Applicants",
 		"completed_shared_applicants": "Completed Shared Applicants",
 		"employees": "Employees",
-		"shared_documents": "Shared Documents"
-
+		"shared_documents": "Shared Documents",
+		"reference_id": "Reference ID",
+		"view_onboarding": "View Onboarding",
+		"onboarding_form": "Onboarding Form",
+		"applications": "Applications",
+		"uploaded_cvs": "Uploaded CVs",
+		"pending": "Pending",
+		"completed": "Completed",
+		"ref_id": "Ref ID",
+		"application_id": "Application ID",
+		"uploaded_on": "Uploaded On",
+		"current_stage": "Current Stage"
 	}
 }

@@ -124,7 +124,12 @@
 		"first_name": "First Name",
 		"last_name": "Last Name",
 		"email": "Email",
-		"phone_number": "Phone Number"
+		"phone_number": "Phone Number",
+		"registration_form": "Registration Form",
+		"name": "Name",
+		"mobile_number": "Mobile Number",
+		"reference_id_number": "Reference ID Number",
+		"gender": "Gender"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",

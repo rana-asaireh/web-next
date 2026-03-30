@@ -5,6 +5,7 @@
 		"name": "اسم الوكالة",
 		"create_new": "إضافة جديد",
 		"jobs_assigned": "عدد الوظائف المعينة",
+		"jobs_active": "عدد الوظائف الفعالة",
 		"profiles_uploaded": "عدد الملفات الشخصية التي تم تحميلها",
 		"shared_jobs": "وظائف مشتركة",
 		"shared_applications": "التطبيقات المشتركة",
@@ -40,7 +41,17 @@
 		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
 		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
 		"employees": "الموظفين",
-		"shared_documents": "الوثائق المشاركة"
-
+		"shared_documents": "الوثائق المشاركة",
+		"reference_id": "رقم المرجع",
+		"view_onboarding": "عرض التأهيل",
+		"onboarding_form": "نموذج التأهيل",
+		"applications": "التطبيقات",
+		"uploaded_cvs": "السير الذاتية المحملة",
+		"pending": "قيد الانتظار",
+		"completed": "مكتمل",
+		"ref_id": "الرقم المرجعي",
+		"application_id": "معرّف الطلب",
+		"uploaded_on": "تم الرفع بواسطة",
+		"current_stage": "المرحلة الحالية"
 	}
 }

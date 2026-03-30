@@ -104,7 +104,7 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
 								{statistics?.jobs_assigned ?? 0}
 							</Text>
-							<Text size="sm">{t('no_of_jobs_assigned')}</Text>
+							<Text size="sm">{t('jobs_assigned')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
