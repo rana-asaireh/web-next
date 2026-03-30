@@ -9,6 +9,7 @@ import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {FILES_GUARDS} from '@files/_lib/route-guards';
 import {AGENCY_GUARDS} from '@agency/_lib/route-guards';
+import {SYSTEM_ADMIN_GUARDS} from '@system-admin/_lib/route-guards';
 
 export const ROUTES = {
 	LANDING_PAGE: '/',
@@ -47,7 +48,8 @@ export const PROTECTED_ROUTES: IGuards = {
 	...SEARCH_GUARDS,
 	...SETTINGS_GUARDS,
 	...FOLDERS_GUARDS,
-	...AGENCY_GUARDS
+	...AGENCY_GUARDS,
+	...SYSTEM_ADMIN_GUARDS
 };
 
 /**
@@ -71,7 +73,8 @@ export const PROTECTED_MODULE_ROUTES = [
 	'/agency',
 	'/jobseeker',
 	'/jobs',
-	'/graduates'
+	'/graduates',
+	'/system-admin'
 ];
 
 export const DEFAULT_ROUTES = {

@@ -1000,6 +1000,17 @@
 					"name": "Stages Builder"
 				}
 			}
+		},
+		{
+			"key": "technical_support",
+			"translations": {
+				"AR": {
+					"name": "الدعم الفني"
+				},
+				"EN": {
+					"name": "Technical Support"
+				}
+			}
 		}
 	]
 }

@@ -1,1 +1,9 @@
 export const FORM_BUILDER_APIS = [];
+
+export const TECHNICAL_SUPPORT_APIS = {
+	USERS_EMAILS: '/users/emails?include_deleted=false',
+	CHANGE_EMAIL: '/technical-support/change-email',
+	GET_MODELS: '/technical-support/models',
+	GET_MODELS_BY_ID: (id: string): string => `/technical-support/models/${id}`,
+	DELETE_IDS_FROM_MODEL: (id: string): string => `/technical-support/models/${id}`
+};

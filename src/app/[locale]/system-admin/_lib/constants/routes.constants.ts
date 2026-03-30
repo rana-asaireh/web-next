@@ -1,4 +1,4 @@
-export const SYSTEM_USER_ROUTES = {
+export const SYSTEM_ADMIN_ROUTES = {
 	WEBSITE_SETTINGS: '/system-admin/website-settings',
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
 	CURRENCY_RATE: '/system-admin/currency-rates',

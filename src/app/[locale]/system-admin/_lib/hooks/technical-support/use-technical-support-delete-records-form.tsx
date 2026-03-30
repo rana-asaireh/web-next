@@ -1,0 +1,56 @@
+'use client';
+
+import {useTranslations} from 'next-intl';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {IKbOption} from '@bloovo/web-core/ui';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {TECHNICAL_SUPPORT_APIS} from '@system-admin/_lib/constants/apis';
+import {getTechnicalSupportDeleteSchema} from '@system-admin/_lib/utils/technical-support-delete-records-schema';
+import {
+	ITechnicalSupportDeleteRecordsFormHookReturn,
+	ITechnicalSupportDeleteRecordsFormValues
+} from '@system-admin/_lib/models/system-admin.interface';
+
+export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteRecordsFormHookReturn => {
+	const t = useTranslations('technical_support');
+	const {data: modulesData, isLoading: isLoadingModules} = useKbFetch<string[]>({
+		url: TECHNICAL_SUPPORT_APIS.GET_MODELS
+	});
+	const modelOptions: IKbOption[] = (modulesData ?? []).map((name) => ({
+		id: name,
+		value: name,
+		label: name
+	}));
+	const validationSchema = getTechnicalSupportDeleteSchema({
+		t,
+		modelOptions: [],
+		idsApiPath: undefined,
+		modelDisabled: false
+	});
+	const methods = useZodForm<ITechnicalSupportDeleteRecordsFormValues>({
+		inputSchema: validationSchema
+	});
+	const selectedModel = methods.watch('model');
+	const idsApiPath = TECHNICAL_SUPPORT_APIS.GET_MODELS_BY_ID(selectedModel);
+	const deleteRecordsSchema = getTechnicalSupportDeleteSchema({
+		t,
+		modelOptions,
+		idsApiPath,
+		modelDisabled: isLoadingModules
+	});
+	const getDeleteContext = () => ({
+		model: methods.getValues('model'),
+		ids: methods.getValues('ids')
+	});
+	const onAfterDelete = () => {
+		methods.setValue('ids', []);
+	};
+
+	return {
+		methods,
+		deleteRecordsSchema,
+		getDeleteContext,
+		onAfterDelete,
+		selectedModel
+	};
+};
