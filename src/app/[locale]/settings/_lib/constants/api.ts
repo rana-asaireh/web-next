@@ -140,7 +140,7 @@ export const AUDIT_LOG_API_LINKS = {
 	GET_AUDIT_LOGS: '/audit/general',
 	GET_AUDIT_LOGS_SECURITY: '/audit/security',
 	GET_AUDIT_LOG_BY_ID: (id: string): string => `/audit/${id}`,
-	GET_AUDIT_MODULES: '/v2/audit/modules'
+	GET_AUDIT_MODULES: '/audit/modules'
 };
 export const REMINDERS_API_LINKS = {
 	REMINDERS_LIST_API: '/sla-reminders?category=General&',
@@ -175,6 +175,24 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 	DYNAMIC_DOCUMENTS_CREATE: '/dynamic-documents',
 	DYNAMIC_DOCUMENTS_UPDATE: ({id}: {id?: string}): string => `/dynamic-documents/${id}`,
 	DYNAMIC_DOCUMENTS_GET_BY_ID: ({id}: {id?: string}): string => `/dynamic-documents/${id}`
+};
+
+export const EVALUATION_FORM_API_LINKS = {
+	GET_ALL: '/evaluation-forms',
+	CREATE: '/evaluation-forms',
+	GET_MAIN_CATEGORIES: '/evaluation-form-categories',
+	GET_ACTIVE_LAYOUT: '/evaluation-form-layouts/active-layout',
+	GET_BY_ID: (id: string): string => `/evaluation-forms/${id}`,
+	UPDATE: (id: string): string => `/evaluation-forms/${id}`,
+	DELETE: (id: string, restore = false): string => `/evaluation-forms/${id}?_restore=${restore}`,
+	EVALUATION_FORM_LAYOUTS_LIST: '/evaluation-form-layouts',
+	EVALUATION_FORM_LAYOUTS_DELETE: ({_id, deleted}: {_id: string; deleted: boolean}): string =>
+		`/evaluation-form-layouts/${_id}?_restore=${deleted}`,
+	EVALUATION_FORM_LAYOUTS_CREATE: '/evaluation-form-layouts',
+	EVALUATION_FORM_LAYOUTS_UPDATE: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
+	EVALUATION_FORM_LAYOUTS_GET_BY_ID: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
+	GET_ALL_THEMES: '/evaluation-form-themes',
+	SET_THEME_AS_ACTIVE: (themeId: string): string => `/evaluation-form-themes/${themeId}`
 };
 
 export const VISA_MANAGEMENT_LINKS = {
@@ -234,7 +252,18 @@ export const JOB_POST_EXTRA_FIELDS_API_LINKS = {
 	UPDATE: (id: string): string => `/job-extra-fields/${id}`,
 	DELETE: (id: string, restore = false): string => `/job-extra-fields/${id}?_restore=${restore}`
 };
-
+export const SALARY_SCALE_API_LINKS = {
+	GET_SALARY_SCALE_LEVELS: '/salary-scale-levels',
+	GET_SALARY_SCALE_UNITS_BY_LEVEL: ({levelId}: {levelId: string}): string => `/salary-scale-levels/${levelId}/units`,
+	GET_SALARY_SCALE_UNITS: '/salary-scale-units',
+	DELETE_SALARY_SCALE_UNITS: (unitId: string, restore: boolean): string =>
+		`/salary-scale-units/${unitId}?_restore=${restore}`,
+	CREATE_SALARY_SCALE_UNITS: '/salary-scale-units',
+	UPDATE_SALARY_SCALE_UNITS: (unitId: string): string => `/salary-scale-units/${unitId}`,
+	BULK_SALARY_SCALE_TEMPLATE: '/salary-scale-units/bulk-salary-scale-template',
+	BULK_SALARY_SCALE_TEMPLATE_FILE: ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`,
+	IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE: '/salary-scale-units/bulk-salary-scale-import'
+};
 export const OFFER_API_LINKS = {
 	ROUTING_DOCS_LIST: '/routing-docs?limit=12&sort=created_at:desc&',
 	ROUTING_DOCS_GET_BY_ID: ({id}: {id?: string}): string => `/routing-docs/${id}`,
@@ -296,12 +325,23 @@ export const SURVEY_BUILDER_API_LINKS = {
 
 export const ORG_STRUCTURE_API_LINKS = {
 	GET_ORG_STRUCTURE: '/org-structures',
-	GET_ORG_STRUCTURE_BY_ID: (id?: string): string => `/org-structures/${id}`,
+	GET_ORG_STRUCTURE_BY_ID: (id: string): string => `/org-structures/${id}`,
 	DELETE_ORG_STRUCTURE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
 		`/org-structures/${id}?_restore=${restore}`,
 	CREATE_ORG_STRUCTURE: '/org-structures',
+	UPDATE_ORG_STRUCTURE: (id: string): string => `/org-structures/${id}`,
+	PATCH_ORG_STRUCTURE: (id: string): string => `/org-structures/${id}`,
 	DOWNLOAD_ORG_STRUCTURE_TEMPLATE: '/org-structures/bulk-org-structure-template',
-	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import'
+	BULK_ORG_STRUCTURE_IMPORT: '/org-structures/bulk-org-structure-import',
+	GET_UNITS: (id: string): string => `/org-structures/${id}/units`,
+	GET_CHILDREN: (id: string): string => `/org-structure-units/${id}/children`,
+	GET_UNITS_BY_LEVEL: (levelId: string): string => `/org-structure-units/level/${levelId}`,
+	GET_UNIT_PARENTS: (levelId: string): string => `/org-structure-units/unit-parents/${levelId}`,
+	CREATE_UNIT: '/org-structure-units',
+	UPDATE_UNIT: ({unitId}: {unitId: string}): string => `/org-structure-units/${unitId}`,
+	DELETE_UNIT: ({unitId, restore = false}: {unitId: string; restore?: boolean}): string =>
+		`/org-structure-units/${unitId}?_restore=${restore}`,
+	GET_ORG_APPROVERS: '/admins?limit=4000&status=active'
 };
 
 export const HIRING_PROGRAM_API_LINKS = {
@@ -322,4 +362,13 @@ export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
 
 export const CUSTOM_DROPDOWN_API = {
 	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
+};
+
+export const STAGES_TEMPLATE_APIS = {
+	GET_ALL_TEMPLATES: '/stage-templates',
+	CREATE_TEMPLATE: '/stage-templates',
+	COPY_TEMPLATE: '/stage-templates/copy-stage-template',
+	UPDATE_TEMPLATE: (id: string): string => `/stage-templates/${id}`,
+	DELETE_TEMPLATE: (id: string, restore?: boolean): string =>
+		`/stage-templates/${id}${restore ? '?_restore=' + restore : ''}`
 };

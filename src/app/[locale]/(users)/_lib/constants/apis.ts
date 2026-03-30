@@ -3,7 +3,7 @@ export const CURRENT_USER_APIS = {
 	CURRENT_USER_COOKIE_DATA: '/next-api/cookie?cookieName=CURRENT_USER',
 	SWITCH_USER: '/users/switch',
 	DELEGATE_USER: '/admins/switch',
-	LOGOUT_USER_SESSION: ({userId}: {userId: string}): string => `/users/${userId}/logout-user-session`
+	LOGOUT_USER_SESSION: '/users/logout-user-session'
 };
 
 export const USERS_GROUP_APIS = {
@@ -33,5 +33,6 @@ export const ADMIN_USERS_APIS = {
 	IMPORT_USERS: '/admins/bulk-users-update',
 	DOWNLOAD_USERS_TEMPLATE: '/admins/bulk-users-template',
 	UPDATE_USER_DELEGATION: ({userId}: {userId: string}): string => `/admins/${userId}/delegation`,
-	GET_USERS: '/admins'
+	GET_USERS: '/admins',
+	GET_ADMINS_LIST: '/admins'
 };

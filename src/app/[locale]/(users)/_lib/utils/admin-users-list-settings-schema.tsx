@@ -1,4 +1,4 @@
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {ITranslateFunction, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {IKbButton, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {IconPlus, IconFileExcel, IconArrowBarToUp, IconArrowBarDown} from '@tabler/icons-react';
 import {getDefaultOptions} from '@theme/_lib/components/dropdown-status-search/utils/dropdown-status-search';
@@ -128,8 +128,10 @@ export const getAdminUsersListFilterSettingsSchema = ({
 			name: 'status',
 			inputType: INPUT_TYPE.DROPDOWN,
 			filterConfig: {
-				accordianLabel: 'accordion_status'
-			},
+				accordianLabel: 'accordion_status',
+				// Triggers hasPendingRevalidation revalidation when filter is applied (set by kb-fetch on DELETE).
+				revalidateApiKey: ADMIN_USERS_APIS.GET_USERS_LIST
+			} as {accordianLabel: string; revalidateApiKey?: string},
 			SWRConfig,
 			options: () => getDefaultOptions({t})
 		}
@@ -140,12 +142,14 @@ export const getAdminUserModalBaseSchema = ({
 	t,
 	isEditMode,
 	isSiteManager,
-	isInternalCandidate
+	isInternalCandidate,
+	locale
 }: {
 	t: ITranslateFunction;
 	isEditMode?: boolean;
 	isSiteManager?: boolean;
 	isInternalCandidate?: boolean;
+	locale: LANGUAGES_ABBREVIATION;
 }): InputSchema[] => {
 	const base: InputSchema[] = [
 		{
@@ -226,7 +230,7 @@ export const getAdminUserModalBaseSchema = ({
 				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map((role: ITranslatedEntity) => ({
 					id: role._id,
 					value: role._id,
-					label: role.name
+					label: getFieldTranslation({field: role, locale})
 				})),
 			validations: [{rule: 'required'}]
 		}
@@ -251,7 +255,7 @@ export const getAdminUserModalBaseSchema = ({
 				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map((orgStructure: ITranslatedEntity) => ({
 					id: orgStructure._id,
 					value: orgStructure._id,
-					label: orgStructure.name
+					label: getFieldTranslation({field: orgStructure, locale})
 				}))
 		});
 	}
@@ -286,13 +290,15 @@ export const getAdminUsersDelegationFormSchema = ({
 	isNotSpecified = false,
 	selectedUserRoles = [],
 	delegationFrom,
-	delegatedUserId
+	delegatedUserId,
+	locale
 }: {
 	t: ITranslateFunction;
 	isNotSpecified?: boolean;
 	selectedUserRoles?: string[];
 	delegationFrom?: string | Date;
 	delegatedUserId?: string;
+	locale: LANGUAGES_ABBREVIATION;
 }): InputSchema[] => {
 	return [
 		{
@@ -342,7 +348,7 @@ export const getAdminUsersDelegationFormSchema = ({
 				return filteredRoles.map((role: ITranslatedEntity & {full_name?: string}) => ({
 					id: role?._id,
 					value: role?._id,
-					label: role?.name || role?.full_name || role?._id
+					label: getFieldTranslation({field: role, locale}) || role?.full_name
 				}));
 			},
 			validations: [{rule: 'required'}]

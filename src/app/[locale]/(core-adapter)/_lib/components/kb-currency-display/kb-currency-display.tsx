@@ -33,7 +33,7 @@ export const KbCurrencyDisplay = ({
 		fw?: number | string;
 	};
 }): React.ReactElement => {
-	const {isCustomSarCurrency, decodedCurrency} = useKbCurrencyDisplay();
+	const {isCustomSarCurrency, decodedCurrency} = useKbCurrencyDisplay({});
 	const {label, fz, fw} = {fw: 500, fz: 'md', ...labelSchema};
 
 	return (

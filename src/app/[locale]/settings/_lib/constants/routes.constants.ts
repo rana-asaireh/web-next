@@ -3,6 +3,7 @@ import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.con
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {getDefaultSettingsPage} from '@settings/_lib/utils/settings';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -57,7 +58,6 @@ export const ADMIN_SETTINGS_ROUTES = {
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
 	DYNAMIC_DOCUMENTS_UPDATE: '/settings/dynamic-documents/update/[dynamicDocumentId]',
 	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
-	STAGES_BUILDER: '/admin/stages-builder',
 	EVALUATION_FORM: '/admin/evaluation-form',
 	INVIEWS: '/settings/inviews',
 	SURVEY_BUILDER: '/admin/survey-builder',
@@ -84,7 +84,8 @@ export const OFFER_SETTINGS_ROUTES = {
 	OFFER_REQUISITION: `${ADMIN_SETTINGS_ROUTES.BASE_OFFER_SETTINGS}/offer-requisition`,
 	OFFER_REQUISITION_TYPE: `${ADMIN_SETTINGS_ROUTES.BASE_OFFER_SETTINGS}/offer-requisition/[structureType]`,
 	SALARY_SCALE: `/settings/offer-settings/salary-scale`,
-	SALARY_SCALE_STRUCTURE: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/structure`,
+	SALARY_SCALE_STRUCTURE: `/settings/offer-settings/salary-scale/structure`,
+	SALARY_SCALE_UNITS: `/settings/offer-settings/salary-scale/units`,
 	SALARY_RANGE: '/settings/offer-settings/salary-scale/salary-range',
 	BENEFITS: `${ADMIN_SETTINGS_ROUTES.OFFER_SETTINGS}/salary-scale/benefits`,
 	OFFER_LETTERS: '/settings/offer-letters/list',
@@ -96,9 +97,13 @@ export const OFFER_SETTINGS_ROUTES = {
 };
 
 export const EVALUATION_FORM_ROUTES = {
-	LIST: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/list`,
-	LAYOUT: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/layout`,
-	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`
+	LAYOUT: '/settings/evaluation-form/layout/list',
+	THEME: `/settings/evaluation-form/theme`,
+	EVALUATION_FORM_LAYOUTS_UPDATE: '/settings/evaluation-form/layout/update/[evaluationFormLayoutId]',
+	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create',
+	LIST: '/settings/evaluation-form/list',
+	CREATE: '/settings/evaluation-form/list/create',
+	UPDATE: '/settings/evaluation-form/list/update/[id]'
 };
 
 // TODO:: TO BE REMOVED
@@ -177,6 +182,17 @@ export const HIRING_PROGRAM_ROUTES = {
 	UPDATE: '/settings/hiring-program/update/[id]'
 };
 
+export const SETTINGS_EVALUATION_FORM_ROUTES = {
+	LIST_THEMES: '/settings/evaluation-form/theme'
+};
+
+export const ORG_STRUCTURE_SETTINGS_ROUTES = {
+	ORG_STRUCTURE: '/settings/org-structure',
+	CREATE_ORG_STRUCTURE: '/settings/org-structure/create',
+	ORG_STRUCTURE_UNITS_UPDATE: '/settings/org-structure/units/[id]',
+	ORG_STRUCTURE_UPDATE: '/settings/org-structure/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -196,12 +212,27 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 	JOB_EXTRA_FIELDS_ROUTES.UPDATE_JOB_EXTRA_FIELDS,
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
+	EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
-	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE
+	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
+	EVALUATION_FORM_ROUTES.UPDATE,
+	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
+	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE
 ];
 
-export const ORG_STRUCTURE_SETTINGS_ROUTES = {
-	ORG_STRUCTURE: '/settings/org-structure',
-	CREATE_ORG_STRUCTURE: '/settings/org-structure/create',
-	ORG_STRUCTURE_UPDATE: '/admin/org-structure/units/[id]'
+const STAGES_BUILDER_TEMPLATE_LIST = '/settings/stages-builder';
+const STAGES_BUILDER_LIST = '/admin/stages-builder';
+
+export const STAGES_BUILDER_ROUTES = {
+	STAGES_BUILDER: (websiteSettings?: IWebsiteSettings): string => {
+		if (websiteSettings?.stage_templates_enabled) {
+			return getRouteWithLocale({route: STAGES_BUILDER_TEMPLATE_LIST});
+		}
+
+		return STAGES_BUILDER_LIST;
+	},
+	STAGES_BUILDER_TEMPLATE_LIST,
+	STAGES_BUILDER_LIST,
+	STAGES_BUILDER_TEMPLATE_UPDATE: (templateId: string): string =>
+		`/admin/stages-builder/templates/update/${templateId}`
 };

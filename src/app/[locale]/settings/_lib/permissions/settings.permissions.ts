@@ -4,9 +4,11 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {isEmployerSystem, isSuperAdmin} from '@users/_lib/utils/user-type';
+import {isAdmin, isEmployerSystem, isSuperAdmin} from '@users/_lib/utils/user-type';
 import {USERS_SETTINGS_ROUTES} from '../constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
+import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
 
 export const ADMIN_SETTINGS_PERMISSIONS = {
 	canViewAdminSettingsPage: ({
@@ -18,7 +20,10 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => ({
-		isVisible: !!USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({t, user, websiteSettings})
+		isVisible:
+			isScreenVisible({screenVisibility: websiteSettings?.screen_visibility, key: SCREEN_KEYS.SETTINGS}) &&
+			isAdmin({userType: user?.type!}) &&
+			!!USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({t, user, websiteSettings})
 	}),
 	canViewAccessRequestSettingsPage: ({
 		user,
@@ -69,9 +74,6 @@ export const ADMIN_SETTINGS_PERMISSIONS = {
 			USER_PERMISSIONS.SALARY_RANGE_LIST,
 			USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE
 		]
-	}),
-	canViewSalaryScaleStructureSettingsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.SALARY_SCALE_LEVELS_UPDATE]
 	}),
 
 	canViewJobVacancySettingsPage: ({

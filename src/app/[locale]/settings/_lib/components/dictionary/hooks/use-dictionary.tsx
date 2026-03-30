@@ -133,7 +133,8 @@ const useDictionary = (): IUseDictionary => {
 		const category = getDataTranslation({
 			field: item.category as unknown as ITranslatedEntity,
 			locale,
-			defaultValue: item.category?.key
+			defaultValue: item.category?.key,
+			translationName: 'name'
 		});
 
 		const arabicTranslation = getWrappedBidiText({

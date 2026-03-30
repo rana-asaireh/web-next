@@ -8,7 +8,10 @@ export const FeedbackFormCategoriesWeightedQuestions: React.FC<IFeedBackCriteria
 	criteriaIndex,
 	displayName,
 	options,
-	isPreviewMode = false
+	isPreviewMode = false,
+	isScoreShown = false,
+	weight,
+	required
 }) => {
 	return (
 		<KbInputsRenderer
@@ -17,7 +20,10 @@ export const FeedbackFormCategoriesWeightedQuestions: React.FC<IFeedBackCriteria
 				categoryIndex,
 				criteriaIndex,
 				disabled: isPreviewMode,
-				options
+				options,
+				isScoreShown,
+				weight,
+				required
 			})}
 		/>
 	);
