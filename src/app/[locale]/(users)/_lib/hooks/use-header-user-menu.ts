@@ -61,8 +61,7 @@ export const useHeaderUserMenu = (): {
 				t,
 				switchUser: toggleUserAccountType,
 				delegateUser,
-				router,
-				pathname
+				router
 			})
 		: [];
 

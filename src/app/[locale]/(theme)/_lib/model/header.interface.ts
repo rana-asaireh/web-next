@@ -27,7 +27,6 @@ export interface IGetUserMenuItems {
 	t: ITranslateFunction;
 	switchUser: () => Promise<void>;
 	delegateUser: ({userId}: {userId?: string}) => Promise<void>;
-	pathname: string;
 }
 
 export interface IHeaderUserInfo {
