@@ -9,8 +9,9 @@ import {
 	ISubscriptionExpiryFormValues,
 	ISubscriptionExpiryPayload
 } from '@system-admin/_lib/models/subscription-expiry.interface';
-import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
+import {IRole} from '@users/_lib/models/user-data.interface';
+import {IUserRolesList} from '@settings/_lib/models/user-roles.interface';
 
 export const getSubscriptionExpiryRolesSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema => {
 	return {
@@ -23,12 +24,12 @@ export const getSubscriptionExpiryRolesSchema = ({t, locale}: {t: ITranslateFunc
 		searchable: true,
 		clearable: true,
 		multiselect: true,
-		options: ({data}: IKbOptionsCallBackParams) => {
-			return ((data as ITranslatedEntity[]) || []).map((role) => ({
+		options: ({data}) => {
+			return ((data as IRole[]) || [])?.map((role) => ({
 				label: getDataTranslation({
 					locale,
-					field: role,
-					defaultValue: role.name || '',
+					field: role as ITranslatedEntity,
+					defaultValue: (role as IRole).name || '',
 					translationName: 'name'
 				}),
 				value: role._id,
@@ -36,6 +37,9 @@ export const getSubscriptionExpiryRolesSchema = ({t, locale}: {t: ITranslateFunc
 			}));
 		},
 		dropdownConfig: {
+			paginationCallBack: ({data}) => {
+				return (data as IUserRolesList)?.docs;
+			},
 			api: ADMIN_USERS_APIS.GET_USERS_ROLES,
 			searchTermKey: 'name'
 		}
