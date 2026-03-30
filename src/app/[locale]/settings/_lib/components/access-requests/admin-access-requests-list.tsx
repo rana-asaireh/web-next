@@ -50,7 +50,7 @@ export const AdminAccessRequestsList: FC = () => {
 					keysToRevalidate: [ADMIN_ACCESS_REQUESTS_API.ACCESS_REQUESTS_LIST]
 				}}
 			>
-				<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+				<SimpleGrid cols={{base: 1, lg: 2}}>
 					{accessRequestsDocs?.map((item: IAdminAccessRequestItem) => (
 						<AdminAccessRequestsCard
 							item={item}

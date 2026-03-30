@@ -17,7 +17,6 @@ export const FaceToFaceInterviewHeaderActions = ({handleCreate}: {handleCreate: 
 			align="flex-start"
 			justify={{base: 'flex-start', lg: 'flex-end'}}
 			wrap={{base: 'wrap', md: 'nowrap'}}
-			mb="sm"
 			w="100%"
 		>
 			<Box
@@ -33,18 +32,12 @@ export const FaceToFaceInterviewHeaderActions = ({handleCreate}: {handleCreate: 
 				/>
 			</Box>
 			<KbProtected {...INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS.canViewFaceToFaceInterviewCreate()}>
-				<Box
-					w={{
-						base: '100%',
-						sm: '50%',
-						md: 166
-					}}
-				>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
-							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg'
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 						onClick={handleCreate}
 					/>

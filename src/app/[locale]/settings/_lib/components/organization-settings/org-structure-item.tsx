@@ -3,20 +3,32 @@ import {IOrganizationItemProps} from '@settings/_lib/models/org-structure/org-st
 import {Box, Group, Text, Stack, Flex, Avatar} from '@mantine/core';
 import {formatOrgStructureLevels} from '@settings/_lib/utils/org-structure/org-structure';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
-import {getStreamableFileUrl} from '@bloovo/web-core/utils';
+import {getFieldTranslation, getStreamableFileUrl} from '@bloovo/web-core/utils';
 import OrgStructureItemActions from './org-structure-item-actions';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {miscColors} from '@theme/_lib/utils/theme.constant';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {KbImage, KbWorkflowStepper} from '@bloovo/web-core/ui';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
+import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 
-const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => {
+const OrgStructureItem = ({
+	organization,
+	activeStep,
+	withDeleteButton = true,
+	onLevelChange
+}: IOrganizationItemProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
-
-	const logoSrc = organization?.logo?.logo
+	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
+	const {logo, levels, deleted} = organization ?? {};
+	const organizationName = getFieldTranslation({
+		field: organization,
+		locale: locale
+	});
+	const rawLogoId = logo?.translations?.[locale] || logo?.logo;
+	const logoSrc = rawLogoId
 		? getStreamableFileUrl({
-				id: organization.logo.logo,
+				id: rawLogoId,
 				fileApiConfig: FILE_API_CONFIG,
 				isServerSide: true
 			})
@@ -46,22 +58,30 @@ const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => 
 									/>
 								)}
 							</Box>
-
 							<Stack gap="0">
 								<Text fw="bold" className="break-word">
-									{organization.name}
+									{organizationName}
 								</Text>
 								<Text c={miscColors[9]} fz="sm">
-									{t('total_no_of_levels')}: {organization.levels.length}
+									{t('total_no_of_levels')}: {levels?.length}
 								</Text>
 							</Stack>
 						</Group>
-
-						<OrgStructureItemActions org={organization} deleted={organization.deleted} />
+						<OrgStructureItemActions
+							org={organization}
+							withDeleteButton={withDeleteButton}
+							deleted={!!deleted}
+						/>
 					</Flex>
 				)}
 
-				<KbWorkflowStepper stepsList={formatOrgStructureLevels({levels: organization?.levels, t})} disabled />
+				<KbWorkflowStepper
+					activeStep={activeStep || organization?.levels?.[0]?._id}
+					activeStepBackground="var(--mantine-color-primary-filled)"
+					onClick={({stageId}) => onLevelChange?.(stageId)}
+					stepsList={formatOrgStructureLevels({levels: organization?.levels, t})}
+					disabled={withDeleteButton}
+				/>
 			</Flex>
 		</KbListPrimaryCard>
 	);

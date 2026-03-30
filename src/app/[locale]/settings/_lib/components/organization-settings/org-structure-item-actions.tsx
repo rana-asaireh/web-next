@@ -5,17 +5,16 @@ import {Flex} from '@mantine/core';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {IOrgStructureItemActionsProps} from '@settings/_lib/models/org-structure/org-structure.interface';
-import {
-	useOrganizationSettingsActions,
-	useOrgStructureItemActions
-} from '@settings/_lib/hooks/organization-settings/use-org-structure-actions';
+import {useOrgStructureHeaderButtonsActions} from '@settings/_lib/hooks/organization-settings/use-organization-settings-header-actions';
+import {useOrgStructureActions} from '@settings/_lib/hooks/organization-settings/use-org-structure-actions';
 import {useTranslations} from 'next-intl';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
-const OrgStructureItemActions = ({org, deleted}: IOrgStructureItemActionsProps): ReactNode => {
+const OrgStructureItemActions = ({org, deleted, withDeleteButton = true}: IOrgStructureItemActionsProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
-	const {handleOrgStructureAction, getModalTranslations, requiredPermissions} = useOrgStructureItemActions({org});
-	const {onClickEdit} = useOrganizationSettingsActions();
+	const {handleOrgStructureAction, getModalTranslations, requiredPermissions} = useOrgStructureActions({org});
+	const {onClickEdit} = useOrgStructureHeaderButtonsActions();
 
 	return (
 		<Flex justify="center" mt="md">
@@ -23,11 +22,13 @@ const OrgStructureItemActions = ({org, deleted}: IOrgStructureItemActionsProps):
 				requiredPermissions={requiredPermissions}
 				item={{
 					...org,
-					canDeleted: !deleted,
+					canDeleted: !deleted && withDeleteButton,
 					canRestore: deleted
 				}}
 				t={getModalTranslations as ITranslateFunction}
-				onClickDeleteButton={({actionType, item: _item}) => handleOrgStructureAction({actionType})}
+				onClickDeleteButton={({actionType, item: _item}) =>
+					handleOrgStructureAction({actionType: actionType as ActionType})
+				}
 				onClickEditButton={({item: _item}) => onClickEdit(org)}
 				actionsModalSchema={{
 					footer: (props) => (
