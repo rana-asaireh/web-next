@@ -9,6 +9,7 @@ import {
 	MantineThemeComponent,
 	Modal,
 	ModalContent,
+	Pill,
 	PillsInput,
 	Textarea
 } from '@mantine/core';
@@ -98,6 +99,16 @@ export const customizeMantinePillsInput = (): MantineThemeComponent =>
 	});
 
 /**
+ * Customize Mantine Pills
+ */
+export const customizeMantinePill = (): MantineThemeComponent =>
+	Pill.extend({
+		defaultProps: {
+			bdrs: 'sm'
+		}
+	});
+
+/**
  * Customize Mantine Action Button
  */
 export const customizeMantineActionButton = (): MantineThemeComponent =>
@@ -107,7 +118,7 @@ export const customizeMantineActionButton = (): MantineThemeComponent =>
 			radius: BREAK_POINTS.MD
 		},
 		vars: (_, props) => {
-			if (props.size && Object.values(BREAK_POINTS).includes(props.size as string)) {
+			if (props.size && actionIconVariables[props.size]) {
 				return actionIconVariables[props.size]();
 			}
 

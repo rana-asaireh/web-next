@@ -1,0 +1,30 @@
+{
+  "folders": {
+    "create_new": "إنشاء جديد",
+    "create_new_folder": "إنشاء مجلد جديد",
+    "folder": "المجلد",
+    "folder_name": "اسم المجلد",
+    "enter": "أدخل",
+    "created_by": "أنشئ من قبل",
+    "created_at": "أنشئ في",
+    "last_modified_by": "آخر تعديل من قبل",
+    "last_modified_at": "آخر تعديل في",
+    "folder_added_successfully": "تم إضافة المجلد بنجاح",
+    "folder_updated_successfully": "تم تحديث المجلد بنجاح",
+    "folder_deleted_successfully": "تم حذف المجلد {name} بنجاح",
+    "folder_restored_successfully": "تم استعادة المجلد {name} بنجاح",
+    "delete_title": "حذف",
+    "delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+    "restore_title": "استعادة",
+    "restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+    "close": "إغلاق",
+    "cancel": "إلغاء",
+    "update": "تحديث",
+    "create": "إنشاء",
+    "submit": "إرسال"
+  }
+}
+
+
+
+

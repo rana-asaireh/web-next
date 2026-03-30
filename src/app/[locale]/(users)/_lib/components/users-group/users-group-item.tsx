@@ -3,11 +3,11 @@ import {IconUser} from '@tabler/icons-react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {useUserGroupActions} from '@users/_lib/hooks/users-group/use-users-group-actions';
 import {ReactNode} from 'react';
-import {formatCreatedOn} from '@users/_lib/utils/users-group/users-group';
+import {formatCreatedOn} from '@users/_lib/utils/users-group';
 import {Locale} from '@/i18n/i18n-config';
 import {IUserGroupItemProps} from '@users/_lib/models/users-group/users-group.interface';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {USERS_GROUP_PERMISSIONS} from '@settings/_lib/permissions/settings.users-group.permissions';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export function UserGroupItem({userGroup, queryString, onEditClick}: IUserGroupItemProps): ReactNode {
 	const t = useTranslations('users_group');
@@ -39,7 +39,7 @@ export function UserGroupItem({userGroup, queryString, onEditClick}: IUserGroupI
 			onClickDeleteButton={({item, actionType}) =>
 				onSubmit({
 					formValue: item,
-					actionType: actionType as ActionsType
+					actionType: actionType as ActionType
 				})
 			}
 			requiredPermissions={{

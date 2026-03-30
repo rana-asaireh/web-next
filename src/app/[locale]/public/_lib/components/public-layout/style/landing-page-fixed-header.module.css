@@ -1,6 +1,0 @@
-.landingPageFixedHeaderAnimation{
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1)
-}
-.landingPageFixedHeaderShadow{
-    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
-}

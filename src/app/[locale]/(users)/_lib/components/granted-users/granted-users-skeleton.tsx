@@ -3,7 +3,7 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 
 const GrantedUsersSkeleton = (): React.ReactNode => {
 	return (
-		<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+		<SimpleGrid cols={{base: 1, lg: 2}}>
 			{[...Array(10)].map((_, index) => (
 				<KbListPrimaryCard key={index}>
 					<Stack gap="md">
@@ -11,26 +11,10 @@ const GrantedUsersSkeleton = (): React.ReactNode => {
 							<Group wrap="nowrap" gap="sm">
 								<Skeleton height={70} width={70} radius="md" />
 								<Stack gap={4}>
-									<Skeleton
-										height={20}
-										width={180}
-										radius="sm"
-									/>
-									<Skeleton
-										height={16}
-										width={150}
-										radius="sm"
-									/>
-									<Skeleton
-										height={16}
-										width={200}
-										radius="sm"
-									/>
-									<Skeleton
-										height={16}
-										width={180}
-										radius="sm"
-									/>
+									<Skeleton height={20} width={180} radius="sm" />
+									<Skeleton height={16} width={150} radius="sm" />
+									<Skeleton height={16} width={200} radius="sm" />
+									<Skeleton height={16} width={180} radius="sm" />
 								</Stack>
 							</Group>
 							<Skeleton height={40} width={40} radius="md" />

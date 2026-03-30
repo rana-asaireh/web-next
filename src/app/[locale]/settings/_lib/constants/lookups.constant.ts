@@ -263,6 +263,13 @@ const JOB_SEEKER_SPECIAL = {
 			}),
 		LookupListComponentWrapper: ExperienceLevelsListWrapper
 	},
+	[COMMON_LOOKUPS_FIELDS.REFERRAL_RELATIONSHIP]: {
+		name: COMMON_LOOKUPS_FIELDS.REFERRAL_RELATIONSHIP,
+		translationKey: 'referral_relationship',
+		permissionsKey: 'referral_relationship',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
 	[COMMON_LOOKUPS_FIELDS.LANGUAGES]: {
 		name: COMMON_LOOKUPS_FIELDS.LANGUAGES,
 		translationKey: 'languages',
@@ -359,6 +366,33 @@ const JOB_SEEKER_SPECIAL = {
 };
 
 // -------------------------------
+// MULTI-EMPLOYER SPECIAL
+// -------------------------------
+const MULTI_EMPLOYER_SPECIAL = {
+	'company-sizes': {
+		name: 'company-sizes',
+		translationKey: 'company_sizes',
+		permissionsKey: 'company_size',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
+	'company-classifications': {
+		name: 'company-classifications',
+		translationKey: 'company_classifications',
+		permissionsKey: 'company_classification',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
+	'company-types': {
+		name: 'company-types',
+		translationKey: 'company_types',
+		permissionsKey: 'company_type',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	}
+} as const;
+
+// -------------------------------
 // EXPORT FINAL CONFIG
 // -------------------------------
 export const LOOKUPS_VALUES_CONFIG = {
@@ -369,6 +403,9 @@ export const LOOKUPS_VALUES_CONFIG = {
 	job_seeker: {
 		...SHARED_LOOKUPS,
 		...JOB_SEEKER_SPECIAL
+	},
+	employer: {
+		...MULTI_EMPLOYER_SPECIAL
 	}
 };
 
@@ -398,5 +435,33 @@ export enum LOOKUPS {
 	DEPARTMENTS = 'departments',
 	NOTICE_PERIODS = 'noticePeriods',
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
-	CURRENCIES = 'currencies'
+	CURRENCIES = 'currencies',
+	REFERRAL_RELATIONSHIP = 'referralRelationship',
+	NATIONALITIES = 'nationalities',
+	JOB_TYPES = 'jobTypes'
 }
+
+export const LOOKUPS_KEY_TO_API_MAP = {
+	[LOOKUPS.SECTORS]: 'sectors',
+	[LOOKUPS.FUNCTIONAL_AREAS]: 'functional-areas',
+	[LOOKUPS.COUNTRIES]: 'countries',
+	[LOOKUPS.CITIES]: 'cities',
+	[LOOKUPS.UNIVERSITIES]: 'universities',
+	[LOOKUPS.EDUCATION_LEVELS]: 'educational-levels',
+	[LOOKUPS.STUDY_MAJORS]: 'study-majors',
+	[LOOKUPS.EXPERIENCE_LEVELS]: 'experience-levels',
+	[LOOKUPS.GENDERS]: 'genders',
+	[LOOKUPS.MARITAL_STATUSES]: 'marital-statuses',
+	[LOOKUPS.VISA_STATUSES]: 'visa-statuses',
+	[LOOKUPS.SKILLS]: 'skills',
+	[LOOKUPS.HIRING_TYPES]: 'hiring-types',
+	[LOOKUPS.LOCATIONS]: 'locations',
+	[LOOKUPS.HIRING_SOURCES]: 'hiring-sources',
+	[LOOKUPS.LANGUAGES]: 'languages',
+	[LOOKUPS.DEPARTMENTS]: 'departments',
+	[LOOKUPS.NOTICE_PERIODS]: 'notice-periods',
+	[LOOKUPS.EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES]: 'expected-salary-percentage-ranges',
+	[LOOKUPS.CURRENCIES]: 'currencies',
+	[LOOKUPS.NATIONALITIES]: 'countries',
+	[LOOKUPS.JOB_TYPES]: 'job-types'
+} as const;

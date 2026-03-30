@@ -30,7 +30,7 @@ export const AssessmentBuilderList = (): React.ReactElement => {
 			}}
 			searchCustomConfigs={{customSearchKey: 'query'}}
 		>
-			<SimpleGrid cols={{base: 1, lg: 2}} spacing="sm">
+			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{assessments?.map((assessment: IAssessment) => (
 					<AssessmentBuilderCard key={assessment._id} assessment={assessment} />
 				))}
