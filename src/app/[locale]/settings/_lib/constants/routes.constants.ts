@@ -3,6 +3,7 @@ import {LOOKUPS_VALUES_ROUTES} from '@settings/_lib/constants/lookups.routes.con
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {getDefaultSettingsPage} from '@settings/_lib/utils/settings';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -57,7 +58,6 @@ export const ADMIN_SETTINGS_ROUTES = {
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
 	DYNAMIC_DOCUMENTS_UPDATE: '/settings/dynamic-documents/update/[dynamicDocumentId]',
 	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
-	STAGES_BUILDER: '/admin/stages-builder',
 	EVALUATION_FORM: '/admin/evaluation-form',
 	INVIEWS: '/settings/inviews',
 	SURVEY_BUILDER: '/admin/survey-builder',
@@ -97,11 +97,13 @@ export const OFFER_SETTINGS_ROUTES = {
 };
 
 export const EVALUATION_FORM_ROUTES = {
-	LIST: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/list`,
 	LAYOUT: '/settings/evaluation-form/layout/list',
-	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`,
+	THEME: `/settings/evaluation-form/theme`,
 	EVALUATION_FORM_LAYOUTS_UPDATE: '/settings/evaluation-form/layout/update/[evaluationFormLayoutId]',
-	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create'
+	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create',
+	LIST: '/settings/evaluation-form/list',
+	CREATE: '/settings/evaluation-form/list/create',
+	UPDATE: '/settings/evaluation-form/list/update/[id]'
 };
 
 // TODO:: TO BE REMOVED
@@ -213,6 +215,24 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
+	EVALUATION_FORM_ROUTES.UPDATE,
 	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
 	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE
 ];
+
+const STAGES_BUILDER_TEMPLATE_LIST = '/settings/stages-builder';
+const STAGES_BUILDER_LIST = '/admin/stages-builder';
+
+export const STAGES_BUILDER_ROUTES = {
+	STAGES_BUILDER: (websiteSettings?: IWebsiteSettings): string => {
+		if (websiteSettings?.stage_templates_enabled) {
+			return getRouteWithLocale({route: STAGES_BUILDER_TEMPLATE_LIST});
+		}
+
+		return STAGES_BUILDER_LIST;
+	},
+	STAGES_BUILDER_TEMPLATE_LIST,
+	STAGES_BUILDER_LIST,
+	STAGES_BUILDER_TEMPLATE_UPDATE: (templateId: string): string =>
+		`/admin/stages-builder/templates/update/${templateId}`
+};

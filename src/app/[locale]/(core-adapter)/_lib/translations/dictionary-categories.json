@@ -958,17 +958,6 @@
 			}
 		},
 		{
-			"key": "evaluation_form",
-			"translations": {
-				"EN": {
-					"name": "Evaluation Form"
-				},
-				"AR": {
-					"name": "نموذج التقييم"
-				}
-			}
-		},
-		{
 			"key": "salary_scale_structure",
 			"translations": {
 				"AR": {
@@ -976,6 +965,28 @@
 				},
 				"EN": {
 					"name": "Salary Scale Structure"
+				}
+			}
+		},
+		{
+			"key": "files",
+			"translations": {
+				"AR": {
+					"name": "الملفات"
+				},
+				"EN": {
+					"name": "Files"
+				}
+			}
+		},
+		{
+			"key": "stages_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ المراحل"
+				},
+				"EN": {
+					"name": "Stages Builder"
 				}
 			}
 		}

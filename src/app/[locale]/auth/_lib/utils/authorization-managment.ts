@@ -19,16 +19,16 @@ export const removeUserCookie = async (): Promise<void> => {
 	});
 };
 
-const logoutFromApi = async ({userId, refreshToken}: {userId: string; refreshToken: string}) => {
-	await kbFetch(CURRENT_USER_APIS.LOGOUT_USER_SESSION({userId}), {
+const logoutFromApi = async ({refreshToken}: {refreshToken: string}) => {
+	await kbFetch(CURRENT_USER_APIS.LOGOUT_USER_SESSION, {
 		method: 'PUT',
 		payload: {refresh_token: refreshToken}
 	});
 };
 
 export const logout = async (): Promise<void> => {
-	const {refreshToken, _id: userId} = (await getCurrentUser()) as IUserLightData;
-	await logoutFromApi({userId, refreshToken});
+	const {refreshToken} = (await getCurrentUser()) as IUserLightData;
+	await logoutFromApi({refreshToken});
 	await clearLoggedInUserData();
 	broadcast('auth-change', {redirectTo: ROUTES.LOGIN});
 	location.href = ANGULAR_ROUTES.AUTH;

@@ -4,7 +4,8 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
 	getOrgStructureNameSchema,
 	getOrgStructureLogoSchema,
-	getOrgStructureCounterSchema
+	getOrgStructureCounterSchema,
+	getOrgStructureLevelsArraySchema
 } from '@settings/_lib/utils/org-structure/org-structure-schema';
 import {
 	generateOrgStructurePayload,
@@ -66,8 +67,10 @@ export const useOrgStructureActions = ({org}: {org?: IOrgStructure} = {}): IUseO
 		[org, languages]
 	);
 
+	const levelsArraySchema = getOrgStructureLevelsArraySchema({t, formSchemaName: true});
+
 	const methods = useZodForm<IOrgStructureFormData>({
-		inputSchema: [logoSchema, nameSchema, counterSchema],
+		inputSchema: [logoSchema, nameSchema, counterSchema, levelsArraySchema],
 		defaultValues: {
 			translations: translationsDefaults,
 			logoTranslations: logoTranslationsDefaults,

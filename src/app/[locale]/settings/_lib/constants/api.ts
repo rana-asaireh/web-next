@@ -178,6 +178,13 @@ export const DYNAMIC_DOCUMENTS_API_LINKS = {
 };
 
 export const EVALUATION_FORM_API_LINKS = {
+	GET_ALL: '/evaluation-forms',
+	CREATE: '/evaluation-forms',
+	GET_MAIN_CATEGORIES: '/evaluation-form-categories',
+	GET_ACTIVE_LAYOUT: '/evaluation-form-layouts/active-layout',
+	GET_BY_ID: (id: string): string => `/evaluation-forms/${id}`,
+	UPDATE: (id: string): string => `/evaluation-forms/${id}`,
+	DELETE: (id: string, restore = false): string => `/evaluation-forms/${id}?_restore=${restore}`,
 	EVALUATION_FORM_LAYOUTS_LIST: '/evaluation-form-layouts',
 	EVALUATION_FORM_LAYOUTS_DELETE: ({_id, deleted}: {_id: string; deleted: boolean}): string =>
 		`/evaluation-form-layouts/${_id}?_restore=${deleted}`,
@@ -185,7 +192,6 @@ export const EVALUATION_FORM_API_LINKS = {
 	EVALUATION_FORM_LAYOUTS_UPDATE: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
 	EVALUATION_FORM_LAYOUTS_GET_BY_ID: ({id}: {id?: string}): string => `/evaluation-form-layouts/${id}`,
 	GET_ALL_THEMES: '/evaluation-form-themes',
-	GET_ACTIVE_LAYOUT: '/evaluation-form-layouts/active-layout',
 	SET_THEME_AS_ACTIVE: (themeId: string): string => `/evaluation-form-themes/${themeId}`
 };
 
@@ -356,4 +362,13 @@ export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
 
 export const CUSTOM_DROPDOWN_API = {
 	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
+};
+
+export const STAGES_TEMPLATE_APIS = {
+	GET_ALL_TEMPLATES: '/stage-templates',
+	CREATE_TEMPLATE: '/stage-templates',
+	COPY_TEMPLATE: '/stage-templates/copy-stage-template',
+	UPDATE_TEMPLATE: (id: string): string => `/stage-templates/${id}`,
+	DELETE_TEMPLATE: (id: string, restore?: boolean): string =>
+		`/stage-templates/${id}${restore ? '?_restore=' + restore : ''}`
 };

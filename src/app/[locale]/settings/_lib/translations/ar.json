@@ -1901,5 +1901,24 @@
 		"import_failed": "فشل استيراد هيكل سلم الرواتب",
 		"upload_salary_scale_structure": "رفع هيكل سلم الرواتب",
 		"invalid_file": "الملف غير صالح. يرجى رفع ملف يتوافق مع التنسيق المطلوب والمحاولة مرة أخرى."
+	},
+	"stages_builder": {
+		"created_on": "أُنشئ في",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استعادة",
+		"restore_content": "هل أنت متأكد انك تريد استعادة {name}؟",
+		"submit": "إرسال",
+		"cancel": "إلغاء",
+		"create_new": "إنشاء جديد",
+		"create_new_template": "إنشاء قالب جديد ",
+		"template_created_msg": "تم إضافة القالب {name} بنجاح",
+		"template_delete_successfully": "تم حذف القالب {name} بنجاح",
+		"template_restore_successfully": "تم استعادة القالب {name} بنجاح",
+		"ar_name": "الاسم باللغة العربية",
+		"en_name": "الاسم باللغة الإنجليزية",
+		"copy_template": "نسخ القالب",
+		"copied_successfully": "تم نسخ القالب {name} بنجاح",
+		"enter": "أدخل"
 	}
 }

@@ -20,6 +20,7 @@ import {
 	HIRING_PROGRAM_ROUTES,
 	SETTINGS_EVALUATION_FORM_ROUTES
 } from '@settings/_lib/constants/routes.constants';
+import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
@@ -29,7 +30,7 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '../permissions/settings.permissions';
 import {SETTINGS_USERS_PERMISSIONS} from '../permissions/settings.users.permissions';
 import {SETTINGS_INTERVIEWS_PERMISSIONS} from '../permissions/settings.interivews.permissions';
 import {SETTINGS_OFFERS_PERMISSIONS} from '../permissions/settings.offers.permissions';
-import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '../permissions/settings.stages-builder.permissions';
+import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
 import {SETTINGS_NOTIFICATIONS_PERMISSIONS} from '../permissions/settings.notifications.permissions';
 import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hiring-program.permissions';
 import {SETTINGS_LOOKUPS_PERMISSIONS} from '../permissions/settings.lookups.permissions';
@@ -372,9 +373,12 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('stages_builder'),
-			route: ADMIN_SETTINGS_ROUTES.STAGES_BUILDER,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.STAGES_BUILDER],
-			...SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesBuilderSettingsPage({
+			route: STAGES_BUILDER_ROUTES.STAGES_BUILDER(websiteSettings),
+			routesToActivate: [
+				STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST,
+				STAGES_BUILDER_ROUTES.STAGES_BUILDER_LIST
+			],
+			...SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesBuilderSettingsList({
 				user
 			})
 		},
@@ -398,13 +402,23 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('evaluation_forms_new'),
-			routesToActivate: [SETTINGS_EVALUATION_FORM_ROUTES.LIST_THEMES],
+			routesToActivate: [
+				EVALUATION_FORM_ROUTES.LIST,
+				EVALUATION_FORM_ROUTES.CREATE,
+				EVALUATION_FORM_ROUTES.UPDATE
+			],
 			...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage(),
 			subItems: [
 				{
 					label: t('evaluation_forms_list'),
-					route: EVALUATION_FORM_ROUTES.LIST,
-					routesToActivate: [EVALUATION_FORM_ROUTES.LIST],
+					route: getRouteWithLocale({
+						route: EVALUATION_FORM_ROUTES.LIST
+					}),
+					routesToActivate: [
+						EVALUATION_FORM_ROUTES.LIST,
+						EVALUATION_FORM_ROUTES.CREATE,
+						EVALUATION_FORM_ROUTES.UPDATE
+					],
 					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage()
 				},
 				{

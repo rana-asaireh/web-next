@@ -17,6 +17,7 @@ export const SurveyBuilderListHeader = ({handleCreate}: {handleCreate: () => voi
 			align="flex-start"
 			justify={{base: 'flex-start', lg: 'flex-end'}}
 			wrap={{base: 'wrap', md: 'nowrap'}}
+			w="100%"
 		>
 			<Box
 				w={{
@@ -28,18 +29,12 @@ export const SurveyBuilderListHeader = ({handleCreate}: {handleCreate: () => voi
 				<DropdownStatusSearch revalidateApiKey={SURVEY_BUILDER_API_LINKS.GET_ALL_SURVEYS} name="status" />
 			</Box>
 			<KbProtected {...SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderList()}>
-				<Box
-					w={{
-						base: '100%',
-						sm: '50%',
-						md: 166
-					}}
-				>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							label: t('create_new'),
-							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg'
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 						onClick={handleCreate}
 					/>
