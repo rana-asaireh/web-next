@@ -54,6 +54,7 @@ const AuditLogPage = (): React.ReactNode => {
 			searchResetConfig={{
 				keysToRevalidate: [AUDIT_LOG_API_LINKS.GET_AUDIT_LOGS]
 			}}
+			updateOnSubmit={true}
 		>
 			<Stack gap="md">
 				{auditLogs && auditLogs.length > 0 && <AuditLogWarning />}
