@@ -56,7 +56,7 @@ export interface IUseEvaluationFormLayoutPreview {
 }
 
 export interface IEvaluationForm extends IKbListCardItem {
-	categories: IEvaluationFormCategoryWithCriteria[];
+	categories: IEvaluationFormCategoryWithCriteria[] | [];
 	selectedCategories?: string[];
 	evaluation_marking_criteria: IEvaluationFormMarkingCriteria[];
 	recommendation_options: IEvaluationFormRecommendationOption[];
