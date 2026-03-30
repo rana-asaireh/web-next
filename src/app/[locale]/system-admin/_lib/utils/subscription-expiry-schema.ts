@@ -1,24 +1,18 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbButton, InputSchema} from '@bloovo/web-core/ui';
+import {IKbButton, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {DURATION_LIMIT, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {ROLES_LINKS} from '@settings/_lib/constants/api';
-import {IRole} from '@users/_lib/models/user-data.interface';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {getDataTranslation} from '@bloovo/web-core/utils';
 import dayjs from 'dayjs';
 import {
 	IContactEmailFormValue,
 	ISubscriptionExpiryFormValues,
 	ISubscriptionExpiryPayload
 } from '@system-admin/_lib/models/subscription-expiry.interface';
+import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 
-export const getSubscriptionExpiryRolesSchema = ({
-	t,
-	locale
-}: {
-	t: ITranslateFunction;
-	locale?: string;
-}): InputSchema => {
+export const getSubscriptionExpiryRolesSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema => {
 	return {
 		inputType: INPUT_TYPE.DROPDOWN,
 		SWRConfig,
@@ -29,21 +23,21 @@ export const getSubscriptionExpiryRolesSchema = ({
 		searchable: true,
 		clearable: true,
 		multiselect: true,
-		options: ({data}) => {
-			if (!locale) return [];
-			const roles = data as IRole[];
-
-			return roles.map((role) => ({
-				label: getFieldTranslation({
+		options: ({data}: IKbOptionsCallBackParams) => {
+			return ((data as ITranslatedEntity[]) || []).map((role) => ({
+				label: getDataTranslation({
 					locale,
-					field: role
+					field: role,
+					defaultValue: role.name || '',
+					translationName: 'name'
 				}),
 				value: role._id,
 				id: role._id
 			}));
 		},
 		dropdownConfig: {
-			api: `${ROLES_LINKS.GET_ALL_ROLES}`
+			api: ADMIN_USERS_APIS.GET_USERS_ROLES,
+			searchTermKey: 'name'
 		}
 	};
 };
