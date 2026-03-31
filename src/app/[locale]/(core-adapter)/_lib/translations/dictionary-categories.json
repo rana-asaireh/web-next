@@ -1022,6 +1022,17 @@
 					"name": "Courses"
 				}
 			}
+      },
+	  {
+		"key": "benefits_and_deductions",
+		"translations": {
+		  "AR": {
+			"name": "المزايا والخصومات"
+		  },
+		  "EN": {
+			"name": "Benefits and Deductions"
+		  }
 		}
+	  }
 	]
 }

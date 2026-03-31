@@ -19,7 +19,8 @@ import {
 	ORG_STRUCTURE_SETTINGS_ROUTES,
 	HIRING_PROGRAM_ROUTES,
 	SETTINGS_EVALUATION_FORM_ROUTES,
-	INVIEWS_SETTINGS_ROUTES
+	INVIEWS_SETTINGS_ROUTES,
+	BENEFITS_AND_DEDUCTIONS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -59,6 +60,7 @@ import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions
 import {SETTINGS_EVALUATION_FORM_PERMISSIONS} from '@settings/_lib/permissions/settings.evaluation-form.permissions';
 import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
 import {COMPANIES_PERMISSIONS} from '@company/_lib/permissions/company.permissions';
+import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -301,9 +303,13 @@ export const getSettingsSideMenuLinks = ({
 						},
 						{
 							label: t('benefits_and_deductions'),
-							route: OFFER_SETTINGS_ROUTES.BENEFITS,
-							routesToActivate: [OFFER_SETTINGS_ROUTES.BENEFITS],
-							...SETTINGS_OFFERS_PERMISSIONS.canViewSalaryBenefitsSettingsPage()
+							route: getRouteWithLocale({route: BENEFITS_AND_DEDUCTIONS_ROUTES.LIST}),
+							routesToActivate: [
+								BENEFITS_AND_DEDUCTIONS_ROUTES.LIST,
+								BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE,
+								BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE
+							],
+							...BENEFITS_AND_DEDUCTIONS_PERMISSIONS.canViewBenefitsAndDeductionsListPage({user})
 						}
 					]
 				}

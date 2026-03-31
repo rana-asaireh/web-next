@@ -1,7 +1,7 @@
 {
 	"core": {
 		"create_option": "إنشاء {value}",
-		"comma": "،",
+		"comma": "، ",
 		"select": "اختر",
 		"conditional_validation":"فشل التحقق",
 		"access_denied": "تم رفض الوصول.",

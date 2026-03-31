@@ -1,7 +1,7 @@
 {
 	"core": {
 		"create_option": "create {value}",
-		"comma": ",",
+		"comma": ", ",
 		"access_denied": "Access denied.",
 		"select": "Select",
 		"conditional_validation":"Validation failed",

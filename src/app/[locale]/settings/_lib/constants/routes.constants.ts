@@ -193,6 +193,12 @@ export const ORG_STRUCTURE_SETTINGS_ROUTES = {
 	ORG_STRUCTURE_UPDATE: '/settings/org-structure/update/[id]'
 };
 
+export const BENEFITS_AND_DEDUCTIONS_ROUTES = {
+	LIST: '/settings/offer-settings/salary-scale/benefits',
+	CREATE: '/settings/offer-settings/salary-scale/benefits/create',
+	UPDATE: '/settings/offer-settings/salary-scale/benefits/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -215,6 +221,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
+	BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE,
 	EVALUATION_FORM_ROUTES.UPDATE,
 	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
 	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE
