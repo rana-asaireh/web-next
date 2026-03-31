@@ -1,7 +1,7 @@
 export const SYSTEM_ADMIN_ROUTES = {
 	WEBSITE_SETTINGS: '/system-admin/website-settings',
 	TECHNICAL_SUPPORT: '/system-admin/technical-support',
-	CURRENCY_RATE: '/system-admin/currency-rates',
+	CURRENCY_RATES: '/system-admin/currency-rates',
 	EDIT_LANDING_PAGE: '/system-admin/landing',
 	SMS_SETTINGS: '/system-admin/sms-settings',
 	LOGIN_PROVIDERS: '/system-admin/login-providers',

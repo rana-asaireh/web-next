@@ -10,8 +10,8 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewTechnicalSupportTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),
-	canViewCurrencyRateTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewCurrencyRateTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewEditLandingPageTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
