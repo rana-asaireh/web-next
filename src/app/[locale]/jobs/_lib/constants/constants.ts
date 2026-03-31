@@ -22,3 +22,7 @@ export const CAROUSEL_AUTOPLAY_DELAY = 5000;
 export const ALL_APPLICATIONS_STAGE_NAME = 'all_applications';
 
 export const DEFAULT_BENEFIT_ICON = 'IconGift';
+export const SHARED_APPLICANTS_STATUS = {
+	PENDING: 'pending',
+	COMPLETED: 'completed'
+};

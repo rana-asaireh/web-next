@@ -6,13 +6,13 @@ import {useTranslations} from 'next-intl';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import useAgencyApplicationsList from '@agency/_lib/hooks/shared-applications/use-agency-applications-list';
 import {AGENCY_APIS} from '@agency/_lib/constants/apis';
-import {IAgencyApplicationsListItemsProps, IApplicant} from '@agency/_lib/models/shared-applications.interface';
+import {IAgencyApplicant, IAgencyIdProps} from '@agency/_lib/models/shared-applications.interface';
 import {getAgencySharedApplicationsFilterSchema} from '@agency/_lib/utils/shared-applications.schema';
 import AgencyApplicationsListItem from './agency-applications-list-item';
 import AgencyApplicationsListLoading from './agency-applications-list-loading';
-import {SHARED_APPLICANTS_STATUS} from '@agency/_lib/constants/constant';
+import {SHARED_APPLICANTS_STATUS} from '@jobs/_lib/constants/constants';
 
-const AgencyApplicationsListItems = ({agencyId}: IAgencyApplicationsListItemsProps): React.ReactNode => {
+const AgencyApplicationsList = ({agencyId}: IAgencyIdProps): React.ReactNode => {
 	const t = useTranslations('agency');
 	const {applicationList, isLoading, page, totalPages} = useAgencyApplicationsList({
 		agencyId
@@ -40,7 +40,7 @@ const AgencyApplicationsListItems = ({agencyId}: IAgencyApplicationsListItemsPro
 			}}
 		>
 			<Stack gap="sm" mt="md">
-				{applicationList?.docs?.map((applicant: IApplicant) => {
+				{applicationList?.docs?.map((applicant: IAgencyApplicant) => {
 					return <AgencyApplicationsListItem key={applicant._id} applicant={applicant} />;
 				})}
 			</Stack>
@@ -48,4 +48,4 @@ const AgencyApplicationsListItems = ({agencyId}: IAgencyApplicationsListItemsPro
 	);
 };
 
-export default AgencyApplicationsListItems;
+export default AgencyApplicationsList;

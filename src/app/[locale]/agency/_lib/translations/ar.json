@@ -51,7 +51,8 @@
 		"completed": "مكتمل",
 		"ref_id": "الرقم المرجعي",
 		"application_id": "معرّف الطلب",
-		"uploaded_on": "تم الرفع بواسطة",
-		"current_stage": "المرحلة الحالية"
+		"uploaded_on": "تاريخ الرفع",
+		"uploaded_by": "تم الرفع بواسطة",
+ 		"current_stage": "المرحلة الحالية"
 	}
 }

@@ -1,13 +1,15 @@
 import React from 'react';
-import {Flex, Stack, Text, Avatar, Group} from '@mantine/core';
+import {Flex, Stack, Text, Group} from '@mantine/core';
 import {IAgencyApplicationsListItemProps} from '@agency/_lib/models/shared-applications.interface';
 import {useLocale, useTranslations} from 'next-intl';
-import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
+import {formatDate, getFieldTranslation, getStreamableFileUrl} from '@bloovo/web-core/utils';
 import {IconUserFilled} from '@tabler/icons-react';
-import {KbRate} from '@bloovo/web-core/ui';
+import {KbImage, KbRate} from '@bloovo/web-core/ui';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {KbLabelValue} from '@core-adapter/_lib/components/kb-label-value/kb-label-value';
 import {useRouter} from 'next/navigation';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 
 const AgencyApplicationsListItem = ({applicant}: IAgencyApplicationsListItemProps): React.ReactNode => {
 	const t = useTranslations('agency');
@@ -29,75 +31,64 @@ const AgencyApplicationsListItem = ({applicant}: IAgencyApplicationsListItemProp
 	const {at, from} = uploaded_by || {};
 	const cityName = getFieldTranslation({field: current_city_of_residence, locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: current_country_of_residence, locale, translationKey: 'job_post'});
+	const profilePictureSrc = profile_picture
+		? getStreamableFileUrl({
+				id: profile_picture,
+				fileApiConfig: FILE_API_CONFIG,
+				isServerSide: true
+			})
+		: undefined;
 
 	return (
 		<KbListPrimaryCard>
 			<Flex
 				direction={{base: 'column', md: 'row'}}
 				gap="md"
-				align={{base: 'flex-start', md: 'center'}}
+				align={{md: 'center'}}
 				justify="space-between"
-				style={{cursor: 'pointer'}}
+				className="cursor-pointer"
 				onClick={() => {
 					router.push(AGENCY_ROUTES.AGENCY_APPLICATION_DETAILS({applicationId: _id}));
 				}}
 			>
-				<Group gap="md" wrap="nowrap">
-					{profile_picture ? (
-						<Avatar
-							src={profile_picture}
-							alt={full_name || `${first_name} ${last_name}`}
-							size="lg"
-							radius="xl"
+				<Group wrap="nowrap">
+					<Flex w={150} h={150} justify="center" align="center" bdrs="md" bg="primary.1">
+						<KbImage
+							schema={{
+								src: profilePictureSrc,
+								radius: 'md',
+								height: 150,
+								width: 150,
+								withBorder: false,
+								fit: 'fill',
+								defaultIcon: (
+									<IconUserFilled stroke={2} size={40} color="var(--mantine-color-primary-filled)" />
+								)
+							}}
 						/>
-					) : (
-						<Flex w={150} h={150} justify="center" align="center" bdrs="md" bg="primary.1">
-							<IconUserFilled stroke={2} size={40} color="var(--mantine-color-primary-filled)" />
-						</Flex>
-					)}
+					</Flex>
 
-					<Stack gap={3}>
-						<Flex align="center" gap="xs">
-							<Text fz="13px">{t('ref_id')}: </Text>
-							<Text fz="13px" c="primary">
-								{jssi}
-							</Text>
-						</Flex>
-						<Flex align="center" gap="xs">
-							<Text fz="13px">{t('application_id')}: </Text>
-							<Text fz="13px" c="primary">
-								#{application_reference_id}
-							</Text>
-						</Flex>
-						<Text fz={'15px'} fw={500}>
+					<Stack gap="xs">
+						<KbLabelValue label={t('ref_id')} value={jssi} />
+						<KbLabelValue label={t('application_id')} value={application_reference_id} valuePrefix="#" />
+						<Text fz="15px" fw={500}>
 							{full_name || `${first_name} ${last_name}`}
 						</Text>
 						<Text fz="13px">{tCore('location_text', {countryName, cityName})}</Text>
-						<Flex align="center" gap="xs">
-							<Text fz="13px">Uploaded On: </Text>
-							<Text fz="13px">
-								{formatDate({
-									dateString: at,
-									locale
-								})}
-							</Text>
-						</Flex>
-						<Flex align="center" gap="xs">
-							<Text fz="13px">{t('uploaded_on')}: </Text>
-							<Text fz="13px" c="primary">
-								{' '}
-								{from}
-							</Text>
-						</Flex>
+						<KbLabelValue
+							label={t('uploaded_on')}
+							value={formatDate({dateString: at, locale})}
+							valueColor="inherit"
+						/>
+						<KbLabelValue label={t('uploaded_by')} value={from} />
 						<Text fz="13px" tt="capitalize">
 							{original_registration_form?.name}
 						</Text>
-						<Flex align="center" gap="xs">
-							<Text fz="13px">{t('current_stage')}:</Text>
-							<Text fz="13px" c="primary" tt="capitalize">
-								{current_stage.stage.name}
-							</Text>
-						</Flex>
+						<KbLabelValue
+							label={t('current_stage')}
+							value={current_stage.stage.name}
+							valueTextTransform="capitalize"
+						/>
 						<KbRate
 							schema={{
 								name: 'rating',

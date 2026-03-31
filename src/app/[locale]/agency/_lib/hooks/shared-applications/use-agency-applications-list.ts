@@ -1,12 +1,12 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AGENCY_APIS} from '@agency/_lib/constants/apis';
 import {
-	IApplicantsElasticResponse,
-	IUseAgencyApplicationsListProps,
+	IAgencyApplicantsElasticResponse,
+	IAgencyIdProps,
 	IUseAgencyApplicationsListReturn
 } from '@agency/_lib/models/shared-applications.interface';
 import {useSearchParams} from 'next/navigation';
-import {SHARED_APPLICANTS_STATUS} from '@agency/_lib/constants/constant';
+import {SHARED_APPLICANTS_STATUS} from '@jobs/_lib/constants/constants';
 
 /**
  * Hook for fetching and managing agency applications list data.
@@ -15,13 +15,13 @@ import {SHARED_APPLICANTS_STATUS} from '@agency/_lib/constants/constant';
  * @param {IUseAgencyApplicationsListProps} props - Hook configuration
  * @returns {IUseAgencyApplicationsListReturn} Object containing applications data and actions
  */
-const useAgencyApplicationsList = ({agencyId}: IUseAgencyApplicationsListProps): IUseAgencyApplicationsListReturn => {
+const useAgencyApplicationsList = ({agencyId}: IAgencyIdProps): IUseAgencyApplicationsListReturn => {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 	const queryString = params.toString();
 
-	const {data, isLoading} = useKbFetch<IApplicantsElasticResponse>({
+	const {data, isLoading} = useKbFetch<IAgencyApplicantsElasticResponse>({
 		url: `${AGENCY_APIS.GET_SHARED_APPLICATIONS({agencyId, checklist_status: SHARED_APPLICANTS_STATUS.PENDING})}&${queryString}`,
 		shouldHitApi: !!agencyId
 	});

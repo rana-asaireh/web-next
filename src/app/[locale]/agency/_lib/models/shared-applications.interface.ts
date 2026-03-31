@@ -1,36 +1,39 @@
 import {IElasticResponse} from '@bloovo/web-core/ui';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
+import {
+	IStageAction as IBaseStageAction,
+	IStageActionList as IBaseStageActionList,
+	IApplicationStage
+} from '@jobs/_lib/models/application-stages.interface';
 
 /**
- * Stage interface for application hiring process
+ * Base interface for props that require an agency ID
  */
-export interface IStage {
-	_id: string;
-	name: string;
+export interface IAgencyIdProps {
+	agencyId: string;
+}
+
+/**
+ * Stage interface for application hiring process.
+ * Extends IApplicationStage from jobs module with agency-specific fields.
+ */
+export interface IStage
+	extends Pick<IApplicationStage, '_id' | 'name' | 'order' | 'fixed' | 'final_stage' | 'skippable' | 'deletable'> {
 	fixed_name?: string;
-	order: number;
-	fixed?: boolean;
-	final_stage?: boolean;
-	skippable?: boolean;
-	deletable?: boolean;
 	actions?: IStageAction[];
 }
 
 /**
- * Stage action interface
+ * Stage action interface - Re-export with partial fields for agency context
  */
-export interface IStageAction {
-	_id: string;
-	name: string;
+export interface IStageAction extends Pick<IBaseStageAction, '_id' | 'name'> {
 	list?: IStageActionList[];
 }
 
 /**
- * Stage action list item
+ * Stage action list item - Re-export with partial fields for agency context
  */
-export interface IStageActionList {
-	_id: string;
-	name: string;
+export interface IStageActionList extends Pick<IBaseStageActionList, '_id' | 'name'> {
 	document?: boolean;
 }
 
@@ -47,9 +50,10 @@ export interface ICurrentStage {
 }
 
 /**
- * Job seeker interface - minimal fields needed for applications list
+ * Job seeker interface for agency shared applications (snake_case API response format).
+ * Contains minimal fields needed for applications list.
  */
-export interface IJobSeeker {
+export interface IAgencyJobSeeker {
 	_id: string;
 	first_name: string;
 	last_name: string;
@@ -73,9 +77,10 @@ export interface IJobSeeker {
 }
 
 /**
- * Job post interface - minimal fields needed for applications list
+ * Job post interface for agency shared applications (snake_case API response format).
+ * Contains minimal fields needed for applications list.
  */
-export interface IJobPost {
+export interface IAgencyJobPost {
 	_id: string;
 	title: string;
 	stages_clone?: IStage[];
@@ -94,16 +99,22 @@ export interface ISharedWithAgency {
 	shared_stage: string;
 	at: string;
 }
-export interface IAgencyApplicationsListItemProps {
-	applicant: IApplicant;
-}
+
 /**
- * Applicant interface - represents a job application
+ * Props for agency applications list item component
  */
-export interface IApplicant {
+export interface IAgencyApplicationsListItemProps {
+	applicant: IAgencyApplicant;
+}
+
+/**
+ * Agency applicant interface - represents a job application shared with agency.
+ * Uses snake_case properties to match API response format.
+ */
+export interface IAgencyApplicant {
 	_id: string;
-	jobseeker: IJobSeeker;
-	job_post: IJobPost;
+	jobseeker: IAgencyJobSeeker;
+	job_post: IAgencyJobPost;
 	current_stage: ICurrentStage;
 	shared_with?: ISharedWithAgency;
 	created_at: string;
@@ -119,10 +130,10 @@ export interface IApplicant {
 }
 
 /**
- * Formatted applicant docs list
+ * Formatted agency applicants list
  */
-export interface IApplicants {
-	docs: IApplicant[];
+export interface IAgencyApplicants {
+	docs: IAgencyApplicant[];
 	totalDocs?: number;
 	page?: number;
 	totalPages?: number;
@@ -130,32 +141,17 @@ export interface IApplicants {
 }
 
 /**
- * Elastic response for applicants
+ * Elastic response for agency applicants
  */
-export interface IApplicantsElasticResponse extends IElasticResponse {
-	docs: IApplicant[];
+export interface IAgencyApplicantsElasticResponse extends IElasticResponse {
+	docs: IAgencyApplicant[];
 }
-
-/**
- * Props for agency applications list component
- */
-export interface IAgencyApplicationsListItemsProps {
-	agencyId: string;
-}
-
 /**
  * Return type for useAgencyApplicationsList hook
  */
 export interface IUseAgencyApplicationsListReturn {
-	applicationList: IApplicants | undefined;
+	applicationList: IAgencyApplicants | undefined;
 	isLoading: boolean;
 	page: number;
 	totalPages: number;
-}
-
-/**
- * Props for useAgencyApplicationsList hook
- */
-export interface IUseAgencyApplicationsListProps {
-	agencyId: string;
 }
