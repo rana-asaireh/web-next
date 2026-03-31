@@ -5,6 +5,16 @@
         "updated_successfully": "Screen visibility updated successfully"
     },
 	"currency_exchange": {
-	
-    }
+		"create_new": "Create new",
+		"create_title": "Add currency exchange",
+		"edit_title": "Edit currency exchange",
+		"from_currency": "From currency",
+		"to_currency": "To currency",
+		"exchange_rate": "Exchange rate",
+		"enter_exchange_rate": "Enter exchange rate",
+		"select": "Select",
+		"created_on": "Created on",
+		"created_successfully": "Currency exchange created successfully",
+		"updated_successfully": "Currency exchange updated successfully"
+	}
 }

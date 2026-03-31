@@ -5,6 +5,16 @@
         "updated_successfully": "تم تحديث إظهار الشاشات بنجاح"
     },
 	"currency_exchange": {
-
-    }
+		"create_new": "إنشاء جديد",
+		"create_title": "إضافة تحويل عملة",
+		"edit_title": "تعديل تحويل عملة",
+		"from_currency": "من عملة",
+		"to_currency": "إلى عملة",
+		"exchange_rate": "سعر الصرف",
+		"enter_exchange_rate": "أدخل سعر الصرف",
+		"select": "اختر",
+		"created_on": "تاريخ الإنشاء",
+		"created_successfully": "تم إنشاء تحويل العملة بنجاح",
+		"updated_successfully": "تم تحديث تحويل العملة بنجاح"
+	}
 }
