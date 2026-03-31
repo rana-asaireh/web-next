@@ -46,9 +46,11 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
  */
 
 export const useLayoutGuard = ({
-	userFullData
+	userFullData,
+	isWebSiteSettingsLoaded
 }: {
 	userFullData: IUserFullData | undefined;
+	isWebSiteSettingsLoaded?: boolean;
 }): {
 	isAllowedToAccessRoute: boolean;
 	isPermissionCheckComplete: boolean;
@@ -89,6 +91,11 @@ export const useLayoutGuard = ({
 	} //TODO: to be reomved after implementing Landing page
 
 	useLayoutEffect(() => {
+		if (!isWebSiteSettingsLoaded) {
+			setIsPermissionCheckComplete(false);
+
+			return;
+		}
 		// Public routes are always accessible
 		// Auth-restricted pages are accessible only if user is not logged in
 		if (isPublic || isAuthPage) {
@@ -141,7 +148,7 @@ export const useLayoutGuard = ({
 
 		// Redirect unauthorized users to 404
 		if (!isAllowed) handleUnauthorizedRedirect();
-	}, [userFullData, pathname, isPublic, isAuthPage, websiteSettings]);
+	}, [userFullData, pathname, isPublic, isAuthPage, websiteSettings, isWebSiteSettingsLoaded]);
 
 	return {
 		isAllowedToAccessRoute,
