@@ -22,36 +22,41 @@ const OrganizationSettingsListHeader = (): React.ReactNode => {
 			gap="sm"
 			align="flex-start"
 			justify={{base: 'flex-start', lg: 'flex-end'}}
-			wrap={{base: 'wrap', xl: 'nowrap'}}
+			wrap={{base: 'wrap', md: 'nowrap'}}
 			w="100%"
 		>
 			<KbProtected requiredPermissions={requiredPermissions.add}>
-				<KbButton
-					schema={{
-						label: t('download_org_structure_template'),
-						rightSection: <IconArrowBarToDown size={20} stroke={2} />,
-						size: 'lg',
-						variant: 'light',
-						loading: isDownloadingOrganizationSettingsTemplate
-					}}
-					onClick={onClickDownloadTemplateButton}
-				/>
-				<KbButton
-					schema={{
-						label: t('import_org_structure'),
-						variant: 'light',
-						rightSection: <IconArrowBarUp size={20} stroke={2} />,
-						size: 'lg'
-					}}
-					onClick={() => setOpened(true)}
-				/>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
+					<KbButton
+						schema={{
+							label: t('download_org_structure_template'),
+							rightSection: <IconArrowBarToDown size={20} stroke={2} />,
+							size: 'lg',
+							variant: 'light',
+							loading: isDownloadingOrganizationSettingsTemplate
+						}}
+						onClick={onClickDownloadTemplateButton}
+					/>
+				</Box>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
+					<KbButton
+						schema={{
+							label: t('import_org_structure'),
+							fullWidth: true,
+							variant: 'light',
+							size: 'lg',
+							rightSection: <IconArrowBarUp size={20} stroke={2} />
+						}}
+						onClick={() => setOpened(true)}
+					/>
+				</Box>
 			</KbProtected>
 			<Box
 				w={{
 					base: '100%',
-					xs: '50%'
+					sm: '50%',
+					md: 166
 				}}
-				miw="166px"
 			>
 				<DropdownStatusSearch revalidateApiKey={ORG_STRUCTURE_API_LINKS.GET_ORG_STRUCTURE} />
 			</Box>
@@ -60,8 +65,8 @@ const OrganizationSettingsListHeader = (): React.ReactNode => {
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
-							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg'
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 						onClick={onClickAddButton}
 					/>

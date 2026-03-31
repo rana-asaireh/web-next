@@ -1,4 +1,3 @@
-import {useEffect, useState} from 'react';
 import {useFieldArray} from 'react-hook-form';
 import {
 	IMultiSelectionDropdownApproversProps,
@@ -14,21 +13,16 @@ export const useMultiSelectionDropdownApprovers = (
 		control,
 		name
 	});
-	const [counterValue, setCounterValue] = useState<number>(0);
-
-	useEffect(() => {
-		setCounterValue(fields.length);
-	}, [fields.length]);
 
 	const handleIncrement = () => {
-		const nextValue = counterValue + 1;
+		const nextValue = fields.length + 1;
 		setValue(counterName, nextValue);
 		append(appendValue);
 	};
 
 	const handleDecrement = () => {
-		if (counterValue > 0) {
-			const nextValue = counterValue - 1;
+		if (fields.length > 0) {
+			const nextValue = fields.length - 1;
 			setValue(counterName, nextValue);
 			remove(nextValue);
 		}
@@ -36,7 +30,7 @@ export const useMultiSelectionDropdownApprovers = (
 
 	return {
 		fields,
-		counterValue,
+		counterValue: fields.length,
 		handleIncrement,
 		handleDecrement,
 		t
