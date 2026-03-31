@@ -43,7 +43,7 @@ export interface ITechnicalSupportChangeEmailFormHookReturn {
 }
 
 export interface ITechnicalSupportDeletePasswordModalHookProps {
-	getDeleteContext: () => {model: string; ids: string[]};
+	getDeleteContext: () => {selectedModel: string; ids: string[]};
 	onAfterDelete?: () => void;
 	onRequestClose: () => void;
 }
@@ -62,7 +62,7 @@ export interface ITechnicalSupportDeletePasswordModalHookReturn {
 export interface ITechnicalSupportDeleteRecordsFormHookReturn {
 	methods: UseFormReturn<ITechnicalSupportDeleteRecordsFormValues>;
 	deleteRecordsSchema: InputSchema[];
-	getDeleteContext: () => {model: string; ids: string[]};
+	getDeleteContext: () => {selectedModel: string; ids: string[]};
 	onAfterDelete: () => void;
 	selectedModel: string;
 }

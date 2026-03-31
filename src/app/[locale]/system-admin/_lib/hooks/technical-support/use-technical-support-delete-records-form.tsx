@@ -39,7 +39,7 @@ export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteR
 		modelDisabled: isLoadingModules
 	});
 	const getDeleteContext = () => ({
-		model: methods.getValues('model'),
+		selectedModel: methods.getValues('model'),
 		ids: methods.getValues('ids')
 	});
 	const onAfterDelete = () => {
