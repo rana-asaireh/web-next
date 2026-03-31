@@ -1,6 +1,5 @@
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {OFFER_API_LINKS} from '@settings/_lib/constants/api';
 import {useTranslations} from 'next-intl';
@@ -8,6 +7,7 @@ import {useState} from 'react';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {ISalaryRangeActionsReturns} from '@settings/_lib/models/offer-settings/salary-range.interface';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): ISalaryRangeActionsReturns => {
 	const t = useTranslations('salary_range');
@@ -62,7 +62,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 		actionType
 	}: {
 		formValue: FieldValues;
-		actionType: ActionsType | 'createPosition';
+		actionType: ActionType | 'createPosition';
 	}) => {
 		setIsSubmittingSalaryRange(true);
 		resetErrors();
@@ -94,7 +94,7 @@ export const useSalaryRangeActions = ({closeModal}: {closeModal?: () => void}): 
 		actionType,
 		groupName
 	}: {
-		actionType: ActionsType | 'createPosition';
+		actionType: ActionType | 'createPosition';
 		groupName: string;
 	}): string => {
 		switch (actionType) {

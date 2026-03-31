@@ -6,13 +6,16 @@ export const SYSTEM_ADMIN_ROUTES = {
 	SMS_SETTINGS: '/system-admin/sms-settings',
 	LOGIN_PROVIDERS: '/system-admin/login-providers',
 	FORM_BUILDER: '/system-admin/form-builder/fields-builder',
-	LANGUAGES: '/system-admin/languages'
+	LANGUAGES: '/system-admin/languages',
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility',
+	EMAIL_LOG: '/system-admin/email-log'
 };
 
 export const SYSTEM_USER_CUSTOMIZATION_ROUTES = {
 	ALL_JOBS: '/system-admin/filter-customization/all-job',
 	ADD_JOB: '/system-admin/job-customization/add-job',
-	CV_CUSTOMIZATION: '/system-admin/cv-customization'
+	CV_CUSTOMIZATION: '/system-admin/cv-customization',
+	SCREEN_VISIBILITY: '/system-admin/screen-visibility'
 };
 
 export const FORM_BUILDER_ROUTES = {

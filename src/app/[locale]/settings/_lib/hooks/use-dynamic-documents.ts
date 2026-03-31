@@ -9,25 +9,30 @@ import {
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {ADMIN_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {useSWRConfig} from 'swr';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
+/**
+ * Manages Dynamic Documents list data and actions (edit/create/delete/restore).
+ *
+ * - Fetches the paginated list based on current URL query params.
+ * - Optimistically updates SWR cached lists on delete/restore, and revalidates only the current list key to keep pagination consistent.
+ */
 export const useDynamicDocuments = (): IDynamicDocuments => {
 	const router = useRouter();
-	const {mutate} = useSWRConfig();
-
 	const t = useTranslations('dynamic_document');
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 	const queryString = params.toString();
+	const dynamicDocumentsListKey = `${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`;
 	const {
 		data: documentsData,
 		isLoading,
 		error: documentsError
 	} = useKbFetch<IDynamicDocumentsList>({
-		url: `${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`
+		url: dynamicDocumentsListKey
 	});
 
 	const handleEdit = ({docId}: {docId: string}) => {
@@ -44,9 +49,6 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 			})
 		);
 	};
-	const revalidateDynamicDocumentsList = async () => {
-		await mutate(`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST}?${queryString}`);
-	};
 
 	const handleDeleteConfirm = async ({item}: {item: IDynamicDocument}) => {
 		if (!item) return;
@@ -55,7 +57,10 @@ export const useDynamicDocuments = (): IDynamicDocuments => {
 		await kbFetch(`${DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_DELETE({_id, deleted})}`, {
 			method: 'DELETE'
 		});
-		await revalidateDynamicDocumentsList();
+
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [DYNAMIC_DOCUMENTS_API_LINKS.DYNAMIC_DOCUMENTS_LIST]
+		});
 		showSuccessToast({
 			message: t(deleted ? 'dynamic_document_restored_successfully' : 'dynamic_document_deleted_successfully')
 		});

@@ -112,6 +112,7 @@ export interface IWorkExperience {
 	updatedAt: string;
 	country: ITranslatedEntity;
 	city: ITranslatedEntity;
+	job: string;
 	company: string;
 	jobTitle: string;
 	sector: ITranslatedEntity;
@@ -119,5 +120,6 @@ export interface IWorkExperience {
 	rolesAndResponsibilities: string[];
 	startDate: string;
 	endDate: string;
-	currentlyWorking: boolean;
+	currently_working: boolean;
+	default?: boolean;
 }

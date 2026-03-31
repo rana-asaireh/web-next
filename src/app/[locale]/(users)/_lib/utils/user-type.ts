@@ -27,6 +27,10 @@ export const isJobSeeker = ({userType}: {userType: UserType}): boolean => {
 	return userType === USER_TYPE.JOBSEEKER;
 };
 
+export const isCompany = ({userType}: {userType: UserType}): boolean => {
+	return userType === USER_TYPE.COMPANY;
+};
+
 /**
  * Checks if a user has super admin privileges.
  * This function determines if the `super_admin` permission is present
@@ -122,4 +126,22 @@ export const isSiteMangerSystem = ({user}: {user: IUserFullData}): boolean => {
  */
 export const isSystemAdmin = ({userType}: {userType: UserType}): boolean => {
 	return userType === USER_TYPE.SYSTEM;
+};
+
+/**
+ * Checks whether the provided user type is included in the list of allowed user types.
+ *
+ * @param {object} params - The parameters for the function.
+ * @param {string[]} params.userTypes - The list of allowed user types.
+ * @param {string} params.userType - The current user's type.
+ * @returns {boolean} Returns `true` if the user type exists in the allowed list, otherwise `false`.
+ */
+export const isAllowedUserTypeToPerformActions = ({
+	userTypes,
+	userType
+}: {
+	userTypes: string[];
+	userType: string;
+}): boolean => {
+	return userTypes.includes(userType);
 };

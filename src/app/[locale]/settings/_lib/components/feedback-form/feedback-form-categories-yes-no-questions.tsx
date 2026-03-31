@@ -8,6 +8,7 @@ export const FeedbackFormCategoriesYesNoQuestions: React.FC<IFeedBackCriteriaPro
 	categoryIndex,
 	criteriaIndex,
 	displayName,
+	required,
 	isPreviewMode = false
 }) => {
 	const t = useTranslations('survey_builder');
@@ -20,7 +21,8 @@ export const FeedbackFormCategoriesYesNoQuestions: React.FC<IFeedBackCriteriaPro
 				categoryIndex,
 				criteriaIndex,
 				disabled: isPreviewMode,
-				options
+				options,
+				required
 			})}
 		/>
 	);
