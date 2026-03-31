@@ -49,4 +49,7 @@ export type LookupsValues =
 	| 'expected-salary-percentage-ranges'
 	| 'rejection-reasons'
 	| 'cancellation-reasons'
-	| 'company';
+	| 'company'
+	| 'company-sizes'
+	| 'company-types'
+	| 'company-classifications';

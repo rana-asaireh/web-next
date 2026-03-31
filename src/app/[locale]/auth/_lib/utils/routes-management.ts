@@ -1,4 +1,9 @@
-import {DEFAULT_ROUTES, PROTECTED_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
+import {
+	DEFAULT_ROUTES,
+	PROTECTED_ROUTES,
+	PUBLIC_RESTRICTED_MODULE_ROUTES,
+	ROUTES
+} from '@auth/_lib/constants/routes.constants';
 import {UserType} from '@users/_lib/models/user.type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {excludeLocaleFromPath, getRouteWithLocale, isClient} from '@core-adapter/_lib/utils/general';
@@ -9,6 +14,8 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {SETTINGS_DYNAMIC_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {JOBS_DYNAMIC_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
+import {ReadonlyURLSearchParams} from 'next/navigation';
+import {IGuards} from '@auth/_lib/models/guard.interface';
 import {AGENCY_DYNAMIC_ROUTES} from '@agency/_lib/constants/routes.constants';
 
 export const getDefaultRoute = ({
@@ -57,16 +64,20 @@ export const getMatchedDynamicRoutesIndex = ({currentPath}: {currentPath: string
 export const isAllowedToAccessProtectedRoute = ({
 	user,
 	pathName,
-	websiteSettings
+	websiteSettings,
+	searchParams,
+	routes = PROTECTED_ROUTES
 }: {
 	user: IUserFullData;
 	pathName: string;
 	websiteSettings?: IWebsiteSettings;
+	searchParams?: ReadonlyURLSearchParams;
+	routes?: IGuards;
 }): boolean => {
 	const pathnameWithoutLocale = excludeLocaleFromPath({
 		pathname: pathName
 	});
-	let protectedRoute = PROTECTED_ROUTES[pathnameWithoutLocale];
+	let protectedRoute = routes[pathnameWithoutLocale];
 
 	// Check dynamic routes if no static match is found
 	if (protectedRoute === undefined) {
@@ -74,13 +85,13 @@ export const isAllowedToAccessProtectedRoute = ({
 			currentPath: pathnameWithoutLocale
 		});
 		if (matchedRouteIndex) {
-			protectedRoute = PROTECTED_ROUTES[matchedRouteIndex];
+			protectedRoute = routes[matchedRouteIndex];
 		}
 	}
 
 	// If protectedRoute  is a function, execute it with the user data
 	if (typeof protectedRoute === 'function') {
-		return protectedRoute(user!, websiteSettings);
+		return protectedRoute(user!, websiteSettings, searchParams);
 	}
 
 	// Return true for open pages, false otherwise
@@ -129,6 +140,12 @@ export const redirectToAuthorizedRoute = async ({
 				targetUrl: DEFAULT_ROUTES?.JOBSEEKER,
 				router,
 				withLocale: false
+			});
+			break;
+		case USER_TYPE.COMPANY:
+			handleRouting({
+				targetUrl: DEFAULT_ROUTES.COMPANY,
+				router
 			});
 			break;
 		default:
@@ -195,4 +212,13 @@ export const redirectToDefaultPage = ({
  */
 export const isPublicRoute = ({pathname}: {pathname: string}): boolean => {
 	return pathname === ROUTES.NOT_FOUND || pathname.startsWith('/public') || pathname === '/';
+};
+
+/**
+ * Determines if a given pathname corresponds to a public route that is restricted with certain conditions.
+ * @param params.pathname - The pathname to evaluate for public restricted access.
+ * @returns Returns true if the route is a public restricted route, false otherwise.
+ */
+export const isPublicRestrictedRoute = ({pathname}: {pathname: string}): boolean => {
+	return PUBLIC_RESTRICTED_MODULE_ROUTES.some((route) => pathname.startsWith(route));
 };

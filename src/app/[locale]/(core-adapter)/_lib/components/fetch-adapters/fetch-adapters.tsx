@@ -75,7 +75,17 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 
 					return Promise.reject(new Errors({errors}));
 				}
-				// 6. General fallback API error
+				// 6. handle forced logout for specific status code (e.g., 419)
+				else if (statusCode === HttpResponseStatus.FORCED_LOGOUT) {
+					await handleSessionError({
+						message: message as string,
+						router,
+						pathname,
+						t
+					});
+				}
+
+				// 7. General fallback API error
 				else if (
 					statusCode &&
 					![HttpResponseStatus.INPUT_VALIDATION_ERROR, HttpResponseStatus.NOT_AUTHORIZED].includes(

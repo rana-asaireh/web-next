@@ -45,7 +45,7 @@ export const FeedbackFormCategories: React.FC<IFeedbackFormCategoriesProps> = ({
 						</KbProtected>
 					</Text>
 					<Stack gap="md">
-						{category.criteria?.map(({display_name, type, weight}, criteriaIndex) => {
+						{category.criteria?.map(({display_name, type, weight, optional}, criteriaIndex) => {
 							const QuestionComponent =
 								QUESTION_TYPE_COMPONENTS[type as keyof typeof QUESTION_TYPE_COMPONENTS];
 
@@ -61,6 +61,7 @@ export const FeedbackFormCategories: React.FC<IFeedbackFormCategoriesProps> = ({
 									options={weightedOptions}
 									isPreviewMode={isPreviewMode}
 									weight={weight}
+									required={!optional}
 								/>
 							);
 						})}

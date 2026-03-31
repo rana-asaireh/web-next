@@ -3,7 +3,7 @@ export const CURRENT_USER_APIS = {
 	CURRENT_USER_COOKIE_DATA: '/next-api/cookie?cookieName=CURRENT_USER',
 	SWITCH_USER: '/users/switch',
 	DELEGATE_USER: '/admins/switch',
-	LOGOUT_USER_SESSION: ({userId}: {userId: string}): string => `/users/${userId}/logout-user-session`
+	LOGOUT_USER_SESSION: '/users/logout-user-session'
 };
 
 export const USERS_GROUP_APIS = {
@@ -24,6 +24,7 @@ export const ADMIN_USERS_APIS = {
 		`/admins?${roleId ? `roles=${roleId}&` : ''}status=${status}`,
 	GET_USERS_LIST: '/admins',
 	GET_USERS_ROLES: '/roles?sort=fixed:-1',
+	GET_USERS_ROLES_BY_IDS: ({ids}: {ids: string[]}): string => `/roles/by-ids?_id=${ids.join('&_id=')}`,
 	GET_ORG_STRUCTURES: '/org-structures/current-user',
 	EXPORT_USERS_LIST_TO_EXCEL: '/admins/export',
 	CREATE_USER: '/admins',
