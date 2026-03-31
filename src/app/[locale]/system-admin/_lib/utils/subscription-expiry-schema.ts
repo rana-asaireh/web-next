@@ -137,7 +137,7 @@ export const getSubmitButtonSchema = ({
 	return {
 		label: submitLabel,
 		type: 'submit',
-		fullWidth: false,
+		fullWidth: true,
 		disabled,
 		loading: isLoading
 	};
