@@ -10,6 +10,10 @@ import {
 } from '@users/_lib/utils/admin-users-list-settings-schema';
 import {useLocale, useTranslations} from 'next-intl';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
+import {IRole} from '@users/_lib/models/user-data.interface';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 /**
  * Manages form state and delegation logic for the admin user modal.
@@ -25,6 +29,8 @@ import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
  */
 export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormReturn => {
 	const t = useTranslations('users_list');
+	const {settings} = useWebsiteSettings();
+	const {delegation_feature} = settings || {};
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	// Initialize schema configurations for different form sections
 	const baseSchema = getAdminUserModalBaseSchema({t, locale});
@@ -39,7 +45,6 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 			...getAdminUsersDelegationFormSchema({
 				t,
 				isNotSpecified: false,
-				selectedUserRoles: [],
 				locale
 			})
 		],
@@ -54,19 +59,19 @@ export const useAdminUserSubmitModalForm = (): IUseAdminUserSubmitModalFormRetur
 
 	const isDelegated = !!rawIsDelegated;
 	const delegatedUserId = methods.getValues('_id') as string;
+	const {data: rolesOptions = []} = useKbFetch<IRole[]>({
+		url: ADMIN_USERS_APIS.GET_USERS_ROLES_BY_IDS({ids: selectedUserRoles || []}),
+		shouldHitApi: delegation_feature && !!selectedUserRoles?.length
+	});
 	// Dynamically rebuild delegation schema when relevant form values change
-	const delegationFormSchema = useMemo(
-		() =>
-			getAdminUsersDelegationFormSchema({
-				t,
-				isNotSpecified: isDelegationNotSpecified,
-				selectedUserRoles: Array.isArray(selectedUserRoles) ? selectedUserRoles : [],
-				delegationFrom,
-				delegatedUserId,
-				locale
-			}),
-		[t, isDelegationNotSpecified, selectedUserRoles, delegationFrom]
-	);
+	const delegationFormSchema = getAdminUsersDelegationFormSchema({
+		t,
+		isNotSpecified: isDelegationNotSpecified,
+		delegationFrom,
+		rolesOptions: selectedUserRoles?.length ? rolesOptions : [],
+		delegatedUserId,
+		locale
+	});
 
 	/**
 	 * Removes delegation roles that are no longer valid based on the current user roles selection.
