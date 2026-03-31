@@ -14,11 +14,14 @@ const ForgetPasswordInfo: React.FC<{emailType: ForgetPasswordType}> = ({emailTyp
 					{t('forget_password_page.dont_worry')}
 				</Title>
 				<Title fz={48} c="black">
-					{t('forget_password_page.reset_your')}
-					<Text display="inline-flex" mx="xs" c="primary.5" fw="normal" inherit>
-						{t(`forget_password_page.${emailType}`)}
-					</Text>
-					{t('forget_password_page.here')}.
+					{t.rich('forget_password_page.reset_line', {
+						type: t(`forget_password_page.${emailType}`),
+						highlight: (chunks) => (
+							<Text component="span" c="primary.5" fw="normal" inherit>
+								{chunks}
+							</Text>
+						)
+					})}
 				</Title>
 				<Text mt="md" fz={18}>
 					{t('forget_password_page.forget_pass_note')}

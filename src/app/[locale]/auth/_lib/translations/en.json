@@ -19,10 +19,9 @@
 		"forget_password": "Forgot password",
 		"forget_password_page": {
 			"dont_worry": "Don’t worry, it happens.",
-			"reset_your": "Reset your",
+			"reset_line": "Reset your <highlight>{type}</highlight> here.",
 			"resetPassword": "Forget Password",
 			"resetMFA": "Multi Factor Code",
-			"here": "here",
 			"forget_pass_note": "Please enter the address associated with your account.",
 			"email_sent_msg": "Check your email for a link to reset your password.",
 			"go_to_login": "Go To Log In",

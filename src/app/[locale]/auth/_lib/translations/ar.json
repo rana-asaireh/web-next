@@ -19,10 +19,9 @@
 		"forget_password": "نسيت كلمة المرور",
 		"forget_password_page": {
 			"dont_worry": "لا تقلق، قد تحدث.",
-			"reset_your": "أعد تعيين",
+			"reset_line": "أعد تعيين <highlight>{type}</highlight> هنا.",
 			"resetPassword": "نسيت كلمة المرور",
 			"resetMFA": "المعامل الثنائي",
-			"here": "هنا",
 			"forget_pass_note": "الرجاء إدخال البريد المرتبط بعنوانك.",
 			"submit": "إرسال",
 			"check_your_email": "تحقق من بريدك الإلكتروني لإعادة تعيين",
