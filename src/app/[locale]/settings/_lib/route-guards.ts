@@ -92,6 +92,7 @@ import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-na
 import {isAllowedToAccessCreateOrganizationStructure} from '@settings/(main-layout-with-side-navigation)/org-structure/create/_guards/guard';
 import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-side-navigation)/evaluation-form/theme/_guards/guard';
 import {isAllowedToAccessStagesBuilder} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
+import {isAllowedToAccessStagesList} from '@settings/(main-layout-with-side-navigation)/stages/_guards/guard';
 import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessEvaluationFormList} from '../(main-layout-with-side-navigation)/evaluation-form/list/_guards/guard';
 import {isAllowedToAccessEvaluationFormUpdate} from '../(main-layout-with-side-navigation)/evaluation-form/list/update/[id]/_guards/guard';
@@ -256,7 +257,9 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 		[BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE]: (user: IUserFullData) =>
 			isAllowedToAccessBenefitsAndDeductionsCreatePage({user}),
 		[BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE]: (user: IUserFullData) =>
-			isAllowedToAccessBenefitsAndDeductionsUpdatePage({user})
+			isAllowedToAccessBenefitsAndDeductionsUpdatePage({user}),
+		[STAGES_BUILDER_ROUTES.STAGES_BUILDER_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+			isAllowedToAccessStagesList({user, websiteSettings})
 	},
 	screenKey: SCREEN_KEYS.SETTINGS
 });

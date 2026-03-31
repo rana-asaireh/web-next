@@ -2,6 +2,8 @@ import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {ITranslations} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
+import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface';
+import {Errors} from '@bloovo/web-core/models';
 
 export interface IStageTemplate extends IKbListCardItem {
 	deleted: boolean;
@@ -68,4 +70,27 @@ export interface IStageTemplateFormProps {
 export interface IUseStageTemplateFormParams extends IStageTemplateModalCopyProps {
 	actionType: ISubmitStageTemplateArgs['actionType'];
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
+}
+
+export interface IStagesListResponse extends IElasticResponse {
+	docs: IApplicationStage[];
+}
+
+export interface IStagesListItemProps {
+	stage: IApplicationStage;
+	order: number;
+	isDragging?: boolean;
+	onDelete: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
+}
+
+export interface IUseStagesListReturn {
+	stagesData?: IStagesListResponse;
+	isLoading: boolean;
+	error?: Errors | null;
+}
+
+export interface IUseStagesListActionsReturn {
+	orderedStages: IApplicationStage[];
+	handleDeleteStage: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
+	handleReorder: (items: IApplicationStage[]) => void;
 }

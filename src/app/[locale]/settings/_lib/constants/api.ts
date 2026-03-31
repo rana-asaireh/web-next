@@ -364,6 +364,12 @@ export const CUSTOM_DROPDOWN_API = {
 	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
 };
 
+export const APPLICATION_STAGES_APIS = {
+	GET_ALL: '/application-stages',
+	REORDER: (id: string, order: number): string => `/application-stages/${id}/reorder/${order}`,
+	DELETE: (id: string): string => `/application-stages/${id}`
+};
+
 export const STAGES_TEMPLATE_APIS = {
 	GET_ALL_TEMPLATES: '/stage-templates',
 	CREATE_TEMPLATE: '/stage-templates',

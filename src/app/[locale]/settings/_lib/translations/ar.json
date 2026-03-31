@@ -1939,7 +1939,9 @@
 		"en_name": "الاسم باللغة الإنجليزية",
 		"copy_template": "نسخ القالب",
 		"copied_successfully": "تم نسخ القالب {name} بنجاح",
-		"enter": "أدخل"
+		"enter": "أدخل",
+		"deleted_successfully": "تم حذف المرحلة {name} بنجاح",
+		"restored_successfully": "تم استعادة المرحلة {name} بنجاح"
 	},
 	"benefits_and_deductions": {
 		"create_new": "إنشاء جديد",

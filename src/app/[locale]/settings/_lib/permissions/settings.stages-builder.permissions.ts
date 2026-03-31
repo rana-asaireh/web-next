@@ -83,5 +83,88 @@ export const SETTINGS_STAGE_BUILDER_PERMISSIONS = {
 			requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE],
 			isVisible: !!stage_templates_enabled && isSiteEmployer({user})
 		};
+	},
+
+	canViewStagesListPage: ({
+		user,
+		websiteSettings
+	}: {
+		user?: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {permissions: userPermissions = []} = user || {};
+		const {stage_templates_enabled} = websiteSettings || {};
+
+		return {
+			isVisible:
+				!stage_templates_enabled &&
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_LIST],
+					userPermissions
+				})
+		};
+	},
+
+	canViewCreateStagePage: ({
+		user,
+		websiteSettings
+	}: {
+		user?: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {stage_templates_enabled} = websiteSettings || {};
+		const {permissions: userPermissions = []} = user || {};
+
+		return {
+			requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_CREATE],
+			isVisible:
+				!stage_templates_enabled &&
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_CREATE],
+					userPermissions
+				})
+		};
+	},
+
+	canViewUpdateStagePage: ({
+		user,
+		websiteSettings
+	}: {
+		user?: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {stage_templates_enabled} = websiteSettings || {};
+		const {permissions: userPermissions = []} = user || {};
+
+		return {
+			requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_UPDATE],
+			isVisible:
+				!stage_templates_enabled &&
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_UPDATE],
+					userPermissions
+				})
+		};
+	},
+
+	canDeleteStage: ({
+		user,
+		websiteSettings
+	}: {
+		user?: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {stage_templates_enabled} = websiteSettings || {};
+		const {permissions: userPermissions = []} = user || {};
+
+		return {
+			requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE],
+			isVisible:
+				!stage_templates_enabled &&
+				hasPermissions({
+					requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE],
+					userPermissions
+				})
+		};
 	}
 };

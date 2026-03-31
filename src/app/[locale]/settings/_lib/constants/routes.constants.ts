@@ -228,7 +228,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 ];
 
 const STAGES_BUILDER_TEMPLATE_LIST = '/settings/stages-builder';
-const STAGES_BUILDER_LIST = '/admin/stages-builder';
+const STAGES_BUILDER_LIST = '/settings/stages';
 
 export const STAGES_BUILDER_ROUTES = {
 	STAGES_BUILDER: (websiteSettings?: IWebsiteSettings): string => {
@@ -241,5 +241,7 @@ export const STAGES_BUILDER_ROUTES = {
 	STAGES_BUILDER_TEMPLATE_LIST,
 	STAGES_BUILDER_LIST,
 	STAGES_BUILDER_TEMPLATE_UPDATE: (templateId: string): string =>
-		`/admin/stages-builder/templates/update/${templateId}`
+		`/admin/stages-builder/templates/update/${templateId}`,
+	STAGE_BUILDER_UPDATE: (id: string): string => `/admin/stages-builder/update/${id}`,
+	STAGE_BUILDER_CREATE: '/admin/stages-builder/create'
 };
