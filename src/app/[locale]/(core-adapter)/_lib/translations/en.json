@@ -278,7 +278,8 @@
 		"login_providers": "Login Providers",
 		"customization": "Customization",
 		"email_log": "Email Log",
-		"companies": "Companies"
+		"companies": "Companies",
+		"subscription_expiry": "Subscription Expiry"
 	},
 	"others": {
 		"offline_error": "You're offline. Please check your internet connection.",

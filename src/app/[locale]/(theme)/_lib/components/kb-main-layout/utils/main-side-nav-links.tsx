@@ -14,6 +14,7 @@ import {
 	IconSettings,
 	IconSettings2,
 	IconTool,
+	IconCalendarCancel,
 	IconUser,
 	IconWorld,
 	IconLayoutRows,
@@ -179,6 +180,15 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			route: SYSTEM_ADMIN_ROUTES.EMAIL_LOG,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewEmailLogTab(),
 			routesToActivate: []
+		},
+		{
+			label: t('subscription_expiry'),
+			icon: IconCalendarCancel,
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_ROUTES.SUBSCRIPTION_EXPIRY
+			}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewSubscriptionExpiry(),
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.SUBSCRIPTION_EXPIRY]
 		},
 		{
 			label: t('customization'),
