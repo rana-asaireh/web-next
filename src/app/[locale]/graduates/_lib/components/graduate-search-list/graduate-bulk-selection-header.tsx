@@ -11,7 +11,7 @@ import {getGraduateBulkSelectionSchema} from '@graduates/_lib/utils/graduate-sea
 const GraduateBulkSelectionHeader = ({pageIds, totalDocs}: {pageIds: string[]; totalDocs: number}): React.ReactNode => {
 	const t = useTranslations('core');
 	const tGraduates = useTranslations('graduates_search');
-	const {selectedIds, isSelectAllPages} = useGraduateBulkSelection({pageIds});
+	const {selectedIds, isSelectAllPages, handleInputChange} = useGraduateBulkSelection({pageIds});
 	const hasSelection = selectedIds.length > 0 || isSelectAllPages;
 	const selectedCount = isSelectAllPages ? totalDocs : selectedIds.length;
 	const {selectFirstPage: selectCurrentPageSchema, selectAllPages: selectAllPagesSchema} =
@@ -20,8 +20,12 @@ const GraduateBulkSelectionHeader = ({pageIds, totalDocs}: {pageIds: string[]; t
 	return (
 		<Group justify="space-between" align="center" w="100%">
 			<Group gap="lg">
-				{!!pageIds.length && <KbInputsRenderer inputSchema={selectCurrentPageSchema} />}
-				{totalDocs > pageIds.length && <KbInputsRenderer inputSchema={selectAllPagesSchema} />}
+				{!!pageIds.length && (
+					<KbInputsRenderer inputSchema={selectCurrentPageSchema} onInputChange={handleInputChange} />
+				)}
+				{totalDocs > pageIds.length && (
+					<KbInputsRenderer inputSchema={selectAllPagesSchema} onInputChange={handleInputChange} />
+				)}
 				{hasSelection && (
 					<Text size="sm" fw={500}>
 						{tGraduates('selected_candidates_count', {count: selectedCount})}

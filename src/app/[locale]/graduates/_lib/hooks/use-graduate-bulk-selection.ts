@@ -1,4 +1,5 @@
-import {useEffect, useRef} from 'react';
+import {ValuesTypes} from '@bloovo/web-core/ui';
+import {useEffect, useCallback} from 'react';
 import {useFormContext, useWatch} from 'react-hook-form';
 
 export const useGraduateBulkSelection = ({
@@ -9,77 +10,54 @@ export const useGraduateBulkSelection = ({
 	selectedIds: string[];
 	isSelectAllPages: boolean;
 	clearSelection: () => void;
+	handleInputChange: ({inputValue, inputName}: {inputValue?: ValuesTypes; inputName: string}) => void;
 } => {
-	const {setValue, control} = useFormContext();
-	const listCheckboxCards = useWatch({
-		control,
-		name: 'listCheckboxCards',
-		defaultValue: []
-	});
-	const selectFirstPage = useWatch({control, name: 'selectFirstPage', defaultValue: []});
+	const {setValue, control, getValues} = useFormContext();
+	const listCheckboxCards = useWatch({control, name: 'listCheckboxCards', defaultValue: []});
 	const selectAllPages = useWatch({control, name: 'selectAllPages', defaultValue: []});
-	const isSelectAllPages = !!selectAllPages.length;
-	const isSelectFirstPage = !!selectFirstPage.length;
 
-	const prevStates = useRef({
-		listCheckboxCards,
-		isSelectFirstPage,
-		isSelectAllPages,
-		pageIds
-	});
-
-	const clearSelection = () => {
+	const clearSelection = useCallback(() => {
 		setValue('listCheckboxCards', []);
 		setValue('selectFirstPage', []);
 		setValue('selectAllPages', []);
-	};
+	}, [setValue]);
 
-	const handleSelectionSync = () => {
-		if (!pageIds) return;
+	const handleInputChange = useCallback(
+		({inputValue, inputName}: {inputValue?: ValuesTypes; inputName: string}) => {
+			if (!pageIds?.length) return;
 
-		const prev = prevStates.current;
-		const isListFull = listCheckboxCards.length === pageIds.length && pageIds.length > 0;
-		const didPageChange = JSON.stringify(prev.pageIds) !== JSON.stringify(pageIds);
-
-		if (didPageChange) {
-			clearSelection();
-		} else if (prev.isSelectAllPages !== isSelectAllPages) {
-			if (isSelectAllPages) {
+			if ((inputValue as string[])?.length) {
 				setValue('listCheckboxCards', pageIds);
-				setValue('selectFirstPage', ['selectFirstPage']);
+				if (inputName === 'selectAllPages') setValue('selectFirstPage', ['selectFirstPage']);
 			} else {
 				clearSelection();
 			}
-		} else if (prev.isSelectFirstPage !== isSelectFirstPage) {
-			if (isSelectFirstPage) {
-				setValue('listCheckboxCards', pageIds);
-			} else if (isListFull) {
-				clearSelection();
-			}
-		} else if (JSON.stringify(prev.listCheckboxCards) !== JSON.stringify(listCheckboxCards)) {
-			if (isListFull) {
-				setValue('selectFirstPage', ['selectFirstPage']);
-			} else {
-				setValue('selectFirstPage', []);
-				setValue('selectAllPages', []);
-			}
-		}
-
-		prevStates.current = {
-			listCheckboxCards,
-			isSelectFirstPage,
-			isSelectAllPages,
-			pageIds
-		};
-	};
+		},
+		[pageIds]
+	);
 
 	useEffect(() => {
-		handleSelectionSync();
-	}, [listCheckboxCards, selectFirstPage, selectAllPages, pageIds]);
+		if (!pageIds?.length) return;
+
+		const isListFull = listCheckboxCards.length === pageIds.length;
+		const selectFirst = getValues('selectFirstPage');
+
+		if (isListFull && !selectFirst?.length) setValue('selectFirstPage', ['selectFirstPage']);
+		else if (!isListFull && selectFirst?.length) {
+			setValue('selectFirstPage', []);
+			setValue('selectAllPages', []);
+		}
+	}, [listCheckboxCards.length, pageIds]);
+
+	const pageIdsKey = JSON.stringify(pageIds);
+	useEffect(() => {
+		if (pageIdsKey) clearSelection();
+	}, [pageIdsKey]);
 
 	return {
 		selectedIds: listCheckboxCards,
-		isSelectAllPages,
-		clearSelection
+		isSelectAllPages: !!selectAllPages.length,
+		clearSelection,
+		handleInputChange
 	};
 };
