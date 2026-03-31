@@ -2,7 +2,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {IAgency} from '@agency/_lib/models/agency.interface';
 import {AGENCY_APIS} from '@agency/_lib/constants/apis';
 import {useTranslations} from 'next-intl';
-import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
+import {AGENCY_DYNAMIC_ROUTES, AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {getAgencyTabs} from '@agency/_lib/utils/get-agency-tabs';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {useCurrentUserContext} from '@providers/current-user-provider';
@@ -16,7 +16,7 @@ import {
 
 export const useAgencyDetails = ({agencyId, router}: IAgencyDetailsProps): IAgencyDetailsReturn => {
 	const t = useTranslations('agency');
-	const agencyTabs = getAgencyTabs({t});
+	const agencyTabs = getAgencyTabs({t, agencyId});
 	const {userFullData} = useCurrentUserContext();
 	const {type: userType} = (userFullData as IAdminUserData & IJobseekerUserData) || {};
 	const isAdminUser = isAdmin({userType});
@@ -30,7 +30,7 @@ export const useAgencyDetails = ({agencyId, router}: IAgencyDetailsProps): IAgen
 	});
 	const handleChangeTab = ({value}: {value: string}) => {
 		// when build the pages we need to make a switch case for each tab to push the right path
-		if (value === '/shared-jobs') {
+		if (AGENCY_DYNAMIC_ROUTES.includes(value)) {
 			router.push(getRouteWithLocale({route: `${AGENCY_ROUTES.AGENCY_BASE_ROUTE(agencyId)}${value}`}));
 		} else {
 			router.push(`${AGENCY_ROUTES.AGENCY_BASE_ROUTE(agencyId)}${value}`);

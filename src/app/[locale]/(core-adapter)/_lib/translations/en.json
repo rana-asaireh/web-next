@@ -99,7 +99,8 @@
 		"close": "Close",
 		"confirm": "Confirm",
       "preview": "Preview",
-      "import": "Import"
+      "import": "Import",
+		"create_new": "Create New"
     },
 	"filter": {
 		"search": "Search",

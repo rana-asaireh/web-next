@@ -1,7 +1,9 @@
 import {IKbTab} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import AgencyEmployeeList from '@agency/_lib/components/agency-employees/agency-employee-list';
+import React from 'react';
 
-export const getAgencyTabs = ({t}: {t: ITranslateFunction}): IKbTab[] => {
+export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: string}): IKbTab[] => {
 	return [
 		{
 			label: t('shared_jobs_details'),
@@ -17,7 +19,8 @@ export const getAgencyTabs = ({t}: {t: ITranslateFunction}): IKbTab[] => {
 		},
 		{
 			label: t('employees'),
-			value: '/employees'
+			value: '/employees',
+			component: <AgencyEmployeeList agencyId={agencyId} />
 		},
 		{
 			label: t('shared_documents'),

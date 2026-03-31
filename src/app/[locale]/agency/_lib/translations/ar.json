@@ -5,6 +5,7 @@
 		"name": "اسم الوكالة",
 		"create_new": "إضافة جديد",
 		"jobs_assigned": "عدد الوظائف المعينة",
+		"jobs_active": "عدد الوظائف الفعالة",
 		"profiles_uploaded": "عدد الملفات الشخصية التي تم تحميلها",
 		"shared_jobs": "وظائف مشتركة",
 		"shared_applications": "التطبيقات المشتركة",
@@ -32,7 +33,7 @@
 		"add": "إضافة",
 		"update": "تحديث",
 		"create_new_agency": "إنشاء وكالة جديدة",
-		"phone_number":"رقم الهاتف المحمول",
+		"phone_number":"رقم التليفون",
 		"select":"اختر",
 		"enter":"أدخل",
 		"details": "التفاصيل",
@@ -40,7 +41,13 @@
 		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
 		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
 		"employees": "الموظفين",
-		"shared_documents": "الوثائق المشاركة"
-
+		"shared_documents": "الوثائق المشاركة",
+		"update_employee": "تحديث الموظف",
+		"create_new_employee": "انشئ موظف جديد",
+		"email_id":"عنوان الايميل",
+		"employee_deleted_successfully": "تم حذف الموظف بنجاح",
+		"employee_restored_successfully": "تم إستعادة الموظف بنجاح",
+		"employee_added_successfully": "تمت إضافة الموظف بنجاح",
+		"employee_updated_successfully": "تم تحديث الموظف بنجاح"
 	}
 }

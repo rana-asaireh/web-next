@@ -5,6 +5,7 @@
 		"name": "Agency Name",
 		"create_new": "Create New",
 		"jobs_assigned": "No. Of Jobs Assigned",
+		"jobs_active": "No. of Jobs Active",
 		"profiles_uploaded": "No. Of Profiles Uploaded",
 		"shared_jobs": "Shared Jobs",
 		"shared_applications": "Shared Applications",
@@ -41,7 +42,12 @@
 		"pending_shared_applicants": "Pending Shared Applicants",
 		"completed_shared_applicants": "Completed Shared Applicants",
 		"employees": "Employees",
-		"shared_documents": "Shared Documents"
-
+		"shared_documents": "Shared Documents",
+		"update_employee": "Update Employee",
+		"create_new_employee": "Create new employee",
+		"employee_deleted_successfully": "Employee deleted successfully",
+		"employee_restored_successfully": "Employee restored successfully",
+		"employee_added_successfully": "Employee added successfully",
+		"employee_updated_successfully": "Employee updated successfully"
 	}
 }

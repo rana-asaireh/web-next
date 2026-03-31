@@ -69,7 +69,10 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 					</Flex>
 
 					<Divider />
-					<KbLink href={AGENCY_ROUTES.AGENCY_DETAILS.replace('[agencyId]', agency._id)} underline={'never'}>
+					<KbLink
+						href={AGENCY_ROUTES.AGENCY_ADMIN_DETAILS.replace('[agencyId]', agency._id)}
+						underline={'never'}
+					>
 						<Stack gap="xs">
 							{location && (
 								<Text size="sm" c={LAYOUT_COLORS.HEADING}>
