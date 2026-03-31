@@ -18,6 +18,7 @@ import {useSubscriptionExpiry} from '@system-admin/_lib/hooks/subscription-expir
 import useSubscriptionExpiryFormSubmit from '@system-admin/_lib/hooks/subscription-expiry/use-subscription-expiry-form-submit';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import SubscriptionExpiryAccountManager from '@system-admin/_lib/components/subscription-expiry/subscription-expiry-account-manager';
+import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 
 const SubscriptionExpiryPage = (): React.ReactElement => {
 	const {onSubmit, isLoading, error} = useSubscriptionExpiry();
@@ -65,13 +66,15 @@ const SubscriptionExpiryPage = (): React.ReactElement => {
 					</Stack>
 				</KbListPrimaryCard>
 				<Group justify="flex-end" mt="md">
-					<KbButton
-						schema={getSubmitButtonSchema({
-							disabled: false,
-							submitLabel: t('update'),
-							isLoading
-						})}
-					/>
+					<KbFormButtonWrapper>
+						<KbButton
+							schema={getSubmitButtonSchema({
+								disabled: false,
+								submitLabel: t('update'),
+								isLoading
+							})}
+						/>
+					</KbFormButtonWrapper>
 				</Group>
 			</form>
 		</FormProvider>
