@@ -6,16 +6,11 @@ export interface IApproverLevelDropdownConfig {
 	searchTermKey: string;
 }
 
-export interface IApproverStage {
-	admins: (string | {_id: string})[];
-	order?: number;
-}
-
 export interface IMultiSelectionDropdownApproversProps {
 	name: string;
 	counterName: string;
 	control: Control<FieldValues>;
-	appendValue?: IApproverStage;
+	appendValue?: {admins: string[]; order?: number};
 	label: string;
 	required?: boolean;
 	dropdownConfig?: IApproverLevelDropdownConfig;

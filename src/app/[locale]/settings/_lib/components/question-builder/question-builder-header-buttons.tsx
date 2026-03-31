@@ -27,17 +27,16 @@ const QuestionBuilderHeaderButtons = ({onClickCreateButton}: IQuestionBuilderHea
 					sm: '50%',
 					md: 166
 				}}
-				miw={100}
 			>
 				<DropdownStatusSearch revalidateApiKey={QUESTION_BUILDER_API.LIST} name="status" />
 			</Box>
 			<KbProtected {...QUESTIONS_BUILDER_PERMISSIONS.canCreateQuestionsBuilder()}>
-				<Box w={{base: '100%', lg: 'auto'}}>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
-							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg'
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 						onClick={onClickCreateButton}
 					/>

@@ -65,6 +65,7 @@ export const EvaluationFormLayoutSubmitForm = ({
 													mih={10}
 													bg={'var(--mantine-border-light)'}
 													c="misc.4"
+													style={{direction: 'ltr'}}
 												/>
 											))}
 										</Flex>

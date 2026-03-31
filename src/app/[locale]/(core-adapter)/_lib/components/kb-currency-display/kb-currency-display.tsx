@@ -35,7 +35,7 @@ export const KbCurrencyDisplay = ({
 		fw?: MantineStyleProps['fw'];
 	};
 }): React.ReactElement => {
-	const {isCustomSarCurrency, decodedCurrency} = useKbCurrencyDisplay();
+	const {isCustomSarCurrency, decodedCurrency} = useKbCurrencyDisplay({});
 	const {label, fz, fw} = {fw: 500, fz: 'md', ...labelSchema};
 
 	return (

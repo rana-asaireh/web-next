@@ -3,7 +3,6 @@
 import React from 'react';
 import {Box, Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {useScreen} from '@bloovo/web-core/hooks';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
@@ -18,21 +17,25 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const StagesTemplateHeader = (): React.ReactElement => {
 	const t = useTranslations('stages_builder');
-	const {isMediumScreen} = useScreen();
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData: user} = useCurrentUserContext() || {};
 	const {isOpenCreateModal, openCreateModal, closeCreateModal} = useStageTemplateActions();
 
 	return (
 		<>
-			<Flex gap="sm" direction={{base: 'column', sm: 'row'}} w="100%">
+			<Flex
+				gap="sm"
+				align="flex-start"
+				justify={{base: 'flex-start', lg: 'flex-end'}}
+				wrap={{base: 'wrap', md: 'nowrap'}}
+				w="100%"
+			>
 				<Box
 					w={{
 						base: '100%',
 						sm: '50%',
 						md: 166
 					}}
-					miw={100}
 				>
 					<DropdownStatusSearch revalidateApiKey={STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES} />
 				</Box>
@@ -42,13 +45,12 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 						websiteSettings
 					})}
 				>
-					<Box w={{base: '100%', lg: 'auto'}}>
+					<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 						<KbButton
 							schema={{
 								label: t('create_new'),
-								leftSection: <IconPlus size={20} stroke={2} />,
 								size: 'lg',
-								fullWidth: !!isMediumScreen
+								leftSection: <IconPlus size={20} stroke={2} />
 							}}
 							onClick={openCreateModal}
 						/>

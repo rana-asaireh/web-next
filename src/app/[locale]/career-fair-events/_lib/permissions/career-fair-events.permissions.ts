@@ -17,27 +17,21 @@ export const CAREER_FAIR_EVENTS_PERMISSIONS = {
 
 		return {
 			isVisible:
-				(!isEmployerUser({user}) &&
+				websiteSettings?.career_fair_enabled &&
+				((!isEmployerUser({user}) &&
 					hasPermissions({
-						requiredPermissions: [
-							USER_PERMISSIONS.CAREER_FAIR_EVENTS_LIST
-						],
+						requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_LIST],
 						userPermissions: permissions
 					})) ||
-				(isEmployerUser({user}) &&
-					hasPermissions({
-						requiredPermissions: [
-							USER_PERMISSIONS.CAREER_FAIR_FEATURE_ENABLED
-						],
-						userPermissions: permissions
-					}) &&
-					hasPermissions({
-						requiredPermissions: [
-							USER_PERMISSIONS.CAREER_FAIR_EVENTS_LIST
-						],
-						userPermissions: permissions
-					}) &&
-					websiteSettings?.career_fair_enabled)
+					(isEmployerUser({user}) &&
+						hasPermissions({
+							requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_FEATURE_ENABLED],
+							userPermissions: permissions
+						}) &&
+						hasPermissions({
+							requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_LIST],
+							userPermissions: permissions
+						})))
 		};
 	}
 };

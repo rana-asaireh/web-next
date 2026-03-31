@@ -14,9 +14,16 @@ import React, {ReactNode} from 'react';
  * @returns {JSX.Element} - Returns a KbListPrimaryCard with the provided children.
  */
 
-export const KbListPrimaryCard = ({children}: {children: ReactNode}): React.ReactElement => {
+export const KbListPrimaryCard = ({
+	children,
+	headerChildren
+}: {
+	children: ReactNode;
+	headerChildren?: React.ReactNode;
+}): React.ReactElement => {
 	return (
 		<KbListPrimaryCardCore
+			headerChildren={headerChildren}
 			schema={{
 				p: 'md',
 				shadow: 'sm',

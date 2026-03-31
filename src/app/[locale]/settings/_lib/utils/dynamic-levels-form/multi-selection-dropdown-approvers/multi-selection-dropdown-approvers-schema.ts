@@ -36,3 +36,31 @@ export const getApproverLevelSchema = ({
 		}
 	};
 };
+
+export const getApproversArraySchema = ({
+	t,
+	name = 'currentFinalApprovers',
+	dropdownConfig,
+	counterName = 'approverLevelsCounter',
+	formSchemaName = false
+}: {
+	t: ITranslateFunction;
+	name?: string;
+	dropdownConfig?: IApproverLevelDropdownConfig;
+	counterName?: string;
+	formSchemaName?: boolean;
+}): InputSchema => {
+	const approversSchema = getApproverLevelSchema({t, index: 0, namePrefix: name, dropdownConfig});
+
+	return {
+		inputType: INPUT_TYPE.COMPOSITE,
+		name,
+		children: [
+			{
+				...approversSchema,
+				name: formSchemaName ? 'admins' : approversSchema.name
+			},
+			{name: counterName, inputType: INPUT_TYPE.NUMBER}
+		]
+	};
+};

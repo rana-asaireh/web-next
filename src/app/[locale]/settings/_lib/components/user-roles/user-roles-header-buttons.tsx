@@ -25,7 +25,7 @@ const UserRolesHeaderButtons = ({onClickAddButton}: IUserRolesHeaderProps): Reac
 			<Box
 				w={{
 					base: '100%',
-					xs: '50%',
+					sm: '50%',
 					md: 166
 				}}
 			>
@@ -36,9 +36,8 @@ const UserRolesHeaderButtons = ({onClickAddButton}: IUserRolesHeaderProps): Reac
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
-							fullWidth: true,
-							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg'
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 						onClick={onClickAddButton}
 					/>

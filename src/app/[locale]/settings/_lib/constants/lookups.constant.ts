@@ -366,6 +366,33 @@ const JOB_SEEKER_SPECIAL = {
 };
 
 // -------------------------------
+// MULTI-EMPLOYER SPECIAL
+// -------------------------------
+const MULTI_EMPLOYER_SPECIAL = {
+	'company-sizes': {
+		name: 'company-sizes',
+		translationKey: 'company_sizes',
+		permissionsKey: 'company_size',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
+	'company-classifications': {
+		name: 'company-classifications',
+		translationKey: 'company_classifications',
+		permissionsKey: 'company_classification',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	},
+	'company-types': {
+		name: 'company-types',
+		translationKey: 'company_types',
+		permissionsKey: 'company_type',
+		...SHARED_LOOKUPS_COMPONENTS,
+		formInputsSchema: getDefaultLookupSchemaBaseForm
+	}
+} as const;
+
+// -------------------------------
 // EXPORT FINAL CONFIG
 // -------------------------------
 export const LOOKUPS_VALUES_CONFIG = {
@@ -376,6 +403,9 @@ export const LOOKUPS_VALUES_CONFIG = {
 	job_seeker: {
 		...SHARED_LOOKUPS,
 		...JOB_SEEKER_SPECIAL
+	},
+	employer: {
+		...MULTI_EMPLOYER_SPECIAL
 	}
 };
 
