@@ -80,6 +80,7 @@ import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
+import {ALERT_TEMPLATES_ROUTES} from '@settings/_lib/constants/alert-templates.constant';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -434,6 +435,7 @@ export const mainSideNavLinkAdminUser = ({
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES,
 				OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE,
 				OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS,
 				HIRING_PROGRAM_ROUTES.LIST,
