@@ -53,8 +53,7 @@ const useBulkLinkCandidateSearch = ({methods}: {methods: UseFormReturn}): IUseBu
 		})}`;
 
 		const bulkPayload = {
-			company: payload.company,
-			note: payload.note,
+			...payload,
 			all_applications: !!isSelectAllPagesSelected,
 			selected_applications: isSelectAllPagesSelected ? [] : candidatesIds
 		};
@@ -66,7 +65,6 @@ const useBulkLinkCandidateSearch = ({methods}: {methods: UseFormReturn}): IUseBu
 				payload: bulkPayload
 			});
 			await revalidateByBaseApiKeys({
-				revalidate: true,
 				keysToRevalidate: [GRADUATE_SEARCH_API_LINKS.GRADUATE_SEARCH_LIST]
 			});
 			handleClose();

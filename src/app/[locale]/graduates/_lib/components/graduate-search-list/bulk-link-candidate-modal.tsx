@@ -12,10 +12,12 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {getGraduateSearchCardActionsSchema} from '@graduates/_lib/utils/graduate-search-schema';
 import {useGraduateBulkSelection} from '@graduates/_lib/hooks/use-graduate-bulk-selection';
+import {ILinkCandidateWithCompany} from '@graduates/_lib/models/graduate-search-list.interface';
 
-const BulkLinkCandidateSearch = (): React.ReactNode => {
+const BulkLinkCandidateModal = (): React.ReactNode => {
 	const t = useTranslations('graduates_search');
-	const methods = useZodForm({inputSchema: getGraduateSearchCardActionsSchema({t})});
+	const graduateSearchCardActionsSchema = getGraduateSearchCardActionsSchema({t});
+	const methods = useZodForm({inputSchema: graduateSearchCardActionsSchema});
 	const {selectedIds, isSelectAllPages, clearSelection} = useGraduateBulkSelection({});
 	const {opened, open, handleClose, handleSubmit, error, isSubmitted} = useBulkLinkCandidateSearch({methods});
 
@@ -23,7 +25,7 @@ const BulkLinkCandidateSearch = (): React.ReactNode => {
 		handleSubmit({
 			isSelectAllPagesSelected: isSelectAllPages,
 			candidatesIds: selectedIds,
-			payload: {company: data.company, note: data.note},
+			payload: {...(data as ILinkCandidateWithCompany)},
 			onSuccessClearSelection: clearSelection,
 			t
 		});
@@ -42,7 +44,7 @@ const BulkLinkCandidateSearch = (): React.ReactNode => {
 			/>
 			<FormProvider {...methods}>
 				<KbModal
-					modalSchema={{title: t('link_candidate_with_company'), size: 'lg'}}
+					modalSchema={{title: t('link_candidate_with_company')}}
 					opened={opened}
 					onCloseModal={handleClose}
 					onSubmitClick={methods.handleSubmit(handleFormSubmit)}
@@ -50,8 +52,8 @@ const BulkLinkCandidateSearch = (): React.ReactNode => {
 				>
 					<form onSubmit={methods.handleSubmit(handleFormSubmit)}>
 						<Stack>
-							{getGraduateSearchCardActionsSchema({t}).map((field) => (
-								<KbInputsRenderer key={field.name} inputSchema={field} />
+							{graduateSearchCardActionsSchema.map((schema) => (
+								<KbInputsRenderer key={schema.name} inputSchema={schema} />
 							))}
 						</Stack>
 					</form>
@@ -68,4 +70,4 @@ const BulkLinkCandidateSearch = (): React.ReactNode => {
 	);
 };
 
-export default BulkLinkCandidateSearch;
+export default BulkLinkCandidateModal;

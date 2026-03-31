@@ -11,9 +11,13 @@ export const useGraduateBulkSelection = ({
 	clearSelection: () => void;
 } => {
 	const {setValue, control} = useFormContext();
-	const listCheckboxCards = (useWatch({control, name: 'listCheckboxCards'}) as string[]) ?? [];
-	const selectFirstPage = (useWatch({control, name: 'selectFirstPage'}) as string[]) ?? [];
-	const selectAllPages = (useWatch({control, name: 'selectAllPages'}) as string[]) ?? [];
+	const listCheckboxCards = useWatch({
+		control,
+		name: 'listCheckboxCards',
+		defaultValue: []
+	});
+	const selectFirstPage = useWatch({control, name: 'selectFirstPage', defaultValue: []});
+	const selectAllPages = useWatch({control, name: 'selectAllPages', defaultValue: []});
 	const isSelectAllPages = !!selectAllPages.length;
 	const isSelectFirstPage = !!selectFirstPage.length;
 

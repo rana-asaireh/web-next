@@ -32,7 +32,7 @@ export const useCandidateCompanyActions = ({
 		},
 		unlink: {
 			endpoint: GRADUATE_SEARCH_API_LINKS.UNLINK_CANDIDATE_WITH_COMPANY,
-			message: 'successfully_unlink'
+			message: 'successfully_unlinked'
 		}
 	};
 
