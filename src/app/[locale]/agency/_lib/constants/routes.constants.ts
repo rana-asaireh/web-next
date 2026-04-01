@@ -5,7 +5,6 @@ export const AGENCY_ROUTES = {
 	AGENCY_ADMIN_DETAILS: '/agency/agency-details/[agencyId]',
 	AGENCY_DETAILS: '/agency/details/[agencyId]',
 	AGENCY_BASE_ROUTE: (agencyId: string): string => `/admin/agency/agency-details/${agencyId}`,
-	AGENCY_BASE_ADMIN_ROUTE: (agencyId: string): string => `/admin/agency/details/${agencyId}`,
 	AGENCY_EMPLOYEES: `/agency/agency-details/[agencyId]/employees`,
 	AGENCY_ADMIN_EMPLOYEES: `/agency/details/[agencyId]/employees`
 };
