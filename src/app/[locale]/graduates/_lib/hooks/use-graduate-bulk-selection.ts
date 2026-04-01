@@ -1,5 +1,5 @@
 import {ValuesTypes} from '@bloovo/web-core/ui';
-import {useEffect, useCallback} from 'react';
+import {useEffect} from 'react';
 import {useFormContext, useWatch} from 'react-hook-form';
 
 export const useGraduateBulkSelection = ({
@@ -16,25 +16,22 @@ export const useGraduateBulkSelection = ({
 	const listCheckboxCards = useWatch({control, name: 'listCheckboxCards', defaultValue: []});
 	const selectAllPages = useWatch({control, name: 'selectAllPages', defaultValue: []});
 
-	const clearSelection = useCallback(() => {
+	const clearSelection = () => {
 		setValue('listCheckboxCards', []);
 		setValue('selectFirstPage', []);
 		setValue('selectAllPages', []);
-	}, [setValue]);
+	};
 
-	const handleInputChange = useCallback(
-		({inputValue, inputName}: {inputValue?: ValuesTypes; inputName: string}) => {
-			if (!pageIds?.length) return;
+	const handleInputChange = ({inputValue, inputName}: {inputValue?: ValuesTypes; inputName: string}) => {
+		if (!pageIds?.length) return;
 
-			if ((inputValue as string[])?.length) {
-				setValue('listCheckboxCards', pageIds);
-				if (inputName === 'selectAllPages') setValue('selectFirstPage', ['selectFirstPage']);
-			} else {
-				clearSelection();
-			}
-		},
-		[pageIds]
-	);
+		if ((inputValue as string[])?.length) {
+			setValue('listCheckboxCards', pageIds);
+			if (inputName === 'selectAllPages') setValue('selectFirstPage', ['selectFirstPage']);
+		} else {
+			clearSelection();
+		}
+	};
 
 	useEffect(() => {
 		if (!pageIds?.length) return;
