@@ -31,7 +31,7 @@ export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteR
 		inputSchema: validationSchema
 	});
 	const selectedModel = methods.watch('model');
-	const idsApiPath = TECHNICAL_SUPPORT_APIS.GET_MODELS_BY_ID(selectedModel);
+	const idsApiPath = TECHNICAL_SUPPORT_APIS.GET_MODEL_IDS(selectedModel);
 	const deleteRecordsSchema = getTechnicalSupportDeleteSchema({
 		t,
 		modelOptions,
