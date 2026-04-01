@@ -3,6 +3,6 @@ export const AGENCY_ROUTES = {
 	AGENCY_APPLICATIONS_DETAILS: 'agency/application-details',
 	AGENCY_SHARED_JOBS: (userId: string): string => `/agency/agency-details/${userId}/shared-jobs`,
 	AGENCY_DETAILS: '/agency/agency-details/[agencyId]',
-	AGENCY_BASE_ROUTE: (agencyId: string): string => `/admin/agency/details/${agencyId}`
+	AGENCY_BASE_ROUTE: (agencyId: string): string => `/agency/details/${agencyId}`
 };
 export const AGENCY_DYNAMIC_ROUTES = [AGENCY_ROUTES.AGENCY_DETAILS];
