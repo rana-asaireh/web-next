@@ -13,7 +13,7 @@ import {useEditGrantedUsers} from '@users/_lib/hooks/granted-users/use-edit-gran
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import GrantedUsersEditForm from '@users/_lib/components/granted-users/granted-users-edit-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {SETTINGS_USERS_PERMISSIONS} from '@/app/[locale]/settings/_lib/permissions/settings.users.permissions';
+import {SETTINGS_USERS_PERMISSIONS} from '@settings/_lib/permissions/settings.users.permissions';
 
 const GrantedUsersCard = ({user}: {user: IAdminUserData}): React.ReactNode => {
 	const t = useTranslations('granted_users');

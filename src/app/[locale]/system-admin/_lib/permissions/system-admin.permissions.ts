@@ -28,6 +28,9 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewLanguagesTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),
+	canViewSubscriptionExpiry: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
 	canViewCustomizationTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),

@@ -44,7 +44,7 @@ const CourseDetails = (): ReactNode => {
 		handleRouting({targetUrl: COURSES_ROUTES.UPDATE(course?._id), router});
 	};
 
-	return isLoading ? (
+	return isLoading && !course ? (
 		<CourseDetailsLoading />
 	) : (
 		<>

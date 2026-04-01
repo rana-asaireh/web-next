@@ -372,3 +372,26 @@ export const STAGES_TEMPLATE_APIS = {
 	DELETE_TEMPLATE: (id: string, restore?: boolean): string =>
 		`/stage-templates/${id}${restore ? '?_restore=' + restore : ''}`
 };
+
+export const BENEFITS_AND_DEDUCTIONS_API_LINKS = {
+	GET_ALL: '/v2/job-benefits?sort=created_at:-1',
+	CREATE: '/v2/job-benefits',
+	COPY: (id: string): string => `/job-benefits/${id}/copy`,
+	GET_BY_ID: (id: string): string => `/v2/job-benefits/${id}`,
+	UPDATE: (id: string): string => `/v2/job-benefits/${id}`,
+	DELETE: (id: string, restore = false): string => `/job-benefits/${id}?_restore=${restore}`
+};
+
+export const ALERT_TEMPLATES_API_LINKS = {
+	EMAIL_TEMPLATES: '/email-templates/?pre_defined=true',
+	CUSTOM_TEMPLATES: '/email-templates/?pre_defined=false',
+	RESET_ALL_EMAIL_TEMPLATES: '/email-templates/reset-all-email-template',
+	CREATE_TEMPLATE: '/email-templates',
+	UPDATE_EMAIL_TEMPLATE: (templateId: string): string => `/email-templates/${templateId}`,
+	UPDATE_SMS_TEMPLATE: (templateId: string): string => `/email-templates/${templateId}/sms`,
+	UPDATE_NOTIFICATION_TEMPLATE: (templateId: string): string => `/email-templates/${templateId}/notification`,
+	DELETE_RESTORE_TEMPLATE: ({templateId, restore}: {templateId: string; restore: boolean}): string =>
+		`/email-templates/${templateId}?_restore=${restore}`,
+	STAGE_ACTIONS: '/application-stages/actions',
+	CHECKLIST_VARIABLES: '/application-stages/checklist/variables'
+};

@@ -12,3 +12,8 @@ export const TECHNICAL_SUPPORT_APIS = {
 	GET_MODELS_BY_ID: (id: string): string => `/technical-support/models/${id}`,
 	DELETE_IDS_FROM_MODEL: (id: string): string => `/technical-support/models/${id}`
 };
+
+export const SUBSCRIPTION_EXPIRY_APIS = {
+	GET_SUBSCRIPTION_EXPIRY: '/system-admin/subscription-expiry',
+	UPDATE_SUBSCRIPTION_EXPIRY: '/technical-settings/subscription-expiry'
+};

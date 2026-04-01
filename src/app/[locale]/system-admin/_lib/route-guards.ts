@@ -3,8 +3,11 @@ import {isAllowedToAccessTechnicalSupportPage} from '@system-admin/technical-sup
 import {SYSTEM_ADMIN_ROUTES} from './constants/routes.constants';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessScreenVisibilityPage} from '@system-admin/screen-visibility/_guard/guard';
+import {isAllowedToAccessSubscriptionExpirySettings} from '@system-admin/subscription-expiry/_guards/guard';
 
 export const SYSTEM_ADMIN_GUARDS: IGuards = {
 	[SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT]: (user: IUserFullData) => isAllowedToAccessTechnicalSupportPage({user}),
-	[SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY]: (user: IUserFullData) => isAllowedToAccessScreenVisibilityPage({user})
+	[SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY]: (user: IUserFullData) => isAllowedToAccessScreenVisibilityPage({user}),
+	[SYSTEM_ADMIN_ROUTES.SUBSCRIPTION_EXPIRY]: (user: IUserFullData) =>
+		isAllowedToAccessSubscriptionExpirySettings({user})
 };
