@@ -44,7 +44,7 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 				requiredPermissions={{
 					add: [],
 					edit: user
-						? SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilderTemplate({
+						? SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStageTemplateUpdatePage({
 								user: user as IUserFullData,
 								websiteSettings
 							}).requiredPermissions || []

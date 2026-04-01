@@ -30,6 +30,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 
 	const successMessageMap: Partial<Record<ISubmitStageTemplateArgs['actionType'], (name: string) => string>> = {
 		create: (name) => t('template_created_msg', {name}),
+		update: (name) => t('template_updated_msg', {name}),
 		delete: (name) => t('template_delete_successfully', {name}),
 		restore: (name) => t('template_restore_successfully', {name}),
 		copy: (name) => t('copied_successfully', {name})

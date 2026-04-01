@@ -92,6 +92,7 @@ import {isAllowedToAccessHiringProgramUpdate} from '../(main-layout-with-side-na
 import {isAllowedToAccessCreateOrganizationStructure} from '@settings/(main-layout-with-side-navigation)/org-structure/create/_guards/guard';
 import {isAllowedToAccessEvaluationFormThemeList} from '../(main-layout-with-side-navigation)/evaluation-form/theme/_guards/guard';
 import {isAllowedToAccessStagesBuilder} from '@settings/(main-layout-with-side-navigation)/stages-builder/_guards/guard';
+import {isAllowedToAccessStageTemplateUpdate} from '@settings/(main-layout-with-side-navigation)/stages-builder/update/[id]/_guards/guard';
 import {isAllowedToAccessStagesList} from '@settings/(main-layout-with-side-navigation)/stages/_guards/guard';
 import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {isAllowedToAccessEvaluationFormList} from '../(main-layout-with-side-navigation)/evaluation-form/list/_guards/guard';
@@ -262,7 +263,11 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 			isAllowedToAccessBenefitsAndDeductionsUpdatePage({user}),
 		[ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessAlertTemplates({user}),
 		[STAGES_BUILDER_ROUTES.STAGES_BUILDER_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
-			isAllowedToAccessStagesList({user, websiteSettings})
+			isAllowedToAccessStagesList({user, websiteSettings}),
+		[STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_UPDATE_ROUTE]: (
+			user: IUserFullData,
+			websiteSettings?: IWebsiteSettings
+		) => isAllowedToAccessStageTemplateUpdate({user, websiteSettings})
 	},
 	screenKey: SCREEN_KEYS.SETTINGS
 });

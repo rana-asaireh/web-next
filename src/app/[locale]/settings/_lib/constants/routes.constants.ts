@@ -199,6 +199,34 @@ export const BENEFITS_AND_DEDUCTIONS_ROUTES = {
 	UPDATE: '/settings/offer-settings/salary-scale/benefits/update/[id]'
 };
 
+const STAGES_BUILDER_TEMPLATE_LIST = '/settings/stages-builder';
+const STAGES_BUILDER_LIST = '/settings/stages';
+
+export const STAGES_BUILDER_ROUTES = {
+	STAGES_BUILDER: (websiteSettings?: IWebsiteSettings): string => {
+		if (websiteSettings?.stage_templates_enabled) {
+			return getRouteWithLocale({route: STAGES_BUILDER_TEMPLATE_LIST});
+		}
+
+		return STAGES_BUILDER_LIST;
+	},
+	STAGES_BUILDER_TEMPLATE_LIST,
+	STAGES_BUILDER_LIST,
+	STAGES_BUILDER_TEMPLATE_UPDATE_ROUTE: '/settings/stages-builder/update/[id]',
+	STAGES_BUILDER_TEMPLATE_UPDATE: (templateId: string): string =>
+		getRouteWithLocale({route: `/settings/stages-builder/update/${templateId}`}),
+	STAGE_BUILDER_UPDATE: ({templateId, stageId}: {templateId?: string; stageId: string}): string => {
+		if (templateId) {
+			return `/admin/stages-builder/templates/update/${stageId}/update/${templateId}`;
+		}
+
+		return `/admin/stages-builder/update/${stageId}`;
+	},
+	STAGE_BUILDER_CREATE: '/admin/stages-builder/create',
+	STAGE_BUILDER_TEMPLATE_STAGE_CREATE: (templateId: string): string =>
+		`/admin/stages-builder/templates/update/${templateId}/create`
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -224,24 +252,6 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE,
 	EVALUATION_FORM_ROUTES.UPDATE,
 	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
-	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE
+	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE,
+	STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_UPDATE_ROUTE
 ];
-
-const STAGES_BUILDER_TEMPLATE_LIST = '/settings/stages-builder';
-const STAGES_BUILDER_LIST = '/settings/stages';
-
-export const STAGES_BUILDER_ROUTES = {
-	STAGES_BUILDER: (websiteSettings?: IWebsiteSettings): string => {
-		if (websiteSettings?.stage_templates_enabled) {
-			return getRouteWithLocale({route: STAGES_BUILDER_TEMPLATE_LIST});
-		}
-
-		return STAGES_BUILDER_LIST;
-	},
-	STAGES_BUILDER_TEMPLATE_LIST,
-	STAGES_BUILDER_LIST,
-	STAGES_BUILDER_TEMPLATE_UPDATE: (templateId: string): string =>
-		`/admin/stages-builder/templates/update/${templateId}`,
-	STAGE_BUILDER_UPDATE: (id: string): string => `/admin/stages-builder/update/${id}`,
-	STAGE_BUILDER_CREATE: '/admin/stages-builder/create'
-};

@@ -1941,7 +1941,12 @@
 		"copied_successfully": "تم نسخ القالب {name} بنجاح",
 		"enter": "أدخل",
 		"deleted_successfully": "تم حذف المرحلة {name} بنجاح",
-		"restored_successfully": "تم استعادة المرحلة {name} بنجاح"
+		"restored_successfully": "تم استعادة المرحلة {name} بنجاح",
+		"update_template": "تحديث القالب",
+		"edit_template_details": "تعديل تفاصيل القالب",
+		"template_updated_msg": "تم تحديث القالب {name} بنجاح",
+		"stages_builder_title": "منشئ المراحل",
+		"template_name_in_language": "اسم القالب باللغة {language}"
 	},
 	"benefits_and_deductions": {
 		"create_new": "إنشاء جديد",

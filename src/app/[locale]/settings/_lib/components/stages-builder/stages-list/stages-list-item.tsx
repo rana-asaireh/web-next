@@ -13,7 +13,13 @@ import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface'
 import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 
-export const StagesListItem = ({stage, order, isDragging, onDelete}: IStagesListItemProps): React.ReactElement => {
+export const StagesListItem = ({
+	stage,
+	order,
+	isDragging,
+	onDelete,
+	templateId
+}: IStagesListItemProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const tOthers = useTranslations('others');
 	const locale = useLocale();
@@ -32,8 +38,13 @@ export const StagesListItem = ({stage, order, isDragging, onDelete}: IStagesList
 	};
 	const {name, fixed, deleted} = stage;
 	const stageName = getFieldTranslation({field: stage, locale}) || name;
-	const navigateToEdit = (stage: IApplicationStage): void => {
-		router.push(STAGES_BUILDER_ROUTES.STAGE_BUILDER_UPDATE(stage._id));
+	const navigateToEdit = (stageItem: IApplicationStage): void => {
+		router.push(
+			STAGES_BUILDER_ROUTES.STAGE_BUILDER_UPDATE({
+				templateId,
+				stageId: stageItem._id
+			})
+		);
 	};
 
 	return (

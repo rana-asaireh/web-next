@@ -18,7 +18,7 @@ export const StageTemplateCopyModal = ({
 	const t = useTranslations('stages_builder');
 	const tOthers = useTranslations('others');
 	const {isLoadingSubmitStageTemplate, submitStageTemplate} = useStageTemplateActions();
-	const {methods, onSubmit} = useStageTemplateForm({
+	const {methods, onSubmit, inputSchemas, isLoadingLanguages} = useStageTemplateForm({
 		isOpenTemplateModal,
 		actionType: 'copy',
 		submitStageTemplate,
@@ -48,7 +48,12 @@ export const StageTemplateCopyModal = ({
 				<Box mx="-lg">
 					<Divider />
 				</Box>
-				<StageTemplateForm methods={methods} onSubmit={onSubmit} />
+				<StageTemplateForm
+					methods={methods}
+					onSubmit={onSubmit}
+					inputSchemas={inputSchemas}
+					isLoadingLanguages={isLoadingLanguages}
+				/>
 			</Stack>
 		</KbModal>
 	);

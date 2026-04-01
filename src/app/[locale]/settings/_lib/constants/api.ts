@@ -372,6 +372,7 @@ export const APPLICATION_STAGES_APIS = {
 
 export const STAGES_TEMPLATE_APIS = {
 	GET_ALL_TEMPLATES: '/stage-templates',
+	GET_TEMPLATE_BY_ID: (id: string): string => `/stage-templates/${id}`,
 	CREATE_TEMPLATE: '/stage-templates',
 	COPY_TEMPLATE: '/stage-templates/copy-stage-template',
 	UPDATE_TEMPLATE: (id: string): string => `/stage-templates/${id}`,

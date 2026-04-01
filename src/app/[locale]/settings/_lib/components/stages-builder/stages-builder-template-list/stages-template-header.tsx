@@ -12,7 +12,7 @@ import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/api';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
-import {StageTemplateCreateModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-create-modal';
+import {StageTemplateNameModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-name-modal';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const StagesTemplateHeader = (): React.ReactElement => {
@@ -57,7 +57,7 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			<StageTemplateCreateModal isOpenCreateModal={isOpenCreateModal} onClose={closeCreateModal} />
+			<StageTemplateNameModal isOpen={isOpenCreateModal} onClose={closeCreateModal} />
 		</>
 	);
 };

@@ -1,5 +1,5 @@
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {ITranslations} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
 import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface';
@@ -51,9 +51,11 @@ export interface IUseStageTemplateActionsReturn {
 	handleEditClick: (stage: IStageTemplate) => void;
 }
 
-export interface IStageTemplateModalCreateProps {
-	isOpenCreateModal: boolean;
+export interface IStageTemplateNameModalProps {
+	isOpen: boolean;
 	onClose: () => void;
+	template?: IStageTemplate;
+	onTemplateUpdated?: () => void;
 }
 
 export interface IStageTemplateModalCopyProps {
@@ -65,6 +67,8 @@ export interface IStageTemplateModalCopyProps {
 export interface IStageTemplateFormProps {
 	methods: UseFormReturn<IStageTemplateFormValues>;
 	onSubmit: (values: IStageTemplateFormValues) => Promise<void>;
+	inputSchemas: InputSchema[];
+	isLoadingLanguages: boolean;
 }
 
 export interface IUseStageTemplateFormParams extends IStageTemplateModalCopyProps {
@@ -81,6 +85,14 @@ export interface IStagesListItemProps {
 	order: number;
 	isDragging?: boolean;
 	onDelete: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
+	templateId?: string;
+}
+
+export interface IStagesListProps {
+	orderedStages: IApplicationStage[];
+	handleReorder: (items: IApplicationStage[]) => void;
+	handleDeleteStage: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
+	templateId?: string;
 }
 
 export interface IUseStagesListReturn {
