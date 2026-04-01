@@ -1,5 +1,6 @@
 'use client';
 
+import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {IKbOption} from '@bloovo/web-core/ui';
@@ -13,6 +14,7 @@ import {
 
 export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteRecordsFormHookReturn => {
 	const t = useTranslations('technical_support');
+	const [modelObjectInputCacheId, setModelObjectInputCacheId] = useState<number>(Math.random());
 	const {data: modulesData, isLoading: isLoadingModules} = useKbFetch<string[]>({
 		url: TECHNICAL_SUPPORT_APIS.GET_MODELS
 	});
@@ -31,11 +33,15 @@ export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteR
 		inputSchema: validationSchema
 	});
 	const selectedModel = methods.watch('model');
-	const idsApiPath = TECHNICAL_SUPPORT_APIS.GET_MODEL_IDS(selectedModel);
+	const baseIdsApiPath = TECHNICAL_SUPPORT_APIS.GET_MODEL_IDS(selectedModel);
+	const idsApiPath =
+		selectedModel && baseIdsApiPath
+			? `${baseIdsApiPath}${baseIdsApiPath.includes('?') ? '&' : '?'}_cached=${modelObjectInputCacheId}`
+			: undefined;
 	const deleteRecordsSchema = getTechnicalSupportDeleteSchema({
 		t,
 		modelOptions,
-		idsApiPath: selectedModel ? idsApiPath : undefined,
+		idsApiPath,
 		modelDisabled: isLoadingModules
 	});
 	const getDeleteContext = () => ({
@@ -52,6 +58,8 @@ export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteR
 		getDeleteContext,
 		onAfterDelete,
 		selectedModel,
-		idsApiPath: selectedModel ? idsApiPath : undefined
+		idsApiPath,
+		modelObjectInputCacheId,
+		setModelObjectInputCacheId
 	};
 };

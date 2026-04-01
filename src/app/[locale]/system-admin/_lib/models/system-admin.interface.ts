@@ -52,7 +52,6 @@ export interface ITechnicalSupportDeletePasswordModalHookProps {
 
 export interface ITechnicalSupportDeletePasswordModalProps extends ITechnicalSupportDeletePasswordModalHookProps {
 	isPasswordModalOpened: boolean;
-	modelObjectInputCacheId: Dispatch<SetStateAction<number>>;
 }
 
 export interface ITechnicalSupportDeletePasswordModalHookReturn {
@@ -69,4 +68,6 @@ export interface ITechnicalSupportDeleteRecordsFormHookReturn {
 	onAfterDelete: () => void;
 	selectedModel: string;
 	idsApiPath?: string;
+	modelObjectInputCacheId: number;
+	setModelObjectInputCacheId: Dispatch<SetStateAction<number>>;
 }

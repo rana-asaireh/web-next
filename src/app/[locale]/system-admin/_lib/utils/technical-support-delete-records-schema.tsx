@@ -43,6 +43,6 @@ export const getTechnicalSupportDeleteSchema = ({
 						label: row.name
 					}))
 				: [],
-		disabled: !idsApiPath || modelDisabled
+		disabled: !idsApiPath
 	}
 ];
