@@ -5,6 +5,7 @@
 		"name": "اسم الوكالة",
 		"create_new": "إضافة جديد",
 		"jobs_assigned": "عدد الوظائف المعينة",
+		"jobs_active": "عدد الوظائف الفعالة",
 		"profiles_uploaded": "عدد الملفات الشخصية التي تم تحميلها",
 		"shared_jobs": "وظائف مشتركة",
 		"shared_applications": "التطبيقات المشتركة",
