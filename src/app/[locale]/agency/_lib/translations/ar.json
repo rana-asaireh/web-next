@@ -41,7 +41,15 @@
 		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
 		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
 		"employees": "الموظفين",
-		"shared_documents": "الوثائق المشاركة"
+		"shared_documents": "الوثائق المشاركة",
+		"create_document": "رفع المستند",
+		"edit_document": "تحديث المستند",
+		"file": "الملف",
+		"file_name": "الاسم",
+		"description": "الوصف",
+		"create_document_success": "تم رفع {value} بنجاح",
+		"update_document_success": "تم تحديث {value} بنجاح",
+		"delete_document_success": "تم حذف {value} بنجاح"
 
 	}
 }

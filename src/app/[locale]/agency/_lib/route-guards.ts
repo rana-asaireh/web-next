@@ -8,5 +8,6 @@ import {isAllowedToAccessAgencyDetails} from '@agency/agency-details/[agencyId]/
 export const AGENCY_GUARDS: IGuards = {
 	[AGENCY_ROUTES.AGENCY_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessAgencyList({user, websiteSettings}),
-	[AGENCY_ROUTES.AGENCY_DETAILS]: (user: IUserFullData) => isAllowedToAccessAgencyDetails({user})
+	[AGENCY_ROUTES.AGENCY_DETAILS]: (user: IUserFullData) => isAllowedToAccessAgencyDetails({user}),
+	[AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS]: (user: IUserFullData) => isAllowedToAccessAgencyDetails({user})
 };

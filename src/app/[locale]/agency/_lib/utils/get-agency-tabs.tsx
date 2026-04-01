@@ -1,7 +1,8 @@
 import {IKbTab} from '@bloovo/web-core/ui';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {SharedDocumentsList} from '@agency/_lib/components/shared-documents/shared-documents-list';
 
-export const getAgencyTabs = ({t}: {t: ITranslateFunction}): IKbTab[] => {
+export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: string}): IKbTab[] => {
 	return [
 		{
 			label: t('shared_jobs_details'),
@@ -21,7 +22,8 @@ export const getAgencyTabs = ({t}: {t: ITranslateFunction}): IKbTab[] => {
 		},
 		{
 			label: t('shared_documents'),
-			value: '/shared-documents'
+			value: '/shared-documents',
+			component: <SharedDocumentsList agencyId={agencyId} />
 		}
 	];
 };
