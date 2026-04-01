@@ -8,7 +8,15 @@ import BulkLinkCandidateModal from '@graduates/_lib/components/graduate-search-l
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getGraduateBulkSelectionSchema} from '@graduates/_lib/utils/graduate-search-schema';
 
-const GraduateBulkSelectionHeader = ({pageIds, totalDocs}: {pageIds: string[]; totalDocs: number}): React.ReactNode => {
+const GraduateBulkSelectionHeader = ({
+	pageIds,
+	totalDocs,
+	totalPages = 1
+}: {
+	pageIds: string[];
+	totalDocs: number;
+	totalPages?: number;
+}): React.ReactNode => {
 	const t = useTranslations('core');
 	const tGraduates = useTranslations('graduates_search');
 	const {selectedIds, isSelectAllPages, handleInputChange} = useGraduateBulkSelection({pageIds});
@@ -23,7 +31,7 @@ const GraduateBulkSelectionHeader = ({pageIds, totalDocs}: {pageIds: string[]; t
 				{!!pageIds.length && (
 					<KbInputsRenderer inputSchema={selectCurrentPageSchema} onInputChange={handleInputChange} />
 				)}
-				{totalDocs > pageIds.length && (
+				{totalPages > 1 && (
 					<KbInputsRenderer inputSchema={selectAllPagesSchema} onInputChange={handleInputChange} />
 				)}
 				{hasSelection && (

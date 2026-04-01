@@ -6,7 +6,7 @@ import {useTranslations} from 'next-intl';
 import useBulkLinkCandidateSearch from '@graduates/_lib/hooks/use-bulk-link-candidate-search';
 import {Box, Text, Stack} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {FieldValues, FormProvider} from 'react-hook-form';
+import {FormProvider} from 'react-hook-form';
 import {KbButton, KbBlockquoteMessage, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
@@ -17,19 +17,15 @@ import {ILinkCandidateWithCompany} from '@graduates/_lib/models/graduate-search-
 const BulkLinkCandidateModal = (): React.ReactNode => {
 	const t = useTranslations('graduates_search');
 	const graduateSearchCardActionsSchema = getGraduateSearchCardActionsSchema({t});
-	const methods = useZodForm({inputSchema: graduateSearchCardActionsSchema});
+	const methods = useZodForm<ILinkCandidateWithCompany>({inputSchema: graduateSearchCardActionsSchema});
 	const {selectedIds, isSelectAllPages, clearSelection} = useGraduateBulkSelection({});
-	const {opened, open, handleClose, handleSubmit, error, isSubmitted} = useBulkLinkCandidateSearch({methods});
-
-	const handleFormSubmit = (data: FieldValues) => {
-		handleSubmit({
-			isSelectAllPagesSelected: isSelectAllPages,
-			candidatesIds: selectedIds,
-			payload: {...(data as ILinkCandidateWithCompany)},
-			onSuccessClearSelection: clearSelection,
-			t
-		});
-	};
+	const {opened, open, handleClose, handleSubmit, error} = useBulkLinkCandidateSearch({
+		methods,
+		isSelectAllPagesSelected: isSelectAllPages,
+		candidatesIds: selectedIds,
+		onSuccessClearSelection: clearSelection,
+		t
+	});
 
 	return (
 		<>
@@ -47,10 +43,10 @@ const BulkLinkCandidateModal = (): React.ReactNode => {
 					modalSchema={{title: t('link_candidate_with_company')}}
 					opened={opened}
 					onCloseModal={handleClose}
-					onSubmitClick={methods.handleSubmit(handleFormSubmit)}
-					isModalFooterDisabled={isSubmitted}
+					onSubmitClick={methods.handleSubmit(handleSubmit)}
+					isModalFooterDisabled={methods.formState.isSubmitting}
 				>
-					<form onSubmit={methods.handleSubmit(handleFormSubmit)}>
+					<form onSubmit={methods.handleSubmit(handleSubmit)}>
 						<Stack>
 							{graduateSearchCardActionsSchema.map((schema) => (
 								<KbInputsRenderer key={schema.name} inputSchema={schema} />

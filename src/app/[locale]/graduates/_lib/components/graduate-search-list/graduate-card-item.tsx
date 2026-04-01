@@ -24,12 +24,19 @@ const GraduateCardItem = ({graduateCandidate}: {graduateCandidate: IGraduateCand
 		<KbListPrimaryCard
 			headerChildren={
 				canAdminPerformAction && (
-					<Flex align="center" justify="space-between" w="100%" gap="sm">
-						<KbInputsRenderer
-							inputSchema={getCandidateCheckboxSchema({
-								candidateId: graduateCandidate._id
-							})}
-						/>
+					<Flex
+						align="center"
+						justify={!graduateCandidate.linked_company ? 'space-between' : 'flex-end'}
+						w="100%"
+						gap="sm"
+					>
+						{!graduateCandidate.linked_company && (
+							<KbInputsRenderer
+								inputSchema={getCandidateCheckboxSchema({
+									candidateId: graduateCandidate._id
+								})}
+							/>
+						)}
 						<GraduateCardActions graduateCandidate={graduateCandidate} />
 					</Flex>
 				)

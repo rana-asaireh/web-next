@@ -1,22 +1,26 @@
 import {useDisclosure} from '@mantine/hooks';
 import {useEffect} from 'react';
-import {UseFormReturn} from 'react-hook-form';
 import {GRADUATE_SEARCH_API_LINKS} from '@graduates/_lib/constants/apis';
 import {useSearchParams} from 'next/navigation';
 import {clearParamsFromSearchParams} from '@search/_lib/components/utils/extended-search-params';
 import {useError} from '@bloovo/web-core/hooks';
-import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
+import {Errors} from '@bloovo/web-core/models';
 import {appendAdditionalParamsIntoUrlQuery, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {
 	ILinkCandidateWithCompany,
+	IUseBulkLinkCandidateSearchProps,
 	IUseBulkLinkCandidateSearchReturn
 } from '@graduates/_lib/models/graduate-search-list.interface';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {useState} from 'react';
 
-const useBulkLinkCandidateSearch = ({methods}: {methods: UseFormReturn}): IUseBulkLinkCandidateSearchReturn => {
+const useBulkLinkCandidateSearch = ({
+	methods,
+	isSelectAllPagesSelected,
+	candidatesIds,
+	onSuccessClearSelection,
+	t
+}: IUseBulkLinkCandidateSearchProps): IUseBulkLinkCandidateSearchReturn => {
 	const [opened, {open, close}] = useDisclosure(false);
-	const [isSubmitted, setIsSubmitted] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
 	const searchParams = useSearchParams();
 
@@ -30,22 +34,9 @@ const useBulkLinkCandidateSearch = ({methods}: {methods: UseFormReturn}): IUseBu
 	const handleClose = (): void => {
 		close();
 		resetErrors();
-		setIsSubmitted(false);
 	};
 
-	const handleSubmit = async ({
-		payload,
-		isSelectAllPagesSelected,
-		candidatesIds,
-		onSuccessClearSelection,
-		t
-	}: {
-		payload: ILinkCandidateWithCompany;
-		isSelectAllPagesSelected?: boolean;
-		candidatesIds: string[];
-		onSuccessClearSelection?: () => void;
-		t: ITranslateFunction;
-	}): Promise<void> => {
+	const handleSubmit = async (payload: ILinkCandidateWithCompany): Promise<void> => {
 		resetErrors();
 		const updatedSearchParams = clearParamsFromSearchParams({searchParams, keysToClear: ['page']});
 		const bulkLinkQuery = `?${appendAdditionalParamsIntoUrlQuery({
@@ -58,7 +49,6 @@ const useBulkLinkCandidateSearch = ({methods}: {methods: UseFormReturn}): IUseBu
 			selected_applications: isSelectAllPagesSelected ? [] : candidatesIds
 		};
 
-		setIsSubmitted(true);
 		try {
 			await kbFetch(`${GRADUATE_SEARCH_API_LINKS.BULK_LINK_CANDIDATE_WITH_COMPANY}${bulkLinkQuery}`, {
 				method: 'PUT',
@@ -72,15 +62,12 @@ const useBulkLinkCandidateSearch = ({methods}: {methods: UseFormReturn}): IUseBu
 			onSuccessClearSelection?.();
 		} catch (err) {
 			setErrors(err as Errors);
-		} finally {
-			setIsSubmitted(false);
 		}
 	};
 
 	return {
 		opened,
 		error,
-		isSubmitted,
 		open,
 		handleClose,
 		handleSubmit

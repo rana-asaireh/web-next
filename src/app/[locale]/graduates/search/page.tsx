@@ -22,7 +22,8 @@ const GraduateSearchPage = (): ReactNode => {
 	const {graduateSearchListData, errorGraduateSearchList, isGraduateSearchListLoading} = useGraduateSearchList();
 	const isAdmin = hasSuperAdminPermission({userPermissions: userFullData!.permissions});
 	const {page, totalPages, totalDocs, docs: graduateSearchListDocs = []} = graduateSearchListData || {};
-	const candidatesIds = graduateSearchListDocs?.map(({_id}) => _id) as string[];
+	const unlinkedCandidatesIds =
+		graduateSearchListDocs?.filter((candidate) => !candidate.linked_company).map(({_id}) => _id) || [];
 
 	return (
 		<CandidatesSearchListFormWrapper>
@@ -46,9 +47,13 @@ const GraduateSearchPage = (): ReactNode => {
 				}}
 			>
 				<Stack>
-					{isAdmin && !!graduateSearchListDocs?.length && (
+					{isAdmin && !!unlinkedCandidatesIds.length && (
 						<Box mb="sm">
-							<GraduateBulkSelectionHeader pageIds={candidatesIds} totalDocs={totalDocs || 0} />
+							<GraduateBulkSelectionHeader
+								pageIds={unlinkedCandidatesIds}
+								totalDocs={totalDocs || 0}
+								totalPages={totalPages || 1}
+							/>
 						</Box>
 					)}
 					{graduateSearchListDocs?.map((graduateCandidate) => (
