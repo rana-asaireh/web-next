@@ -34,7 +34,7 @@ export const getTechnicalSupportDeleteSchema = ({
 		multiselect: true,
 		searchable: true,
 		SWRConfig,
-		dropdownConfig: {api: idsApiPath},
+		...(idsApiPath && {dropdownConfig: {api: idsApiPath}}),
 		options: ({data}): IKbOption[] =>
 			Array.isArray(data)
 				? (data as IModuleIdDoc[]).map((row) => ({

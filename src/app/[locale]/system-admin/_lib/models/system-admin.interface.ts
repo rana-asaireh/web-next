@@ -1,4 +1,5 @@
 import type {InputSchema} from '@bloovo/web-core/ui';
+import {SetStateAction, Dispatch} from 'react';
 import type {SubmitHandler, UseFormReturn} from 'react-hook-form';
 
 export interface IUserEmailDoc {
@@ -46,10 +47,12 @@ export interface ITechnicalSupportDeletePasswordModalHookProps {
 	getDeleteContext: () => {selectedModel: string; ids: string[]};
 	onAfterDelete?: () => void;
 	onRequestClose: () => void;
+	modelObjectInputCacheId: Dispatch<SetStateAction<number>>;
 }
 
 export interface ITechnicalSupportDeletePasswordModalProps extends ITechnicalSupportDeletePasswordModalHookProps {
 	isPasswordModalOpened: boolean;
+	modelObjectInputCacheId: Dispatch<SetStateAction<number>>;
 }
 
 export interface ITechnicalSupportDeletePasswordModalHookReturn {
@@ -65,4 +68,5 @@ export interface ITechnicalSupportDeleteRecordsFormHookReturn {
 	getDeleteContext: () => {selectedModel: string; ids: string[]};
 	onAfterDelete: () => void;
 	selectedModel: string;
+	idsApiPath?: string;
 }

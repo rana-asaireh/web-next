@@ -14,14 +14,16 @@ export const TechnicalSupportDeletePasswordModal = ({
 	isPasswordModalOpened,
 	onRequestClose,
 	getDeleteContext,
-	onAfterDelete
+	onAfterDelete,
+	modelObjectInputCacheId
 }: ITechnicalSupportDeletePasswordModalProps): React.ReactElement => {
 	const t = useTranslations('technical_support');
 	const {passwordMethods, passwordSchema, confirmDeleteWithPassword, closePasswordModal} =
 		useTechnicalSupportDeletePasswordModal({
 			getDeleteContext,
 			onAfterDelete,
-			onRequestClose
+			onRequestClose,
+			modelObjectInputCacheId
 		});
 
 	return (

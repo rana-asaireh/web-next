@@ -13,11 +13,13 @@ import {
 	ITechnicalSupportDeletePasswordModalHookProps,
 	ITechnicalSupportDeletePasswordModalHookReturn
 } from '@system-admin/_lib/models/system-admin.interface';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useTechnicalSupportDeletePasswordModal = ({
 	getDeleteContext,
 	onAfterDelete,
-	onRequestClose
+	onRequestClose,
+	modelObjectInputCacheId
 }: ITechnicalSupportDeletePasswordModalHookProps): ITechnicalSupportDeletePasswordModalHookReturn => {
 	const t = useTranslations('technical_support');
 	const {setErrors, resetErrors} = useError();
@@ -41,9 +43,14 @@ export const useTechnicalSupportDeletePasswordModal = ({
 				method: 'DELETE',
 				payload: {ids, password: encryptedPassword}
 			});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [TECHNICAL_SUPPORT_APIS.GET_MODEL_IDS(selectedModel)],
+				revalidate: true
+			});
 			showSuccessToast({
 				message: t('ids_deleted_successfully')
 			});
+			modelObjectInputCacheId(Math.random());
 			onAfterDelete?.();
 			closePasswordModal();
 		} catch (error) {

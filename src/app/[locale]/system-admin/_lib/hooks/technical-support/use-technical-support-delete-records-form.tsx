@@ -35,7 +35,7 @@ export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteR
 	const deleteRecordsSchema = getTechnicalSupportDeleteSchema({
 		t,
 		modelOptions,
-		idsApiPath,
+		idsApiPath: selectedModel ? idsApiPath : undefined,
 		modelDisabled: isLoadingModules
 	});
 	const getDeleteContext = () => ({
@@ -51,6 +51,7 @@ export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteR
 		deleteRecordsSchema,
 		getDeleteContext,
 		onAfterDelete,
-		selectedModel
+		selectedModel,
+		idsApiPath: selectedModel ? idsApiPath : undefined
 	};
 };
