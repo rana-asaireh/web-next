@@ -6,10 +6,10 @@ import {formatDate, getFieldTranslation, getStreamableFileUrl} from '@bloovo/web
 import {IconUserFilled} from '@tabler/icons-react';
 import {KbImage, KbRate} from '@bloovo/web-core/ui';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
-import {KbLabelValue} from '@core-adapter/_lib/components/kb-label-value/kb-label-value';
 import {useRouter} from 'next/navigation';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import {generateAgencyApplicationsListItemData} from '@agency/_lib/utils/agency';
 
 const AgencyApplicationsListItem = ({applicant}: IAgencyApplicationsListItemProps): React.ReactNode => {
 	const t = useTranslations('agency');
@@ -38,6 +38,17 @@ const AgencyApplicationsListItem = ({applicant}: IAgencyApplicationsListItemProp
 				isServerSide: true
 			})
 		: undefined;
+	const agencyApplicationsListItemData = generateAgencyApplicationsListItemData({
+		jssi,
+		application_reference_id,
+		full_name: full_name || `${first_name || ''} ${last_name || ''}`,
+		at: formatDate({dateString: at, locale}),
+		from,
+		original_registration_form: original_registration_form?.name,
+		current_stage: current_stage?.stage?.name,
+		t,
+		location: tCore('location_text', {countryName, cityName})
+	});
 
 	return (
 		<KbListPrimaryCard>
@@ -67,28 +78,35 @@ const AgencyApplicationsListItem = ({applicant}: IAgencyApplicationsListItemProp
 							}}
 						/>
 					</Flex>
-
 					<Stack gap="xs">
-						<KbLabelValue label={t('ref_id')} value={jssi} />
-						<KbLabelValue label={t('application_id')} value={application_reference_id} valuePrefix="#" />
-						<Text fz="15px" fw={500}>
-							{full_name || `${first_name} ${last_name}`}
-						</Text>
-						<Text fz="13px">{tCore('location_text', {countryName, cityName})}</Text>
-						<KbLabelValue
-							label={t('uploaded_on')}
-							value={formatDate({dateString: at, locale})}
-							valueColor="inherit"
-						/>
-						<KbLabelValue label={t('uploaded_by')} value={from} />
-						<Text fz="13px" tt="capitalize">
-							{original_registration_form?.name}
-						</Text>
-						<KbLabelValue
-							label={t('current_stage')}
-							value={current_stage.stage.name}
-							valueTextTransform="capitalize"
-						/>
+						{agencyApplicationsListItemData.map(
+							({value, label, valuePrefix, valueColor, valueTextTransform, fontSize, fw}) => {
+								return (
+									<Group align="center" gap="xs">
+										{label && <Text fz={fontSize ? fontSize : '13px'}>{label}:</Text>}
+										{value && (
+											<Flex align={locale === 'AR' ? 'revert' : 'flex-start'}>
+												<Text
+													fz={fontSize ? fontSize : '13px'}
+													c={valueColor}
+													tt={valueTextTransform}
+												>
+													{valuePrefix}
+												</Text>
+												<Text
+													fz={fontSize ? fontSize : '13px'}
+													c={valueColor}
+													tt={valueTextTransform}
+													fw={fw}
+												>
+													{value}
+												</Text>
+											</Flex>
+										)}
+									</Group>
+								);
+							}
+						)}
 						<KbRate
 							schema={{
 								name: 'rating',
