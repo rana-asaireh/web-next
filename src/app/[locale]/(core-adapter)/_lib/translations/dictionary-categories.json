@@ -111,6 +111,17 @@
 			}
 		},
 		{
+			"key": "subscription_expiry",
+			"translations": {
+				"AR": {
+					"name": "انتهاء الاشتراك"
+				},
+				"EN": {
+					"name": "Subscription Expiry"
+				}
+			}
+		},
+		{
 			"key": "notifications",
 			"translations": {
 				"AR": {
@@ -1033,6 +1044,17 @@
 			"name": "Benefits and Deductions"
 		  }
 		}
+      },
+      {
+        "key": "alert_templates",
+        "translations": {
+          "AR": {
+            "name": "قوالب الإشعارات"
+          },
+          "EN": {
+            "name": "Alert Templates"
+          }
+        }
 	  }
 	]
 }

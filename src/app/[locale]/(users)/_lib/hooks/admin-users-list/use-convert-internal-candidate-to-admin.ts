@@ -60,6 +60,11 @@ export const useConvertInternalCandidateToAdmin = ({
 	 * @param options.email - The email address to check
 	 */
 	const enableConvertInternalCandidateToAdmin = async ({cancelled, email}: {cancelled: boolean; email: string}) => {
+		if (!websiteSettings?.internal_candidates_as_admin_users) {
+			setIsInternalCandidate(false);
+
+			return;
+		}
 		const isInternalCandidate = await checkIfCurrentAdminEmailForInternalCandidate({email});
 		if (cancelled) return;
 		setIsInternalCandidate(!!isInternalCandidate);

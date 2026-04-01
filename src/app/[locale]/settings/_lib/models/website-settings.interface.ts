@@ -1,4 +1,5 @@
 import {ITranslations} from '@bloovo/web-core/ui';
+import {ISubscriptionExpiry} from '@system-admin/_lib/models/subscription-expiry.interface';
 
 export const ENABLE_SHARE_WITH_CLIENT_KEY = 'share_with_client';
 
@@ -270,8 +271,7 @@ export interface IGeneralSettings {
 	phone_default_country: IDropdownListItem;
 	show_nominee_section?: boolean;
 	show_full_job_details?: boolean;
-	enable_expired_system: boolean;
-	system_remaining_days: number;
+	subscription_expiry: ISubscriptionExpiry;
 	multi_employer_enabled: boolean;
 	ai_powered_cv_download: boolean;
 	prevent_agencies_from_adding_existing_candidates: boolean;
@@ -305,7 +305,8 @@ export interface IScreenVisibility {
 
 // Refactored IWebsiteSettings
 export interface IWebsiteSettings
-	extends ICompanyBrandingSettings,
+	extends
+		ICompanyBrandingSettings,
 		ILandingPageScriptsSettings,
 		ISeoSettings,
 		ICommunicationSettings,
