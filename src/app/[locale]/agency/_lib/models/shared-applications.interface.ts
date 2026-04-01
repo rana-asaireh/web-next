@@ -5,6 +5,7 @@ import {
 	IStageActionList as IBaseStageActionList,
 	IApplicationStage
 } from '@jobs/_lib/models/application-stages.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 /**
  * Base interface for props that require an agency ID
@@ -154,4 +155,24 @@ export interface IUseAgencyApplicationsListReturn {
 	isLoading: boolean;
 	page: number;
 	totalPages: number;
+}
+export interface IAgencyApplicationsListItemDataProps {
+	jssi?: string;
+	application_reference_id?: string;
+	full_name?: string;
+	at?: string;
+	from?: string;
+	original_registration_form?: string;
+	current_stage?: string;
+	t: ITranslateFunction;
+	location: string;
+}
+export interface IAgencyApplicationsListItemDataReturns {
+	label?: string;
+	value?: string;
+	valuePrefix?: string;
+	valueColor?: string;
+	valueTextTransform?: string;
+	fontSize?: string;
+	fw?: number;
 }

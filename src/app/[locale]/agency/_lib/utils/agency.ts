@@ -1,4 +1,7 @@
-import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	IAgencyApplicationsListItemDataProps,
+	IAgencyApplicationsListItemDataReturns
+} from '@agency/_lib/models/shared-applications.interface';
 
 export const generateAgencyApplicationsListItemData = ({
 	jssi,
@@ -10,25 +13,7 @@ export const generateAgencyApplicationsListItemData = ({
 	current_stage,
 	t,
 	location
-}: {
-	jssi?: string;
-	application_reference_id?: string;
-	full_name?: string;
-	at?: string;
-	from?: string;
-	original_registration_form?: string;
-	current_stage?: string;
-	t: ITranslateFunction;
-	location: string;
-}): {
-	label?: string;
-	value?: string;
-	valuePrefix?: string;
-	valueColor?: string;
-	valueTextTransform?: string;
-	fontSize?: string;
-	fw?: number;
-}[] => {
+}: IAgencyApplicationsListItemDataProps): IAgencyApplicationsListItemDataReturns[] => {
 	return [
 		{
 			label: t('ref_id'),
