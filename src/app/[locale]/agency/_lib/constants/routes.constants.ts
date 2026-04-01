@@ -14,6 +14,8 @@ export const AGENCY_ROUTES = {
 		id: string;
 	}): string => `/agency/uploaded-job-applications/agency-candidates;jobTitle=${jobTitle};jobId=${jobId};id=${id}`,
 	UPLOADED_JOB_APPLICATION: ({jobTitle, jobId, id}: {jobTitle: string; jobId: string; id: string}): string =>
-		`/agency/uploaded-job-applications/applications;jobTitle=${jobTitle};jobId=${jobId};id=${id}`
+		`/agency/uploaded-job-applications/applications;jobTitle=${jobTitle};jobId=${jobId};id=${id}`,
+	TALENT_ACQUISITION_AGENCY_APPLICATION: ({jobId, id}: {jobId: string; id: string}): string =>
+		`/admin/talent-acquisition/application/${jobId}?agency=${id}`
 };
 export const AGENCY_DYNAMIC_ROUTES = [AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS];

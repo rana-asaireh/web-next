@@ -7,7 +7,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
-import {isAgency} from '@users/_lib/utils/user-type';
+import {isAdmin, isAgency} from '@users/_lib/utils/user-type';
 import {UploadCvModal} from '@agency/_lib/components/shared-jobs/upload-cv-modal';
 import {ImportBulkCv} from '@agency/_lib/components/shared-jobs/import-bulk-cv';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
@@ -23,6 +23,7 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 	const isAgencyCandidateProtectedWorkFlow = websiteSettings?.apply_new_agency_work_flow ?? false;
 	const {type: userType} = (userFullData as IAdminUserData & IJobseekerUserData) || {};
 	const isAgencyUser = isAgency({userType});
+	const isAdminUser = isAdmin({userType});
 	const {job_post, created_at, cvs_uploaded, agency} = sharedJob || {};
 	const {_id: agencyId} = agency || {};
 	const {job_post_number, basic_details, extra_details, _id} = job_post || {};
@@ -35,13 +36,15 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 	return (
 		<KbLink
 			href={
-				isAgencyCandidateProtectedWorkFlow
-					? AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES({
-							jobId: _id,
-							jobTitle: encodedJobTitle,
-							id: agencyId
-						})
-					: AGENCY_ROUTES.UPLOADED_JOB_APPLICATION({jobId: _id, jobTitle: encodedJobTitle, id: agencyId})
+				isAdminUser
+					? AGENCY_ROUTES.TALENT_ACQUISITION_AGENCY_APPLICATION({jobId: _id, id: agencyId})
+					: isAgencyCandidateProtectedWorkFlow
+						? AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES({
+								jobId: _id,
+								jobTitle: encodedJobTitle,
+								id: agencyId
+							})
+						: AGENCY_ROUTES.UPLOADED_JOB_APPLICATION({jobId: _id, jobTitle: encodedJobTitle, id: agencyId})
 			}
 			underline={'never'}
 		>
