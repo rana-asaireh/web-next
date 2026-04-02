@@ -94,7 +94,6 @@ const proxy = async (request: NextRequest): Promise<Response | ReturnType<typeof
 		});
 	} else {
 		const isAllowedAccessAuthRestrictedPagesRoutes = process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
-
 		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthPage && pathname !== ROUTES.LOGIN) {
 			return redirectToPage({
 				url,

@@ -9,7 +9,6 @@ import {
 	isPublicRestrictedRoute,
 	isPublicRoute
 } from '@auth/_lib/utils/routes-management';
-
 import {AUTH_ROUTES, PUBLIC_RESTRICTED_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {setSessionStorage} from '@bloovo/web-core/utils';
