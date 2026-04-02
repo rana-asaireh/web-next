@@ -15,7 +15,13 @@ import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
  */
 export const SalaryScaleUnitsHeaderActions = (): React.ReactElement => {
 	return (
-		<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}} wrap="wrap">
+		<Flex
+			gap="sm"
+			align="flex-start"
+			justify={{base: 'flex-start', lg: 'flex-end'}}
+			wrap={{base: 'wrap', md: 'nowrap'}}
+			w="100%"
+		>
 			<Box
 				w={{
 					base: '100%',

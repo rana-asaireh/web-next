@@ -7,7 +7,6 @@ import {KbDynamicHtml} from '@bloovo/web-core/ui';
 import {useEvaluationFormPreview} from '@settings/_lib/hooks/evaluation-form/use-evaluation-form-preview';
 import {IEvaluationForm, IEvaluationFormPreviewModalProps} from '@settings/_lib/models/evaluation-form.interface';
 import {
-	sampleEvaluationFormCategories,
 	sampleEvaluationFormMarkingCriteria,
 	sampleEvaluationFormRecommendationOptions,
 	sampleEvaluationFormTitle
@@ -20,7 +19,7 @@ export const EvaluationFormPreviewModal = ({
 	onClose,
 	content = '${content}',
 	evaluationFormData = {
-		categories: sampleEvaluationFormCategories,
+		categories: [],
 		name: sampleEvaluationFormTitle,
 		evaluation_marking_criteria: sampleEvaluationFormMarkingCriteria,
 		recommendation_options: sampleEvaluationFormRecommendationOptions

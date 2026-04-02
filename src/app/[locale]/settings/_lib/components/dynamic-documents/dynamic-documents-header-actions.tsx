@@ -12,7 +12,13 @@ export const DynamicDocumentsHeaderActions = ({handleCreateDoc}: {handleCreateDo
 	const t = useTranslations('dynamic_document');
 
 	return (
-		<Flex gap="sm" w="100%" direction={{base: 'column', xs: 'row'}}>
+		<Flex
+			gap="sm"
+			align="flex-start"
+			justify={{base: 'flex-start', lg: 'flex-end'}}
+			wrap={{base: 'wrap', md: 'nowrap'}}
+			w="100%"
+		>
 			<Box
 				w={{
 					base: '100%',
@@ -26,18 +32,12 @@ export const DynamicDocumentsHeaderActions = ({handleCreateDoc}: {handleCreateDo
 				/>
 			</Box>
 			<KbProtected {...SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
-				<Box
-					w={{
-						base: '100%',
-						sm: '50%',
-						md: 166
-					}}
-				>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							label: t('create_new'),
-							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg'
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 						onClick={handleCreateDoc}
 					/>

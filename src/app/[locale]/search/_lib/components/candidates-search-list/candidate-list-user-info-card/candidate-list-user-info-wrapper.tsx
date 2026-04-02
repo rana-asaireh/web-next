@@ -6,17 +6,13 @@ import UserInfo from '@users/_lib/components/user-info/user-info';
 import UserPicture from '@users/_lib/components/user-info/user-picture';
 import {CANDIDATE_SEARCH_API_LINKS} from '@search/_lib/constants/apis';
 import {ICandidateSearchList} from '@search/_lib/components/candidates-search-list/models/candidate-search-list-doc';
-import {IUserInfo} from '@users/_lib/models/user.interface';
+import {IBaseCandidateInfo} from '@users/_lib/models/user.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {useTranslations} from 'next-intl';
 
-const CandidateListUserInfoWrapper = ({
-	index,
-	queryString
-}: {
-	index: number;
-	queryString?: string;
-}): React.ReactNode => {
-	const {data, isLoading} = useKbFetch<ICandidateSearchList>({
+const CandidateListUserInfoWrapper = ({index, queryString}: {index: number; queryString?: string}): React.ReactNode => {
+	const t = useTranslations('jobs');
+	const {data} = useKbFetch<ICandidateSearchList>({
 		url: `${CANDIDATE_SEARCH_API_LINKS.CANDIDATE_SEARCH_LIST}${queryString}`,
 		shouldHitApi: !!queryString
 	});
@@ -28,8 +24,7 @@ const CandidateListUserInfoWrapper = ({
 		sectorExperience,
 		currentCountryOfResidence,
 		currentCityOfResidence,
-		profilePicture,
-		gender
+		profilePicture
 	} = data?.docs?.[index] || {};
 
 	const info = {
@@ -39,19 +34,12 @@ const CandidateListUserInfoWrapper = ({
 		sectorExperience,
 		currentCountryOfResidence,
 		currentCityOfResidence
-	} as IUserInfo;
-
-	const profilePictureData = {
-		profilePicture: profilePicture,
-		gender: gender?.name,
-		isLoadingData: isLoading,
-		isThumbnail: true
-	};
+	} as IBaseCandidateInfo;
 
 	return (
 		<Group my="md" align="flex-start">
-			<UserPicture userPictureData={profilePictureData} />
-			<UserInfo {...info} />
+			<UserPicture profilePicture={profilePicture} />
+			<UserInfo candidate={info} t={t} />
 		</Group>
 	);
 };

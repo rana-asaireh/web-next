@@ -1,8 +1,8 @@
 import {IKbTableBodyRow, IKbTableHead} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
-import {ActionsType} from '@users/_lib/models/users-group/users-group.types';
 import {Errors} from '@bloovo/web-core/models';
 import {IDependentDropdownsItem} from '@settings/_lib/models/dynamic-levels-form/dependent-dropdowns-levels';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export interface ISalaryRange {
 	_id: string;
@@ -103,7 +103,7 @@ export interface ISalaryRangeCreateFormReturns {
 }
 export interface ISalarySubmitFormProps {
 	formValue: FieldValues;
-	actionType: ActionsType | 'createPosition';
+	actionType: ActionType | 'createPosition';
 }
 export interface IUseSalaryPositionFormProps {
 	title: string;

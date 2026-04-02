@@ -5,6 +5,7 @@ export interface ICategoryCriteria {
 	display_name: string;
 	weight?: number;
 	type: string;
+	optional?: boolean;
 }
 
 export interface ISurveyCategoryWithCriteria {
@@ -46,6 +47,7 @@ export interface IFeedBackCriteriaProps {
 	isPreviewMode?: boolean;
 	isScoreShown?: boolean;
 	weight?: number;
+	required: boolean;
 }
 
 export interface IFeedbackFormRecommendationOptionsProps {

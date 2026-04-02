@@ -1,4 +1,4 @@
-import {useRouter} from 'next/navigation';
+import {useParams, useRouter} from 'next/navigation';
 import {ORG_STRUCTURE_SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {downloadFile, kbFetch} from '@bloovo/web-core/utils';
 import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
@@ -9,9 +9,17 @@ import {getRouteWithLocale, getStreamableFileUrlByNextServer} from '@core-adapte
 export const useOrgStructureHeaderButtonsActions = (): IUseOrgStructureActions => {
 	const router = useRouter();
 	const [isDownloadingOrganizationSettingsTemplate, startTransition] = useTransition();
+	const params = useParams();
+	const orgId = params?.id as string | undefined;
 
 	const onClickEdit = (org: IOrgStructure) => {
-		router.push(ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE.replace('[id]', org._id));
+		router.push(
+			getRouteWithLocale({
+				route: !!orgId
+					? ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE.replace('[id]', org._id)
+					: ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE.replace('[id]', org._id)
+			})
+		);
 	};
 
 	const onClickAddButton = () => {
