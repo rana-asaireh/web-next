@@ -24,6 +24,7 @@ import {COURSES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 import {COURSES_PERMISSIONS} from '@graduates/_lib/permissions/courses.permissions';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import PostNumberBox from '@jobs/_lib/components/post-number-box/post-number-box';
 
 const CourseDetails = (): ReactNode => {
 	const t = useTranslations('courses');
@@ -51,6 +52,7 @@ const CourseDetails = (): ReactNode => {
 			<KbBackWithTitle title={t('course_details')} withBack />
 			<Stack>
 				<KbListPrimaryCard schema={{...defaultCardProps, p: 'md'}}>
+					<PostNumberBox postNumber={course?.job_post_number} />
 					<Box mb="md" maw={{base: '100%', md: '50%'}}>
 						<KbTruncatedText
 							tooltipText={courseTitle}

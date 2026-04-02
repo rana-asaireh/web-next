@@ -53,7 +53,8 @@ export const getSubscriptionExpiryDateSchema = ({
 	t: ITranslateFunction;
 	baseDate?: string;
 }): InputSchema[] => {
-	const date = baseDate ?? new Date();
+	const now = new Date();
+	const date = baseDate ? (new Date(baseDate) > now ? now : new Date(baseDate)) : now;
 	const todayDate = dayjs(date).toDate();
 	const tomorrowDate = dayjs(date).add(1, 'day').toDate();
 
