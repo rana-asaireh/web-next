@@ -24,7 +24,7 @@ const CurrencyExchangeListPage = (): React.ReactElement => {
 			numberOfRightActions={1}
 			numberOfLoadingActions={2}
 			searchResetConfig={{
-				keysToRevalidate: [CURRENCY_EXCHANGE_APIS.GET_ALL]
+				keysToRevalidate: [CURRENCY_EXCHANGE_APIS.GET_ALL_CURRENCY_EXCHANGE]
 			}}
 			searchCustomConfigs={{
 				customSearchKey: 'name'

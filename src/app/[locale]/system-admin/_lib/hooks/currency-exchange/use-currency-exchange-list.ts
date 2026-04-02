@@ -14,7 +14,7 @@ export const useCurrencyExchangeList = (): IUseCurrencyExchangeListReturn => {
 	if (!params.get('page')) params.append('page', '1');
 	const queryString = params.toString();
 	const {data, isLoading, error} = useKbFetch<ICurrencyExchangeListResponse>({
-		url: `${CURRENCY_EXCHANGE_APIS.GET_ALL}?${queryString}`
+		url: `${CURRENCY_EXCHANGE_APIS.GET_ALL_CURRENCY_EXCHANGE}?${queryString}`
 	});
 
 	return {data, isLoading, error, queryString};

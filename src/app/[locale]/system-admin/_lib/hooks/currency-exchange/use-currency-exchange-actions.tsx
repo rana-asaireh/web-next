@@ -37,14 +37,14 @@ export const useCurrencyExchangeActions = (): IUseCurrencyExchangeActionsReturn 
 		update: (payload: ICurrencyExchangeFormValues) => Promise<void>;
 	} => ({
 		create: async (payload) => {
-			await kbFetch(CURRENCY_EXCHANGE_APIS.CREATE, {
+			await kbFetch(CURRENCY_EXCHANGE_APIS.CREATE_CURRENCY_EXCHANGE, {
 				method: 'POST',
 				payload
 			});
 		},
 		update: async (payload) => {
 			if (!id) return;
-			await kbFetch(CURRENCY_EXCHANGE_APIS.UPDATE(id), {
+			await kbFetch(CURRENCY_EXCHANGE_APIS.UPDATE_CURRENCY_EXCHANGE(id), {
 				method: 'PUT',
 				payload
 			});
@@ -65,7 +65,7 @@ export const useCurrencyExchangeActions = (): IUseCurrencyExchangeActionsReturn 
 				await actions[actionType](payload);
 				showSuccessToast({message: successMessageMap[actionType]()});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [CURRENCY_EXCHANGE_APIS.GET_ALL]
+					keysToRevalidate: [CURRENCY_EXCHANGE_APIS.GET_ALL_CURRENCY_EXCHANGE]
 				});
 				resetForm?.();
 				closeModal?.();
