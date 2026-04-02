@@ -4,10 +4,10 @@ import React from 'react';
 import {Grid, Skeleton} from '@mantine/core';
 import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-loading';
 import PublicJobCardLoading from '@jobs/_lib/components/public-job-card/public-job-card-loading';
-import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 const PublicJobsLoading = (): React.ReactNode => {
-	const {userLightData} = useCurrentUser();
+	const {userLightData} = useCurrentUserContext();
 	const isAuthenticated = !!userLightData?.accessToken;
 	const layoutType = isAuthenticated ? 'vertical' : 'horizontal';
 

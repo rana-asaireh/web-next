@@ -1,67 +1,56 @@
 'use client';
 
-import {ActionIcon, Flex} from '@mantine/core';
-import {IconShare3, IconUserPlus} from '@tabler/icons-react';
+import {ActionIcon, Box, Flex} from '@mantine/core';
+import {IconShare3} from '@tabler/icons-react';
 import {KbButton} from '@bloovo/web-core/ui';
-import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {useDisclosure} from '@mantine/hooks';
 import {useEffect, useState} from 'react';
+import {useRouter} from 'next/navigation';
 import {isClient} from '@bloovo/web-core/utils';
 import {PUBLIC_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import PublicJobShareModal from './public-job-share-modal';
 import {PublicJobActionsProps} from '@jobs/_lib/models/public-job-search.interface';
+import {stopEventDefaultPropagation} from '@core-adapter/_lib/utils/html-renderer';
 
-const PublicJobActions = ({
-	jobId,
-	isApplied,
-	isGuest,
-	showShare,
-	labels,
-	showRefer,
-	onRefer
-}: PublicJobActionsProps): React.ReactNode => {
+const PublicJobActions = ({jobId, isApplied, isGuest, showShare, labels}: PublicJobActionsProps): React.ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
 	const [shareUrl, setShareUrl] = useState('');
+	const router = useRouter();
 
 	useEffect(() => {
 		if (isClient) {
-			setShareUrl(`${window.location.origin}${PUBLIC_JOBS_ROUTES.PUBLIC_JOB_DETAILS(jobId)}`);
+			setShareUrl(PUBLIC_JOBS_ROUTES.PUBLIC_JOB_DETAILS(jobId));
 		}
 	}, [jobId]);
 
 	return (
 		<>
-			<Flex gap="sm" align="center">
+			<Flex gap="sm" align="center" onClick={stopEventDefaultPropagation}>
 				{showShare && (
-					<ActionIcon variant="default" size="md" onClick={open}>
+					<ActionIcon
+						variant="default"
+						size="md"
+						onClick={(e) => {
+							stopEventDefaultPropagation(e);
+							open();
+						}}
+					>
 						<IconShare3 size={16} />
 					</ActionIcon>
 				)}
-				<KbLink href={PUBLIC_JOBS_ROUTES.PUBLIC_JOB_DETAILS(jobId)}>
-					<KbButton
-						schema={{
-							label: isApplied ? labels.applied : isGuest ? labels.viewDetails : labels.viewAndApply,
-							variant: 'filled',
-							disabled: isApplied
-						}}
-					/>
-				</KbLink>
-				{showRefer && (
-					<KbButton
-						schema={{
-							label: labels.refer,
-							variant: 'outline',
-							leftSection: <IconUserPlus size={18} />
-						}}
-						onClick={(e) => {
-							e.preventDefault();
-							onRefer?.();
-						}}
-					/>
-				)}
+				<KbButton
+					schema={{
+						label: isApplied ? labels.applied : isGuest ? labels.viewDetails : labels.viewAndApply,
+						variant: 'filled',
+						disabled: isApplied
+					}}
+					onClick={() => router.push(PUBLIC_JOBS_ROUTES.PUBLIC_JOB_DETAILS(jobId))}
+				/>
 			</Flex>
 
-			<PublicJobShareModal opened={opened} onClose={close} jobId={jobId} url={shareUrl} />
+			<Box onClick={stopEventDefaultPropagation}>
+				<PublicJobShareModal opened={opened} onClose={close} jobId={jobId} url={shareUrl} />
+			</Box>
 		</>
 	);
 };

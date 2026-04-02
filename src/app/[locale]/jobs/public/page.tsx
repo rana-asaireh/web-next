@@ -9,14 +9,14 @@ import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import PublicJobsList from '@jobs/_lib/components/public-jobs-list/public-jobs-list';
 import JobsListWrapper from '@jobs/_lib/components/jobs-list/jobs-list-wrapper';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 const PublicJobsPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const searchParams = use(props.searchParams);
 	const tFilter = useTranslations('filter');
 	const tJobs = useTranslations('public_jobs');
 	const {settings} = useWebsiteSettings();
-	const {userLightData} = useCurrentUser();
+	const {userLightData} = useCurrentUserContext();
 	const isAuthenticated = !!userLightData?.accessToken;
 	const canShowSidebarFilter = !isAuthenticated && !settings?.hide_jobs_filter_from_candidate_side;
 	const filterSchema = publicJobsListPrimaryFilterSchema({t: tFilter});

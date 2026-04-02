@@ -1,25 +1,14 @@
 import {ChildNode, Element} from 'domhandler';
 import React, {ReactNode} from 'react';
 
-export const generateHeadContent = ({
-	domNode
-}: {
-	domNode: Element;
-}): React.JSX.Element => {
+export const generateHeadContent = ({domNode}: {domNode: Element}): React.JSX.Element => {
 	return (
 		<div>
 			{domNode?.children?.map((child, index) => {
-				if (
-					child.type === 'tag' &&
-					child.attribs &&
-					child.tagName !== 'meta'
-				) {
+				if (child.type === 'tag' && child.attribs && child.tagName !== 'meta') {
 					return generateHeadTags({child, index});
 				}
-				if (
-					child.type === 'style' &&
-					child?.children?.[0]?.type === 'text'
-				) {
+				if (child.type === 'style' && child?.children?.[0]?.type === 'text') {
 					return generateStyleTag({child, index});
 				}
 
@@ -29,31 +18,14 @@ export const generateHeadContent = ({
 	);
 };
 
-export const generateStyleTag = ({
-	child,
-	index
-}: {
-	child: ChildNode;
-	index: number;
-}): ReactNode => {
+export const generateStyleTag = ({child, index}: {child: ChildNode; index: number}): ReactNode => {
 	if (child.type === 'style' && child?.children?.[0]?.type === 'text') {
 		return <style key={index}>{child.children?.[0]?.data}</style>;
 	}
 };
 
-export const generateHeadTags = ({
-	child,
-	index
-}: {
-	child: ChildNode;
-	index: number;
-}): ReactNode => {
-	if (
-		child.type === 'tag' &&
-		child.attribs &&
-		child.tagName !== 'meta' &&
-		child.tagName !== 'title'
-	) {
+export const generateHeadTags = ({child, index}: {child: ChildNode; index: number}): ReactNode => {
+	if (child.type === 'tag' && child.attribs && child.tagName !== 'meta' && child.tagName !== 'title') {
 		const Tag = child.tagName;
 
 		return React.createElement(Tag, {
@@ -65,4 +37,9 @@ export const generateHeadTags = ({
 
 export const checkIfCustomComponent = ({word}: {word: string}): boolean => {
 	return /^[A-Z]/.test(word.charAt(0));
+};
+
+export const stopEventDefaultPropagation = (e: React.MouseEvent): void => {
+	e.stopPropagation();
+	e.preventDefault();
 };

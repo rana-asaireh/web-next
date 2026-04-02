@@ -85,7 +85,7 @@ const PublicJobShareModal: React.FC<PublicJobShareModalProps> = ({opened, jobId,
 
 				{!isAllShareOptionsOff && (
 					<KbCopy
-						variable={url}
+						variable={`${process.env.NEXT_PUBLIC_FRONTEND_ENV}${url}`}
 						fullWidth
 						align="center"
 						size="md"

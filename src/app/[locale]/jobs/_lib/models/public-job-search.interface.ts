@@ -1,14 +1,9 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IAggregations, InputSchema} from '@bloovo/web-core/ui';
+import {IElasticHit, IElasticResponse, InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {UseFormReturn, FieldValues} from 'react-hook-form';
 
-export interface IElasticSearchHit<T> {
-	_id: string;
-	_score?: number;
-	_source: T;
-}
-
-export interface IPublicJobHit extends IElasticSearchHit<IPublicJobSource> {
+export interface IPublicJobHit extends IElasticHit {
+	_source: IPublicJobSource;
 	is_applied?: boolean;
 	score?: number;
 }
@@ -49,25 +44,25 @@ export interface IPublicJobSource {
 
 export interface IOrgStructureUnit {
 	_id: string;
-	translations: Record<string, {name: string}>;
+	translations: ITranslations;
 	name: string;
 }
 
 export interface IOrgStructure {
 	logo: {
 		logo: string;
-		translations: Record<string, string>;
+		translations: ITranslations;
 	};
 	name: string;
-	translations: Record<string, {name: string}>;
+	translations: ITranslations;
 }
 
 export interface IJobLocation {
 	_id: string;
 	job_seeker: string;
 	job_post: string;
-	translations: Record<string, {job_seeker: string; job_post: string}>;
-	nationality_translations?: Record<string, {job_seeker: string; job_post: string}>;
+	translations: ITranslations;
+	nationality_translations?: ITranslations;
 }
 
 export interface ISalaryCurrency {
@@ -75,17 +70,14 @@ export interface ISalaryCurrency {
 	name: string;
 	symbol: string;
 	abbreviation: string;
-	translations: Record<string, {name: string}>;
+	translations: ITranslations;
 }
 
-export interface IPublicJobSearchResponse {
+export interface IPublicJobSearchResponse extends IElasticResponse {
 	hits: {
-		total: {
-			value: number;
-		};
-		hits: IElasticSearchHit<IPublicJobSource>[];
+		total: {value: number; relation: string};
+		hits: IPublicJobHit[];
 	};
-	all_aggregations?: IAggregations;
 }
 
 export interface PublicJobReferModalProps {
@@ -99,7 +91,6 @@ export interface PublicJobInfoSectionProps {
 	title: string;
 	company: string;
 	location: string;
-	orgStructureUnitsName?: string;
 	postedOn?: string | null;
 	closesOn?: string | null;
 	showFullDates?: boolean;
@@ -127,16 +118,12 @@ export interface IUsePublicJobCardResult {
 	postedOnText: string | null;
 	closeDateText: string | null;
 	isApplied: boolean | undefined;
-	score: number | undefined;
-	showScore: boolean;
 	isAllShareOptionsOff: boolean;
-	shouldShowReferCandidateButton: boolean;
 	monthlySalaryRange: string;
 	convertedMonthlySalaryRange: string;
 	canDisplayMonthlySalaryRange: boolean;
 	decodedCurrencyAbbreviation: string;
 	convertedCurrency: string;
-	orgStructureUnitsName: string;
 }
 
 export interface IUsePublicJobReferModalResult {
@@ -184,8 +171,5 @@ export interface PublicJobActionsProps {
 		applied: string;
 		viewDetails: string;
 		viewAndApply: string;
-		refer: string;
 	};
-	showRefer: boolean;
-	onRefer?: () => void;
 }

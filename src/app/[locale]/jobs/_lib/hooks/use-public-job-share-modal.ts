@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {useCurrentUser} from '@users/_lib/hooks/use-current-user';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {SOCIAL_BUTTONS_URL, APPLICATIONS_SOURCE} from '../constants/public-jobs.constants';
 import {JOBS_API_LINKS} from '../constants/apis';
@@ -18,7 +18,7 @@ export const usePublicJobShareModal = ({
 }): IUsePublicJobShareModalResult => {
 	const t = useTranslations('public_jobs');
 	const {settings} = useWebsiteSettings();
-	const {userLightData} = useCurrentUser();
+	const {userLightData} = useCurrentUserContext();
 	const [email, setEmail] = useState('');
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const socialMediaSettings = settings?.social_media || {};

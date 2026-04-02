@@ -22,7 +22,6 @@ const PublicJobLogo = ({
 					alt: alt,
 					width: heightWidth,
 					height: heightWidth,
-					fit: 'contain',
 					withBorder: true,
 					radius: 'sm'
 				}}

@@ -1,21 +1,10 @@
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {IPublicJobSource, IOrgStructureUnit, IOrgStructure} from '../models/public-job-search.interface';
+import {IOrgStructure, IPublicJobSource} from '../models/public-job-search.interface';
 import {getStreamableFileUrl} from '@bloovo/web-core/utils';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import dayjs from 'dayjs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-
-/**
- * Decodes HTML entities in a string.
- */
-export const decodeHtmlEntities = (str: string): string => {
-	if (typeof window === 'undefined') return str; // Fallback for SSR
-	const parser = new DOMParser();
-	const doc = parser.parseFromString(`<!doctype html><body>${str}`, 'text/html');
-
-	return doc.body.textContent || '';
-};
 
 /**
  * Checks if a specific field in the public job card should be hidden based on website settings.
@@ -38,31 +27,6 @@ export const isPublicJobFieldHidden = ({
 	}
 
 	return false;
-};
-
-/**
- * Formats the names of organization structure units for display.
- */
-export const getOrgStructureUnitsName = ({
-	source,
-	upperLocale,
-	commaTranslation
-}: {
-	source: IPublicJobSource;
-	upperLocale: string;
-	commaTranslation: string;
-}): string => {
-	const hiddenUnits = new Set(source.hidden_fields?.org_structure_units || []);
-
-	const orgStructureUnits =
-		source.basic_details?.org_structure_units
-			?.filter((unit: IOrgStructureUnit) => !hiddenUnits.has(unit._id))
-			?.map((unit: IOrgStructureUnit) =>
-				(getFieldTranslation({field: unit, locale: upperLocale, translationKey: 'name'}) || unit.name)?.trim()
-			)
-			.filter(Boolean) || [];
-
-	return orgStructureUnits.join(commaTranslation);
 };
 
 /**

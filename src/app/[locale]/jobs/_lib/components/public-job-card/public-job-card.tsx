@@ -1,7 +1,7 @@
 'use client';
 
-import {Flex, Text, Box, Divider, Stack} from '@mantine/core';
 import React from 'react';
+import {Flex, Text, Box, Divider, Stack} from '@mantine/core';
 import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {IPublicJobHit} from '@jobs/_lib/models/public-job-search.interface';
 import {usePublicJobCard} from '@jobs/_lib/hooks/use-public-job-card';
@@ -9,9 +9,6 @@ import PublicJobActions from './public-job-actions';
 import PublicJobInfoSection from './public-job-info-section';
 import PublicJobLogo from './public-job-logo';
 import PublicJobSalary from './public-job-salary';
-import PublicJobScore from './public-job-score';
-import PublicJobReferModal from './public-job-refer-modal';
-import {usePublicJobReferModal} from '@jobs/_lib/hooks/use-public-job-refer-modal';
 
 const PublicJobCard = ({
 	job,
@@ -26,42 +23,29 @@ const PublicJobCard = ({
 		isApplied,
 		isAuthenticated,
 		isAllShareOptionsOff,
-		shouldShowReferCandidateButton,
 		logoSrc,
 		company,
 		title,
 		locationText,
 		postedOnText,
 		closeDateText,
-		score,
-		showScore,
 		daysAgoText,
 		canDisplayMonthlySalaryRange,
 		decodedCurrencyAbbreviation,
 		monthlySalaryRange,
 		convertedCurrency,
-		convertedMonthlySalaryRange,
-		orgStructureUnitsName
+		convertedMonthlySalaryRange
 	} = usePublicJobCard({job});
-
-	const {
-		opened: openedReferModal,
-		open: openReferModal,
-		handleClose: closeReferModal
-	} = usePublicJobReferModal({jobId, jobTitle: title});
 
 	const commonActionProps = {
 		jobId: jobId,
 		isApplied: !!isApplied,
 		isGuest: !isAuthenticated,
 		showShare: !isAllShareOptionsOff,
-		showRefer: shouldShowReferCandidateButton,
-		onRefer: openReferModal,
 		labels: {
 			applied: t('applied_v2'),
 			viewDetails: t('view_job_details'),
-			viewAndApply: t('view_and_apply_v2'),
-			refer: t('refer_candidate')
+			viewAndApply: t('view_and_apply_v2')
 		}
 	};
 
@@ -76,7 +60,6 @@ const PublicJobCard = ({
 								title={title}
 								company={company}
 								location={locationText}
-								orgStructureUnitsName={orgStructureUnitsName}
 								postedOn={postedOnText}
 								closesOn={closeDateText}
 								showFullDates={false}
@@ -84,7 +67,6 @@ const PublicJobCard = ({
 							/>
 						</Flex>
 						<Flex gap="xl" align="center" mt={{base: 'md', md: 0}}>
-							<PublicJobScore score={score} showScore={showScore} label={t('matching_score')} />
 							<PublicJobActions {...commonActionProps} />
 						</Flex>
 					</Flex>
@@ -98,7 +80,6 @@ const PublicJobCard = ({
 								title={title}
 								company={company}
 								location={locationText}
-								orgStructureUnitsName={orgStructureUnitsName}
 								postedOn={postedOnText}
 								closesOn={closeDateText}
 								showFullDates={true}
@@ -110,7 +91,6 @@ const PublicJobCard = ({
 							<Text size="sm" opacity={0.5}>
 								{daysAgoText}
 							</Text>
-							<PublicJobScore score={score} showScore={showScore} label={t('matching_score')} />
 						</Stack>
 					</Flex>
 					<Divider />
@@ -130,7 +110,6 @@ const PublicJobCard = ({
 					</Box>
 				</KbListPrimaryCard>
 			)}
-			<PublicJobReferModal opened={openedReferModal} onClose={closeReferModal} jobId={jobId} jobTitle={title} />
 		</>
 	);
 };
