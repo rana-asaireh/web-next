@@ -54,7 +54,7 @@ export const getJobLocationText = ({
 		extra?.job_country?.job_post ||
 		'';
 
-	return [cityStr, country].filter(Boolean).join(', ');
+	return [cityStr, country].filter(Boolean).join(commaTranslation);
 };
 
 /**
@@ -71,8 +71,33 @@ export const getJobDates = ({
 	const publishedDate = source.publishing_date || extra?.publishedDate || extra?.publishing_date;
 	const expiryDate = extra?.expiry_date;
 
-	const daysAgo = publishedDate ? dayjs().startOf('day').diff(dayjs(publishedDate).startOf('day'), 'day') : 0;
-	const daysAgoText = daysAgo === 0 ? t('today') : t('days_ago', {days: daysAgo});
+	let daysAgoText = t('today');
+
+	if (publishedDate) {
+		const now = dayjs();
+		const published = dayjs(publishedDate);
+		const totalMinutes = now.diff(published, 'minute');
+		const totalHours = now.diff(published, 'hour');
+		const totalDays = now.startOf('day').diff(published.startOf('day'), 'day');
+
+		if (totalMinutes < 1) {
+			daysAgoText = t('today');
+		} else if (totalHours < 1) {
+			// Less than 1 hour → show minutes only
+			daysAgoText = t('minutes_ago', {count: totalMinutes});
+		} else if (totalDays < 1) {
+			// Less than 1 full day → show hours and remaining minutes
+			const remainingMinutes = totalMinutes - totalHours * 60;
+			if (remainingMinutes > 0) {
+				daysAgoText = t('hours_and_minutes_ago', {hours: totalHours, minutes: remainingMinutes});
+			} else {
+				daysAgoText = t('hours_ago', {count: totalHours});
+			}
+		} else {
+			// 1 or more days
+			daysAgoText = t('days_ago', {count: totalDays});
+		}
+	}
 
 	const postedOnText = publishedDate ? dayjs(publishedDate).format('DD MMMM, YYYY') : null;
 	const closeDateText = expiryDate ? dayjs(expiryDate).format('DD MMMM, YYYY') : null;
