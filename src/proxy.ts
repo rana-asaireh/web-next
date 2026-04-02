@@ -94,7 +94,11 @@ const proxy = async (request: NextRequest): Promise<Response | ReturnType<typeof
 		});
 	} else {
 		const isAllowedAccessAuthRestrictedPagesRoutes = process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
-		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthPage) {
+
+		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthPage && pathname !== ROUTES.LOGIN) {
+			// Clear searchParams to prevent trailing query params on 404 page
+			url.search = '';
+
 			return redirectToPage({
 				url,
 				locale,
@@ -103,6 +107,9 @@ const proxy = async (request: NextRequest): Promise<Response | ReturnType<typeof
 		}
 
 		if (isProtectedRoute && !isAuthenticated) {
+			const redirectTo = request.nextUrl.pathname + request.nextUrl.search;
+			url.searchParams.set('routeToRedirect', redirectTo);
+
 			return redirectToPage({
 				url,
 				locale,
