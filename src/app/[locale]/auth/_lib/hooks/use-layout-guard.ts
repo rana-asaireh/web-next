@@ -3,15 +3,14 @@
 import {useLayoutEffect, useState} from 'react';
 import {usePathname, useRouter, useSearchParams} from 'next/navigation';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {excludeLocaleFromPath, isPageInList} from '@core-adapter/_lib/utils/general';
+import {excludeLocaleFromPath, getRouteWithLocale, isPageInList} from '@core-adapter/_lib/utils/general';
 import {
 	isAllowedToAccessProtectedRoute,
 	isPublicRestrictedRoute,
-	isPublicRoute,
-	redirectToDefaultPage
+	isPublicRoute
 } from '@auth/_lib/utils/routes-management';
 
-import {AUTH_ROUTES, PUBLIC_RESTRICTED_ROUTES} from '@auth/_lib/constants/routes.constants';
+import {AUTH_ROUTES, PUBLIC_RESTRICTED_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {setSessionStorage} from '@bloovo/web-core/utils';
 import {hasUserInStorage} from '@core-adapter/_lib/utils/client-storage-managment';
@@ -84,14 +83,8 @@ export const useLayoutGuard = ({
 			value: `${pathname}${window.location.search}`,
 			withStringify: false
 		});
-		if (userFullData?.accessToken) {
-			redirectToDefaultPage({
-				userType: userFullData?.type,
-				router
-			});
-		} else {
-			router.replace(ANGULAR_ROUTES.AUTH);
-		}
+		const isAuthenticated = !!userFullData?.accessToken;
+		router.replace(isAuthenticated ? getRouteWithLocale({route: ROUTES.NOT_FOUND}) : ANGULAR_ROUTES.AUTH);
 	};
 
 	if (pathnameWithoutLocale === '' || pathnameWithoutLocale === '/') {

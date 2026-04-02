@@ -25,16 +25,18 @@ export const getDefaultRoute = ({
 	type: UserType;
 	permissions?: string[];
 }): string => {
-	switch (type) {
-		case USER_TYPE.ADMIN:
-			return DEFAULT_ROUTES.ADMIN;
-		case USER_TYPE.JOBSEEKER:
-			return DEFAULT_ROUTES.JOBSEEKER;
-		case USER_TYPE.COMPANY:
-			return DEFAULT_ROUTES.COMPANY;
-		default:
-			return ANGULAR_ROUTES.AUTH;
+	//TODO: edit routes when refactor is done
+	const routes: {[key in UserType]?: () => string} = {
+		Admin: () => ANGULAR_ROUTES.ADMIN_DASHBOARD,
+		Jobseeker: () => ANGULAR_ROUTES.JOB_SEEKER_PROFILE
+	};
+
+	const route = routes[type];
+	if (route) {
+		return route();
 	}
+
+	return ANGULAR_ROUTES.AUTH;
 };
 
 //will return if currentPath match a dynamic route from SETTINGS_DYNAMIC_ROUTES,USERS_DYNAMIC_ROUTES,JOBS_DYNAMIC_ROUTES, ..etc
@@ -118,23 +120,6 @@ export const redirectToAuthorizedRoute = async ({
 			targetUrl: ANGULAR_ROUTES.AUTH,
 			router,
 			withLocale: false
-		});
-
-		return;
-	}
-
-	const urlParams = isClient ? new URLSearchParams(window.location.search) : null;
-	const urlRouteToRedirect = urlParams?.get('routeToRedirect');
-	const sessionStorageRouteToRedirect = isClient ? window.sessionStorage.getItem('routeToRedirect') : null;
-	const routeToRedirect = sessionStorageRouteToRedirect || urlRouteToRedirect;
-	if (routeToRedirect) {
-		if (isClient && sessionStorageRouteToRedirect) {
-			window.sessionStorage.removeItem('routeToRedirect');
-		}
-		handleRouting({
-			targetUrl: routeToRedirect,
-			router,
-			withLocale: routeToRedirect.startsWith('/en/') || routeToRedirect.startsWith('/ar/')
 		});
 
 		return;
