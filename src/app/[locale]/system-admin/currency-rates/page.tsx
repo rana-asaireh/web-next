@@ -1,10 +1,42 @@
 'use client';
 
 import React from 'react';
-import CurrencyExchangeList from '@system-admin/_lib/components/currency-exchange/currency-exchange-list';
+import {SimpleGrid} from '@mantine/core';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import {useCurrencyExchangeList} from '@system-admin/_lib/hooks/currency-exchange/use-currency-exchange-list';
+import {CURRENCY_EXCHANGE_APIS} from '@system-admin/_lib/constants/apis';
+import {CurrencyExchangeHeader} from '@system-admin/_lib/components/currency-exchange/currency-exchange-header';
+import {CurrencyExchangeCard} from '@system-admin/_lib/components/currency-exchange/currency-exchange-card';
+import {ICurrencyExchangeSettings} from '@system-admin/_lib/models/system-admin.interface';
 
-const CurrencyRatesPage = (): React.ReactElement => {
-	return <CurrencyExchangeList />;
+const CurrencyExchangeListPage = (): React.ReactElement => {
+	const {data, isLoading, error} = useCurrencyExchangeList();
+	const {docs = [], totalDocs, page = 1, totalPages} = data ?? {};
+
+	return (
+		<KbPrimaryListLayout
+			headerSecondaryChildren={<CurrencyExchangeHeader />}
+			isLoading={isLoading}
+			error={error}
+			page={page}
+			pages={totalPages}
+			totalDocs={totalDocs}
+			numberOfRightActions={1}
+			numberOfLoadingActions={2}
+			searchResetConfig={{
+				keysToRevalidate: [CURRENCY_EXCHANGE_APIS.GET_ALL]
+			}}
+			searchCustomConfigs={{
+				customSearchKey: 'name'
+			}}
+		>
+			<SimpleGrid cols={{base: 1, md: 2}} spacing="md">
+				{docs.map((item: ICurrencyExchangeSettings) => (
+					<CurrencyExchangeCard key={item._id} item={item} />
+				))}
+			</SimpleGrid>
+		</KbPrimaryListLayout>
+	);
 };
 
-export default CurrencyRatesPage;
+export default CurrencyExchangeListPage;

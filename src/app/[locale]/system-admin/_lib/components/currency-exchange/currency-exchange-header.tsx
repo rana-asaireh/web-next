@@ -5,11 +5,17 @@ import {Box, Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
-import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
-import {CURRENCY_EXCHANGE_APIS} from '@system-admin/_lib/constants/apis';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {useCurrentUserContext} from '@/providers/current-user-provider';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
+import {useCurrencyExchangeActions} from '@system-admin/_lib/hooks/currency-exchange/use-currency-exchange-actions';
+import {CurrencyExchangeCreateModal} from '@system-admin/_lib/components/currency-exchange/currency-exchange-create-modal';
 
-export const CurrencyExchangeHeader = ({openCreateModal}: {openCreateModal: () => void}): React.ReactElement => {
-	const t = useTranslations('system-admin.currency_exchange');
+export const CurrencyExchangeHeader = (): React.ReactElement => {
+	const t = useTranslations('currency_exchange');
+	const {userFullData: user} = useCurrentUserContext() || {};
+	const {openCreateModal, isOpenCreateModal, closeCreateModal} = useCurrencyExchangeActions();
 
 	return (
 		<>
@@ -20,20 +26,24 @@ export const CurrencyExchangeHeader = ({openCreateModal}: {openCreateModal: () =
 				wrap={{base: 'wrap', md: 'nowrap'}}
 				w="100%"
 			>
-				<Box w={{base: '100%', sm: '50%', md: 166}}>
-					<DropdownStatusSearch revalidateApiKey={CURRENCY_EXCHANGE_APIS.GET_ALL} />
-				</Box>
-				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-					<KbButton
-						schema={{
-							label: t('create_new'),
-							size: 'lg',
-							leftSection: <IconPlus size={20} stroke={2} />
-						}}
-						onClick={openCreateModal}
-					/>
-				</Box>
+				<KbProtected
+					{...SYSTEM_ADMIN_PERMISSIONS.canCreateCurrencyExchange({
+						user: user as IUserFullData
+					})}
+				>
+					<Box w={{base: '100%', xs: 'auto'}}>
+						<KbButton
+							schema={{
+								label: t('create_new'),
+								size: 'lg',
+								leftSection: <IconPlus size={20} stroke={2} />
+							}}
+							onClick={openCreateModal}
+						/>
+					</Box>
+				</KbProtected>
 			</Flex>
+			<CurrencyExchangeCreateModal opened={isOpenCreateModal} onClose={closeCreateModal} />
 		</>
 	);
 };

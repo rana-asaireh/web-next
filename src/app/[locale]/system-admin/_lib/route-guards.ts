@@ -1,7 +1,7 @@
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {SYSTEM_ADMIN_ROUTES} from '@system-admin/_lib/constants/routes.constants';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {isAllowedToAccessCurrencyExchangePage} from '@system-admin/currency-exchange/_guard/guard';
+import {isAllowedToAccessCurrencyExchangePage} from '@system-admin/currency-rates/_guard/guard';
 import {isAllowedToAccessScreenVisibilityPage} from '@system-admin/screen-visibility/_guard/guard';
 
 export const SYSTEM_ADMIN_GUARDS: IGuards = {

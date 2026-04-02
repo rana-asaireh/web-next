@@ -1,7 +1,8 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import type {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {LOOKUPS_API_LINKS} from '@settings/_lib/constants/api';
+import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
+import {ICurrencyLookupRow} from '@system-admin/_lib/models/system-admin.interface';
 
 export const getCurrencyExchangeFormSchema = ({
 	t,
@@ -19,14 +20,14 @@ export const getCurrencyExchangeFormSchema = ({
 		searchable: true,
 		SWRConfig,
 		dropdownConfig: {
-			api: LOOKUPS_API_LINKS.CURRENCIES({lookupType: 'job_post'})
+			api: LOOKUP_LINKS.CURRENCIES({lookupType: 'job_post'})
 		},
 		options: ({data}): IKbOption[] =>
 			Array.isArray(data)
-				? (data as unknown[]).map((row) => ({
+				? (data as ICurrencyLookupRow[]).map((row) => ({
 						id: row._id,
 						value: row._id,
-						label: row.name ?? row.abbreviation ?? row._id
+						label: row.name
 					}))
 				: [],
 		disabled: isEdit
@@ -40,24 +41,26 @@ export const getCurrencyExchangeFormSchema = ({
 		searchable: true,
 		SWRConfig,
 		dropdownConfig: {
-			api: LOOKUPS_API_LINKS.CURRENCIES({lookupType: 'job_post'})
+			api: LOOKUP_LINKS.CURRENCIES({lookupType: 'job_post'})
 		},
 		options: ({data}): IKbOption[] =>
 			Array.isArray(data)
-				? (data as unknown[]).map((row) => ({
+				? (data as ICurrencyLookupRow[]).map((row) => ({
 						id: row._id,
 						value: row._id,
-						label: row.name ?? row.abbreviation ?? row._id
+						label: row.name
 					}))
 				: [],
 		disabled: isEdit
 	},
 	{
-		inputType: INPUT_TYPE.TEXT,
+		inputType: INPUT_TYPE.NUMBER,
 		name: 'exchange_rate',
 		label: t('exchange_rate'),
-		placeholder: t('enter_exchange_rate'),
+		placeholder: t('enter'),
 		validations: [{rule: 'required'}],
-		type: 'number'
+		min: 0.000000001,
+		step: 1,
+		allowDecimal: true
 	}
 ];

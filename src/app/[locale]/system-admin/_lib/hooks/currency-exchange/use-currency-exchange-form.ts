@@ -3,46 +3,50 @@
 import {useEffect} from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useTranslations} from 'next-intl';
-import type {
+import {
 	ICurrencyExchangeFormValues,
-	ICurrencyExchangeSettings
-} from '@system-admin/_lib/models/currency-exchange.interface';
+	IUseCurrencyExchangeFormParams,
+	IUseCurrencyExchangeFormReturn
+} from '@system-admin/_lib/models/system-admin.interface';
 import {getCurrencyExchangeFormSchema} from '@system-admin/_lib/utils/currency-exchange.schema';
 
 export const useCurrencyExchangeForm = ({
 	opened,
-	initialValue
-}: {
-	opened: boolean;
-	initialValue?: ICurrencyExchangeSettings;
-}): {
-	methods: ReturnType<typeof useZodForm<ICurrencyExchangeFormValues>>;
-} => {
-	const t = useTranslations('system-admin.currency_exchange');
-	const schema = getCurrencyExchangeFormSchema({t, isEdit: Boolean(initialValue)});
+	initialValue,
+	actionType,
+	submitCurrencyExchange,
+	onClose
+}: IUseCurrencyExchangeFormParams): IUseCurrencyExchangeFormReturn => {
+	const t = useTranslations('currency_exchange');
 	const methods = useZodForm<ICurrencyExchangeFormValues>({
-		inputSchema: schema
+		inputSchema: getCurrencyExchangeFormSchema({t, isEdit: Boolean(initialValue)})
 	});
 	const {reset} = methods;
 
 	useEffect(() => {
 		if (!opened) return;
 		if (!initialValue) {
-			reset({
-				from_currency: '',
-				to_currency: '',
-				exchange_rate: ''
-			});
+			reset({from_currency: '', to_currency: '', exchange_rate: ''});
 
 			return;
 		}
-
 		reset({
 			from_currency: initialValue.from_currency?._id || '',
 			to_currency: initialValue.to_currency?._id || '',
-			exchange_rate: initialValue.exchange_rate ?? ''
+			exchange_rate: Number.isFinite(initialValue.exchange_rate) ? initialValue.exchange_rate : ''
 		});
-	}, [opened, initialValue, reset]);
+	}, [opened, initialValue?._id, reset]);
 
-	return {methods};
+	const onSubmit = async (values: ICurrencyExchangeFormValues) => {
+		const payload = actionType === 'update' && initialValue?._id ? {...values, _id: initialValue._id} : values;
+
+		await submitCurrencyExchange({
+			actionType,
+			payload,
+			closeModal: onClose,
+			resetForm: actionType === 'create' ? reset : undefined
+		});
+	};
+
+	return {methods, onSubmit};
 };

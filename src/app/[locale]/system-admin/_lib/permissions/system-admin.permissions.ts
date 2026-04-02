@@ -13,6 +13,12 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewCurrencyRateTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		isVisible: isSystemAdmin({userType: user.type})
 	}),
+	canCreateCurrencyExchange: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canUpdateCurrencyExchange: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
 	canViewEditLandingPageTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),

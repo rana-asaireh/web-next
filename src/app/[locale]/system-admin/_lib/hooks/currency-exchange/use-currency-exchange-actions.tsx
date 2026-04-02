@@ -1,92 +1,83 @@
 'use client';
 
-import {useState} from 'react';
+import {useState, useTransition} from 'react';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
-import {kbFetch, showSuccessToast, getFieldTranslation} from '@bloovo/web-core/utils';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {useError} from '@bloovo/web-core/hooks';
 import type {Errors} from '@bloovo/web-core/models';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {CURRENCY_EXCHANGE_APIS} from '@system-admin/_lib/constants/apis';
 import type {
+	ICurrencyExchangeActionType,
 	ICurrencyExchangeFormValues,
-	ICurrencyExchangeSettings
-} from '@system-admin/_lib/models/currency-exchange.interface';
-import {useLocale} from 'next-intl';
+	ICurrencyExchangeSettings,
+	ISubmitCurrencyExchangeArgs,
+	IUseCurrencyExchangeActionsReturn
+} from '@system-admin/_lib/models/system-admin.interface';
 
-export const useCurrencyExchangeActions = (): {
-	isOpenCreateModal: boolean;
-	openCreateModal: () => void;
-	closeCreateModal: () => void;
-	isOpenEditModal: boolean;
-	openEditModal: (item: ICurrencyExchangeSettings) => void;
-	closeEditModal: () => void;
-	editingItem?: ICurrencyExchangeSettings;
-	isSubmitting: boolean;
-	createCurrencyExchange: (payload: ICurrencyExchangeFormValues) => Promise<void>;
-	updateCurrencyExchange: (args: {id: string; payload: ICurrencyExchangeFormValues}) => Promise<void>;
-} => {
-	const t = useTranslations('system-admin.currency_exchange');
-	const locale = useLocale();
+export const useCurrencyExchangeActions = (): IUseCurrencyExchangeActionsReturn => {
+	const t = useTranslations('currency_exchange');
 	const {setErrors, resetErrors} = useError();
 	const [editingItem, setEditingItem] = useState<ICurrencyExchangeSettings | undefined>(undefined);
 	const [isOpenCreateModal, {open: openCreateModal, close: closeCreateModal}] = useDisclosure(false);
-	const [isOpenEditModal, {open: openEditModalBase, close: closeEditModalBase}] = useDisclosure(false);
-	const [isSubmitting, setIsSubmitting] = useState(false);
-
-	const revalidateList = async () => {
-		await revalidateByBaseApiKeys({
-			keysToRevalidate: [CURRENCY_EXCHANGE_APIS.GET_ALL]
-		});
+	const [isOpenEditModal, {open: openEditModal, close: closeEditModal}] = useDisclosure(false);
+	const [isSubmitting, startTransition] = useTransition();
+	const successMessageMap: Record<ICurrencyExchangeActionType['actionType'], () => string> = {
+		create: () => t('created_successfully'),
+		update: () => t('updated_successfully')
 	};
 
-	const openEditModal = (item: ICurrencyExchangeSettings) => {
-		setEditingItem(item);
-		openEditModalBase();
-	};
-	const closeEditModal = () => {
-		setEditingItem(undefined);
-		closeEditModalBase();
-	};
-
-	const createCurrencyExchange = async (payload: ICurrencyExchangeFormValues) => {
-		try {
-			setIsSubmitting(true);
-			resetErrors();
+	const currencyExchangeActions = ({
+		id
+	}: {
+		id?: string;
+	}): {
+		create: (payload: ICurrencyExchangeFormValues) => Promise<void>;
+		update: (payload: ICurrencyExchangeFormValues) => Promise<void>;
+	} => ({
+		create: async (payload) => {
 			await kbFetch(CURRENCY_EXCHANGE_APIS.CREATE, {
 				method: 'POST',
 				payload
 			});
-			showSuccessToast({message: t('created_successfully')});
-			await revalidateList();
-			closeCreateModal();
-		} catch (e) {
-			setErrors(e as Errors);
-		} finally {
-			setIsSubmitting(false);
-		}
-	};
-
-	const updateCurrencyExchange = async ({id, payload}: {id: string; payload: ICurrencyExchangeFormValues}) => {
-		try {
-			setIsSubmitting(true);
-			resetErrors();
+		},
+		update: async (payload) => {
+			if (!id) return;
 			await kbFetch(CURRENCY_EXCHANGE_APIS.UPDATE(id), {
 				method: 'PUT',
 				payload
 			});
-			const name = `${getFieldTranslation({locale, field: editingItem?.from_currency})} - ${getFieldTranslation({
-				locale,
-				field: editingItem?.to_currency
-			})}`;
-			showSuccessToast({message: t('updated_successfully', {name})});
-			await revalidateList();
-			closeEditModal();
-		} catch (e) {
-			setErrors(e as Errors);
-		} finally {
-			setIsSubmitting(false);
 		}
+	});
+
+	const submitCurrencyExchange = async ({
+		actionType,
+		payload,
+		closeModal,
+		resetForm
+	}: ISubmitCurrencyExchangeArgs): Promise<void> => {
+		startTransition(async () => {
+			try {
+				resetErrors();
+
+				const actions = currencyExchangeActions({id: payload._id});
+				await actions[actionType](payload);
+				showSuccessToast({message: successMessageMap[actionType]()});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [CURRENCY_EXCHANGE_APIS.GET_ALL]
+				});
+				resetForm?.();
+				closeModal?.();
+			} catch (error) {
+				setErrors(error as Errors);
+			}
+		});
+	};
+
+	const handleEditClick = (item: ICurrencyExchangeSettings): void => {
+		setEditingItem(item);
+		openEditModal();
 	};
 
 	return {
@@ -94,11 +85,10 @@ export const useCurrencyExchangeActions = (): {
 		openCreateModal,
 		closeCreateModal,
 		isOpenEditModal,
-		openEditModal,
-		closeEditModal,
+		handleEditClick,
 		editingItem,
 		isSubmitting,
-		createCurrencyExchange,
-		updateCurrencyExchange
+		closeEditModal,
+		submitCurrencyExchange
 	};
 };

@@ -6,15 +6,20 @@
     },
 	"currency_exchange": {
 		"create_new": "Create new",
-		"create_title": "Add currency exchange",
-		"edit_title": "Edit currency exchange",
-		"from_currency": "From currency",
-		"to_currency": "To currency",
-		"exchange_rate": "Exchange rate",
-		"enter_exchange_rate": "Enter exchange rate",
+		"add_currency": "Add currency exchange",
+		"edit_currency": "Edit currency exchange",
+		"close": "Close",
+		"submit": "Submit",
+		"cancel": "Cancel",
+		"from_currency": "Currency From",
+		"to_currency": "Currency To",
+		"exchange_rate": "Exchange Rate",
+		"enter": "Enter",
 		"select": "Select",
 		"created_on": "Created on",
 		"created_successfully": "Currency exchange created successfully",
-		"updated_successfully": "Currency exchange updated successfully"
+		"updated_successfully": "Currency exchange updated successfully",
+		"restore_title": "",
+		"restore_content": ""
 	}
 }
