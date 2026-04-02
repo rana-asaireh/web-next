@@ -173,3 +173,11 @@ export interface PublicJobActionsProps {
 		viewAndApply: string;
 	};
 }
+
+export interface SocialOption {
+	id: string;
+	icon: string;
+	color: string;
+	href: string;
+	visible: boolean;
+}

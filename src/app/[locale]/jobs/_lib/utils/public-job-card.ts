@@ -1,10 +1,12 @@
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {IOrgStructure, IPublicJobSource} from '../models/public-job-search.interface';
+import {IOrgStructure, IPublicJobSource, SocialOption} from '../models/public-job-search.interface';
 import {getStreamableFileUrl} from '@bloovo/web-core/utils';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import dayjs from 'dayjs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {ISocialMediaSettings} from '@settings/_lib/models/website-settings.interface';
+import {SOCIAL_BUTTONS_URL, APPLICATIONS_SOURCE} from '../constants/public-jobs.constants';
 
 /**
  * Checks if a specific field in the public job card should be hidden based on website settings.
@@ -150,4 +152,40 @@ export const canDisplayMonthlySalaryRange = ({
 	const isVisibleByAdmin = !source.hidden_fields?.monthly_salary_range;
 
 	return !!(isVisibleByAdmin && !isSalaryHiddenBySettings && (monthlySalaryRange || convertedMonthlySalaryRange));
+};
+
+export const getSocialOptions = (socialMediaSettings: ISocialMediaSettings): SocialOption[] => {
+	const {FACEBOOK, TWITTER, LINKEDIN, WHATSAPP} = APPLICATIONS_SOURCE;
+	const {show_facebook_icon, show_twitter_icon, show_linkedIn_icon, show_whatsapp_icon} = socialMediaSettings;
+
+	return [
+		{
+			id: FACEBOOK,
+			icon: 'facebook',
+			color: '#1877F2',
+			href: SOCIAL_BUTTONS_URL.FACEBOOK,
+			visible: !!show_facebook_icon
+		},
+		{
+			id: TWITTER,
+			icon: 'x',
+			color: '#000000',
+			href: SOCIAL_BUTTONS_URL.TWITTER,
+			visible: !!show_twitter_icon
+		},
+		{
+			id: LINKEDIN,
+			icon: 'linkedin',
+			color: '#0A66C2',
+			href: SOCIAL_BUTTONS_URL.LINKEDIN,
+			visible: !!show_linkedIn_icon
+		},
+		{
+			id: WHATSAPP,
+			icon: 'whatsapp',
+			color: '#25D366',
+			href: SOCIAL_BUTTONS_URL.WHATSAPP,
+			visible: !!show_whatsapp_icon
+		}
+	].filter((opt) => opt.visible);
 };

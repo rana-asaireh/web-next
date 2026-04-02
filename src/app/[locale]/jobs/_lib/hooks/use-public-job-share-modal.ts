@@ -3,9 +3,9 @@ import {useTranslations} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
-import {SOCIAL_BUTTONS_URL, APPLICATIONS_SOURCE} from '../constants/public-jobs.constants';
-import {JOBS_API_LINKS} from '../constants/apis';
-import {IUsePublicJobShareModalResult} from '../models/public-job-search.interface';
+import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
+import {IUsePublicJobShareModalResult} from '@jobs/_lib/models/public-job-search.interface';
+import {getSocialOptions} from '@jobs/_lib/utils/public-job-card';
 
 export const usePublicJobShareModal = ({
 	jobId,
@@ -49,37 +49,7 @@ export const usePublicJobShareModal = ({
 		}
 	};
 
-	const socialOptions = [
-		{
-			id: APPLICATIONS_SOURCE.FACEBOOK,
-			icon: 'facebook',
-			color: '#1877F2',
-			href: SOCIAL_BUTTONS_URL.FACEBOOK,
-			visible: !!socialMediaSettings.show_facebook_icon
-		},
-		{
-			id: APPLICATIONS_SOURCE.TWITTER,
-			icon: 'x',
-			color: '#000000',
-			href: SOCIAL_BUTTONS_URL.TWITTER,
-			visible: !!socialMediaSettings.show_twitter_icon
-		},
-		{
-			id: APPLICATIONS_SOURCE.LINKEDIN,
-			icon: 'linkedin',
-			color: '#0A66C2',
-			href: SOCIAL_BUTTONS_URL.LINKEDIN,
-			visible: !!socialMediaSettings.show_linkedIn_icon
-		},
-		{
-			id: APPLICATIONS_SOURCE.WHATSAPP,
-			icon: 'whatsapp',
-			color: '#25D366',
-			href: SOCIAL_BUTTONS_URL.WHATSAPP,
-			visible: !!socialMediaSettings.show_whatsapp_icon
-		}
-	].filter((opt) => opt.visible);
-
+	const socialOptions = getSocialOptions(socialMediaSettings);
 	const isAllShareOptionsOff = settings?.is_all_share_options_off ?? false;
 
 	return {
