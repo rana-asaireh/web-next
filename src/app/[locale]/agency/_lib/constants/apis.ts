@@ -17,5 +17,7 @@ export const AGENCY_APIS = {
 	// Apply to job
 	ADD_CANDIDATE: '/agencies/add-candidate',
 	APPLY_TO_JOB: '/agencies/apply-to-job',
-	FIELD_CUSTOMIZATION: '/field-customization/fields-visibility?type=upload_cv'
+	FIELD_CUSTOMIZATION: '/field-customization/fields-visibility?type=upload_cv',
+	GET_UPLOADED_JOB_APPLICATIONS: ({jobId}: {jobId: string}): string =>
+		`/agencies/uploaded-job-applications?job_post=${jobId}&sort=application_date`
 };

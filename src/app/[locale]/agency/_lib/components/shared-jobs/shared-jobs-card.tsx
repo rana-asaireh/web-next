@@ -13,6 +13,7 @@ import {ImportBulkCv} from '@agency/_lib/components/shared-jobs/import-bulk-cv';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.ReactElement => {
 	const tCore = useTranslations('core');
@@ -32,6 +33,9 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 	const cityName = getFieldTranslation({field: job_city?.[0], locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: job_country, locale, translationKey: 'job_post'});
 	const encodedJobTitle = encodeURIComponent(title);
+	const uploadedJobApplicationQueryParams = new URLSearchParams();
+	if (!uploadedJobApplicationQueryParams.has('jobId')) uploadedJobApplicationQueryParams.set('jobId', _id);
+	if (!uploadedJobApplicationQueryParams.has('agencyId')) uploadedJobApplicationQueryParams.set('agencyId', agencyId);
 
 	return (
 		<KbLink
@@ -44,7 +48,9 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 								jobTitle: encodedJobTitle,
 								id: agencyId
 							})
-						: AGENCY_ROUTES.UPLOADED_JOB_APPLICATION({jobId: _id, jobTitle: encodedJobTitle, id: agencyId})
+						: getRouteWithLocale({
+								route: `${AGENCY_ROUTES.UPLOADED_JOB_APPLICATION}?${uploadedJobApplicationQueryParams}`
+							})
 			}
 			underline={'never'}
 		>

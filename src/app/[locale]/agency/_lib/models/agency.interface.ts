@@ -47,7 +47,7 @@ export interface IAgencyList extends IElasticResponse {
  */
 export interface IAgencyListItemProps {
 	agency: IAgency;
-	queryString: string;
+	queryString?: string;
 	statistics?: IAgencyDetailsStatistics | null;
 }
 

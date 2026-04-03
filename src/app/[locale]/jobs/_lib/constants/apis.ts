@@ -13,6 +13,7 @@ export const JOBS_API_LINKS = {
 	EDIT_JOB: '',
 	MOVE_TO_NEXT_STAGE: '',
 	GET_JOB_BY_ID: '',
+	GET_JOB_DETAILS: ({jobId}: {jobId: string}): string => `/job-post/${jobId}/details`,
 	GET_JOB_APPLICATION_BY_ID: '',
 	GET_PRE_OFFER_CHECKLIST_VALUES: '',
 	GET_APPLICANT_BY_ID: '',

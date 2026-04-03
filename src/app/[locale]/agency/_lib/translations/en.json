@@ -94,6 +94,19 @@
 		"institute_name": "Institute Name",
 		"end_date": "End Date",
 		"document": "Documents",
-		"cv_uploaded_successfully": " CV uploaded successfully "
+		"cv_uploaded_successfully": " CV uploaded successfully ",
+ 		"reference_id": "Reference ID",
+		"view_onboarding": "View Onboarding",
+		"onboarding_form": "Onboarding Form",
+		"applications": "Applications",
+		"uploaded_cvs": "Uploaded CVs",
+		"pending": "Pending",
+		"completed": "Completed",
+		"ref_id": "Ref ID",
+		"application_id": "Application ID",
+		"uploaded_on": "Uploaded On",
+		"uploaded_by": "Uploaded by",
+		"current_stage": "Current Stage",
+		"in_complete_profile": "Incomplete Profile"
  	}
 }
