@@ -14,22 +14,28 @@ const SurveyBuilderLayoutsHeaderActions = (): React.ReactElement => {
 	const {onClickCreateButton} = useSurveyBuilderLayoutsActions();
 
 	return (
-		<Flex gap="sm" align="flex-start" direction={{base: 'column', sm: 'row'}} w="100%">
+		<Flex
+			gap="sm"
+			align="flex-start"
+			justify={{base: 'flex-start', lg: 'flex-end'}}
+			wrap={{base: 'wrap', md: 'nowrap'}}
+			w="100%"
+		>
 			<Box w={{base: '100%', sm: '50%', md: 166}}>
 				<DropdownStatusSearch revalidateApiKey={SURVEY_BUILDER_API_LINKS.GET_ALL_LAYOUTS} name="status" />
 			</Box>
-			<Box w={{base: '100%', sm: '50%'}}>
-				<KbProtected {...SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderLayout()}>
+			<KbProtected {...SETTINGS_SURVEY_BUILDER_PERMISSIONS.canCreateSurveyBuilderLayout()}>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							label: t('layout_create_new_button'),
-							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg'
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 						onClick={onClickCreateButton}
 					/>
-				</KbProtected>
-			</Box>
+				</Box>
+			</KbProtected>
 		</Flex>
 	);
 };

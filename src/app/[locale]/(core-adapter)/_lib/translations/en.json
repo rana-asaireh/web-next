@@ -1,7 +1,7 @@
 {
 	"core": {
 		"create_option": "create {value}",
-		"comma": ",",
+		"comma": ", ",
 		"access_denied": "Access denied.",
 		"select": "Select",
 		"conditional_validation":"Validation failed",
@@ -100,7 +100,6 @@
 		"confirm": "Confirm",
       "preview": "Preview",
       "import": "Import"
-
     },
 	"filter": {
 		"search": "Search",
@@ -117,7 +116,7 @@
 		"accordion_organization_structure": "Organization Structure",
 		"accordion_status": "Status",
 		"created_by": "Created By",
-      "salary_range": "Salary Range",
+        "salary_range": "Salary Range",
 		"agency_name": "Agency Name",
 		"country": "Country",
 		"city": "City",
@@ -125,13 +124,25 @@
 		"last_name": "Last Name",
 		"email": "Email",
 		"phone_number": "Phone Number",
+		"course_title": "Course Title",
+		"course_id": "Course ID",
+		"location_type": "Location",
 		"sector": "Sector",
-		"functional_area": "Functional Area",
+		"language": "Language",
+		"start_date": "Course Start Date",
+		"end_date": "Course End Date",
+		"visible_to_candidates": "Visible to Candidates",
+		"internal_course": "Internal Course",
+ 		"functional_area": "Functional Area",
 		"job_type": "Job Type"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
+		"courses": "Courses",
 		"jobs": "Jobs",
+ 		"my_courses": "My Courses",
+		"all_courses": "All Courses",
+		"screen_visibility": "Screen Visibility",
 		"candidate_search": "Candidate Search",
 		"password_and_security": "Password & Security",
 		"settings": "Settings",
@@ -153,6 +164,8 @@
 		"countries_cities": "Countries & Cities",
 		"education_level": "Education Levels",
 		"universities": "Universities",
+	    "pending_shared_applicants":"Pending Shared Applicants",
+        "completed_shared_applicants":"Completed Shared Applicants",
 		"study_major": "Study Majors",
 		"experience_level": "Experience Levels",
 		"gender": "Gender",
@@ -245,6 +258,7 @@
 		"folders": "Folders",
 		"agencies": "Agencies",
 		"career_fair_events": "Career Fair Events",
+		"graduated_candidates": "Graduated Candidates",
 		"profile": "Profile",
 		"jobseeker_all_jobs": "All Jobs",
 		"jobseeker_my_jobs": "My Jobs",
@@ -263,7 +277,10 @@
 		"edit_landing_page": "Edit Landing Page",
 		"sms_settings": "SMS Settings",
 		"login_providers": "Login Providers",
-		"customization": "Customization"
+		"customization": "Customization",
+		"email_log": "Email Log",
+		"companies": "Companies",
+		"subscription_expiry": "Subscription Expiry"
 	},
 	"others": {
 		"offline_error": "You're offline. Please check your internet connection.",
@@ -274,6 +291,7 @@
 		"session_interrupted": "Session interrupted, please login again",
 		"on": "on",
 		"submit": "Submit",
-		"close": "Close"
+		"close": "Close",
+ 		"force_logout": "Your session has expired. Please log in again"
 	}
 }
