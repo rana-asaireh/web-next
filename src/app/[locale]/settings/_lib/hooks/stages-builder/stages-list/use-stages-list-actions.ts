@@ -7,22 +7,21 @@ import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {APPLICATION_STAGES_APIS} from '@settings/_lib/constants/api';
-import {IUseStagesListActionsReturn} from '@settings/_lib/models/stages-builder/stage.interface';
-import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface';
-import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {IStagesListItem, IUseStagesListActionsReturn} from '@settings/_lib/models/stages-builder/stage.interface';
 import {findDraggedStage, isDroppedOnFixedStagesZone} from '@settings/_lib/utils/stages-builder/stages-list.utils';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
 
-export const useStagesListActions = ({stagesList}: {stagesList?: IApplicationStage[]}): IUseStagesListActionsReturn => {
+export const useStagesListActions = ({stagesList}: {stagesList?: IStagesListItem[]}): IUseStagesListActionsReturn => {
 	const t = useTranslations('stages_builder');
 	const locale = useLocale();
 	const {setErrors} = useError();
-	const [orderedStages, setOrderedStages] = useState<IApplicationStage[]>([]);
+	const [orderedStages, setOrderedStages] = useState<IStagesListItem[]>([]);
 
 	useEffect(() => {
 		setOrderedStages(stagesList ?? []);
 	}, [stagesList]);
 
-	const handleReorder = async (reorderedStages: IApplicationStage[]): Promise<void> => {
+	const handleReorder = async (reorderedStages: IStagesListItem[]): Promise<void> => {
 		const dragged = findDraggedStage(reorderedStages, orderedStages);
 		if (!dragged) return;
 		if (dragged.stage.fixed) return;

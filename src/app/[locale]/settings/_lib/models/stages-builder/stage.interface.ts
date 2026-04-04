@@ -72,13 +72,17 @@ export interface IUseStageTemplateFormParams extends IStageTemplateModalCopyProp
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
 }
 
+export interface IStagesListItem extends IApplicationStage, Omit<IKbListCardItem, 'translations'> {
+	translations: ITranslations;
+}
+
 export interface IStagesListResponse extends IElasticResponse {
-	docs: IApplicationStage[];
+	docs: IStagesListItem[];
 }
 
 export interface IStagesListItemProps {
-	stage: IApplicationStage;
-	order: number;
+	stage: IStagesListItem;
+	stageOrder: number;
 	isDragging?: boolean;
 	onDelete: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 }
@@ -90,7 +94,7 @@ export interface IUseStagesListReturn {
 }
 
 export interface IUseStagesListActionsReturn {
-	orderedStages: IApplicationStage[];
+	orderedStages: IStagesListItem[];
 	handleDeleteStage: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
-	handleReorder: (items: IApplicationStage[]) => void;
+	handleReorder: (items: IStagesListItem[]) => void;
 }

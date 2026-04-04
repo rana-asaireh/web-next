@@ -7,18 +7,19 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
-import {IStagesListItemProps} from '@settings/_lib/models/stages-builder/stage.interface';
+import {IStagesListItem, IStagesListItemProps} from '@settings/_lib/models/stages-builder/stage.interface';
 import {IconArrowsMove} from '@tabler/icons-react';
-import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface';
 import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 
-export const StagesListItem = ({stage, order, isDragging, onDelete}: IStagesListItemProps): React.ReactElement => {
+export const StagesListItem = ({stage, stageOrder, isDragging, onDelete}: IStagesListItemProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const tOthers = useTranslations('others');
 	const locale = useLocale();
 	const router = useRouter();
 	const {userFullData: user} = useCurrentUserContext();
+	const {fixed, deleted} = stage;
+	const stageName = getFieldTranslation({field: stage, locale});
 	const requiredPermissions = {
 		add: [],
 		edit:
@@ -30,9 +31,7 @@ export const StagesListItem = ({stage, order, isDragging, onDelete}: IStagesList
 				user
 			}).requiredPermissions || []
 	};
-	const {name, fixed, deleted} = stage;
-	const stageName = getFieldTranslation({field: stage, locale}) || name;
-	const navigateToEdit = (stage: IApplicationStage): void => {
+	const navigateToEdit = (stage: IStagesListItem): void => {
 		router.push(STAGES_BUILDER_ROUTES.STAGE_BUILDER_UPDATE(stage._id));
 	};
 
@@ -41,15 +40,13 @@ export const StagesListItem = ({stage, order, isDragging, onDelete}: IStagesList
 			<Flex align="center" justify="center" gap="sm" mx="lg" w={50}>
 				<IconArrowsMove visibility={fixed ? 'hidden' : 'visible'} size={16} />
 				<Text size="md" fw={500} ta="center">
-					{order}
+					{stageOrder}
 				</Text>
 			</Flex>
 			<Divider orientation="vertical" me="sm" />
 			<KbListSecondaryCard
 				item={{
 					...stage,
-					type: '',
-					translations: stage.translations || {},
 					name: stageName,
 					canDeleted: !fixed && !deleted,
 					canRestore: !!deleted

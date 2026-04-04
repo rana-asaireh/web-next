@@ -8,7 +8,7 @@ import {useStagesList} from '@settings/_lib/hooks/stages-builder/stages-list/use
 import {useStagesListActions} from '@settings/_lib/hooks/stages-builder/stages-list/use-stages-list-actions';
 import {StagesListHeader} from '@settings/_lib/components/stages-builder/stages-list/stages-list-header';
 import {StagesListItem} from '@settings/_lib/components/stages-builder/stages-list/stages-list-item';
-import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface';
+import {IStagesListItem} from '@settings/_lib/models/stages-builder/stage.interface';
 import {Box} from '@mantine/core';
 import StagesListLoading from '@settings/_lib/components/stages-builder/stages-list/stages-list-loading';
 
@@ -35,16 +35,16 @@ const StagesListPage = (): React.ReactElement => {
 		>
 			<Box>
 				{!!orderedStages.length && (
-					<KbDraggableList<IApplicationStage>
+					<KbDraggableList<IStagesListItem>
 						items={orderedStages}
 						onReorder={handleReorder}
-						getId={(item) => item._id}
+						getId={({_id}) => _id}
 						dragOnWholeItem
-						isItemDisabled={(stage) => stage.fixed}
+						isItemDisabled={({fixed}) => fixed}
 						renderItem={(stage, index, _handle, isDragging) => (
 							<StagesListItem
 								stage={stage}
-								order={index + 1}
+								stageOrder={index + 1}
 								isDragging={isDragging}
 								onDelete={handleDeleteStage}
 							/>

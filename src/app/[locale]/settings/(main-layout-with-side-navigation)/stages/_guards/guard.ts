@@ -9,8 +9,7 @@ export const isAllowedToAccessStagesList = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	if (!user || !user?.permissions) return false;
-	const {isVisible} = SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesListPage({user, websiteSettings}) || {};
+	const {isVisible = false} = SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesListPage({user, websiteSettings}) || {};
 
-	return !!isVisible;
+	return isVisible;
 };
