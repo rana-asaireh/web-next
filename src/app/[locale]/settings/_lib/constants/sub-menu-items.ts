@@ -390,7 +390,7 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('stages_builder'),
-			route: STAGES_BUILDER_ROUTES.STAGES_BUILDER(websiteSettings),
+			route: getRouteWithLocale({route: STAGES_BUILDER_ROUTES.STAGES_BUILDER(websiteSettings)}),
 			routesToActivate: [
 				STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST,
 				STAGES_BUILDER_ROUTES.STAGES_BUILDER_LIST
