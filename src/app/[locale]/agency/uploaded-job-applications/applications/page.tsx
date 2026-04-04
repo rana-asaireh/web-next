@@ -14,8 +14,9 @@ import {AgencyItemDetails} from '@agency/_lib/components/agency-item-details';
 import {useAgencyDetails} from '@agency/_lib/hooks/use-agency-details';
 import {useRouter} from 'next/navigation';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
-import {UploadedJobApplicationsSecondaryHeader} from '@agency/_lib/components/applications/uploaded-job-applications/uploaded-job-applications-secondary-header';
+import {UploadedJobApplicationsSecondaryHeader} from '@agency/_lib/components/applications/uploaded-job-applications-secondary-header';
 import AgencyApplicationsListItem from '@agency/_lib/components/shared-applications/agency-applications-list-item';
+import {AgencyCandidateTabs} from '@agency/_lib/components/applications/agency-candidate-tabs';
 
 const UploadedJobApplicationsPage = (): React.ReactNode => {
 	const t = useTranslations('agency');
@@ -25,7 +26,7 @@ const UploadedJobApplicationsPage = (): React.ReactNode => {
 		agencyId,
 		isLoading,
 		page,
-		pages,
+		totalPages,
 		totalDocs,
 		uploadedJobApplications,
 		uploadedJobApplicationsError,
@@ -40,12 +41,13 @@ const UploadedJobApplicationsPage = (): React.ReactNode => {
 		<>
 			<KbBackWithTitle title={title} withBack route={AGENCY_ROUTES.AGENCY_LIST} />
 			<KbLink href={AGENCY_ROUTES.AGENCY_JOB_DETAILS({jobId})} underline="always">
-				View Job Details
+				{t('view_job_derails')}
 			</KbLink>
+			<AgencyCandidateTabs />
 			<KbPrimaryListLayout
 				isLoading={isLoading}
 				page={page}
-				pages={pages}
+				pages={totalPages}
 				totalDocs={totalDocs}
 				searchResetConfig={{
 					keysToRevalidate: [AGENCY_APIS.GET_UPLOADED_JOB_APPLICATIONS({jobId})]

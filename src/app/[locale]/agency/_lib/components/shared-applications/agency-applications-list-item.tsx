@@ -38,13 +38,11 @@ const AgencyApplicationsListItem = ({
 	const {name} = created_by || {} || {};
 	const cityName = getFieldTranslation({field: current_city_of_residence, locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: current_country_of_residence, locale, translationKey: 'job_post'});
-	const profilePictureSrc = profile_picture
-		? getStreamableFileUrl({
-				id: profile_picture,
-				fileApiConfig: FILE_API_CONFIG,
-				isServerSide: true
-			})
-		: undefined;
+	const profilePictureSrc = getStreamableFileUrl({
+		id: profile_picture,
+		fileApiConfig: FILE_API_CONFIG,
+		isServerSide: true
+	});
 	const agencyApplicationsListItemData = generateAgencyApplicationsListItemData({
 		jssi,
 		application_reference_id,
@@ -60,7 +58,7 @@ const AgencyApplicationsListItem = ({
 	return (
 		<KbListPrimaryCard>
 			<Flex
-				direction={{base: 'column', md: 'row'}}
+				direction={{base: 'column', sm: 'row'}}
 				gap="md"
 				align={{md: 'center'}}
 				justify="space-between"
@@ -139,7 +137,7 @@ const AgencyApplicationsListItem = ({
 						</Flex>
 					</Stack>
 				</Group>
-				{fromUploadedJobApplications && years_of_experience && (
+				{fromUploadedJobApplications && years_of_experience ? (
 					<Flex
 						align="center"
 						justify="center"
@@ -150,8 +148,8 @@ const AgencyApplicationsListItem = ({
 						bdrs="lg"
 						w="100%"
 						h="100%"
-						maw={170}
-						mih={170}
+						maw={{sm: 170}}
+						mih={{sm: 170}}
 					>
 						<Text fz="20px" fw="bold">
 							{years_of_experience}
@@ -160,7 +158,7 @@ const AgencyApplicationsListItem = ({
 							{t('number_of_vacancies')}
 						</Text>
 					</Flex>
-				)}
+				) : null}
 			</Flex>
 		</KbListPrimaryCard>
 	);

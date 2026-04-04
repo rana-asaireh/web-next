@@ -210,7 +210,10 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 		{
 			label: t('agency_profile'),
 			route: AGENCY_ROUTES.AGENCY_SHARED_JOBS(user?._id || ''),
-			routesToActivate: [],
+			routesToActivate: [
+				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION,
+				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES
+			],
 			icon: IconUser,
 			...USER_AGENCY_PERMISSIONS.canViewAgencyTab()
 		}
@@ -344,7 +347,9 @@ export const mainSideNavLinkAdminUser = ({
 			routesToActivate: [
 				AGENCY_ROUTES.AGENCY_LIST,
 				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
-				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS
+				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS,
+				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION,
+				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES
 			],
 			isVisible: AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
@@ -498,4 +503,5 @@ export const mainSideNavLinkAdminUser = ({
 				}).isVisible && !!defaultPageFormSettings
 		}
 	];
+	// eslint-disable-next-line max-lines
 };

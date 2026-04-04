@@ -108,3 +108,9 @@ export const SPISICAL_FIELD_KEYS = {
 	AVAILABILITY: 'availability',
 	VISA_EXPIRY_DATE: 'visa_expiry_date'
 } as const;
+export const APPLICATION_STATUS = {
+	REJECTED: '0',
+	ACCEPTED: '1',
+	PENDING: '2',
+	COMPLETED: '3'
+};

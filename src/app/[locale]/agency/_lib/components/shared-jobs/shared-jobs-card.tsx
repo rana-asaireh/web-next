@@ -32,7 +32,6 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 	const {job_city, job_country} = extra_details || {};
 	const cityName = getFieldTranslation({field: job_city?.[0], locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: job_country, locale, translationKey: 'job_post'});
-	const encodedJobTitle = encodeURIComponent(title);
 	const uploadedJobApplicationQueryParams = new URLSearchParams();
 	if (!uploadedJobApplicationQueryParams.has('jobId')) uploadedJobApplicationQueryParams.set('jobId', _id);
 	if (!uploadedJobApplicationQueryParams.has('agencyId')) uploadedJobApplicationQueryParams.set('agencyId', agencyId);
@@ -43,10 +42,8 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 				isAdminUser
 					? AGENCY_ROUTES.TALENT_ACQUISITION_AGENCY_APPLICATION({jobId: _id, id: agencyId})
 					: isAgencyCandidateProtectedWorkFlow
-						? AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES({
-								jobId: _id,
-								jobTitle: encodedJobTitle,
-								id: agencyId
+						? getRouteWithLocale({
+								route: `${AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES}?${uploadedJobApplicationQueryParams}`
 							})
 						: getRouteWithLocale({
 								route: `${AGENCY_ROUTES.UPLOADED_JOB_APPLICATION}?${uploadedJobApplicationQueryParams}`

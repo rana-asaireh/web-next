@@ -107,6 +107,11 @@
 		"uploaded_on": "Uploaded On",
 		"uploaded_by": "Uploaded by",
 		"current_stage": "Current Stage",
-		"in_complete_profile": "Incomplete Profile"
+		"in_complete_profile": "Incomplete Profile",
+		"view_job_derails": "View Job Details",
+		"agency_candidates": "Agency Candidates",
+		"agency_applications": "Applications",
+		"delete_candidate_content": "Are you sure you want to delete {name}?",
+ 		"delete_candidate_title": "Delete Candidate"
  	}
 }

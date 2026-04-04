@@ -76,7 +76,8 @@ const KbPrimaryListLayout = ({
 	searchCustomConfigs,
 	customPageKey = 'page',
 	numberOfLoadingActions,
-	updateOnSubmit
+	updateOnSubmit,
+	withSearch = false
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 
@@ -129,6 +130,7 @@ const KbPrimaryListLayout = ({
 				searchCustomConfigs={searchCustomConfigs}
 				subHeaderChildren={subHeaderChildren}
 				updateOnSubmit={updateOnSubmit}
+				withSearch={withSearch}
 			/>
 			{isLoading ? contentLoadingComponent : children}
 

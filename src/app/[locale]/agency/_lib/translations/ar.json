@@ -103,6 +103,11 @@
 		"uploaded_on": "تاريخ الرفع",
 		"uploaded_by": "تم الرفع بواسطة",
 		"current_stage": "المرحلة الحالية",
-		"in_complete_profile": "الملف الشخصي غير مكتمل"
+		"in_complete_profile": "الملف الشخصي غير مكتمل",
+ 		"view_job_derails": "عرض تفاصيل الوظيفة",
+		"agency_candidates": "مرشحون الوكالة",
+		"agency_applications": "طلبات الوكالة",
+		"delete_candidate_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"delete_candidate_title": "حذف المرشح"
 	}
 }

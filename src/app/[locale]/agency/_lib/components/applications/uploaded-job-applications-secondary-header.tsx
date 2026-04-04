@@ -6,6 +6,7 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {useSharedJobsDetails} from '@agency/_lib/hooks/use-shared-jobs-details';
+import {Flex} from '@mantine/core';
 
 export const UploadedJobApplicationsSecondaryHeader = ({
 	jobPostId,
@@ -19,7 +20,7 @@ export const UploadedJobApplicationsSecondaryHeader = ({
 	const {downloadBulkCvTemplate, isDownloadingSharedJobsTemplate} = useSharedJobsDetails({agencyId});
 
 	return (
-		<>
+		<Flex direction={{base: 'column', md: 'row'}} gap="md" align="center" w={'100%'}>
 			<KbButton
 				schema={{
 					size: 'lg',
@@ -33,6 +34,6 @@ export const UploadedJobApplicationsSecondaryHeader = ({
 			/>
 			<UploadCvModal jobPostId={jobPostId} agencyId={agencyId} />
 			<ImportBulkCv jobPostId={jobPostId} agencyId={agencyId} />
-		</>
+		</Flex>
 	);
 };

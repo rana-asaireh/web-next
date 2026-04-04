@@ -30,7 +30,8 @@ export const generateAgencyApplicationsListItemData = ({
 			value: full_name,
 			valueColor: 'inherit',
 			fontSize: '15px',
-			fw: 500
+			fw: 500,
+			name: 'full_name'
 		},
 		{
 			value: location,

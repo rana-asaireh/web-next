@@ -123,7 +123,7 @@ export interface IAgencyApplicationsListItemDataProps {
 	original_registration_form?: string;
 	current_stage?: string;
 	t: ITranslateFunction;
-	location: string;
+	location?: string;
 }
 export interface IAgencyApplicationsListItemDataReturns {
 	label?: string;
@@ -133,6 +133,7 @@ export interface IAgencyApplicationsListItemDataReturns {
 	valueTextTransform?: string;
 	fontSize?: string;
 	fw?: number;
+	name?: string;
 }
 /**
  * Formatted agency applicants list

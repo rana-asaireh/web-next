@@ -4,15 +4,7 @@ export const AGENCY_ROUTES = {
 	AGENCY_SHARED_JOBS: (userId: string): string => `/agency/agency-details/${userId}/shared-jobs`,
 	AGENCY_DETAILS_SHARED_JOBS: '/agency/agency-details/[agencyId]/shared-jobs',
 	AGENCY_BASE_ROUTE: (agencyId: string): string => `/agency/agency-details/${agencyId}`,
-	UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES: ({
-		jobTitle,
-		jobId,
-		id
-	}: {
-		jobTitle: string;
-		jobId: string;
-		id: string;
-	}): string => `/agency/uploaded-job-applications/agency-candidates;jobTitle=${jobTitle};jobId=${jobId};id=${id}`,
+	UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES: `/agency/uploaded-job-applications/agency-candidates`,
 	UPLOADED_JOB_APPLICATION: `/agency/uploaded-job-applications/applications`,
 	TALENT_ACQUISITION_AGENCY_APPLICATION: ({jobId, id}: {jobId: string; id: string}): string =>
 		`/admin/talent-acquisition/application/${jobId}?agency=${id}`,

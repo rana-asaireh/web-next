@@ -15,7 +15,6 @@ import {
 export const useUploadedJobApplications = (): UploadedJobApplicationsReturns => {
 	const searchParams = useSearchParams();
 	const locale = useLocale() as LANGUAGES_ABBREVIATION;
-
 	const params = new URLSearchParams(searchParams);
 	const queryString = params.toString();
 	const jobId = params.get('jobId') || '';
@@ -30,7 +29,7 @@ export const useUploadedJobApplications = (): UploadedJobApplicationsReturns => 
 	const {data: jobPostData} = useKbFetch<IAgencyJobPostList>({
 		url: `${JOBS_API_LINKS.GET_JOB_DETAILS({jobId})}?agency=${agencyId}`
 	});
-	const {page, pages, totalDocs, docs} = uploadedJobApplicationsData || {};
+	const {page, totalDocs, docs, totalPages} = uploadedJobApplicationsData || {};
 	const title = getFieldTranslation({
 		field: jobPostData,
 		locale,
@@ -42,7 +41,7 @@ export const useUploadedJobApplications = (): UploadedJobApplicationsReturns => 
 		agencyId,
 		isLoading,
 		page,
-		pages,
+		totalPages,
 		totalDocs,
 		uploadedJobApplications: docs,
 		uploadedJobApplicationsError,
