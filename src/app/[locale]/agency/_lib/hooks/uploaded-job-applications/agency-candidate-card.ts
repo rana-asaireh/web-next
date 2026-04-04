@@ -1,5 +1,5 @@
 import {useTranslations} from 'use-intl';
-import {formatDate, getStreamableFileUrl, kbFetch} from '@bloovo/web-core/utils';
+import {formatDate, getStreamableFileUrl, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {generateAgencyApplicationsListItemData} from '@agency/_lib/utils/agency';
 import {APPLICATION_STATUS} from '@agency/_lib/constants/constant';
@@ -35,6 +35,7 @@ export const useAgencyCandidateCard = ({
 		recruiter_response,
 		job_post
 	} = applicant;
+	const candidate_name = full_name || `${first_name || ''} ${last_name || ''}`;
 	const profilePictureSrc = getStreamableFileUrl({
 		id: profile_picture,
 		fileApiConfig: FILE_API_CONFIG,
@@ -61,6 +62,11 @@ export const useAgencyCandidateCard = ({
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [AGENCY_APIS.GET_AGENCY_CANDIDATES({jobId: job_post})]
 			});
+			showSuccessToast({
+				message: t('candidate_deleted_successfully', {
+					name: candidate_name
+				})
+			});
 			onCloseDeleteModal();
 		});
 	};
@@ -72,7 +78,7 @@ export const useAgencyCandidateCard = ({
 		onOpenDeleteModal,
 		onCloseDeleteModal,
 		id: _id,
-		candidate_name: full_name || `${first_name || ''} ${last_name || ''}`,
+		candidate_name,
 		handleDelete,
 		isLoadingDeleteCandidate
 	};

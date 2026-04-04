@@ -112,6 +112,7 @@
 		"agency_candidates": "Agency Candidates",
 		"agency_applications": "Applications",
 		"delete_candidate_content": "Are you sure you want to delete {name}?",
- 		"delete_candidate_title": "Delete Candidate"
+ 		"delete_candidate_title": "Delete Candidate",
+		"candidate_deleted_successfully": "{name} deleted successfully"
  	}
 }

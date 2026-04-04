@@ -108,6 +108,7 @@
 		"agency_candidates": "مرشحون الوكالة",
 		"agency_applications": "طلبات الوكالة",
 		"delete_candidate_content": "هل أنت متأكد أنك تريد حذف {name}؟",
-		"delete_candidate_title": "حذف المرشح"
+		"delete_candidate_title": "حذف المرشح",
+		"candidate_deleted_successfully": "تم حذف {name} بنجاح"
 	}
 }
