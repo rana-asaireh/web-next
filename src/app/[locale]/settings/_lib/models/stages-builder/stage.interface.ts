@@ -93,8 +93,8 @@ export interface IStagesListItemProps {
 }
 
 export interface IStagesListProps {
-	orderedStages: IApplicationStage[];
-	handleReorder: (items: IApplicationStage[]) => void;
+	orderedStages: IStagesListItem[];
+	handleReorder: (items: IStagesListItem[]) => void;
 	handleDeleteStage: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
 	templateId?: string;
 }
