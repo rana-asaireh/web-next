@@ -9,9 +9,8 @@ export const isAllowedToAccessStageTemplateUpdate = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	if (!user || !user?.permissions) return false;
-	const {isVisible} =
+	const {isVisible = false} =
 		SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStageTemplateUpdatePage({user, websiteSettings}) || {};
 
-	return !!isVisible;
+	return isVisible;
 };

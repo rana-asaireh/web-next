@@ -11,7 +11,7 @@ import {useStagesListActions} from '@settings/_lib/hooks/stages-builder/stages-l
 import {StageTemplateDetailCard} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-detail-card';
 import {StageTemplateUpdateHeader} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stages-template-update-header';
 import {StagesList} from '@settings/_lib/components/stages-builder/stages-list/stages-list';
-import StagesListLoading from '@settings/_lib/components/stages-builder/stages-list/stages-list-loading';
+import StageTemplateUpdateFormLoading from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-update-form-loading';
 import {IStageTemplate} from '@settings/_lib/models/stages-builder/stage.interface';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
@@ -32,7 +32,7 @@ const StageTemplateUpdatePage = (): React.ReactElement => {
 	return (
 		<KbPrimaryListLayout
 			headerSecondaryChildren={<StageTemplateUpdateHeader templateId={id} />}
-			contentLoading={<StagesListLoading />}
+			contentLoading={<StageTemplateUpdateFormLoading />}
 			isLoading={isLoadingTemplate || isLoadingStages}
 			error={templateError || stagesError}
 			page={page}

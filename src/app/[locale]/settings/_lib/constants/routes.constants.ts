@@ -205,7 +205,7 @@ const STAGES_BUILDER_LIST = '/settings/stages';
 export const STAGES_BUILDER_ROUTES = {
 	STAGES_BUILDER: (websiteSettings?: IWebsiteSettings): string => {
 		if (websiteSettings?.stage_templates_enabled) {
-			return getRouteWithLocale({route: STAGES_BUILDER_TEMPLATE_LIST});
+			return STAGES_BUILDER_TEMPLATE_LIST;
 		}
 
 		return STAGES_BUILDER_LIST;

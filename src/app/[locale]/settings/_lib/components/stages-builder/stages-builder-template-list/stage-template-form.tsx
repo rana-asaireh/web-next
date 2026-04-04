@@ -20,10 +20,12 @@ export const StageTemplateForm = ({
 			<form onSubmit={handleSubmit(onSubmit, handleFormErrors)}>
 				{isLoadingLanguages ? (
 					<Stack gap="md">
-						<Skeleton height={24} w={150} />
-						<Skeleton height={40} />
-						<Skeleton height={24} w={150} />
-						<Skeleton height={40} />
+						{Array.from({length: 2}).map((_, index) => (
+							<Stack key={index} gap="xs">
+								<Skeleton height={24} w={150} />
+								<Skeleton height={40} />
+							</Stack>
+						))}
 					</Stack>
 				) : (
 					<Stack pb="md">
