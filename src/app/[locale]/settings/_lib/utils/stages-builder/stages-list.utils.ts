@@ -1,18 +1,18 @@
-import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface';
+import {IStagesListItem} from '@settings/_lib/models/stages-builder/stage.interface';
 
 // The user dragged exactly one stage. It's the one that jumped
 // the farthest between its old position and its new position.
 export const findDraggedStage = (
-	stagesAfterDrag: IApplicationStage[],
-	stagesBeforeDrag: IApplicationStage[]
-): {stage: IApplicationStage; newIndex: number} | null => {
+	stagesAfterDrag: IStagesListItem[],
+	stagesBeforeDrag: IStagesListItem[]
+): {stage: IStagesListItem; newIndex: number} | null => {
 	// Build a lookup: stage _id -> its position before the drag happened
 	// e.g. if stagesBeforeDrag = [StageA, StageB, StageC]
 	// then positionBeforeDrag = Map { "stageA_id" => 0, "stageB_id" => 1, "stageC_id" => 2 }
 	const positionBeforeDrag = new Map(stagesBeforeDrag.map((stage, position) => [stage._id, position]));
 
 	// We'll track which stage moved the farthest
-	let draggedStage: IApplicationStage | undefined;
+	let draggedStage: IStagesListItem | undefined;
 	let draggedToIndex = -1;
 	let largestMove = 0;
 
@@ -43,7 +43,7 @@ export const findDraggedStage = (
 
 // Fixed stages live at the edges (e.g. "New Application" at start, "Hired" at end).
 // A non-fixed stage can't be dropped between two fixed ones.
-export const isDroppedOnFixedStagesZone = (stages: IApplicationStage[], droppedAtIndex: number): boolean => {
+export const isDroppedOnFixedStagesZone = (stages: IStagesListItem[], droppedAtIndex: number): boolean => {
 	const previousStage = stages[droppedAtIndex - 1];
 	const nextStage = stages[droppedAtIndex + 1];
 
