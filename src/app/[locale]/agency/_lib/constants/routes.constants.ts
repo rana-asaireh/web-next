@@ -6,7 +6,7 @@ export const AGENCY_TAB_KEYS = {
 	PENDING_SHARED_APPLICATIONS: 'pending-shared-applications',
 	COMPLETED_SHARED_APPLICATIONS: 'completed-shared-applications',
 	EMPLOYEES: 'employees',
-	SHARED_DOCUMENTS: '/shared-documents'
+	SHARED_DOCUMENTS: 'shared-documents'
 } as const;
 
 export const AGENCY_ROUTES = {
