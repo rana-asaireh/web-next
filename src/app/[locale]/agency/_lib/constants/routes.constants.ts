@@ -12,34 +12,34 @@ export const AGENCY_TAB_KEYS = {
 export const AGENCY_ROUTES = {
 	AGENCY_LIST: '/agency/list',
 	AGENCY_APPLICATIONS_DETAILS: 'agency/application-details',
-	AGENCY_SHARED_JOBS: (userId: string): string => `/agency/agency-details/${userId}/shared-jobs`,
-	AGENCY_DETAILS_SHARED_JOBS: '/agency/agency-details/[agencyId]/shared-jobs',
-	AGENCY_DETAILS: '/agency/agency-details/[agencyId]',
+	AGENCY_SHARED_JOBS: (userId: string): string => `/agency/${userId}/shared-jobs`,
+	AGENCY_SHARED_DOCUMENTS: '/agency/[agencyId]/shared-documents',
+	AGENCY_DETAILS_SHARED_JOBS: '/agency/[agencyId]/shared-jobs',
+	AGENCY_DETAILS: '/agency/[agencyId]',
 	AGENCY_BASE_ROUTE: ({agencyId, selectedTab}: {agencyId: string; selectedTab: string}): string => {
 		switch (selectedTab) {
 			case AGENCY_TAB_KEYS.SHARED_JOBS:
 				return getRouteWithLocale({route: `/agency/agency-details/${agencyId}/${AGENCY_TAB_KEYS.SHARED_JOBS}`});
 			case AGENCY_TAB_KEYS.PENDING_SHARED_APPLICATIONS:
 				return getRouteWithLocale({
-					route: `/agency/agency-details/${agencyId}/${AGENCY_TAB_KEYS.PENDING_SHARED_APPLICATIONS}`
+					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.PENDING_SHARED_APPLICATIONS}`
 				});
 
 			case AGENCY_TAB_KEYS.COMPLETED_SHARED_APPLICATIONS:
 				return getRouteWithLocale({
-					route: `/agency/agency-details/${agencyId}/${AGENCY_TAB_KEYS.COMPLETED_SHARED_APPLICATIONS}`
+					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.COMPLETED_SHARED_APPLICATIONS}`
 				});
 
 			case AGENCY_TAB_KEYS.EMPLOYEES:
-				return getRouteWithLocale({route: `/agency/agency-details/${agencyId}/${AGENCY_TAB_KEYS.EMPLOYEES}`});
+				return getRouteWithLocale({route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.EMPLOYEES}`});
 
 			case AGENCY_TAB_KEYS.SHARED_DOCUMENTS:
 				return getRouteWithLocale({
-					route: `/agency/agency-details/${agencyId}/${AGENCY_TAB_KEYS.SHARED_DOCUMENTS}`
+					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.SHARED_DOCUMENTS}`
 				});
 			default:
 				return `/agency/agency-details/${agencyId}${selectedTab}`;
 		}
-	},
-	AGENCY_SHARED_DOCUMENTS: '/agency/agency-details/[agencyId]/shared-documents'
+	}
 };
 export const AGENCY_DYNAMIC_ROUTES = [AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS, AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS];
