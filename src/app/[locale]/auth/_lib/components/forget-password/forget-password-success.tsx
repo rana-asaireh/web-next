@@ -8,7 +8,6 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {ForgetPasswordType} from '@auth/_lib/models/forget-password.type';
 import AuthInfoSection from '@auth/_lib/components/auth-info-section/auth-info-section';
 import {IconCircleCheck} from '@tabler/icons-react';
-import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 
 const ForgetPasswordSuccess: React.FC<{
@@ -41,22 +40,20 @@ const ForgetPasswordSuccess: React.FC<{
 					</Text>
 				</Stack>
 				<Box>
-					<KbFormButtonWrapper>
-						<KbButton
-							schema={{
-								fullWidth: true,
-								label: t('forget_password_page.go_home'),
-								size: 'lg'
-							}}
-							onClick={() =>
-								handleRouting({
-									targetUrl: '/auth',
-									router,
-									withLocale: false
-								})
-							}
-						/>
-					</KbFormButtonWrapper>
+					<KbButton
+						schema={{
+							fullWidth: false,
+							label: t('forget_password_page.go_home'),
+							size: 'lg'
+						}}
+						onClick={() =>
+							handleRouting({
+								targetUrl: '/auth',
+								router,
+								withLocale: false
+							})
+						}
+					/>
 				</Box>
 			</Stack>
 		</AuthInfoSection>

@@ -12,12 +12,12 @@ import {RecaptchaActionEnum} from '@core-adapter/_lib/constant/recaptcha.enum';
 import useRecaptcha from '@core-adapter/_lib/hooks/use-recaptcha';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {SubmitHandler} from 'react-hook-form';
-import {getForgetPasswordInputSchema} from '@auth/_lib/utils/forget-password-inputs-schema';
+import {getForgetPasswordSchema} from '@auth/_lib/utils/forget-password-schema';
 import {useTranslations} from 'next-intl';
 
 export const useForgetPassword = ({emailType}: {emailType: ForgetPasswordType}): IUseForgetPassword => {
 	const t = useTranslations('auth');
-	const forgetPasswordSchema = getForgetPasswordInputSchema({t});
+	const forgetPasswordSchema = getForgetPasswordSchema({t});
 	const [isRedirecting, startTransition] = useTransition();
 	const [submitted, setSubmitted] = useState(false);
 	const {error, setErrors, resetErrors} = useError();
