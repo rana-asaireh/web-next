@@ -15,11 +15,6 @@ export interface ISharedDocumentsList extends IElasticResponse {
 export interface ISharedDocumentsReturn {
 	documentsList: ISharedDocumentsList | undefined;
 	isLoading: boolean;
-	sharedDocumentsRequiredPermissions: {
-		add: string[];
-		deleteRestore: string[];
-		edit: string[];
-	};
 	onClickEditButton: ({document}: {document: ISharedDocuments}) => void;
 	onClickDeleteButton: ({
 		document,
@@ -58,11 +53,6 @@ export interface IDocumentFormModalProps extends IDocumentFormModalBase {
 }
 export interface IDocumentFormCardProps {
 	document: ISharedDocuments;
-	requiredPermissions: {
-		add: string[];
-		deleteRestore: string[];
-		edit: string[];
-	};
 	onClickEditButton: ({document}: {document: ISharedDocuments}) => void;
 	onClickDeleteButton: ({
 		document,

@@ -25,12 +25,6 @@ export const useSharedDocuments = ({agencyId}: {agencyId: string}): ISharedDocum
 		shouldHitApi: !!agencyId
 	});
 
-	const sharedDocumentsRequiredPermissions = {
-		add: [],
-		edit: [],
-		deleteRestore: []
-	};
-
 	const onClickEditButton = ({document}: {document: ISharedDocuments}) => {
 		setSelectedDocument(document);
 		openCreateDocModal();
@@ -57,7 +51,6 @@ export const useSharedDocuments = ({agencyId}: {agencyId: string}): ISharedDocum
 		isLoading,
 		onClickDeleteButton,
 		onClickEditButton,
-		sharedDocumentsRequiredPermissions,
 		isCreateDocModalOpen,
 		onCloseEmployeeForm,
 		openCreateDocModal,

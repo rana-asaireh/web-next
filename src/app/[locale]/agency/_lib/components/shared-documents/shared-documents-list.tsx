@@ -20,8 +20,7 @@ export const SharedDocumentsList = ({agencyId}: {agencyId: string}): React.React
 		isCreateDocModalOpen,
 		onCloseEmployeeForm,
 		openCreateDocModal,
-		selectedDocument,
-		sharedDocumentsRequiredPermissions
+		selectedDocument
 	} = useSharedDocuments({agencyId});
 	const {totalPages, page} = documentsList || {
 		page: 1,
@@ -56,7 +55,6 @@ export const SharedDocumentsList = ({agencyId}: {agencyId: string}): React.React
 						<SharedDocumentsCard
 							key={document._id}
 							document={document}
-							requiredPermissions={sharedDocumentsRequiredPermissions}
 							onClickEditButton={onClickEditButton}
 							onClickDeleteButton={onClickDeleteButton}
 						/>

@@ -13,7 +13,6 @@ import {FILES_ROUTES} from '@files/_lib/constants/routes.constants';
 
 export const SharedDocumentsCard = ({
 	document,
-	requiredPermissions,
 	onClickEditButton,
 	onClickDeleteButton
 }: IDocumentFormCardProps): React.ReactElement => {
@@ -41,7 +40,6 @@ export const SharedDocumentsCard = ({
 					</Flex>
 					<Flex justify="center" mt="md">
 						<KbListSecondaryCardActions
-							requiredPermissions={requiredPermissions}
 							item={{
 								...document,
 								canDeleted: !deleted,
