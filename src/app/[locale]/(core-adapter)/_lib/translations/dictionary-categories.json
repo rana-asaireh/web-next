@@ -1055,6 +1055,17 @@
             "name": "Alert Templates"
           }
         }
-	  }
+	  },
+		{
+			"key": "sms_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات الرسائل"
+				},
+				"EN": {
+					"name": "SMS Settings"
+				}
+			}
+		}
 	]
 }
