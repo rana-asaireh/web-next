@@ -1,6 +1,6 @@
 import React from 'react';
 import {Box} from '@mantine/core';
-import bgLogin from '@public/images/login/bg-login.png';
+import bgLogin from '@public/images/login/bg-login.webp';
 
 const AuthInfoSection: React.FC<{children: React.ReactNode}> = ({children}) => {
 	return (
