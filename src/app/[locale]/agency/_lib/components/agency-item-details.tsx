@@ -1,4 +1,3 @@
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {Box, Divider, Flex, SimpleGrid, Stack, Text, useDirection} from '@mantine/core';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {AgencyActionType, IAgencyListItemProps} from '@agency/_lib/models/agency.interface';
@@ -12,6 +11,7 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {ReactNode} from 'react';
 import {IconShieldCheckFilled} from '@tabler/icons-react';
 import {useSearchParams} from 'next/navigation';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): ReactNode => {
 	const t = useTranslations('agency');
@@ -35,15 +35,7 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 
 	return (
 		<>
-			<KbListPrimaryCard
-				schema={{
-					p: 'md',
-					shadow: 'sm',
-					withBorder: false,
-					bdrs: 'lg',
-					h: 'fit-content'
-				}}
-			>
+			<KbListPrimaryCard>
 				<Stack gap="md">
 					<Flex justify="space-between" gap="sm">
 						<Text style={{wordBreak: 'break-all'}}>

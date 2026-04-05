@@ -23,7 +23,7 @@ export const AgencyDetails = ({agencyId}: {agencyId: string}): React.ReactNode =
 				<Box display={{md: 'none', base: 'block'}}>
 					<KbBackWithTitle title={t('details')} withBack route={AGENCY_ROUTES.AGENCY_LIST} />
 				</Box>
-				<AgencyItemDetails agency={agency} queryString={''} statistics={statistics} />
+				<AgencyItemDetails agency={agency} statistics={statistics} />
 			</Grid.Col>
 			<Grid.Col span={{base: 12, md: 9}}>
 				<AgencyDetailsTabs handleChangeTab={handleChangeTab} agencyTabs={agencyTabs} />
