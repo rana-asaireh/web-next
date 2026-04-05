@@ -7,16 +7,12 @@ import {IconPlus} from '@tabler/icons-react';
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {SharedDocumentsCard} from '@agency/_lib/components/shared-documents/shared-documents-card';
-import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
 import {KbButton} from '@bloovo/web-core/ui';
-import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {CreateDocumentModal} from '@agency/_lib/components/shared-documents/create-document-modal';
 
 export const SharedDocumentsList = ({agencyId}: {agencyId: string}): React.ReactElement => {
 	const t = useTranslations('agency');
 	const {
-		page,
-		totalPages,
 		isLoading,
 		documentsList,
 		onClickEditButton,
@@ -27,6 +23,10 @@ export const SharedDocumentsList = ({agencyId}: {agencyId: string}): React.React
 		selectedDocument,
 		sharedDocumentsRequiredPermissions
 	} = useSharedDocuments({agencyId});
+	const {totalPages, page} = documentsList || {
+		page: 1,
+		totalPages: 1
+	};
 
 	return (
 		<KbPrimaryListLayout
@@ -38,18 +38,16 @@ export const SharedDocumentsList = ({agencyId}: {agencyId: string}): React.React
 				keysToRevalidate: [AGENCY_APIS.GET_SHARED_DOCUMENTS({agencyId})]
 			}}
 			headerSecondaryChildren={
-				<KbProtected {...SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
-					<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-						<KbButton
-							schema={{
-								label: t('create_new'),
-								size: 'lg',
-								leftSection: <IconPlus size={20} stroke={2} />
-							}}
-							onClick={openCreateDocModal}
-						/>
-					</Box>
-				</KbProtected>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
+					<KbButton
+						schema={{
+							label: t('upload_new_document'),
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
+						}}
+						onClick={openCreateDocModal}
+					/>
+				</Box>
 			}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}}>

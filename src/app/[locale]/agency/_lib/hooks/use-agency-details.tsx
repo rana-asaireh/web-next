@@ -1,41 +1,56 @@
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {IAgency} from '@agency/_lib/models/agency.interface';
-import {AGENCY_APIS} from '@agency/_lib/constants/apis';
-import {useTranslations} from 'next-intl';
-import {AGENCY_DYNAMIC_ROUTES, AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
-import {getAgencyTabs} from '@agency/_lib/utils/get-agency-tabs';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {useCurrentUserContext} from '@providers/current-user-provider';
-import {isAdmin} from '@users/_lib/utils/user-type';
-import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 import {
+	IAgency,
 	IAgencyDetailsProps,
 	IAgencyDetailsReturn,
 	IAgencyDetailsStatistics
-} from '@agency/_lib/models/agency-details.interface';
+} from '@agency/_lib/models/agency.interface';
+import {AGENCY_APIS} from '@agency/_lib/constants/apis';
+import {useLocale} from 'next-intl';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {isAdmin} from '@users/_lib/utils/user-type';
+import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
+import useAgencyListActions from '@agency/_lib/hooks/use-agency-list-actions';
+import {useDisclosure} from '@mantine/hooks';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
-export const useAgencyDetails = ({agencyId, router}: IAgencyDetailsProps): IAgencyDetailsReturn => {
-	const t = useTranslations('agency');
-	const agencyTabs = getAgencyTabs({t, agencyId});
+export const useAgencyDetails = ({agencyId}: IAgencyDetailsProps): IAgencyDetailsReturn => {
 	const {userFullData} = useCurrentUserContext();
+	const [opened, {open, close}] = useDisclosure(false);
+	const locale = useLocale();
 	const {type: userType} = (userFullData as IAdminUserData & IJobseekerUserData) || {};
 	const isAdminUser = isAdmin({userType});
+	const {onSubmit} = useAgencyListActions({});
+	const {data: statistics} = useKbFetch<IAgencyDetailsStatistics>({
+		url: AGENCY_APIS.GET_AGENCY_STATISTICS({agencyId})
+	});
 	const {data: agency} = useKbFetch<IAgency>({
 		url: AGENCY_APIS.GET_BY_ID({agencyId}),
 		shouldHitApi: isAdminUser
 	});
-	const agencyData = isAdminUser ? agency : userFullData;
-	const {data: statistics} = useKbFetch<IAgencyDetailsStatistics>({
-		url: AGENCY_APIS.GET_AGENCY_STATISTICS({agencyId})
-	});
-	const handleChangeTab = ({value}: {value: string}) => {
-		// when build the pages we need to make a switch case for each tab to push the right path
-		if (AGENCY_DYNAMIC_ROUTES.includes(value)) {
-			router.push(getRouteWithLocale({route: `${AGENCY_ROUTES.AGENCY_BASE_ROUTE(agencyId)}${value}`}));
-		} else {
-			router.push(`${AGENCY_ROUTES.AGENCY_BASE_ROUTE(agencyId)}${value}`);
-		}
+	const {country, city, name, deleted, email, phone_number} = agency || {};
+	const {jobs_assigned, jobs_active, profiles_uploaded} = statistics || {
+		jobs_assigned: 0,
+		jobs_active: 0,
+		profiles_uploaded: 0
 	};
+	const cityName = getFieldTranslation({field: city, locale, translationKey: 'job_post'});
+	const countryName = getFieldTranslation({field: country, locale, translationKey: 'job_post'});
 
-	return {agency: (agencyData as IAgency) || null, handleChangeTab, agencyTabs, statistics: statistics || null};
+	return {
+		opened,
+		open,
+		close,
+		onSubmit,
+		name,
+		deleted,
+		email,
+		phone_number,
+		jobs_assigned,
+		jobs_active,
+		profiles_uploaded,
+		cityName,
+		countryName,
+		agency
+	};
 };

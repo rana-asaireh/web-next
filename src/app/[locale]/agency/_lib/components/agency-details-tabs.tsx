@@ -7,6 +7,7 @@ import {useTranslations} from 'next-intl';
 import {IKbTab} from '@bloovo/web-core/ui';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {usePathname} from 'next/navigation';
+import {getActiveTab} from '@agency/_lib/utils/agency';
 
 export const AgencyDetailsTabs = ({
 	handleChangeTab,
@@ -17,7 +18,6 @@ export const AgencyDetailsTabs = ({
 }): React.ReactNode => {
 	const t = useTranslations('agency');
 	const pathname = usePathname();
-	const activeTab = agencyTabs.find((tab) => pathname.includes(tab.value))?.value || agencyTabs[0]?.value;
 
 	return (
 		<>
@@ -50,7 +50,7 @@ export const AgencyDetailsTabs = ({
 					fw: 300
 				}}
 				onTabChange={(value) => handleChangeTab({value})}
-				activeTab={activeTab}
+				activeTab={getActiveTab({tabs: agencyTabs, pathname})}
 				tabListSchema={{
 					grow: true,
 					w: '100%',

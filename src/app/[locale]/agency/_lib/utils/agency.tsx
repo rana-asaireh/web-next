@@ -1,7 +1,10 @@
 import {IKbTab} from '@bloovo/web-core/ui';
-import {ITranslateFunction} from '@bloovo/web-core/models';
 import {SharedDocumentsList} from '@agency/_lib/components/shared-documents/shared-documents-list';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
+export const getActiveTab = ({tabs, pathname}: {tabs: IKbTab[]; pathname: string}): string => {
+	return tabs.find((tab) => pathname.includes(tab.value))?.value || tabs[0]?.value;
+};
 export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: string}): IKbTab[] => {
 	return [
 		{

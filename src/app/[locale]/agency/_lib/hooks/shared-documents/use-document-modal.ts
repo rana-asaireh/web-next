@@ -2,13 +2,13 @@ import {useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useEffect} from 'react';
 import {useSharedDocumentsActions} from '@agency/_lib/hooks/shared-documents/use-shared-documents-actions';
-import {getDocumentFormSchema} from '@agency/_lib/utils/get-document-form-schema';
 import {
 	IAgencyShearedDocumentsFormData,
 	IDocumentFormModalBase,
 	IDocumentFormModalReturn,
 	ISharedDocuments
 } from '@agency/_lib/models/shared-documents.interface';
+import {getDocumentFormSchema} from '@agency/_lib/utils/agency.schema';
 
 /**
  * Hook for managing employee form modal logic
@@ -31,53 +31,26 @@ export const useDocumentModal = ({
 		inputSchema
 	});
 	const handleClose = () => {
-		form.reset({
-			description: '',
-			file_key: '',
-			file_name: ''
-		});
-		form.clearErrors();
+		form.reset(getDefaultValues({}));
 		onClose();
 	};
 	const {onSubmit: submitAction, isSubmitting} = useSharedDocumentsActions({
 		closeModal: handleClose
 	});
-	const getDefaultValues = ({document}: {document: ISharedDocuments | null}) => {
-		if (!document) {
-			return {
-				description: '',
-				file_key: '',
-				file_name: ''
-			};
-		}
+	const getDefaultValues = ({document}: {document?: ISharedDocuments | null}) => {
+		const {description = '', file_key = '', file_name = ''} = document ?? {};
 
-		return {
-			description: document?.description || '',
-			file_key: document?.file_key || '',
-			file_name: document?.file_name || ''
-		};
+		return {description, file_key, file_name};
 	};
 
 	useEffect(() => {
 		form.reset(getDefaultValues({document: selectedDocument}));
 
 		return () => {
-			form.reset({
-				description: '',
-				file_key: '',
-				file_name: ''
-			});
+			form.reset(getDefaultValues({}));
 		};
 	}, [selectedDocument]);
-	useEffect(() => {
-		return () => {
-			form.reset({
-				description: '',
-				file_key: '',
-				file_name: ''
-			});
-		};
-	}, []);
+
 	const handleSubmit = async (formData: IAgencyShearedDocumentsFormData) => {
 		const actionType = isEditMode ? 'update' : 'create';
 		const payload = {

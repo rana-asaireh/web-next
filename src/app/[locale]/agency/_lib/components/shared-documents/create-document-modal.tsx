@@ -15,7 +15,6 @@ export const CreateDocumentModal = ({
 	agencyId
 }: IDocumentFormModalProps): React.ReactElement => {
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
-
 	const {isEditMode, isSubmitting, handleSubmit, form, inputSchema, handleClose} = useDocumentModal({
 		onClose,
 		selectedDocument,
@@ -40,9 +39,9 @@ export const CreateDocumentModal = ({
 		>
 			<FormProvider {...form}>
 				<form onSubmit={form.handleSubmit(handleSubmit, handleFormErrors)}>
-					<Grid gutter="md">
+					<Grid>
 						{inputSchema.map((schema) => (
-							<Grid.Col key={schema.name} span={schema.columnsSpan}>
+							<Grid.Col key={schema.name} span={12}>
 								<KbInputsRenderer
 									inputSchema={schema}
 									onFileUploadEnd={onFileUploadEnd}

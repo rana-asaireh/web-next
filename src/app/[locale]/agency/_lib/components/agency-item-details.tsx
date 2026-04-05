@@ -1,49 +1,44 @@
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {Box, Divider, Flex, SimpleGrid, Stack, Text, useDirection} from '@mantine/core';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
-import {AgencyActionType, IAgencyListItemProps} from '@agency/_lib/models/agency.interface';
+import {AgencyActionType} from '@agency/_lib/models/agency.interface';
 import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import AgencyFormModal from '@agency/_lib/components/agency-form-modal';
-import {useLocale, useTranslations} from 'next-intl';
-import useAgencyListActions from '@agency/_lib/hooks/use-agency-list-actions';
-import {useDisclosure} from '@mantine/hooks';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 import {IconShieldCheckFilled} from '@tabler/icons-react';
 import {useSearchParams} from 'next/navigation';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {useAgencyDetails} from '@agency/_lib/hooks/use-agency-details';
 
-export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): ReactNode => {
+export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => {
 	const t = useTranslations('agency');
 	const tCore = useTranslations('core');
 	const {dir} = useDirection();
-	const locale = useLocale();
-	const {country, city, name, deleted, email, phone_number} = agency || {};
-	const {jobs_assigned, jobs_active, profiles_uploaded} = statistics || {
-		jobs_assigned: 0,
-		jobs_active: 0,
-		profiles_uploaded: 0
-	};
-	const {onSubmit} = useAgencyListActions({});
 	const searchParams = useSearchParams();
 	const searchParamsUrl = new URLSearchParams(searchParams);
 	if (!searchParamsUrl.get('page')) searchParamsUrl.set('page', '1');
 	const queryString = searchParamsUrl.toString();
-	const [opened, {open, close}] = useDisclosure(false);
-	const cityName = getFieldTranslation({field: city, locale, translationKey: 'job_post'});
-	const countryName = getFieldTranslation({field: country, locale, translationKey: 'job_post'});
+	const {
+		agency,
+		opened,
+		open,
+		close,
+		onSubmit,
+		name,
+		deleted,
+		email,
+		phone_number,
+		jobs_assigned,
+		jobs_active,
+		profiles_uploaded,
+		cityName,
+		countryName
+	} = useAgencyDetails({agencyId});
 
 	return (
 		<>
-			<KbListPrimaryCard
-				schema={{
-					p: 'md',
-					shadow: 'sm',
-					withBorder: false,
-					bdrs: 'lg',
-					h: 'fit-content'
-				}}
-			>
+			<KbListPrimaryCard>
 				<Stack gap="md">
 					<Flex justify="space-between" gap="sm">
 						<Text style={{wordBreak: 'break-all'}}>
@@ -55,6 +50,7 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 						<KbListSecondaryCardActions
 							item={{
 								...agency,
+								_id: agency?._id ?? '',
 								canDeleted: !deleted,
 								canRestore: deleted
 							}}

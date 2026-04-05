@@ -48,7 +48,7 @@ export const SharedDocumentsCard = ({
 								canRestore: deleted
 							}}
 							t={t}
-							onClickDeleteButton={({actionType, item: _item}) =>
+							onClickDeleteButton={({actionType}) =>
 								onClickDeleteButton({document, actionType: actionType as ActionType})
 							}
 							onClickEditButton={() => onClickEditButton({document})}

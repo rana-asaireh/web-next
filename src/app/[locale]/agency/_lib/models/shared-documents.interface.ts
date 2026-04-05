@@ -15,8 +15,6 @@ export interface ISharedDocumentsList extends IElasticResponse {
 export interface ISharedDocumentsReturn {
 	documentsList: ISharedDocumentsList | undefined;
 	isLoading: boolean;
-	page: number;
-	totalPages: number;
 	sharedDocumentsRequiredPermissions: {
 		add: string[];
 		deleteRestore: string[];

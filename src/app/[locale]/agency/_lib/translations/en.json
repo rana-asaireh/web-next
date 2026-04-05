@@ -50,7 +50,7 @@
 		"description": "Description",
 		"create_document_success": "Document {value} uploaded successfully!",
 		"update_document_success": "Document {value} updated successfully!",
-		"delete_document_success": "Document {value} deleted successfully!"
-
+		"delete_document_success": "Document {value} deleted successfully!",
+"upload_new_document": "Upload new document"
 	}
 }

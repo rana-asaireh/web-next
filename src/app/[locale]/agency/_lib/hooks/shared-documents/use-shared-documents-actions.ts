@@ -9,10 +9,9 @@ import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 /**
- * Hook for managing agency employee actions like create, update, delete, and restore.
+ * Hook for managing Shared Documents Actions  like create, update, delete, and restore.
  * @param   options - The hook's configuration options.
  * @param {() => void} [options.closeModal] - An optional function to close a modal after a successful action.
- * @returns {IUseAgencyEmployeeListActionsReturn} An object containing the `onSubmit` async function and the `isSubmitting` boolean state.
  */
 export const useSharedDocumentsActions = ({
 	closeModal
@@ -24,9 +23,7 @@ export const useSharedDocumentsActions = ({
 } => {
 	const t = useTranslations('agency');
 	const [isSubmitting, setIsSubmitting] = useTransition();
-
 	const {setErrors} = useError();
-
 	const documentsActions = () => {
 		return {
 			create: async ({...payload}: FieldValues) => {
@@ -51,17 +48,6 @@ export const useSharedDocumentsActions = ({
 						method: 'DELETE'
 					}
 				);
-			},
-			restore: async ({...payload}: FieldValues) => {
-				await kbFetch(
-					AGENCY_APIS.DELETE_SHARED_DOCUMENT({
-						agencyId: payload?.agencyId,
-						documentId: payload._id
-					}),
-					{
-						method: 'DELETE'
-					}
-				);
 			}
 		};
 	};
@@ -71,7 +57,7 @@ export const useSharedDocumentsActions = ({
 			try {
 				const actions = documentsActions();
 
-				await actions[actionType](formValue);
+				await actions[actionType as 'create' | 'update' | 'delete'](formValue);
 
 				showSuccessToast({
 					message: getSuccessMessage({actionType, document: formValue})
@@ -81,7 +67,7 @@ export const useSharedDocumentsActions = ({
 						`${AGENCY_APIS.GET_SHARED_DOCUMENTS({agencyId: formValue?.agencyId || formValue?.agency})}`
 					]
 				});
-				if (actionType !== 'delete') closeModal?.();
+				closeModal?.();
 			} catch (error) {
 				setErrors(error as Errors);
 			}

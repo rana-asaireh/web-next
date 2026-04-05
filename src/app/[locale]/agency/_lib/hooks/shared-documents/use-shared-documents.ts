@@ -15,24 +15,16 @@ export const useSharedDocuments = ({agencyId}: {agencyId: string}): ISharedDocum
 	const searchParams = useSearchParams();
 	const [isCreateDocModalOpen, {open: openCreateDocModal, close: closeCreateDocModal}] = useDisclosure(false);
 	const [selectedDocument, setSelectedDocument] = useState<ISharedDocuments | null>(null);
-	const {onSubmit} = useSharedDocumentsActions({closeModal: openCreateDocModal});
+	const {onSubmit} = useSharedDocumentsActions({});
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');
 	const queryString = params.toString();
 
-	const {data, isLoading} = useKbFetch<ISharedDocumentsList>({
+	const {data: documentsList, isLoading} = useKbFetch<ISharedDocumentsList>({
 		url: `${AGENCY_APIS.GET_SHARED_DOCUMENTS({agencyId})}?${queryString}`,
 		shouldHitApi: !!agencyId
 	});
 
-	const documentsList = data;
-	const page = documentsList?.page || 1;
-	const totalPages = documentsList?.totalPages || 1;
-	// const sharedDocumentsRequiredPermissions = {
-	// 	add: [],
-	// 	edit: AGENCY_EMPLOYEE_PERMISSIONS.canUpdateEmployee().requiredPermissions || [],
-	// 	deleteRestore: AGENCY_EMPLOYEE_PERMISSIONS.canDeleteRestoreEmployee().requiredPermissions || []
-	// };
 	const sharedDocumentsRequiredPermissions = {
 		add: [],
 		edit: [],
@@ -63,8 +55,6 @@ export const useSharedDocuments = ({agencyId}: {agencyId: string}): ISharedDocum
 	return {
 		documentsList,
 		isLoading,
-		page,
-		totalPages,
 		onClickDeleteButton,
 		onClickEditButton,
 		sharedDocumentsRequiredPermissions,
