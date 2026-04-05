@@ -10,6 +10,7 @@ import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {useSharedDocumentsActions} from '@agency/_lib/hooks/shared-documents/use-shared-documents-actions';
 import {useDisclosure} from '@mantine/hooks';
 import {useState} from 'react';
+import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
 
 export const useSharedDocuments = ({agencyId}: {agencyId: string}): ISharedDocumentsReturn => {
 	const searchParams = useSearchParams();
@@ -33,6 +34,12 @@ export const useSharedDocuments = ({agencyId}: {agencyId: string}): ISharedDocum
 		setSelectedDocument(null);
 		closeCreateDocModal();
 	};
+
+	const requiredPermissions = {
+		add: AGENCY_PERMISSIONS.canCreateAgencySharedDocuments().requiredPermissions || [],
+		deleteRestore: AGENCY_PERMISSIONS.canDeleteAgencySharedDocuments().requiredPermissions || [],
+		edit: AGENCY_PERMISSIONS.canEditAgencySharedDocuments().requiredPermissions || []
+	};
 	const onClickDeleteButton = async ({
 		document,
 		actionType
@@ -54,6 +61,7 @@ export const useSharedDocuments = ({agencyId}: {agencyId: string}): ISharedDocum
 		isCreateDocModalOpen,
 		onCloseEmployeeForm,
 		openCreateDocModal,
-		selectedDocument
+		selectedDocument,
+		requiredPermissions
 	};
 };

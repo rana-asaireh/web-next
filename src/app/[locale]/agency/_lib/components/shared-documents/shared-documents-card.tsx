@@ -14,7 +14,8 @@ import {FILES_ROUTES} from '@files/_lib/constants/routes.constants';
 export const SharedDocumentsCard = ({
 	document,
 	onClickEditButton,
-	onClickDeleteButton
+	onClickDeleteButton,
+	requiredPermissions
 }: IDocumentFormCardProps): React.ReactElement => {
 	const t = useTranslations('agency');
 	const {file_name, description, updated_at, deleted, file_key} = document;
@@ -45,6 +46,7 @@ export const SharedDocumentsCard = ({
 								canDeleted: !deleted,
 								canRestore: deleted
 							}}
+							requiredPermissions={requiredPermissions}
 							t={t}
 							onClickDeleteButton={({actionType}) =>
 								onClickDeleteButton({document, actionType: actionType as ActionType})

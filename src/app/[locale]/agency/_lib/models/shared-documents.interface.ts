@@ -27,6 +27,11 @@ export interface ISharedDocumentsReturn {
 	onCloseEmployeeForm: () => void;
 	openCreateDocModal: () => void;
 	selectedDocument: ISharedDocuments | null;
+	requiredPermissions: {
+		add: string[];
+		edit: string[];
+		deleteRestore: string[];
+	};
 }
 export interface IAgencyShearedDocumentsFormData {
 	description: string;
@@ -61,4 +66,9 @@ export interface IDocumentFormCardProps {
 		document: ISharedDocuments;
 		actionType: ActionType;
 	}) => Promise<void>;
+	requiredPermissions: {
+		add: string[];
+		edit: string[];
+		deleteRestore: string[];
+	};
 }

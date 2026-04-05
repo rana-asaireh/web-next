@@ -9,6 +9,8 @@ import {useTranslations} from 'next-intl';
 import {SharedDocumentsCard} from '@agency/_lib/components/shared-documents/shared-documents-card';
 import {KbButton} from '@bloovo/web-core/ui';
 import {CreateDocumentModal} from '@agency/_lib/components/shared-documents/create-document-modal';
+import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 
 export const SharedDocumentsList = ({agencyId}: {agencyId: string}): React.ReactElement => {
 	const t = useTranslations('agency');
@@ -20,7 +22,8 @@ export const SharedDocumentsList = ({agencyId}: {agencyId: string}): React.React
 		isCreateDocModalOpen,
 		onCloseEmployeeForm,
 		openCreateDocModal,
-		selectedDocument
+		selectedDocument,
+		requiredPermissions
 	} = useSharedDocuments({agencyId});
 	const {totalPages, page} = documentsList || {
 		page: 1,
@@ -38,14 +41,16 @@ export const SharedDocumentsList = ({agencyId}: {agencyId: string}): React.React
 			}}
 			headerSecondaryChildren={
 				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
-					<KbButton
-						schema={{
-							label: t('upload_new_document'),
-							size: 'lg',
-							leftSection: <IconPlus size={20} stroke={2} />
-						}}
-						onClick={openCreateDocModal}
-					/>
+					<KbProtected {...AGENCY_PERMISSIONS.canCreateAgencySharedDocuments()}>
+						<KbButton
+							schema={{
+								label: t('upload_new_document'),
+								size: 'lg',
+								leftSection: <IconPlus size={20} stroke={2} />
+							}}
+							onClick={openCreateDocModal}
+						/>
+					</KbProtected>
 				</Box>
 			}
 		>
@@ -57,6 +62,7 @@ export const SharedDocumentsList = ({agencyId}: {agencyId: string}): React.React
 							document={document}
 							onClickEditButton={onClickEditButton}
 							onClickDeleteButton={onClickDeleteButton}
+							requiredPermissions={requiredPermissions}
 						/>
 					);
 				})}
