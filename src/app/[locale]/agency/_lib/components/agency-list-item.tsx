@@ -113,7 +113,7 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 				</Stack>
 			</KbListPrimaryCard>
 
-			<AgencyFormModal opened={opened} onClose={close} agency={agency} queryString={queryString} />
+			<AgencyFormModal opened={opened} onClose={close} agency={agency} queryString={queryString || ''} />
 		</>
 	);
 }
