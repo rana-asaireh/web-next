@@ -8,14 +8,15 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {useRouter} from 'next/navigation';
 import {useTranslations} from 'next-intl';
-import {useAgencyDetails} from '@agency/_lib/hooks/use-agency-details';
+import {getAgencyTabs} from '@agency/_lib/utils/agency';
 
 export const AgencyDetails = ({agencyId}: {agencyId: string}): React.ReactNode => {
 	const router = useRouter();
 	const t = useTranslations('agency');
-	const {agency, handleChangeTab, agencyTabs, statistics} = useAgencyDetails({agencyId, router});
-
-	if (!agency) return null;
+	const agencyTabs = getAgencyTabs({t, agencyId});
+	const handleChangeTab = ({value}: {value: string}) => {
+		router.push(`${AGENCY_ROUTES.AGENCY_BASE_ROUTE({agencyId, selectedTab: value})}`);
+	};
 
 	return (
 		<Grid>
@@ -23,7 +24,7 @@ export const AgencyDetails = ({agencyId}: {agencyId: string}): React.ReactNode =
 				<Box display={{md: 'none', base: 'block'}}>
 					<KbBackWithTitle title={t('details')} withBack route={AGENCY_ROUTES.AGENCY_LIST} />
 				</Box>
-				<AgencyItemDetails agency={agency} statistics={statistics} />
+				<AgencyItemDetails agencyId={agencyId} />
 			</Grid.Col>
 			<Grid.Col span={{base: 12, md: 9}}>
 				<AgencyDetailsTabs handleChangeTab={handleChangeTab} agencyTabs={agencyTabs} />
