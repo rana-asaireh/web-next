@@ -6,17 +6,17 @@ import {
 	IUseAgencyEmployeeListReturn
 } from '@agency/_lib/models/agency-employee.interface';
 import {useSearchParams} from 'next/navigation';
-import {AGENCY_EMPLOYEE_PERMISSIONS} from '@agency/_lib/permissions/agency-employee.permissions';
 import {useState} from 'react';
 import {useDisclosure} from '@mantine/hooks';
 import useAgencyEmployeeListActions from '@agency/_lib/hooks/use-agency-employee-list-actions';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
+import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
 
 /**
  * Hook for fetching and managing agency employee list data.
  *
  * @param {object} options - The hook's configuration options.
- * @param {string} [options.queryString] - The query string for filtering and pagination.
+ * @param {string} [options.agencyId] - the agenceId to fetch employees
  * @returns {IUseAgencyEmployeeListReturn} Object containing employee list data.
  */
 const useAgencyEmployeeList = ({agencyId}: {agencyId: string}): IUseAgencyEmployeeListReturn => {
@@ -37,8 +37,8 @@ const useAgencyEmployeeList = ({agencyId}: {agencyId: string}): IUseAgencyEmploy
 	});
 	const agencyEmployeeRequiredPermissions = {
 		add: [],
-		edit: AGENCY_EMPLOYEE_PERMISSIONS.canUpdateEmployee().requiredPermissions || [],
-		deleteRestore: AGENCY_EMPLOYEE_PERMISSIONS.canDeleteRestoreEmployee().requiredPermissions || []
+		edit: AGENCY_PERMISSIONS.canUpdateEmployee().requiredPermissions || [],
+		deleteRestore: AGENCY_PERMISSIONS.canDeleteRestoreEmployee().requiredPermissions || []
 	};
 
 	const onClickEditButton = ({employee}: {employee: IAgencyEmployee}) => {

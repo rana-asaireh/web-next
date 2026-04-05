@@ -27,6 +27,7 @@ export const UserProvider = ({
 	isLoadingSettings?: boolean;
 }): JSX.Element => {
 	const {currentUserPermissions: permissions, userLightData, userFullData, loading} = useCurrentUser();
+
 	const {isAllowedToAccessRoute, isPermissionCheckComplete} = useLayoutGuard({
 		userFullData: {...userFullData, permissions, accessToken: userLightData?.accessToken} as IUserFullData
 	});

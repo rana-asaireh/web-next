@@ -49,5 +49,14 @@ export const AGENCY_PERMISSIONS = {
 		return {
 			isVisible: hasSuperAdminPermission({userPermissions}) || type === 'Agency'
 		};
-	}
+	},
+	canCreateEmployee: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.AGENCY_EMPLOYEE_CREATE]
+	}),
+	canDeleteRestoreEmployee: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.AGENCY_EMPLOYEE_DELETE]
+	}),
+	canUpdateEmployee: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.AGENCY_EMPLOYEE_UPDATE]
+	})
 };

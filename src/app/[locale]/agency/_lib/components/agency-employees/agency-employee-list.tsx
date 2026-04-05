@@ -9,7 +9,7 @@ import AgencyEmployeeListLoading from './agency-employee-list-loading';
 import EmployeeFormModal from '@agency/_lib/components/agency-employees/employee-form-modal';
 import AgencyEmployeeItem from '@agency/_lib/components/agency-employees/agency-employee-item';
 
-const AgencyEmployeeList = ({agencyId}: IAgencyEmployeeListProps): React.ReactNode => {
+export const AgencyEmployeeList = ({agencyId}: IAgencyEmployeeListProps): React.ReactNode => {
 	const {
 		employeeList,
 		isLoading,
@@ -58,5 +58,3 @@ const AgencyEmployeeList = ({agencyId}: IAgencyEmployeeListProps): React.ReactNo
 		</KbPrimaryListLayout>
 	);
 };
-
-export default AgencyEmployeeList;

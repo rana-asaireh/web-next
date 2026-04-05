@@ -5,7 +5,7 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
 import {AGENCY_EMPLOYEE_APIS} from '@agency/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {IUseAgencyEmployeeListActionsReturn, IAgencyEmployee} from '@agency/_lib/models/agency-employee.interface';
+import {IUseAgencyEmployeeListActionsReturn} from '@agency/_lib/models/agency-employee.interface';
 import {useError} from '@bloovo/web-core/hooks';
 import {useSearchParams} from 'next/navigation';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
@@ -63,7 +63,7 @@ export const useAgencyEmployeeListActions = ({
 			await actions[actionType](formValue);
 
 			showSuccessToast({
-				message: getSuccessMessage({actionType, employee: formValue as IAgencyEmployee})
+				message: getSuccessMessage({actionType, employee: formValue})
 			});
 
 			await revalidateByBaseApiKeys({
@@ -78,19 +78,15 @@ export const useAgencyEmployeeListActions = ({
 		}
 	};
 
-	const getSuccessMessage = ({actionType}: {actionType: ActionType; employee: IAgencyEmployee}): string => {
-		switch (actionType) {
-			case 'create':
-				return t('employee_added_successfully');
-			case 'update':
-				return t('employee_updated_successfully');
-			case 'delete':
-				return t('employee_deleted_successfully');
-			case 'restore':
-				return t('employee_restored_successfully');
-			default:
-				return '';
-		}
+	const getSuccessMessage = ({actionType, employee}: {actionType: ActionType; employee: FieldValues}): string => {
+		const messages: Record<ActionType, string> = {
+			create: t('employee_added_successfully', {value: `${employee.first_name} ${employee.last_name}`}),
+			update: t('employee_updated_successfully', {value: `${employee.first_name} ${employee.last_name}`}),
+			delete: t('employee_deleted_successfully', {value: `${employee.first_name} ${employee.last_name}`}),
+			restore: t('employee_restored_successfully', {value: `${employee.first_name} ${employee.last_name}`})
+		};
+
+		return messages[actionType] || '';
 	};
 
 	return {

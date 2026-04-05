@@ -16,8 +16,8 @@ export const AGENCY_ROUTES = {
 	AGENCY_SHARED_DOCUMENTS: '/agency/[agencyId]/shared-documents',
 	AGENCY_DETAILS_SHARED_JOBS: '/agency/[agencyId]/shared-jobs',
 	AGENCY_DETAILS: '/agency/[agencyId]',
-	AGENCY_EMPLOYEES: `/agency/agency-details/[agencyId]/employees`,
-	AGENCY_ADMIN_EMPLOYEES: `/agency/details/[agencyId]/employees`,
+	AGENCY_EMPLOYEES: `/agency/[agencyId]/employees`,
+	// AGENCY_ADMIN_EMPLOYEES: `/agency/details/[agencyId]/employees`,
 	AGENCY_BASE_ROUTE: ({agencyId, selectedTab}: {agencyId: string; selectedTab: string}): string => {
 		switch (selectedTab) {
 			case AGENCY_TAB_KEYS.SHARED_JOBS:
@@ -46,6 +46,6 @@ export const AGENCY_ROUTES = {
 };
 export const AGENCY_DYNAMIC_ROUTES = [
 	AGENCY_ROUTES.AGENCY_DETAILS,
-	AGENCY_ROUTES.AGENCY_EMPLOYEES,
-	AGENCY_ROUTES.AGENCY_ADMIN_EMPLOYEES
+	AGENCY_ROUTES.AGENCY_EMPLOYEES
+	// AGENCY_ROUTES.AGENCY_ADMIN_EMPLOYEES
 ];
