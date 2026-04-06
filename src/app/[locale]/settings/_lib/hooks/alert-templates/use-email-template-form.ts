@@ -63,7 +63,7 @@ export const useEmailTemplateForm = ({
 	// Fetch checklist variables for custom templates
 	const {data: checklistVariables} = useKbFetch<string[]>({
 		url: ALERT_TEMPLATES_API_LINKS.CHECKLIST_VARIABLES,
-		shouldHitApi: isAddTemplateMode
+		shouldHitApi: isCustomTemplate
 	});
 
 	// Get layout content from the general category's layout template
@@ -118,10 +118,21 @@ export const useEmailTemplateForm = ({
 	// Format languages for tab display
 	const languageTabs = formatLanguagesAsTabs({languages});
 
-	// Format template variables for display - use checklist variables when creating, otherwise use template variables
-	const templateVariables = isAddTemplateMode
-		? formatTemplateVariables({variables: checklistVariables || []})
-		: formatTemplateVariables({variables: selectedTemplate?.email_variables});
+	// Collect default variables from all pre-defined templates (not just layout which has none)
+	const allPredefinedTemplates = emailTemplates ? Object.values(emailTemplates).flat() : [];
+	const defaultVariables = Array.from(
+		new Set(allPredefinedTemplates.flatMap((template) => template.email_variables || []))
+	);
+
+	const templateBaseVariables = isAddTemplateMode
+		? defaultVariables
+		: Array.from(new Set([...(selectedTemplate?.email_variables || []), ...defaultVariables]));
+
+	const combinedVariables = isCustomTemplate
+		? Array.from(new Set([...(checklistVariables || []), ...templateBaseVariables]))
+		: selectedTemplate?.email_variables || [];
+
+	const templateVariables = formatTemplateVariables({variables: combinedVariables});
 
 	// Helper to get form data based on selected template
 	const getFormData = (): IEmailTemplateFormData =>
@@ -178,7 +189,7 @@ export const useEmailTemplateForm = ({
 				isAddTemplateMode,
 				languageTabs,
 				defaultLanguage: defaultLanguage?.abbreviation.toUpperCase() as LANGUAGES_ABBREVIATION,
-				checklistVariables: checklistVariables || []
+				checklistVariables: combinedVariables
 			});
 
 			const actions = handleEmailTemplateActions({
