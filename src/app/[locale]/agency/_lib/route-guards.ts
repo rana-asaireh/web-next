@@ -3,7 +3,7 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {AGENCY_ROUTES} from './constants/routes.constants';
 import {isAllowedToAccessAgencyList} from '@agency/list/_guards/guard';
-import {isAllowedToAccessAgencyDetails} from '@agency/agency-details/[agencyId]/_guards/guard';
+import {isAllowedToAccessAgencyDetails} from '@agency/[agencyId]/_guards/guard';
 import {isAllowedToAccessAgencyUploadedJobApplications} from '@agency/uploaded-job-applications/applications/_guards/guard';
 
 export const AGENCY_GUARDS: IGuards = {
