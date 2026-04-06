@@ -5,9 +5,9 @@ const DashboardPrimarySectionCardWrapper: React.FC<{
 	headerChildren?: React.ReactNode;
 }> = ({children, headerChildren}) => {
 	return (
-		<Card p="md" bg="#fff" radius="sm" withBorder={true} h="100%">
+		<Card p="md" bg="#fff" radius="lg" h="100%">
 			{headerChildren && (
-				<CardSection withBorder inheritPadding py="md">
+				<CardSection withBorder inheritPadding py={10} c="dark.9">
 					{headerChildren}
 				</CardSection>
 			)}

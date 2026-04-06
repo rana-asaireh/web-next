@@ -1,18 +1,17 @@
 export interface IDashboardTopKeywordsSearch {
-	topKeyword: {
-		doc_count_error_upper_bound: string;
-		sum_other_doc_count: string;
-		buckets: {
-			key: string;
-			doc_count: string;
-		}[];
+	search?: {
+		total_searches: number;
+		common_keywords: {
+			docs: {
+				_id: string;
+				count: number;
+			}[];
+		};
 	};
-	total: {
-		value?: string;
-	};
-	totalDocs: {
+	totalDocs?: {
 		value?: number;
 	};
+	total_searches?: number;
 }
 
 export interface IUseTopKeywordsSearchWrapperResponse {

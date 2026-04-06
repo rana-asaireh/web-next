@@ -1,34 +1,30 @@
 export interface IDashboardJobsVsApplications {
-	totalNumberOfViews: string;
-	avgViewsPerJobPost: string;
-	applicationRatio: string;
+	total_number_of_views: number;
+	avg_views_per_job_post: number;
+	application_ratio: number;
 	stats: IStat[];
-	total: ITotal;
-	maxDocs: IMaxDocs;
-	minDate: string;
-	yearsDropdown: string[];
+	total: {
+		job_applications: number;
+		avg: number;
+	};
+	max_docs: {
+		job_post: number;
+		job_applications: number;
+	};
+	years_dropdown?: string[];
+	min_date?: string;
+	jobs_vs_applications?: IDashboardJobsVsApplications;
 }
 
 export interface IStat {
-	keyAsString: string;
-	jobPost: string;
-	jobApplication: string;
-	key: string;
-}
-
-interface ITotal {
-	jobPosts: string;
-	jobApplications: string;
-	avg: string;
-}
-
-interface IMaxDocs {
-	jobPosts: string;
-	jobApplications: string;
+	key_as_string: string;
+	job_post: number;
+	job_application: number;
+	key: number;
 }
 
 export interface IApplicationsStatsChartData {
-	jobs?: string;
+	jobs?: number;
 	applicationsVsJobs?: string;
-	applications?: string;
+	applications?: number;
 }

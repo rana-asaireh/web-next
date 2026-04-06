@@ -6,82 +6,76 @@ import {
 import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
-import {FieldValues, useFormContext} from 'react-hook-form';
+import {FieldValues, useFormContext, useWatch} from 'react-hook-form';
 import {useEffect, useState} from 'react';
-import useDashboardFilterByTimePeriod from '@dashboard/_lib/components/dashboard-filter-by-time-period/hooks/use-dashboard-filter-by-time-period';
-import {
-	DashboardFilterByTimePeriodInputKeyType,
-	IDashboardFilterByTimeDefaultInputData
-} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
+import useDashboardFilterLocation from '@dashboard/_lib/components/dashboard-filter-location/hooks/use-dashboard-filter-location';
+import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {LOCATION_KEYS_MAP} from '@dashboard/_lib/constants/constants';
 
-export const useDashboardJobsByLocations =
-	(): IUseDashboardJobsByLocationsResponse => {
-		const {watch} = useFormContext<IDashboardFormData>();
-		const searchParams = useSearchParams();
-		const [queryParams, setQueryParams] = useState<FieldValues>({});
+export const useDashboardJobsByLocations = (): IUseDashboardJobsByLocationsResponse => {
+	const {control} = useFormContext<IDashboardFormData>();
+	const searchParams = useSearchParams();
+	const [queryParams, setQueryParams] = useState<FieldValues>({
+		jobsByCountriesAndCitiesFilter: 'yearly',
+		jobs_by_country_year: '2026',
+		vacancy_analysis_type: 'country'
+	});
 
-		const [timeFrame, dateFrom, dateTo, yearly, locationType, jobStatus] =
-			watch([
-				'timeFrameLocation',
-				'dateFromLocation',
-				'dateToLocation',
-				'yearlyLocation',
-				'locationType',
-				'jobStatus'
-			]);
-		const isFilterByCountry = locationType == 'country';
+	const timeFrame = useWatch({control, name: 'timeFrameLocation'});
+	const dateFrom = useWatch({control, name: 'dateFromLocation'});
+	const dateTo = useWatch({control, name: 'dateToLocation'});
+	const yearly = useWatch({control, name: 'yearlyLocation'});
+	const locationType = useWatch({control, name: 'locationType'});
+	const jobStatus = useWatch({control, name: 'jobStatusLocation'});
 
-		const queryString = convertSearchParamsToQueryString({
-			searchParams: queryParams
-		});
+	const isFilterByCountry = locationType == 'country';
 
-		const {data: jobsByLocationData, isLoading} =
-			useKbFetch<IDashboardByLocations>({
-				url: `${API_LINKS.DASHBOARD_BY_LOCATION}${queryString}`,
-				swrOptions: {
-					revalidateOnMount: true
-				}
-			});
+	const queryString = convertSearchParamsToQueryString({
+		searchParams: queryParams
+	});
 
-		const {data: yearsOfVacancy} = useKbFetch<string[]>({
-			url: API_LINKS.VACANCIES_YEARS
-		});
-		const jobsByLocationsHeaderInputData: IDashboardFilterByTimeDefaultInputData =
-			{
-				yearsDropdown: yearsOfVacancy?.slice(1),
-				minDate: jobsByLocationData?.minDate
-			};
-		const {getQueryParamsBasedOnTimeOptions} =
-			useDashboardFilterByTimePeriod({
-				defaultInputData: jobsByLocationsHeaderInputData || {},
-				inputKey: DashboardFilterByTimePeriodInputKeyType.Location
-			});
-		useEffect(() => {
-			const paramsUrl: FieldValues = getQueryParamsBasedOnTimeOptions({
-				additionalParams: {locationType},
-				searchParams
-			});
-			if (jobStatus) {
-				paramsUrl.jobStatus = jobStatus;
-			} else {
-				delete paramsUrl.jobStatus;
-			}
-			setQueryParams(paramsUrl);
-		}, [
-			dateFrom,
-			dateTo,
-			yearly,
-			timeFrame,
-			locationType,
-			jobStatus,
-			searchParams
-		]);
+	const {data: jobsByLocationData, isLoading} = useKbFetch<IDashboardByLocations>({
+		url: `${API_LINKS.DASHBOARD_BY_LOCATION}?${queryString}`,
+		swrOptions: {
+			revalidateOnMount: true
+		}
+	});
 
-		return {
-			jobsByLocationData,
-			jobsByLocationsHeaderInputData,
-			isLoading,
-			isFilterByCountry
-		};
+	const jobsByLocationsHeaderInputData: IDashboardFilterByTimeDefaultInputData = {
+		yearsDropdown: jobsByLocationData?.years_dropdown,
+		minDate: jobsByLocationData?.min_date,
+		keysMap: LOCATION_KEYS_MAP
 	};
+
+	const {getQueryParamsBasedOnTimeOptions} = useDashboardFilterLocation({
+		defaultInputData: {keysMap: LOCATION_KEYS_MAP}
+	});
+
+	useEffect(() => {
+		const paramsUrl: FieldValues = getQueryParamsBasedOnTimeOptions({
+			additionalParams: {vacancy_analysis_type: locationType},
+			searchParams
+		});
+		if (JSON.stringify(paramsUrl) !== JSON.stringify(queryParams)) {
+			setQueryParams(paramsUrl);
+		}
+	}, [
+		dateFrom,
+		dateTo,
+		yearly,
+		timeFrame,
+		locationType,
+		jobStatus,
+		searchParams,
+		getQueryParamsBasedOnTimeOptions,
+		queryParams
+	]);
+
+	return {
+		jobsByLocationData,
+		jobsByLocationsHeaderInputData,
+		isLoading,
+		isFilterByCountry
+	};
+};

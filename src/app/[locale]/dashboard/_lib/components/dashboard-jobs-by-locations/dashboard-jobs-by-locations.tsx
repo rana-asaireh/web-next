@@ -12,19 +12,20 @@ import {KbNoResult} from '@bloovo/web-core/ui';
 
 const DashboardJobsByLocations = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
-	const {jobsByLocationData, isLoading, isFilterByCountry} =
-		useDashboardJobsByLocations();
+	const {jobsByLocationData, isLoading, isFilterByCountry} = useDashboardJobsByLocations();
 
 	return (
-		<DashboardPrimarySectionCardWrapper
-			headerChildren={
-				<DashboardJobsByLocationsHeader isLoading={isLoading} t={t} />
-			}
-		>
+		<DashboardPrimarySectionCardWrapper headerChildren={<DashboardJobsByLocationsHeader isLoading={isLoading} />}>
 			<CardSection withBorder inheritPadding py="md">
 				<DashboardJobsByLocationsFilterBy
 					isFilterByCountry={isFilterByCountry}
-					total={jobsByLocationData?.total || 0}
+					total={
+						jobsByLocationData?.jobs_by_country_total_count ||
+						(typeof jobsByLocationData?.total === 'object'
+							? jobsByLocationData?.total?.value
+							: jobsByLocationData?.total) ||
+						0
+					}
 					t={t}
 					isLoading={isLoading}
 				/>
@@ -33,17 +34,23 @@ const DashboardJobsByLocations = (): React.ReactNode => {
 						<DashboardBarChartSkeleton />
 					</Stack>
 				)}
-				{!isLoading && !!jobsByLocationData?.total && (
+				{!isLoading &&
+				jobsByLocationData &&
+				(jobsByLocationData?.jobs_by_country_total_count ||
+					(typeof jobsByLocationData?.total === 'object'
+						? jobsByLocationData?.total?.value
+						: jobsByLocationData?.total)) ? (
 					<DashboardJobsByLocationsChart
 						isFilterByCountry={isFilterByCountry}
 						jobsByLocationData={jobsByLocationData}
 						t={t}
 					/>
-				)}
-				{!isLoading && !jobsByLocationData?.total && (
-					<Flex justify="center" align="center" mih={200}>
-						<KbNoResult label={t('no_data_available')} />
-					</Flex>
+				) : (
+					!isLoading && (
+						<Flex justify="center" align="center" mih={200}>
+							<KbNoResult label={t('no_data_available')} />
+						</Flex>
+					)
 				)}
 			</CardSection>
 		</DashboardPrimarySectionCardWrapper>

@@ -6,12 +6,11 @@ import {isAllowedToAccessDashboardCandidateAnalytics} from '@users/admin/dashboa
 
 export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD: '/admin/dashboard',
-	ADMIN_DASHBOARD_JOB_ANALYTICS: '/admin/dashboard/job-analytics',
+	ADMIN_DASHBOARD_JOB_ANALYTICS: '/dashboard/job-analytics',
 	ADMIN_DASHBOARD_CANDIDATE_ANALYTICS: '/admin/dashboard/candidate-analytics',
 	ADMIN_DASHBOARD_JOB_REQUISITIONS: '/admin/dashboard/job-requisitions',
 	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/top-keywords-search',
-	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS:
-		'/admin/dashboard/dashboard-vacancy-analytics-details'
+	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS: '/admin/dashboard/dashboard-vacancy-analytics-details'
 };
 export const DASHBOARD_ROUTES = {
 	DASHBOARD: (user?: IUserFullData): string => {

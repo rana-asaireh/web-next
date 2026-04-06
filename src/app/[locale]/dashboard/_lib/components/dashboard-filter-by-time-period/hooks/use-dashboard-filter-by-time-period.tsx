@@ -1,5 +1,5 @@
 import {FieldValues, useFormContext} from 'react-hook-form';
-import {useEffect} from 'react';
+import {useEffect, useCallback} from 'react';
 import {
 	getDashboardFilterByTimePeriodSchema,
 	getDashboardSelectedSegmentInputSchema
@@ -13,7 +13,6 @@ import {
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import dayjs from 'dayjs';
 import {ReadonlyURLSearchParams} from 'next/navigation';
-import {excludeKeysFormSearchParams} from '@bloovo/web-core/utils';
 
 const useDashboardFilterByTimePeriod = ({
 	defaultInputData = {},
@@ -22,87 +21,102 @@ const useDashboardFilterByTimePeriod = ({
 	defaultInputData?: IDashboardFilterByTimeDefaultInputData;
 	inputKey: string;
 }): IUseDashboardFilterByTimePeriod => {
-	const {watch, setValue, resetField} = useFormContext<
-		IDashboardFormData | FieldValues
-	>();
+	const {watch, setValue} = useFormContext<IDashboardFormData | FieldValues>();
 	const t = useTranslations('dashboard');
 
-	const [timeFrame, dateFrom, dateTo, yearly] = watch([
+	const [timeFrame, dateFrom, dateTo, yearly, quarterly, status] = watch([
 		`timeFrame${inputKey}`,
 		`dateFrom${inputKey}`,
 		`dateTo${inputKey}`,
-		`yearly${inputKey}`
+		`yearly${inputKey}`,
+		`quarterly${inputKey}`,
+		`jobStatus${inputKey}`
 	]);
 
-	const lastYearAdded: string =
-		yearly || (defaultInputData?.yearsDropdown?.[0] as string);
+	const lastYearAdded: string = yearly || quarterly || (defaultInputData?.yearsDropdown?.[0] as string);
 
 	useEffect(() => {
-		setValue(`yearly${inputKey}`, lastYearAdded);
-	}, [lastYearAdded, timeFrame]);
+		if (
+			(timeFrame === SEGMENTED_DATE_OPTIONS.YEARLY || timeFrame === SEGMENTED_DATE_OPTIONS.QUARTERLY) &&
+			!yearly &&
+			!quarterly
+		) {
+			setValue(`yearly${inputKey}`, lastYearAdded);
+			setValue(`quarterly${inputKey}`, lastYearAdded);
+		}
+	}, [lastYearAdded, timeFrame, inputKey, yearly, quarterly, setValue]);
 
-	const dashboardFilterByTimePeriodSchema =
-		getDashboardFilterByTimePeriodSchema({
-			t,
-			defaultInputData,
-			dateFrom,
-			dateTo,
-			inputKey
-		});
-	const dashboardSelectedSegmentInputSchema =
-		getDashboardSelectedSegmentInputSchema({
-			timeFrame: `${timeFrame}${inputKey}`,
-			dashboardFilterByTimePeriodSchema
-		});
+	const dashboardFilterByTimePeriodSchema = getDashboardFilterByTimePeriodSchema({
+		t,
+		defaultInputData,
+		dateFrom,
+		dateTo,
+		inputKey
+	});
+	const dashboardSelectedSegmentInputSchema = getDashboardSelectedSegmentInputSchema({
+		timeFrame: `${timeFrame}${inputKey}`,
+		dashboardFilterByTimePeriodSchema,
+		inputKey
+	});
 
 	const onSegmentChange = ({inputName}: {inputName: string}): void => {
-		if (inputName === `timeFrame${inputKey}`) {
-			resetField(`yearly${inputKey}`);
-			resetField(`dateFrom${inputKey}`);
-			resetField(`dateTo${inputKey}`);
-		}
+		setValue(`timeFrame${inputKey}`, inputName);
 	};
 
-	const getQueryParamsBasedOnTimeOptions = ({
-		searchParams,
-		additionalParams
-	}: {
-		searchParams: ReadonlyURLSearchParams;
-		additionalParams?: FieldValues;
-	}) => {
-		const searchParamsExcluded = excludeKeysFormSearchParams({
-			searchParams,
-			excludedKeys: ['dateFrom', 'dateTo']
-		});
-		const initialOptions = {
-			timeFrame,
-			...additionalParams,
-			...searchParamsExcluded
-		};
-		let options: IDashboardFormData | FieldValues = {...initialOptions};
-		switch (timeFrame) {
-			case SEGMENTED_DATE_OPTIONS.CUSTOM:
-				if (dateFrom) options.dateFrom = dateFrom;
-				if (dateTo) options.dateTo = dateTo;
-				break;
-			case SEGMENTED_DATE_OPTIONS.YEARLY:
-				if (yearly) {
-					options = {
-						...initialOptions,
-						dateFrom: dayjs(`${yearly}-01-01`)
-							.utc(true)
-							.toISOString(),
-						dateTo: dayjs(`${yearly}-12-31`).utc(true).toISOString()
-					};
+	const getQueryParamsBasedOnTimeOptions = useCallback(
+		({searchParams, additionalParams}: {searchParams: ReadonlyURLSearchParams; additionalParams?: FieldValues}) => {
+			const currentParams = Object.fromEntries(searchParams.entries());
+			const {keysMap} = defaultInputData;
+
+			const params: FieldValues = {
+				...currentParams,
+				...additionalParams
+			};
+
+			const timeFrameKey = keysMap?.timeFrame || 'time_frame';
+			const yearlyKey = keysMap?.yearly || 'year';
+			const dateFromKey = keysMap?.dateFrom || 'custom_from';
+			const dateToKey = keysMap?.dateTo || 'custom_to';
+
+			// Remove stale keys
+			delete params[timeFrameKey];
+			delete params[yearlyKey];
+			delete params[dateFromKey];
+			delete params[dateToKey];
+
+			switch (timeFrame) {
+				case SEGMENTED_DATE_OPTIONS.YEARLY:
+					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.YEARLY;
+					if (yearly || quarterly) params[yearlyKey] = yearly || quarterly;
+					break;
+				case SEGMENTED_DATE_OPTIONS.QUARTERLY:
+					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.QUARTERLY;
+					if (yearly || quarterly) params[yearlyKey] = yearly || quarterly;
+					break;
+				case SEGMENTED_DATE_OPTIONS.CUSTOM:
+					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.CUSTOM;
+					if (dateFrom) params[dateFromKey] = dayjs(dateFrom).format('YYYY-MM-DD');
+					if (dateTo) params[dateToKey] = dayjs(dateTo).format('YYYY-MM-DD');
+					break;
+				case SEGMENTED_DATE_OPTIONS.ALL:
+				default:
+					params[timeFrameKey] = inputKey === 'Location' ? 'all' : 'all_time';
+					break;
+			}
+
+			// Handle Status (Currently only for Location)
+			if (inputKey === 'Location') {
+				if (status?.length > 0) {
+					params['jobs_by_country_status'] = status;
+				} else {
+					delete params['jobs_by_country_status'];
 				}
-				break;
-			case SEGMENTED_DATE_OPTIONS.ALL:
-				options = {...initialOptions};
-				break;
-		}
+			}
 
-		return options;
-	};
+			return params;
+		},
+		[defaultInputData, timeFrame, dateFrom, dateTo, yearly, quarterly, status, inputKey]
+	);
 
 	return {
 		onSegmentChange,

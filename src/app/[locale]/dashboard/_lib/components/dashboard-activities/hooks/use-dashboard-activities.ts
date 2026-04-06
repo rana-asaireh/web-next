@@ -4,37 +4,41 @@ import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {useForm, UseFormReturn} from 'react-hook-form';
 import {IDashboardActivities} from '@dashboard/_lib/models/dashboard-activities.interface';
 import {useState} from 'react';
+import {excludeKeysFormSearchParams} from '@bloovo/web-core/utils';
 
 export const useDashboardActivities = (): {
 	dashboardActivitiesData?: IDashboardActivities;
 	isLoading: boolean;
-	methods: UseFormReturn<{timeRange: string}>;
+	methods: UseFormReturn<{activity_days_limit: string}>;
 	currentPage: number;
 	handlePageChange: ({page}: {page: number}) => void;
 } => {
 	const [currentPage, setCurrentPage] = useState(1);
 	const getDefaultValues = () => {
 		return {
-			timeRange: '24Hours'
+			activity_days_limit: '1'
 		};
 	};
 	const methods = useForm({
 		defaultValues: getDefaultValues()
 	});
 	const searchParams = useSearchParams();
+	const searchParamsExcluded = excludeKeysFormSearchParams({
+		searchParams,
+		excludedKeys: ['timeFrame', 'dateFrom', 'dateTo', 'yearly', 'page', 'activity_days_limit']
+	});
 	const queryString = new URLSearchParams({
-		...Object.fromEntries(searchParams),
-		timeRange: methods.watch('timeRange'),
+		...searchParamsExcluded,
+		activity_days_limit: methods.watch('activity_days_limit'),
 		page: currentPage.toString()
 	}).toString();
 
-	const {data: dashboardActivitiesData, isLoading} =
-		useKbFetch<IDashboardActivities>({
-			url: `${API_LINKS.DASHBOARD_ACTIVITIES}?${queryString}`,
-			swrOptions: {
-				revalidateOnMount: true
-			}
-		});
+	const {data: dashboardActivitiesData, isLoading} = useKbFetch<IDashboardActivities>({
+		url: `${API_LINKS.DASHBOARD_ACTIVITIES}?${queryString}`,
+		swrOptions: {
+			revalidateOnMount: true
+		}
+	});
 
 	const handlePageChange = ({page}: {page: number}) => {
 		setCurrentPage(page);

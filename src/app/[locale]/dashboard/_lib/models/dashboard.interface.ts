@@ -1,3 +1,9 @@
+import React from 'react';
+import {SortingStrategy} from '@dnd-kit/sortable';
+import {IDashboardSection, IDashboardComponent, IDashboardLayout} from './dashboard-layout.interface';
+import {ReadonlyURLSearchParams} from 'next/navigation';
+import {FieldValues} from 'react-hook-form';
+
 export interface IDashboardFormData {
 	timeFrameApplication?: string;
 	timeFrameLocation?: string;
@@ -7,8 +13,75 @@ export interface IDashboardFormData {
 	dateFromLocation?: string | Date;
 	yearlyLocation?: string;
 	yearlyApplication?: string;
+	quarterlyLocation?: string;
+	quarterlyApplication?: string;
+	yearly?: string;
+	quarterly?: string;
 	vacancyAnalysisType?: string;
 	vacancyAnalysisYear?: string;
 	locationType?: string;
 	jobStatus?: string;
+	jobStatusLocation?: string[];
+	jobStatusApplication?: string[];
+	posted_date?: [Date | null, Date | null];
+	country?: string[];
+	city?: string[];
+	sector?: string[];
+	functional_area?: string[];
+	job_type?: string[];
+}
+
+export interface DashboardDraggableWrapperProps {
+	id: string;
+	isHidden: boolean;
+	children: React.ReactNode;
+	isEditMode: boolean;
+	isSection?: boolean;
+	onToggleVisibility: () => void;
+}
+
+export interface DashboardSortableListProps {
+	items: IDashboardSection[] | IDashboardComponent[];
+	children: React.ReactNode;
+	strategy?: SortingStrategy;
+	onReorder: (activeId: string, overId: string) => void;
+}
+
+export interface IUseDashboardFilterApplication {
+	onSegmentChange: ({inputName}: {inputName: string}) => void;
+	getQueryParamsBasedOnTimeOptions: ({
+		searchParams,
+		additionalParams
+	}: {
+		searchParams: ReadonlyURLSearchParams;
+		additionalParams?: FieldValues;
+	}) => FieldValues;
+	dashboardSelectedSegmentInputSchema: Record<string, unknown>[];
+}
+
+export interface DashboardLayoutProps {
+	componentMap: Record<string, React.ReactNode>;
+	layout: IDashboardLayout;
+	isEditMode: boolean;
+	reorderSections: (activeId: string, overId: string) => void;
+	reorderComponents: (sectionId: string, activeId: string, overId: string) => void;
+	toggleSectionVisibility: (sectionId: string) => void;
+	toggleComponentVisibility: (sectionId: string, componentId: string) => void;
+}
+
+export interface IUseDashboardLayout {
+	layout: IDashboardLayout;
+	isEditMode: boolean;
+	toggleEditMode: () => void;
+	reorderSections: (activeId: string, overId: string) => void;
+	reorderComponents: (sectionId: string, activeId: string, overId: string) => void;
+	toggleSectionVisibility: (sectionId: string) => void;
+	toggleComponentVisibility: (sectionId: string, componentId: string) => void;
+	resetLayout: () => void;
+}
+
+export interface IDashboardTab {
+	value: string;
+	label: string;
+	path: string;
 }

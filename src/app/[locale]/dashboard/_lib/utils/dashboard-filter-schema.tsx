@@ -44,7 +44,7 @@ export const getDashboardFilterFormBaseSchema = ({
 }): InputSchema[] => {
 	return [
 		{
-			name: 'date',
+			name: 'posted_date',
 			placeholder: t('date'),
 			inputType: INPUT_TYPE.DATE_PICKER,
 			type: 'range',
@@ -96,7 +96,7 @@ export const getDashboardFilterFormBaseSchema = ({
 		{
 			inputType: INPUT_TYPE.LOOKUP,
 			SWRConfig,
-			name: 'functionalArea',
+			name: 'functional_area',
 			placeholder: t('functional_area'),
 			lookup: {
 				key: LOOKUP_LINKS.FUNCTIONAL_AREAS,
@@ -109,7 +109,7 @@ export const getDashboardFilterFormBaseSchema = ({
 		{
 			inputType: INPUT_TYPE.LOOKUP,
 			SWRConfig,
-			name: 'jobType',
+			name: 'job_type',
 			placeholder: t('job_type'),
 			lookup: {
 				key: LOOKUP_LINKS.JOB_TYPES,

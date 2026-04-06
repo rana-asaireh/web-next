@@ -16,7 +16,7 @@ export const useLogsDetails = ({
 	companyName,
 	t
 }: {
-	log: IProcessLogComment;
+	log: IProcessLogComment | undefined;
 	fullName?: string;
 	companyName?: string;
 	jobTitle?: string;
@@ -31,7 +31,27 @@ export const useLogsDetails = ({
 	const [document, setDocument] = useState<{
 		url: string | undefined;
 	}>({url: undefined});
-	const {action, details, source, destination} = log;
+
+	const {action, details, source, destination} = log ?? {};
+
+	const {data} = useKbFetch<string>({
+		url: `${API_LINKS.FILE_UPLOAD}/${details?.value}`,
+		shouldHitApi: !!(log && details && action && PROCESS_LOG_FILE_ACTIONS.includes(action))
+	});
+
+	useEffect(() => {
+		if (data) {
+			setDocument({url: data});
+		}
+	}, [data]);
+
+	if (!log) {
+		return {
+			document,
+			getActionText: () => ''
+		};
+	}
+
 	const logSource = getFieldTranslation({
 		field: source,
 		locale
@@ -40,17 +60,6 @@ export const useLogsDetails = ({
 		field: destination,
 		locale
 	});
-
-	const {data} = useKbFetch<string>({
-		url: `${API_LINKS.FILE_UPLOAD}/${details?.value}`,
-		shouldHitApi: !!(details && PROCESS_LOG_FILE_ACTIONS.includes(action))
-	});
-
-	useEffect(() => {
-		if (data) {
-			setDocument({url: data});
-		}
-	}, [data]);
 
 	// Data replacements based on log details
 	const processLogActionsValues = {
@@ -77,7 +86,7 @@ export const useLogsDetails = ({
 			return processLogActions[action as keyof typeof processLogActions]();
 		}
 
-		return t(action, processLogActionsValues as TranslationValues);
+		return t(action as string, processLogActionsValues as TranslationValues);
 	};
 
 	return {

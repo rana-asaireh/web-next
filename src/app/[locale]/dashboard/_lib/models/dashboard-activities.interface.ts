@@ -8,21 +8,39 @@ export interface IDashboardActivities extends IElasticResponse {
 
 export interface IDashboardActivity {
 	_id: string;
-	createdBy: {
+	job_application: {
 		_id: string;
-		companyName: string;
-	};
-	jobApplication: {
-		_id: string;
-		jobseeker: IJobseeker;
-	};
-	jobPost: {
-		jobInformation: {
-			jobTitle: string;
+		jobseeker: IJobseeker & {fullName: string};
+		job_post: {
+			_id: string;
+			basic_details: {
+				title: string;
+				org_structure: ITranslatedEntity;
+			};
+			translations?: {
+				[key: string]: {
+					title: string;
+				};
+			};
+			publishing_date: string;
 		};
-		publishedDate: string;
 	};
-	log: IProcessLogComment;
 	stage: ITranslatedEntity;
+	log?: IProcessLogComment;
+	createdBy?: {
+		companyName?: string;
+		fullName?: string;
+	};
+	comments: {
+		comment: string[];
+		by: {
+			_id: string;
+			full_name: string;
+		};
+		delegatee?: {
+			full_name: string;
+		};
+		action_at: string;
+	};
 	createdAt: string;
 }

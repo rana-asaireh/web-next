@@ -1,7 +1,7 @@
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbSegmentedControl, InputSchema} from '@bloovo/web-core/ui';
+import {IKbSegmentedControl, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getSegmentedCountryCitySchema = ({t}: {t: ITranslateFunction}): IKbSegmentedControl => {
@@ -23,13 +23,21 @@ export const getSegmentedCountryCitySchema = ({t}: {t: ITranslateFunction}): IKb
 export const getNumberOfJobStatusSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
 	return {
 		name: 'jobStatus',
-		inputType: INPUT_TYPE.SELECT,
+		inputType: INPUT_TYPE.DROPDOWN_MULTI_SELECT,
 		SWRConfig,
-		fetchByApi: {
+		dropdownConfig: {
 			api: `${JOBS_API_LINKS.JOB_STATUS}?name=Published&name=Expired`
 		},
-		options: [],
+		options: ({data}) => {
+			return (
+				(data as ITranslatedEntity[])?.map((status) => ({
+					label: status.name,
+					value: status._id,
+					id: status._id
+				})) || []
+			);
+		},
 		placeholder: t('status'),
-		searchable: false
+		searchable: true
 	};
 };

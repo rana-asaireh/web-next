@@ -1,15 +1,5 @@
 import React, {ReactNode, useEffect} from 'react';
-import {
-	Divider,
-	Grid,
-	GridCol,
-	Group,
-	ScrollArea,
-	Skeleton,
-	Stack,
-	Text,
-	useDirection
-} from '@mantine/core';
+import {Box, Divider, Group, ScrollArea, SimpleGrid, Stack, Text, useDirection} from '@mantine/core';
 import {useFormContext} from 'react-hook-form';
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {useTranslations} from 'next-intl';
@@ -21,16 +11,10 @@ import {
 	IDashboardVacanciesAnalysisBucket
 } from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
-import {infoColorsArray, LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
-import {
-	KbButton,
-	KbInputsRenderer,
-	KbBarChart,
-	KbLegend,
-	KbNoResultWrapper
-} from '@bloovo/web-core/ui';
+import {KbButton, KbInputsRenderer, KbBarChart, KbLegend, KbNoResultWrapper} from '@bloovo/web-core/ui';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 
 const DashboardVacanciesAnalytics = (): ReactNode => {
@@ -49,20 +33,6 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 
 	const legends = getVacancyAnalysisLegends({t});
 	const router = useRouter();
-	const {data: yearsOfVacancy, isLoading: isVacancyYearLoading} = useKbFetch<
-		string[]
-	>({
-		url: API_LINKS.VACANCIES_YEARS,
-		swrOptions: {
-			revalidateOnMount: true
-		}
-	});
-
-	const segmentedSchema = getSegmentedCountryCitySchema({t});
-	const vacancyYearSchema = getVacancyYearSchema({
-		options: yearsOfVacancy,
-		t
-	});
 
 	const {data, isLoading} = useKbFetch<IDashboardVacanciesAnalysis>({
 		url: `${API_LINKS.VACANCIES_ANALYSIS}?${dashboardVacancyAnalysisQueryString}`,
@@ -70,33 +40,36 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 			revalidateOnMount: true
 		}
 	});
+
+	const segmentedSchema = getSegmentedCountryCitySchema({t});
+	const vacancyYearSchema = getVacancyYearSchema();
+
 	const allCitiesOrCountriesInfo = getAllCountriesOrCitiesInfo({
 		allCitiesOrCountries: data?.allCitiesOrCountries,
 		page: 1,
 		t
 	});
-	const formattedAllCountriesOrCities = getFormattedAllCountriesOrCities(
-		allCitiesOrCountriesInfo
-	);
+	const formattedAllCountriesOrCities = getFormattedAllCountriesOrCities(allCitiesOrCountriesInfo);
+	const buckets =
+		(
+			data?.total_vacancies_by_country_city as {
+				total_vacancies_by_country_city?: IDashboardVacanciesAnalysisBucket[];
+			}
+		)?.total_vacancies_by_country_city ||
+		(data?.total_vacancies_by_country_city as IDashboardVacanciesAnalysisBucket[]) ||
+		data?.buckets ||
+		data?.docs;
 	const chartsDataWithAllCountriesOrCities = (
-		allCitiesOrCountriesInfo
-			? [formattedAllCountriesOrCities, ...(data?.buckets || [])]
-			: data?.buckets
+		allCitiesOrCountriesInfo ? [formattedAllCountriesOrCities, ...(buckets || [])] : buckets
 	) as IDashboardVacanciesAnalysisBucket[];
 	const chartData = formatChartData({
-		chartsData: data?.allCitiesOrCountries?.total?.value
-			? chartsDataWithAllCountriesOrCities
-			: []
+		chartsData: chartsDataWithAllCountriesOrCities
 	});
 	const searchParams = useSearchParams();
 	const {dir: direction} = useDirection();
 
-	const vacancyAnalysisType = searchParams?.get(
-		'vacancyAnalysisType'
-	) as string;
-	const vacancyAnalysisYear = searchParams?.get(
-		'vacancyAnalysisYear'
-	) as string;
+	const vacancyAnalysisType = searchParams?.get('vacancyAnalysisType') as string;
+	const vacancyAnalysisYear = searchParams?.get('vacancyAnalysisYear') as string;
 
 	useEffect(() => {
 		if (
@@ -116,71 +89,43 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 		'vacancyAnalysisYear'
 	]);
 	const {userLightData} = useCurrentUserContext();
-	const vacanciesAnalyticsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(
-		userLightData?.type
-	);
+	const vacanciesAnalyticsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
 
 	return (
 		<Stack mb="sm">
-			<Grid
-				type="container"
-				breakpoints={{
-					xs: '300px',
-					sm: '350px',
-					md: '500px',
-					lg: '600px',
-					xl: '700px'
-				}}
-			>
-				<GridCol span={{xs: 'content', sm: 6, md: 'content'}} mr="auto">
-					<Text fw="bold" size="md" c={LAYOUT_COLORS.HEADING}>
-						{t('vacancies_analytics')}
-					</Text>
-				</GridCol>
-
-				<GridCol span={{xs: 6, md: 2.4}} order={{xs: 1, md: 3}}>
-					{isLoading && <Skeleton h={40} w="100%"></Skeleton>}
+			<SimpleGrid cols={1} p="xs" spacing="sm">
+				<Text fw="500" c="dark.9">
+					{t('vacancy_analysis')}
+				</Text>
+				<Group gap="sm" wrap="nowrap">
+					<Box w={160}>
+						<KbInputsRenderer inputSchema={segmentedSchema}></KbInputsRenderer>
+					</Box>
+					<Box w={130}>
+						<KbInputsRenderer inputSchema={vacancyYearSchema}></KbInputsRenderer>
+					</Box>
 					{!!chartData?.length && !isLoading && (
 						<KbButton
 							schema={{
 								label: t('details'),
 								variant: 'default',
-								fullWidth: true
+								fullWidth: false
 							}}
 							onClick={() =>
 								router.push(
-									`${vacanciesAnalyticsPage}?${new URLSearchParams(
-										{
-											...Object.fromEntries(
-												searchParams?.entries()
-											),
-											...{
-												vacancyAnalysisType:
-													watchedVacancyAnalysisType,
-												vacancyAnalysisYear:
-													watchedVacancyAnalysisYear
-											}
+									`${vacanciesAnalyticsPage}?${new URLSearchParams({
+										...Object.fromEntries(searchParams?.entries()),
+										...{
+											vacancyAnalysisType: watchedVacancyAnalysisType,
+											vacancyAnalysisYear: watchedVacancyAnalysisYear
 										}
-									).toString()}`
+									}).toString()}`
 								)
 							}
 						></KbButton>
 					)}
-				</GridCol>
-				<GridCol span={{sm: 6, md: 3}} order={{xs: 3, md: 1}}>
-					<KbInputsRenderer
-						inputSchema={segmentedSchema}
-					></KbInputsRenderer>
-				</GridCol>
-				<GridCol span={{sm: 6, md: 3.3}} order={{xs: 2, md: 2}}>
-					{!isVacancyYearLoading && (
-						<KbInputsRenderer
-							inputSchema={vacancyYearSchema}
-						></KbInputsRenderer>
-					)}
-					{isVacancyYearLoading && <Skeleton w="100%" h={40} />}
-				</GridCol>
-			</Grid>
+				</Group>
+			</SimpleGrid>
 			<Divider mx="-md" />
 
 			{!isLoading &&
@@ -195,39 +140,36 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 										width: 220
 									}
 								}}
-								data={
-									direction === DIRECTIONS.LTR
-										? chartData
-										: chartData.reverse()
-								}
-								barProps={{radius: [4, 4, 0, 0]}}
+								data={direction === DIRECTIONS.LTR ? chartData : chartData.reverse()}
+								barProps={{radius: [4, 4, 0, 0], barSize: 30}}
 								w={chartData?.length * 100 + 20}
 								series={[
 									{
 										name: 'filledVacancies',
 										label: t('filled_vacancies'),
-										color: infoColorsArray[5]
+										color: 'primary'
 									},
 									{
 										name: 'unFilledVacancies',
 										label: t('un_filled_vacancies'),
-										color: infoColorsArray[1]
+										color: 'primary.3'
 									}
 								]}
 								dataKey={'countryName'}
 								h={160}
 								withYAxis={false}
+								gridAxis="none"
+								xAxisProps={{
+									tick: {
+										fill: LAYOUT_COLORS.HEADING,
+										fontSize: 12
+									}
+								}}
 							></KbBarChart>
 						</ScrollArea>
-						<Group justify="center">
+						<Group justify="center" mt="xl">
 							{legends?.map(({label, backgroundColor}) => {
-								return (
-									<KbLegend
-										key={label}
-										label={label}
-										background={backgroundColor}
-									/>
-								);
+								return <KbLegend key={label} label={label} background={backgroundColor} />;
 							})}
 						</Group>
 					</>

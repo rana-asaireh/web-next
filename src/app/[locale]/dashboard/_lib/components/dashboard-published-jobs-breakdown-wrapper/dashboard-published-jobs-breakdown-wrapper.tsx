@@ -6,7 +6,6 @@ import {useTranslations} from 'next-intl';
 import {Text} from '@mantine/core';
 import DashboardJobsBreakdown from '@dashboard/_lib/components/dashboard-jobs-breakdown/dashboard-jobs-breakdown';
 import DashboardActiveJobsAgeing from '@dashboard/_lib/components/dashboard-active-jobs-ageing/dashboard-active-jobs-ageing';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 
 const DashboardPublishedJobsBreakdownWrapper = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -14,8 +13,8 @@ const DashboardPublishedJobsBreakdownWrapper = (): React.ReactNode => {
 	return (
 		<DashboardPrimarySectionCardWrapper
 			headerChildren={
-				<Text size="md" fw="bold" c={LAYOUT_COLORS.HEADING}>
-					{t('jobs_breakdown')}
+				<Text size="md" fw="bold" c="dark.9">
+					{t('published_jobs_breakdown')}
 				</Text>
 			}
 		>
@@ -23,6 +22,9 @@ const DashboardPublishedJobsBreakdownWrapper = (): React.ReactNode => {
 				<DashboardJobsBreakdown />
 			</CardSection>
 			<CardSection withBorder inheritPadding py="md">
+				<Text fw="bold" c="dark.9" mb="md">
+					{t('active_jobs_ageing_v2')}
+				</Text>
 				<DashboardActiveJobsAgeing />
 			</CardSection>
 		</DashboardPrimarySectionCardWrapper>

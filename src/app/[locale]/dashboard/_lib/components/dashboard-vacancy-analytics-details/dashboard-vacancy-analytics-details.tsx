@@ -7,10 +7,7 @@ import {usePathname, useRouter} from 'next/navigation';
 import {IDashboardVacanciesAnalysis} from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
-import {
-	convertSearchParamsToQueryString,
-	updateQueryString
-} from '@bloovo/web-core/utils';
+import {convertSearchParamsToQueryString, updateQueryString} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {KbNoResultWrapper, KbTable} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
@@ -49,8 +46,7 @@ const DashboardVacancyAnalyticsDetails = ({
 			page: getApiQueryParamPage({
 				searchParamsPage: page,
 				searchParamsVacancyAnalysisType: vacancyAnalysisTypeAsString,
-				watchedFieldsVacancyAnalysisType:
-					watchedFields?.vacancyAnalysisType
+				watchedFieldsVacancyAnalysisType: watchedFields?.vacancyAnalysisType
 			})
 		})
 	};
@@ -78,11 +74,7 @@ const DashboardVacancyAnalyticsDetails = ({
 			router,
 			scroll: false
 		});
-	}, [
-		apiSearchParams.page,
-		apiSearchParams.vacancyAnalysisType,
-		apiSearchParams.vacancyAnalysisYear
-	]);
+	}, [apiSearchParams.page, apiSearchParams.vacancyAnalysisType, apiSearchParams.vacancyAnalysisYear]);
 
 	const queryParams = new URLSearchParams({
 		...apiSearchParams,
@@ -95,11 +87,13 @@ const DashboardVacancyAnalyticsDetails = ({
 		}
 	});
 	const pages = Math.ceil(
-		(data?.allCitiesOrCountries.total?.value || 0) / Number(apiPageLimit)
+		((typeof data?.allCitiesOrCountries.total === 'object'
+			? data?.allCitiesOrCountries.total?.value
+			: data?.allCitiesOrCountries.total) || 0) / Number(apiPageLimit)
 	);
 
 	const head = getVacancyAnalyticsTableDetailsHead({t});
-	const body = getVacancyAnalyticsDetailsBody({buckets: data?.buckets});
+	const body = getVacancyAnalyticsDetailsBody({buckets: data?.buckets || data?.docs});
 
 	const countriesOrCitiesInfo = getAllCountriesOrCitiesInfo({
 		t,
@@ -111,9 +105,7 @@ const DashboardVacancyAnalyticsDetails = ({
 	return (
 		<Stack>
 			<DashboardVacancyAnalyticsDetailsHeader />
-			{!isLoading && (
-				<KbTable tableRows={body} tableHead={head}></KbTable>
-			)}
+			{!isLoading && <KbTable tableRows={body} tableHead={head}></KbTable>}
 			{!isLoading && !body?.length && (
 				<Box h={500}>
 					<KbNoResultWrapper />
@@ -123,11 +115,7 @@ const DashboardVacancyAnalyticsDetails = ({
 
 			{!!pages && (
 				<Flex justify="flex-end" mt="lg">
-					<KbPagination
-						page={page}
-						pages={pages}
-						queryString={queryString}
-					/>
+					<KbPagination page={page} pages={pages} queryString={queryString} />
 				</Flex>
 			)}
 		</Stack>

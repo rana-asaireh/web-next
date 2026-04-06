@@ -6,6 +6,12 @@ import {FieldValues} from 'react-hook-form';
 export interface IDashboardFilterByTimeDefaultInputData {
 	yearsDropdown?: string[];
 	minDate?: string;
+	keysMap?: {
+		dateFrom?: string;
+		dateTo?: string;
+		yearly?: string;
+		timeFrame?: string;
+	};
 }
 
 export interface IUseDashboardFilterByTimePeriod {
