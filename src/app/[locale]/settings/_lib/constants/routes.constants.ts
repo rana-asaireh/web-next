@@ -199,22 +199,22 @@ export const BENEFITS_AND_DEDUCTIONS_ROUTES = {
 	UPDATE: '/settings/offer-settings/salary-scale/benefits/update/[id]'
 };
 
-const STAGES_BUILDER_TEMPLATE_LIST = '/settings/stages-builder';
-const STAGES_BUILDER_LIST = '/settings/stages';
+const STAGE_TEMPLATES_LIST = '/settings/stages/templates';
+const STAGES_LIST = '/settings/stages';
 
-export const STAGES_BUILDER_ROUTES = {
-	STAGES_BUILDER: (websiteSettings?: IWebsiteSettings): string => {
+export const SETTINGS_STAGES_ROUTES = {
+	STAGES_SETTINGS_ENTRY: (websiteSettings?: IWebsiteSettings): string => {
 		if (websiteSettings?.stage_templates_enabled) {
-			return STAGES_BUILDER_TEMPLATE_LIST;
+			return STAGE_TEMPLATES_LIST;
 		}
 
-		return STAGES_BUILDER_LIST;
+		return STAGES_LIST;
 	},
-	STAGES_BUILDER_TEMPLATE_LIST,
-	STAGES_BUILDER_LIST,
-	STAGES_BUILDER_TEMPLATE_UPDATE_ROUTE: '/settings/stages-builder/update/[id]',
-	STAGES_BUILDER_TEMPLATE_UPDATE: (templateId: string): string =>
-		getRouteWithLocale({route: `/settings/stages-builder/update/${templateId}`}),
+	STAGE_TEMPLATES_LIST,
+	STAGES_LIST,
+	STAGE_TEMPLATE_UPDATE_ROUTE: '/settings/stages/templates/update/[id]',
+	STAGE_TEMPLATE_UPDATE: (templateId: string): string =>
+		getRouteWithLocale({route: `/settings/stages/templates/update/${templateId}`}),
 	STAGE_BUILDER_UPDATE: ({templateId, stageId}: {templateId?: string; stageId: string}): string => {
 		if (templateId) {
 			return `/admin/stages-builder/templates/update/${stageId}/update/${templateId}`;
@@ -253,5 +253,5 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	EVALUATION_FORM_ROUTES.UPDATE,
 	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
 	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE,
-	STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_UPDATE_ROUTE
+	SETTINGS_STAGES_ROUTES.STAGE_TEMPLATE_UPDATE_ROUTE
 ];

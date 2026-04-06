@@ -1,5 +1,5 @@
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
+import {SETTINGS_STAGES_PERMISSIONS} from '@settings/_lib/permissions/settings.stages.permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const isAllowedToAccessStagesList = ({
@@ -9,7 +9,7 @@ export const isAllowedToAccessStagesList = ({
 	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	const {isVisible = false} = SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesListPage({user, websiteSettings}) || {};
+	const {isVisible = false} = SETTINGS_STAGES_PERMISSIONS.canViewStagesListPage({user, websiteSettings}) || {};
 
 	return isVisible;
 };
