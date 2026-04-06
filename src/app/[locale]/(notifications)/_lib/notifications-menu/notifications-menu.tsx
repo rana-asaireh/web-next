@@ -26,6 +26,7 @@ const NotificationsMenu = (): ReactNode => {
 					root: classes.notificationsMenu
 				}}
 			>
+				{notificationCounter}
 				<Indicator
 					offset={7}
 					size={8}

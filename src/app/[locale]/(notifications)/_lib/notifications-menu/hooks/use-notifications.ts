@@ -1,6 +1,4 @@
-import {useSocket} from '@providers/socket-provider';
 import {useEffect, useState, useCallback} from 'react';
-
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {NOTIFICATIONS_APIS} from '@notifications/_lib/constants/apis';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
@@ -10,10 +8,8 @@ const useNotifications = (): {
 	notificationCounter: number;
 	revalidateUnseenCounter: () => void;
 } => {
-	const {socket} = useSocket();
 	const [notificationCounter, setNotificationCounter] = useState<number>(0);
-	const [isReceivingNotification, setReceivingNotification] =
-		useState<boolean>(false);
+	const [isReceivingNotification, setReceivingNotification] = useState<boolean>(false);
 
 	const {data} = useKbFetch<{unseen_count: number}>({
 		url: NOTIFICATIONS_APIS.UNREAD_NOTIFICATIONS
@@ -25,19 +21,6 @@ const useNotifications = (): {
 			revalidate: true
 		});
 	}, []);
-
-	useEffect(() => {
-		const streamCounterNotification = () => {
-			setNotificationCounter((prev: number) => +prev + 1);
-			processingReceiveNotification();
-		};
-
-		socket?.on('notification', () => streamCounterNotification());
-
-		return () => {
-			socket?.off('notification', () => streamCounterNotification());
-		};
-	}, [socket]);
 
 	useEffect(() => {
 		if (data) {
