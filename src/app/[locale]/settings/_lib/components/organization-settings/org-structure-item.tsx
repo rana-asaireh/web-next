@@ -12,7 +12,12 @@ import {KbImage, KbWorkflowStepper} from '@bloovo/web-core/ui';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 
-const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => {
+const OrgStructureItem = ({
+	organization,
+	activeStep,
+	withDeleteButton = true,
+	onLevelChange
+}: IOrganizationItemProps): ReactNode => {
 	const t = useTranslations('org_structure_settings');
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
 	const {logo, levels, deleted} = organization ?? {};
@@ -62,10 +67,21 @@ const OrgStructureItem = ({organization}: IOrganizationItemProps): ReactNode => 
 								</Text>
 							</Stack>
 						</Group>
-						<OrgStructureItemActions org={organization} deleted={!!deleted} />
+						<OrgStructureItemActions
+							org={organization}
+							withDeleteButton={withDeleteButton}
+							deleted={!!deleted}
+						/>
 					</Flex>
 				)}
-				<KbWorkflowStepper stepsList={formatOrgStructureLevels({levels: levels, t})} disabled />
+
+				<KbWorkflowStepper
+					activeStep={activeStep || organization?.levels?.[0]?._id}
+					activeStepBackground="var(--mantine-color-primary-filled)"
+					onClick={({stageId}) => onLevelChange?.(stageId)}
+					stepsList={formatOrgStructureLevels({levels: organization?.levels, t})}
+					disabled={withDeleteButton}
+				/>
 			</Flex>
 		</KbListPrimaryCard>
 	);

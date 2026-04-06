@@ -10,7 +10,7 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import dayjs from 'dayjs';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
-import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
+import {IRole} from '@users/_lib/models/user-data.interface';
 
 export const getImportAdminUsersButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
@@ -129,8 +129,10 @@ export const getAdminUsersListFilterSettingsSchema = ({
 			name: 'status',
 			inputType: INPUT_TYPE.DROPDOWN,
 			filterConfig: {
-				accordianLabel: 'accordion_status'
-			},
+				accordianLabel: 'accordion_status',
+				// Triggers hasPendingRevalidation revalidation when filter is applied (set by kb-fetch on DELETE).
+				revalidateApiKey: ADMIN_USERS_APIS.GET_USERS_LIST
+			} as {accordianLabel: string; revalidateApiKey?: string},
 			SWRConfig,
 			options: () => getDefaultOptions({t})
 		}
@@ -287,16 +289,16 @@ export const getAdminUsersDelegationToggleSchema = ({t}: {t: ITranslateFunction}
 export const getAdminUsersDelegationFormSchema = ({
 	t,
 	isNotSpecified = false,
-	selectedUserRoles = [],
 	delegationFrom,
 	delegatedUserId,
+	rolesOptions = [],
 	locale
 }: {
 	t: ITranslateFunction;
 	isNotSpecified?: boolean;
-	selectedUserRoles?: string[];
 	delegationFrom?: string | Date;
 	delegatedUserId?: string;
+	rolesOptions?: IRole[];
 	locale: LANGUAGES_ABBREVIATION;
 }): InputSchema[] => {
 	return [
@@ -332,22 +334,11 @@ export const getAdminUsersDelegationFormSchema = ({
 			searchable: true,
 			multiselect: true,
 			isDebounced: true,
-			dropdownConfig: {
-				api: ADMIN_USERS_APIS.GET_USERS_ROLES,
-				searchTermKey: 'name'
-			},
-			options: ({data}: IKbOptionsCallBackParams) => {
-				const allRoles = Array.isArray(data) ? (data as ITranslatedEntity[]) : [];
-				// Filter roles to only include those selected by the user
-				const filteredRoles =
-					selectedUserRoles.length > 0
-						? allRoles.filter((roles) => selectedUserRoles.includes(roles._id))
-						: allRoles;
-
-				return filteredRoles.map((role: ITranslatedEntity & {full_name?: string}) => ({
-					id: role?._id,
-					value: role?._id,
-					label: getFieldTranslation({field: role, locale}) || role?.full_name
+			options: () => {
+				return rolesOptions.map((role: IRole) => ({
+					id: role._id,
+					value: role._id,
+					label: getFieldTranslation({field: role, locale})
 				}));
 			},
 			validations: [{rule: 'required'}]
@@ -400,7 +391,11 @@ export const getImportAdminUsersModalSchema = (): InputSchema[] => [
 			maxFiles: 1,
 			maxSize: 10
 		},
-		fileApiConfig: FILE_API_CONFIG_PUBLIC_BUCKET,
+		fileApiConfig: {
+			uploadFileUrl: '/files?public=true',
+			uploadedFileIdKey: 'file_key',
+			getFileUrl: '/files?fileKey={id}'
+		},
 		fileUploadPreviewActions: [FILE_UPLOAD_PREVIEW_ACTIONS.RE_UPLOAD],
 		progressConfig: {
 			show: true

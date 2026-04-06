@@ -8,7 +8,7 @@ export const hasSuperAdminPermission = ({userPermissions}: {userPermissions: str
 
 // Method to check if the user has at least one of the required permissions
 export const hasPermissions = ({
-	requiredPermissions,
+	requiredPermissions = [],
 	userPermissions
 }: {
 	requiredPermissions: string[];
@@ -22,6 +22,16 @@ export const hasPermissions = ({
 	);
 };
 
+export const isAllowedUserTypeToPerformActions = ({
+	userTypes,
+	userType
+}: {
+	userTypes: string[];
+	userType: string;
+}): boolean => {
+	return userTypes?.includes(userType);
+};
+
 // Method to get user role keys
 export const getUserRoleKeys = ({userRoles}: {userRoles: IRole[]}): string[] => {
 	if (!userRoles) return [];
@@ -30,7 +40,13 @@ export const getUserRoleKeys = ({userRoles}: {userRoles: IRole[]}): string[] => 
 };
 
 // Method to check if the user role is one of the required roles
-export const hasRoles = ({requiredRoles, userRoles}: {requiredRoles: string[]; userRoles: IRole[]}): boolean => {
+export const hasRoles = ({
+	requiredRoles = [],
+	userRoles = []
+}: {
+	requiredRoles: string[];
+	userRoles: IRole[];
+}): boolean => {
 	const roles = getUserRoleKeys({userRoles});
 
 	return requiredRoles.some((role) => roles.includes(role));

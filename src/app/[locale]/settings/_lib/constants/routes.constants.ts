@@ -97,11 +97,13 @@ export const OFFER_SETTINGS_ROUTES = {
 };
 
 export const EVALUATION_FORM_ROUTES = {
-	LIST: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/list`,
 	LAYOUT: '/settings/evaluation-form/layout/list',
-	THEME: `${ADMIN_SETTINGS_ROUTES.EVALUATION_FORM}/theme`,
+	THEME: `/settings/evaluation-form/theme`,
 	EVALUATION_FORM_LAYOUTS_UPDATE: '/settings/evaluation-form/layout/update/[evaluationFormLayoutId]',
-	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create'
+	EVALUATION_FORM_LAYOUTS_CREATE: '/settings/evaluation-form/layout/create',
+	LIST: '/settings/evaluation-form/list',
+	CREATE: '/settings/evaluation-form/list/create',
+	UPDATE: '/settings/evaluation-form/list/update/[id]'
 };
 
 // TODO:: TO BE REMOVED
@@ -184,6 +186,19 @@ export const SETTINGS_EVALUATION_FORM_ROUTES = {
 	LIST_THEMES: '/settings/evaluation-form/theme'
 };
 
+export const ORG_STRUCTURE_SETTINGS_ROUTES = {
+	ORG_STRUCTURE: '/settings/org-structure',
+	CREATE_ORG_STRUCTURE: '/settings/org-structure/create',
+	ORG_STRUCTURE_UNITS_UPDATE: '/settings/org-structure/units/[id]',
+	ORG_STRUCTURE_UPDATE: '/settings/org-structure/update/[id]'
+};
+
+export const BENEFITS_AND_DEDUCTIONS_ROUTES = {
+	LIST: '/settings/offer-settings/salary-scale/benefits',
+	CREATE: '/settings/offer-settings/salary-scale/benefits/create',
+	UPDATE: '/settings/offer-settings/salary-scale/benefits/update/[id]'
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -205,14 +220,12 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	QUESTION_BUILDER_ROUTES.EDIT_QUESTION_BUILDER,
 	EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
-	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE
+	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
+	BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE,
+	EVALUATION_FORM_ROUTES.UPDATE,
+	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
+	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE
 ];
-
-export const ORG_STRUCTURE_SETTINGS_ROUTES = {
-	ORG_STRUCTURE: '/settings/org-structure',
-	CREATE_ORG_STRUCTURE: '/settings/org-structure/create',
-	ORG_STRUCTURE_UPDATE: '/admin/org-structure/units/[id]'
-};
 
 const STAGES_BUILDER_TEMPLATE_LIST = '/settings/stages-builder';
 const STAGES_BUILDER_LIST = '/admin/stages-builder';
