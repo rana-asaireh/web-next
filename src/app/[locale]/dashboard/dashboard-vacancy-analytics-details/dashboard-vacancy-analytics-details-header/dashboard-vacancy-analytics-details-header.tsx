@@ -17,16 +17,13 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	const {getVacancyYearSchema, getSegmentedCountryCitySchema} = useDashboardVacancyAnalyticsDetails();
 	const t = useTranslations('dashboard');
 	const segmentedSchema = getSegmentedCountryCitySchema({t});
-	const {data: yearsOfVacancy, isLoading: isVacancyYearLoading} = useKbFetch<string[]>({
+	const {isLoading: isVacancyYearLoading} = useKbFetch<string[]>({
 		url: API_LINKS.VACANCIES_YEARS,
 		swrOptions: {
 			revalidateOnMount: true
 		}
 	});
-	const vacancyYearSchema = getVacancyYearSchema({
-		options: yearsOfVacancy,
-		t
-	});
+	const vacancyYearSchema = getVacancyYearSchema();
 	const searchParams = Object.fromEntries(useSearchParams() ?? []);
 	const {vacancyAnalysisType, vacancyAnalysisYear} = searchParams;
 	const queryString = new URLSearchParams({
@@ -36,7 +33,6 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 
 	const {userLightData} = useCurrentUserContext();
 	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(userLightData as IUserFullData);
-
 	const vacanciesAnalyticsDetailsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
 
 	return (
