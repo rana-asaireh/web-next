@@ -11,16 +11,14 @@ import {useTranslations} from 'next-intl';
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {AgencyItemDetails} from '@agency/_lib/components/agency-item-details';
-import {useAgencyDetails} from '@agency/_lib/hooks/use-agency-details';
-import {useRouter} from 'next/navigation';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {UploadedJobApplicationsSecondaryHeader} from '@agency/_lib/components/applications/uploaded-job-applications-secondary-header';
 import AgencyApplicationsListItem from '@agency/_lib/components/shared-applications/agency-applications-list-item';
 import {AgencyCandidateTabs} from '@agency/_lib/components/applications/agency-candidate-tabs';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const UploadedJobApplicationsPage = (): React.ReactNode => {
 	const t = useTranslations('agency');
-	const router = useRouter();
 	const {
 		jobId,
 		agencyId,
@@ -33,13 +31,15 @@ const UploadedJobApplicationsPage = (): React.ReactNode => {
 		title
 	} = useUploadedJobApplications();
 
-	const {agency, statistics} = useAgencyDetails({agencyId, router});
-
-	if (!agency) return null;
-
 	return (
 		<>
-			<KbBackWithTitle title={title} withBack route={AGENCY_ROUTES.AGENCY_LIST} />
+			<KbBackWithTitle
+				title={title}
+				withBack
+				route={getRouteWithLocale({
+					route: AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS.replace('[agencyId]', agencyId)
+				})}
+			/>
 			<KbLink href={AGENCY_ROUTES.AGENCY_JOB_DETAILS({jobId})} underline="always">
 				{t('view_job_derails')}
 			</KbLink>
@@ -67,7 +67,7 @@ const UploadedJobApplicationsPage = (): React.ReactNode => {
 			>
 				<Grid>
 					<Grid.Col span={{base: 12, md: 3}}>
-						<AgencyItemDetails agency={agency} statistics={statistics} />
+						<AgencyItemDetails agencyId={agencyId} />
 					</Grid.Col>
 					<Grid.Col span={{base: 12, md: 9}}>
 						<SimpleGrid cols={{base: 1}}>

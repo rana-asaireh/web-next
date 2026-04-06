@@ -1,45 +1,59 @@
-import {KbListPrimaryCard} from '@bloovo/web-core/ui';
 import {Box, Divider, Flex, SimpleGrid, Stack, Text, useDirection} from '@mantine/core';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
-import {AgencyActionType, IAgencyListItemProps} from '@agency/_lib/models/agency.interface';
+import {AgencyActionType, IAgency, IAgencyDetailsStatistics} from '@agency/_lib/models/agency.interface';
 import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import AgencyFormModal from '@agency/_lib/components/agency-form-modal';
 import {useLocale, useTranslations} from 'next-intl';
-import useAgencyListActions from '@agency/_lib/hooks/use-agency-list-actions';
-import {useDisclosure} from '@mantine/hooks';
-import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {ReactNode} from 'react';
 import {IconShieldCheckFilled} from '@tabler/icons-react';
 import {useSearchParams} from 'next/navigation';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {AGENCY_APIS} from '@agency/_lib/constants/apis';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {useDisclosure} from '@mantine/hooks';
+import {isAdmin} from '@users/_lib/utils/user-type';
+import useAgencyListActions from '@agency/_lib/hooks/use-agency-list-actions';
+import {IKbListCardItem} from '@bloovo/web-core/ui';
 
-export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): ReactNode => {
+export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => {
 	const t = useTranslations('agency');
 	const tCore = useTranslations('core');
 	const {dir} = useDirection();
 	const locale = useLocale();
-	const {country, city, name, deleted, email, phone_number} = agency || {};
-	const {onSubmit} = useAgencyListActions({});
+	const {userFullData} = useCurrentUserContext();
+	const [opened, {open, close}] = useDisclosure(false);
 	const searchParams = useSearchParams();
+	const {onSubmit} = useAgencyListActions({});
 	const searchParamsUrl = new URLSearchParams(searchParams);
 	if (!searchParamsUrl.get('page')) searchParamsUrl.set('page', '1');
 	const queryString = searchParamsUrl.toString();
-	const [opened, {open, close}] = useDisclosure(false);
+	const {type: userType} = userFullData as IUserFullData;
+	const isAdminUser = isAdmin({userType});
+	const {data: agency} = useKbFetch<IAgency>({
+		url: AGENCY_APIS.GET_BY_ID({agencyId}),
+		shouldHitApi: isAdminUser
+	});
+	const {data: statistics} = useKbFetch<IAgencyDetailsStatistics>({
+		url: AGENCY_APIS.GET_AGENCY_STATISTICS({agencyId})
+	});
+	const agencyData: IAgency | IUserFullData | undefined = (isAdminUser ? agency : userFullData) || undefined;
+	const {country, city, name, email, phone_number} = agencyData as IAgency;
+	const {jobs_assigned, jobs_active, profiles_uploaded} = statistics || {
+		jobs_assigned: 0,
+		jobs_active: 0,
+		profiles_uploaded: 0
+	};
 	const cityName = getFieldTranslation({field: city, locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: country, locale, translationKey: 'job_post'});
 
 	return (
 		<>
-			<KbListPrimaryCard
-				schema={{
-					p: 'md',
-					shadow: 'sm',
-					withBorder: false,
-					bdrs: 'lg',
-					h: 'fit-content'
-				}}
-			>
-				<Stack gap="md">
+			<KbListPrimaryCard>
+				<Stack gap="md" h={'fit-content'}>
 					<Flex justify="space-between" gap="sm">
 						<Text style={{wordBreak: 'break-all'}}>
 							{name}
@@ -48,11 +62,7 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 							</Text>
 						</Text>
 						<KbListSecondaryCardActions
-							item={{
-								...agency,
-								canDeleted: !deleted,
-								canRestore: deleted
-							}}
+							item={agencyData as IKbListCardItem}
 							itemTitle={name}
 							t={t}
 							actionsModalSchema={{
@@ -102,19 +112,19 @@ export const AgencyItemDetails = ({agency, statistics}: IAgencyListItemProps): R
 					<SimpleGrid cols={1} spacing="sm">
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{statistics?.jobs_assigned ?? 0}
+								{jobs_assigned}
 							</Text>
-							<Text size="sm">{t('no_of_jobs_assigned')}</Text>
+							<Text size="sm">{t('jobs_assigned')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{statistics?.jobs_active ?? 0}
+								{jobs_active}
 							</Text>
 							<Text size="sm">{t('jobs_active')}</Text>
 						</Box>
 						<Box bg="primary.1" p="md" bdrs="lg">
 							<Text size="lg" fw={600} c={LAYOUT_COLORS.HEADING}>
-								{statistics?.profiles_uploaded ?? 0}
+								{profiles_uploaded}
 							</Text>
 							<Text size="sm">{t('profiles_uploaded')}</Text>
 						</Box>

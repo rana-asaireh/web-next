@@ -14,6 +14,7 @@ import {useTranslations} from 'next-intl';
 import {AgencyCandidateTabs} from '@agency/_lib/components/applications/agency-candidate-tabs';
 import {AgencyCandidateCard} from '@agency/_lib/components/applications/agency-candidate-card';
 import {IUploadedJobAgentCandidatesItem} from '@agency/_lib/models/uploaded-job-applications.interface';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const UploadedJobAgentCandidatesPage = (): React.ReactNode => {
 	const t = useTranslations('agency');
@@ -31,7 +32,13 @@ const UploadedJobAgentCandidatesPage = (): React.ReactNode => {
 
 	return (
 		<>
-			<KbBackWithTitle title={title} withBack route={AGENCY_ROUTES.AGENCY_LIST} />
+			<KbBackWithTitle
+				title={title}
+				withBack
+				route={getRouteWithLocale({
+					route: AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS.replace('[agencyId]', agencyId)
+				})}
+			/>
 			<KbLink href={AGENCY_ROUTES.AGENCY_JOB_DETAILS({jobId})} underline="always">
 				{t('view_job_derails')}
 			</KbLink>
