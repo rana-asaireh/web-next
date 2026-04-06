@@ -198,7 +198,11 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 		{
 			label: t('agency_profile'),
 			route: AGENCY_ROUTES.AGENCY_SHARED_JOBS(user?._id || ''),
-			routesToActivate: [],
+			routesToActivate: [
+				AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS,
+				AGENCY_ROUTES.AGENCY_DETAILS,
+				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS
+			],
 			icon: IconUser,
 			...USER_AGENCY_PERMISSIONS.canViewAgencyTab()
 		}
