@@ -4,11 +4,12 @@ import {
 	IAgencyApplicationsListItemDataProps,
 	IAgencyApplicationsListItemDataReturns
 } from '@agency/_lib/models/shared-applications.interface';
+import AgencyApplicationsList from '@agency/_lib/components/shared-applications/agency-applications-list';
 
 export const getActiveTab = ({tabs, pathname}: {tabs: IKbTab[]; pathname: string}): string => {
 	return tabs.find((tab) => pathname.includes(tab.value))?.value || tabs[0]?.value;
 };
-export const getAgencyTabs = ({t}: {t: ITranslateFunction; agencyId: string}): IKbTab[] => {
+export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: string}): IKbTab[] => {
 	return [
 		{
 			label: t('shared_jobs_details'),
@@ -16,7 +17,8 @@ export const getAgencyTabs = ({t}: {t: ITranslateFunction; agencyId: string}): I
 		},
 		{
 			label: t('pending_shared_applicants'),
-			value: '/shared-applications/applications/pending'
+			value: '/shared-applications/applications/pending',
+			component: <AgencyApplicationsList agencyId={agencyId} />
 		},
 		{
 			label: t('completed_shared_applicants'),
