@@ -28,6 +28,18 @@
 		"enter": "Enter"
 	},
 	"sms_settings": {
-
-    }
-}
+		"sms_settings": "SMS Settings",
+		"sms_enabled": "SMS Enabled",
+		"sms_service_provider": "SMS Service Provider",
+		"enter": "Enter",
+		"submit": "Submit",
+		"settings_updated_successfully": "Submitted successfully",
+		"api_sid": "API SID",
+		"api_username": "API Username",
+		"api_link": "API Link",
+		"account_sid": "Account SID",
+		"auth_token": "Auth Token",
+		"from_number": "From Number",
+		"select": "Select"
+		}
+	}

@@ -9,4 +9,7 @@ export const SUBSCRIPTION_EXPIRY_APIS = {
 	UPDATE_SUBSCRIPTION_EXPIRY: '/technical-settings/subscription-expiry'
 };
 
-export const SMS_SETTINGS_APIS = {};
+export const SMS_SETTINGS_APIS = {
+	GET_SMS_PROVIDERS: '/service-providers/sms_services',
+	UPDATE_SMS_SETTINGS: '/technical-settings/sms'
+};
