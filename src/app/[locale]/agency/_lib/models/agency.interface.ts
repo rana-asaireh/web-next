@@ -1,6 +1,7 @@
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
-import {IKbListCardItem, InputSchema, IElasticResponse} from '@bloovo/web-core/ui';
+import {IKbListCardItem, InputSchema, IElasticResponse, IKbTab} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
+import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 
 /**
  * Agency source interface - represents the raw _source data from Elasticsearch
@@ -45,7 +46,8 @@ export interface IAgencyList extends IElasticResponse {
  */
 export interface IAgencyListItemProps {
 	agency: IAgency;
-	queryString: string;
+	queryString?: string;
+	statistics?: IAgencyDetailsStatistics | null;
 }
 
 /**
@@ -118,4 +120,21 @@ export interface IUseAgencyFormModalReturn {
 	isEditMode: boolean;
 	handleSubmit: () => void;
 	handleClose: () => void;
+}
+
+export interface IAgencyDetailsProps {
+	agencyId: string;
+	router: AppRouterInstance;
+}
+export interface IAgencyDetailsStatistics {
+	profiles_uploaded: number;
+	job_applications_uploaded: number;
+	jobs_assigned: number;
+	jobs_active: number;
+}
+export interface IAgencyDetailsReturn {
+	agency: IAgency | null;
+	handleChangeTab: ({value}: {value: string}) => void;
+	agencyTabs: IKbTab[];
+	statistics?: IAgencyDetailsStatistics | null;
 }
