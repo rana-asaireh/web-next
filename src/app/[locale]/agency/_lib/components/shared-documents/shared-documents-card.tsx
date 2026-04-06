@@ -19,48 +19,46 @@ export const SharedDocumentsCard = ({
 }: IDocumentFormCardProps): React.ReactElement => {
 	const t = useTranslations('agency');
 	const {file_name, description, updated_at, deleted, file_key} = document;
-	const documentRoute = getRouteWithLocale({route: `${FILES_ROUTES.DOWNLOAD}?fileKey=${file_key}`});
+	const documentRoute = getRouteWithLocale({route: `${FILES_ROUTES.VIEW}?fileKey=${file_key}`});
 	const handleViewDocument = () => {
 		window.open(documentRoute, '_blank', 'noopener,noreferrer');
 	};
 
 	return (
 		<KbListPrimaryCard>
-			<Flex justify="space-between" wrap="nowrap" align="start" w="100%" gap="md" h="100%">
-				<Flex wrap="nowrap" h="100%" flex={1} miw={0} gap="sm">
-					<Flex gap={0} direction="column" flex={1} miw={0}>
-						<Text fw="bold" truncate={true} lineClamp={1}>
-							{file_name}
-						</Text>
-						<Text size="sm" c="misc.5" span>
-							{description}
-						</Text>
-						<Text size="sm" c="misc.5" span>
-							{updated_at}
-						</Text>
-					</Flex>
-					<Flex justify="center" mt="md">
-						<KbListSecondaryCardActions
-							item={{
-								...document,
-								canDeleted: !deleted,
-								canRestore: deleted
-							}}
-							requiredPermissions={requiredPermissions}
-							t={t}
-							onClickDeleteButton={({actionType}) =>
-								onClickDeleteButton({document, actionType: actionType as ActionType})
-							}
-							onClickEditButton={() => onClickEditButton({document})}
-							extraActions={
-								<KbCardActionButton
-									color={LAYOUT_COLORS.BLACK}
-									icon={IconArrowBarToDown}
-									onClick={handleViewDocument}
-								/>
-							}
-						/>
-					</Flex>
+			<Flex justify="space-between" align="start" w="100%" gap="md" h="100%" wrap="nowrap" flex={1} miw={0}>
+				<Flex gap={0} direction="column" flex={1} miw={0}>
+					<Text fw="bold" truncate={true} lineClamp={1}>
+						{file_name}
+					</Text>
+					<Text size="sm" c="misc.5" span>
+						{description}
+					</Text>
+					<Text size="sm" c="misc.5" span>
+						{updated_at}
+					</Text>
+				</Flex>
+				<Flex justify="center" mt="md">
+					<KbListSecondaryCardActions
+						item={{
+							...document,
+							canDeleted: !deleted,
+							canRestore: deleted
+						}}
+						requiredPermissions={requiredPermissions}
+						t={t}
+						onClickDeleteButton={({actionType}) =>
+							onClickDeleteButton({document, actionType: actionType as ActionType})
+						}
+						onClickEditButton={() => onClickEditButton({document})}
+						extraActions={
+							<KbCardActionButton
+								color={LAYOUT_COLORS.BLACK}
+								icon={IconArrowBarToDown}
+								onClick={handleViewDocument}
+							/>
+						}
+					/>
 				</Flex>
 			</Flex>
 		</KbListPrimaryCard>

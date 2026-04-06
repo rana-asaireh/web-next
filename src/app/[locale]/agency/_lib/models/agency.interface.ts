@@ -120,28 +120,9 @@ export interface IUseAgencyFormModalReturn {
 	handleClose: () => void;
 }
 
-export interface IAgencyDetailsProps {
-	agencyId: string;
-}
 export interface IAgencyDetailsStatistics {
 	profiles_uploaded: number;
 	job_applications_uploaded: number;
 	jobs_assigned: number;
 	jobs_active: number;
-}
-export interface IAgencyDetailsReturn {
-	agency?: IAgency;
-	opened: boolean;
-	close: () => void;
-	open: () => void;
-	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: AgencyActionType}) => Promise<void>;
-	name?: string;
-	deleted?: boolean;
-	email?: string;
-	phone_number?: string;
-	jobs_assigned?: number;
-	jobs_active?: number;
-	profiles_uploaded?: number;
-	countryName: string;
-	cityName: string;
 }
