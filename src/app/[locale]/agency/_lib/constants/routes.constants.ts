@@ -15,7 +15,7 @@ export const AGENCY_ROUTES = {
 	AGENCY_SHARED_JOBS: (userId: string): string => `/agency/${userId}/shared-jobs`,
 	AGENCY_SHARED_DOCUMENTS: '/agency/[agencyId]/shared-documents',
 	AGENCY_DETAILS_SHARED_JOBS: '/agency/[agencyId]/shared-jobs',
-	AGENCY_DETAILS: '/agency/[agencyId]',
+	AGENCY_DETAILS: '/agency/[agencyId]/shared-jobs',
 	AGENCY_BASE_ROUTE: ({agencyId, selectedTab}: {agencyId: string; selectedTab: string}): string => {
 		switch (selectedTab) {
 			case AGENCY_TAB_KEYS.SHARED_JOBS:

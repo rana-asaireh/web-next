@@ -13,6 +13,7 @@ import AgencyFormModal from './agency-form-modal';
 import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export function AgencyListItem({agency, queryString}: IAgencyListItemProps): ReactNode {
 	const t = useTranslations('agency');
@@ -69,7 +70,12 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 					</Flex>
 
 					<Divider />
-					<KbLink href={AGENCY_ROUTES.AGENCY_DETAILS.replace('[agencyId]', agency._id)} underline={'never'}>
+					<KbLink
+						href={getRouteWithLocale({
+							route: AGENCY_ROUTES.AGENCY_DETAILS.replace('[agencyId]', agency._id)
+						})}
+						underline={'never'}
+					>
 						<Stack gap="xs">
 							{location && (
 								<Text size="sm" c={LAYOUT_COLORS.HEADING}>
