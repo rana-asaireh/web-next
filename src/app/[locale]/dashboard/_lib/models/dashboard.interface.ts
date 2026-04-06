@@ -3,6 +3,7 @@ import {SortingStrategy} from '@dnd-kit/sortable';
 import {IDashboardSection, IDashboardComponent, IDashboardLayout} from './dashboard-layout.interface';
 import {ReadonlyURLSearchParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
+import {InputSchema} from '@bloovo/web-core/ui';
 
 export interface IDashboardFormData {
 	timeFrameApplication?: string;
@@ -56,7 +57,7 @@ export interface IUseDashboardFilterApplication {
 		searchParams: ReadonlyURLSearchParams;
 		additionalParams?: FieldValues;
 	}) => FieldValues;
-	dashboardSelectedSegmentInputSchema: Record<string, unknown>[];
+	dashboardSelectedSegmentInputSchema: InputSchema[];
 }
 
 export interface DashboardLayoutProps {
