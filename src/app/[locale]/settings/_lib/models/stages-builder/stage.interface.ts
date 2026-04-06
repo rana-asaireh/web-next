@@ -51,17 +51,12 @@ export interface IUseStageTemplateActionsReturn {
 	handleEditClick: (stage: IStageTemplate) => void;
 }
 
-export interface IStageTemplateNameModalProps {
-	isOpen: boolean;
+export interface IStageTemplateNameFormModalProps {
+	actionType: 'create' | 'update' | 'copy';
+	opened: boolean;
 	onClose: () => void;
 	template?: IStageTemplate;
 	onTemplateUpdated?: () => void;
-}
-
-export interface IStageTemplateModalCopyProps {
-	isOpenTemplateModal: boolean;
-	template?: IStageTemplate;
-	onClose: () => void;
 }
 
 export interface IStageTemplateFormProps {
@@ -71,7 +66,10 @@ export interface IStageTemplateFormProps {
 	isLoadingLanguages: boolean;
 }
 
-export interface IUseStageTemplateFormParams extends IStageTemplateModalCopyProps {
+export interface IUseStageTemplateFormParams {
+	isOpenTemplateModal: boolean;
+	template?: IStageTemplate;
+	onClose: () => void;
 	actionType: ISubmitStageTemplateArgs['actionType'];
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
 }

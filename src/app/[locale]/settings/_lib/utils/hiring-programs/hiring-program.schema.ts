@@ -5,7 +5,7 @@ import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {LOOKUP_LINKS, OFFER_API_LINKS, STAGE_TEMPLATES_API_LINKS} from '@settings/_lib/constants/api';
+import {LOOKUP_LINKS, OFFER_API_LINKS, STAGES_APIS} from '@settings/_lib/constants/api';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {
 	IStageTemplate,
@@ -73,7 +73,7 @@ export const getHiringProgramBasicInfoSchema = ({
 			clearable: true,
 			SWRConfig,
 			dropdownConfig: {
-				api: STAGE_TEMPLATES_API_LINKS.GET_ALL,
+				api: STAGES_APIS.GET_ALL_TEMPLATES,
 				searchTermKey: 'query'
 			},
 			options: ({data}): IKbOption[] => {

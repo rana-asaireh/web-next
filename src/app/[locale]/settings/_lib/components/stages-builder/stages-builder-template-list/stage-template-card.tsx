@@ -12,7 +12,7 @@ import {IStageCardTemplateProps} from '@settings/_lib/models/stages-builder/stag
 import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {StageTemplateCopyModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-copy-modal';
+import {StageTemplateNameFormModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-name-form-modal';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.ReactElement => {
@@ -50,10 +50,7 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 							}).requiredPermissions || []
 						: [],
 					deleteRestore: user
-						? SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStageBuilderTemplate({
-								user: user as IUserFullData,
-								websiteSettings
-							}).requiredPermissions || []
+						? SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStageBuilderTemplate().requiredPermissions || []
 						: []
 				}}
 				t={t}
@@ -72,8 +69,9 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 					/>
 				}
 			/>
-			<StageTemplateCopyModal
-				isOpenTemplateModal={isOpenCopyModal}
+			<StageTemplateNameFormModal
+				actionType="copy"
+				opened={isOpenCopyModal}
 				onClose={closeCopyModal}
 				template={template}
 			/>

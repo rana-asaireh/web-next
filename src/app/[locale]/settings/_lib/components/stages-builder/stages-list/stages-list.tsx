@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {Box} from '@mantine/core';
 import {KbDraggableList} from '@bloovo/web-core/ui';

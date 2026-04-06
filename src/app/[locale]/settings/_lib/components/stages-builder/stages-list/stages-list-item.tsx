@@ -32,10 +32,7 @@ export const StagesListItem = ({
 			SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewUpdateStagePage({
 				user
 			}).requiredPermissions || [],
-		deleteRestore:
-			SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStage({
-				user
-			}).requiredPermissions || []
+		deleteRestore: SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStage().requiredPermissions || []
 	};
 	const navigateToEdit = (stageItem: IStagesListItem): void => {
 		router.push(

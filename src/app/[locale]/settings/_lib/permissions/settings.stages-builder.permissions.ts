@@ -75,20 +75,9 @@ export const SETTINGS_STAGE_BUILDER_PERMISSIONS = {
 				})
 		};
 	},
-	canDeleteStageBuilderTemplate: ({
-		user,
-		websiteSettings
-	}: {
-		user: IUserFullData;
-		websiteSettings?: IWebsiteSettings;
-	}): IKbProtectedItem => {
-		const {stage_templates_enabled} = websiteSettings || {};
-
-		return {
-			requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE],
-			isVisible: !!stage_templates_enabled && isSiteEmployer({user})
-		};
-	},
+	canDeleteStageBuilderTemplate: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE]
+	}),
 
 	canViewStagesListPage: ({
 		user,
@@ -121,7 +110,6 @@ export const SETTINGS_STAGE_BUILDER_PERMISSIONS = {
 		const {permissions: userPermissions = []} = user || {};
 
 		return {
-			requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_CREATE],
 			isVisible:
 				!stage_templates_enabled &&
 				hasPermissions({
@@ -152,24 +140,7 @@ export const SETTINGS_STAGE_BUILDER_PERMISSIONS = {
 		};
 	},
 
-	canDeleteStage: ({
-		user,
-		websiteSettings
-	}: {
-		user?: IUserFullData;
-		websiteSettings?: IWebsiteSettings;
-	}): IKbProtectedItem => {
-		const {stage_templates_enabled} = websiteSettings || {};
-		const {permissions: userPermissions = []} = user || {};
-
-		return {
-			requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE],
-			isVisible:
-				!stage_templates_enabled &&
-				hasPermissions({
-					requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE],
-					userPermissions
-				})
-		};
-	}
+	canDeleteStage: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.STAGE_BUILDER_DELETE]
+	})
 };

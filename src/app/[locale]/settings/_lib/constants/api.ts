@@ -352,10 +352,6 @@ export const HIRING_PROGRAM_API_LINKS = {
 	DELETE: (id: string, restore: boolean): string => `/hiring-programs/${id}?_restore=${restore}`
 };
 
-export const STAGE_TEMPLATES_API_LINKS = {
-	GET_ALL: '/stage-templates'
-};
-
 export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
 	GET_ALL: '/job-seeker-form-fields?page=1&limit=1000&with_upload=true&with_hidden=false&status=active'
 };
@@ -364,13 +360,10 @@ export const CUSTOM_DROPDOWN_API = {
 	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
 };
 
-export const APPLICATION_STAGES_APIS = {
-	GET_ALL: '/application-stages',
-	REORDER: (id: string, order: number): string => `/application-stages/${id}/reorder/${order}`,
-	DELETE: (id: string): string => `/application-stages/${id}`
-};
-
-export const STAGES_TEMPLATE_APIS = {
+export const STAGES_APIS = {
+	GET_ALL_STAGES: '/application-stages',
+	REORDER_STAGE: (id: string, order: number): string => `/application-stages/${id}/reorder/${order}`,
+	DELETE_STAGE: (id: string): string => `/application-stages/${id}`,
 	GET_ALL_TEMPLATES: '/stage-templates',
 	GET_TEMPLATE_BY_ID: (id: string): string => `/stage-templates/${id}`,
 	CREATE_TEMPLATE: '/stage-templates',

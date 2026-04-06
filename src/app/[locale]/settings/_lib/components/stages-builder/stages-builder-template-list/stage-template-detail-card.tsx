@@ -10,10 +10,10 @@ import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/set
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {StageTemplateNameModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-name-modal';
+import {StageTemplateNameFormModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-name-form-modal';
 import KbCardFormWrapperWithTitle from '@core-adapter/_lib/components/kb-card-form-wrapper-with-title/kb-card-form-wrapper-with-title';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/api';
+import {STAGES_APIS} from '@settings/_lib/constants/api';
 import {IStageTemplate} from '@settings/_lib/models/stages-builder/stage.interface';
 
 export const StageTemplateDetailCard = ({template}: {template?: IStageTemplate}): React.ReactElement => {
@@ -23,7 +23,7 @@ export const StageTemplateDetailCard = ({template}: {template?: IStageTemplate})
 	const [isEditModalOpen, {open: openEditModal, close: closeEditModal}] = useDisclosure(false);
 	const handleTemplateUpdated = async (): Promise<void> => {
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_TEMPLATE_BY_ID(template?._id || '')]
+			keysToRevalidate: [STAGES_APIS.GET_TEMPLATE_BY_ID(template?._id || '')]
 		});
 	};
 
@@ -64,8 +64,9 @@ export const StageTemplateDetailCard = ({template}: {template?: IStageTemplate})
 					</KbProtected>
 				</KbCardFormWrapperWithTitle>
 			</Box>
-			<StageTemplateNameModal
-				isOpen={isEditModalOpen}
+			<StageTemplateNameFormModal
+				actionType="update"
+				opened={isEditModalOpen}
 				onClose={closeEditModal}
 				template={template}
 				onTemplateUpdated={handleTemplateUpdated}

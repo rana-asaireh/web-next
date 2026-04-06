@@ -2,7 +2,7 @@
 
 import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {APPLICATION_STAGES_APIS} from '@settings/_lib/constants/api';
+import {STAGES_APIS} from '@settings/_lib/constants/api';
 import {IUseStagesListReturn, IStagesListResponse} from '@settings/_lib/models/stages-builder/stage.interface';
 
 export const useStagesList = ({templateId}: {templateId?: string} = {}): IUseStagesListReturn => {
@@ -21,7 +21,7 @@ export const useStagesList = ({templateId}: {templateId?: string} = {}): IUseSta
 		isLoading,
 		error
 	} = useKbFetch<IStagesListResponse>({
-		url: `${APPLICATION_STAGES_APIS.GET_ALL}?${queryString}`
+		url: `${STAGES_APIS.GET_ALL_STAGES}?${queryString}`
 	});
 
 	return {

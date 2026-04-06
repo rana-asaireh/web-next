@@ -5,7 +5,7 @@ import {Box, Text} from '@mantine/core';
 import {useParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
-import {APPLICATION_STAGES_APIS, STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/api';
+import {STAGES_APIS} from '@settings/_lib/constants/api';
 import {useStagesList} from '@settings/_lib/hooks/stages-builder/stages-list/use-stages-list';
 import {useStagesListActions} from '@settings/_lib/hooks/stages-builder/stages-list/use-stages-list-actions';
 import {StageTemplateDetailCard} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-detail-card';
@@ -23,7 +23,7 @@ const StageTemplateUpdatePage = (): React.ReactElement => {
 		isLoading: isLoadingTemplate,
 		error: templateError
 	} = useKbFetch<IStageTemplate>({
-		url: STAGES_TEMPLATE_APIS.GET_TEMPLATE_BY_ID(id)
+		url: STAGES_APIS.GET_TEMPLATE_BY_ID(id)
 	});
 	const {stagesData, isLoading: isLoadingStages, error: stagesError} = useStagesList({templateId: id});
 	const {docs: stagesList, totalDocs, page = 1, totalPages} = stagesData || {};
@@ -39,7 +39,7 @@ const StageTemplateUpdatePage = (): React.ReactElement => {
 			pages={totalPages}
 			totalDocs={totalDocs}
 			searchResetConfig={{
-				keysToRevalidate: [APPLICATION_STAGES_APIS.GET_ALL]
+				keysToRevalidate: [STAGES_APIS.GET_ALL_STAGES]
 			}}
 			searchCustomConfigs={{
 				customSearchKey: 'name'

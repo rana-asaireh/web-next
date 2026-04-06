@@ -9,7 +9,7 @@ import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
-import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/api';
+import {STAGES_APIS} from '@settings/_lib/constants/api';
 import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {
 	IStageTemplate,
@@ -44,31 +44,31 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		copy: (payload: FieldValues) => Promise<void>;
 	} => ({
 		create: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.CREATE_TEMPLATE, {
+			await kbFetch(STAGES_APIS.CREATE_TEMPLATE, {
 				method: 'POST',
 				payload
 			});
 		},
 		update: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.UPDATE_TEMPLATE(id!), {
+			await kbFetch(STAGES_APIS.UPDATE_TEMPLATE(id!), {
 				method: 'PUT',
 				payload
 			});
 		},
 		delete: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_TEMPLATE(id!, false), {
+			await kbFetch(STAGES_APIS.DELETE_TEMPLATE(id!, false), {
 				method: 'DELETE',
 				payload
 			});
 		},
 		restore: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_TEMPLATE(id!, true), {
+			await kbFetch(STAGES_APIS.DELETE_TEMPLATE(id!, true), {
 				method: 'DELETE',
 				payload
 			});
 		},
 		copy: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.COPY_TEMPLATE, {
+			await kbFetch(STAGES_APIS.COPY_TEMPLATE, {
 				method: 'POST',
 				payload
 			});
@@ -93,7 +93,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 				});
 			}
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES]
+				keysToRevalidate: [STAGES_APIS.GET_ALL_TEMPLATES]
 			});
 			resetForm?.();
 			closeModal?.();
