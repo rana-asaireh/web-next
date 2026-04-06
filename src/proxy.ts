@@ -8,6 +8,7 @@ import {LANGUAGES, FETCH_API_INTERCEPTOR_PREFIX} from '@core-adapter/_lib/consta
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {AUTH_ROUTES, PROTECTED_MODULE_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {getDefaultRoute} from '@auth/_lib/utils/routes-management';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 
 /**
  * Middleware function that handles routing based on user authentication and locale.
@@ -94,7 +95,7 @@ const proxy = async (request: NextRequest): Promise<Response | ReturnType<typeof
 		});
 	} else {
 		const isAllowedAccessAuthRestrictedPagesRoutes = process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
-		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthPage && pathname !== ROUTES.LOGIN) {
+		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthPage) {
 			return redirectToPage({
 				url,
 				locale,
@@ -109,7 +110,8 @@ const proxy = async (request: NextRequest): Promise<Response | ReturnType<typeof
 			return redirectToPage({
 				url,
 				locale,
-				target: ROUTES.LOGIN
+				withLocale: false,
+				target: ANGULAR_ROUTES.AUTH
 			});
 		}
 	}
