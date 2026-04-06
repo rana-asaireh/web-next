@@ -40,7 +40,7 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 	const {data: statistics} = useKbFetch<IAgencyDetailsStatistics>({
 		url: AGENCY_APIS.GET_AGENCY_STATISTICS({agencyId})
 	});
-	const agencyData: IAgency | IUserFullData | undefined = (isAdminUser ? agency : userFullData) || {};
+	const agencyData: IAgency | IUserFullData | undefined = (isAdminUser ? agency : userFullData) || undefined;
 	const {country, city, name, email, phone_number} = agencyData as IAgency;
 	const {jobs_assigned, jobs_active, profiles_uploaded} = statistics || {
 		jobs_assigned: 0,
@@ -49,8 +49,6 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 	};
 	const cityName = getFieldTranslation({field: city, locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: country, locale, translationKey: 'job_post'});
-
-	if (!agencyData) return null;
 
 	return (
 		<>
