@@ -8,13 +8,6 @@ import {
 import {ITranslateFunction} from '@bloovo/web-core/models';
 
 /**
- * Base interface for props that require an agency ID
- */
-export interface IAgencyIdProps {
-	agencyId: string;
-}
-
-/**
  * Stage interface for application hiring process.
  * Extends IApplicationStage from jobs module with agency-specific fields.
  */
