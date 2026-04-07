@@ -22,6 +22,8 @@ export const TechnicalSupportDeleteRecordsForm = (): React.ReactElement => {
 		modelObjectInputCacheId,
 		setModelObjectInputCacheId
 	} = useTechnicalSupportDeleteRecordsForm();
+	const modelsInputSchema = deleteRecordsSchema[0];
+	const objectIdsInputSchema = deleteRecordsSchema[1];
 
 	return (
 		<>
@@ -35,10 +37,10 @@ export const TechnicalSupportDeleteRecordsForm = (): React.ReactElement => {
 						<Stack align="flex-start">
 							<Box w="44%">
 								<Stack>
-									<KbInputsRenderer inputSchema={deleteRecordsSchema[0]} />
+									<KbInputsRenderer inputSchema={modelsInputSchema} />
 									<KbInputsRenderer
-										key={`${deleteRecordsSchema[1].name}-${selectedModel}-${modelObjectInputCacheId}`}
-										inputSchema={deleteRecordsSchema[1]}
+										key={`${objectIdsInputSchema.name}-${selectedModel}-${modelObjectInputCacheId}`}
+										inputSchema={objectIdsInputSchema}
 									/>
 								</Stack>
 							</Box>
