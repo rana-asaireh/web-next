@@ -7,17 +7,9 @@ export interface IUserEmailDoc {
 	email: string;
 }
 
-export interface IUsersEmailsResponse {
-	docs: IUserEmailDoc[];
-}
-
 export interface IModuleIdDoc {
 	_id: string;
 	name: string;
-}
-
-export interface IModuleIdsResponse {
-	docs: IModuleIdDoc[];
 }
 
 export interface ITechnicalSupportChangeEmailFormValues {
@@ -44,8 +36,8 @@ export interface ITechnicalSupportChangeEmailFormHookReturn {
 }
 
 export interface ITechnicalSupportDeletePasswordModalHookProps {
-	getDeleteContext: () => {selectedModel: string; ids: string[]};
-	onAfterDelete?: () => void;
+	getDeleteFormValues: () => {selectedModel: string; ids: string[]};
+	onAfterRecordsDeleted?: () => void;
 	onRequestClose: () => void;
 	modelObjectInputCacheId: Dispatch<SetStateAction<number>>;
 }
@@ -64,8 +56,8 @@ export interface ITechnicalSupportDeletePasswordModalHookReturn {
 export interface ITechnicalSupportDeleteRecordsFormHookReturn {
 	methods: UseFormReturn<ITechnicalSupportDeleteRecordsFormValues>;
 	deleteRecordsSchema: InputSchema[];
-	getDeleteContext: () => {selectedModel: string; ids: string[]};
-	onAfterDelete: () => void;
+	getDeleteFormValues: () => {selectedModel: string; ids: string[]};
+	onAfterRecordsDeleted: () => void;
 	selectedModel: string;
 	idsApiPath?: string;
 	modelObjectInputCacheId: number;

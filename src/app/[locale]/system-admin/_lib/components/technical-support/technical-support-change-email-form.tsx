@@ -29,9 +29,9 @@ export const TechnicalSupportChangeEmailForm = (): React.ReactElement => {
 			<Box p="md">
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onRequestChangeEmail, handleFormErrors)}>
-						<Stack gap="md" align="flex-start">
+						<Stack align="flex-start">
 							<Box w="44%">
-								<Stack gap="md">
+								<Stack>
 									{changeEmailSchema.map((schema) => (
 										<KbInputsRenderer key={schema.name} inputSchema={schema} />
 									))}
@@ -63,7 +63,7 @@ export const TechnicalSupportChangeEmailForm = (): React.ReactElement => {
 				onSubmitClick={onConfirmChangeEmailClick}
 				isModalFooterDisabled={methods.formState.isSubmitting}
 			>
-				<Stack gap="md">
+				<Stack>
 					<Text size="md">{t('are_you_sure_you_want_to_change_email')}</Text>
 				</Stack>
 			</KbModal>

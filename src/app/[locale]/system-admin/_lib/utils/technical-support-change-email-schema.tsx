@@ -2,7 +2,7 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {TECHNICAL_SUPPORT_APIS} from '@system-admin/_lib/constants/apis';
-import {IUserEmailDoc} from '@system-admin/_lib/models/system-admin.interface';
+import {IUserEmailDoc} from '@system-admin/_lib/models/technical-support.interface';
 
 export const getTechnicalSupportChangeEmailSchema = ({t}: {t: (key: string) => string}): InputSchema[] => [
 	{
@@ -18,13 +18,11 @@ export const getTechnicalSupportChangeEmailSchema = ({t}: {t: (key: string) => s
 			searchTermKey: 'email'
 		},
 		options: ({data}) =>
-			Array.isArray(data)
-				? (data as IUserEmailDoc[]).map((row) => ({
-						id: row.email,
-						value: row.email,
-						label: row.email
-					}))
-				: []
+			(data as IUserEmailDoc[]).map((row) => ({
+				id: row.email,
+				value: row.email,
+				label: row.email
+			}))
 	},
 	{
 		inputType: INPUT_TYPE.TEXT,

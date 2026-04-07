@@ -12,12 +12,11 @@ import {
 	ITechnicalSupportDeletePasswordFormValues,
 	ITechnicalSupportDeletePasswordModalHookProps,
 	ITechnicalSupportDeletePasswordModalHookReturn
-} from '@system-admin/_lib/models/system-admin.interface';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+} from '@system-admin/_lib/models/technical-support.interface';
 
 export const useTechnicalSupportDeletePasswordModal = ({
-	getDeleteContext,
-	onAfterDelete,
+	getDeleteFormValues,
+	onAfterRecordsDeleted,
 	onRequestClose,
 	modelObjectInputCacheId
 }: ITechnicalSupportDeletePasswordModalHookProps): ITechnicalSupportDeletePasswordModalHookReturn => {
@@ -36,22 +35,18 @@ export const useTechnicalSupportDeletePasswordModal = ({
 
 	const confirmDeleteWithPassword = async ({password}: ITechnicalSupportDeletePasswordFormValues) => {
 		resetErrors();
-		const {selectedModel, ids} = getDeleteContext();
+		const {selectedModel, ids} = getDeleteFormValues();
 		try {
 			const encryptedPassword = await encryptPassword({password});
 			await kbFetch(TECHNICAL_SUPPORT_APIS.DELETE_IDS_FROM_MODEL(selectedModel), {
 				method: 'DELETE',
 				payload: {ids, password: encryptedPassword}
 			});
-			await revalidateByBaseApiKeys({
-				keysToRevalidate: [TECHNICAL_SUPPORT_APIS.GET_MODEL_IDS(selectedModel)],
-				revalidate: true
-			});
 			showSuccessToast({
 				message: t('ids_deleted_successfully')
 			});
 			modelObjectInputCacheId(Math.random());
-			onAfterDelete?.();
+			onAfterRecordsDeleted?.();
 			closePasswordModal();
 		} catch (error) {
 			setErrors(error as Errors);

@@ -1,7 +1,7 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {IModuleIdDoc} from '@system-admin/_lib/models/system-admin.interface';
+import {IModuleIdDoc} from '@system-admin/_lib/models/technical-support.interface';
 
 export const getTechnicalSupportDeleteSchema = ({
 	t,
@@ -36,13 +36,11 @@ export const getTechnicalSupportDeleteSchema = ({
 		SWRConfig,
 		...(idsApiPath && {dropdownConfig: {api: idsApiPath}}),
 		options: ({data}): IKbOption[] =>
-			Array.isArray(data)
-				? (data as IModuleIdDoc[]).map((row) => ({
-						id: row._id,
-						value: row._id,
-						label: row.name
-					}))
-				: [],
+			(data as IModuleIdDoc[]).map((row) => ({
+				id: row._id,
+				value: row._id,
+				label: row.name
+			})),
 		disabled: !idsApiPath
 	}
 ];

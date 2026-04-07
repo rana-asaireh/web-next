@@ -10,7 +10,7 @@ import {getTechnicalSupportDeleteSchema} from '@system-admin/_lib/utils/technica
 import {
 	ITechnicalSupportDeleteRecordsFormHookReturn,
 	ITechnicalSupportDeleteRecordsFormValues
-} from '@system-admin/_lib/models/system-admin.interface';
+} from '@system-admin/_lib/models/technical-support.interface';
 
 export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteRecordsFormHookReturn => {
 	const t = useTranslations('technical_support');
@@ -43,19 +43,19 @@ export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteR
 		idsApiPath,
 		modelDisabled: isLoadingModules
 	});
-	const getDeleteContext = () => ({
+	const getDeleteFormValues = () => ({
 		selectedModel: methods.getValues('model'),
 		ids: methods.getValues('ids')
 	});
-	const onAfterDelete = () => {
+	const onAfterRecordsDeleted = () => {
 		methods.setValue('ids', []);
 	};
 
 	return {
 		methods,
 		deleteRecordsSchema,
-		getDeleteContext,
-		onAfterDelete,
+		getDeleteFormValues,
+		onAfterRecordsDeleted,
 		selectedModel,
 		idsApiPath,
 		modelObjectInputCacheId,

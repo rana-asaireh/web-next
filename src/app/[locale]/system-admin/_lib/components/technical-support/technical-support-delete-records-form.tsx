@@ -16,8 +16,8 @@ export const TechnicalSupportDeleteRecordsForm = (): React.ReactElement => {
 	const {
 		methods,
 		deleteRecordsSchema,
-		getDeleteContext,
-		onAfterDelete,
+		getDeleteFormValues,
+		onAfterRecordsDeleted,
 		selectedModel,
 		modelObjectInputCacheId,
 		setModelObjectInputCacheId
@@ -58,8 +58,8 @@ export const TechnicalSupportDeleteRecordsForm = (): React.ReactElement => {
 			<TechnicalSupportDeletePasswordModal
 				isPasswordModalOpened={isPasswordModalOpened}
 				onRequestClose={closePasswordModal}
-				getDeleteContext={getDeleteContext}
-				onAfterDelete={onAfterDelete}
+				getDeleteFormValues={getDeleteFormValues}
+				onAfterRecordsDeleted={onAfterRecordsDeleted}
 				modelObjectInputCacheId={setModelObjectInputCacheId}
 			/>
 		</>

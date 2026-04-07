@@ -11,7 +11,7 @@ import {useDisclosure} from '@mantine/hooks';
 import {
 	ITechnicalSupportChangeEmailFormHookReturn,
 	ITechnicalSupportChangeEmailFormValues
-} from '@system-admin/_lib/models/system-admin.interface';
+} from '@system-admin/_lib/models/technical-support.interface';
 
 export const useTechnicalSupportChangeEmailForm = (): ITechnicalSupportChangeEmailFormHookReturn => {
 	const t = useTranslations('technical_support');
@@ -19,9 +19,7 @@ export const useTechnicalSupportChangeEmailForm = (): ITechnicalSupportChangeEma
 	const methods = useZodForm<ITechnicalSupportChangeEmailFormValues>({
 		inputSchema: changeEmailSchema
 	});
-
 	const [isConfirmModalOpened, {open: openConfirmModal, close: closeConfirmModal}] = useDisclosure(false);
-
 	const onRequestChangeEmail: SubmitHandler<ITechnicalSupportChangeEmailFormValues> = () => {
 		openConfirmModal();
 	};

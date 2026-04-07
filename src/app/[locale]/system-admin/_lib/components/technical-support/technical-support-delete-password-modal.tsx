@@ -8,20 +8,20 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useTechnicalSupportDeletePasswordModal} from '@system-admin/_lib/hooks/technical-support/use-technical-support-delete-password-modal';
-import {ITechnicalSupportDeletePasswordModalProps} from '@system-admin/_lib/models/system-admin.interface';
+import {ITechnicalSupportDeletePasswordModalProps} from '@system-admin/_lib/models/technical-support.interface';
 
 export const TechnicalSupportDeletePasswordModal = ({
 	isPasswordModalOpened,
 	onRequestClose,
-	getDeleteContext,
-	onAfterDelete,
+	getDeleteFormValues,
+	onAfterRecordsDeleted,
 	modelObjectInputCacheId
 }: ITechnicalSupportDeletePasswordModalProps): React.ReactElement => {
 	const t = useTranslations('technical_support');
 	const {passwordMethods, passwordSchema, confirmDeleteWithPassword, closePasswordModal} =
 		useTechnicalSupportDeletePasswordModal({
-			getDeleteContext,
-			onAfterDelete,
+			getDeleteFormValues,
+			onAfterRecordsDeleted: onAfterRecordsDeleted,
 			onRequestClose,
 			modelObjectInputCacheId
 		});

@@ -1,5 +1,3 @@
-/* eslint-disable max-lines */
-
 import {
 	IconArrowsExchange,
 	IconBriefcase,
@@ -123,13 +121,6 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			route: getRouteWithLocale({route: SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT}),
 			...SYSTEM_ADMIN_PERMISSIONS.canViewTechnicalSupportTab({user}),
 			routesToActivate: [SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT]
-		},
-		{
-			label: t('screen_visibility'),
-			icon: IconLayoutRows,
-			route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewScreenVisibilityTab({user}),
-			routesToActivate: []
 		},
 		{
 			label: t('screen_visibility'),
