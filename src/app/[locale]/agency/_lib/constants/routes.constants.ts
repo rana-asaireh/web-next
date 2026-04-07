@@ -17,7 +17,7 @@ export const AGENCY_ROUTES = {
 	AGENCY_DETAILS_SHARED_JOBS: '/agency/[agencyId]/shared-jobs',
 	AGENCY_DETAILS: '/agency/[agencyId]/shared-jobs',
 	AGENCY_ITEM_DETAILS: ({isUserAdmin, agencyId}: {isUserAdmin: boolean; agencyId: string}): string => {
-		return isUserAdmin ? `/agency/details/${agencyId}/shared-documents` : `/agency/${agencyId}/shared-jobs`;
+		return isUserAdmin ? `/agency/details/${agencyId}/shared-jobs` : `/agency/${agencyId}/shared-jobs`;
 	},
 	AGENCY_BASE_ROUTE: ({agencyId, selectedTab}: {agencyId: string; selectedTab: string}): string => {
 		switch (selectedTab) {
