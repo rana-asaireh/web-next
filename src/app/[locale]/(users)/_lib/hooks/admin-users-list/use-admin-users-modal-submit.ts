@@ -137,8 +137,8 @@ export const useAdminUsersModalSubmit = ({
 				granted_roles?: IUserGrantedRolesPayload;
 			} = {
 				...data,
-				can_request_job: data.can_request_job ?? true,
-				can_receive_applicant: data.can_receive_applicant ?? true,
+				can_request_job: data.can_request_job ?? false,
+				can_receive_applicant: data.can_receive_applicant ?? false,
 				convert_internal_candidate: data.convert_internal_candidate,
 				is_delegated: !!data.is_delegated
 			};
