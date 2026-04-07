@@ -17,30 +17,17 @@ export const AGENCY_ROUTES = {
 	AGENCY_DETAILS_SHARED_JOBS: '/agency/[agencyId]/shared-jobs',
 	AGENCY_DETAILS: '/agency/[agencyId]',
 	AGENCY_EMPLOYEES: `/agency/[agencyId]/employees`,
+	AGENCY_ITEM_DETAILS: ({isUserAdmin, agencyId}: {isUserAdmin: boolean; agencyId: string}): string => {
+		return isUserAdmin ? `/agency/details/${agencyId}/shared-jobs` : `/agency/${agencyId}/shared-jobs`;
+	},
 	// AGENCY_ADMIN_EMPLOYEES: `/agency/details/[agencyId]/employees`,
 	AGENCY_ADMIN_DETAILS: '/agency/[agencyId]',
 
 	AGENCY_BASE_ROUTE: ({agencyId, selectedTab}: {agencyId: string; selectedTab: string}): string => {
 		switch (selectedTab) {
-			case AGENCY_TAB_KEYS.SHARED_JOBS:
-				return getRouteWithLocale({route: `/agency/agency-details/${agencyId}/${AGENCY_TAB_KEYS.SHARED_JOBS}`});
-			case AGENCY_TAB_KEYS.PENDING_SHARED_APPLICATIONS:
-				return getRouteWithLocale({
-					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.PENDING_SHARED_APPLICATIONS}`
-				});
-
-			case AGENCY_TAB_KEYS.COMPLETED_SHARED_APPLICATIONS:
-				return getRouteWithLocale({
-					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.COMPLETED_SHARED_APPLICATIONS}`
-				});
-
 			case AGENCY_TAB_KEYS.EMPLOYEES:
 				return getRouteWithLocale({route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.EMPLOYEES}`});
 
-			case AGENCY_TAB_KEYS.SHARED_DOCUMENTS:
-				return getRouteWithLocale({
-					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.SHARED_DOCUMENTS}`
-				});
 			default:
 				return `/agency/agency-details/${agencyId}${selectedTab}`;
 		}

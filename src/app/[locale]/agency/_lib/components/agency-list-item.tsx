@@ -13,10 +13,14 @@ import AgencyFormModal from './agency-form-modal';
 import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {isAdmin} from '@users/_lib/utils/user-type';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 export function AgencyListItem({agency, queryString}: IAgencyListItemProps): ReactNode {
 	const t = useTranslations('agency');
 	const tCore = useTranslations('core');
+	const {userFullData} = useCurrentUserContext();
+	const isUserAdmin = isAdmin({userType: userFullData?.type!});
 	const {dir} = useDirection();
 	const locale = useLocale();
 	const {onSubmit} = useAgencyListActions({queryString});
@@ -70,7 +74,7 @@ export function AgencyListItem({agency, queryString}: IAgencyListItemProps): Rea
 
 					<Divider />
 					<KbLink
-						href={AGENCY_ROUTES.AGENCY_ADMIN_DETAILS.replace('[agencyId]', agency._id)}
+						href={AGENCY_ROUTES.AGENCY_ITEM_DETAILS({agencyId: agency._id, isUserAdmin})}
 						underline={'never'}
 					>
 						<Stack gap="xs">
