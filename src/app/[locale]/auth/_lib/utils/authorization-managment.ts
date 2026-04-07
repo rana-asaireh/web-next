@@ -7,6 +7,7 @@ import {kbFetch} from '@bloovo/web-core/utils';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {broadcast} from '@core-adapter/_lib/utils/broadcast';
+import {ROUTES} from '../constants/routes.constants';
 
 export const removeUserCookie = async (): Promise<void> => {
 	await fetchServerApi({
@@ -29,7 +30,7 @@ export const logout = async (): Promise<void> => {
 	const {refreshToken} = (await getCurrentUser()) as IUserLightData;
 	await logoutFromApi({refreshToken});
 	await clearLoggedInUserData();
-	broadcast('auth-change', {redirectTo: ANGULAR_ROUTES.AUTH});
+	broadcast('auth-change', {redirectTo: ROUTES.LOGIN});
 	location.href = ANGULAR_ROUTES.AUTH;
 };
 
