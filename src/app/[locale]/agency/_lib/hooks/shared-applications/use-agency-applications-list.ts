@@ -2,7 +2,6 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AGENCY_APIS} from '@agency/_lib/constants/apis';
 import {
 	IAgencyApplicantsElasticResponse,
-	IAgencyIdProps,
 	IUseAgencyApplicationsListReturn
 } from '@agency/_lib/models/shared-applications.interface';
 import {useSearchParams} from 'next/navigation';
@@ -15,7 +14,7 @@ import {SHARED_APPLICANTS_STATUS} from '@jobs/_lib/constants/constants';
  * @param {IUseAgencyApplicationsListProps} props - Hook configuration
  * @returns {IUseAgencyApplicationsListReturn} Object containing applications data and actions
  */
-const useAgencyApplicationsList = ({agencyId}: IAgencyIdProps): IUseAgencyApplicationsListReturn => {
+const useAgencyApplicationsList = ({agencyId}: {agencyId: string}): IUseAgencyApplicationsListReturn => {
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
 	if (!params.get('page')) params.append('page', '1');

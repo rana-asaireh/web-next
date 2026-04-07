@@ -66,8 +66,7 @@ export const generateAgencyApplicationsListItemData = ({
 		},
 		{
 			value: location,
-			valueColor: 'inherit',
-			fontSize: '13px'
+			valueColor: 'inherit'
 		},
 		{
 			label: t('uploaded_on'),
@@ -82,7 +81,6 @@ export const generateAgencyApplicationsListItemData = ({
 		{
 			value: original_registration_form,
 			valueColor: 'inherit',
-			fontSize: '13px',
 			valueTextTransform: 'capitalize'
 		},
 		{

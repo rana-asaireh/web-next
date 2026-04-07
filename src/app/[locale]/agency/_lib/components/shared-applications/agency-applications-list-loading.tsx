@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {Flex, Group, Skeleton, Stack} from '@mantine/core';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
