@@ -72,7 +72,8 @@ export const CareerFairEventFormFirstColSchema = ({
 	locale: LanguagesAbbreviations;
 	baseDate?: string;
 }): InputSchema[] => {
-	const date = baseDate ?? new Date();
+	const now = new Date();
+	const date = baseDate ? (new Date(baseDate) > now ? now : new Date(baseDate)) : now;
 	const todayDate = dayjs(date).toDate();
 	const tomorrowDate = dayjs(date).add(1, 'day').toDate();
 
@@ -201,7 +202,8 @@ export const CareerFairEventFormSecondColSchema = ({t}: {t: ITranslateFunction})
 			fileInputType: FILE_INPUT_TYPE.DROPZONE,
 			fileUploadCategory: FILE_UPLOAD_CATEGORY.PICTURE,
 			dropzoneProps: {
-				maxSize: 5
+				maxSize: 5,
+				deleteOnSubmit: true
 			},
 			accept: IMAGE_MIME_TYPES,
 			multiple: false

@@ -33,7 +33,7 @@ const CareerFairEventShare = ({eventId = ''}: {eventId?: string}): React.ReactEl
 			>
 				<Grid gutter="md" justify="center">
 					<Card withBorder my="md">
-						<Text size="sm" className="text-wrap">
+						<Text dir="ltr" size="sm" className="text-wrap">
 							{shareUrl}
 						</Text>
 					</Card>
