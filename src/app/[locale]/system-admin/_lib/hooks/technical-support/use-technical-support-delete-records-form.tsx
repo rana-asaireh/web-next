@@ -1,6 +1,7 @@
 'use client';
 
 import {useState} from 'react';
+import {useWatch} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {IKbOption} from '@bloovo/web-core/ui';
@@ -32,7 +33,7 @@ export const useTechnicalSupportDeleteRecordsForm = (): ITechnicalSupportDeleteR
 	const methods = useZodForm<ITechnicalSupportDeleteRecordsFormValues>({
 		inputSchema: validationSchema
 	});
-	const selectedModel = methods.watch('model');
+	const selectedModel = useWatch({control: methods.control, name: 'model'});
 	const baseIdsApiPath = selectedModel ? TECHNICAL_SUPPORT_APIS.GET_MODEL_IDS(selectedModel) : undefined;
 	const idsApiPath = baseIdsApiPath
 		? `${baseIdsApiPath}${baseIdsApiPath.includes('?') ? '&' : '?'}_cached=${modelObjectInputCacheId}`

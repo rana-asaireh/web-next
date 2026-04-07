@@ -32,9 +32,9 @@ export const TechnicalSupportDeleteRecordsForm = (): React.ReactElement => {
 			<Box p="md">
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(openPasswordModal, handleFormErrors)}>
-						<Stack gap="md" align="flex-start">
+						<Stack align="flex-start">
 							<Box w="44%">
-								<Stack gap="md">
+								<Stack>
 									<KbInputsRenderer inputSchema={deleteRecordsSchema[0]} />
 									<KbInputsRenderer
 										key={`${deleteRecordsSchema[1].name}-${selectedModel}-${modelObjectInputCacheId}`}

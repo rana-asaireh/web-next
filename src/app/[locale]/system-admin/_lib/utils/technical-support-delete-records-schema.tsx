@@ -36,11 +36,13 @@ export const getTechnicalSupportDeleteSchema = ({
 		SWRConfig,
 		...(idsApiPath && {dropdownConfig: {api: idsApiPath}}),
 		options: ({data}): IKbOption[] =>
-			(data as IModuleIdDoc[]).map((row) => ({
-				id: row._id,
-				value: row._id,
-				label: row.name
-			})),
+			Array.isArray(data)
+				? (data as IModuleIdDoc[]).map((row) => ({
+						id: row._id,
+						value: row._id,
+						label: row.name
+					}))
+				: [],
 		disabled: !idsApiPath
 	}
 ];
