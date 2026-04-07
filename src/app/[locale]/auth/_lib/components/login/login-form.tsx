@@ -45,7 +45,7 @@ const LoginForm: React.FC = () => {
 		<FormProvider {...methods}>
 			<form onSubmit={methods.handleSubmit(onSubmit)}>
 				<LoginInputs loginInputsSchema={loginSchema}>
-					<KbLink href={ROUTES.FORGET_PASSWORD}>{t('forget_password')}</KbLink>
+					<KbLink href={ROUTES.FORGET_PASSWORD_PASSWORD}>{t('forget_password')}</KbLink>
 				</LoginInputs>
 				{error?.message && (
 					<Box mt="lg">
