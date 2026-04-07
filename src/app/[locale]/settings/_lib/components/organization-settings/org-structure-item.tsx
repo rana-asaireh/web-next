@@ -80,6 +80,7 @@ const OrgStructureItem = ({
 					activeStepBackground="var(--mantine-color-primary-filled)"
 					onClick={({stageId}) => onLevelChange?.(stageId)}
 					stepsList={formatOrgStructureLevels({levels: organization?.levels, t})}
+					textSchema={{w: '100%', maw: 110}}
 					disabled={withDeleteButton}
 				/>
 			</Flex>
