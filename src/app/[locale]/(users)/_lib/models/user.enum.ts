@@ -4,5 +4,6 @@ export enum USER_TYPE {
 	JOBSEEKER = 'Jobseeker',
 	AGENCY = 'Agency',
 	SYSTEM = 'SystemUser',
+	COMPANY = 'Company',
 	OFFICER = 'Officer'
 }

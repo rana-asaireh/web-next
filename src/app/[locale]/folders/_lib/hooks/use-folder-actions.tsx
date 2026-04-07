@@ -78,8 +78,7 @@ export const useFolderActions = (): IUseFolderActionsReturn => {
 				})
 			});
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS],
-				revalidate: true
+				keysToRevalidate: [FOLDERS_APIS.GET_ALL_FOLDERS]
 			});
 			resetForm?.();
 			closeModal?.();
