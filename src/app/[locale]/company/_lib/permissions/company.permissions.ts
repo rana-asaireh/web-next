@@ -18,7 +18,7 @@ export const COMPANIES_PERMISSIONS = {
 
 		return {
 			isVisible:
-				isScreenVisible({key: SCREEN_KEYS.SETTINGS, screenVisibility: websiteSettings?.screen_visibility}) &&
+				isScreenVisible({key: SCREEN_KEYS.COMPANIES, screenVisibility: websiteSettings?.screen_visibility}) &&
 				hasPermissions({
 					requiredPermissions: [USER_PERMISSIONS.COMPANIES_LIST],
 					userPermissions
