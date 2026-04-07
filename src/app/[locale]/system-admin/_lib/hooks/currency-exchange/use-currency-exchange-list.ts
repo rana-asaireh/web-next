@@ -6,7 +6,7 @@ import {CURRENCY_EXCHANGE_APIS} from '@system-admin/_lib/constants/apis';
 import {
 	ICurrencyExchangeListResponse,
 	IUseCurrencyExchangeListReturn
-} from '@system-admin/_lib/models/system-admin.interface';
+} from '@system-admin/_lib/models/currency-exchange.interface';
 
 export const useCurrencyExchangeList = (): IUseCurrencyExchangeListReturn => {
 	const searchParams = useSearchParams();

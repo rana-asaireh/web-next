@@ -7,7 +7,7 @@ import {useCurrencyExchangeList} from '@system-admin/_lib/hooks/currency-exchang
 import {CURRENCY_EXCHANGE_APIS} from '@system-admin/_lib/constants/apis';
 import {CurrencyExchangeHeader} from '@system-admin/_lib/components/currency-exchange/currency-exchange-header';
 import {CurrencyExchangeCard} from '@system-admin/_lib/components/currency-exchange/currency-exchange-card';
-import {ICurrencyExchangeSettings} from '@system-admin/_lib/models/system-admin.interface';
+import {ICurrencyExchangeSettings} from '@system-admin/_lib/models/currency-exchange.interface';
 
 const CurrencyExchangeListPage = (): React.ReactElement => {
 	const {data, isLoading, error} = useCurrencyExchangeList();

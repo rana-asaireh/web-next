@@ -7,7 +7,7 @@ import {
 	ICurrencyExchangeFormValues,
 	IUseCurrencyExchangeFormParams,
 	IUseCurrencyExchangeFormReturn
-} from '@system-admin/_lib/models/system-admin.interface';
+} from '@system-admin/_lib/models/currency-exchange.interface';
 import {getCurrencyExchangeFormSchema} from '@system-admin/_lib/utils/currency-exchange.schema';
 
 export const useCurrencyExchangeForm = ({

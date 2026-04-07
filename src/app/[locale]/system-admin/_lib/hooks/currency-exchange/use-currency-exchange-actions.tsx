@@ -14,7 +14,7 @@ import type {
 	ICurrencyExchangeSettings,
 	ISubmitCurrencyExchangeArgs,
 	IUseCurrencyExchangeActionsReturn
-} from '@system-admin/_lib/models/system-admin.interface';
+} from '@system-admin/_lib/models/currency-exchange.interface';
 
 export const useCurrencyExchangeActions = (): IUseCurrencyExchangeActionsReturn => {
 	const t = useTranslations('currency_exchange');

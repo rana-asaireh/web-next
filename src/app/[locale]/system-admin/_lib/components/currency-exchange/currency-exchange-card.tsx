@@ -5,7 +5,7 @@ import {IconArrowsExchange} from '@tabler/icons-react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
 import {useTranslations, useLocale} from 'next-intl';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
-import type {ICurrencyExchangeSettings} from '@system-admin/_lib/models/system-admin.interface';
+import type {ICurrencyExchangeSettings} from '@system-admin/_lib/models/currency-exchange.interface';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import type {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
@@ -35,17 +35,14 @@ export const CurrencyExchangeCard = ({item}: {item: ICurrencyExchangeSettings}):
 				item={{
 					...item,
 					name: title,
-					type: 'currency_exchange',
-					canEdit: !item.deleted
+					type: 'currency_exchange'
 				}}
 				icon={<IconArrowsExchange />}
 				subTitle={formattedCreatedOn}
 				requiredPermissions={{
 					add: [],
-					edit: user
-						? SYSTEM_ADMIN_PERMISSIONS.canUpdateCurrencyExchange({user: user as IUserFullData})
-								.requiredPermissions || []
-						: [],
+					edit: SYSTEM_ADMIN_PERMISSIONS.canUpdateCurrencyExchange({user: user as IUserFullData})
+						.requiredPermissions!,
 					deleteRestore: []
 				}}
 				allowedUserTypes={[USER_TYPE.SYSTEM]}
@@ -57,7 +54,6 @@ export const CurrencyExchangeCard = ({item}: {item: ICurrencyExchangeSettings}):
 					submitLabel: t('submit')
 				}}
 			/>
-
 			<CurrencyExchangeEditModal opened={isOpenEditModal} onClose={closeEditModal} item={editingItem} />
 		</>
 	);

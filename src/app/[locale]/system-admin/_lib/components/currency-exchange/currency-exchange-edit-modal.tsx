@@ -7,7 +7,7 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {useTranslations} from 'next-intl';
 import {CurrencyExchangeForm} from '@system-admin/_lib/components/currency-exchange/currency-exchange-form';
 import {useCurrencyExchangeForm} from '@system-admin/_lib/hooks/currency-exchange/use-currency-exchange-form';
-import {ICurrencyExchangeEditModalProps} from '@system-admin/_lib/models/system-admin.interface';
+import {ICurrencyExchangeEditModalProps} from '@system-admin/_lib/models/currency-exchange.interface';
 import {useCurrencyExchangeActions} from '@system-admin/_lib/hooks/currency-exchange/use-currency-exchange-actions';
 
 export const CurrencyExchangeEditModal = ({
