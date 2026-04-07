@@ -14,9 +14,3 @@ export interface IGlobalErrorHandlerParams {
 	apiPrefix?: boolean;
 	url: string;
 }
-
-declare global {
-	interface Window {
-		__kbFetchGlobalErrorHandler?: <T>(params: IGlobalErrorHandlerParams) => Promise<T>;
-	}
-}
