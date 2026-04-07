@@ -7,7 +7,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {IKbOption} from '@bloovo/web-core/ui';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {TECHNICAL_SUPPORT_APIS} from '@system-admin/_lib/constants/apis';
-import {getTechnicalSupportDeleteSchema} from '@system-admin/_lib/utils/technical-support-delete-records-schema';
+import {getTechnicalSupportDeleteSchema} from '@system-admin/_lib/utils/technical-support';
 import {
 	ITechnicalSupportDeleteRecordsFormHookReturn,
 	ITechnicalSupportDeleteRecordsFormValues

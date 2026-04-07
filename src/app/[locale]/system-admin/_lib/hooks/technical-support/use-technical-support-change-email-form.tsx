@@ -6,7 +6,7 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {TECHNICAL_SUPPORT_APIS} from '@system-admin/_lib/constants/apis';
-import {getTechnicalSupportChangeEmailSchema} from '@system-admin/_lib/utils/technical-support-change-email-schema';
+import {getTechnicalSupportChangeEmailSchema} from '@system-admin/_lib/utils/technical-support';
 import {useDisclosure} from '@mantine/hooks';
 import {
 	ITechnicalSupportChangeEmailFormHookReturn,

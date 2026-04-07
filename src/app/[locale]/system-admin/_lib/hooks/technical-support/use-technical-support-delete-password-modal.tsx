@@ -7,7 +7,7 @@ import {Errors} from '@bloovo/web-core/models';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {encryptPassword} from '@auth/_lib/utils/user-encryption';
 import {TECHNICAL_SUPPORT_APIS} from '@system-admin/_lib/constants/apis';
-import {getTechnicalSupportDeletePasswordSchema} from '@system-admin/_lib/utils/technical-support-password-verification-schema';
+import {getTechnicalSupportDeletePasswordSchema} from '@system-admin/_lib/utils/technical-support';
 import {
 	ITechnicalSupportDeletePasswordFormValues,
 	ITechnicalSupportDeletePasswordModalHookProps,
@@ -33,21 +33,25 @@ export const useTechnicalSupportDeletePasswordModal = ({
 		onRequestClose();
 	};
 
-	const confirmDeleteWithPassword = async ({password}: ITechnicalSupportDeletePasswordFormValues) => {
+	const confirmDeleteWithPassword = async ({password, close}: ITechnicalSupportDeletePasswordFormValues) => {
 		resetErrors();
 		const {selectedModel, ids} = getDeleteFormValues();
 		try {
 			const encryptedPassword = await encryptPassword({password});
-			await kbFetch(TECHNICAL_SUPPORT_APIS.DELETE_IDS_FROM_MODEL(selectedModel), {
-				method: 'DELETE',
-				payload: {ids, password: encryptedPassword}
-			});
+			try {
+				await kbFetch(TECHNICAL_SUPPORT_APIS.DELETE_IDS_FROM_MODEL(selectedModel), {
+					method: 'DELETE',
+					payload: {ids, password: encryptedPassword}
+				});
+			} catch (err) {
+				setErrors(err as Errors);
+			}
 			showSuccessToast({
 				message: t('ids_deleted_successfully')
 			});
 			modelObjectInputCacheId(Math.random());
 			onAfterRecordsDeleted?.();
-			closePasswordModal();
+			close();
 		} catch (error) {
 			setErrors(error as Errors);
 		}

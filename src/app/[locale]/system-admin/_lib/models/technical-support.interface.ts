@@ -24,6 +24,7 @@ export interface ITechnicalSupportDeleteRecordsFormValues {
 
 export interface ITechnicalSupportDeletePasswordFormValues {
 	password: string;
+	close: () => void;
 }
 
 export interface ITechnicalSupportChangeEmailFormHookReturn {
@@ -49,7 +50,7 @@ export interface ITechnicalSupportDeletePasswordModalProps extends ITechnicalSup
 export interface ITechnicalSupportDeletePasswordModalHookReturn {
 	passwordMethods: UseFormReturn<ITechnicalSupportDeletePasswordFormValues>;
 	passwordSchema: InputSchema[];
-	confirmDeleteWithPassword: SubmitHandler<ITechnicalSupportDeletePasswordFormValues>;
+	confirmDeleteWithPassword: (values: ITechnicalSupportDeletePasswordFormValues) => Promise<void>;
 	closePasswordModal: () => void;
 }
 
