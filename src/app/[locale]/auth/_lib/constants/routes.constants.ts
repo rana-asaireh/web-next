@@ -17,7 +17,6 @@ export const ROUTES = {
 	LANDING_PAGE: '/',
 	LOGIN: '/auth/login',
 	SIGN_UP: '/auth/signup-type',
-	FORGET_PASSWORD: '/auth/forget-password',
 	FORGET_PASSWORD_PASSWORD: '/auth/forget-password/password',
 	FORGET_PASSWORD_MFA: '/auth/forget-password/mfa',
 	TERMS_AND_CONDITIONS: '/terms-and-conditions',
@@ -37,7 +36,6 @@ export const ROUTES = {
 export const AUTH_ROUTES = [
 	ROUTES.LOGIN,
 	ROUTES.SIGN_UP,
-	ROUTES.FORGET_PASSWORD,
 	ROUTES.FORGET_PASSWORD_PASSWORD,
 	ROUTES.FORGET_PASSWORD_MFA,
 	ROUTES.EMAIL_CHECKPOINT_PASSWORD_CHANGED,
