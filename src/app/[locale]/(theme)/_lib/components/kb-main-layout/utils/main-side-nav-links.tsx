@@ -198,11 +198,7 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 		{
 			label: t('agency_profile'),
 			route: AGENCY_ROUTES.AGENCY_SHARED_JOBS(user?._id || ''),
-			routesToActivate: [
-				AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS,
-				AGENCY_ROUTES.AGENCY_DETAILS,
-				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS
-			],
+			routesToActivate: [AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS],
 			icon: IconUser,
 			...USER_AGENCY_PERMISSIONS.canViewAgencyTab()
 		}
@@ -333,12 +329,7 @@ export const mainSideNavLinkAdminUser = ({
 			route: getRouteWithLocale({
 				route: AGENCY_ROUTES.AGENCY_LIST
 			}),
-			routesToActivate: [
-				AGENCY_ROUTES.AGENCY_LIST,
-				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
-				AGENCY_ROUTES.AGENCY_DETAILS,
-				AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS
-			],
+			routesToActivate: [AGENCY_ROUTES.AGENCY_LIST, AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS],
 			isVisible: AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings

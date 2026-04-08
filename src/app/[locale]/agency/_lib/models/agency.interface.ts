@@ -96,7 +96,7 @@ export interface IAgencyFormModalProps {
 	opened: boolean;
 	onClose: () => void;
 	agency?: IAgency;
-	queryString: string;
+	queryString?: string;
 }
 
 /**
