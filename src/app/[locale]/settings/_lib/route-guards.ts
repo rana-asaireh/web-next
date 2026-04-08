@@ -18,7 +18,8 @@ import {
 	JOB_EXTRA_FIELDS_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES,
-	SETTINGS_EVALUATION_FORM_ROUTES
+	SETTINGS_EVALUATION_FORM_ROUTES,
+	BENEFITS_AND_DEDUCTIONS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
@@ -61,7 +62,7 @@ import {isAllowedToAccessInterviewSettingsListCustomizingFields} from '../(main-
 import {isAllowedToAccessInterviewSettingsUpdateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/update/[id]/_guard/guard';
 import {isAllowedToAccessInterviewSettingsCreateCustomizingField} from '../(main-layout-with-side-navigation)/interview-settings/customizing-interview-fields/create/_guard/guard';
 import {isAllowedToAccessJobVacancyRequisition} from '@settings/(main-layout-with-side-navigation)/job-vacancy-requisition/_guard/guard';
-import {isAllowedToAccessViewRolePage} from '@/app/[locale]/settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
+import {isAllowedToAccessViewRolePage} from '@settings/(main-layout-with-side-navigation)/roles/view/_guards/guard';
 import {isAllowedToAccessSortingCriteria} from '@settings/(main-layout-with-side-navigation)/sorting-criteria/_guards/guard';
 import {isAllowedToAccessJobPostExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/_guard/guard';
 import {isAllowedToAccessCreateJobExtraFields} from '@settings/(main-layout-with-side-navigation)/job-post-extra-fields/create/_guard/guard';
@@ -103,6 +104,11 @@ import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
 import {isAllowedToAccessCompaniesList} from '@settings/(main-layout-with-side-navigation)/companies/_guards/guards';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {IWebsiteSettings} from './models/website-settings.interface';
+import {isAllowedToAccessBenefitsAndDeductionsListPage} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/_guards/guard';
+import {isAllowedToAccessBenefitsAndDeductionsCreatePage} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/create/_guards/guard';
+import {isAllowedToAccessBenefitsAndDeductionsUpdatePage} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/update/[id]/_guards/guard';
+import {isAllowedToAccessAlertTemplates} from '@settings/(base-layout)/alert-templates/_guards/guard';
+import {ALERT_TEMPLATES_ROUTES} from './constants/alert-templates.constant';
 
 export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 	guards: {
@@ -246,7 +252,14 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 		[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE]: (user: IUserFullData) =>
 			isAllowedToAccessOrganizationUnitsUpdate({user}),
 		[ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE]: (user: IUserFullData) =>
-			isAllowedToAccessUpdateOrganizationStructure({user})
+			isAllowedToAccessUpdateOrganizationStructure({user}),
+		[BENEFITS_AND_DEDUCTIONS_ROUTES.LIST]: (user: IUserFullData) =>
+			isAllowedToAccessBenefitsAndDeductionsListPage({user}),
+		[BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE]: (user: IUserFullData) =>
+			isAllowedToAccessBenefitsAndDeductionsCreatePage({user}),
+		[BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE]: (user: IUserFullData) =>
+			isAllowedToAccessBenefitsAndDeductionsUpdatePage({user}),
+		[ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessAlertTemplates({user})
 	},
 	screenKey: SCREEN_KEYS.SETTINGS
 });

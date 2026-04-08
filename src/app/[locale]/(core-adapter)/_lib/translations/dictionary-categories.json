@@ -111,6 +111,17 @@
 			}
 		},
 		{
+			"key": "subscription_expiry",
+			"translations": {
+				"AR": {
+					"name": "انتهاء الاشتراك"
+				},
+				"EN": {
+					"name": "Subscription Expiry"
+				}
+			}
+		},
+		{
 			"key": "notifications",
 			"translations": {
 				"AR": {
@@ -869,17 +880,17 @@
 				}
 			}
 		},
-      {
-        "key": "graduates_search",
-        "translations": {
-          "AR": {
-            "name": "البحث عن الخريجين"
-          },
-          "EN": {
-            "name": "Graduates Search"
-          }
-        }
-      },
+		{
+			"key": "graduates_search",
+			"translations": {
+				"AR": {
+					"name": "البحث عن الخريجين"
+				},
+				"EN": {
+					"name": "Graduates Search"
+				}
+			}
+		},
 		{
 			"key": "granted_users",
 			"translations": {
@@ -1031,6 +1042,28 @@
 				},
 				"EN": {
 					"name": "Currency Exchange"
+				}
+			}
+		},
+		{
+			"key": "benefits_and_deductions",
+			"translations": {
+				"AR": {
+					"name": "المزايا والخصومات"
+				},
+				"EN": {
+					"name": "Benefits and Deductions"
+				}
+			}
+		},
+		{
+			"key": "alert_templates",
+			"translations": {
+				"AR": {
+					"name": "قوالب الإشعارات"
+				},
+				"EN": {
+					"name": "Alert Templates"
 				}
 			}
 		}

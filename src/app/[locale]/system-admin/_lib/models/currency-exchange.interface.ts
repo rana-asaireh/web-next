@@ -1,6 +1,7 @@
 import type {Errors, ITranslationsEntity} from '@bloovo/web-core/models';
 import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
+import type {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export interface ICurrencyLookupRow {
 	_id: string;
@@ -34,7 +35,7 @@ export interface ICurrencyExchangeFormValues {
 }
 
 export interface ICurrencyExchangeActionType {
-	actionType: 'create' | 'update';
+	actionType: Extract<ActionType, 'create' | 'update'>;
 }
 
 export interface ISubmitCurrencyExchangeArgs {
@@ -56,23 +57,23 @@ export interface IUseCurrencyExchangeActionsReturn {
 	submitCurrencyExchange: (args: ISubmitCurrencyExchangeArgs) => Promise<void>;
 }
 
-export interface ICurrencyExchangeCreateModalProps {
+export interface ICurrencyExchangeModalProps {
+	actionType: ICurrencyExchangeActionType['actionType'];
+	item?: ICurrencyExchangeSettings;
 	opened: boolean;
 	onClose: () => void;
-}
-
-export interface ICurrencyExchangeEditModalProps extends ICurrencyExchangeCreateModalProps {
-	item?: ICurrencyExchangeSettings;
 }
 
 export interface ICurrencyExchangeFormProps extends IUseCurrencyExchangeFormReturn {
 	isEdit?: boolean;
 }
 
-export interface IUseCurrencyExchangeFormParams extends ICurrencyExchangeCreateModalProps {
+export interface IUseCurrencyExchangeFormParams {
 	initialValue?: ICurrencyExchangeSettings;
 	actionType: ICurrencyExchangeActionType['actionType'];
 	submitCurrencyExchange: (args: ISubmitCurrencyExchangeArgs) => Promise<void>;
+	opened: boolean;
+	onClose: () => void;
 }
 
 export interface IUseCurrencyExchangeFormReturn {

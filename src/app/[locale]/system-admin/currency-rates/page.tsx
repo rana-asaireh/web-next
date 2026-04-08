@@ -22,7 +22,7 @@ const CurrencyExchangeListPage = (): React.ReactElement => {
 			pages={totalPages}
 			totalDocs={totalDocs}
 			numberOfRightActions={1}
-			numberOfLoadingActions={2}
+			numberOfLoadingActions={1}
 			searchResetConfig={{
 				keysToRevalidate: [CURRENCY_EXCHANGE_APIS.GET_ALL_CURRENCY_EXCHANGE]
 			}}

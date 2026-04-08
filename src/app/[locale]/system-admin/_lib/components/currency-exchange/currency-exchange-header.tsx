@@ -10,7 +10,7 @@ import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {useCurrencyExchangeActions} from '@system-admin/_lib/hooks/currency-exchange/use-currency-exchange-actions';
-import {CurrencyExchangeCreateModal} from '@system-admin/_lib/components/currency-exchange/currency-exchange-create-modal';
+import {CurrencyExchangeModal} from '@system-admin/_lib/components/currency-exchange/currency-exchange-modal';
 
 export const CurrencyExchangeHeader = (): React.ReactElement => {
 	const t = useTranslations('currency_exchange');
@@ -43,7 +43,7 @@ export const CurrencyExchangeHeader = (): React.ReactElement => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			<CurrencyExchangeCreateModal opened={isOpenCreateModal} onClose={closeCreateModal} />
+			<CurrencyExchangeModal opened={isOpenCreateModal} onClose={closeCreateModal} actionType="create" />
 		</>
 	);
 };

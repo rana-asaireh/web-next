@@ -7,20 +7,22 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {useTranslations} from 'next-intl';
 import {CurrencyExchangeForm} from '@system-admin/_lib/components/currency-exchange/currency-exchange-form';
 import {useCurrencyExchangeForm} from '@system-admin/_lib/hooks/currency-exchange/use-currency-exchange-form';
-import {ICurrencyExchangeEditModalProps} from '@system-admin/_lib/models/currency-exchange.interface';
+import type {ICurrencyExchangeModalProps} from '@system-admin/_lib/models/currency-exchange.interface';
 import {useCurrencyExchangeActions} from '@system-admin/_lib/hooks/currency-exchange/use-currency-exchange-actions';
 
-export const CurrencyExchangeEditModal = ({
+export const CurrencyExchangeModal = ({
 	opened,
 	onClose,
+	actionType,
 	item
-}: ICurrencyExchangeEditModalProps): React.ReactElement => {
+}: ICurrencyExchangeModalProps): React.ReactElement => {
 	const t = useTranslations('currency_exchange');
 	const {submitCurrencyExchange, isSubmitting} = useCurrencyExchangeActions();
+	const isEdit = actionType === 'update';
 	const {methods, onSubmit} = useCurrencyExchangeForm({
 		opened,
 		initialValue: item,
-		actionType: 'update',
+		actionType,
 		submitCurrencyExchange,
 		onClose
 	});
@@ -28,6 +30,7 @@ export const CurrencyExchangeEditModal = ({
 	return (
 		<KbModal
 			modalSchema={{
+				type: 'submit',
 				closeIcon: true,
 				closeLabel: t('close'),
 				submitLabel: t('submit')
@@ -40,10 +43,10 @@ export const CurrencyExchangeEditModal = ({
 			<Stack gap="lg">
 				<Box pt="lg" pb="xs">
 					<Title fw="bold" c="gray.9" fz="lg">
-						{t('edit_currency')}
+						{isEdit ? t('edit_currency') : t('add_currency')}
 					</Title>
 				</Box>
-				<CurrencyExchangeForm methods={methods} onSubmit={onSubmit} isEdit />
+				<CurrencyExchangeForm methods={methods} onSubmit={onSubmit} isEdit={isEdit} />
 			</Stack>
 		</KbModal>
 	);

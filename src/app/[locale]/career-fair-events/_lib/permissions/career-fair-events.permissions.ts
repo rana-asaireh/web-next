@@ -17,7 +17,7 @@ export const CAREER_FAIR_EVENTS_PERMISSIONS = {
 
 		return {
 			isVisible:
-				websiteSettings?.career_fair_enabled &&
+				!!websiteSettings?.career_fair_enabled &&
 				((!isEmployerUser({user}) &&
 					hasPermissions({
 						requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_LIST],

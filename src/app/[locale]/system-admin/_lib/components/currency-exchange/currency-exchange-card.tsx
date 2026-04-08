@@ -11,7 +11,7 @@ import type {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {useCurrencyExchangeActions} from '@system-admin/_lib/hooks/currency-exchange/use-currency-exchange-actions';
-import {CurrencyExchangeEditModal} from '@system-admin/_lib/components/currency-exchange/currency-exchange-edit-modal';
+import {CurrencyExchangeModal} from '@system-admin/_lib/components/currency-exchange/currency-exchange-modal';
 
 export const CurrencyExchangeCard = ({item}: {item: ICurrencyExchangeSettings}): React.ReactElement => {
 	const t = useTranslations('currency_exchange');
@@ -54,7 +54,12 @@ export const CurrencyExchangeCard = ({item}: {item: ICurrencyExchangeSettings}):
 					submitLabel: t('submit')
 				}}
 			/>
-			<CurrencyExchangeEditModal opened={isOpenEditModal} onClose={closeEditModal} item={editingItem} />
+			<CurrencyExchangeModal
+				opened={isOpenEditModal}
+				onClose={closeEditModal}
+				actionType="update"
+				item={editingItem}
+			/>
 		</>
 	);
 };
