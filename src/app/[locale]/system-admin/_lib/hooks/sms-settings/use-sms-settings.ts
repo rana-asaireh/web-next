@@ -5,16 +5,7 @@ import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {SMS_SETTINGS_APIS} from '@system-admin/_lib/constants/apis';
-import {
-	ISmsServiceProvider,
-	ISmsSettingsFormValues,
-	ISmsSettingsPayload
-} from '@system-admin/_lib/models/system-admin.interface';
-import {
-	getConfigFieldKeysForProvider,
-	getSmsSettingsProvidersById,
-	isSmsFormEnabled
-} from '@system-admin/_lib/utils/sms-settings-schema';
+import {ISmsServiceProvider, ISmsSettingsPayload} from '@system-admin/_lib/models/sms-settings.interface';
 
 export const useSmsSettingsForm = ({
 	providers
@@ -24,17 +15,19 @@ export const useSmsSettingsForm = ({
 	const t = useTranslations('sms_settings');
 	const {setErrors} = useError();
 	const {reValidateWebsiteSettings} = useWebsiteSettings();
-	const providersById = getSmsSettingsProvidersById(providers);
+	const providersById: Record<string, ISmsServiceProvider> = Object.fromEntries(
+		(providers ?? []).map((provider) => [provider._id, provider])
+	);
 
 	const onSubmit = async (data: FieldValues): Promise<void> => {
-		const values = data as ISmsSettingsFormValues;
-		const sid = values.sms_service_id;
+		const serviceProviderId = data.sms_service_id;
+		const requiredFieldKeys = Object.keys(providersById[serviceProviderId]?.required_fields ?? {});
 		const sms_service_config = Object.fromEntries(
-			getConfigFieldKeysForProvider(providersById, sid).map((key) => [key, values.sms_service_config[key]])
+			requiredFieldKeys.map((requiredFieldKey) => [requiredFieldKey, data.sms_service_config[requiredFieldKey]])
 		);
 		const payload: ISmsSettingsPayload = {
-			sms_enabled: isSmsFormEnabled(values.sms_enabled),
-			sms_service_id: sid,
+			sms_enabled: !!data.sms_enabled?.includes('sms_enabled'),
+			sms_service_id: serviceProviderId,
 			sms_service_config
 		};
 		try {

@@ -4,7 +4,7 @@ import {ReactNode} from 'react';
 import {SimpleGrid, Stack} from '@mantine/core';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
-import {ISmsSettingsFormFieldsProps} from '@system-admin/_lib/models/system-admin.interface';
+import {ISmsSettingsFormFieldsProps} from '@system-admin/_lib/models/sms-settings.interface';
 
 export const SmsSettingsFormFields = ({
 	enabledField,

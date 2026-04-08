@@ -1,5 +1,5 @@
 import {useWatch} from 'react-hook-form';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {SMS_SETTINGS_APIS} from '@system-admin/_lib/constants/apis';
@@ -8,17 +8,8 @@ import {
 	IUseSmsSettingsFormFieldsReturn,
 	ISmsServiceProvider,
 	ISmsSettingsFormValues
-} from '@system-admin/_lib/models/system-admin.interface';
-import {
-	buildSmsServiceConfigTemplate,
-	getConfigFieldKeysForProvider,
-	getSmsConfigFieldInputType,
-	getSmsConfigFieldPlaceholder,
-	getSmsSettingsProvidersById,
-	getUniqueSmsConfigFieldKeys,
-	isSmsFormEnabled,
-	resolveSmsConfigFieldLabel
-} from '@system-admin/_lib/utils/sms-settings-schema';
+} from '@system-admin/_lib/models/sms-settings.interface';
+import {mapSmsConfigFieldToInputSchema} from '@system-admin/_lib/utils/sms-settings-schema';
 import {useSmsSettingsForm} from '@system-admin/_lib/hooks/sms-settings/use-sms-settings';
 
 export const useSmsSettingsFormFields = ({
@@ -26,7 +17,6 @@ export const useSmsSettingsFormFields = ({
 	defaultValues
 }: IUseSmsSettingsFormFieldsProps): IUseSmsSettingsFormFieldsReturn => {
 	const t = useTranslations('sms_settings');
-	const locale = useLocale();
 	const {data: providersData} = useKbFetch<ISmsServiceProvider[]>({
 		url: SMS_SETTINGS_APIS.GET_SMS_PROVIDERS
 	});
@@ -40,17 +30,26 @@ export const useSmsSettingsFormFields = ({
 	const {setValue, control, handleSubmit, formState} = methods;
 	const {onSubmit} = useSmsSettingsForm({providers});
 	const smsEnabledValues = useWatch({control, name: 'sms_enabled'});
-	const smsEnabled = isSmsFormEnabled(smsEnabledValues);
+	const smsEnabled = !!smsEnabledValues.includes('sms_enabled');
 	const serviceId = useWatch({control, name: 'sms_service_id'});
-	const providersById = getSmsSettingsProvidersById(providers);
+	const providersById: Record<string, ISmsServiceProvider> = Object.fromEntries(
+		(providers ?? []).map((provider) => [provider._id, provider])
+	);
 	const selectedProvider = providersById[serviceId];
-	const selectedProviderConfigKeys = getConfigFieldKeysForProvider(providersById, serviceId);
+	const selectedProviderConfigKeys = Object.keys(selectedProvider?.required_fields ?? {});
 	const fieldsLocked = !smsEnabled;
 
-	const applyProviderConfigTemplate = (sid: string): void => {
-		const byId = getSmsSettingsProvidersById(providers);
-		const template = buildSmsServiceConfigTemplate(byId[sid]);
-		const next = Object.fromEntries(getUniqueSmsConfigFieldKeys(providers).map((key) => [key, template[key]]));
+	const applyProviderConfigTemplate = (serviceProviderId: string): void => {
+		const template = Object.fromEntries(
+			Object.entries(providersById[serviceProviderId]?.required_fields ?? {}).map(([fieldKey, fieldValue]) => {
+				if (fieldValue == null) return [fieldKey, ''];
+
+				return [fieldKey, fieldValue];
+			})
+		);
+		// keep existing keys but refresh required ones
+		const current = methods.getValues('sms_service_config');
+		const next = {...current, ...template};
 		setValue('sms_service_config', next, {shouldValidate: false});
 	};
 
@@ -65,18 +64,14 @@ export const useSmsSettingsFormFields = ({
 
 	const configFieldSchemas = visibleConfigSchemas.map((field) => {
 		const configKey = field.name.replace('sms_service_config.', '');
-		const definition = selectedProvider?.required_fields?.[configKey];
+		const schema = mapSmsConfigFieldToInputSchema({
+			fieldKey: configKey,
+			providers,
+			t
+		});
 
 		return {
-			...field,
-			inputType: getSmsConfigFieldInputType(definition),
-			label: resolveSmsConfigFieldLabel({
-				fieldKey: configKey,
-				provider: selectedProvider,
-				t,
-				locale
-			}),
-			placeholder: getSmsConfigFieldPlaceholder(definition, t('enter')),
+			...schema,
 			disabled: fieldsLocked
 		};
 	});

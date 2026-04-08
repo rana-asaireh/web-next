@@ -8,7 +8,7 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {SmsSettingsFormFields} from '@system-admin/_lib/components/sms-settings/sms-settings-form-fields';
 import {useSmsSettingsFormFields} from '@system-admin/_lib/hooks/sms-settings/use-sms-settings-form-fields';
-import {IUseSmsSettingsFormFieldsProps} from '@system-admin/_lib/models/system-admin.interface';
+import {IUseSmsSettingsFormFieldsProps} from '@system-admin/_lib/models/sms-settings.interface';
 
 const SmsSettingsForm = ({inputSchema, defaultValues}: IUseSmsSettingsFormFieldsProps): ReactNode => {
 	const t = useTranslations('sms_settings');

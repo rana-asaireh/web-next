@@ -1,29 +1,22 @@
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {InputSchema} from '@bloovo/web-core/ui';
 
-export interface ISmsFieldDefinition {
-	type?: string;
-	input_type?: string;
-	inputType?: string;
-	placeholder?: string;
-	default?: string;
-	value?: string;
-	label?: string;
-	label_ar?: string;
-	label_en?: string;
-	title?: string;
-	readable_title?: string;
-	display_name?: string;
-	name?: string;
-	translations?: Record<string, string>;
-}
-
 export interface ISmsServiceProvider {
 	_id: string;
 	name: string;
-	required_fields: Record<string, string | ISmsFieldDefinition>;
+	required_fields: Record<string, string>;
 	service_provider_group?: string;
 	enabled?: boolean;
+}
+
+export interface IActiveSmsServiceResponse extends ISmsServiceProvider {
+	sms_enabled?: boolean;
+	created_at: string;
+	updated_at: string;
+	created_by?: {at: string};
+	updated_by?: {at: string};
+	__v?: number;
+	sms_service_id: string;
 }
 
 export interface ISmsSettingsPayload {
