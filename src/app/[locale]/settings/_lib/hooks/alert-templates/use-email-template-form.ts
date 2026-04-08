@@ -129,7 +129,7 @@ export const useEmailTemplateForm = ({
 		: Array.from(new Set([...(selectedTemplate?.email_variables || []), ...defaultVariables]));
 
 	const combinedVariables = isCustomTemplate
-		? Array.from(new Set([...(checklistVariables || []), ...templateBaseVariables]))
+		? Array.from(new Set([...templateBaseVariables, ...(checklistVariables || [])]))
 		: selectedTemplate?.email_variables || [];
 
 	const templateVariables = formatTemplateVariables({variables: combinedVariables});
