@@ -3,11 +3,10 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {AGENCY_ROUTES} from './constants/routes.constants';
 import {isAllowedToAccessAgencyList} from '@agency/list/_guards/guard';
-import {isAllowedToAccessAgencyDetails} from '@agency/[agencyId]/_guards/guard';
+import {isAllowedToAccessAgencyEmployee} from '@agency/[agencyId]/employees/_guards/guard';
 
 export const AGENCY_GUARDS: IGuards = {
 	[AGENCY_ROUTES.AGENCY_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessAgencyList({user, websiteSettings}),
-	[AGENCY_ROUTES.AGENCY_DETAILS]: (user: IUserFullData) => isAllowedToAccessAgencyDetails({user}),
-	[AGENCY_ROUTES.AGENCY_EMPLOYEES]: (user: IUserFullData) => isAllowedToAccessAgencyDetails({user})
+	[AGENCY_ROUTES.AGENCY_EMPLOYEES]: (user: IUserFullData) => isAllowedToAccessAgencyEmployee({user})
 };

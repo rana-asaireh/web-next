@@ -14,15 +14,10 @@ export const AGENCY_ROUTES = {
 	AGENCY_APPLICATIONS_DETAILS: 'agency/application-details',
 	AGENCY_SHARED_JOBS: (userId: string): string => `/agency/${userId}/shared-jobs`,
 	AGENCY_SHARED_DOCUMENTS: '/agency/[agencyId]/shared-documents',
-	AGENCY_DETAILS_SHARED_JOBS: '/agency/[agencyId]/shared-jobs',
-	AGENCY_DETAILS: '/agency/[agencyId]',
 	AGENCY_EMPLOYEES: `/agency/[agencyId]/employees`,
-	AGENCY_ITEM_DETAILS: ({isUserAdmin, agencyId}: {isUserAdmin: boolean; agencyId: string}): string => {
-		return isUserAdmin ? `/agency/details/${agencyId}/shared-jobs` : `/agency/${agencyId}/shared-jobs`;
+	AGENCY_ITEM_DETAILS: ({isAdminUser, agencyId}: {isAdminUser: boolean; agencyId: string}): string => {
+		return isAdminUser ? `/agency/details/${agencyId}/shared-jobs` : `/agency/${agencyId}/shared-jobs`;
 	},
-	// AGENCY_ADMIN_EMPLOYEES: `/agency/details/[agencyId]/employees`,
-	AGENCY_ADMIN_DETAILS: '/agency/[agencyId]',
-
 	AGENCY_BASE_ROUTE: ({agencyId, selectedTab}: {agencyId: string; selectedTab: string}): string => {
 		switch (selectedTab) {
 			case AGENCY_TAB_KEYS.EMPLOYEES:
@@ -33,8 +28,4 @@ export const AGENCY_ROUTES = {
 		}
 	}
 };
-export const AGENCY_DYNAMIC_ROUTES = [
-	AGENCY_ROUTES.AGENCY_DETAILS,
-	AGENCY_ROUTES.AGENCY_EMPLOYEES,
-	AGENCY_ROUTES.AGENCY_ADMIN_DETAILS
-];
+export const AGENCY_DYNAMIC_ROUTES = [AGENCY_ROUTES.AGENCY_EMPLOYEES];
