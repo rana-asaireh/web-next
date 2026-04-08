@@ -135,7 +135,7 @@
 		"end_date": "تاريخ انتهاء الدورة",
 		"visible_to_candidates": "مرئي للمرشحين",
 		"internal_course": "دورة داخلية",
- 		"functional_area": "المجال الوظيفي",
+		"functional_area": "المجال الوظيفي",
 		"job_type": " نوع الوظيفة"
 	},
 	"side_navigation": {
@@ -289,7 +289,7 @@
 		"email_log": "سجل البريد الإلكتروني",
 		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
 		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
-      "subscription_expiry": "انتهاء الاشتراك"
+        "subscription_expiry": "انتهاء الاشتراك"
     },
 	"others": {
 		"offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",

@@ -7,7 +7,7 @@
 		"jobs_assigned": "No. Of Jobs Assigned",
 		"jobs_active": "No. of Jobs Active",
 		"profiles_uploaded": "No. Of Profiles Uploaded",
-		"shared_jobs": "Shared Jobs",
+ 		"shared_jobs": "Shared Jobs",
 		"shared_applications": "Shared Applications",
 		"delete_title": "Delete",
 		"restore_title": "Restore",
@@ -95,18 +95,19 @@
 		"end_date": "End Date",
 		"document": "Documents",
 		"cv_uploaded_successfully": " CV uploaded successfully ",
- 		"reference_id": "Reference ID",
-		"view_onboarding": "View Onboarding",
-		"onboarding_form": "Onboarding Form",
-		"applications": "Applications",
-		"uploaded_cvs": "Uploaded CVs",
-		"pending": "Pending",
-		"completed": "Completed",
-		"ref_id": "Ref ID",
-		"application_id": "Application ID",
-		"uploaded_on": "Uploaded On",
-		"uploaded_by": "Uploaded by",
-		"current_stage": "Current Stage",
-		"in_complete_profile": "Incomplete Profile"
- 	}
+        "reference_id": "Reference ID",
+        "view_onboarding": "View Onboarding",
+        "onboarding_form": "Onboarding Form",
+        "applications": "Applications",
+        "uploaded_cvs": "Uploaded CVs",
+        "pending": "Pending",
+        "completed": "Completed",
+        "ref_id": "Ref ID",
+        "application_id": "Application ID",
+        "uploaded_on": "Uploaded On",
+        "uploaded_by": "Uploaded by",
+        "current_stage": "Current Stage",
+        "in_complete_profile": "Incomplete Profile"
+
+    }
 }
