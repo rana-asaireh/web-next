@@ -21,7 +21,7 @@ export const TechnicalSupportDeletePasswordModal = ({
 	const {passwordMethods, passwordSchema, confirmDeleteWithPassword, closePasswordModal} =
 		useTechnicalSupportDeletePasswordModal({
 			getDeleteFormValues,
-			onAfterRecordsDeleted: onAfterRecordsDeleted,
+			onAfterRecordsDeleted,
 			onRequestClose,
 			modelObjectInputCacheId
 		});
