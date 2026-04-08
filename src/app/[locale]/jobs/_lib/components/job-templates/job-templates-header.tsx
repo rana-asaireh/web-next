@@ -37,7 +37,7 @@ export const JobTemplatesHeader = (): React.ReactElement => {
 				<DropdownStatusSearch revalidateApiKey={JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST} />
 			</Box>
 			<KbProtected {...USER_JOB_TEMPLATE_PERMISSIONS.canCreateJobTemplates()}>
-				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
+				<Box flex={1} w={{base: '100%', lg: 136}}>
 					<KbButton
 						schema={{
 							label: t('create_new'),
