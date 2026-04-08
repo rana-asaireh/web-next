@@ -7,6 +7,8 @@ export interface ILanguage {
 	abbreviation: string;
 	is_default: boolean;
 	translations: ITranslation;
+	right_to_left: boolean;
+	deleted: boolean;
 }
 
 export interface IUseLanguages {

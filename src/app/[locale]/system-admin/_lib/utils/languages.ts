@@ -1,0 +1,129 @@
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {InputSchema} from '@bloovo/web-core/ui';
+import {
+	ISystemLanguage,
+	ISystemLanguageCardItem,
+	ISystemLanguageFormValues
+} from '@system-admin/_lib/models/system-language.interface';
+
+const DEFAULT_LANGUAGE_KEY = 'is_default';
+const NON_MANAGEABLE_ABBREVIATIONS = ['en', 'ar'];
+
+export const canManageSystemLanguage = (language: Pick<ISystemLanguage, 'abbreviation' | 'is_default'>): boolean => {
+	return !(NON_MANAGEABLE_ABBREVIATIONS.includes(language.abbreviation?.toLowerCase()) || language.is_default);
+};
+
+export const getSystemLanguageCardItem = (language: ISystemLanguage): ISystemLanguageCardItem & {type: string} => {
+	const canManage = canManageSystemLanguage(language);
+
+	return {
+		...language,
+		type: 'language',
+		canEdit: !language.deleted,
+		canDeleted: canManage && !language.deleted,
+		canRestore: canManage && language.deleted
+	};
+};
+
+/**
+ * Title Builder
+ */
+export const getSystemLanguageTitle = ({
+	language,
+	t
+}: {
+	language: Pick<ISystemLanguage, 'name' | 'native_name' | 'is_default'>;
+	t: ITranslateFunction;
+}): string => {
+	const title = [language.name, language.native_name].filter(Boolean).join(' - ');
+
+	return language.is_default ? `${title} (${t('default')})` : title;
+};
+
+/**
+ * Default Form Values
+ */
+export const getSystemLanguageDefaultValues = (language?: ISystemLanguage | null): ISystemLanguageFormValues => ({
+	name: language?.name || '',
+	native_name: language?.native_name || '',
+	abbreviation: language?.abbreviation || '',
+	right_to_left: String(Boolean(language?.right_to_left)),
+	is_default: language?.is_default ? [DEFAULT_LANGUAGE_KEY] : []
+});
+
+/**
+ * Form Schema
+ */
+export const getSystemLanguageFormSchema = ({t, isEdit}: {t: ITranslateFunction; isEdit: boolean}): InputSchema[] => {
+	return [
+		{
+			name: 'name',
+			label: t('language_name'),
+			placeholder: t('enter'),
+			inputType: INPUT_TYPE.TEXT,
+			validations: [{rule: 'required'}]
+		},
+		{
+			name: 'native_name',
+			label: t('language_native_name'),
+			placeholder: t('enter'),
+			inputType: INPUT_TYPE.TEXT,
+			validations: [{rule: 'required'}]
+		},
+		{
+			name: 'abbreviation',
+			label: t('language_abbreviation'),
+			placeholder: t('enter'),
+			inputType: INPUT_TYPE.TEXT,
+			disabled: isEdit,
+			validations: [{rule: 'required'}]
+		},
+		{
+			name: 'right_to_left',
+			label: t('language_direction'),
+			inputType: INPUT_TYPE.RADIO,
+			direction: 'row',
+			validations: [{rule: 'required'}],
+			options: [
+				{id: 'false', value: 'false', label: t('ltr')},
+				{id: 'true', value: 'true', label: t('rtl')}
+			],
+			size: 'md'
+		},
+		{
+			name: 'is_default',
+			inputType: INPUT_TYPE.CHECKBOX,
+			options: [{id: DEFAULT_LANGUAGE_KEY, value: DEFAULT_LANGUAGE_KEY, label: t('is_default_language')}],
+			size: 'sm',
+			radius: 'md'
+		}
+	];
+};
+
+/**
+ * Normalize Payload (API)
+ */
+export const normalizeSystemLanguagePayload = ({
+	values,
+	isEdit
+}: {
+	values: ISystemLanguageFormValues;
+	isEdit: boolean;
+}): {
+	name: string;
+	native_name: string;
+	abbreviation: string;
+	right_to_left: boolean;
+	is_default: boolean;
+} => {
+	const abbreviation = values.abbreviation.trim();
+
+	return {
+		name: values.name.trim(),
+		native_name: values.native_name.trim(),
+		abbreviation: isEdit ? abbreviation : abbreviation.toLowerCase(),
+		right_to_left: values.right_to_left === 'true',
+		is_default: values.is_default?.includes(DEFAULT_LANGUAGE_KEY) || false
+	};
+};
