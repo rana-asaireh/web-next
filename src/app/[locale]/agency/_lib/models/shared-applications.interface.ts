@@ -6,6 +6,7 @@ import {
 	IApplicationStage
 } from '@jobs/_lib/models/application-stages.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IBaseCandidateInfo} from '@users/_lib/models/user.interface';
 
 /**
  * Stage interface for application hiring process.
@@ -47,29 +48,25 @@ export interface ICurrentStage {
  * Job seeker interface for agency shared applications (snake_case API response format).
  * Contains minimal fields needed for applications list.
  */
-export interface IAgencyJobSeeker {
+
+export interface IAgencyJobSeeker extends IBaseCandidateInfo {
 	_id: string;
 	first_name: string;
 	last_name: string;
-	full_name?: string;
 	email: string;
 	mobile_number?: string;
 	profile_picture?: string;
 	nationality?: IBaseLookup;
-	current_country_of_residence?: IBaseLookup;
-	current_city_of_residence?: IBaseLookup;
 	gender?: IBaseLookup;
 	highest_education?: IBaseLookup;
 	years_of_experience?: number;
 	job_title?: string;
-	jssi?: string;
 	original_registration_form?: {
 		name: string;
 		_id: string;
 	};
 	total_rating: number;
 }
-
 /**
  * Job post interface for agency shared applications (snake_case API response format).
  * Contains minimal fields needed for applications list.
