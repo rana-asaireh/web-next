@@ -55,3 +55,26 @@ export const JOB_TEMPLATES_APIS = {
 	UPDATE: (id: string): string => `/job-templates/${id}`,
 	JOB_CODE_SUGGESTIONS: '/job-templates/job-code-suggestion'
 };
+
+export const APPLICATION_STAGES_API_LINKS = {
+	GET_STAGE_TEMPLATES: '/stage-templates',
+	GET_STAGE_TEMPLATE_BY_ID: (templateId: string): string => `/stage-templates/${templateId}`,
+	GET_APPLICATION_STAGES_FOR_JOB_POST: '/application-stages/for-job-post',
+	GET_STAGE_TEMPLATE_APPLICATION_STAGES: ({
+		templateId,
+		limit = 10,
+		sort = 'order:asc'
+	}: {
+		templateId: string;
+		limit?: number;
+		sort?: string;
+	}): string => {
+		const params = new URLSearchParams({
+			template: templateId,
+			limit: String(limit),
+			sort
+		});
+
+		return `/application-stages?${params.toString()}`;
+	}
+};

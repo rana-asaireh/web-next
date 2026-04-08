@@ -1,3 +1,4 @@
 export const FILES_ROUTES = {
-	DOWNLOAD: '/files/download'
+	DOWNLOAD: '/files/download',
+	VIEW: '/files/view'
 };

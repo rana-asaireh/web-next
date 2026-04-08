@@ -17,6 +17,7 @@ export const AssessmentBuilderHeaderActions = ({handleCreate}: {handleCreate: ()
 			align="flex-start"
 			justify={{base: 'flex-start', lg: 'flex-end'}}
 			wrap={{base: 'wrap', md: 'nowrap'}}
+			w="100%"
 		>
 			<Box
 				w={{
@@ -24,17 +25,16 @@ export const AssessmentBuilderHeaderActions = ({handleCreate}: {handleCreate: ()
 					sm: '50%',
 					md: 166
 				}}
-				miw={100}
 			>
 				<DropdownStatusSearch revalidateApiKey={ASSESSMENT_BUILDER_API_LINKS.GET_ALL} name="filter" />
 			</Box>
 			<KbProtected {...SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS.canCreateAssessmentBuilder()}>
-				<Box w={{base: '100%', lg: 'auto'}}>
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
 					<KbButton
 						schema={{
 							label: t('add_new_button'),
-							leftSection: <IconPlus size={20} stroke={2} />,
-							size: 'lg'
+							size: 'lg',
+							leftSection: <IconPlus size={20} stroke={2} />
 						}}
 						onClick={handleCreate}
 					/>

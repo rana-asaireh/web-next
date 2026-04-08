@@ -1,7 +1,10 @@
 import {IKbDropdown, IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
-import {IKbOption} from '@bloovo/web-core/ui';
-import {IBaseLookup} from '../models/lookups.interface';
+import {IKbOption, InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
+import {getFieldTranslation, getStreamableFileUrl, isNullable} from '@bloovo/web-core/utils';
+import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import {revalidateByBaseApiKeys, SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {
+	IBaseLookup,
 	ILookupItemProps,
 	ILookup,
 	IFormattedLookupsFormPayload,
@@ -9,12 +12,8 @@ import {
 	ILookupItemSharedProps
 } from '@settings/_lib/models/lookups.interface';
 import {LOOKUPS_VALUES_CONFIG, SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
-import {InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
-import {getFieldTranslation, getStreamableFileUrl, isNullable} from '@bloovo/web-core/utils';
-import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
-import {LookupsType, LookupsValues} from '../models/lookups.type';
+import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
 import {BASE_LOOKUPS_API_LINK, SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
-import {revalidateByBaseApiKeys, SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {COMMON_LOOKUPS_FIELDS} from '@settings/_lib/constants/lookups.routes.contstants';
 
 /**
@@ -85,7 +84,7 @@ export const getLookupsItemConfig = ({
 }): ILookupItemProps => {
 	const typeGroup = LOOKUPS_VALUES_CONFIG[lookupType as keyof typeof LOOKUPS_VALUES_CONFIG];
 
-	return typeGroup[lookupValue];
+	return (typeGroup as Partial<Record<LookupsValues, ILookupItemProps>>)?.[lookupValue] as ILookupItemProps;
 };
 
 const isCustomLookupTranslation = ({lookupValue}: {lookupValue?: string}): boolean => {
@@ -115,8 +114,8 @@ export const generateLookupPayload = ({
 	const enNationalityTranslations = nationality_translations?.EN || {};
 	const arNationalityTranslations = nationality_translations?.AR || {};
 	const enNameTranslations = translations?.EN || {};
-	const {job_post, job_seeker} = enTranslations;
-	const {job_post: ar_JobPost, job_seeker: ar_JobSeeker} = arTranslations;
+	const {job_post, job_seeker, employer} = enTranslations;
+	const {job_post: ar_JobPost, job_seeker: ar_JobSeeker, employer: ar_Employer} = arTranslations;
 	const {job_post: enNationalityJobPost, job_seeker: enNationalityJobSeeker} = enNationalityTranslations;
 	const {job_post: arNationalityJobPost, job_seeker: arNationalityJobSeeker} = arNationalityTranslations;
 
@@ -125,6 +124,8 @@ export const generateLookupPayload = ({
 	const enJobSeeker = job_seeker || job_post || name;
 	const arJobPost = ar_JobPost || ar_JobSeeker || name;
 	const arJobSeeker = ar_JobSeeker || ar_JobPost || name;
+	const arEmployer = ar_Employer || ar_JobPost || ar_JobSeeker || name;
+	const enEmployer = employer || job_post || job_seeker || name;
 
 	// Base payload
 	const payload: IFormattedLookupsFormPayload = {
@@ -132,8 +133,8 @@ export const generateLookupPayload = ({
 		translations: isCustomLookupTranslation({lookupValue})
 			? translations
 			: {
-					AR: {job_post: arJobPost, job_seeker: arJobSeeker},
-					EN: {job_post: enJobPost, job_seeker: enJobSeeker}
+					AR: {job_post: arJobPost, job_seeker: arJobSeeker, employer: arEmployer},
+					EN: {job_post: enJobPost, job_seeker: enJobSeeker, employer: enEmployer}
 				},
 		...(nationality_translations && {
 			nationality_translations: {
@@ -151,7 +152,7 @@ export const generateLookupPayload = ({
 		job_seeker: enJobSeeker,
 		job_post_enabled: isJobPostLookup,
 		job_seeker_enabled: !isJobPostLookup,
-		employer: enJobPost,
+		employer: enEmployer || enJobPost,
 		order: 0,
 		...(country_id && {country_id})
 	};
@@ -205,22 +206,27 @@ export const getSharedLookupItemProps = ({
 
 	const isJobSeekerSector = lookupValue === COMMON_LOOKUPS_FIELDS.SECTORS && lookupType === 'job_seeker';
 	const lookupItemTypeStatus = item?.[`${lookupType}_enabled` as keyof ILookup] as boolean;
-	const canDeleteLookupItem = lookupType === 'employer' ? !!item.deleted : (lookupItemTypeStatus ?? !item.deleted);
+	// For employer lookups, the `deleted` flag determines whether the action is delete or restore:
+	// - active (not deleted) => can delete
+	// - deleted => can restore
+	const canDeleteLookupItem = lookupType === 'employer' ? !item.deleted : (lookupItemTypeStatus ?? !item.deleted);
 	const ageGroupLookupItemSpecialCaseEdit = lookupValue === 'age-groups' && item?.job_post === t?.('any');
+	const isRejectionReasonsLookup = lookupValue === 'rejection-reasons';
+	const canEditLookupItem = ageGroupLookupItemSpecialCaseEdit === false;
 
 	return {
 		item: {
 			...item,
 			canDeleted: canDeleteLookupItem,
 			canRestore: !canDeleteLookupItem,
-			canEdit: ageGroupLookupItemSpecialCaseEdit ? !ageGroupLookupItemSpecialCaseEdit : true
+			canEdit: canEditLookupItem
 		},
 		icon,
 		iconImageSrc: isJobSeekerSector ? undefined : itemImage,
 		title:
 			getFieldTranslation({
 				field: item,
-				translationKey: lookupValue !== 'rejection-reasons' ? (lookupType as keyof TranslationDetails) : 'name',
+				translationKey: isRejectionReasonsLookup ? 'name' : (lookupType as keyof TranslationDetails),
 				locale
 			}) || item?.name,
 		requiredPermissions: {

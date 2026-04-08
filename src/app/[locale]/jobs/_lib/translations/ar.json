@@ -1,5 +1,10 @@
 {
-	"jobs": {},
+	"jobs": {
+		"stage_template": "قالب المراحل",
+		"application_stages": "مراحل التقديم",
+		"select_stage_to_use": "حدد المراحل التي تريد استخدامها",
+		"select": "اختر"
+	},
 	"hiring_process": {},
 	"job_templates": {
 		"create_new_template": "انشاء قالب جديد",
@@ -43,3 +48,4 @@
 		"this_value_must_be_more_than": "يجب ان تكون هذه القيمة اكبر من {value}"
 	}
 }
+

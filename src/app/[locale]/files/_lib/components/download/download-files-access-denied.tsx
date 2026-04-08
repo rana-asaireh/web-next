@@ -3,7 +3,7 @@ import {IconLock} from '@tabler/icons-react';
 import {MAIN_SIDE_NAV_DEFAULT_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {useTranslations} from 'next-intl';
 
-export const DownloadFilesAccessDenied = (): React.ReactElement => {
+export const DownloadFilesAccessDenied = ({message}: {message?: string}): React.ReactElement => {
 	const t = useTranslations('files');
 
 	return (
@@ -16,7 +16,7 @@ export const DownloadFilesAccessDenied = (): React.ReactElement => {
 					{t('access_denied')}
 				</Text>
 				<Text c="misc.9" ta="center" maw={360}>
-					{t('access_denied_desc')}
+					{message || t('access_denied_download_desc')}
 				</Text>
 			</Stack>
 		</Center>
