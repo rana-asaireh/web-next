@@ -1,11 +1,11 @@
 import React from 'react';
 import {Divider, Paper, Stack, Text} from '@mantine/core';
-import {getTranslations} from 'next-intl/server';
 import {TechnicalSupportChangeEmailForm} from '@system-admin/_lib/components/technical-support/technical-support-change-email-form';
 import {TechnicalSupportDeleteRecordsForm} from '@system-admin/_lib/components/technical-support/technical-support-delete-records-form';
+import {useTranslations} from 'next-intl';
 
-export default async function TechnicalSupportPage(): Promise<React.ReactElement> {
-	const t = await getTranslations('technical_support');
+const TechnicalSupportPage: React.FC = () => {
+	const t = useTranslations('technical_support');
 
 	return (
 		<Stack>
@@ -19,4 +19,6 @@ export default async function TechnicalSupportPage(): Promise<React.ReactElement
 			</Paper>
 		</Stack>
 	);
-}
+};
+
+export default TechnicalSupportPage;
