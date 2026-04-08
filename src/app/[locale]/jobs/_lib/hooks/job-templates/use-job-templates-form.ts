@@ -10,10 +10,6 @@ import {
 	getJobTemplateExperienceSchema,
 	getJobTemplateLanguagesInputsSchema
 } from '@jobs/_lib/utils/job-templates/job-templates-schema';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
-import {useRouter} from 'next/navigation';
-import {useRouteHistory} from '@bloovo/web-core/hooks';
 import {
 	convertSelectedUnitsObjectToArrayAndExtractNonEmptyValues,
 	mapAdminsByLevel
@@ -33,8 +29,6 @@ export const useJobTemplatesForm = ({
 }): IUseJobTemplatesFormReturn => {
 	const t = useTranslations('job_templates');
 	const {onSubmit: onFormSubmit, isSubmittingJobTemplates} = useJobTemplatesActions({});
-	const router = useRouter();
-	const {redirectToPreviousRoute} = useRouteHistory({router});
 	const inputSchemas = [
 		...languageTabs?.flatMap(({value}) =>
 			getJobTemplateBasicDetailsSchema({
@@ -70,6 +64,9 @@ export const useJobTemplatesForm = ({
 			job_requirements: defaultLangData?.job_requirements || undefined,
 			job_description: defaultLangData?.job_description || undefined,
 			job_title: defaultLangData?.job_title || undefined,
+			org_structure: data.org_structure || undefined,
+			sector: data.sector || undefined,
+			functional_area: data.functional_area || undefined,
 			salary_scale_units: convertSelectedUnitsObjectToArrayAndExtractNonEmptyValues(data.salary_scale_units),
 			org_structure_units: convertSelectedUnitsObjectToArrayAndExtractNonEmptyValues(data.org_structure_units),
 			hiring_managers: mapAdminsByLevel(data.hiring_managers, data.org_structure_units),
@@ -81,7 +78,6 @@ export const useJobTemplatesForm = ({
 			...(templateData ? {_id: templateData._id} : {})
 		};
 		await onFormSubmit({formValue: payload, actionType: templateData ? 'update' : 'create'});
-		redirectToPreviousRoute({defaultRoute: getRouteWithLocale({route: JOB_TEMPLATES_ROUTES.JOB_TEMPLATES})});
 	};
 
 	return {

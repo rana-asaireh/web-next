@@ -3,7 +3,7 @@ import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
-import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {revalidateByBaseApiKeys, revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 import {
@@ -71,12 +71,26 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 				showSuccessToast({
 					message: successMessageMap[actionType](formValue.title)
 				});
-				await revalidateByBaseApiKeys({
-					keysToRevalidate: [`${JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}`]
-				});
-				if (['create', 'update'].includes(actionType)) {
+
+				if (['update', 'create'].includes(actionType)) {
+					await revalidateByExactMatchApiKeys({
+						keysToRevalidate: [JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST],
+						revalidate: true
+					});
+
 					redirectToPreviousRoute({
-						defaultRoute: getRouteWithLocale({route: JOB_TEMPLATES_ROUTES.JOB_TEMPLATES})
+						defaultRoute: getRouteWithLocale({
+							route: JOB_TEMPLATES_ROUTES.JOB_TEMPLATES
+						})
+					});
+					if (actionType === 'update') {
+						await revalidateByExactMatchApiKeys({
+							keysToRevalidate: [JOB_TEMPLATES_APIS.GET_BY_ID(formValue._id)]
+						});
+					}
+				} else if (['delete', 'restore'].includes(actionType)) {
+					await revalidateByBaseApiKeys({
+						keysToRevalidate: [JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST]
 					});
 				}
 				closeModal?.();
