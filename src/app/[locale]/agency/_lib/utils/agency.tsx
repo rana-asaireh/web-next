@@ -17,7 +17,7 @@ export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: s
 		},
 		{
 			label: t('pending_shared_applicants'),
-			value: 'shared-pending-applications',
+			value: '/shared-pending-applications',
 			component: <AgencyApplicationsList agencyId={agencyId} />
 		},
 		{

@@ -2,11 +2,11 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const AGENCY_TAB_KEYS = {
 	//TODO: update the route to the real route in each story
-	SHARED_JOBS: 'shared-jobs',
-	PENDING_SHARED_APPLICATIONS: 'shared-pending-applications',
-	COMPLETED_SHARED_APPLICATIONS: 'completed-shared-applications',
-	EMPLOYEES: 'employees',
-	SHARED_DOCUMENTS: 'shared-documents'
+	SHARED_JOBS: '/shared-jobs',
+	PENDING_SHARED_APPLICATIONS: '/shared-pending-applications',
+	COMPLETED_SHARED_APPLICATIONS: '/completed-shared-applications',
+	EMPLOYEES: '/employees',
+	SHARED_DOCUMENTS: '/shared-documents'
 } as const;
 
 export const AGENCY_ROUTES = {
