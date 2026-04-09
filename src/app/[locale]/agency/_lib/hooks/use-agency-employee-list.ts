@@ -21,7 +21,7 @@ import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
  */
 const useAgencyEmployeeList = ({agencyId}: {agencyId: string}): IUseAgencyEmployeeListReturn => {
 	const searchParams = useSearchParams();
-	const {onSubmit} = useAgencyEmployeeListActions({});
+	const {onSubmit, isSubmitting} = useAgencyEmployeeListActions({});
 
 	const [employeeFormOpened, {open: openEmployeeForm, close: closeEmployeeForm}] = useDisclosure(false);
 	const [selectedEmployee, setSelectedEmployee] = useState<IAgencyEmployee | null>(null);
@@ -66,7 +66,8 @@ const useAgencyEmployeeList = ({agencyId}: {agencyId: string}): IUseAgencyEmploy
 		openEmployeeForm,
 		closeEmployeeForm,
 		onCloseEmployeeForm,
-		onClickDeleteButton
+		onClickDeleteButton,
+		isDeleteSubmitting: isSubmitting
 	};
 };
 

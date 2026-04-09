@@ -1,21 +1,18 @@
-'use client';
-
 import React from 'react';
 import {IAgencyEmployeeItemProps} from '@agency/_lib/models/agency-employee.interface';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Flex, Text} from '@mantine/core';
-import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
-import {ActionType} from '@core-adapter/_lib/model/form.type';
-import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
-import {useTranslations} from 'next-intl';
+import {KbCardActionButton} from '@bloovo/web-core/ui';
+import {IconPencilMinus} from '@tabler/icons-react';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {DeleteRestoreEmployee} from '@agency/_lib/components/agency-employees/delete-restore-employee';
 
 export function AgencyEmployeeItem({
 	employee,
 	onClickDeleteButton,
-	requiredPermissions,
-	onClickEditButton
+	onClickEditButton,
+	isDeleteSubmitting
 }: IAgencyEmployeeItemProps): React.ReactNode {
-	const t = useTranslations('agency');
 	const {email, full_name, phone_number, deleted} = employee || {};
 
 	return (
@@ -36,33 +33,30 @@ export function AgencyEmployeeItem({
 						)}
 					</Flex>
 					<Flex justify="center" mt="md">
-						<KbListSecondaryCardActions
-							requiredPermissions={requiredPermissions}
-							item={{
-								...employee,
-								canDeleted: !deleted,
-								canRestore: deleted
-							}}
-							t={t}
-							onClickDeleteButton={({actionType, item: _item}) =>
-								onClickDeleteButton({employee, actionType: actionType as ActionType})
-							}
-							onClickEditButton={() => onClickEditButton({employee})}
-							actionsModalSchema={{
-								footer: (props) => (
-									<KbModalFooter
-										{...props}
-										modalSchema={{
-											...props.modalSchema,
-											submitLabel: t('submit'),
-											closeLabel: t('close'),
-											type: 'danger'
-										}}
+						<Flex gap="sm" justify="end">
+							{deleted ? (
+								<DeleteRestoreEmployee
+									employee={employee}
+									onClickDeleteButton={onClickDeleteButton}
+									isDeleteSubmitting={isDeleteSubmitting}
+									actionType="restore"
+								/>
+							) : (
+								<>
+									<KbCardActionButton
+										color={LAYOUT_COLORS.BLACK}
+										icon={IconPencilMinus}
+										onClick={() => onClickEditButton({employee})}
 									/>
-								),
-								size: 'md'
-							}}
-						/>
+									<DeleteRestoreEmployee
+										employee={employee}
+										onClickDeleteButton={onClickDeleteButton}
+										isDeleteSubmitting={isDeleteSubmitting}
+										actionType="delete"
+									/>
+								</>
+							)}
+						</Flex>
 					</Flex>
 				</Flex>
 			</Flex>

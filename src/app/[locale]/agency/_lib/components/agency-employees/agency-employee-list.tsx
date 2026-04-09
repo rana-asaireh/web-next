@@ -19,7 +19,8 @@ export const AgencyEmployeeList = ({agencyId}: IAgencyEmployeeListProps): React.
 		employeeFormOpened,
 		openEmployeeForm,
 		onCloseEmployeeForm,
-		onClickDeleteButton
+		onClickDeleteButton,
+		isDeleteSubmitting
 	} = useAgencyEmployeeList({
 		agencyId
 	});
@@ -46,6 +47,7 @@ export const AgencyEmployeeList = ({agencyId}: IAgencyEmployeeListProps): React.
 						requiredPermissions={agencyEmployeeRequiredPermissions}
 						onClickEditButton={onClickEditButton}
 						onClickDeleteButton={onClickDeleteButton}
+						isDeleteSubmitting={isDeleteSubmitting}
 					/>
 				))}
 			</SimpleGrid>

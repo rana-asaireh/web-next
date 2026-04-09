@@ -50,6 +50,7 @@ export interface IAgencyEmployeeItemProps {
 		edit: string[];
 	};
 	onClickEditButton: ({employee}: {employee: IAgencyEmployee}) => void;
+	isDeleteSubmitting: boolean;
 }
 
 /**
@@ -70,6 +71,7 @@ export interface IUseAgencyEmployeeListReturn {
 	closeEmployeeForm: () => void;
 	onCloseEmployeeForm: () => void;
 	onClickDeleteButton: ({employee, actionType}: {employee: IAgencyEmployee; actionType: ActionType}) => Promise<void>;
+	isDeleteSubmitting: boolean;
 }
 
 /**
