@@ -18,7 +18,7 @@ const DashboardJobsByLocationsChart = ({
 	const data = direction === DIRECTIONS.LTR ? chartData : chartData?.toReversed();
 
 	return (
-		<ScrollArea h={240} type="auto" my="md">
+		<ScrollArea h={240} type="auto" my="md" offsetScrollbars scrollbarSize={6}>
 			{chartData && (
 				<Box miw={(chartData?.length || 0) * 100 + 20}>
 					<KbBarChart

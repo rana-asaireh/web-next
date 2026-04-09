@@ -23,5 +23,32 @@ export const API_LINKS = {
 	DASHBOARD_ACTIVITIES: `${BASE}/latest-activities`,
 
 	/** Used by: useDashboardJobsByLocations */
-	DASHBOARD_BY_LOCATION: `${BASE}/jobs-by-country`
+	DASHBOARD_BY_LOCATION: `${BASE}/jobs-by-country`,
+
+	/** Used by: useDashboardJobSources */
+	JOB_SOURCES: `${BASE}/jobs-sources`,
+
+	/** Used by: useDashboardApplicantsAnalysis */
+	APPLICANTS_ANALYSIS: `${BASE}/job-application-data`,
+
+	/** Used by: useDashboardHiringStatus */
+	CURRENT_HIRING_STATUS: `${BASE}/current-hiring-status`,
+
+	/** Used by: useDashboardLastStageStatus */
+	LAST_STAGE_STATUS: `${BASE}/last-stage-status`,
+
+	/** Used by: useDashboardFunnelAnalytics */
+	FUNNEL_ANALYTICS: `${BASE}/funnel-analytics`,
+
+	/** Used by: useDashboardRecruitmentConversions */
+	RECRUITMENT_CONVERSIONS: `${BASE}/recruitment-conversions`,
+
+	/** Used by: useDashboardRecruitmentProcess */
+	RECRUITMENT_PROCESS: `${BASE}/recruitment-process`,
+
+	/** Used by: useDashboardJobPostSearch */
+	JOB_POST_SEARCH: `${BASE}/job-post-search`,
+
+	/** Used by: useDashboardOffers */
+	OFFERS: `${BASE}/offers`
 };

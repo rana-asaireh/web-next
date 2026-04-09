@@ -55,7 +55,7 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 							{!isLoading &&
 								(chartData?.length ? (
 									<>
-										<ScrollArea h={200} type="auto">
+										<ScrollArea h={200} type="auto" offsetScrollbars scrollbarSize={6}>
 											<KbBarChart
 												withBarValueLabel
 												barProps={{

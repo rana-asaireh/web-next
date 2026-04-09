@@ -28,8 +28,7 @@ const useDashboardJobsVsApplications = (): {
 	const orientationDivider = SCREEN_BREAK_POINTS_NUMBERS.md < width ? 'vertical' : 'horizontal';
 	const searchParams = useSearchParams();
 	const [queryParams, setQueryParams] = useState<FieldValues>({
-		time_frame: 'yearly',
-		year: '2026'
+		time_frame: 'all_time'
 	});
 
 	const timeFrame = useWatch({control, name: 'timeFrameApplication'});

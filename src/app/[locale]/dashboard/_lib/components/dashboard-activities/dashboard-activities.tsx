@@ -12,7 +12,6 @@ import {KbPaginationNumbers, KbNoResult} from '@bloovo/web-core/ui';
 
 const DashboardActivities = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
-
 	const {dashboardActivitiesData, isLoading, currentPage, handlePageChange, methods} = useDashboardActivities();
 	const dashboardActivitiesDocList = dashboardActivitiesData?.docs || [];
 
@@ -33,7 +32,7 @@ const DashboardActivities = (): React.ReactNode => {
 				<CardSection withBorder inheritPadding py="md">
 					{isLoading && !dashboardActivitiesDocList.length && <DashboardActivitiesLoading />}
 					{!!dashboardActivitiesDocList.length && (
-						<ScrollArea h={425} type="auto">
+						<ScrollArea h={425} type="auto" offsetScrollbars scrollbarSize={6}>
 							<Stack gap="sm">
 								{dashboardActivitiesDocList.map((activity, index) => (
 									<DashboardActivitiesItem key={index} activity={activity} />

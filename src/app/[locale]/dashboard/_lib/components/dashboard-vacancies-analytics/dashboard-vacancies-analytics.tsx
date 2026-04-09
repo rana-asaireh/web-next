@@ -131,7 +131,7 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 			{!isLoading &&
 				(chartData?.length ? (
 					<>
-						<ScrollArea h={178} type="auto">
+						<ScrollArea h={178} type="auto" offsetScrollbars scrollbarSize={6}>
 							<KbBarChart
 								tooltipProps={{
 									wrapperStyle: {

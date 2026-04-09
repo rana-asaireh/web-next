@@ -1,3 +1,5 @@
+import type {ElementType} from 'react';
+
 export interface IDashboardJobBreakdown {
 	total_published_jobs: number;
 	cancelled_job: number;
@@ -8,6 +10,7 @@ export interface IDashboardJobBreakdown {
 	total_number_of_successful: number;
 	total_number_of_transfer: number;
 	total_number_of_sourcing: number;
+	total_number_of_referred_candidates: number;
 	job_analysis: {
 		total: {
 			active_count: number;
@@ -42,4 +45,36 @@ export interface IJobsAgeing {
 	fromTwentyDays: number;
 	fromThirtyDays: number;
 	olderThanThirtyDays: number;
+}
+
+export interface IJobDetailStat {
+	id: string;
+	isHidden: boolean;
+}
+
+export interface StatConfig {
+	titleKey: string;
+	icon: ElementType;
+	getValue: (data: IDashboardJobBreakdown) => number;
+}
+
+export interface DashboardJobDetailsProps {
+	isEditMode?: boolean;
+}
+
+export interface DashboardJobDetailStatProps {
+	label: string;
+	icon: ElementType;
+	getValue: (data: IDashboardJobBreakdown) => number;
+}
+
+export interface IUseDashboardJobDetailsLayout {
+	stats: IJobDetailStat[];
+	reorderStats: (activeId: string, overId: string) => void;
+	toggleStatVisibility: (id: string) => void;
+}
+
+export interface IUseDashboardJobDetails {
+	data: IDashboardJobBreakdown | undefined;
+	isLoading: boolean;
 }

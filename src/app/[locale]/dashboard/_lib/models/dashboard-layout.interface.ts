@@ -11,6 +11,7 @@ export interface IDashboardSection {
 	id: string;
 	title: string;
 	isHidden: boolean;
+	hideTitle?: boolean;
 	components: IDashboardComponent[];
 }
 

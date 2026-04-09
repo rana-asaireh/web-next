@@ -4,7 +4,7 @@ export const getDashboardDefaultValues = (): IDashboardFormData => {
 	return {
 		vacancyAnalysisType: 'country',
 		vacancyAnalysisYear: 'all',
-		timeFrameApplication: 'yearly',
+		timeFrameApplication: 'all',
 		timeFrameLocation: 'yearly',
 		yearlyApplication: '2026',
 		yearlyLocation: '2026',

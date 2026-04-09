@@ -76,11 +76,11 @@ const useDashboardFilterApplication = ({
 			switch (timeFrame) {
 				case SEGMENTED_DATE_OPTIONS.YEARLY:
 					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.YEARLY;
-					if (yearly) params[yearlyKey] = yearly;
+					params[yearlyKey] = yearly || lastYearAdded;
 					break;
 				case SEGMENTED_DATE_OPTIONS.QUARTERLY:
 					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.QUARTERLY;
-					if (quarterly) params[yearlyKey] = quarterly;
+					params[yearlyKey] = quarterly || lastYearAdded;
 					break;
 				case SEGMENTED_DATE_OPTIONS.CUSTOM:
 					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.CUSTOM;

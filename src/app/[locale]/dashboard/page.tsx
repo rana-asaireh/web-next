@@ -18,6 +18,7 @@ import {getDashboardFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filt
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
+import DashboardTabs from '@locale/dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
 
 const Dashboard = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -33,7 +34,8 @@ const Dashboard = (props: {searchParams: Promise<Record<string, string | string[
 	});
 
 	return (
-		<Stack>
+		<Stack gap="xl">
+			<DashboardTabs />
 			<FormProvider {...methods}>
 				<Flex justify="space-between" align="center">
 					<Title order={3}>{t('dashboard')}</Title>

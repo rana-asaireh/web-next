@@ -1,6 +1,6 @@
 import React from 'react';
 import {SortingStrategy} from '@dnd-kit/sortable';
-import {IDashboardSection, IDashboardComponent, IDashboardLayout} from './dashboard-layout.interface';
+import {IDashboardLayout} from './dashboard-layout.interface';
 import {ReadonlyURLSearchParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
 import {InputSchema} from '@bloovo/web-core/ui';
@@ -30,6 +30,9 @@ export interface IDashboardFormData {
 	sector?: string[];
 	functional_area?: string[];
 	job_type?: string[];
+	hiring_status_stage_template?: string;
+	last_stage_status_template?: string;
+	funnel_analytics_stage_template?: string;
 }
 
 export interface DashboardDraggableWrapperProps {
@@ -42,7 +45,7 @@ export interface DashboardDraggableWrapperProps {
 }
 
 export interface DashboardSortableListProps {
-	items: IDashboardSection[] | IDashboardComponent[];
+	items: Array<{id: string}>;
 	children: React.ReactNode;
 	strategy?: SortingStrategy;
 	onReorder: (activeId: string, overId: string) => void;
@@ -68,6 +71,7 @@ export interface DashboardLayoutProps {
 	reorderComponents: (sectionId: string, activeId: string, overId: string) => void;
 	toggleSectionVisibility: (sectionId: string) => void;
 	toggleComponentVisibility: (sectionId: string, componentId: string) => void;
+	sectionTitleActions?: Record<string, React.ReactNode>;
 }
 
 export interface IUseDashboardLayout {

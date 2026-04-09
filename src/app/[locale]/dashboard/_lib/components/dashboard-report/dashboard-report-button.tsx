@@ -22,8 +22,7 @@ const DashboardReportButton = (): React.ReactNode => {
 					...getDashboardReportButtonSchema({
 						t
 					}),
-					loading,
-					size: 'lg'
+					loading
 				}}
 				onClick={exportData}
 			/>

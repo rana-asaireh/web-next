@@ -1,0 +1,35 @@
+import {
+	IconBrandLinkedin,
+	IconBrandFacebook,
+	IconBrandX,
+	IconBrandWhatsapp,
+	IconMail,
+	IconWorld,
+	IconBuilding
+} from '@tabler/icons-react';
+import type {ComponentType} from 'react';
+import type {IconProps} from '@tabler/icons-react';
+
+/**
+ * Returns the matching icon component for a given job source name.
+ * Falls back to IconBuilding for unknown sources.
+ */
+export const getJobSourceIcon = ({source}: {source: string}): ComponentType<IconProps> => {
+	switch (source?.toLowerCase()) {
+		case 'facebook':
+			return IconBrandFacebook;
+		case 'twitter':
+			return IconBrandX;
+		case 'whatsapp':
+			return IconBrandWhatsapp;
+		case 'linkedin':
+			return IconBrandLinkedin;
+		case 'email':
+			return IconMail;
+		case 'gulf':
+		case 'gulf.com':
+			return IconWorld;
+		default:
+			return IconBuilding;
+	}
+};
