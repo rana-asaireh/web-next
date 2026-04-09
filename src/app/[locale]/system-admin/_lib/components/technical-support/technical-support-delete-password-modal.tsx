@@ -37,10 +37,7 @@ export const TechnicalSupportDeletePasswordModal = ({
 			}}
 			opened={isPasswordModalOpened}
 			onCloseModal={closePasswordModal}
-			onSubmitClick={passwordMethods.handleSubmit(
-				(data) => confirmDeleteWithPassword({...data, close: closePasswordModal}),
-				handleFormErrors
-			)}
+			onSubmitClick={passwordMethods.handleSubmit(confirmDeleteWithPassword, handleFormErrors)}
 			isModalFooterDisabled={passwordMethods.formState.isSubmitting}
 		>
 			<Stack gap="xs">

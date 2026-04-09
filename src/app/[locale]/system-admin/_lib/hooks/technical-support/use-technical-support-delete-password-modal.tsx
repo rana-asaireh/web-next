@@ -33,25 +33,21 @@ export const useTechnicalSupportDeletePasswordModal = ({
 		onRequestClose();
 	};
 
-	const confirmDeleteWithPassword = async ({password, close}: ITechnicalSupportDeletePasswordFormValues) => {
+	const confirmDeleteWithPassword = async ({password}: ITechnicalSupportDeletePasswordFormValues) => {
 		resetErrors();
 		const {selectedModel, ids} = getDeleteFormValues();
 		try {
 			const encryptedPassword = await encryptPassword({password});
-			try {
-				await kbFetch(TECHNICAL_SUPPORT_APIS.DELETE_IDS_FROM_MODEL(selectedModel), {
-					method: 'DELETE',
-					payload: {ids, password: encryptedPassword}
-				});
-			} catch (err) {
-				setErrors(err as Errors);
-			}
+			await kbFetch(TECHNICAL_SUPPORT_APIS.DELETE_IDS_FROM_MODEL(selectedModel), {
+				method: 'DELETE',
+				payload: {ids, password: encryptedPassword}
+			});
 			showSuccessToast({
 				message: t('ids_deleted_successfully')
 			});
 			modelObjectInputCacheId(Math.random());
 			onAfterRecordsDeleted?.();
-			close();
+			closePasswordModal();
 		} catch (error) {
 			setErrors(error as Errors);
 		}
