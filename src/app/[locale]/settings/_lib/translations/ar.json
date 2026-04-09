@@ -1852,7 +1852,6 @@
 		"max_must_be_greater_than_min": "يجب أن يكون الحد الأعلى للراتب أكبر من الحد الأدنى",
 		"average_must_be_between_min_and_max": "يجب أن يكون متوسط الراتب بين الحد الأدنى والحد الأعلى"
 	},
-	"job_templates": {},
 	"offer_letter": {
 		"created_on": "أُنشى في ",
 		"create_new": "إنشاء جديد",
