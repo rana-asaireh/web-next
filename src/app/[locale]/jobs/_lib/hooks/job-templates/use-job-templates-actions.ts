@@ -3,7 +3,7 @@ import {useTranslations} from 'next-intl';
 import {FieldValues} from 'react-hook-form';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
-import {revalidateByBaseApiKeys, revalidateByExactMatchApiKeys} from '@core-adapter/_lib/utils/swr';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useError, useRouteHistory} from '@bloovo/web-core/hooks';
 import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 import {
@@ -73,8 +73,8 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 				});
 
 				if (['update', 'create'].includes(actionType)) {
-					await revalidateByExactMatchApiKeys({
-						keysToRevalidate: [JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST],
+					await revalidateByBaseApiKeys({
+						keysToRevalidate: [`${JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST}?`],
 						revalidate: true
 					});
 
@@ -84,7 +84,7 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 						})
 					});
 					if (actionType === 'update') {
-						await revalidateByExactMatchApiKeys({
+						await revalidateByBaseApiKeys({
 							keysToRevalidate: [JOB_TEMPLATES_APIS.GET_BY_ID(formValue._id)]
 						});
 					}
