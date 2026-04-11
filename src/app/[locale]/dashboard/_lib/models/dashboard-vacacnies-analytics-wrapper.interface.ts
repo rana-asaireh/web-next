@@ -1,6 +1,7 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbSegmentedControl, InputSchema, IKbTableHead, IKbTableRow, IKbTableBodyRow} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
+import {ReadonlyURLSearchParams} from 'next/navigation';
 
 export interface Vacancies {
 	value: number;
@@ -50,6 +51,28 @@ export interface IFormatVacancyChartData extends IFilledUnFilledVacancy {
 export interface IDashboardChartLegend {
 	label: string;
 	backgroundColor: string;
+}
+
+export interface IUseDashboardVacanciesAnalytics {
+	isLoading: boolean;
+	direction: string;
+	legends: IDashboardChartLegend[];
+	chartData: IFormatVacancyChartData[] | undefined;
+	segmentedSchema: IKbSegmentedControl;
+	vacancyYearSchema: InputSchema;
+	searchParams: ReadonlyURLSearchParams | null;
+	watchedVacancyAnalysisType: string;
+	watchedVacancyAnalysisYear: string;
+	vacanciesAnalyticsPage: string;
+}
+
+export interface IUseDashboardVacancyAnalyticsDetailsData {
+	isLoading: boolean;
+	head: IKbTableHead;
+	body: IKbTableBodyRow | undefined;
+	pages: number;
+	queryString: string;
+	page: number;
 }
 
 export interface IDashboardVacancyDetails {

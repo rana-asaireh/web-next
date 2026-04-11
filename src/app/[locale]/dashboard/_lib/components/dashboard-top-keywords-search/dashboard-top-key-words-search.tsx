@@ -1,51 +1,18 @@
-import React, {ReactNode} from 'react';
+import {ReactNode} from 'react';
 import {Box, Group, Skeleton, Stack, Text} from '@mantine/core';
 import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconSearch} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import {API_LINKS} from '@dashboard/_lib/constants/api';
-import {IDashboardTopKeywordsSearch} from '@dashboard/_lib/models/dashboard-top-keywords-search.interface';
-import {useRouter, useSearchParams} from 'next/navigation';
-import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
-import {useCurrentUserContext} from '@providers/current-user-provider';
-import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {useRouter} from 'next/navigation';
 import {formatNumber} from '@bloovo/web-core/utils';
 import {KbButton, KbNoResultWrapper, KbStatisticCard} from '@bloovo/web-core/ui';
-import {excludeKeysFormSearchParams} from '@bloovo/web-core/utils';
+import useDashboardTopKeywordsSearch from './hooks/use-dashboard-top-keywords-search';
 
 const DashboardTopKeyWordsSearch = (): ReactNode => {
-	const searchParams = useSearchParams();
-	const searchParamsExcluded = excludeKeysFormSearchParams({
-		searchParams,
-		excludedKeys: [
-			'timeFrame',
-			'dateFrom',
-			'dateTo',
-			'yearly',
-			'vacancy_analysis_type',
-			'vacancy_analysis_year',
-			'page',
-			'category'
-		]
-	});
-
-	const queryString = new URLSearchParams({
-		...searchParamsExcluded,
-		category: 'candidate-search'
-	}).toString();
 	const t = useTranslations('dashboard');
-	const {data: topKeywordsData, isLoading} = useKbFetch<IDashboardTopKeywordsSearch>({
-		url: `${API_LINKS.CANDIDATE_SEARCH}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
-	});
 	const router = useRouter();
+	const {topKeywordsData, isLoading, canShowMoreButton, topKeywordsSearchPage} = useDashboardTopKeywordsSearch();
 	const topKeywordsSearchBuckets = topKeywordsData?.search?.common_keywords?.docs;
-	const topKeywordsSearchBucketsLength = topKeywordsSearchBuckets?.length;
-	const canShowMoreButton = Number(topKeywordsSearchBucketsLength) > 2;
-	const {userLightData} = useCurrentUserContext();
-	const topKeywordsSearchPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(userLightData?.type);
 
 	return (
 		<>
@@ -89,7 +56,7 @@ const DashboardTopKeyWordsSearch = (): ReactNode => {
 								colorIcon="primary"
 							></DashboardIconInfoCard>
 						))}
-				{!isLoading && !topKeywordsSearchBucketsLength && <KbNoResultWrapper />}
+				{!isLoading && !topKeywordsSearchBuckets?.length && <KbNoResultWrapper />}
 				{isLoading &&
 					[...Array(2)]?.map((key, index) => (
 						<DashboardIconInfoCard

@@ -59,3 +59,9 @@ export interface IUseDashboardApplicantsAnalysis {
 	applicantsAnalysisData: IDashboardApplicantsAnalysis | undefined;
 	isLoading: boolean;
 }
+
+export interface IGenderPercentages {
+	malePercentage: number;
+	femalePercentage: number;
+	notSpecifiedPercentage: number;
+}

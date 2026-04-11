@@ -1,29 +1,36 @@
 import {useState, useMemo} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {useLocale} from 'next-intl';
+import {useFormContext, useWatch} from 'react-hook-form';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {
 	IDashboardRecruitmentConversions,
 	IRecruitmentCompareParams,
-	IJobRecord,
-	IRecruiterOption,
 	IDashboardRecruitmentConversionsHookResult
 } from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
+import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 
 export const useDashboardRecruitmentConversions = (): IDashboardRecruitmentConversionsHookResult => {
 	const searchParams = useSearchParams();
 	const locale = useLocale();
+	const {userLightData} = useCurrentUserContext();
 	const [compareParams, setCompareParams] = useState<IRecruitmentCompareParams | null>(null);
-	const [selectedRecruiters, setSelectedRecruiters] = useState<string[]>([]);
-	const [selectedJobs, setSelectedJobs] = useState<string[]>([]);
+
+	const {control} = useFormContext<IDashboardFormData>();
+	const selectedRecruiters = (useWatch({control, name: 'rc_recruiters'}) as string[]) ?? [];
+	const selectedJobs = (useWatch({control, name: 'rc_jobs'}) as string[]) ?? [];
+
+	const morePageUrl = DASHBOARD_ROUTES.RECRUITER_CONVERSIONS(userLightData?.type);
 
 	const queryString = useMemo(() => {
 		const base = new URLSearchParams(Array.from(searchParams?.entries() || []));
+		base.set('limit', '3');
 		if (compareParams) {
 			compareParams.recruiters.forEach((id) => base.append('recruiters', id));
 			compareParams.job_posts.forEach((id) => base.append('job_posts', id));
-			base.set('limit', '3');
 		}
 
 		return base.toString();
@@ -34,41 +41,16 @@ export const useDashboardRecruitmentConversions = (): IDashboardRecruitmentConve
 		swrOptions: {revalidateOnMount: true}
 	});
 
-	const {data: recruitersRaw} = useKbFetch<{docs: IRecruiterOption[]}>({
-		url: '/admins?role_key=recruiter&status=active&limit=200',
-		swrOptions: {revalidateOnMount: true}
-	});
-
-	const {data: jobsRaw} = useKbFetch<{docs: IJobRecord[]}>({
-		url: '/dashboard/jobs-titles?has_closed_vacancies=true&has_recruiters=true&limit=200',
-		swrOptions: {revalidateOnMount: true}
-	});
-
-	const recruiterOptions = (recruitersRaw?.docs ?? []).map((recruiter) => ({
-		value: recruiter._id,
-		label: recruiter.full_name
-	}));
-
-	const jobOptions = (jobsRaw?.docs ?? []).map((job) => ({
-		value: job._id,
-		label: job.translations?.[locale.toUpperCase()]?.title || job.basic_details?.title || job._id
-	}));
-
-	const handleCompare = (recruiters: string[], jobPosts: string[]) => {
-		setCompareParams({recruiters, job_posts: jobPosts});
+	const handleCompare = () => {
+		setCompareParams({recruiters: selectedRecruiters, job_posts: selectedJobs});
 	};
 
 	return {
 		data,
 		isLoading,
 		locale,
-		recruiterOptions,
-		jobOptions,
-		selectedRecruiters,
-		selectedJobs,
-		setSelectedRecruiters,
-		setSelectedJobs,
-		handleCompare
+		handleCompare,
+		morePageUrl
 	};
 };
 

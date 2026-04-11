@@ -18,6 +18,40 @@ export const SEGMENTED_DATE_OPTIONS = {
 	QUARTERLY: 'quarterly'
 };
 
+export const VACANCY_ANALYTICS_DETAILS_PAGE_LIMIT = '9';
+
+export const TOP_KEYWORDS_EXCLUDED_SEARCH_PARAMS = [
+	'timeFrame',
+	'dateFrom',
+	'dateTo',
+	'yearly',
+	'vacancy_analysis_type',
+	'vacancy_analysis_year',
+	'page',
+	'category'
+];
+
+export const ACTIVITY_TRANSLATION_KEYS = [
+	'applied',
+	'reviewed',
+	'shortlisted',
+	'shared',
+	'interview',
+	'test',
+	'selected',
+	'under_offer',
+	'hired',
+	'on_boarding',
+	'successful',
+	'unsuccessful',
+	'junk',
+	'blacklisted',
+	'moved_to',
+	'joining_date',
+	'is_set',
+	'offer'
+];
+
 export const LOCATION_KEYS_MAP = {
 	timeFrame: 'jobsByCountriesAndCitiesFilter',
 	dateFrom: 'jobs_by_country_from',

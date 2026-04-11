@@ -6,23 +6,13 @@ import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-inf
 import {IconUser, IconUserFilled} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {IDashboardJobBreakdown} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
-import {API_LINKS} from '@dashboard/_lib/constants/api';
-import {useSearchParams} from 'next/navigation';
 import {formatNumber} from '@bloovo/web-core/utils';
+import {useDashboardJobDetails} from '@dashboard/_lib/components/dashboard-job-details/hooks/use-dashboard-job-details';
 import {KbStatisticCard} from '@bloovo/web-core/ui';
 
 const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
-	const searchParams = useSearchParams();
-	const queryString = new URLSearchParams(Array?.from(searchParams?.entries()))?.toString();
-	const {data, isLoading} = useKbFetch<IDashboardJobBreakdown>({
-		url: `${API_LINKS.JOBS_BREAKDOWN}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
-	});
+	const {data, isLoading} = useDashboardJobDetails();
 	const {job_analysis} = data || {};
 	const publishedBreakdowns = job_analysis?.active_vacancies_breakdown;
 	const expiredBreakdowns = job_analysis?.expired_vacancies_breakdown;

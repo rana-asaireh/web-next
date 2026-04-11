@@ -1,19 +1,25 @@
 import {CardColor} from '@dashboard/_lib/models/dashboard-job-post-search.type';
 
-export const JOB_LIST_CARD_THEME: Record<CardColor, {accent: string; badgeBg: string; badgeText: string}> = {
+export const JOB_LIST_CARD_THEME: Record<
+	CardColor,
+	{cardBg: string; accent: string; badgeBg: string; badgeDayText: string}
+> = {
 	blue: {
-		accent: 'var(--mantine-color-primary-6)',
+		cardBg: 'var(--mantine-color-primary-1)',
+		accent: 'var(--mantine-color-misc-5)',
 		badgeBg: 'var(--mantine-color-primary-0)',
-		badgeText: 'var(--mantine-color-primary-8)'
+		badgeDayText: 'var(--mantine-color-dark-8)'
 	},
 	yellow: {
-		accent: 'var(--mantine-color-yellow-6)',
-		badgeBg: 'var(--mantine-color-yellow-1)',
-		badgeText: 'var(--mantine-color-yellow-9)'
+		cardBg: 'var(--mantine-color-warning-9)',
+		accent: 'var(--mantine-color-misc-5)',
+		badgeBg: 'var(--mantine-color-warning-1)',
+		badgeDayText: 'var(--mantine-color-dark-8)'
 	},
 	red: {
-		accent: 'var(--mantine-color-red-6)',
-		badgeBg: 'var(--mantine-color-red-1)',
-		badgeText: 'var(--mantine-color-red-8)'
+		cardBg: 'var(--mantine-color-red-0)',
+		accent: 'var(--mantine-color-misc-5)',
+		badgeBg: 'var(--mantine-color-red-2)',
+		badgeDayText: 'var(--mantine-color-red-8)'
 	}
 };

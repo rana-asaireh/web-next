@@ -16,7 +16,7 @@ const DashboardFunnelProcessSection = ({
 			<Stack gap="md">
 				{[...Array(4)].map((_, index) => (
 					<Group key={index} gap="sm" align="flex-start" wrap="nowrap">
-						<Skeleton w={5} h={44} radius="xl" />
+						<Skeleton w={8} h={44} radius="xl" />
 						<Stack gap={4} flex={1}>
 							<Skeleton h={16} w={70} />
 							<Skeleton h={12} w="100%" />
@@ -33,13 +33,13 @@ const DashboardFunnelProcessSection = ({
 		<ScrollArea.Autosize mah={380} offsetScrollbars scrollbarSize={6}>
 			<Stack gap="md">
 				{processData.map((item, index) => (
-					<Group key={index} gap="sm" align="stretch" wrap="nowrap">
-						<Box w={5} miw={5} bg="primary.5" style={{borderRadius: 4, minHeight: 44, flexShrink: 0}} />
+					<Group key={index} gap="lg" align="stretch" wrap="nowrap">
+						<Box w={10} miw={12} bg="primary.4" bdrs="md" mih={66} style={{flexShrink: 0}} />
 						<Stack gap={2} justify="center">
-							<Text fw={700} size="sm" c="primary.6" lh={1.3}>
+							<Text fw={700} size="md" c="primary.6">
 								{item.avg_days} {t('days')}
 							</Text>
-							<Text size="xs" c="primary.8" lh={1.4}>
+							<Text size="sm" c="misc.5">
 								{item.label}
 							</Text>
 						</Stack>

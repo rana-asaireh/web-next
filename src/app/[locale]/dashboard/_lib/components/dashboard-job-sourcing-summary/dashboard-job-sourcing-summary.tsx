@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {useDashboardJobSources} from './hooks/use-dashboard-job-sources';
 import DashboardSourceCard from './dashboard-source-card';
 import {DEFAULT_JOB_SOURCES} from '@dashboard/_lib/constants/dashboard-job-sourcing.constants';
-import {getJobSourceIcon} from '@dashboard/_lib/utils/dashboard-job-sourcing';
+import {getJobSourceIcon, resolveSourceLabel} from '@dashboard/_lib/utils/dashboard-job-sourcing';
 import {IJobSourceEnriched} from '@dashboard/_lib/models/dashboard-job-sources.interface';
 
 const DashboardJobSourcingSummary = (): React.ReactNode => {
@@ -27,23 +27,18 @@ const DashboardJobSourcingSummary = (): React.ReactNode => {
 			source: doc.source,
 			count: doc.count,
 			icon: getJobSourceIcon({source: doc.source}),
-			color: DEFAULT_JOB_SOURCES.find((s) => s.source === doc.source.toLowerCase())?.color || 'blue'
+			color:
+				DEFAULT_JOB_SOURCES.find((defaultSource) => defaultSource.source === doc.source.toLowerCase())?.color ||
+				'blue'
 		}));
 	}, [jobSourcesData, isLoading]);
-
-	const resolveSourceLabel = (source: string): string => {
-		const translationKey = `job_sourcing.${source.toLowerCase()}`;
-		const translated = t(translationKey);
-
-		return translated !== translationKey ? translated : source;
-	};
 
 	return (
 		<Grid gutter="md" mt="md">
 			{enrichedSources.map((enrichedSource, index) => (
 				<GridCol key={index} span={{base: 12, sm: 6, md: 4}}>
 					<DashboardSourceCard
-						source={resolveSourceLabel(enrichedSource.source)}
+						source={resolveSourceLabel({source: enrichedSource.source, t})}
 						count={enrichedSource.count}
 						Icon={enrichedSource.icon}
 						color={enrichedSource.color}

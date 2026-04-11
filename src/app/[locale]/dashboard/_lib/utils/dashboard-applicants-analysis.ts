@@ -1,4 +1,24 @@
-import {IElasticAggregationBucket} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
+import {
+	IElasticAggregationBucket,
+	IGenderAggregation,
+	IGenderPercentages
+} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
+
+/**
+ * Calculates male, female, and not-specified gender percentages from raw gender aggregation data.
+ */
+export const calculateGenderPercentages = ({gender}: {gender?: IGenderAggregation}): IGenderPercentages => {
+	const maleCount = gender?.male?.doc_count || 0;
+	const femaleCount = gender?.female?.doc_count || 0;
+	const notSpecifiedCount = gender?.not_specified?.doc_count || 0;
+	const totalGenderCount = maleCount + femaleCount + notSpecifiedCount;
+
+	return {
+		malePercentage: totalGenderCount > 0 ? (maleCount / totalGenderCount) * 100 : 0,
+		femalePercentage: totalGenderCount > 0 ? (femaleCount / totalGenderCount) * 100 : 0,
+		notSpecifiedPercentage: totalGenderCount > 0 ? (notSpecifiedCount / totalGenderCount) * 100 : 0
+	};
+};
 
 /**
  * Resolves the display label for an applicants analysis bucket.

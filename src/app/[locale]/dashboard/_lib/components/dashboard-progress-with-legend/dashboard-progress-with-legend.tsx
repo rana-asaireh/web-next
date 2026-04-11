@@ -4,16 +4,13 @@ import useDashboardProgressWithLegend from '@dashboard/_lib/components/dashboard
 import classes from './styles/dashboard.progress-with-legend.module.css';
 import {useTranslations} from 'next-intl';
 import {KbLegend} from '@bloovo/web-core/ui';
+import {IDashboardProgressWithLegendProps} from '@dashboard/_lib/models/dashboard-progress-with-legend.interface';
 
 const DashboardProgressWithLegend = ({
 	values,
 	legendLabels,
 	isLoading
-}: {
-	values?: Readonly<number[]>;
-	legendLabels: Readonly<string>[];
-	isLoading: boolean;
-}): ReactNode => {
+}: IDashboardProgressWithLegendProps): ReactNode => {
 	const {getDashboardProgressWidth, sectionAndLabelColor} = useDashboardProgressWithLegend({values: values});
 	const t = useTranslations('dashboard');
 

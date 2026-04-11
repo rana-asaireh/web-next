@@ -55,18 +55,12 @@ export interface DashboardRecruiterHighlightCardProps {
 	name: string;
 	label: string;
 	bg: string;
-	textColor: string;
 }
 
 export interface IDashboardRecruitmentConversionsHookResult {
 	data: IDashboardRecruitmentConversions | undefined;
 	isLoading: boolean;
 	locale: string;
-	recruiterOptions: {value: string; label: string}[];
-	jobOptions: {value: string; label: string}[];
-	selectedRecruiters: string[];
-	selectedJobs: string[];
-	setSelectedRecruiters: (recruiters: string[]) => void;
-	setSelectedJobs: (jobs: string[]) => void;
-	handleCompare: (recruiters: string[], jobs: string[]) => void;
+	handleCompare: () => void;
+	morePageUrl: string;
 }

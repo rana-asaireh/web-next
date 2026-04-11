@@ -11,7 +11,7 @@ const DashboardSourceCard = ({
 	isLoading
 }: DashboardSourceCardProps): React.ReactNode => {
 	return (
-		<Paper withBorder radius="md" p="md" bg="white" h="100%">
+		<Paper radius="lg" p="lg" bg="white" h="100%">
 			<Group wrap="nowrap" align="center" gap="lg">
 				{!isLoading ? (
 					<ThemeIcon size={56} radius="md" color={color} variant="filled">
@@ -27,7 +27,7 @@ const DashboardSourceCard = ({
 							<Text fw={700} fz={28} lh={1.2} c="dark.9">
 								{count}
 							</Text>
-							<Text fz="xs" c="dimmed" tt="capitalize">
+							<Text fz="xs" tt="capitalize">
 								{source}
 							</Text>
 						</>

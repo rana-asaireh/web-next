@@ -17,9 +17,9 @@ export const formatRecruitmentProcessKey = ({rawKey}: {rawKey: string}): string 
  */
 export const getFunnelBarBgColor = ({index, order}: {index: number; order?: number}): string => {
 	if (order === STAGE_ORDER.UNSUCCESSFUL) return 'red.1';
-	if (order === STAGE_ORDER.SUCCESSFUL) return 'primary.2';
-	if (order === STAGE_ORDER.JUNK) return 'primary.1';
-	const shade = Math.max(6 - index, 3);
+	if (order === STAGE_ORDER.SUCCESSFUL) return 'primary.4';
+	if (order === STAGE_ORDER.JUNK) return 'primary.2';
+	const shade = Math.max(6 - index, 4);
 
 	return `primary.${shade}`;
 };
@@ -31,5 +31,5 @@ export const getFunnelBarTextColor = ({index, order}: {index: number; order?: nu
 	if (order === STAGE_ORDER.UNSUCCESSFUL) return 'red.7';
 	if (order === STAGE_ORDER.SUCCESSFUL || order === STAGE_ORDER.JUNK) return 'dark.5';
 
-	return index <= 1 ? 'white' : 'dark.8';
+	return index < 1 ? 'white' : 'dark.8';
 };

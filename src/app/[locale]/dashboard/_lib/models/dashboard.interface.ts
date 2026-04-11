@@ -33,6 +33,8 @@ export interface IDashboardFormData {
 	hiring_status_stage_template?: string;
 	last_stage_status_template?: string;
 	funnel_analytics_stage_template?: string;
+	rc_recruiters?: string[];
+	rc_jobs?: string[];
 }
 
 export interface DashboardDraggableWrapperProps {

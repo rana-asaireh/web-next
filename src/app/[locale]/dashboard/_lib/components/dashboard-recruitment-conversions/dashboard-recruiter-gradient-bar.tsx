@@ -22,12 +22,12 @@ const DashboardRecruiterGradientBar = ({
 
 	return (
 		<Box>
-			<Flex justify="space-between" align="flex-start" mb={4}>
+			<Flex justify="space-between" align="flex-start" mb={8}>
 				<Stack gap={2}>
-					<Text fw={700} size="sm" c="dark.8">
+					<Text fw={700} size="sm" c="misc.5">
 						{item.recruiter?.full_name}
 					</Text>
-					<Text size="xs" c="primary.6" fw={600}>
+					<Text size="sm" c="misc.5" fw={500}>
 						{jobTitle}
 					</Text>
 				</Stack>
@@ -35,7 +35,7 @@ const DashboardRecruiterGradientBar = ({
 					<Text fw={700} size="sm" c="primary.6">
 						{Number(item.average_days_to_hire ?? 0).toFixed(2)} {t('days')}
 					</Text>
-					<Text size="xs" c="dark.4">
+					<Text size="sm" c="misc.5" fw={500}>
 						{avgLabel}
 					</Text>
 				</Stack>
@@ -60,17 +60,15 @@ const DashboardRecruiterGradientBar = ({
 						<Box
 							key={index}
 							flex={1}
-							px="xs"
-							py="sm"
-							style={{
-								background: getRecruiterBarBgColor({index}),
-								borderRadius
-							}}
+							px="sm"
+							py="md"
+							bg={getRecruiterBarBgColor({index})}
+							style={{borderRadius}}
 						>
-							<Text fw={700} size="xs" style={{color: getRecruiterBarTextColor({index})}} lh={1.3}>
+							<Text fw={700} size="md" c={getRecruiterBarTextColor({index})} lh={1.3}>
 								{funnelItem.count}
 							</Text>
-							<Text size="xs" style={{color: getRecruiterBarTextColor({index})}} lh={1.3} truncate>
+							<Text size="sm" c={getRecruiterBarTextColor({index})} lh={1.3} truncate>
 								{stageName}
 							</Text>
 						</Box>

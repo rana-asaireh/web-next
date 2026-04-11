@@ -1,7 +1,7 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {Grid, GridCol, Stack} from '@mantine/core';
+import {Flex, Grid, GridCol, Stack} from '@mantine/core';
 import DashboardDraggableWrapper from '../dashboard-draggable-wrapper/dashboard-draggable-wrapper';
 import DashboardSortableList from '../dashboard-draggable-wrapper/dashboard-sortable-list';
 import {useTranslations} from 'next-intl';
@@ -15,14 +15,15 @@ const DashboardLayout = ({
 	reorderSections,
 	reorderComponents,
 	toggleSectionVisibility,
-	toggleComponentVisibility
+	toggleComponentVisibility,
+	sectionTitleActions
 }: DashboardLayoutProps): ReactNode => {
 	const t = useTranslations('dashboard');
 
 	return (
 		<Stack gap="xl">
 			<DashboardSortableList items={layout.sections} onReorder={reorderSections}>
-				<Stack gap="xl">
+				<Stack gap="lg">
 					{layout.sections.map((section) => (
 						<DashboardDraggableWrapper
 							key={section.id}
@@ -33,9 +34,14 @@ const DashboardLayout = ({
 							isSection={true}
 						>
 							<Stack gap="md">
-								<Title order={5} tt="uppercase" fw="500" c="primary">
-									{t(section.title)}
-								</Title>
+								{!section.hideTitle && (
+									<Flex justify="space-between" align="center">
+										<Title order={5} tt="uppercase" fw="500" c="primary">
+											{t(section.title)}
+										</Title>
+										{sectionTitleActions?.[section.id]}
+									</Flex>
+								)}
 								{!section.isHidden || isEditMode ? (
 									<DashboardSortableList
 										items={section.components}

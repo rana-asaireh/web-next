@@ -7,6 +7,7 @@ import {useDashboardApplicantsAnalysis} from './hooks/use-dashboard-applicants-a
 import DashboardApplicantsAnalysisCard from './dashboard-applicants-analysis-card';
 import DashboardApplicantsAnalysisGender from './dashboard-applicants-analysis-gender';
 import {KbNoResult} from '@bloovo/web-core/ui';
+import {calculateGenderPercentages} from '@dashboard/_lib/utils/dashboard-applicants-analysis';
 
 const DashboardApplicantsAnalysis = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -15,13 +16,7 @@ const DashboardApplicantsAnalysis = (): React.ReactNode => {
 	const total = applicantsAnalysisData?.percentages?.total || 0;
 	const {gender, country, city, nationality, age_group, education} = applications || {};
 
-	const maleCount = gender?.male?.doc_count || 0;
-	const femaleCount = gender?.female?.doc_count || 0;
-	const notSpecifiedCount = gender?.not_specified?.doc_count || 0;
-	const totalGenderCount = maleCount + femaleCount + notSpecifiedCount;
-	const malePercentage = totalGenderCount > 0 ? (maleCount / totalGenderCount) * 100 : 0;
-	const femalePercentage = totalGenderCount > 0 ? (femaleCount / totalGenderCount) * 100 : 0;
-	const notSpecifiedGenderPercentage = totalGenderCount > 0 ? (notSpecifiedCount / totalGenderCount) * 100 : 0;
+	const {malePercentage, femalePercentage, notSpecifiedPercentage} = calculateGenderPercentages({gender});
 
 	if (isLoading) {
 		return (
@@ -74,7 +69,7 @@ const DashboardApplicantsAnalysis = (): React.ReactNode => {
 			<DashboardApplicantsAnalysisGender
 				malePercentage={malePercentage}
 				femalePercentage={femalePercentage}
-				notSpecifiedPercentage={notSpecifiedGenderPercentage}
+				notSpecifiedPercentage={notSpecifiedPercentage}
 				isLoading={isLoading}
 			/>
 		</SimpleGrid>

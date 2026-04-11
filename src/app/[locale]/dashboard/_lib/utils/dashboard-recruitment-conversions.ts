@@ -1,15 +1,13 @@
 /**
- * Returns the CSS background color for a recruiter gradient bar segment by index.
- * Mirrors the funnel bar gradient logic (primary palette, darkest first).
+ * Returns the Mantine background color token for a recruiter gradient bar segment by index.
  */
 export const getRecruiterBarBgColor = ({index}: {index: number}): string => {
 	const shade = Math.max(6 - index, 3);
 
-	return `var(--mantine-color-primary-${shade})`;
+	return `primary.${shade}`;
 };
 
 /**
- * Returns the CSS text color for a recruiter gradient bar segment by index.
+ * Returns the text color for a recruiter bar segment — white on dark segments, dark on light segments.
  */
-export const getRecruiterBarTextColor = ({index}: {index: number}): string =>
-	index === 0 ? 'var(--mantine-color-white)' : 'var(--mantine-color-dark-8)';
+export const getRecruiterBarTextColor = ({index}: {index: number}): string => (index === 0 ? 'white' : 'dark.8');

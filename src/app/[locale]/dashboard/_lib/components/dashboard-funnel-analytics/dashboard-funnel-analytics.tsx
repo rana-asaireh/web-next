@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Box, Flex, Group, Stack, Text} from '@mantine/core';
+import {Box, Flex, Group, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useDashboardFunnelAnalytics} from './hooks/use-dashboard-funnel-analytics';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
@@ -14,15 +14,14 @@ import DashboardFunnelMetricsSection from './dashboard-funnel-metrics-section';
 const DashboardFunnelAnalytics = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const {funnelData, processData, isLoading} = useDashboardFunnelAnalytics();
-
 	const templateSchema = getDashboardFunnelAnalyticsTemplateSchema({placeholder: t('stage_template')});
 
 	return (
 		<Stack gap="sm">
 			<Group justify="space-between" align="center" wrap="nowrap" px={4}>
-				<Text size="md" fw="bold" c="primary" tt="uppercase">
+				<Title order={5} fw="500" c="primary" tt="uppercase">
 					{t('funnel_analytics')}
-				</Text>
+				</Title>
 				<Box w={220}>
 					<KbInputsRenderer inputSchema={templateSchema} />
 				</Box>

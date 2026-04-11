@@ -10,6 +10,7 @@ import {KbButton, KbModal} from '@bloovo/web-core/ui';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {useDashboardActivitiesItem} from './hooks/use-dashboard-activities-item';
+import {ACTIVITY_TRANSLATION_KEYS} from '@dashboard/_lib/constants/constants';
 
 const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -68,26 +69,7 @@ const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): Re
 									// Check if it's a known translation key or starts with the prefix
 									const isKey =
 										part.startsWith('talent_acquisition.') ||
-										[
-											'applied',
-											'reviewed',
-											'shortlisted',
-											'shared',
-											'interview',
-											'test',
-											'selected',
-											'under_offer',
-											'hired',
-											'on_boarding',
-											'successful',
-											'unsuccessful',
-											'junk',
-											'blacklisted',
-											'moved_to',
-											'joining_date',
-											'is_set',
-											'offer'
-										].includes(cleanPart.toLowerCase());
+										ACTIVITY_TRANSLATION_KEYS.includes(cleanPart.toLowerCase());
 
 									if (isKey) {
 										return getTranslatedComment(part);

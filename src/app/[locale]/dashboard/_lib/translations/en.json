@@ -1,5 +1,6 @@
 {
 	"dashboard": {
+		"comma": ", ",
 		"employer_name_placeholder": "Enter Employer Name",
 		"export": "Export",
 		"generate_report": "Generating Report",
@@ -187,7 +188,7 @@
 		"funnel_analytics": "Funnel Analytics",
 		"recruitment_conversions": "Recruitment Conversions",
 		"recently_added_jobs_v1": "Recently Added Jobs",
-		"soon_to_expire_jobs": "Soon to Expire Jobs",
+		"soon_to_expire_jobs": "Soon To Expire Jobs",
 		"by_country": "By Country",
 		"by_city": "By City",
 		"by_nationality": "By Nationality",
@@ -249,16 +250,17 @@
 		"job_status_on_hold": "On Hold",
 		"job_status_closed": "Closed",
 		"job_status_draft": "Draft",
-		"job_sourcing": {
-			"linkedin": "LinkedIn",
-			"facebook": "Facebook",
-			"twitter": "Twitter",
-			"whatsapp": "WhatsApp",
-			"email": "Email",
-			"gulf": "Gulf",
-			"career": "Career Portal",
-			"internal": "Internal",
-			"others": "Others"
-		}
+		"linkedin": "LinkedIn",
+		"facebook": "Facebook",
+		"twitter": "Twitter",
+		"whatsapp": "WhatsApp",
+		"email": "Email",
+		"gulf": "Gulf",
+		"career": "Career Portal",
+		"internal": "Internal",
+		"others": "Others",
+		"total_no_of_applicants": "Total No. of Applicants",
+		"total_number_of_balance": "Total Number of Balance",
+		"balance_jobs": "Available Jobs"
 	}
 }

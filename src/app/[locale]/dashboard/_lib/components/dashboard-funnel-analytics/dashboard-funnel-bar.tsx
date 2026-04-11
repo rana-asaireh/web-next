@@ -12,15 +12,22 @@ const DashboardFunnelBar = ({item, index}: DashboardFunnelBarProps): React.React
 	return (
 		<Box
 			bg={barBgColor}
-			px="xs"
-			py={6}
-			style={{width: `${barWidth}%`, minWidth: 90, borderRadius: '2px 6px 6px 2px'}}
+			px="sm"
+			h={52}
+			w={`${barWidth}%`}
+			miw={110}
+			style={{
+				borderRadius: '2px 6px 6px 2px',
+				display: 'flex',
+				flexDirection: 'column',
+				justifyContent: 'center'
+			}}
 		>
-			<Text fw={700} size="xs" c={barTextColor} lh={1.3}>
+			<Text fw={700} size="sm" c={barTextColor}>
 				{item.count}
 				{item.percentage > 0 ? ` (${item.percentage.toFixed(2)}%)` : ''}
 			</Text>
-			<Text size="xs" c={barTextColor} lh={1.3}>
+			<Text size="sm" c={barTextColor}>
 				{item.label}
 			</Text>
 		</Box>

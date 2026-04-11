@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, ScrollArea, SimpleGrid, Skeleton, Stack, Text} from '@mantine/core';
+import {Box, ScrollArea, Skeleton, Stack, Text} from '@mantine/core';
 import {KbNoResult} from '@bloovo/web-core/ui';
 import {DashboardFunnelBarsSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 import DashboardFunnelBar from './dashboard-funnel-bar';
@@ -32,24 +32,33 @@ const DashboardFunnelBarsSection = ({
 				))}
 			</Stack>
 			{rejectedItems.length > 0 && (
-				<SimpleGrid cols={{base: 1, sm: 2}} spacing="xs" mt="sm">
-					{rejectedItems.map((item, index) => (
-						<Box
-							key={index}
-							px="xs"
-							py={6}
-							bg="red.0"
-							style={{border: '1px dashed var(--mantine-color-red-3)', borderRadius: 6}}
-						>
-							<Text size="xs" fw={700} c="red.5" lh={1.3}>
-								{item.rejected}
-							</Text>
-							<Text size="xs" fw={500} c="red.4" lh={1.3}>
-								{item.label}
-							</Text>
-						</Box>
-					))}
-				</SimpleGrid>
+				<Stack gap="xs" mt="xs">
+					{rejectedItems.map((item, index) => {
+						const barWidth = item.percentage > 0 ? item.percentage : 5;
+
+						return (
+							<Box
+								key={index}
+								px="xs"
+								py={6}
+								bg="red.0"
+								w={`${barWidth}%`}
+								miw={110}
+								style={{
+									border: '1px dashed var(--mantine-color-red-4)',
+									borderRadius: '2px 6px 6px 2px'
+								}}
+							>
+								<Text fw={700} size="xs" c="red.6">
+									{item.rejected}
+								</Text>
+								<Text size="xs" c="red.5">
+									{item.label}
+								</Text>
+							</Box>
+						);
+					})}
+				</Stack>
 			)}
 		</ScrollArea.Autosize>
 	);

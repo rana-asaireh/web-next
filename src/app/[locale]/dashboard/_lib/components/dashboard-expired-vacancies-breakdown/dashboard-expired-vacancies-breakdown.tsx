@@ -5,22 +5,12 @@ import {Card, Stack, Text, Title, Skeleton} from '@mantine/core';
 import DashboardIconInfoCard from '@locale/dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconCircleCheckFilled, IconUserPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {API_LINKS} from '@locale/dashboard/_lib/constants/api';
-import {IDashboardJobBreakdown} from '@locale/dashboard/_lib/models/dashboard-jobs-breakdown.interface';
-import {useSearchParams} from 'next/navigation';
 import {formatNumber} from '@bloovo/web-core/utils';
+import {useDashboardJobDetails} from '@locale/dashboard/_lib/components/dashboard-job-details/hooks/use-dashboard-job-details';
 
 const DashboardExpiredVacanciesBreakdown = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
-	const searchParams = useSearchParams();
-	const queryString = new URLSearchParams(Array.from(searchParams?.entries()))?.toString();
-	const {data, isLoading} = useKbFetch<IDashboardJobBreakdown>({
-		url: `${API_LINKS.JOBS_BREAKDOWN}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
-	});
+	const {data, isLoading} = useDashboardJobDetails();
 
 	const expiredVacancies = data?.job_analysis?.expired_vacancies_breakdown;
 

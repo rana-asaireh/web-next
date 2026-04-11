@@ -22,6 +22,13 @@ export interface IDashboardTopKeywordsSearch {
 	total_searches?: number;
 }
 
+export interface IUseDashboardTopKeywordsSearch {
+	topKeywordsData: IDashboardTopKeywordsSearch | undefined;
+	isLoading: boolean;
+	canShowMoreButton: boolean;
+	topKeywordsSearchPage: string;
+}
+
 export interface IUseTopKeywordsSearchWrapperResponse {
 	topKeywordsData: IDashboardTopKeywordsSearch | undefined;
 	isLoadingTopKeywords: boolean;

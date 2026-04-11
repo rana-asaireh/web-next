@@ -1,3 +1,16 @@
+import {ITranslateFunction} from '@bloovo/web-core/models';
+
+/**
+ * Resolves the display label for a job source, falling back to the raw source string
+ * if no matching translation key exists.
+ */
+export const resolveSourceLabel = ({source, t}: {source: string; t: ITranslateFunction}): string => {
+	const translationKey = source.toLowerCase();
+	const translated = t(translationKey);
+
+	return translated !== translationKey ? translated : source;
+};
+
 import {
 	IconBrandLinkedin,
 	IconBrandFacebook,
