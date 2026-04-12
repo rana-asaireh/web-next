@@ -99,3 +99,10 @@ export interface IUserApiResponse {
 	token: string;
 	user: string;
 }
+export interface ICertificatesData {
+	certificate: string;
+	document: string;
+	end_date: string;
+	institute_name: string;
+	start_date: string;
+}

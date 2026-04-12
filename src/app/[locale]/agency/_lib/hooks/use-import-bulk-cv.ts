@@ -43,7 +43,6 @@ export const useImportBulkCv = ({
 	useEffect(() => {
 		return () => {
 			methods.reset({});
-			resetErrors();
 		};
 	}, [isImportModalOpened]);
 	/**

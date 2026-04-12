@@ -3,7 +3,6 @@ import {getFileUploadFields, getUploadCvSchema} from '@agency/_lib/utils/agency-
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useDisclosure} from '@mantine/hooks';
 import {
-	ICertificatesData,
 	IFieldCustomization,
 	IUpdateCertificateData,
 	IUploadCvData,
@@ -17,6 +16,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useFieldArray} from 'react-hook-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {ICertificatesData} from '@users/_lib/models/user.interface';
 
 export const useUploadCv = ({jobPostId, agencyId}: {jobPostId?: string; agencyId: string}): IUploadCvReturn => {
 	const t = useTranslations('agency');

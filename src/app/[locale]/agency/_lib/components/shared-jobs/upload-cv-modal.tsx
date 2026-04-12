@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {IconArrowBarUp} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
@@ -11,16 +9,22 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {Box, Flex, Grid, GridCol, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {AddCertificateModal} from '@agency/_lib/components/shared-jobs/add-certificate-modal';
-import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {CertificateCard} from '@agency/_lib/components/shared-jobs/certificate-card';
 import {useFileUpload} from '@bloovo/web-core/inputs';
+import {CertificateCard} from '@users/_lib/components/candidate-certificate/certificate-card';
+import {AddCertificateModal} from '@users/_lib/components/candidate-certificate/add-certificate-modal';
 
-export const UploadCvModal = ({jobPostId, agencyId}: {jobPostId?: string; agencyId: string}): React.ReactElement => {
+export const UploadCvModal = ({
+	jobPostId,
+	agencyId,
+	shouldShowCertificateSection
+}: {
+	jobPostId?: string;
+	agencyId: string;
+	shouldShowCertificateSection: boolean;
+}): React.ReactElement => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('agency');
-	const {settings: websiteSettings} = useWebsiteSettings();
-	const isAgencyCandidateProtectedWorkFlow = websiteSettings?.apply_new_agency_work_flow ?? false;
+
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
 	const {
 		methods,
@@ -81,7 +85,7 @@ export const UploadCvModal = ({jobPostId, agencyId}: {jobPostId?: string; agency
 							))}
 						</Grid>
 						<Flex bg="#f6f7fb" my="md" p="md" direction={'column'} bdrs={'md'}>
-							{!isAgencyCandidateProtectedWorkFlow && <Text>{t('summary')}</Text>}
+							{!shouldShowCertificateSection && <Text>{t('summary')}</Text>}
 							<Grid gutter="md" mt="md">
 								{fileUploadFields?.map((schema) => (
 									<GridCol key={schema.name} span={schema.columnsSpan}>
@@ -94,7 +98,7 @@ export const UploadCvModal = ({jobPostId, agencyId}: {jobPostId?: string; agency
 								))}
 							</Grid>
 						</Flex>
-						{!isAgencyCandidateProtectedWorkFlow && (
+						{!shouldShowCertificateSection && (
 							<>
 								<Grid>
 									{fields?.map((certificateItem, index) => {

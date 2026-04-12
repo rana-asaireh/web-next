@@ -54,7 +54,7 @@ export const ImportBulkCv = ({jobPostId, agencyId}: {jobPostId?: string; agencyI
 				opened={isImportModalOpened}
 			>
 				<FormProvider {...methods}>
-					<Box component="form" onSubmit={methods.handleSubmit(onFileUpload, handleFormErrors)}>
+					<form onSubmit={methods.handleSubmit(onFileUpload, handleFormErrors)}>
 						<KbInputsRenderer
 							inputSchema={inputSchema}
 							onFileUploadStart={onFileUploadStart}
@@ -68,7 +68,7 @@ export const ImportBulkCv = ({jobPostId, agencyId}: {jobPostId?: string; agencyI
 								</KbBlockquoteMessage>
 							</Box>
 						)}
-					</Box>
+					</form>
 				</FormProvider>
 			</KbModal>
 		</>

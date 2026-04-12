@@ -6,7 +6,7 @@ import {Box, Grid, GridCol} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {ICertificateModalProps} from '@agency/_lib/models/agency-shared-jobs.interface';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {useAddCertificateModal} from '@agency/_lib/hooks/use-add-certificate-modal';
+import {useAddCertificateModal} from '@users/_lib/hooks/use-add-certificate-modal';
 import {useFileUpload} from '@bloovo/web-core/inputs';
 
 export const AddCertificateModal = ({
@@ -16,7 +16,8 @@ export const AddCertificateModal = ({
 	openAddCertificateModal,
 	isAddCertificateModalOpened,
 	certificateData,
-	setCertificateData
+	setCertificateData,
+	externalHandlerComponent
 }: ICertificateModalProps): React.ReactElement => {
 	const {addCertificateMethods, handleAddCertificate, inputSchema} = useAddCertificateModal({
 		certificateData,
@@ -30,15 +31,20 @@ export const AddCertificateModal = ({
 
 	return (
 		<Box mt={'md'}>
-			<KbButton
-				schema={{
-					type: 'button',
-					label: t('add_certificates'),
-					fullWidth: false,
-					variant: 'light'
-				}}
-				onClick={openAddCertificateModal}
-			/>
+			{externalHandlerComponent ? (
+				externalHandlerComponent
+			) : (
+				<KbButton
+					schema={{
+						type: 'button',
+						label: t('add_certificates'),
+						fullWidth: false,
+						variant: 'light'
+					}}
+					onClick={openAddCertificateModal}
+				/>
+			)}
+
 			<KbModal
 				modalSchema={{
 					closeIcon: true,

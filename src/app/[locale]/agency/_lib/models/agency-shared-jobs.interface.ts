@@ -10,6 +10,7 @@ import {
 import React from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {addCertificatesSchema} from '@agency/_lib/utils/agency-shared-jobs.schema';
+import {ICertificatesData} from '@users/_lib/models/user.interface';
 
 export interface IJobPost {
 	_id: string;
@@ -85,13 +86,7 @@ export interface IUploadCvData {
 	job_post: string;
 	certificates: ICertificatesData[];
 }
-export interface ICertificatesData {
-	certificate: string;
-	document: string;
-	end_date: string;
-	institute_name: string;
-	start_date: string;
-}
+
 export interface IUpdateCertificateData extends ICertificatesData {
 	index: number;
 }
@@ -105,6 +100,7 @@ export interface ICertificateModalBase {
 export interface ICertificateModalProps extends ICertificateModalBase {
 	openAddCertificateModal: () => void;
 	isAddCertificateModalOpened: boolean;
+	externalHandlerComponent: React.ReactElement;
 }
 export interface ICertificateModalReturn {
 	addCertificateMethods: ReturnType<typeof useZodForm<ICertificatesData>>;

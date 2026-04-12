@@ -35,17 +35,13 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 
 	return (
 		<KbLink
-			href={
-				isAdminUser
-					? AGENCY_ROUTES.TALENT_ACQUISITION_AGENCY_APPLICATION({jobId: _id, id: agencyId})
-					: isAgencyCandidateProtectedWorkFlow
-						? AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES({
-								jobId: _id,
-								jobTitle: encodedJobTitle,
-								id: agencyId
-							})
-						: AGENCY_ROUTES.UPLOADED_JOB_APPLICATION({jobId: _id, jobTitle: encodedJobTitle, id: agencyId})
-			}
+			href={AGENCY_ROUTES.AGENCY_JOB_POST_DETAILS({
+				isAdminUser,
+				jobId: _id,
+				agencyId,
+				jobTitle: encodedJobTitle,
+				isAgencyCandidateProtectedWorkFlow
+			})}
 			underline={'never'}
 		>
 			<KbListPrimaryCard>
@@ -101,7 +97,11 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 									e.stopPropagation();
 								}}
 							>
-								<UploadCvModal jobPostId={_id} agencyId={agencyId} />
+								<UploadCvModal
+									jobPostId={_id}
+									agencyId={agencyId}
+									shouldShowCertificateSection={isAgencyCandidateProtectedWorkFlow}
+								/>
 								<ImportBulkCv jobPostId={_id} agencyId={agencyId} />
 							</Flex>
 						)}
