@@ -288,7 +288,7 @@ Follow this order when implementing permissions for a new feature:
 First, define where your page will live:
 
 ```typescript
-// src/app/[locale]/settings/_lib/constants/routes.constants.ts
+// src/app/[locale]/(protected)/settings/_lib/constants/routes.constants.ts
 export const RECRUITMENT_ROUTES = {
 	// ... existing routes
 	RECRUITMENT_SETTINGS: '/settings/recruitment',
@@ -317,7 +317,7 @@ export const USER_PERMISSIONS = {
 Create permission functions that return `IKbProtectedItem`. Choose the right approach based on complexity:
 
 ```typescript
-// src/app/[locale]/settings/_lib/permissions/settings.recruitment.permissions.ts
+// src/app/[locale]/(protected)/settings/_lib/permissions/settings.recruitment.permissions.ts
 import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
@@ -381,7 +381,7 @@ export const RECRUITMENT_PERMISSIONS = {
 Create the guard that protects the route:
 
 ```typescript
-// src/app/[locale]/settings/recruitment/_guards/guard.ts
+// src/app/[locale]/(protected)/settings/recruitment/_guards/guard.ts
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {RECRUITMENT_PERMISSIONS} from '@settings/_lib/permissions/settings.recruitment.permissions';
@@ -413,7 +413,7 @@ export const isAllowedToAccessRecruitmentSettings = ({
 Register your guard in the module's route-guards file:
 
 ```typescript
-// src/app/[locale]/settings/_lib/route-guards.ts
+// src/app/[locale]/(protected)/settings/_lib/route-guards.ts
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {RECRUITMENT_ROUTES} from './constants/routes.constants';
 import {isAllowedToAccessRecruitmentSettings} from '../recruitment/_guards/guard';
@@ -660,7 +660,7 @@ src/app/[locale]/[module]/[page-name]/
 ```
 
 ```tsx
-// src/app/[locale]/settings/new-feature/page.tsx
+// src/app/[locale]/(protected)/settings/new-feature/page.tsx
 'use client';
 
 import React from 'react';
@@ -676,7 +676,7 @@ export default NewFeaturePage;
 **📋 For List Pages**: If your page displays a list of items, use `KbPrimaryListLayout` for consistent layout and functionality:
 
 ```tsx
-// src/app/[locale]/settings/users/page.tsx
+// src/app/[locale]/(protected)/settings/users/page.tsx
 'use client';
 
 import React from 'react';
@@ -722,7 +722,7 @@ Follow the [Permission System & Guards](#permission-system--guards) section step
 ### Step 3: Add Navigation Menu Item (Optional)
 
 ```typescript
-// src/app/[locale]/settings/_lib/constants/sub-menu-items.ts
+// src/app/[locale]/(protected)/settings/_lib/constants/sub-menu-items.ts
 export const getSettingsSubMenuItems = ({user, t, websiteSettings}) => {
 	return [
 		// ... existing items
