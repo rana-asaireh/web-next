@@ -7,7 +7,7 @@
 
 A modern, multilingual web application foundation built with TypeScript, React, and Next.js.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg) ![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue) ![React](https://img.shields.io/badge/React-19.0+-61DAFB) ![Next.js](https://img.shields.io/badge/Next.js-15.0+-black)
+![License](https://img.shields.io/badge/license-MIT-blue.svg) ![TypeScript](https://img.shields.io/badge/TypeScript-6.0+-blue) ![React](https://img.shields.io/badge/React-19.0+-61DAFB) ![Next.js](https://img.shields.io/badge/Next.js-16.0+-black)
 
 ## 📋 Table of Contents
 
@@ -61,8 +61,8 @@ A modern, multilingual web application foundation built with TypeScript, React, 
 
 ### Prerequisites
 
--   Node.js (v16.x or higher)
--   npm (v7.x or higher)
+-   Node.js (v18.x or higher)
+-   npm (v9.x or higher)
 
 ### Installation
 
@@ -124,7 +124,7 @@ A modern, multilingual web application foundation built with TypeScript, React, 
 
 ```
 src/
-├── app/                           # Next.js 13+ App Router
+├── app/                           # Next.js 16+ App Router
 │   ├── [locale]/                  # Internationalized routes
 │   │   ├── globals.css            # Global styles
 │   │   ├── layout.tsx             # Root layout component
