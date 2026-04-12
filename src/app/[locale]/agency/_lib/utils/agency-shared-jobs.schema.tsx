@@ -2,10 +2,10 @@ import {IKbValidationRule, InputSchema} from '@bloovo/web-core/ui';
 import {FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {FILE_API_CONFIG, FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
+import {FILE_API_CONFIG_PUBLIC_BUCKET, FILE_API_CONFIG_WITH_LOCAL_API_SERVER} from '@core-adapter/_lib/constant/inputs';
 import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
 import {MIME_TYPES} from '@mantine/dropzone';
-import {IFieldCustomization} from '@agency/_lib/models/agency-shared-jobs.interface';
+import {IFieldCustomization} from '@users/_lib/models/user.interface';
 
 export const getAgencySharedJobsFilterSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
@@ -374,7 +374,7 @@ export const getFileUploadFields = ({
 			accept: ['pdf'],
 			variant: 'outline',
 			dropzoneProps: {maxFiles: 1, maxSize: 3, deleteOnSubmit: true},
-			fileApiConfig: {...FILE_API_CONFIG, withLocalApiServer: true},
+			fileApiConfig: FILE_API_CONFIG_WITH_LOCAL_API_SERVER,
 			multiple: false,
 			columnsSpan: isAgencyCandidateProtectedWorkFlow ? {md: 12, lg: 6} : FULL_WIDTH_COLUMN_SPAN,
 			validations: getRequiredValidation(fieldsValidations, 'cv')
@@ -426,7 +426,7 @@ export const addCertificatesSchema = ({t}: {t: ITranslateFunction}): InputSchema
 			accept: ['pdf'],
 			variant: 'outline',
 			dropzoneProps: {maxFiles: 1, maxSize: 3, deleteOnSubmit: true},
-			fileApiConfig: {...FILE_API_CONFIG_PUBLIC_BUCKET, withLocalApiServer: true},
+			fileApiConfig: FILE_API_CONFIG_WITH_LOCAL_API_SERVER,
 			multiple: false,
 			validations: [{rule: 'required'}]
 		}
