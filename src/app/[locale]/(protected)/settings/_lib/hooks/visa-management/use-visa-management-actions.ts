@@ -7,7 +7,7 @@ import {
 	IUseVisaManagementActionsParams,
 	IUseVisaManagementActionsReturn
 } from '@settings/_lib/models/visa-management.interface';
-import {VISA_MANAGEMENT_PERMISSIONS} from '@locale/settings/_lib/permissions/settings.visa-management.permissions';
+import {VISA_MANAGEMENT_PERMISSIONS} from '@settings/_lib/permissions/settings.visa-management.permissions';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 
 export function useVisaManagementActions({visaItem}: IUseVisaManagementActionsParams): IUseVisaManagementActionsReturn {
