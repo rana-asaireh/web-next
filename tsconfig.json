@@ -78,7 +78,7 @@
         "./src/app/[locale]/system-admin/*"
       ],
       "@graduates/*": [
-        "./src/app/[locale]/graduates/*"
+        "./src/app/[locale]/(protected)/graduates/*"
       ],
       "@files/*": [
         "./src/app/[locale]/files/*"
