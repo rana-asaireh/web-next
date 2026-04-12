@@ -9,7 +9,7 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useAgencyFormModal} from '@agency/_lib/hooks/use-agency-form-modal';
 import {IAgencyFormModalProps} from '@agency/_lib/models/agency.interface';
 
-const AgencyFormModal = ({opened, onClose, agency, queryString}: IAgencyFormModalProps): React.ReactNode => {
+const AgencyFormModal = ({opened, onClose, agency, queryString = ''}: IAgencyFormModalProps): React.ReactNode => {
 	const t = useTranslations('agency');
 	const {form, inputSchema, isSubmitting, isEditMode, handleSubmit, handleClose} = useAgencyFormModal({
 		agency,
