@@ -2,6 +2,7 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {Locale, locales} from '@/i18n/i18n-config';
+import {ILanguage} from '@settings/_lib/models/language';
 import {
 	ISystemLanguage,
 	ISystemLanguageCardItem,
@@ -46,13 +47,17 @@ export const getSystemLanguageTitle = ({
 /**
  * Default Form Values
  */
-export const getSystemLanguageDefaultValues = (language?: ISystemLanguage | null): ISystemLanguageFormValues => ({
-	name: language?.name || '',
-	native_name: language?.native_name || '',
-	abbreviation: language?.abbreviation || '',
-	right_to_left: String(Boolean(language?.right_to_left)),
-	is_default: language?.is_default ? ['is_default'] : []
-});
+export const getSystemLanguageDefaultValues = (language?: ISystemLanguage | null): ISystemLanguageFormValues => {
+	const {name, native_name, abbreviation, right_to_left, is_default} = language || {};
+
+	return {
+		name: name || '',
+		native_name: native_name || '',
+		abbreviation: abbreviation || '',
+		right_to_left: String(Boolean(right_to_left)),
+		is_default: is_default ? ['is_default'] : []
+	};
+};
 
 /**
  * Form Schema
@@ -112,13 +117,7 @@ export const normalizeSystemLanguagePayload = ({
 }: {
 	values: ISystemLanguageFormValues;
 	isEdit: boolean;
-}): {
-	name: string;
-	native_name: string;
-	abbreviation: string;
-	right_to_left: boolean;
-	is_default: boolean;
-} => {
+}): Pick<ILanguage, 'name' | 'native_name' | 'abbreviation' | 'right_to_left' | 'is_default'> => {
 	const abbreviation = values.abbreviation.trim();
 
 	return {
