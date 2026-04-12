@@ -14,6 +14,7 @@ import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import KbMaintenanceBanner from './kb-maintenance-banner';
 import KbTestingModeBanner from './kb-testing-mode-banner';
+import {SocketProvider} from '@/providers/socket-provider';
 
 /**
  * KbProtectedBaseLayout and is used to wrap protected pages with common layout elements
@@ -48,7 +49,7 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 	const {ref: headerRef, height: headerHeight} = useElementSize();
 
 	return (
-		<>
+		<SocketProvider>
 			<AppShell
 				bg={LAYOUT_COLORS.BODY_BG}
 				header={{height: bannersHeight + headerHeight}}
@@ -89,7 +90,7 @@ const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 					<KbMainFooter />
 				</AppShell.Footer>
 			</AppShell>
-		</>
+		</SocketProvider>
 	);
 };
 

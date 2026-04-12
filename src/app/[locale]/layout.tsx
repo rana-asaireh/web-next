@@ -14,7 +14,6 @@ import FetchAdapters from '@core-adapter/_lib/components/fetch-adapters/fetch-ad
 import '@mantine/core/styles.css';
 import '@core-adapter/_lib/styles/general.css';
 import {getDirection} from '@core-adapter/_lib/utils/general';
-import {SocketProvider} from '@providers/socket-provider';
 import {SettingsProvider} from '@/providers/settings-provider';
 import '@mantine/dates/styles.css';
 import {Notifications} from '@mantine/notifications';
@@ -62,11 +61,9 @@ export default async function RootLayout(
 						<SettingsProvider>
 							<KbAppBroadcastListener />
 							<DirectionProvider>
-								<SocketProvider>
-									{children}
-									<Notifications w={300} />
-									<KbToastTrigger />
-								</SocketProvider>
+								{children}
+								<Notifications w={300} />
+								<KbToastTrigger />
 							</DirectionProvider>
 						</SettingsProvider>
 					</FetchAdapters>
