@@ -10,6 +10,16 @@ export interface IAuditMetadata {
 	created_by: ICreatedBy;
 	updated_by: ICreatedBy;
 }
+
+export interface IEmailTemplateVariable {
+	_id: string;
+	name: string;
+	description: string;
+	deleted: boolean;
+	__v: number;
+	created_at: string;
+	updated_at: string;
+}
 export interface ICommonEmailStatuses {
 	email_enabled: boolean;
 	sms_enabled: boolean;
