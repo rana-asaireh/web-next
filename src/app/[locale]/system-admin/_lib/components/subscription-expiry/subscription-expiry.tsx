@@ -86,7 +86,7 @@ const SubscriptionExpiry = (): ReactNode => {
 					<Flex>
 						<Flex wrap="nowrap" gap="xs">
 							<Text size="xs">{t('mob')}:</Text>
-							<Text size="xs" c="dimmed">
+							<Text size="xs" c="dimmed" className="phone-unicode">
 								{phone}
 							</Text>
 						</Flex>
