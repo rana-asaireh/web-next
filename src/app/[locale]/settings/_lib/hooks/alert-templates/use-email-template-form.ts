@@ -7,6 +7,7 @@ import {Errors, ITranslateFunction, LANGUAGES_ABBREVIATION} from '@bloovo/web-co
 import {
 	IEmailTemplate,
 	IEmailTemplateFormData,
+	IEmailTemplateVariable,
 	IUseEmailTemplateForm
 } from '@settings/_lib/models/alert-templates/alert-templates.interface';
 import {
@@ -60,10 +61,17 @@ export const useEmailTemplateForm = ({
 	// Determine if template is custom (non-predefined) - creating new templates are custom
 	const isCustomTemplate = isAddTemplateMode || !selectedTemplate?.pre_defined;
 
+	// Fetch variables for custom templates from the email-templates/variables endpoint
+	const {data: emailTemplateVariablesData} = useKbFetch<IEmailTemplateVariable[]>({
+		url: ALERT_TEMPLATES_API_LINKS.EMAIL_TEMPLATE_VARIABLES,
+		shouldHitApi: isCustomTemplate
+	});
+	const emailTemplateVariables = emailTemplateVariablesData?.map((variable) => variable.name);
+
 	// Fetch checklist variables for custom templates
 	const {data: checklistVariables} = useKbFetch<string[]>({
 		url: ALERT_TEMPLATES_API_LINKS.CHECKLIST_VARIABLES,
-		shouldHitApi: isAddTemplateMode
+		shouldHitApi: isCustomTemplate
 	});
 
 	// Get layout content from the general category's layout template
@@ -118,10 +126,13 @@ export const useEmailTemplateForm = ({
 	// Format languages for tab display
 	const languageTabs = formatLanguagesAsTabs({languages});
 
-	// Format template variables for display - use checklist variables when creating, otherwise use template variables
-	const templateVariables = isAddTemplateMode
-		? formatTemplateVariables({variables: checklistVariables || []})
-		: formatTemplateVariables({variables: selectedTemplate?.email_variables});
+	// For custom templates (add/edit), combine email-templates/variables and checklist variables
+	// For predefined templates, use the template's own email_variables
+	const combinedVariables = isCustomTemplate
+		? Array.from(new Set([...(emailTemplateVariables || []), ...(checklistVariables || [])]))
+		: selectedTemplate?.email_variables || [];
+
+	const templateVariables = formatTemplateVariables({variables: combinedVariables});
 
 	// Helper to get form data based on selected template
 	const getFormData = (): IEmailTemplateFormData =>
@@ -178,7 +189,7 @@ export const useEmailTemplateForm = ({
 				isAddTemplateMode,
 				languageTabs,
 				defaultLanguage: defaultLanguage?.abbreviation.toUpperCase() as LANGUAGES_ABBREVIATION,
-				checklistVariables: checklistVariables || []
+				checklistVariables: combinedVariables
 			});
 
 			const actions = handleEmailTemplateActions({
