@@ -392,5 +392,6 @@ export const ALERT_TEMPLATES_API_LINKS = {
 	DELETE_RESTORE_TEMPLATE: ({templateId, restore}: {templateId: string; restore: boolean}): string =>
 		`/email-templates/${templateId}?_restore=${restore}`,
 	STAGE_ACTIONS: '/application-stages/actions',
-	CHECKLIST_VARIABLES: '/application-stages/checklist/variables'
+	CHECKLIST_VARIABLES: '/application-stages/checklist/variables',
+	EMAIL_TEMPLATE_VARIABLES: '/email-templates/variables'
 };
