@@ -15,16 +15,15 @@ export const useOfferRequisitionAutoApproval = ({
 }): {schema: InputSchema[]} => {
 	const {offerRequisitionData, isLoading} = useOfferRequisition();
 	const {onSubmit} = useOfferRequisitionActions({});
-	const baseSchema = getOfferRequisitionAutoApprovalSchema({t});
-	const [schema, setSchema] = useState<InputSchema[]>(baseSchema);
-	const {auto_approve, number_of_days} = offerRequisitionData || {};
-
 	// watch live form values
 	const autoApprovalToggleValue = useWatch({
 		control: methods.control,
 		name: 'auto_approval'
 	});
 
+	const baseSchema = getOfferRequisitionAutoApprovalSchema({t});
+	const [schema, setSchema] = useState<InputSchema[]>(baseSchema);
+	const {auto_approve, number_of_days} = offerRequisitionData || {};
 	const autoApprovalDaysNumber = useWatch({
 		control: methods.control,
 		name: 'number_of_days'
@@ -49,7 +48,11 @@ export const useOfferRequisitionAutoApproval = ({
 		// Update schema (no API logic inside)
 		setSchema((prev) => {
 			const updated = [...prev];
-			updated[1] = {...updated[1], disabled: !autoApprovalToggleValue};
+			if (!autoApprovalToggleValue) {
+				updated.pop();
+			} else {
+				updated[1] = {...baseSchema[1], disabled: false};
+			}
 
 			return updated;
 		});
