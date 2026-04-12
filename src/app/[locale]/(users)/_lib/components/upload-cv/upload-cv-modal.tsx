@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {KbBlockquoteMessage, KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useUploadCv} from '@agency/_lib/hooks/use-upload-cv';
+import {useUploadCv} from '@users/_lib/hooks/use-upload-cv';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {Box, Flex, Grid, GridCol, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
@@ -12,16 +12,17 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useFileUpload} from '@bloovo/web-core/inputs';
 import {CertificateCard} from '@users/_lib/components/candidate-certificate/certificate-card';
 import {AddCertificateModal} from '@users/_lib/components/candidate-certificate/add-certificate-modal';
+import {IUploadCvModalProps} from '@users/_lib/models/user.interface';
 
 export const UploadCvModal = ({
 	jobPostId,
 	agencyId,
-	shouldShowCertificateSection
-}: {
-	jobPostId?: string;
-	agencyId: string;
-	shouldShowCertificateSection: boolean;
-}): React.ReactElement => {
+	shouldShowCertificateSection,
+	uploadCvExternalHandlerComponent,
+	isUploadCvModalOpened,
+	openUploadCvModal,
+	closeUploadCvModal
+}: IUploadCvModalProps): React.ReactElement => {
 	const {isMediumScreen} = useScreen();
 	const t = useTranslations('agency');
 
@@ -30,9 +31,6 @@ export const UploadCvModal = ({
 		methods,
 		inputSchema,
 		onSubmit,
-		isUploadCvModalOpened,
-		openUploadCvModal,
-		closeUploadCvModal,
 		error,
 		closeAddCertificateModal,
 		openAddCertificateModal,
@@ -47,21 +45,27 @@ export const UploadCvModal = ({
 		fileUploadFields
 	} = useUploadCv({
 		jobPostId,
-		agencyId
+		agencyId,
+		closeUploadCvModal,
+		isUploadCvModalOpened
 	});
 
 	return (
 		<>
-			<KbButton
-				schema={{
-					size: 'lg',
-					label: t('upload_cv'),
-					rightSection: <IconArrowBarUp size={20} stroke={2} />,
-					variant: 'light',
-					fullWidth: !!isMediumScreen
-				}}
-				onClick={openUploadCvModal}
-			/>
+			{uploadCvExternalHandlerComponent ? (
+				uploadCvExternalHandlerComponent
+			) : (
+				<KbButton
+					schema={{
+						size: 'lg',
+						label: t('upload_cv'),
+						rightSection: <IconArrowBarUp size={20} stroke={2} />,
+						variant: 'light',
+						fullWidth: !!isMediumScreen
+					}}
+					onClick={openUploadCvModal}
+				/>
+			)}
 			<KbModal
 				modalSchema={{
 					closeIcon: true,

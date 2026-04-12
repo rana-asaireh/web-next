@@ -1,10 +1,20 @@
-import {IEntity} from '@bloovo/web-core/models';
-import {ITranslatedEntity} from '@bloovo/web-core/ui';
+import {Errors, IEntity} from '@bloovo/web-core/models';
+import {InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {ISkill} from '@jobs/_lib/models/job-doc';
 import {IUserLightData, IUserFullData} from './user-data.interface';
 import {ICurrency} from '@settings/_lib/models/website-settings.interface';
 import {IInternalDataHubFields} from '@users/_lib/models/internal-data-hub.interface';
 import {IWorkExperience} from '@jobs/_lib/models/applicant.interface';
+import React from 'react';
+import {
+	FieldArrayWithId,
+	UseFieldArrayAppend,
+	UseFieldArrayRemove,
+	UseFieldArrayUpdate,
+	UseFormReturn
+} from 'react-hook-form';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {addCertificatesSchema} from '@agency/_lib/utils/agency-shared-jobs.schema';
 
 export interface IProfileFileDetails {
 	_id: string;
@@ -105,4 +115,100 @@ export interface ICertificatesData {
 	end_date: string;
 	institute_name: string;
 	start_date: string;
+}
+export interface ICertificateModalBase {
+	certificateData: IUpdateCertificateData;
+	setCertificateData: React.Dispatch<React.SetStateAction<IUpdateCertificateData>>;
+	addCertificate: (data: ICertificatesData) => void;
+	updateCertificate: UseFieldArrayUpdate<IUploadCvData, 'certificates'>;
+	closeAddCertificateModal: () => void;
+}
+export interface ICertificateModalProps extends ICertificateModalBase {
+	openAddCertificateModal: () => void;
+	isAddCertificateModalOpened: boolean;
+	externalHandlerComponent?: React.ReactElement;
+}
+export interface ICertificateModalReturn {
+	addCertificateMethods: ReturnType<typeof useZodForm<ICertificatesData>>;
+	handleAddCertificate: (data: ICertificatesData) => void;
+	inputSchema: ReturnType<typeof addCertificatesSchema>;
+}
+export interface ICertificateCardProps {
+	certificateItem: ICertificatesData;
+	removeCertificate: () => void;
+	handleUpdateCertificate: ({index, data}: {index: number; data: ICertificatesData}) => void;
+	index: number;
+}
+export interface IUpdateCertificateData extends ICertificatesData {
+	index: number;
+}
+
+export interface IUploadCvReturn {
+	methods: UseFormReturn<IUploadCvData>;
+	inputSchema: InputSchema[];
+	onSubmit: (data: IUploadCvData) => void;
+	error: Errors | null;
+	closeAddCertificateModal: () => void;
+	openAddCertificateModal: () => void;
+	isAddCertificateModalOpened: boolean;
+	addCertificate: UseFieldArrayAppend<IUploadCvData, 'certificates'>;
+	removeCertificate: UseFieldArrayRemove;
+	updateCertificate: UseFieldArrayUpdate<IUploadCvData, 'certificates'>;
+	fields: FieldArrayWithId<IUploadCvData, 'certificates', 'id'>[];
+	certificateData: IUpdateCertificateData;
+	handleUpdateCertificate: ({index, data}: {index: number; data: ICertificatesData}) => void;
+	setCertificateData: React.Dispatch<React.SetStateAction<IUpdateCertificateData>>;
+	fileUploadFields: InputSchema[];
+}
+export interface IUploadCvData {
+	first_name: string;
+	last_name: string;
+	nationality: string;
+	highest_education: string;
+	years_of_experience: string;
+	mobile_number: string;
+	email: string;
+	profile_picture?: File;
+	cvs: {
+		file: File;
+		default: boolean;
+	}[];
+	job_title: string;
+	gender: string;
+	cv_link: string;
+	job_post: string;
+	certificates: ICertificatesData[];
+}
+export interface IFieldCustomization {
+	availability?: boolean;
+	certificates?: boolean;
+	current_city_of_residence?: boolean;
+	current_country_of_residence?: boolean;
+	current_salary?: boolean;
+	cv?: boolean;
+	date_of_birth?: boolean;
+	email?: boolean;
+	expected_monthly_salary?: boolean;
+	first_name?: boolean;
+	gender?: boolean;
+	highest_education?: boolean;
+	job_title?: boolean;
+	last_name?: boolean;
+	mobile_number?: boolean;
+	nationality?: boolean;
+	profile_picture?: boolean;
+	sector_experience?: boolean;
+	summary?: boolean;
+	visa_expiry_date?: boolean;
+	visa_status?: boolean;
+	years_of_experience?: boolean;
+}
+export interface IUploadCvModalProps {
+	jobPostId?: string;
+	agencyId: string;
+	shouldShowCertificateSection: boolean;
+	uploadCvExternalHandlerComponent?: React.ReactNode;
+	isUploadCvModalOpened: boolean;
+	openUploadCvModal: () => void;
+	closeUploadCvModal: () => void;
 }

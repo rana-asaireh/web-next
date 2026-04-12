@@ -1,9 +1,8 @@
 import {useEffect} from 'react';
 import {addCertificatesSchema} from '@agency/_lib/utils/agency-shared-jobs.schema';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {ICertificateModalBase, ICertificateModalReturn} from '@agency/_lib/models/agency-shared-jobs.interface';
 import {useTranslations} from 'next-intl';
-import {ICertificatesData} from '@users/_lib/models/user.interface';
+import {ICertificateModalBase, ICertificateModalReturn, ICertificatesData} from '@users/_lib/models/user.interface';
 
 export const useAddCertificateModal = ({
 	certificateData,

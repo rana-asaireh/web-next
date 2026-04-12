@@ -2,12 +2,6 @@ import {useTranslations} from 'next-intl';
 import {getFileUploadFields, getUploadCvSchema} from '@agency/_lib/utils/agency-shared-jobs.schema';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useDisclosure} from '@mantine/hooks';
-import {
-	IFieldCustomization,
-	IUpdateCertificateData,
-	IUploadCvData,
-	IUploadCvReturn
-} from '@agency/_lib/models/agency-shared-jobs.interface';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {AGENCY_APIS} from '@agency/_lib/constants/apis';
 import {useEffect, useState} from 'react';
@@ -16,11 +10,26 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useFieldArray} from 'react-hook-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
-import {ICertificatesData} from '@users/_lib/models/user.interface';
+import {
+	ICertificatesData,
+	IFieldCustomization,
+	IUpdateCertificateData,
+	IUploadCvData,
+	IUploadCvReturn
+} from '@users/_lib/models/user.interface';
 
-export const useUploadCv = ({jobPostId, agencyId}: {jobPostId?: string; agencyId: string}): IUploadCvReturn => {
+export const useUploadCv = ({
+	jobPostId,
+	agencyId,
+	isUploadCvModalOpened,
+	closeUploadCvModal
+}: {
+	jobPostId?: string;
+	agencyId: string;
+	isUploadCvModalOpened: boolean;
+	closeUploadCvModal: () => void;
+}): IUploadCvReturn => {
 	const t = useTranslations('agency');
-	const [isUploadCvModalOpened, {open: openUploadCvModal, close: closeUploadCvModal}] = useDisclosure(false);
 	const [isAddCertificateModalOpened, {open: openAddCertificateModal, close: closeAddCertificateModal}] =
 		useDisclosure(false);
 	const [certificateData, setCertificateData] = useState<IUpdateCertificateData>({
@@ -82,7 +91,7 @@ export const useUploadCv = ({jobPostId, agencyId}: {jobPostId?: string; agencyId
 				message: t('cv_uploaded_successfully')
 			});
 			await revalidateByBaseApiKeys({keysToRevalidate: [AGENCY_APIS.GET_SHEARED_JOBS({agencyId})]});
-			closeUploadCvModal();
+			closeUploadCvModal?.();
 		} catch (error) {
 			setErrors(error as Error);
 		}
@@ -96,9 +105,6 @@ export const useUploadCv = ({jobPostId, agencyId}: {jobPostId?: string; agencyId
 		methods,
 		inputSchema,
 		onSubmit,
-		isUploadCvModalOpened,
-		openUploadCvModal,
-		closeUploadCvModal,
 		error,
 		closeAddCertificateModal,
 		openAddCertificateModal,

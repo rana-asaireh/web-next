@@ -6,10 +6,10 @@ import {useLocale, useTranslations} from 'next-intl';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import React from 'react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {ICertificateCardProps} from '@agency/_lib/models/agency-shared-jobs.interface';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {FILES_ROUTES} from '@files/_lib/constants/routes.constants';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
+import {ICertificateCardProps} from '@users/_lib/models/user.interface';
 
 export const CertificateCard = ({
 	certificateItem,

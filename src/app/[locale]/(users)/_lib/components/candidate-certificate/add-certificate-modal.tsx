@@ -4,10 +4,10 @@ import React from 'react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {Box, Grid, GridCol} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
-import {ICertificateModalProps} from '@agency/_lib/models/agency-shared-jobs.interface';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useAddCertificateModal} from '@users/_lib/hooks/use-add-certificate-modal';
 import {useFileUpload} from '@bloovo/web-core/inputs';
+import {ICertificateModalProps} from '@users/_lib/models/user.interface';
 
 export const AddCertificateModal = ({
 	addCertificate,
