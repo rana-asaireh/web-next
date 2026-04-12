@@ -7,6 +7,7 @@ import {Errors, ITranslateFunction, LANGUAGES_ABBREVIATION} from '@bloovo/web-co
 import {
 	IEmailTemplate,
 	IEmailTemplateFormData,
+	IEmailTemplateVariable,
 	IUseEmailTemplateForm
 } from '@settings/_lib/models/alert-templates/alert-templates.interface';
 import {
@@ -59,6 +60,13 @@ export const useEmailTemplateForm = ({
 
 	// Determine if template is custom (non-predefined) - creating new templates are custom
 	const isCustomTemplate = isAddTemplateMode || !selectedTemplate?.pre_defined;
+
+	// Fetch variables for custom templates from the email-templates/variables endpoint
+	const {data: emailTemplateVariablesData} = useKbFetch<IEmailTemplateVariable[]>({
+		url: ALERT_TEMPLATES_API_LINKS.EMAIL_TEMPLATE_VARIABLES,
+		shouldHitApi: isCustomTemplate
+	});
+	const emailTemplateVariables = emailTemplateVariablesData?.map((variable) => variable.name);
 
 	// Fetch checklist variables for custom templates
 	const {data: checklistVariables} = useKbFetch<string[]>({
@@ -118,18 +126,10 @@ export const useEmailTemplateForm = ({
 	// Format languages for tab display
 	const languageTabs = formatLanguagesAsTabs({languages});
 
-	// Collect default variables from all pre-defined templates (not just layout which has none)
-	const allPredefinedTemplates = emailTemplates ? Object.values(emailTemplates).flat() : [];
-	const defaultVariables = Array.from(
-		new Set(allPredefinedTemplates.flatMap((template) => template.email_variables || []))
-	);
-
-	const templateBaseVariables = isAddTemplateMode
-		? defaultVariables
-		: Array.from(new Set([...(selectedTemplate?.email_variables || []), ...defaultVariables]));
-
+	// For custom templates (add/edit), combine email-templates/variables and checklist variables
+	// For predefined templates, use the template's own email_variables
 	const combinedVariables = isCustomTemplate
-		? Array.from(new Set([...templateBaseVariables, ...(checklistVariables || [])]))
+		? Array.from(new Set([...(emailTemplateVariables || []), ...(checklistVariables || [])]))
 		: selectedTemplate?.email_variables || [];
 
 	const templateVariables = formatTemplateVariables({variables: combinedVariables});
