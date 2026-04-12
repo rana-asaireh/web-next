@@ -60,7 +60,7 @@
         "./src/app/[locale]/(notifications)/*"
       ],
       "@folders/*": [
-        "./src/app/[locale]/folders/*"
+        "./src/app/[locale]/(protected)/folders/*"
       ],
       "@theme/*": [
         "./src/app/[locale]/(theme)/*"
