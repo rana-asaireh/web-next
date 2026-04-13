@@ -3,9 +3,9 @@
 import React from 'react';
 import {useTranslations} from 'next-intl';
 import {useCurrentUserContext} from '@providers/current-user-provider';
-import KbProtectedMainLayout from '@theme/_lib/components/kb-main-layout/kb-protected-main-layout';
 import {getJobseekerCoursesSideMenuLinks} from '@users/_lib/utils/sub-menu-items';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import KbSubMenuLayout from '@theme/_lib/components/kb-main-layout/kb-sub-menu-layout';
 
 const JobSeekerMainLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const t = useTranslations('side_navigation');
@@ -17,7 +17,7 @@ const JobSeekerMainLayout: React.FC<{children: React.ReactNode}> = ({children}) 
 		websiteSettings: settings
 	});
 
-	return <KbProtectedMainLayout subItems={jobSeekerCoursesSideMenuLinks}>{children}</KbProtectedMainLayout>;
+	return <KbSubMenuLayout subItems={jobSeekerCoursesSideMenuLinks}>{children}</KbSubMenuLayout>;
 };
 
 export default JobSeekerMainLayout;
