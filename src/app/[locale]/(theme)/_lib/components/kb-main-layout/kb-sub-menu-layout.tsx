@@ -6,7 +6,7 @@ import KbSubSideNavigationLinks from './kb-sub-side-navigation-links/kb-sub-side
 import {IKbMainLayoutProps} from './models/kb-main-layout.interface';
 import {HEADER_HEIGHT, MAIN_CONTENT_PADDING, MAIN_SIDE_NAV_DEFAULT_HEIGHT} from '@theme/_lib/constants/theme.constant';
 
-const KbMainLayoutContent: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
+const KbSubMenuLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
 	return (
 		<>
 			{subItems?.length ? (
@@ -33,4 +33,4 @@ const KbMainLayoutContent: React.FC<IKbMainLayoutProps> = ({children, subItems})
 	);
 };
 
-export default KbMainLayoutContent;
+export default KbSubMenuLayout;

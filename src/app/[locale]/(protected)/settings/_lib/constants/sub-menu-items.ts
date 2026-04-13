@@ -362,7 +362,9 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('alert_templates'),
-			route: ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES,
+			route: getRouteWithLocale({
+				route: ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES
+			}),
 			routesToActivate: [ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES],
 			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewAlertTemplatesSettingsPage({
 				user

@@ -24,7 +24,7 @@ import KbTestingModeBanner from './kb-testing-mode-banner';
  * @param {Array} [props.subItems] - Optional sub-items for navigation.
  * @return {JSX.Element} The rendered KbProtectedBaseLayout component.
  */
-
+// TODO: must be removed
 const KbProtectedBaseLayout: React.FC<IKbMainLayoutProps> = ({children, subItems, sideNavItems}) => {
 	const t = useTranslations('side_navigation');
 	const {userFullData: user} = useCurrentUserContext();

@@ -53,7 +53,7 @@ export const ADMIN_SETTINGS_ROUTES = {
 	BANNED_CANDIDATES: '/settings/banned-candidates',
 	OFFER_SETTINGS: '/admin/offer-settings',
 	BASE_OFFER_SETTINGS: '/settings/offer-settings',
-	ALERT_TEMPLATES: '/admin/alert-templates',
+	ALERT_TEMPLATES: '/settings/alert-templates',
 	JOB_TEMPLATES: '/admin/job-templates',
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
 	DYNAMIC_DOCUMENTS_UPDATE: '/settings/dynamic-documents/update/[dynamicDocumentId]',
