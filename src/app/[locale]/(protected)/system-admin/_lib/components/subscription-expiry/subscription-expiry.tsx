@@ -9,7 +9,7 @@ import {formatDate, getDaysDifference} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {ISubscriptionExpiry} from '@system-admin/_lib/models/subscription-expiry.interface';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@/app/[locale]/system-admin/_lib/permissions/subscription-expiry.permission';
+import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@system-admin/_lib/permissions/subscription-expiry.permission';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
 import SubscriptionDetailsCard from '@system-admin/_lib/components/subscription-expiry/subscription-details-card/subscription-details-card';

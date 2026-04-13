@@ -6,9 +6,7 @@ import {useTranslations} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {getSystemFormBuilderSideMenuLinks} from '@system-admin/_lib/constants/sub-menu-items';
 
-const FormBuilderLayout: React.FC<{children: React.ReactNode}> = ({
-	children
-}) => {
+const FormBuilderLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const t = useTranslations('side_navigation');
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const formBuilderSideMenuLinks = getSystemFormBuilderSideMenuLinks({
@@ -16,11 +14,7 @@ const FormBuilderLayout: React.FC<{children: React.ReactNode}> = ({
 		websiteSettings
 	});
 
-	return (
-		<KbProtectedMainLayout subItems={formBuilderSideMenuLinks}>
-			{children}
-		</KbProtectedMainLayout>
-	);
+	return <KbProtectedMainLayout subItems={formBuilderSideMenuLinks}>{children}</KbProtectedMainLayout>;
 };
 
 export default FormBuilderLayout;

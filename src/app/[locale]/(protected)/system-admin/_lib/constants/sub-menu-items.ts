@@ -2,10 +2,7 @@ import {FORM_BUILDER_PERMISSIONS} from '@system-admin/_lib/permissions/form-buil
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {
-	FORM_BUILDER_ROUTES,
-	SYSTEM_USER_CUSTOMIZATION_ROUTES
-} from '@system-admin/_lib/constants/routes.constants';
+import {FORM_BUILDER_ROUTES, SYSTEM_USER_CUSTOMIZATION_ROUTES} from '@system-admin/_lib/constants/routes.constants';
 import {SYSTEM_ADMIN_PERMISSIONS} from '../permissions/system-admin.permissions';
 
 export const getSystemFormBuilderSideMenuLinks = ({
@@ -36,11 +33,7 @@ export const getSystemFormBuilderSideMenuLinks = ({
 		})
 	}
 ];
-export const getSystemCustomizationSideMenuLinks = ({
-	t
-}: {
-	t: ITranslateFunction;
-}): INavItem[] => [
+export const getSystemCustomizationSideMenuLinks = ({t}: {t: ITranslateFunction}): INavItem[] => [
 	{
 		label: t('filter_customization'),
 		route: SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,

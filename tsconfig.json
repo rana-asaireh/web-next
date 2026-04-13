@@ -75,7 +75,7 @@
         "./src/app/[locale]/(protected)/multi-employer/*"
       ],
       "@system-admin/*": [
-        "./src/app/[locale]/system-admin/*"
+        "./src/app/[locale]/(protected)/system-admin/*"
       ],
       "@graduates/*": [
         "./src/app/[locale]/(protected)/graduates/*"
