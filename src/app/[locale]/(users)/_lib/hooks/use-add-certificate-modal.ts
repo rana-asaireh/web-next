@@ -11,7 +11,7 @@ export const useAddCertificateModal = ({
 	updateCertificate,
 	closeAddCertificateModal
 }: ICertificateModalBase): ICertificateModalReturn => {
-	const t = useTranslations('agency');
+	const t = useTranslations('users_list');
 	const inputSchema = addCertificatesSchema({t});
 	const defaultValues = {
 		certificate: '',

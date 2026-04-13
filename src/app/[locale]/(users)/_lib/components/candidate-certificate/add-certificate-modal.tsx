@@ -27,7 +27,7 @@ export const AddCertificateModal = ({
 		setCertificateData
 	});
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
-	const t = useTranslations('agency');
+	const t = useTranslations('users_list');
 
 	return (
 		<Box mt={'md'}>

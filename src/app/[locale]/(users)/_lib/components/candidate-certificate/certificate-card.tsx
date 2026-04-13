@@ -18,7 +18,7 @@ export const CertificateCard = ({
 	index
 }: ICertificateCardProps): React.ReactElement => {
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
-	const t = useTranslations('agency');
+	const t = useTranslations('users_list');
 	const {certificate, institute_name, start_date, document} = certificateItem;
 	const documentRoute = getRouteWithLocale({route: `${FILES_ROUTES.VIEW}?fileKey=${document}`});
 	const handleViewDocument = () => {
@@ -42,7 +42,7 @@ export const CertificateCard = ({
 					</Text>
 					{start_date && (
 						<Text c="misc.4">
-							{t('start_date')} :{' '}
+							{t('start_date')} :
 							{formatDate({
 								dateString: start_date || '',
 								locale
