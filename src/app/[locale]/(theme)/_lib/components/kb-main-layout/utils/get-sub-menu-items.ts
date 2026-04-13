@@ -5,6 +5,8 @@ import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-lay
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {ROUTES_WITH_SUB_MENU} from '@core-adapter/_lib/constant/general';
+import {getAdminJobsSideMenuLinks} from '@jobs/_lib/constants/sub-menu-items';
 
 export const getSubMenuLinksByRoute = ({
 	pathname,
@@ -18,18 +20,19 @@ export const getSubMenuLinksByRoute = ({
 	websiteSettings?: IWebsiteSettings;
 }): INavItem[] | undefined => {
 	const pathWithoutLocale = excludeLocaleFromPath({pathname});
+	const matchedRoute = ROUTES_WITH_SUB_MENU.find((route) => pathWithoutLocale.startsWith(route));
 
-	if (pathWithoutLocale.startsWith('/settings')) {
-		return getSettingsSideMenuLinks({t, user, websiteSettings});
+	switch (matchedRoute) {
+		case '/settings':
+			return getSettingsSideMenuLinks({t, user, websiteSettings});
+
+		case '/jobseeker/courses':
+			return getJobseekerCoursesSideMenuLinks({t, user, websiteSettings});
+
+		case '/jobs':
+			return getAdminJobsSideMenuLinks({t, user, websiteSettings});
+
+		default:
+			return undefined;
 	}
-
-	if (pathWithoutLocale.startsWith('/jobseeker/courses')) {
-		return getJobseekerCoursesSideMenuLinks({
-			t,
-			user,
-			websiteSettings
-		});
-	}
-
-	return undefined;
 };
