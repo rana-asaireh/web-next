@@ -3,16 +3,14 @@ import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {IAgencyEmployeeListHeaderProps} from '@agency/_lib/models/agency-employee.interface';
-import EmployeeFormModal from '@agency/_lib/components/agency-employees/employee-form-modal';
+import SubmitEmployeeModal from '@agency/_lib/components/agency-employees/submit-employee-modal';
+import useAgencyEmployeeList from '@agency/_lib/hooks/use-agency-employee-list';
 
-export const CreateEmployee = ({
-	openEmployeeForm,
-	employeeFormOpened,
-	onCloseEmployeeForm,
-	selectedEmployee,
-	agencyId
-}: IAgencyEmployeeListHeaderProps): React.ReactElement => {
+export const CreateEmployee = ({agencyId}: IAgencyEmployeeListHeaderProps): React.ReactElement => {
 	const tCore = useTranslations('core');
+	const {employeeFormOpened, openEmployeeForm, onCloseEmployeeForm} = useAgencyEmployeeList({
+		agencyId
+	});
 
 	return (
 		<>
@@ -35,12 +33,7 @@ export const CreateEmployee = ({
 					onClick={openEmployeeForm}
 				/>
 			</Box>
-			<EmployeeFormModal
-				opened={employeeFormOpened}
-				onClose={onCloseEmployeeForm}
-				employee={selectedEmployee}
-				agencyId={agencyId}
-			/>
+			<SubmitEmployeeModal opened={employeeFormOpened} onClose={onCloseEmployeeForm} agencyId={agencyId} />
 		</>
 	);
 };

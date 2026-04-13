@@ -38,14 +38,7 @@ export interface IAgencyEmployeeListProps {
  */
 export interface IAgencyEmployeeItemProps {
 	employee: IAgencyEmployee;
-	onClickDeleteButton: ({employee, actionType}: {employee: IAgencyEmployee; actionType: ActionType}) => Promise<void>;
-	requiredPermissions: {
-		add: string[];
-		deleteRestore: string[];
-		edit: string[];
-	};
-	onClickEditButton: ({employee}: {employee: IAgencyEmployee}) => void;
-	isDeleteSubmitting: boolean;
+	agencyId: string;
 }
 
 /**
@@ -89,7 +82,7 @@ export interface IAgencyEmployeeBaseData {
 }
 
 /**
- * Props for EmployeeFormModal component
+ * Props for SubmitEmployeeModal component
  */
 export interface IEmployeeFormModalProps extends IEmployeeFormModalBase {
 	opened: boolean;

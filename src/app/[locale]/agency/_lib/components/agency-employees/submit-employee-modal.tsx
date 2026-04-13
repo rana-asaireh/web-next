@@ -8,7 +8,7 @@ import {useEmployeeFormModal} from '@agency/_lib/hooks/use-employee-form-modal';
 import {IEmployeeFormModalProps} from '@agency/_lib/models/agency-employee.interface';
 import {handleFormErrors} from '@bloovo/web-core/error';
 
-const EmployeeFormModal = ({opened, onClose, employee, agencyId}: IEmployeeFormModalProps): React.ReactNode => {
+const SubmitEmployeeModal = ({opened, onClose, employee, agencyId}: IEmployeeFormModalProps): React.ReactNode => {
 	const t = useTranslations('agency');
 	const {form, inputSchema, isSubmitting, isEditMode, handleSubmit, handleClose} = useEmployeeFormModal({
 		employee,
@@ -47,4 +47,4 @@ const EmployeeFormModal = ({opened, onClose, employee, agencyId}: IEmployeeFormM
 	);
 };
 
-export default EmployeeFormModal;
+export default SubmitEmployeeModal;

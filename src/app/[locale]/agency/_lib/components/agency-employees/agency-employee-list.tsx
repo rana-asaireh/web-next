@@ -9,20 +9,10 @@ import AgencyEmployeeListLoading from './agency-employee-list-loading';
 import AgencyEmployeeItem from '@agency/_lib/components/agency-employees/agency-employee-item';
 
 export const AgencyEmployeeList = ({agencyId}: IAgencyEmployeeListProps): React.ReactNode => {
-	const {
-		employeeList,
-		isLoading,
-		agencyEmployeeRequiredPermissions,
-		onClickEditButton,
-		selectedEmployee,
-		employeeFormOpened,
-		openEmployeeForm,
-		onCloseEmployeeForm,
-		onClickDeleteButton,
-		isDeleteSubmitting
-	} = useAgencyEmployeeList({
-		agencyId
-	});
+	const {employeeList, isLoading, selectedEmployee, employeeFormOpened, openEmployeeForm, onCloseEmployeeForm} =
+		useAgencyEmployeeList({
+			agencyId
+		});
 
 	const {page, totalPages, totalDocs, docs: employeeDocs = []} = employeeList || {};
 
@@ -48,14 +38,7 @@ export const AgencyEmployeeList = ({agencyId}: IAgencyEmployeeListProps): React.
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}}>
 				{employeeDocs?.map((item: IAgencyEmployee) => (
-					<AgencyEmployeeItem
-						key={item._id}
-						employee={item}
-						requiredPermissions={agencyEmployeeRequiredPermissions}
-						onClickEditButton={onClickEditButton}
-						onClickDeleteButton={onClickDeleteButton}
-						isDeleteSubmitting={isDeleteSubmitting}
-					/>
+					<AgencyEmployeeItem key={item._id} employee={item} agencyId={agencyId} />
 				))}
 			</SimpleGrid>
 		</KbPrimaryListLayout>

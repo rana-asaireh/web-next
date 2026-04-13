@@ -34,17 +34,7 @@ export const AgencyEmployeeListHeader = ({
 			>
 				<DropdownStatusSearch revalidateApiKey={AGENCY_EMPLOYEE_APIS.GET_AGENCY_EMPLOYEE_APIS} />
 			</Box>
-			{isAdminUser ? (
-				<KbProtected {...AGENCY_PERMISSIONS.canCreateEmployee()}>
-					<CreateEmployee
-						openEmployeeForm={openEmployeeForm}
-						selectedEmployee={selectedEmployee}
-						employeeFormOpened={employeeFormOpened}
-						onCloseEmployeeForm={onCloseEmployeeForm}
-						agencyId={agencyId}
-					/>
-				</KbProtected>
-			) : (
+			<KbProtected {...(isAdminUser ? AGENCY_PERMISSIONS.canCreateEmployee() : {isVisible: true})}>
 				<CreateEmployee
 					openEmployeeForm={openEmployeeForm}
 					selectedEmployee={selectedEmployee}
@@ -52,7 +42,7 @@ export const AgencyEmployeeListHeader = ({
 					onCloseEmployeeForm={onCloseEmployeeForm}
 					agencyId={agencyId}
 				/>
-			)}
+			</KbProtected>
 		</Flex>
 	);
 };
