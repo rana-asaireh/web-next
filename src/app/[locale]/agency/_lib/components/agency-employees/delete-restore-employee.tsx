@@ -2,7 +2,7 @@ import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {IconRotateClockwise, IconTrash} from '@tabler/icons-react';
-import {Stack, Text} from '@mantine/core';
+import {Box, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React from 'react';
 import {IAgencyEmployee} from '@agency/_lib/models/agency-employee.interface';
@@ -45,12 +45,13 @@ export const DeleteRestoreEmployee = ({
 					await onClickDeleteButton({employee, actionType});
 					onCloseDeleteModal();
 				}}
+				onCloseModal={onCloseDeleteModal}
 			>
-				<Stack>
+				<Box>
 					<Text className="break-word">
 						{t(isRestoreAction ? 'restore_employee_content' : 'delete_employee_content')}
 					</Text>
-				</Stack>
+				</Box>
 			</KbModal>
 		</>
 	);

@@ -6,12 +6,8 @@ import {ActionType} from '@core-adapter/_lib/model/form.type';
 /**
  * Main Agency Employee interface - includes _id
  */
-export interface IAgencyEmployee extends IKbListCardItem {
-	first_name: string;
+export interface IAgencyEmployee extends IKbListCardItem, IAgencyEmployeeBaseData {
 	middle_name?: string;
-	last_name: string;
-	email: string;
-	phone_number: string;
 	country?: IBaseLookup;
 	city?: IBaseLookup;
 	type: string;
@@ -21,7 +17,6 @@ export interface IAgencyEmployee extends IKbListCardItem {
 	full_name?: string;
 	last_login_date?: string;
 	last_sign_in_ip?: string;
-	parent?: string;
 }
 
 /**
@@ -85,7 +80,7 @@ export interface IUseAgencyEmployeeListActionsReturn {
 /**
  * Employee form data for create/update
  */
-export interface IAgencyEmployeeFormData {
+export interface IAgencyEmployeeBaseData {
 	first_name: string;
 	last_name: string;
 	email: string;
@@ -113,13 +108,17 @@ export interface IEmployeeFormModalBase {
  * Return type for useEmployeeFormModal hook
  */
 export interface IUseEmployeeFormModalReturn {
-	form: UseFormReturn<IAgencyEmployeeFormData>;
+	form: UseFormReturn<IAgencyEmployeeBaseData>;
 	inputSchema: InputSchema[];
 	isSubmitting: boolean;
 	isEditMode: boolean;
-	handleSubmit: (formData: IAgencyEmployeeFormData) => void;
+	handleSubmit: (formData: IAgencyEmployeeBaseData) => void;
 	handleClose: () => void;
 }
 export interface IAgencyEmployeeListHeaderProps {
 	openEmployeeForm: () => void;
+	employeeFormOpened: boolean;
+	onCloseEmployeeForm: () => void;
+	selectedEmployee?: IAgencyEmployee | null;
+	agencyId: string;
 }

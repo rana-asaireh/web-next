@@ -6,7 +6,6 @@ import useAgencyEmployeeList from '@agency/_lib/hooks/use-agency-employee-list';
 import {AGENCY_EMPLOYEE_APIS} from '@agency/_lib/constants/apis';
 import AgencyEmployeeListHeader from './agency-employee-list-header';
 import AgencyEmployeeListLoading from './agency-employee-list-loading';
-import EmployeeFormModal from '@agency/_lib/components/agency-employees/employee-form-modal';
 import AgencyEmployeeItem from '@agency/_lib/components/agency-employees/agency-employee-item';
 
 export const AgencyEmployeeList = ({agencyId}: IAgencyEmployeeListProps): React.ReactNode => {
@@ -29,7 +28,15 @@ export const AgencyEmployeeList = ({agencyId}: IAgencyEmployeeListProps): React.
 
 	return (
 		<KbPrimaryListLayout
-			headerSecondaryChildren={<AgencyEmployeeListHeader openEmployeeForm={openEmployeeForm} />}
+			headerSecondaryChildren={
+				<AgencyEmployeeListHeader
+					openEmployeeForm={openEmployeeForm}
+					selectedEmployee={selectedEmployee}
+					employeeFormOpened={employeeFormOpened}
+					onCloseEmployeeForm={onCloseEmployeeForm}
+					agencyId={agencyId}
+				/>
+			}
 			page={page}
 			pages={totalPages}
 			isLoading={isLoading}
@@ -51,12 +58,6 @@ export const AgencyEmployeeList = ({agencyId}: IAgencyEmployeeListProps): React.
 					/>
 				))}
 			</SimpleGrid>
-			<EmployeeFormModal
-				opened={employeeFormOpened}
-				onClose={onCloseEmployeeForm}
-				employee={selectedEmployee}
-				agencyId={agencyId}
-			/>
 		</KbPrimaryListLayout>
 	);
 };

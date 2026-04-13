@@ -10,7 +10,13 @@ import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.i
 import {isAdmin} from '@users/_lib/utils/user-type';
 import {CreateEmployee} from '@agency/_lib/components/agency-employees/create-employee';
 
-export const AgencyEmployeeListHeader = ({openEmployeeForm}: IAgencyEmployeeListHeaderProps): ReactNode => {
+export const AgencyEmployeeListHeader = ({
+	openEmployeeForm,
+	employeeFormOpened,
+	onCloseEmployeeForm,
+	selectedEmployee,
+	agencyId
+}: IAgencyEmployeeListHeaderProps): ReactNode => {
 	const {userFullData} = useCurrentUserContext();
 	const {type: userType} = (userFullData as IAdminUserData & IJobseekerUserData) || {};
 	const isAdminUser = isAdmin({userType});
@@ -30,10 +36,22 @@ export const AgencyEmployeeListHeader = ({openEmployeeForm}: IAgencyEmployeeList
 			</Box>
 			{isAdminUser ? (
 				<KbProtected {...AGENCY_PERMISSIONS.canCreateEmployee()}>
-					<CreateEmployee openEmployeeForm={openEmployeeForm} />
+					<CreateEmployee
+						openEmployeeForm={openEmployeeForm}
+						selectedEmployee={selectedEmployee}
+						employeeFormOpened={employeeFormOpened}
+						onCloseEmployeeForm={onCloseEmployeeForm}
+						agencyId={agencyId}
+					/>
 				</KbProtected>
 			) : (
-				<CreateEmployee openEmployeeForm={openEmployeeForm} />
+				<CreateEmployee
+					openEmployeeForm={openEmployeeForm}
+					selectedEmployee={selectedEmployee}
+					employeeFormOpened={employeeFormOpened}
+					onCloseEmployeeForm={onCloseEmployeeForm}
+					agencyId={agencyId}
+				/>
 			)}
 		</Flex>
 	);

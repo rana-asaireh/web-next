@@ -3,7 +3,7 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useAgencyEmployeeListActions} from './use-agency-employee-list-actions';
 import {
 	IAgencyEmployee,
-	IAgencyEmployeeFormData,
+	IAgencyEmployeeBaseData,
 	IEmployeeFormModalBase,
 	IUseEmployeeFormModalReturn
 } from '@agency/_lib/models/agency-employee.interface';
@@ -27,7 +27,7 @@ export const useEmployeeFormModal = ({
 	const t = useTranslations('agency');
 	const isEditMode = !!employee?._id;
 	const inputSchema = getEmployeeFormSchema({t, isEditMode});
-	const form = useZodForm<IAgencyEmployeeFormData>({
+	const form = useZodForm<IAgencyEmployeeBaseData>({
 		inputSchema
 	});
 	const handleClose = () => {
@@ -43,7 +43,7 @@ export const useEmployeeFormModal = ({
 	const {onSubmit: submitAction, isSubmitting} = useAgencyEmployeeListActions({
 		closeModal: handleClose
 	});
-	const getDefaultValues = (employee?: IAgencyEmployee | null): IAgencyEmployeeFormData => {
+	const getDefaultValues = (employee?: IAgencyEmployee | null): IAgencyEmployeeBaseData => {
 		if (!employee) {
 			return {
 				first_name: '',
@@ -74,7 +74,7 @@ export const useEmployeeFormModal = ({
 		};
 	}, [employee]);
 
-	const handleSubmit = async (formData: IAgencyEmployeeFormData) => {
+	const handleSubmit = async (formData: IAgencyEmployeeBaseData) => {
 		const actionType = isEditMode ? 'update' : 'create';
 		const payload = {
 			...formData,
