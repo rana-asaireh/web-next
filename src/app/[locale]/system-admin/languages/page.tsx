@@ -12,12 +12,13 @@ import {IconFileText} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {getSystemLanguageCardItem, getSystemLanguageTitle} from '@system-admin/_lib/utils/languages';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 const SystemAdminLanguagesPage = (): React.ReactNode => {
 	const t = useTranslations('languages');
 	const {allowedUserTypes = []} = SYSTEM_ADMIN_PERMISSIONS.canViewLanguagesTab();
 	const {data, isLoading, error, url, selectedLanguage, isEditModalOpened, handleEdit, handleDelete, closeEditModal} =
-		useSystemLanguageActions();
+		useSystemLanguageActions({});
 	const {docs: languages = [], totalDocs = 0, page = 1, totalPages = 1} = data || {};
 	const resolvedTotalDocs = totalDocs || languages.length;
 
@@ -51,7 +52,9 @@ const SystemAdminLanguagesPage = (): React.ReactNode => {
 								actionsModalSchema={{submitLabel: t('submit')}}
 								t={t}
 								onClickEditButton={() => handleEdit({item})}
-								onClickDeleteButton={({actionType}) => handleDelete({actionType, item})}
+								onClickDeleteButton={({actionType}) =>
+									handleDelete({actionType: actionType as ActionType, item})
+								}
 							/>
 						);
 					})}

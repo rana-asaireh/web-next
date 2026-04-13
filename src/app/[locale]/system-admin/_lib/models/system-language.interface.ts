@@ -1,5 +1,6 @@
 import {IElasticResponse, InputSchema} from '@bloovo/web-core/ui';
 import {ILanguage} from '@settings/_lib/models/language';
+import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {UseFormReturn} from 'react-hook-form';
 
 export interface ISystemLanguage extends ILanguage {
@@ -44,11 +45,11 @@ export interface IUseSystemLanguageActions {
 	fetchError: unknown;
 	url: string;
 	saveLanguage: (args: ISystemLanguageFormSubmitArgs) => Promise<boolean>;
-	deleteOrRestoreLanguage: (args: {language: ISystemLanguage; actionType: string}) => Promise<boolean>;
+	deleteOrRestoreLanguage: (args: {language: ISystemLanguage; actionType: ActionType}) => Promise<boolean>;
 	selectedLanguage: ISystemLanguage | null;
 	isEditModalOpened: boolean;
 	handleEdit: (args: {item: ISystemLanguageCardItem}) => void;
-	handleDelete: (args: {actionType: string; item: ISystemLanguageCardItem}) => Promise<void>;
+	handleDelete: (args: {actionType: ActionType; item: ISystemLanguageCardItem}) => Promise<void>;
 	closeEditModal: () => void;
 	isSubmitting: boolean;
 	error: Error | null;

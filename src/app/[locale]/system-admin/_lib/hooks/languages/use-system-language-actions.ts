@@ -16,7 +16,6 @@ import {
 	ISystemLanguage,
 	ISystemLanguageCardItem,
 	IUseSystemLanguageActions,
-	IUseSystemLanguageActionsProps,
 	ISystemLanguageFormSubmitArgs,
 	ISystemLanguageFormValues,
 	ISystemLanguagesResponse
@@ -31,7 +30,10 @@ import {ActionType} from '@core-adapter/_lib/model/form.type';
 export const useSystemLanguageActions = ({
 	language,
 	onClose
-}: IUseSystemLanguageActionsProps = {}): IUseSystemLanguageActions => {
+}: {
+	language?: ISystemLanguage | null;
+	onClose?: () => void;
+}): IUseSystemLanguageActions => {
 	const t = useTranslations('languages');
 	const searchParams = useSearchParams();
 	const params = new URLSearchParams(searchParams);
@@ -73,13 +75,6 @@ export const useSystemLanguageActions = ({
 		methods.reset(getSystemLanguageDefaultValues(language));
 	}, [methods, language]);
 
-	const successMessageMap: Record<ActionType, string> = {
-		create: 'added_successfully',
-		update: 'updated_successfully',
-		delete: 'deleted_successfully',
-		restore: 'restored_successfully'
-	};
-
 	const revalidateLanguages = async (): Promise<void> => {
 		await revalidateByBaseApiKeys({
 			keysToRevalidate: [SYSTEM_LANGUAGES_APIS.RESOURCE, SETTINGS_API_LINKS.DICTIONARY_LANGUAGES],
@@ -87,27 +82,84 @@ export const useSystemLanguageActions = ({
 		});
 	};
 
+	const systemLanguageActions = () => {
+		return {
+			create: async ({values}: ISystemLanguageFormSubmitArgs) => {
+				const payload = normalizeSystemLanguagePayload({
+					values: values as ISystemLanguageFormValues,
+					isEdit: false
+				});
+
+				await kbFetch(SYSTEM_LANGUAGES_APIS.CREATE, {
+					method: 'POST',
+					payload
+				});
+			},
+			update: async ({values, language}: ISystemLanguageFormSubmitArgs) => {
+				const payload = normalizeSystemLanguagePayload({
+					values: values as ISystemLanguageFormValues,
+					isEdit: true
+				});
+
+				await kbFetch(SYSTEM_LANGUAGES_APIS.UPDATE(language!._id), {
+					method: 'PUT',
+					payload
+				});
+			},
+			delete: async ({language}: {language: ISystemLanguage}) => {
+				await kbFetch(
+					SYSTEM_LANGUAGES_APIS.DELETE({
+						id: language._id,
+						restore: false
+					}),
+					{method: 'DELETE'}
+				);
+			},
+			restore: async ({language}: {language: ISystemLanguage}) => {
+				await kbFetch(
+					SYSTEM_LANGUAGES_APIS.DELETE({
+						id: language._id,
+						restore: true
+					}),
+					{method: 'DELETE'}
+				);
+			}
+		};
+	};
+
+	const getSuccessMessage = ({actionType}: {actionType: ActionType}): string => {
+		switch (actionType) {
+			case 'create':
+				return t('added_successfully');
+			case 'update':
+				return t('updated_successfully');
+			case 'delete':
+				return t('deleted_successfully');
+			case 'restore':
+				return t('restored_successfully');
+			default:
+				return '';
+		}
+	};
+
 	const saveLanguage = async ({values, language}: ISystemLanguageFormSubmitArgs): Promise<boolean> => {
 		resetErrors();
 		setIsSubmitting(true);
 
 		try {
-			const payload = normalizeSystemLanguagePayload({
-				values: values as ISystemLanguageFormValues,
-				isEdit: Boolean(language)
-			});
+			const actions = systemLanguageActions();
 
 			const actionType: ActionType = language ? 'update' : 'create';
 
-			await kbFetch(language ? SYSTEM_LANGUAGES_APIS.UPDATE(language._id) : SYSTEM_LANGUAGES_APIS.CREATE, {
-				method: language ? 'PUT' : 'POST',
-				payload
+			await actions[actionType]({
+				values,
+				language
 			});
 
 			await revalidateLanguages();
 
 			showSuccessToast({
-				message: t(successMessageMap[actionType])
+				message: getSuccessMessage({actionType})
 			});
 
 			return true;
@@ -131,22 +183,16 @@ export const useSystemLanguageActions = ({
 		setIsSubmitting(true);
 
 		try {
-			const restore = actionType !== 'delete';
+			const actions = systemLanguageActions();
 
-			const finalAction: ActionType = restore ? 'restore' : 'delete';
+			const finalAction: ActionType = actionType === 'delete' ? 'delete' : 'restore';
 
-			await kbFetch(
-				SYSTEM_LANGUAGES_APIS.DELETE({
-					id: language._id,
-					restore
-				}),
-				{method: 'DELETE'}
-			);
+			await actions[finalAction]({language});
 
 			await revalidateLanguages();
 
 			showSuccessToast({
-				message: t(successMessageMap[finalAction])
+				message: getSuccessMessage({actionType: finalAction})
 			});
 
 			return true;
