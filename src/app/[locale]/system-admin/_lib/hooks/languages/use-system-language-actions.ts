@@ -137,8 +137,6 @@ export const useSystemLanguageActions = ({
 				return t('deleted_successfully');
 			case 'restore':
 				return t('restored_successfully');
-			default:
-				return '';
 		}
 	};
 
