@@ -26,4 +26,4 @@ export const IMAGE_MIME_TYPES = [
 	'image/tiff'
 ];
 
-export const ROUTES_WITH_SUB_MENU = ['/settings', '/jobseeker/courses', 'jobs'];
+export const ROUTES_WITH_SUB_MENU = ['/settings', '/jobseeker/courses', '/jobs'];
