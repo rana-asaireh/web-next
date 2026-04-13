@@ -304,7 +304,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [SETTINGS_ROUTES.RECRUITMENT_EDIT];
 Add the permission keys that will be checked:
 
 ```typescript
-// src/app/[locale]/(users)/_lib/constants/user-permissions.constant.ts
+// src/app/[locale]/(protected)/(users)/_lib/constants/user-permissions.constant.ts
 export const USER_PERMISSIONS = {
 	// ... existing permissions
 	RECRUITMENT_SETTINGS_VIEW: 'recruitment_settings_view',
