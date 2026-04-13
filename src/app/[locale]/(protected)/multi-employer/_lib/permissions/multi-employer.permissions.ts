@@ -5,21 +5,14 @@ import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant'
 import {hasPermissions} from '@users/_lib/utils/user-permissions';
 
 export const MULTI_EMPLOYER_PERMISSIONS = {
-	canViewMultiEmployerCompanyPage: ({
-		user
-	}: {
-		user: IUserFullData;
-	}): IKbProtectedItem => {
+	canViewMultiEmployerCompanyPage: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		const {permissions} = user || {};
 
 		return {
 			isVisible: !!(
 				isSiteMangerSystem({user}) &&
 				hasPermissions({
-					requiredPermissions: [
-						USER_PERMISSIONS.EMPLOYERS_LIST,
-						USER_PERMISSIONS.EMPLOYERS_JOBS_LIST
-					],
+					requiredPermissions: [USER_PERMISSIONS.EMPLOYERS_LIST, USER_PERMISSIONS.EMPLOYERS_JOBS_LIST],
 					userPermissions: permissions
 				})
 			)

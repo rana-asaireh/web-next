@@ -69,10 +69,10 @@
         "./src/app/[locale]/(protected)/agency/*"
       ],
       "@career/*": [
-        "./src/app/[locale]/career-fair-events/*"
+        "./src/app/[locale]/(protected)/career-fair-events/*"
       ],
       "@multi-employer/*": [
-        "./src/app/[locale]/multi-employer/*"
+        "./src/app/[locale]/(protected)/multi-employer/*"
       ],
       "@system-admin/*": [
         "./src/app/[locale]/system-admin/*"
