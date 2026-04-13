@@ -5,7 +5,7 @@ import {useTranslations} from 'next-intl';
 import {getAdminJobsSideMenuLinks} from '@jobs/_lib/constants/sub-menu-items';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import KbProtectedBaseLayout from '@theme/_lib/components/kb-main-layout/kb-protected-base-layout';
+import KbProtectedMainLayout from '@theme/_lib/components/kb-main-layout/kb-protected-main-layout';
 
 const JobsBaseLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const t = useTranslations('side_navigation');
@@ -17,7 +17,7 @@ const JobsBaseLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
 		websiteSettings
 	});
 
-	return <KbProtectedBaseLayout subItems={jobsSideMenuLinks}>{children}</KbProtectedBaseLayout>;
+	return <KbProtectedMainLayout subItems={jobsSideMenuLinks}>{children}</KbProtectedMainLayout>;
 };
 
 export default JobsBaseLayout;

@@ -39,7 +39,7 @@
         "./src/app/[locale]/jobs/*"
       ],
       "@settings/*": [
-        "./src/app/[locale]/settings/*"
+        "./src/app/[locale]/(protected)/settings/*"
       ],
       "@search/*": [
         "./src/app/[locale]/search/*"
@@ -60,13 +60,13 @@
         "./src/app/[locale]/(notifications)/*"
       ],
       "@folders/*": [
-        "./src/app/[locale]/folders/*"
+        "./src/app/[locale]/(protected)/folders/*"
       ],
       "@theme/*": [
         "./src/app/[locale]/(theme)/*"
       ],
       "@agency/*": [
-        "./src/app/[locale]/agency/*"
+        "./src/app/[locale]/(protected)/agency/*"
       ],
       "@career/*": [
         "./src/app/[locale]/career-fair-events/*"
@@ -78,7 +78,7 @@
         "./src/app/[locale]/system-admin/*"
       ],
       "@graduates/*": [
-        "./src/app/[locale]/graduates/*"
+        "./src/app/[locale]/(protected)/graduates/*"
       ],
       "@files/*": [
         "./src/app/[locale]/files/*"
