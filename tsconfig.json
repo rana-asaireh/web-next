@@ -27,13 +27,13 @@
         "./src/app/[locale]/auth/*"
       ],
       "@admin/*": [
-        "./src/app/[locale]/(users)/admin/*"
+        "./src/app/[locale]/(protected)/(users)/admin/*"
       ],
       "@emails/*": [
         "./src/app/[locale]/(emails)/*"
       ],
       "@users/*": [
-        "./src/app/[locale]/(users)/*"
+        "./src/app/[locale]/(protected)/(users)/*"
       ],
       "@jobs/*": [
         "./src/app/[locale]/jobs/*"
