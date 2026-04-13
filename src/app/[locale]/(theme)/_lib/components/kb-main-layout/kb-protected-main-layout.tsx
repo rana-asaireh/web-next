@@ -19,6 +19,7 @@ import KbMainSideNavigationLinks from '@theme/_lib/components/kb-main-layout/kb-
  * with a common layout structure including header, footer, and side navigation.
  * @param {IKbMainLayoutProps} props - The properties for the layout component.
  * @param {React.ReactNode} props.children - The child components to be rendered within the layout.
+ * @param {Array} [props.subItems] - Optional sub-items for navigation.
  * @return {JSX.Element} The rendered KbProtectedMainLayout component.
  */
 const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems}) => {
