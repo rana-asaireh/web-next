@@ -7,6 +7,7 @@ import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {CURRENT_USER_APIS} from '../constants/apis';
 import {mutate} from 'swr';
+import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 
 /**
  * Shared utility function for handling user state updates after account switching or delegation.
@@ -46,6 +47,8 @@ export const handleUserStateUpdate = async ({
 		remember: currentUserData?.rememberMe || false
 	});
 
+	// Clear all SWR caches to prevent session data leakage between different user contexts
+	await clearGlobalSwrCache();
 	// Revalidate user-related data
 	await mutate(CURRENT_USER_APIS.ME);
 
