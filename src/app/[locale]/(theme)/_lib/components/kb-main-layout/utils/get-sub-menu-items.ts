@@ -21,18 +21,11 @@ export const getSubMenuLinksByRoute = ({
 }): INavItem[] | undefined => {
 	const pathWithoutLocale = excludeLocaleFromPath({pathname});
 	const matchedRoute = ROUTES_WITH_SUB_MENU.find((route) => pathWithoutLocale.startsWith(route));
+	const subMenuLinks: Record<string, INavItem[]> = {
+		'/settings': getSettingsSideMenuLinks({t, user, websiteSettings}),
+		'/jobseeker/courses': getJobseekerCoursesSideMenuLinks({t, user, websiteSettings}),
+		'/jobs': getAdminJobsSideMenuLinks({t, user, websiteSettings})
+	};
 
-	switch (matchedRoute) {
-		case '/settings':
-			return getSettingsSideMenuLinks({t, user, websiteSettings});
-
-		case '/jobseeker/courses':
-			return getJobseekerCoursesSideMenuLinks({t, user, websiteSettings});
-
-		case '/jobs':
-			return getAdminJobsSideMenuLinks({t, user, websiteSettings});
-
-		default:
-			return undefined;
-	}
+	return matchedRoute ? subMenuLinks[matchedRoute] : undefined;
 };
