@@ -6,8 +6,7 @@ import {apiInterceptor} from '@core-adapter/_lib/utils/interceptor';
 
 import {LANGUAGES, FETCH_API_INTERCEPTOR_PREFIX} from '@core-adapter/_lib/constant/general';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
-import {AUTH_ROUTES, PROTECTED_MODULE_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
-import {getDefaultRoute} from '@auth/_lib/utils/routes-management';
+import {AUTH_ROUTES, PROTECTED_MODULE_ROUTES} from '@auth/_lib/constants/routes.constants';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 
 /**
@@ -66,46 +65,37 @@ const proxy = async (request: NextRequest): Promise<Response | ReturnType<typeof
 
 	// Check if the user is authenticated and the cookie is not expired
 	const isAuthenticated = !!currentUser?.accessToken;
-
-	const isAuthPage = isPageInList({
-		pagesList: AUTH_ROUTES,
-		pathname
-	}) as boolean;
-
 	const isLandingPage = pathname === '' || pathname === '/';
 
 	if (isLandingPage) {
 		return handleI18nRouting(request);
 	}
 
-	const isProtectedRoute = PROTECTED_MODULE_ROUTES.some((route) => pathname.startsWith(route));
-
+	const isAuthPage = isPageInList({
+		pagesList: AUTH_ROUTES,
+		pathname
+	}) as boolean;
 	// If the user is authenticated and trying to access an auth route (like login or signup), redirect them to the appropriate page
 	// If the user is authenticated and trying to access a protected route, allow access
 	// If the user is unauthenticated and trying to access a protected route, redirect them to the login page
 	if (isAuthPage && isAuthenticated) {
-		const {type} = currentUser;
-
-		return redirectToPage({
-			url,
-			locale,
-			target: getDefaultRoute({
-				type
-			})
-		});
+		// TODO:: Will make it later
+		// const {type} = currentUser;
+		//
+		// return redirectToPage({
+		// 	url,
+		// 	locale,
+		// 	target: getDefaultRoute({
+		// 		type
+		// 	})
+		// });
 	} else {
-		const isAllowedAccessAuthRestrictedPagesRoutes = process.env.NEXT_PUBLIC_ALLOWED_OUTER_PAGES_ROUTES === 'true';
-		if (!isAllowedAccessAuthRestrictedPagesRoutes && isAuthPage) {
-			return redirectToPage({
-				url,
-				locale,
-				target: ROUTES.NOT_FOUND
-			});
-		}
-
+		const isProtectedRoute = PROTECTED_MODULE_ROUTES.some((route) => pathname.startsWith(route));
 		if (isProtectedRoute && !isAuthenticated) {
 			const redirectTo = request.nextUrl.pathname + request.nextUrl.search;
-			url.searchParams.set('routeToRedirect', redirectTo);
+			if (redirectTo) {
+				url.searchParams.set('routeToRedirect', redirectTo);
+			}
 
 			return redirectToPage({
 				url,
