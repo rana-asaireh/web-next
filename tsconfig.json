@@ -45,7 +45,7 @@
         "./src/app/[locale]/search/*"
       ],
       "@dashboard/*": [
-        "./src/app/[locale]/dashboard/*"
+        "./src/app/[locale]/(protected)/dashboard/*"
       ],
       "@public-module/*": [
         "./src/app/[locale]/public/*"
