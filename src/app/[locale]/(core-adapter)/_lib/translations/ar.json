@@ -134,7 +134,9 @@
 		"start_date": "تاريخ بدء الدورة",
 		"end_date": "تاريخ انتهاء الدورة",
 		"visible_to_candidates": "مرئي للمرشحين",
-		"internal_course": "دورة داخلية"
+		"internal_course": "دورة داخلية",
+		"status": "الحالة",
+		"subject": "الموضوع"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",

@@ -46,6 +46,9 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewEmailLogTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		isVisible: isSystemAdmin({userType: user.type})
 	}),
+	canExportEmailLogToExcel: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
 	canViewScreenVisibilityTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		isVisible: isSystemAdmin({userType: user.type})
 	})

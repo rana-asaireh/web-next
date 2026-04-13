@@ -132,7 +132,9 @@
 		"start_date": "Course Start Date",
 		"end_date": "Course End Date",
 		"visible_to_candidates": "Visible to Candidates",
-		"internal_course": "Internal Course"
+		"internal_course": "Internal Course",
+		"status": "Status",
+		"subject": "Subject"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
