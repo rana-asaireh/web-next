@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useMemo} from 'react';
 import {useWatch, UseFormReturn, FieldValues} from 'react-hook-form';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {getOfferRequisitionAutoApprovalSchema} from '@settings/_lib/utils/offer-requisition-schema';
@@ -22,12 +22,21 @@ export const useOfferRequisitionAutoApproval = ({
 	});
 
 	const baseSchema = getOfferRequisitionAutoApprovalSchema({t});
-	const [schema, setSchema] = useState<InputSchema[]>(baseSchema);
 	const {auto_approve, number_of_days} = offerRequisitionData || {};
 	const autoApprovalDaysNumber = useWatch({
 		control: methods.control,
 		name: 'number_of_days'
 	});
+
+	// Memoize schema based on autoApprovalToggleValue
+	const schema = useMemo<InputSchema[]>(() => {
+		if (autoApprovalToggleValue === true) {
+			return baseSchema;
+		}
+
+		// Only show the toggle when auto approval is off
+		return [baseSchema[0]];
+	}, [autoApprovalToggleValue, baseSchema]);
 
 	// Load backend values → reset form (this will fire useWatch)
 	useEffect(() => {
@@ -45,19 +54,6 @@ export const useOfferRequisitionAutoApproval = ({
 			return;
 		}
 
-		// Update schema (no API logic inside)
-		setSchema((prev) => {
-			const updated = [...prev];
-			if (!autoApprovalToggleValue) {
-				updated.pop();
-			} else {
-				updated[1] = {...baseSchema[1], disabled: false};
-			}
-
-			return updated;
-		});
-
-		// Protect from initial load automatically using PURE comparison
 		const approvalChanged = autoApprovalToggleValue !== auto_approve;
 		const daysChanged = autoApprovalDaysNumber !== number_of_days;
 
