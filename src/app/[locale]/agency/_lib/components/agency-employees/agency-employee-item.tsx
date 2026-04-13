@@ -17,9 +17,8 @@ export function AgencyEmployeeItem({
 
 	return (
 		<KbListPrimaryCard>
-			<Flex justify="space-between" align="start" w="100%" gap="md" h="100%" wrap="nowrap" flex={1} miw={0}>
-				{/*<Flex wrap="nowrap" h="100%" flex={1} miw={0} gap="sm">*/}
-				<Flex gap={0} direction="column" flex={1} miw={0}>
+			<Flex justify="space-between" align="start" w="100%" gap="md" h="100%" wrap="nowrap" miw={0}>
+				<Flex gap={0} direction="column" miw={0}>
 					<KbTruncatedText textSchema={{maw: 240, fw: 'bold'}} tooltipText={full_name}>
 						{full_name}
 					</KbTruncatedText>
@@ -58,7 +57,6 @@ export function AgencyEmployeeItem({
 							</>
 						)}
 					</Flex>
-					{/*</Flex>*/}
 				</Flex>
 			</Flex>
 		</KbListPrimaryCard>
