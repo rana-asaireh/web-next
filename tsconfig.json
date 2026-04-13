@@ -36,7 +36,7 @@
         "./src/app/[locale]/(protected)/(users)/*"
       ],
       "@jobs/*": [
-        "./src/app/[locale]/jobs/*"
+        "./src/app/[locale]/(protected)/jobs/*"
       ],
       "@settings/*": [
         "./src/app/[locale]/(protected)/settings/*"
