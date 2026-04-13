@@ -84,7 +84,7 @@
         "./src/app/[locale]/files/*"
       ],
       "@company/*": [
-        "./src/app/[locale]/company/*"
+        "./src/app/[locale]/(protected)/company/*"
       ],
       "@locale/*": [
         "./src/app/[locale]/*"

@@ -2,7 +2,7 @@
 
 import {ReactNode} from 'react';
 import {Card, Divider, Flex, SimpleGrid, Stack, Title} from '@mantine/core';
-import CompanyInfoItem from '@locale/company/_lib/components/company-info-item';
+import CompanyInfoItem from '@company/_lib/components/company-info-item';
 import {ICompanyItemProps} from '@company/_lib/models/company.interface';
 import {KbListSecondaryCardActions} from '@core-adapter/_lib/components/kb-list-secondary-card-actions/kb-list-secondary-card-actions';
 import {useLocale, useTranslations} from 'next-intl';
