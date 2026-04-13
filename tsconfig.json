@@ -42,7 +42,7 @@
         "./src/app/[locale]/(protected)/settings/*"
       ],
       "@search/*": [
-        "./src/app/[locale]/search/*"
+        "./src/app/[locale]/(protected)/search/*"
       ],
       "@dashboard/*": [
         "./src/app/[locale]/(protected)/dashboard/*"
