@@ -47,9 +47,7 @@ export const OrganizationSettingsImportModal = ({
 			<FormProvider {...methods}>
 				<Stack mb="md">
 					<SimpleGrid cols={1}>
-						{inputSchema?.map((schema) => (
-							<KbInputsRenderer key={schema.name} inputSchema={schema} />
-						))}
+						{inputSchema?.map((schema) => <KbInputsRenderer key={schema.name} inputSchema={schema} />)}
 					</SimpleGrid>
 				</Stack>
 			</FormProvider>
