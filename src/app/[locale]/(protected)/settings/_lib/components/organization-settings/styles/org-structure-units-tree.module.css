@@ -1,0 +1,93 @@
+.treeContainer {
+	list-style: none;
+	margin: 0;
+	position: relative;
+	/* ALIGNMENT: Match the center of the toggle button (16px) */
+	/* Since ul is inside li with 32px padding, we need 15px to align with 15px line */
+	padding-inline-start: 15px;
+	padding-top: 24px;
+}
+
+.node {
+	position: relative;
+	padding-inline-start: 32px;
+	border-inline-start: 2px solid var(--mantine-color-primary-filled);
+	padding-bottom: 16px;
+}
+
+/* Hide the bottom part of the vertical line for the last child */
+.node:last-child {
+	border-inline-start-color: transparent;
+}
+
+.nodeContent {
+	z-index: 2; /* Content above lines */
+}
+
+/* L-Connector */
+.node::before {
+	content: '';
+	position: absolute;
+	top: -1.2px;
+	inset-inline-start: -1.6px;
+	/* Geometry: 32px (node padding) + 16px (half icon box) = 48px to center.
+	   Use 50px to ensure it goes under the dot. 
+	*/
+	width: 50px;
+	height: 18px; /* 16px center + 2px border */
+	border-inline-start: 2px solid var(--mantine-color-primary-filled);
+	border-bottom: 2px solid var(--mantine-color-primary-filled);
+	border-end-start-radius: 12px;
+	z-index: 1;
+}
+
+/* RTL adjustment for L-Connector */
+:global([dir='rtl']) .node::before {
+	inset-inline-start: -1.6px;
+}
+
+/* Drop Line for Parents */
+.hasChildrenUnits::after {
+	content: '';
+	position: absolute;
+	top: 34px; /* Start below toggle button */
+	/* OVERLAP FIX: Extend well below the container boundary to ensure connection with children */
+	bottom: -25px;
+	inset-inline-start: 15px; /* Center of toggle (32px / 2 approx 15px for line width) */
+	width: 2px;
+	background-color: var(--mantine-color-primary-filled);
+	z-index: 1;
+}
+
+/* Root Node Adjustments */
+.rootNode {
+	border-inline-start: none;
+	padding-inline-start: 0;
+}
+.rootNode::before {
+	display: none;
+}
+.rootNode > .treeContainer {
+	padding-inline-start: 15px; /* Consistent indentation */
+}
+
+/* Dot Styling */
+.dot {
+	z-index: 5;
+}
+
+/* Hover & Transitions */
+.card {
+	transition: background-color 0.22s ease;
+}
+.node:hover > .nodeContent .card {
+	background-color: var(--mantine-color-primary-1) !important;
+}
+.node:hover > .nodeContent .card :global(.org-unit-detail-bubble) {
+	background-color: var(--mantine-color-primary-light) !important;
+	color: var(--mantine-color-primary-filled) !important;
+}
+.collapseButton {
+	position: relative;
+	z-index: 5;
+}

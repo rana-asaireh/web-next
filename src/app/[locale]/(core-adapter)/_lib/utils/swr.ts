@@ -40,25 +40,28 @@ export const revalidateByExactMatchApiKeys = ({
  * @param {boolean} [params.revalidate=false] - Whether to revalidate the data after mutation.
  * 	  If set to true, it triggers an immediate re-fetch of the matched keys. the data will be re-fetched with reset loading state;
  * 	  If false, will not send revalidate data will send empty ([]) and the cache will be cleared and revalidate the API.
+ * @param {boolean} [params.forceOptions=false] - Whether to force the options to be passed to the mutate function.
+ * 	  If true, will pass the options to the mutate function.
+ * 	  If undefined, will pass the options to the mutate function if revalidate is true.
  */
 export const revalidateByBaseApiKeys = async ({
 	keysToRevalidate,
-	revalidate = false
+	revalidate = false,
+	forceOptions = false
 }: {
 	keysToRevalidate: string[];
 	revalidate?: boolean;
+	forceOptions?: boolean;
 }): Promise<(unknown | undefined)[]> => {
-	return await mutate(
-		(key) => {
-			return (
-				typeof key === 'string' &&
-				keysToRevalidate.some((keyToRevalidate) =>
-					key.includes(keyToRevalidate)
-				)
-			);
-		},
-		...(revalidate ? [undefined, {revalidate: true}] : [])
-	);
+	const matcher = (key: unknown) => {
+		return typeof key === 'string' && keysToRevalidate.some((keyToRevalidate) => key.includes(keyToRevalidate));
+	};
+
+	if (forceOptions) {
+		return await mutate(matcher, undefined, {revalidate});
+	}
+
+	return await mutate(matcher, ...(revalidate ? [undefined, {revalidate: true}] : []));
 };
 
 /**
