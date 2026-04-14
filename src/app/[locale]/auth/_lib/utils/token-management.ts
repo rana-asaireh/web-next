@@ -1,12 +1,9 @@
 import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
-import {
-	IUserFullData,
-	IUserLightData
-} from '@users/_lib/models/user-data.interface';
+import {IUserFullData, IUserLightData} from '@users/_lib/models/user-data.interface';
 import {handleRefreshToken} from '@auth/_lib/utils/refresh-token';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
-import {getLocalStorage} from '@bloovo/web-core/utils';
+import {getLocalStorage, getSessionStorage} from '@bloovo/web-core/utils';
 
 /**
  * Re-sends the fetch request after refreshing the access token.
@@ -80,17 +77,13 @@ const updateFetchHeadersAndResendRequest = ({
 };
 
 // Sets the user data with new tokens in both cookies and local storage.
-const setNewTokenCookieAndLocalStorage = async ({
-	userData
-}: {
-	userData: IUserLightData;
-}): Promise<void> => {
+const setNewTokenCookieAndLocalStorage = async ({userData}: {userData: IUserLightData}): Promise<void> => {
 	await setCurrentUser({
 		userData,
 		remember: !!userData
 	});
 	// Update local storage to sync with angular project
-	const currentUserStorage = getLocalStorage({name: 'user'}) as {
+	const currentUserStorage = (getLocalStorage({name: 'user'}) || getSessionStorage({name: 'user'})) as {
 		user: IUserFullData;
 	};
 
