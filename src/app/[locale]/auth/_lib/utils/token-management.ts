@@ -14,7 +14,7 @@ import {getLocalStorage, getSessionStorage} from '@bloovo/web-core/utils';
  * @returns {Promise<Response>} - A Promise that resolves to the fetch response.
  */
 let refreshTokenInProgress = false;
-let refreshTokenPromise: Promise<IUserLightData | undefined>;
+let refreshTokenPromise: Promise<(IUserLightData | undefined) | Error>;
 export const refreshTokenSendFetchRequest = async ({
 	fetchUrl,
 	fetchOptions,
@@ -27,7 +27,11 @@ export const refreshTokenSendFetchRequest = async ({
 	if (!refreshTokenInProgress) {
 		refreshTokenInProgress = true;
 		refreshTokenPromise = handleRefreshToken();
-		currentUser = await refreshTokenPromise;
+		const refreshTokenApiResponse = await refreshTokenPromise;
+		if (refreshTokenApiResponse?.hasOwnProperty('message')) {
+			throw refreshTokenApiResponse;
+		}
+		currentUser = refreshTokenApiResponse as IUserLightData | undefined;
 		if (currentUser?.accessToken) {
 			await setNewTokenCookieAndLocalStorage({
 				userData: currentUser
@@ -42,7 +46,11 @@ export const refreshTokenSendFetchRequest = async ({
 		}
 	} else {
 		// if token is being refreshed wait for it to finish then use the new token and return a new fetch request
-		const currentUser = await refreshTokenPromise;
+		const refreshTokenApiResponse = await refreshTokenPromise;
+		if (refreshTokenApiResponse?.hasOwnProperty('message')) {
+			throw refreshTokenApiResponse;
+		}
+		const currentUser = refreshTokenApiResponse as IUserLightData | undefined;
 
 		return updateFetchHeadersAndResendRequest({
 			fetchOptions,
