@@ -6,20 +6,20 @@ import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconPlus} from '@tabler/icons-react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
+import {SETTINGS_STAGE_TEMPLATES_PERMISSIONS} from '@settings/_lib/permissions/settings.stages.permissions';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
-import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/api';
+import {STAGES_APIS} from '@settings/_lib/constants/api';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
-import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
-import {StageTemplateCreateModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-create-modal';
+import {useStagesTemplatesActions} from '@settings/_lib/hooks/stages/use-stages-templates-actions';
+import {StagesTemplatesNameFormModal} from '@settings/_lib/components/stages/templates/stages-templates-name-form-modal';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
-export const StagesTemplateHeader = (): React.ReactElement => {
+export const StagesTemplatesHeader = (): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData: user} = useCurrentUserContext() || {};
-	const {isOpenCreateModal, openCreateModal, closeCreateModal} = useStageTemplateActions();
+	const {isOpenCreateModal, openCreateModal, closeCreateModal} = useStagesTemplatesActions();
 
 	return (
 		<>
@@ -37,10 +37,10 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 						md: 166
 					}}
 				>
-					<DropdownStatusSearch revalidateApiKey={STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES} />
+					<DropdownStatusSearch revalidateApiKey={STAGES_APIS.GET_ALL_TEMPLATES} />
 				</Box>
 				<KbProtected
-					{...SETTINGS_STAGE_BUILDER_PERMISSIONS.canCreateStagesBuilderTemplate({
+					{...SETTINGS_STAGE_TEMPLATES_PERMISSIONS.canCreateStageTemplate({
 						user: user as IUserFullData,
 						websiteSettings
 					})}
@@ -57,7 +57,7 @@ export const StagesTemplateHeader = (): React.ReactElement => {
 					</Box>
 				</KbProtected>
 			</Flex>
-			<StageTemplateCreateModal isOpenCreateModal={isOpenCreateModal} onClose={closeCreateModal} />
+			<StagesTemplatesNameFormModal actionType="create" opened={isOpenCreateModal} onClose={closeCreateModal} />
 		</>
 	);
 };
