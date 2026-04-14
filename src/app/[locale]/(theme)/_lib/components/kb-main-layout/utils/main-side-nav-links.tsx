@@ -125,7 +125,9 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('screen_visibility'),
 			icon: IconLayoutRows,
-			route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY,
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY
+			}),
 			...SYSTEM_ADMIN_PERMISSIONS.canViewScreenVisibilityTab({user}),
 			routesToActivate: []
 		},
@@ -341,11 +343,7 @@ export const mainSideNavLinkAdminUser = ({
 			route: getRouteWithLocale({
 				route: AGENCY_ROUTES.AGENCY_LIST
 			}),
-			routesToActivate: [
-				AGENCY_ROUTES.AGENCY_LIST,
-				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
-				AGENCY_ROUTES.AGENCY_DETAILS
-			],
+			routesToActivate: [AGENCY_ROUTES.AGENCY_LIST, AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
 			isVisible: AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings

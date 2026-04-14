@@ -9,7 +9,6 @@ import {getMessages} from 'next-intl/server';
 import {Formats, NextIntlClientProvider} from 'next-intl';
 import {fsAlbert, roboto} from '@public/fonts/fonts';
 import React, {JSX} from 'react';
-import KbToastTrigger from '@auth/_lib/utils/toast-trigger';
 import FetchAdapters from '@core-adapter/_lib/components/fetch-adapters/fetch-adapters';
 import '@mantine/core/styles.css';
 import '@core-adapter/_lib/styles/general.css';
@@ -63,7 +62,6 @@ export default async function RootLayout(
 							<DirectionProvider>
 								{children}
 								<Notifications w={300} />
-								<KbToastTrigger />
 							</DirectionProvider>
 						</SettingsProvider>
 					</FetchAdapters>
