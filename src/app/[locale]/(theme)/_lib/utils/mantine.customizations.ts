@@ -9,7 +9,9 @@ import {
 	MantineThemeComponent,
 	Modal,
 	ModalContent,
+	Pill,
 	PillsInput,
+	Switch,
 	Textarea
 } from '@mantine/core';
 import {BREAK_POINTS} from '@bloovo/web-core/theme';
@@ -94,6 +96,16 @@ export const customizeMantinePillsInput = (): MantineThemeComponent =>
 			}
 
 			return {wrapper: {}};
+		}
+	});
+
+/**
+ * Customize Mantine Pills
+ */
+export const customizeMantinePill = (): MantineThemeComponent =>
+	Pill.extend({
+		defaultProps: {
+			bdrs: 'sm'
 		}
 	});
 
@@ -184,5 +196,34 @@ export const customizeMantineTextarea = (): MantineThemeComponent =>
 			}
 
 			return {wrapper: {}};
+		}
+	});
+
+export const customizeMantineSwitch = (): MantineThemeComponent =>
+	Switch.extend({
+		styles: (_, props) => {
+			if (props.size === 'sm') {
+				return {
+					body: {
+						alignItems: 'center'
+					},
+					label: {fontSize: fontSizes.md}
+				};
+			}
+
+			return {};
+		},
+		vars: (_, props) => {
+			if (props.size === 'sm') {
+				return {
+					root: {
+						'--switch-height': 'var(--switch-height-xs)',
+						'--switch-width': 'var(--switch-width-xs)',
+						'--switch-thumb-size': 'var(--switch-thumb-size-xs)'
+					}
+				};
+			}
+
+			return {root: {}};
 		}
 	});

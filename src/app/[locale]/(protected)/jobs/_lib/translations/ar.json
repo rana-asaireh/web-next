@@ -1,0 +1,9 @@
+{
+	"jobs": {
+		"stage_template": "قالب المراحل",
+		"application_stages": "مراحل التقديم",
+		"select_stage_to_use": "حدد المراحل التي تريد استخدامها",
+		"select": "اختر"
+	},
+	"hiring_process": {}
+}

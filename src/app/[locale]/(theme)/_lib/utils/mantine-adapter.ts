@@ -13,7 +13,9 @@ import {
 	customizeMantineDatePicker,
 	customizeMantineModal,
 	customizeMantineInputWrapper,
-	customizeMantineTextarea
+	customizeMantineTextarea,
+	customizeMantinePill,
+	customizeMantineSwitch
 } from './mantine.customizations';
 
 /**
@@ -33,9 +35,11 @@ export const mantineCustomTheme: MantineThemeOverride = {
 		ActionIcon: customizeMantineActionButton(),
 		ModalContent: customizeMantineModalBase(),
 		PillsInput: customizeMantinePillsInput(),
+		Pill: customizeMantinePill(),
 		DatePickerInput: customizeMantineDatePicker(),
 		Modal: customizeMantineModal(),
 		InputWrapper: customizeMantineInputWrapper(),
-		Textarea: customizeMantineTextarea()
+		Textarea: customizeMantineTextarea(),
+		Switch: customizeMantineSwitch()
 	}
 };

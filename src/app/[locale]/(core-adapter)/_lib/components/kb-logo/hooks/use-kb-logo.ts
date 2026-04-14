@@ -1,4 +1,4 @@
-import {useMemo} from 'react';
+import {useMemo, useState} from 'react';
 import {ILogoTheme} from '@settings/_lib/models/website-settings.interface';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useLocale} from 'next-intl';
@@ -12,20 +12,23 @@ export const useKbLogo = ({
 	schema?: IKbLogo;
 }): {
 	logoUrl: string | null;
+	logoKey: string | undefined;
 	defaultSchema: IKbLogo;
 } => {
 	const {settings} = useWebsiteSettings();
 	const locale = useLocale().toLocaleUpperCase();
+	const [logoKey, setLogoKey] = useState<string | undefined>(undefined);
 
 	// Get the logo URL for a specific locale
 	const getLogoUrl = ({logo, locale}: {logo?: ILogoTheme; locale: string}): string | null => {
 		const logoId = logo?.translations?.[locale.toUpperCase()] || logo?.logo;
+		setLogoKey(logoId);
 
 		return typeof logoId === 'string' && logoId?.trim()?.length > 0
 			? getStreamableFileUrl({
-				id: logoId,
-				fileApiConfig: FILE_API_CONFIG
-			})
+					id: logoId,
+					fileApiConfig: FILE_API_CONFIG
+				})
 			: null;
 	};
 
@@ -48,6 +51,7 @@ export const useKbLogo = ({
 
 	return {
 		logoUrl,
+		logoKey,
 		defaultSchema
 	};
 };

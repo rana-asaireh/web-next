@@ -15,12 +15,15 @@ import React, {ReactNode} from 'react';
  */
 
 export const KbListPrimaryCard = ({
-	children
+	children,
+	headerChildren
 }: {
 	children: ReactNode;
+	headerChildren?: React.ReactNode;
 }): React.ReactElement => {
 	return (
 		<KbListPrimaryCardCore
+			headerChildren={headerChildren}
 			schema={{
 				p: 'md',
 				shadow: 'sm',

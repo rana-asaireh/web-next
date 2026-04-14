@@ -3,9 +3,9 @@ import {API_LINKS} from '@auth/_lib/constants/apis';
 import {kbFetch} from '@bloovo/web-core/utils';
 import * as crypto from 'crypto';
 import {CipherKey} from 'crypto';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
-const userEncryptionKey =
-	process.env.NEXT_PUBLIC_USER_ENCRYPTION_KEY || ('' as string);
+const userEncryptionKey = process.env.NEXT_PUBLIC_USER_ENCRYPTION_KEY || ('' as string);
 const userEncryptionAlgorithm = 'aes-256-ctr';
 
 /**
@@ -14,9 +14,7 @@ const userEncryptionAlgorithm = 'aes-256-ctr';
  * @returns A Promise resolving to the public key string.
  */
 export const getPublicKey = async (): Promise<string> => {
-	const {public_key} = await kbFetch<{public_key: string; algorithm: string}>(
-		API_LINKS.PUBLIC_KEY
-	);
+	const {public_key} = await kbFetch<{public_key: string; algorithm: string}>(API_LINKS.PUBLIC_KEY);
 
 	return public_key;
 };
@@ -27,11 +25,7 @@ export const getPublicKey = async (): Promise<string> => {
  * @param password - The plain text password to encrypt.
  * @returns A Promise resolving to the base64-encoded encrypted password.
  */
-export const encryptPassword = async ({
-	password
-}: {
-	password: string;
-}): Promise<string> => {
+export const encryptPassword = async ({password}: {password: string}): Promise<string> => {
 	const publicKey = await getPublicKey();
 	const encryptedBuffer = crypto.publicEncrypt(
 		{
@@ -65,6 +59,10 @@ export const decryptUserData = ({user}: {user: string}): IUserFullData => {
 		decrypted as Uint8Array<ArrayBufferLike>,
 		decipher.final() as Uint8Array<ArrayBufferLike>
 	]);
+	const decryptedUserData = JSON.parse(decrypted.toString());
 
-	return JSON.parse(decrypted?.toString());
+	return {
+		...decryptedUserData,
+		type: decryptedUserData.type === 'Client' ? USER_TYPE.COMPANY : decryptedUserData.type
+	};
 };

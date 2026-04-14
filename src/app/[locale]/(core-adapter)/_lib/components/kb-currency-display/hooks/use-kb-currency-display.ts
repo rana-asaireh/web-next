@@ -2,17 +2,25 @@ import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useLocale} from 'next-intl';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {ICurrency} from '@settings/_lib/models/website-settings.interface';
 
-export const useKbCurrencyDisplay = (): {
+export const useKbCurrencyDisplay = ({
+	currency,
+	withTranslation = true
+}: {
+	currency?: ICurrency;
+	withTranslation?: boolean;
+}): {
 	isCustomSarCurrency: boolean;
 	decodedCurrency: string;
 } => {
 	const {settings} = useWebsiteSettings();
 	const locale = useLocale().toLocaleUpperCase() as LANGUAGES_ABBREVIATION;
+	const currencyData = currency || settings?.default_currency;
 	const currencySource =
-		locale == 'AR'
-			? getFieldTranslation({locale, field: settings?.default_currency})
-			: settings?.default_currency?.abbreviation || '';
+		locale == 'AR' && withTranslation
+			? getFieldTranslation({locale, field: currencyData})
+			: currencyData?.abbreviation || '';
 	const shouldDecode = currencySource?.includes('&#x') || currencySource?.includes('&');
 
 	const decodeHtmlEntities = ({str}: {str: string}) => {

@@ -39,6 +39,7 @@ export const KbPrimaryFilterCardWrapper = ({
 			updateOnSubmit={updateOnSubmit}
 			pathname={usePathname()}
 			router={useRouter()}
+			withOptionsCountLimit={false}
 			SWRConfig={SWRConfig}
 		/>
 	);

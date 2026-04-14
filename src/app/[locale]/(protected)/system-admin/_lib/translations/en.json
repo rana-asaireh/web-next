@@ -1,0 +1,30 @@
+{
+    "screen_visibility": {
+        "screen_visibility": "Screen Visibility",
+        "submit": "Submit",
+        "updated_successfully": "Screen visibility updated successfully"
+    },
+	"subscription_expiry": {
+		"subscription_expiry_date": "Subscription Expiry Date",
+		"display_the_notification": "Display the Notification",
+		"days_after_expiry": "Days After Expiry",
+		"enable_expired_system": "Enable Expired System",
+		"enable_display_notification": "Enable Display Notification",
+		"user_role": "User Role",
+		"select": "Select",
+		"start_date": "Start Date",
+		"end_date": "End Date",
+		"update": "Update",
+		"settings_updated_successfully": "Subscription expiry settings updated successfully",
+		"contact_emails": "Contact Emails",
+		"email_id": "Email ID",
+		"account_manager": "Account Manager",
+		"add_contact_email": "Add more contact email",
+		"minimum_date_is_date": "Minimum Date is {date,date,dayMonthYear}",
+		"field_must_be_more_than": "{field} must be more than",
+		"field_must_be_less_than": "{field} must be less than",
+		"phone_number": "Phone Number",
+		"name": "Name",
+		"enter": "Enter"
+	}
+}

@@ -6,6 +6,10 @@
 	padding-top: 14px;
 }
 
+.link:hover {
+	background-color: var(--mantine-color-primary-3);
+}
+
 .subLink:hover {
 	background-color: var(--mantine-color-primary-3);
 }

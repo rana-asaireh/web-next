@@ -1,0 +1,48 @@
+import {IKbButton, InputSchema} from '@bloovo/web-core/ui';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {KbEditor} from '@core-adapter/_lib/components/kb-editor/kb-editor';
+import {FunctionComponent} from 'react';
+
+export const getOfferLetterFormSchema = ({t}: {t: (_key: string) => string}): InputSchema[] => {
+	return [
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'name',
+			label: t('name'),
+			placeholder: t('enter'),
+			validations: [{rule: 'required'}]
+		},
+		{
+			inputType: INPUT_TYPE.TEXT_EDITOR,
+			name: 'content',
+			validations: [{rule: 'required'}, {rule: 'min', value: 50}],
+			component: KbEditor as FunctionComponent<{schema: InputSchema}>
+		}
+	];
+};
+
+export const getBackButtonSchema = ({t}: {t: (_key: string) => string}): IKbButton => {
+	return {
+		label: t('cancel'),
+		fullWidth: false,
+		variant: 'light'
+	};
+};
+
+export const getSubmitButtonSchema = ({
+	submitLabel,
+	isSubmitLoading,
+	disabled
+}: {
+	submitLabel: string;
+	isSubmitLoading: boolean;
+	disabled: boolean;
+}): IKbButton => {
+	return {
+		label: submitLabel,
+		type: 'submit',
+		fullWidth: false,
+		loading: isSubmitLoading,
+		disabled
+	};
+};

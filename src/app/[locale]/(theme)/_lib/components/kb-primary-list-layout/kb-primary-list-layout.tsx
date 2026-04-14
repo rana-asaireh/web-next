@@ -106,6 +106,7 @@ const KbPrimaryListLayout = ({
 
 	// Determine if a search is being performed based on the presence of search parameters
 	const isSearching = !!searchParams.get(searchCustomConfigs?.customSearchKey || 'term');
+	// Show full page loading only on first render
 	if (isLoading && isNullable({value: totalDocs})) {
 		return (
 			<KbPrimaryListPageLoading
@@ -119,7 +120,7 @@ const KbPrimaryListLayout = ({
 	}
 
 	return (
-		<Stack mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`} gap="xs">
+		<Stack mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`} gap="sm">
 			<KbPrimaryListLayoutHeader
 				headerSecondaryChildren={headerSecondaryChildren}
 				filterSchemaProps={filterSchemaProps}

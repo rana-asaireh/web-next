@@ -1,0 +1,51 @@
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {useTransition} from 'react';
+import {useTranslations} from 'next-intl';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useError} from '@bloovo/web-core/hooks';
+import {Errors} from '@bloovo/web-core/models';
+import {SUBSCRIPTION_EXPIRY_APIS} from '@system-admin/_lib/constants/apis';
+import {ISubscriptionExpiryPayload} from '@system-admin/_lib/models/subscription-expiry.interface';
+import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
+
+export const useSubscriptionExpiry = (): {
+	isLoading: boolean;
+	error: Errors | null;
+	onSubmit: (payload: ISubscriptionExpiryPayload) => Promise<void>;
+} => {
+	const {setErrors, error, resetErrors} = useError();
+	const t = useTranslations('subscription_expiry');
+	const [isLoading, startTransition] = useTransition();
+
+	const updateSubscriptionExpiry = async (payload: ISubscriptionExpiryPayload): Promise<void> => {
+		await kbFetch(SUBSCRIPTION_EXPIRY_APIS.UPDATE_SUBSCRIPTION_EXPIRY, {
+			method: 'PATCH',
+			payload
+		});
+		await revalidateByBaseApiKeys({
+			keysToRevalidate: [SETTINGS_API_LINKS.SETTINGS],
+			revalidate: true
+		});
+	};
+
+	const onSubmit = async (payload: ISubscriptionExpiryPayload): Promise<void> => {
+		resetErrors();
+		startTransition(async () => {
+			try {
+				await updateSubscriptionExpiry(payload);
+
+				showSuccessToast({
+					message: t('settings_updated_successfully')
+				});
+			} catch (submitError) {
+				setErrors(submitError as Errors);
+			}
+		});
+	};
+
+	return {
+		onSubmit,
+		isLoading,
+		error
+	};
+};

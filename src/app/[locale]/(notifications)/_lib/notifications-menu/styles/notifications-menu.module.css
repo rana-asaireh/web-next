@@ -1,0 +1,5 @@
+.notificationsMenu {
+	&:hover {
+		background-color: #ecf0f4e1 !important;
+	}
+}

@@ -55,7 +55,7 @@ export const SettingsProvider = ({children}: {children: ReactNode}): ReactNode =
 
 	return (
 		<MantineProvider theme={mergedTheme} forceColorScheme="light">
-			<UserProvider isLoadingSettings={isLoadingSettings}>{children}</UserProvider>
+			<UserProvider isWebSiteSettingsLoaded={!!settings}>{children}</UserProvider>
 		</MantineProvider>
 	);
 };

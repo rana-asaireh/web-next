@@ -16,6 +16,7 @@ export interface INavItem {
 export interface IKbMainLayoutProps {
 	children: React.ReactNode;
 	subItems?: INavItem[];
+	sideNavItems?: INavItem[];
 }
 
 export interface IKbMainLayoutChildProps {
