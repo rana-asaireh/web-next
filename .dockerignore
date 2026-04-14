@@ -1,0 +1,10 @@
+node_modules
+.git
+.next
+*.md
+.env.development
+.github
+.vscode
+.idea
+npm-debug.log
+coverage
