@@ -15,8 +15,8 @@ export interface IGlobalErrorHandlerParams {
 	url: string;
 }
 
-declare global {
-	interface Window {
-		__kbFetchGlobalErrorHandler?: <T>(params: IGlobalErrorHandlerParams) => Promise<T>;
-	}
-}
+// declare global {
+// 	interface Window {
+// 		__kbFetchGlobalErrorHandler?: <T>(params: IGlobalErrorHandlerParams) => Promise<T>;
+// 	}
+// }

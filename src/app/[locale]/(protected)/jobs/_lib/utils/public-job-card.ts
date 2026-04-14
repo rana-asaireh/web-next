@@ -1,5 +1,5 @@
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {IOrgStructure, IPublicJobSource, SocialOption} from '../models/public-job-search.interface';
+import {IOrgStructure, IPublicJobSource, ISocialOption} from '../models/public-job-search.interface';
 import {getStreamableFileUrl} from '@bloovo/web-core/utils';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import dayjs from 'dayjs';
@@ -179,7 +179,7 @@ export const canDisplayMonthlySalaryRange = ({
 	return !!(isVisibleByAdmin && !isSalaryHiddenBySettings && (monthlySalaryRange || convertedMonthlySalaryRange));
 };
 
-export const getSocialOptions = (socialMediaSettings: ISocialMediaSettings): SocialOption[] => {
+export const getSocialOptions = (socialMediaSettings: ISocialMediaSettings): ISocialOption[] => {
 	const {FACEBOOK, TWITTER, LINKEDIN, WHATSAPP} = APPLICATIONS_SOURCE;
 	const {show_facebook_icon, show_twitter_icon, show_linkedIn_icon, show_whatsapp_icon} = socialMediaSettings;
 

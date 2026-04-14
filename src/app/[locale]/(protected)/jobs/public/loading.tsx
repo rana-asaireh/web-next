@@ -3,8 +3,8 @@
 import React from 'react';
 import {Grid, Skeleton} from '@mantine/core';
 import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-loading';
-import PublicJobCardLoading from '@jobs/_lib/components/public-job-card/public-job-card-loading';
 import {useCurrentUserContext} from '@providers/current-user-provider';
+import PublicJobCardLoading from '@jobs/_lib/components/public-job-card/public-job-card-loading';
 
 const PublicJobsLoading = (): React.ReactNode => {
 	const {userLightData} = useCurrentUserContext();

@@ -162,7 +162,7 @@ export interface IUsePublicJobShareModalResult {
 	handleEmailShare: () => Promise<void>;
 }
 
-export interface PublicJobActionsProps {
+export interface IPublicJobActionsProps {
 	jobId: string;
 	isApplied: boolean;
 	isGuest: boolean;
@@ -174,10 +174,17 @@ export interface PublicJobActionsProps {
 	};
 }
 
-export interface SocialOption {
+export interface ISocialOption {
 	id: string;
 	icon: string;
 	color: string;
 	href: string;
 	visible: boolean;
+}
+
+export interface IPublicJobShareModalProps {
+	opened: boolean;
+	jobId: string;
+	url: string;
+	onClose: () => void;
 }
