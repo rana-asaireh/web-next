@@ -1,8 +1,8 @@
 import React from 'react';
-import KbProtectedBaseLayout from '@theme/_lib/components/kb-main-layout/kb-protected-base-layout';
+import KbProtectedMainLayout from '@theme/_lib/components/kb-main-layout/kb-protected-main-layout';
 
 const DownloadFilesLayout: React.FC<{children: React.ReactNode}> = ({children}) => {
-	return <KbProtectedBaseLayout sideNavItems={[]}>{children}</KbProtectedBaseLayout>;
+	return <KbProtectedMainLayout sideNavItems={[]}>{children}</KbProtectedMainLayout>;
 };
 
 export default DownloadFilesLayout;
