@@ -125,7 +125,9 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('screen_visibility'),
 			icon: IconLayoutRows,
-			route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY,
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY
+			}),
 			...SYSTEM_ADMIN_PERMISSIONS.canViewScreenVisibilityTab({user}),
 			routesToActivate: []
 		},
