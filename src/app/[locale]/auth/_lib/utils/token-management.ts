@@ -88,7 +88,7 @@ const updateFetchHeadersAndResendRequest = ({
 const setNewTokenCookieAndLocalStorage = async ({userData}: {userData: IUserLightData}): Promise<void> => {
 	await setCurrentUser({
 		userData,
-		remember: !!userData
+		remember: !!userData?.rememberMe
 	});
 	// Update local storage to sync with angular project
 	const currentUserStorage = (getLocalStorage({name: 'user'}) || getSessionStorage({name: 'user'})) as {
