@@ -14,9 +14,7 @@ const VisaManagementList = ({visaManagementListData}: IVisaManagementListProps):
 
 	return (
 		<SimpleGrid cols={{base: 1, lg: 2}}>
-			{visaItemsDocs?.map((visa) => (
-				<VisaManagementItem key={visa._id} visaItem={visa} />
-			))}
+			{visaItemsDocs?.map((visa) => <VisaManagementItem key={visa._id} visaItem={visa} />)}
 		</SimpleGrid>
 	);
 };
