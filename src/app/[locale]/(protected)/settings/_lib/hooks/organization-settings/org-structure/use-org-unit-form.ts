@@ -48,6 +48,7 @@ export const useOrgUnitForm = ({
 			}),
 		[orgId, levels, showParent, selectedLevelId, settings]
 	);
+	const isMultiLevelApproversEnabled = settings?.enable_multi_level_approvals;
 
 	const joinedSchemas = useMemo(
 		() => [...formSchemas.mainSchema, ...formSchemas.approverSchemas, ...formSchemas.recruiterSchema],
@@ -86,7 +87,10 @@ export const useOrgUnitForm = ({
 				return;
 			}
 
-			const formData = mapOrgUnitInitialValuesToFormData({initialValues: initialValues!});
+			const formData = mapOrgUnitInitialValuesToFormData({
+				initialValues: initialValues!,
+				isMultiLevelApproversEnabled: !!isMultiLevelApproversEnabled
+			});
 			prepareFormData(formData as unknown as Record<string, unknown>, locale, '' as LookupsType);
 			form.reset(formData);
 		}

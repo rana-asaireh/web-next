@@ -30,8 +30,7 @@ const OrgUnitForm = ({
 		opened
 	});
 
-	const {enable_multi_level_approvals, approver_cycle_for_offer_requisition, job_vacancy_approver_cycle_enabled} =
-		websiteSettings || {};
+	const {approver_cycle_for_offer_requisition, job_vacancy_approver_cycle_enabled} = websiteSettings || {};
 
 	return (
 		<KbModal
@@ -55,19 +54,15 @@ const OrgUnitForm = ({
 							<KbInputsRenderer key={schema.name} inputSchema={schema} />
 						))}
 
-						{enable_multi_level_approvals && <OrgUnitApprovers />}
+						<OrgUnitApprovers />
 
 						{schemas.recruiterSchema.map((schema: InputSchema) => (
 							<KbInputsRenderer key={schema.name} inputSchema={schema} />
 						))}
 
-						{enable_multi_level_approvals && approver_cycle_for_offer_requisition && (
-							<OrgUnitOfferRequisitionApprovers />
-						)}
+						{approver_cycle_for_offer_requisition && <OrgUnitOfferRequisitionApprovers />}
 
-						{enable_multi_level_approvals && job_vacancy_approver_cycle_enabled && (
-							<OrgUnitJobVacancyApprovers />
-						)}
+						{job_vacancy_approver_cycle_enabled && <OrgUnitJobVacancyApprovers />}
 					</Stack>
 					{error?.message && (
 						<Box mb="lg">
