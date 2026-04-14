@@ -11,11 +11,11 @@ const ForgetPasswordInfo: React.FC<{emailType: ForgetPasswordType}> = ({emailTyp
 		<AuthInfoSection>
 			<Stack ta={{base: 'center', sm: 'start'}} gap={0} py="xl">
 				<Title fz={48} c="black">
-					{t('forget_password_page.dont_worry')}
+					{t('dont_worry')}
 				</Title>
 				<Title fz={48} c="black">
-					{t.rich('forget_password_page.reset_line', {
-						type: t(`forget_password_page.${emailType}`),
+					{t.rich('reset_line', {
+						type: t(`${emailType}`),
 						highlight: (chunks) => (
 							<Text component="span" c="primary.5" fw="normal" inherit>
 								{chunks}
@@ -24,7 +24,7 @@ const ForgetPasswordInfo: React.FC<{emailType: ForgetPasswordType}> = ({emailTyp
 					})}
 				</Title>
 				<Text mt="md" fz={18}>
-					{t('forget_password_page.forget_pass_note')}
+					{t('forget_pass_note')}
 				</Text>
 			</Stack>
 		</AuthInfoSection>

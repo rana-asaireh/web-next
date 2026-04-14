@@ -31,7 +31,7 @@ const ForgetPasswordForm: React.FC<{emailType: ForgetPasswordType}> = ({emailTyp
 									<KbButton
 										schema={{
 											type: 'submit',
-											label: t('forget_password_page.submit'),
+											label: t('submit'),
 											loading: loading,
 											disabled: loading || !methods.formState.isValid
 										}}
