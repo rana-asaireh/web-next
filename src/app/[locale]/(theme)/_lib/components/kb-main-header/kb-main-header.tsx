@@ -12,6 +12,9 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
 import {useRouter} from 'next/navigation';
 import {INavItem} from '../kb-main-layout/models/kb-main-layout.interface';
+import SubscriptionExpiry from '@system-admin/_lib/components/subscription-expiry/subscription-expiry';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@system-admin/_lib/permissions/subscription-expiry.permission';
 
 const KbMainHeader = ({
 	opened,
@@ -25,9 +28,28 @@ const KbMainHeader = ({
 	const {userFullData, loading} = useCurrentUserContext();
 	const isLogged = !!userFullData?._id;
 	const router = useRouter();
+	const {settings: websiteSettings} = useWebsiteSettings();
+	const {userFullData: user} = useCurrentUserContext();
+	const {isVisible: canViewSubscriptionExpiry} = SUBSCRIPTION_EXPIRY_PERMISSIONS.canViewSubscriptionExpiry({
+		user,
+		websiteSettings
+	});
 
 	return (
-		<Flex justify="space-between" h={HEADER_HEIGHT} align="center" w="100%" gap={{base: 'md', md: 'lg'}}>
+		<Flex
+			justify="space-between"
+			mih={HEADER_HEIGHT}
+			align={'center'}
+			w="100%"
+			gap={{base: 'md', md: 'lg'}}
+			{...(canViewSubscriptionExpiry && {
+				gap: 0,
+				align: 'stretch',
+				direction: {md: 'column', lg: 'row'},
+				wrap: 'wrap',
+				py: 'sm'
+			})}
+		>
 			<Flex align="center" wrap="nowrap" gap={{base: 'sm', sm: 'lg'}}>
 				{toggle && !!sideNavList?.length && (
 					<ActionIcon hiddenFrom="md" color="misc.2" radius="md" size="sm" variant="outline" component={Box}>
@@ -49,23 +71,22 @@ const KbMainHeader = ({
 				>
 					<KbLogo />
 				</Button>
+				<Box visibleFrom="md">
+					<SubscriptionExpiry />
+				</Box>
 			</Flex>
 			{loading ? (
 				isLogged && <KbMainHeaderLoading />
 			) : (
-				<Box>
+				<Flex justify={canViewSubscriptionExpiry ? 'end' : ''}>
 					{isLogged ? (
-						<Flex gap="md">
-							<Flex w="100%" justify="space-between" align="center">
-								<HeaderAuthorizedActionsBar />
-							</Flex>
-						</Flex>
+						<HeaderAuthorizedActionsBar />
 					) : (
 						<Group>
 							<HeaderUnauthorizedActionBar />
 						</Group>
 					)}
-				</Box>
+				</Flex>
 			)}
 		</Flex>
 	);
