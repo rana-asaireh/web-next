@@ -8,6 +8,7 @@ const apiBaseUrl = new URL(env.NEXT_PUBLIC_API_SERVER);
 const internalApiBaseUrl = new URL(env.NEXT_PUBLIC_INTERNAL_API_SERVER);
 
 const nextConfig = {
+	output: 'standalone',
 	images: {
 		dangerouslyAllowLocalIP: true,
 		remotePatterns: [
