@@ -71,6 +71,7 @@ export const PROTECTED_MODULE_ROUTES = [
 	'/folders',
 	'/agency',
 	'/jobseeker',
+	'/account-settings',
 	'/jobs',
 	'/graduates',
 	'/system-admin'

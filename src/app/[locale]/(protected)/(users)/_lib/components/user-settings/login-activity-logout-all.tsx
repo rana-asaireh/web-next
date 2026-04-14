@@ -1,0 +1,36 @@
+'use client';
+
+import React from 'react';
+import {useTranslations} from 'next-intl';
+import {KbButton} from '@bloovo/web-core/ui';
+import {useLogoutAll} from '@users/_lib/hooks/user-settings/use-logout-all';
+import LoginActivityLogoutModal from '@users/_lib/components/user-settings/login-activity-logout-modal';
+
+export const LoginActivityLogoutAll = (): React.ReactElement => {
+	const t = useTranslations('user_settings');
+	const {isPending, openModal, closeModal, handleLogout, isOpenLogoutModal} = useLogoutAll();
+
+	return (
+		<>
+			<KbButton
+				schema={{
+					label: t('logout_all'),
+					type: 'button',
+					size: 'lg',
+					fullWidth: false
+				}}
+				onClick={openModal}
+			/>
+			<LoginActivityLogoutModal
+				opened={isOpenLogoutModal}
+				onClose={closeModal}
+				onSubmit={handleLogout}
+				title={t('logout_all_modal_title')}
+				body={t('logout_all_modal_body')}
+				isPending={isPending}
+			/>
+		</>
+	);
+};
+
+export default LoginActivityLogoutAll;

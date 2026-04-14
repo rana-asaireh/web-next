@@ -15,6 +15,17 @@ export interface IActiveService {
 	[key: string]: string | boolean;
 }
 
+export interface IMicrosoftSettingsRequiredFields {
+	client_id?: string;
+	scope?: string;
+}
+
+export interface IMicrosoftSettings {
+	enabled: boolean;
+	required_fields?: IMicrosoftSettingsRequiredFields;
+	[key: string]: string | boolean | IMicrosoftSettingsRequiredFields | undefined;
+}
+
 export interface IServiceProvider {
 	enabled: boolean;
 	[key: string]: string | boolean;
@@ -234,7 +245,7 @@ export interface IIntegrationsSettings {
 	bayanati_settings?: {enabled: boolean};
 	online_meeting: IOnlineMeetingOption;
 	zoom_settings: IActiveService;
-	microsoft_settings: IActiveService;
+	microsoft_settings: IMicrosoftSettings;
 	uae_pass_settings?: IServiceProvider;
 	inviews_settings: IActiveService;
 	webex_settings: IActiveService;

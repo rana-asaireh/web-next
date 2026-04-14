@@ -7,7 +7,7 @@ export const PASSWORD_ACCEPTANCE_LIST: IKbPasswordAcceptanceListItem[] = [
 	{regex: /[0-9]/, label: 'include_number'},
 	{regex: /[a-z]/, label: 'include_lowercase_letter'},
 	{regex: /[A-Z]/, label: 'include_uppercase_letter'},
-	{regex: /[$&+,:;=?@#|'<>.^*()%!-]/, label: 'include_special_symbol'}
+	{regex: /[^A-Za-z0-9]/, label: 'include_special_symbol'}
 ];
 
 export const PASSWORD_ACCEPTANCE_STRENGTH_COLORS = {
@@ -22,5 +22,4 @@ export const PASSWORD_LENGTH_STRENGTH_NUMBERS = {
 	FULL_STRENGTH: 100
 };
 
-export const PASSWORD_REGEX_PATTERN: RegExp =
-	/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$&+,:;=?@#|'<>.^*()%!-])[A-Za-z\d@$!%*?&$&+,:;=?@#|'<>.^*()%!\s-]{8,}$/;
+export const PASSWORD_REGEX_PATTERN: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;

@@ -6,11 +6,12 @@ import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {IGetUserMenuItems, IUserMenuItem} from '../model/header.interface';
 import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 import {logout} from '@auth/_lib/utils/authorization-managment';
-import {handleRouting, redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
+import {redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
 import {broadcast} from '@core-adapter/_lib/utils/broadcast';
+import {USER_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 
 /**
  * Filters out the current acting user from the list of delegation users.
@@ -68,9 +69,11 @@ export const getMainHeaderUserMenuItems = ({
 	isDelegationFeatureEnabled,
 	jobseekerViewEnabled,
 	t,
+	tUserSettings,
 	switchUser,
 	delegateUser,
-	router
+	router,
+	websiteSettings
 }: IGetUserMenuItems): IUserMenuItem[] => {
 	const {
 		type: userType,
@@ -180,11 +183,13 @@ export const getMainHeaderUserMenuItems = ({
 						label: t('settings'),
 						icon: <IconSettings {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick() {
-							handleRouting({
-								targetUrl: ANGULAR_ROUTES.CHANGE_PASSWORD,
-								router,
-								withLocale: false
-							});
+							router.push(
+								USER_SETTINGS_ROUTES.SETTINGS({
+									t: tUserSettings,
+									user: userFullData,
+									websiteSettings
+								})
+							);
 						}
 					}
 				]

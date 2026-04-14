@@ -4,6 +4,7 @@ import {IPermission} from './permissions.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {MantineStyleProps} from '@mantine/core';
 import {IGrantedUserRecord} from './granted-users.interface';
+import {IEmployerCompanyInfo} from '@users/_lib/models/user-settings.interface';
 
 export interface IUserData {
 	_id: string;
@@ -25,7 +26,15 @@ export interface IUserData {
 	refreshToken: string;
 	permissions: string[];
 	roles: IRole[];
+	microsoft_authentication?: {
+		access_token?: string;
+		refresh_token?: string;
+		at: string;
+	};
+	employer_company?: IEmployerCompanyInfo;
+	address_line_1?: string;
 }
+
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;
 	completed: boolean;
@@ -36,6 +45,7 @@ export interface IJobseekerUserData extends IUserData {
 	driving_license: boolean;
 	confirmation_date: string;
 	is_user_switched: boolean;
+	consent_withdrawal_date?: string;
 }
 export interface IAdminUserData extends IUserData, Omit<IKbListCardItem, 'type' | 'employer'> {
 	phone_number: string;
@@ -90,19 +100,18 @@ export interface IRole {
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
-export interface IUserLightData
-	extends Pick<
-		IUserData,
-		| '_id'
-		| 'email'
-		| 'first_name'
-		| 'last_name'
-		| 'full_name'
-		| 'profile_picture'
-		| 'type'
-		| 'accessToken'
-		| 'refreshToken'
-	> {
+export interface IUserLightData extends Pick<
+	IUserData,
+	| '_id'
+	| 'email'
+	| 'first_name'
+	| 'last_name'
+	| 'full_name'
+	| 'profile_picture'
+	| 'type'
+	| 'accessToken'
+	| 'refreshToken'
+> {
 	completed?: boolean;
 	rememberMe?: boolean;
 }
@@ -131,7 +140,9 @@ export interface IBadgesModalProps {
 	w?: MantineStyleProps['w'];
 }
 
-export interface ICreatedBy
-	extends Pick<IUserData, '_id' | 'first_name' | 'middle_name' | 'last_name' | 'full_name' | 'type'> {
+export interface ICreatedBy extends Pick<
+	IUserData,
+	'_id' | 'first_name' | 'middle_name' | 'last_name' | 'full_name' | 'type'
+> {
 	at: string;
 }

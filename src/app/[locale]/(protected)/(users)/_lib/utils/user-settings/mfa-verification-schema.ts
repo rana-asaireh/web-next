@@ -1,0 +1,19 @@
+import {InputSchema} from '@bloovo/web-core/ui';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+
+export const getMfaVerificationSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
+	return [
+		{
+			inputType: INPUT_TYPE.TEXT,
+			name: 'code',
+			label: t('mfa_label'),
+			placeholder: t('enter'),
+			validations: [
+				{
+					rule: 'required'
+				}
+			]
+		}
+	];
+};

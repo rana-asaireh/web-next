@@ -1,0 +1,62 @@
+'use client';
+
+import React from 'react';
+import {Grid, Stack, Text} from '@mantine/core';
+import {FormProvider} from 'react-hook-form';
+import {useTranslations} from 'next-intl';
+import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {InputSchema, KbInputsRenderer, KbBlockquoteMessage, KbButton} from '@bloovo/web-core/ui';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
+import {useChangePasswordForm} from '@users/_lib/hooks/user-settings/use-change-password-form';
+import {getChangePasswordSchema} from '@users/_lib/utils/user-settings/change-password-schema';
+import {IChangePasswordFormPayload} from '@users/_lib/models/user-settings.interface';
+
+export const ChangePassword = (): React.ReactNode => {
+	const t = useTranslations('user_settings');
+	const changePasswordSchema = getChangePasswordSchema({t});
+	const methods = useZodForm<IChangePasswordFormPayload>({
+		inputSchema: changePasswordSchema,
+		validateDependencyFields: true
+	});
+	const {changePassword, loading, error} = useChangePasswordForm({methods, t});
+	const onSubmit = async (payload: IChangePasswordFormPayload): Promise<void> => {
+		await changePassword({payload});
+	};
+
+	return (
+		<FormProvider {...methods}>
+			<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
+				<Grid>
+					<Grid.Col span={{lg: 4, md: 6, sm: 6}}>
+						<Stack gap="md">
+							{changePasswordSchema.map((inputSchema: InputSchema) => (
+								<KbInputsRenderer inputSchema={inputSchema} key={inputSchema.name} />
+							))}
+							{error?.message && (
+								<KbBlockquoteMessage>
+									<Text c={LAYOUT_COLORS.DANGER_COLOR}>{error.message}</Text>
+								</KbBlockquoteMessage>
+							)}
+							<KbFormButtonWrapper>
+								<KbButton
+									schema={{
+										label: t('change_password'),
+										type: 'submit',
+										size: 'lg',
+										fullWidth: false,
+										loading,
+										disabled: loading
+									}}
+								/>
+							</KbFormButtonWrapper>
+						</Stack>
+					</Grid.Col>
+				</Grid>
+			</form>
+		</FormProvider>
+	);
+};
+
+export default ChangePassword;

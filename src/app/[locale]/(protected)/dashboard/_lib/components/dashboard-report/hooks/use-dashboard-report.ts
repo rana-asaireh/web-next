@@ -5,6 +5,7 @@ import {useState} from 'react';
 import dayjs from 'dayjs';
 import {FieldValues, useFormContext} from 'react-hook-form';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
+import {STANDARD_DATE_FORMAT} from '@core-adapter/_lib/constant/general';
 import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
 
 export const useDashboardReport = ({
@@ -17,7 +18,7 @@ export const useDashboardReport = ({
 } => {
 	const [loading, setLoading] = useState(false);
 	const searchParams = useSearchParams();
-	const currentDate = dayjs().format('YYYY-MM-DD');
+	const currentDate = dayjs().format(STANDARD_DATE_FORMAT);
 	const {watch} = useFormContext<IDashboardFormData>();
 	const [jobStatus, vacancyAnalysisType, vacancyAnalysisYear] = watch([
 		'jobStatus',

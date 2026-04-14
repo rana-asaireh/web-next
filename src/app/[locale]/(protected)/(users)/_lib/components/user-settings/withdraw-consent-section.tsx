@@ -1,0 +1,58 @@
+'use client';
+
+import React from 'react';
+import {Box, Text} from '@mantine/core';
+import {FormProvider} from 'react-hook-form';
+import {useTranslations} from 'next-intl';
+import {InputSchema, KbInputsRenderer} from '@bloovo/web-core/ui';
+import PasswordVerificationModal from '@users/_lib/components/user-settings/password-verification-modal';
+import {useWithdrawConsentSection} from '@users/_lib/hooks/user-settings/use-withdraw-consent-section';
+
+const WithdrawConsentSection = (): React.ReactElement => {
+	const t = useTranslations('user_settings');
+
+	const {
+		methods,
+		withdrawConsentSchema,
+		withdrawConsentModalOpened,
+		handleInputChange,
+		handleCloseModal,
+		handleWithdrawConsentSubmit,
+		isConsentWithdrawn
+	} = useWithdrawConsentSection();
+
+	return (
+		<>
+			<FormProvider {...methods}>
+				<form>
+					<Box>
+						<Text fw={500} size="lg" mb="xs">
+							{t('withdraw_consent')}
+						</Text>
+						{withdrawConsentSchema.map((inputSchema: InputSchema) => (
+							<KbInputsRenderer
+								inputSchema={{
+									...inputSchema,
+									disabled:
+										(methods.formState.isSubmitting && !withdrawConsentModalOpened) ||
+										!!isConsentWithdrawn
+								}}
+								onInputChange={handleInputChange}
+								key={inputSchema.name}
+							/>
+						))}
+					</Box>
+				</form>
+			</FormProvider>
+			<PasswordVerificationModal
+				opened={withdrawConsentModalOpened}
+				close={handleCloseModal}
+				title={t('withdraw_consent')}
+				body={t('are_you_sure_you_want_to_withdraw')}
+				onSubmit={handleWithdrawConsentSubmit}
+			/>
+		</>
+	);
+};
+
+export default WithdrawConsentSection;

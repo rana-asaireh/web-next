@@ -903,18 +903,29 @@
 			}
 		},
 		{
-			"key": "org_structure_settings",
-			"translations": {
-				"AR": {
-					"name": "إعدادات هيكل المنظمة"
-				},
-				"EN": {
-					"name": "Org Structure Settings"
-				}
+		"key": "org_structure_settings",
+		"translations": {
+			"AR": {
+				"name": "إعدادات هيكل المنظمة"
+			},
+			"EN": {
+				"name": "Org Structure Settings"
 			}
-		},
-		{
-			"key": "job_templates",
+		}
+	},
+	{
+		"key": "validation",
+		"translations": {
+			"AR": {
+				"name": "المصادقة"
+			},
+			"EN": {
+				"name": "Validation"
+			}
+		}
+	},
+	{
+		"key": "job_templates",
 			"translations": {
 				"AR": {
 					"name": " قوالب الوظائف"

@@ -38,3 +38,19 @@ export const ADMIN_USERS_APIS = {
 	GET_ADMINS_LIST: '/admins',
 	GET_ADMIN_BY_ROLE_KEY: ({roleKey}: {roleKey: string}): string => `/admins?role_key=${roleKey}`
 };
+
+export const USER_SETTINGS_APIS = {
+	CHANGE_PASSWORD: '/users/change-password',
+	UPDATE_PROFILE_PICTURE: '/users/profile-picture',
+	GET_LOGIN_ACTIVITY: ({page}: {page: number}): string => `/users/user-session?page=${page}&sort=created_at:-1`,
+	GET_LOGIN_ACTIVITY_LIST: '/users/user-session',
+	LOGOUT_SESSION: ({sessionId}: {sessionId: string}): string => `/users/logout-user-session?session_id=${sessionId}`,
+	LOGOUT_ALL_SESSIONS: '/users/logout-user-sessions',
+	ENABLE_MULTI_FACTOR_AUTHENTICATION: '/auth/mfa/enable',
+	DISABLE_MULTI_FACTOR_AUTHENTICATION: '/auth/mfa/disable',
+	VERIFY_MULTI_FACTOR_AUTHENTICATION: '/auth/mfa/',
+	UPDATE_MICROSOFT_AUTH: ({action}: {action: string}): string => `/users/microsoft-auth/${action}`,
+	WITHDRAW_CONSENT: '/job-seeker/withdraw',
+	DELETE_ACCOUNT: '/job-seeker/account',
+	UPDATE_EMPLOYER_PROFILE: ({employerId}: {employerId: string}): string => `/employers/${employerId}`
+};

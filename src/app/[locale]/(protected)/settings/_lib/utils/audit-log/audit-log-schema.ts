@@ -6,6 +6,7 @@ import {AUDIT_LOG_API_LINKS} from '@settings/_lib/constants/api';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {IUserGroupAdmin} from '@users/_lib/models/users-group/users-group.interface';
+import {STANDARD_DATE_FORMAT} from '@core-adapter/_lib/constant/general';
 
 // Audit action types matching Angular constants
 export const AUDIT_ACTION_TYPE = {
@@ -66,7 +67,7 @@ export const getAuditLogFilterSchema = ({t}: {t: ITranslateFunction}): InputSche
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputDateFormatPattern: 'YYYY-MM-DD',
+			outputDateFormatPattern: STANDARD_DATE_FORMAT,
 			placeholder: t('select_placeholder'),
 			maxDate: new Date()
 		},
@@ -84,7 +85,7 @@ export const getAuditLogFilterSchema = ({t}: {t: ITranslateFunction}): InputSche
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputDateFormatPattern: 'YYYY-MM-DD',
+			outputDateFormatPattern: STANDARD_DATE_FORMAT,
 			placeholder: t('select_placeholder'),
 			maxDate: new Date()
 		},
@@ -124,7 +125,7 @@ export const getSecurityAuditLogFilterSchema = ({t}: {t: ITranslateFunction}): I
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputDateFormatPattern: 'YYYY-MM-DD',
+			outputDateFormatPattern: STANDARD_DATE_FORMAT,
 			placeholder: t('select_placeholder'),
 			maxDate: new Date()
 		},
@@ -142,7 +143,7 @@ export const getSecurityAuditLogFilterSchema = ({t}: {t: ITranslateFunction}): I
 			},
 			inputType: INPUT_TYPE.DATE_PICKER,
 			isFilterInput: true,
-			outputDateFormatPattern: 'YYYY-MM-DD',
+			outputDateFormatPattern: STANDARD_DATE_FORMAT,
 			placeholder: t('select_placeholder'),
 			maxDate: new Date()
 		}
