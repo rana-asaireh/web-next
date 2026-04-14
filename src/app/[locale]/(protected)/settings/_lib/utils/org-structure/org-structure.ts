@@ -306,7 +306,6 @@ export const getOrgStructureMultiTabsTranslationsDefaults = ({
 		)
 	};
 };
-
 export const generateOrgStructurePayload = ({
 	data,
 	defaultLangAbbr,
@@ -409,7 +408,6 @@ export const formatOrgUnitApprovers = ({
 
 	return [String(detail)];
 };
-
 export const extractApproverIds = ({approverData}: {approverData: IApproverData | undefined}): string[] => {
 	return (approverData?.approvers || []).flatMap((stage) => stage.admins?.map((admin) => admin._id) || []);
 };
@@ -423,7 +421,6 @@ export const extractApproverLevels = ({
 		admins: stage.admins?.map((admin) => admin._id) || []
 	}));
 };
-
 export const buildApproverPayload = ({
 	isMultiLevel,
 	levels,
@@ -450,7 +447,6 @@ export const buildApproverPayload = ({
 		approversLevelsCounter
 	};
 };
-
 export const mapOrgUnitInitialValuesToFormData = ({
 	initialValues: {
 		name,
@@ -463,9 +459,11 @@ export const mapOrgUnitInitialValuesToFormData = ({
 		job_vacancy_approvers,
 		offer_requisition_approvers,
 		can_assign_recruiter
-	}
+	},
+	isMultiLevelApproversEnabled = false
 }: {
 	initialValues: Partial<IOrgUnit>;
+	isMultiLevelApproversEnabled: boolean;
 }): IOrgUnitFormData => {
 	return {
 		name: name || '',
@@ -475,27 +473,30 @@ export const mapOrgUnitInitialValuesToFormData = ({
 		hiring_managers: hiring_managers?.map((hiringManager) => hiringManager._id) || [],
 		business_partners: business_partners?.map((businessPartner) => businessPartner._id) || [],
 		approvers: extractApproverIds({approverData: approvers}),
-		approvers_multi_level: !!approvers?.multi_level,
+		approvers_multi_level: isMultiLevelApproversEnabled && !!approvers?.multi_level,
 		approvers_levels: extractApproverLevels({approverData: approvers}),
-		approvers_counter: approvers?.multi_level ? approvers?.approvers?.length || 0 : 0,
+		approvers_counter:
+			isMultiLevelApproversEnabled && approvers?.multi_level ? approvers?.approvers?.length || 0 : 0,
 		job_vacancy_approvers: extractApproverIds({approverData: job_vacancy_approvers}),
-		job_vacancy_approvers_multi_level: !!job_vacancy_approvers?.multi_level,
+		job_vacancy_approvers_multi_level: isMultiLevelApproversEnabled && !!job_vacancy_approvers?.multi_level,
 		job_vacancy_approvers_levels: extractApproverLevels({approverData: job_vacancy_approvers}),
-		job_vacancy_approvers_counter: job_vacancy_approvers?.multi_level
-			? job_vacancy_approvers?.approvers?.length || 0
-			: 0,
+		job_vacancy_approvers_counter:
+			isMultiLevelApproversEnabled && job_vacancy_approvers?.multi_level
+				? job_vacancy_approvers?.approvers?.length || 0
+				: 0,
 		offer_requisition_approvers: extractApproverIds({approverData: offer_requisition_approvers}),
-		offer_requisition_approvers_multi_level: !!offer_requisition_approvers?.multi_level,
+		offer_requisition_approvers_multi_level:
+			isMultiLevelApproversEnabled && !!offer_requisition_approvers?.multi_level,
 		offer_requisition_approvers_levels: extractApproverLevels({
 			approverData: offer_requisition_approvers
 		}),
-		offer_requisition_approvers_counter: offer_requisition_approvers?.multi_level
-			? offer_requisition_approvers?.approvers?.length || 0
-			: 0,
+		offer_requisition_approvers_counter:
+			isMultiLevelApproversEnabled && offer_requisition_approvers?.multi_level
+				? offer_requisition_approvers?.approvers?.length || 0
+				: 0,
 		can_assign_recruiter: !!can_assign_recruiter
 	};
 };
-
 export const mapOrgUnitFormDataToPayload = ({
 	values: {
 		name,
