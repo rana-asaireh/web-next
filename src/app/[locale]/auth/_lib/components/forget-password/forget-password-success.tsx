@@ -16,7 +16,7 @@ const ForgetPasswordSuccess: React.FC<{
 }> = ({email, emailType}) => {
 	const t = useTranslations('auth');
 	const router = useRouter();
-	const highlightedType = t(`forget_password_success.${emailType}`);
+	const highlightedType = t(`${emailType}_success`);
 
 	return (
 		<AuthInfoSection>
@@ -26,24 +26,24 @@ const ForgetPasswordSuccess: React.FC<{
 				</Box>
 				<Stack gap="xs">
 					<Title fz={48} c="black">
-						{t('forget_password_page.check_your_email')}
+						{t('check_your_email')}
 						<Text ms="xs" display="inline-flex" c="primary.5" fw="normal" inherit>
 							{highlightedType}.
 						</Text>
 					</Title>
 					<Text fz={18} mt="xs">
-						{t('forget_password_page.sent_email')}
+						{t('sent_email')}
 						<Text mx="xs" component="span" c="primary.5" fw={600}>
 							{email}
 						</Text>
-						{t('forget_password_page.instructions')} {highlightedType}.
+						{t('instructions')} {highlightedType}.
 					</Text>
 				</Stack>
 				<Box>
 					<KbButton
 						schema={{
 							fullWidth: false,
-							label: t('forget_password_page.go_home'),
+							label: t('go_home'),
 							size: 'lg'
 						}}
 						onClick={() =>

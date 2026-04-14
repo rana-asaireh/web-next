@@ -17,22 +17,6 @@
 		"login_title": "تسجيل الدخول إلى حسابك",
 		"login_subtitle": "مرحباً بعودتك! يرجى إدخال التفاصيل الخاصة بك.",
 		"forget_password": "نسيت كلمة المرور",
-		"forget_password_page": {
-			"dont_worry": "لا تقلق، قد تحدث.",
-			"reset_line": "أعد تعيين <highlight>{type}</highlight> هنا.",
-			"resetPassword": "نسيت كلمة المرور",
-			"resetMFA": "المعامل الثنائي",
-			"forget_pass_note": "الرجاء إدخال البريد المرتبط بعنوانك.",
-			"submit": "إرسال",
-			"check_your_email": "تحقق من بريدك الإلكتروني لإعادة تعيين",
-			"sent_email": "تم إرسال بريد إلكتروني إلى",
-			"instructions": "مع تعليمات لإعادة تعيين",
-			"go_home": "الذهاب للرئيسية"
-		},
-		"forget_password_success": {
-			"resetMFA": "رمز المصادقة المتعددة",
-			"resetPassword": "كلمة المرور"
-		},
 		"not_user": "هذا الحساب غير موجود.",
 		"users_delegations": "المستخدمون المفوضون",
 		"switch_to_jobseeker": "تبديل الى باحث عن العمل",
@@ -45,6 +29,18 @@
 		"agency": "وكالة",
 		"system": "النظام",
 		"back_to_my_account": "العودة إلى حسابي",
-		"comma": "، "
+		"comma": "، ",
+		"dont_worry": "لا تقلق، قد تحدث.",
+		"reset_line": "أعد تعيين <highlight>{type}</highlight> هنا.",
+		"resetPassword": "نسيت كلمة المرور",
+		"resetMFA": "المعامل الثنائي",
+		"forget_pass_note": "الرجاء إدخال البريد المرتبط بعنوانك.",
+		"submit": "إرسال",
+		"check_your_email": "تحقق من بريدك الإلكتروني لإعادة تعيين",
+		"sent_email": "تم إرسال بريد إلكتروني إلى",
+		"instructions": "مع تعليمات لإعادة تعيين",
+		"go_home": "الذهاب للرئيسية",
+		"resetMFA_success": "رمز المصادقة المتعددة",
+		"resetPassword_success": "كلمة المرور"
 	}
 }
