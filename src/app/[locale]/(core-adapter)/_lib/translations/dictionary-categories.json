@@ -880,17 +880,17 @@
 				}
 			}
 		},
-      {
-        "key": "graduates_search",
-        "translations": {
-          "AR": {
-            "name": "البحث عن الخريجين"
-          },
-          "EN": {
-            "name": "Graduates Search"
-          }
-        }
-      },
+		{
+			"key": "graduates_search",
+			"translations": {
+				"AR": {
+					"name": "البحث عن الخريجين"
+				},
+				"EN": {
+					"name": "Graduates Search"
+				}
+			}
+		},
 		{
 			"key": "granted_users",
 			"translations": {
@@ -1055,28 +1055,39 @@
 					"name": "Courses"
 				}
 			}
-      },
-	  {
-		"key": "benefits_and_deductions",
-		"translations": {
-		  "AR": {
-			"name": "المزايا والخصومات"
-		  },
-		  "EN": {
-			"name": "Benefits and Deductions"
-		  }
+		},
+		{
+			"key": "currency_exchange",
+			"translations": {
+				"AR": {
+					"name": "صرف العملات"
+				},
+				"EN": {
+					"name": "Currency Exchange"
+				}
+			}
+		},
+		{
+			"key": "benefits_and_deductions",
+			"translations": {
+				"AR": {
+					"name": "المزايا والخصومات"
+				},
+				"EN": {
+					"name": "Benefits and Deductions"
+				}
+			}
+		},
+		{
+			"key": "alert_templates",
+			"translations": {
+				"AR": {
+					"name": "قوالب الإشعارات"
+				},
+				"EN": {
+					"name": "Alert Templates"
+				}
+			}
 		}
-      },
-      {
-        "key": "alert_templates",
-        "translations": {
-          "AR": {
-            "name": "قوالب الإشعارات"
-          },
-          "EN": {
-            "name": "Alert Templates"
-          }
-        }
-	  }
 	]
 }

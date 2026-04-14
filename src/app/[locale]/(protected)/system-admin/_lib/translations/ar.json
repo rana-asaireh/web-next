@@ -1,4 +1,50 @@
 {
+	"screen_visibility": {
+		"screen_visibility": "إظهار الشاشات",
+		"submit": "حفظ",
+		"updated_successfully": "تم تحديث إظهار الشاشات بنجاح"
+	},
+	"currency_exchange": {
+		"create_new": "إنشاء جديد",
+		"add_currency": "إضافة تحويل عملة",
+		"edit_currency": "تعديل تحويل عملة",
+		"close": "إغلاق",
+		"submit": "حفظ",
+		"cancel": "إلغاء",
+		"from_currency": "من عملة",
+		"to_currency": "إلى عملة",
+		"exchange_rate": "سعر الصرف",
+		"enter": "أدخل",
+		"select": "اختر",
+		"created_on": "تاريخ الإنشاء",
+		"created_successfully": "تم إنشاء تحويل العملة بنجاح",
+		"updated_successfully": "تم تحديث تحويل العملة بنجاح",
+		"restore_title": "",
+		"restore_content": ""
+	},
+	"subscription_expiry": {
+		"subscription_expiry_date": "تاريخ انتهاء الاشتراك",
+		"display_the_notification": "عرض الإشعار",
+		"days_after_expiry": "عدد الأيام بعد الانتهاء",
+		"enable_expired_system": "تفعيل النظام بعد انتهاء الاشتراك",
+		"enable_display_notification": "تفعيل عرض الإشعارات",
+		"user_role": "دور المستخدم",
+		"select": "اختار",
+		"start_date": "تاريخ البدء",
+		"end_date": "تاريخ الانتهاء",
+		"update": "تحديث",
+		"settings_updated_successfully": "تم تحديث إعدادات انتهاء الاشتراك بنجاح",
+		"contact_emails": "بريد التواصل",
+		"email_id": "عنوان البريد الإلكتروني",
+		"account_manager": "مدير الحساب",
+		"add_contact_email": "إضافة بريد تواصل",
+		"minimum_date_is_date": "الحد الأدنى للتاريخ هو {date,date,dayMonthYear}",
+		"field_must_be_less_than": "{field} يجب ان يكون اقل من",
+		"field_must_be_more_than": "{field} يجب ان يكون اكبر من",
+		"phone_number": "رقم الهاتف",
+		"name": "الاسم",
+		"enter": "ادخل"
+	},
 	"technical_support": {
 		"technical_support_settings": "إعدادات الدعم الفني",
 		"change_email": "تغيير البريد الإلكتروني",
@@ -20,33 +66,5 @@
 		"confirmation": "تأكيد",
 		"submit": "إرسال",
 		"close": "إغلاق"
-	},
-    "screen_visibility": {
-        "screen_visibility": "إظهار الشاشات",
-        "submit": "حفظ",
-        "updated_successfully": "تم تحديث إظهار الشاشات بنجاح"
-    },
-  "subscription_expiry": {
-    "subscription_expiry_date": "تاريخ انتهاء الاشتراك",
-    "display_the_notification": "عرض الإشعار",
-    "days_after_expiry": "عدد الأيام بعد الانتهاء",
-    "enable_expired_system": "تفعيل النظام بعد انتهاء الاشتراك",
-    "enable_display_notification": "تفعيل عرض الإشعارات",
-    "user_role": "دور المستخدم",
-    "select": "اختار",
-    "start_date": "تاريخ البدء",
-    "end_date": "تاريخ الانتهاء",
-    "update": "تحديث",
-    "settings_updated_successfully": "تم تحديث إعدادات انتهاء الاشتراك بنجاح",
-    "contact_emails": "بريد التواصل",
-    "email_id": "عنوان البريد الإلكتروني",
-    "account_manager": "مدير الحساب",
-    "add_contact_email": "إضافة بريد تواصل",
-    "minimum_date_is_date": "الحد الأدنى للتاريخ هو {date,date,dayMonthYear}",
-    "field_must_be_less_than": "{field} يجب ان يكون اقل من",
-    "field_must_be_more_than": "{field} يجب ان يكون اكبر من",
-    "phone_number": "رقم الهاتف",
-    "name": "الاسم",
-    "enter": "ادخل"
-  }
+	}
 }

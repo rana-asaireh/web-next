@@ -136,9 +136,9 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('currency_exchange'),
 			icon: IconArrowsExchange,
-			route: SYSTEM_ADMIN_ROUTES.CURRENCY_RATE,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewCurrencyRateTab(),
-			routesToActivate: []
+			route: getRouteWithLocale({route: SYSTEM_ADMIN_ROUTES.CURRENCY_RATES}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewCurrencyRateTab({user}),
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.CURRENCY_RATES]
 		},
 		{
 			label: t('edit_landing_page'),
