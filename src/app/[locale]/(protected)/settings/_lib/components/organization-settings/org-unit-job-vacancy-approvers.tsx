@@ -1,0 +1,72 @@
+'use client';
+
+import {ReactNode} from 'react';
+import {useTranslations} from 'next-intl';
+import {Flex, InputLabel, Stack} from '@mantine/core';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {formatApproversToOptions} from '@settings/_lib/utils/org-structure/org-structure';
+import MultiSelectionDropdownApprovers from '@settings/_lib/components/dynamic-levels-form/multi-selection-dropdown-approvers/multi-selection-dropdown-approvers';
+import {useOrgUnitApprover} from '@settings/_lib/hooks/organization-settings/org-structure/use-org-unit-approver';
+import {Control, FieldValues, UseFormSetValue} from 'react-hook-form';
+
+const OrgUnitJobVacancyApprovers = (): ReactNode => {
+	const t = useTranslations('org_structure_settings');
+	const {control, setValue, isMultiLevel, config, apiUrl, multiLevelFieldName} = useOrgUnitApprover({
+		name: 'job_vacancy_approvers',
+		levelsName: 'job_vacancy_approvers_levels',
+		counterName: 'job_vacancy_approvers_counter',
+		label: t('job_vacancy_approvers')
+	});
+
+	return (
+		<Stack gap="xs">
+			<Flex justify="space-between" align="center">
+				<InputLabel>{`${config.label} ${t('you_can_select_multiple')}`}</InputLabel>
+				<KbInputsRenderer
+					inputSchema={{
+						inputType: INPUT_TYPE.SWITCH,
+						name: multiLevelFieldName,
+						label: t('multi_approval')
+					}}
+				/>
+			</Flex>
+
+			{isMultiLevel ? (
+				<MultiSelectionDropdownApprovers
+					name={config.name}
+					counterName={config.counterName}
+					control={control as unknown as Control<FieldValues>}
+					setValue={setValue as unknown as UseFormSetValue<FieldValues>}
+					label={t('number_of_approvers')}
+					dropdownConfig={{
+						api: apiUrl,
+						searchTermKey: 'name'
+					}}
+					t={t}
+				/>
+			) : (
+				<KbInputsRenderer
+					inputSchema={{
+						inputType: INPUT_TYPE.DROPDOWN,
+						name: 'job_vacancy_approvers',
+						label: '',
+						placeholder: t('select'),
+						clearable: true,
+						multiselect: true,
+						searchable: true,
+						SWRConfig,
+						options: ({data}) => formatApproversToOptions({data}),
+						dropdownConfig: {
+							api: apiUrl,
+							searchTermKey: 'name'
+						}
+					}}
+				/>
+			)}
+		</Stack>
+	);
+};
+
+export default OrgUnitJobVacancyApprovers;

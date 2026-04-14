@@ -14,6 +14,7 @@ import {
 	IconSettings,
 	IconSettings2,
 	IconTool,
+	IconCalendarCancel,
 	IconUser,
 	IconWorld,
 	IconLayoutRows,
@@ -48,6 +49,7 @@ import {
 	EVALUATION_FORM_ROUTES,
 	USERS_SETTINGS_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES,
+	BENEFITS_AND_DEDUCTIONS_ROUTES,
 	HIRING_PROGRAM_ROUTES,
 	SETTINGS_SURVEY_BUILDER_ROUTES,
 	INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_ROUTES,
@@ -78,6 +80,7 @@ import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.permissions';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
+import {ALERT_TEMPLATES_ROUTES} from '@settings/_lib/constants/alert-templates.constant';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -122,7 +125,9 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('screen_visibility'),
 			icon: IconLayoutRows,
-			route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY,
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY
+			}),
 			...SYSTEM_ADMIN_PERMISSIONS.canViewScreenVisibilityTab({user}),
 			routesToActivate: []
 		},
@@ -178,6 +183,15 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			route: SYSTEM_ADMIN_ROUTES.EMAIL_LOG,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewEmailLogTab(),
 			routesToActivate: []
+		},
+		{
+			label: t('subscription_expiry'),
+			icon: IconCalendarCancel,
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_ROUTES.SUBSCRIPTION_EXPIRY
+			}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewSubscriptionExpiry(),
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.SUBSCRIPTION_EXPIRY]
 		},
 		{
 			label: t('customization'),
@@ -329,11 +343,7 @@ export const mainSideNavLinkAdminUser = ({
 			route: getRouteWithLocale({
 				route: AGENCY_ROUTES.AGENCY_LIST
 			}),
-			routesToActivate: [
-				AGENCY_ROUTES.AGENCY_LIST,
-				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
-				AGENCY_ROUTES.AGENCY_DETAILS
-			],
+			routesToActivate: [AGENCY_ROUTES.AGENCY_LIST, AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
 			isVisible: AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
@@ -416,8 +426,6 @@ export const mainSideNavLinkAdminUser = ({
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
 				STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST,
-				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE,
-				ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE,
 				USERS_SETTINGS_ROUTES.GRANTED_USERS,
 				SETTINGS_ROUTES.USER_ROLES_CREATE,
 				SETTINGS_ROUTES.USER_ROLES_UPDATE,
@@ -425,6 +433,7 @@ export const mainSideNavLinkAdminUser = ({
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_CREATE,
 				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES,
 				OFFER_SETTINGS_ROUTES.SALARY_SCALE_STRUCTURE,
 				OFFER_SETTINGS_ROUTES.SALARY_SCALE_UNITS,
 				HIRING_PROGRAM_ROUTES.LIST,
@@ -465,7 +474,19 @@ export const mainSideNavLinkAdminUser = ({
 				EVALUATION_FORM_ROUTES.LAYOUT,
 				EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 				EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE,
-				COMPANIES_ROUTES.COMPANIES_LIST
+				COMPANIES_ROUTES.COMPANIES_LIST,
+				EVALUATION_FORM_ROUTES.LIST,
+				EVALUATION_FORM_ROUTES.CREATE,
+				EVALUATION_FORM_ROUTES.UPDATE,
+				EVALUATION_FORM_ROUTES.THEME,
+				OFFER_SETTINGS_ROUTES.ROUTING_DOCS_LIST,
+				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.CREATE_ORG_STRUCTURE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
+				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE,
+				BENEFITS_AND_DEDUCTIONS_ROUTES.LIST,
+				BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE,
+				BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE
 			],
 			isVisible:
 				ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({

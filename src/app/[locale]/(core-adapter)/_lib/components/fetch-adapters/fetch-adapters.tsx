@@ -1,6 +1,6 @@
 'use client';
 
-import {ReactNode, useEffect} from 'react';
+import {ReactNode, useEffect, useState} from 'react';
 import {usePathname, useRouter} from 'next/navigation';
 import {
 	handleBlobErrorResponse,
@@ -14,6 +14,8 @@ import {convertApiErrorToInputError} from '@errors/_lib/utils/general';
 import {IFieldError} from '@errors/_lib/model/general';
 import {useTranslations} from 'next-intl';
 import {GENERAL_ERRORS} from '@errors/_lib/constants/constants';
+import PageLoading from '@locale/loading';
+import {MantineProvider} from '@mantine/core';
 
 /**
  * Global Fetch Error Adapter
@@ -23,6 +25,7 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 	const t = useTranslations('others');
 	const router = useRouter();
 	const pathname = usePathname();
+	const [ready, setReady] = useState(false);
 
 	useEffect(() => {
 		let isHandlingSessionError = false;
@@ -75,7 +78,17 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 
 					return Promise.reject(new Errors({errors}));
 				}
-				// 6. General fallback API error
+				// 6. handle forced logout for specific status code (e.g., 419)
+				else if (statusCode === HttpResponseStatus.FORCED_LOGOUT) {
+					await handleSessionError({
+						message: message as string,
+						router,
+						pathname,
+						t
+					});
+				}
+
+				// 7. General fallback API error
 				else if (
 					statusCode &&
 					![HttpResponseStatus.INPUT_VALIDATION_ERROR, HttpResponseStatus.NOT_AUTHORIZED].includes(
@@ -92,7 +105,16 @@ const FetchAdapters = ({children}: {children: ReactNode}): ReactNode => {
 				return Promise.reject(errorData);
 			}
 		);
+		setReady(true);
 	}, [router]);
+
+	if (!ready) {
+		return (
+			<MantineProvider>
+				<PageLoading />
+			</MantineProvider>
+		);
+	}
 
 	return <>{children}</>;
 };

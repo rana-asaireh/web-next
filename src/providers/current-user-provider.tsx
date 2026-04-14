@@ -21,14 +21,15 @@ const UserContext = createContext<
 
 export const UserProvider = ({
 	children,
-	isLoadingSettings
+	isWebSiteSettingsLoaded
 }: {
 	children: React.ReactNode;
-	isLoadingSettings?: boolean;
+	isWebSiteSettingsLoaded?: boolean;
 }): JSX.Element => {
 	const {currentUserPermissions: permissions, userLightData, userFullData, loading} = useCurrentUser();
 	const {isAllowedToAccessRoute, isPermissionCheckComplete} = useLayoutGuard({
-		userFullData: {...userFullData, permissions, accessToken: userLightData?.accessToken} as IUserFullData
+		userFullData: {...userFullData, permissions, accessToken: userLightData?.accessToken} as IUserFullData,
+		isWebSiteSettingsLoaded
 	});
 	const pathname = usePathname();
 
@@ -49,7 +50,7 @@ export const UserProvider = ({
 	// This eliminates the flash of unauthorized content during authentication flow
 	const shouldRenderChildren = isPermissionCheckComplete && isAllowedToAccessRoute;
 
-	const pageLoading = loading || !isPermissionCheckComplete || isLoadingSettings;
+	const pageLoading = loading || !isPermissionCheckComplete || !isWebSiteSettingsLoaded;
 
 	// Sync cookie with storage - redirect to auth if no user is found
 	useEffect(() => {

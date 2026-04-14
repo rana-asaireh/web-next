@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import {KbNoResultWrapper as KbNoResultWrapperCore} from '@bloovo/web-core/ui';
 import NoResultIcon from '@public/svg/no-result-found.svg';
+import {TextProps} from '@mantine/core';
 
 /**
  * No Results Found
@@ -19,10 +20,14 @@ import NoResultIcon from '@public/svg/no-result-found.svg';
 
 export const KbNoResultWrapper = ({
 	icon,
-	background
+	background,
+	label,
+	labelSchema
 }: {
 	icon?: React.ReactNode;
 	background?: string;
+	label?: string;
+	labelSchema?: TextProps;
 }): React.ReactElement => {
 	const imageIcon = icon ?? <Image src={NoResultIcon} alt="No results" width={152} height={152} priority />;
 
@@ -30,7 +35,8 @@ export const KbNoResultWrapper = ({
 		<KbNoResultWrapperCore
 			icon={imageIcon}
 			background={background || 'transparent'}
-			labelSchema={{fw: '500', size: 'lg', c: 'black'}}
+			label={label}
+			labelSchema={labelSchema || {fw: '500', size: 'lg', c: 'black'}}
 			withShadow={false}
 		/>
 	);

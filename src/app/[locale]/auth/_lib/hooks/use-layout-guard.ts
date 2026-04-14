@@ -11,7 +11,6 @@ import {
 } from '@auth/_lib/utils/routes-management';
 import {AUTH_ROUTES, PUBLIC_RESTRICTED_ROUTES, ROUTES} from '@auth/_lib/constants/routes.constants';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {setSessionStorage} from '@bloovo/web-core/utils';
 import {hasUserInStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 
@@ -46,9 +45,11 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
  */
 
 export const useLayoutGuard = ({
-	userFullData
+	userFullData,
+	isWebSiteSettingsLoaded
 }: {
 	userFullData: IUserFullData | undefined;
+	isWebSiteSettingsLoaded?: boolean;
 }): {
 	isAllowedToAccessRoute: boolean;
 	isPermissionCheckComplete: boolean;
@@ -75,11 +76,6 @@ export const useLayoutGuard = ({
 	const isPublicRestricted = isPublicRestrictedRoute({pathname: pathnameWithoutLocale});
 
 	const handleUnauthorizedRedirect = () => {
-		setSessionStorage({
-			name: 'routeToRedirect',
-			value: `${pathname}${window.location.search}`,
-			withStringify: false
-		});
 		const isAuthenticated = !!userFullData?.accessToken;
 		router.replace(isAuthenticated ? getRouteWithLocale({route: ROUTES.NOT_FOUND}) : ANGULAR_ROUTES.AUTH);
 	};
@@ -89,6 +85,11 @@ export const useLayoutGuard = ({
 	} //TODO: to be reomved after implementing Landing page
 
 	useLayoutEffect(() => {
+		if (!isWebSiteSettingsLoaded) {
+			setIsPermissionCheckComplete(false);
+
+			return;
+		}
 		// Public routes are always accessible
 		// Auth-restricted pages are accessible only if user is not logged in
 		if (isPublic || isAuthPage) {
@@ -141,7 +142,7 @@ export const useLayoutGuard = ({
 
 		// Redirect unauthorized users to 404
 		if (!isAllowed) handleUnauthorizedRedirect();
-	}, [userFullData, pathname, isPublic, isAuthPage, websiteSettings]);
+	}, [userFullData, pathname, isPublic, isAuthPage, websiteSettings, isWebSiteSettingsLoaded]);
 
 	return {
 		isAllowedToAccessRoute,

@@ -1,7 +1,7 @@
 {
 	"core": {
 		"create_option": "إنشاء {value}",
-		"comma": "،",
+		"comma": "، ",
 		"select": "اختر",
 		"conditional_validation":"فشل التحقق",
 		"access_denied": "تم رفض الوصول.",
@@ -287,8 +287,9 @@
 		"customization": "المخصص",
 		"email_log": "سجل البريد الإلكتروني",
 		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
-		"completed_shared_applicants": "المتقدمون المشاركون المكتملون"
-	},
+		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
+      "subscription_expiry": "انتهاء الاشتراك"
+    },
 	"others": {
 		"offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",
 		"api_error": "حدث خطأ API",
@@ -296,6 +297,7 @@
 		"expired_system": "انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام",
 		"account_banned": "تم تقييد هذا الملف الشخصي. يرجى التواصل مع الدعم لمزيد من المعلومات.",
 		"session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول",
+		"force_logout": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى",
 		"on": "في",
 		"submit": "إرسال",
 		"close": "اغلاق"

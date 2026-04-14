@@ -1,7 +1,7 @@
 {
 	"core": {
 		"create_option": "create {value}",
-		"comma": ",",
+		"comma": ", ",
 		"access_denied": "Access denied.",
 		"select": "Select",
 		"conditional_validation":"Validation failed",
@@ -278,7 +278,8 @@
 		"login_providers": "Login Providers",
 		"customization": "Customization",
 		"email_log": "Email Log",
-		"companies": "Companies"
+		"companies": "Companies",
+		"subscription_expiry": "Subscription Expiry"
 	},
 	"others": {
 		"offline_error": "You're offline. Please check your internet connection.",
@@ -289,6 +290,7 @@
 		"session_interrupted": "Session interrupted, please login again",
 		"on": "on",
 		"submit": "Submit",
-		"close": "Close"
+		"close": "Close",
+ 		"force_logout": "Your session has expired. Please log in again"
 	}
 }
