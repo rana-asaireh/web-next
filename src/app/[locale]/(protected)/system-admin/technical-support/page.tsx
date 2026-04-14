@@ -1,7 +1,7 @@
 import React from 'react';
 import {Divider, Paper, Stack, Text} from '@mantine/core';
-import {TechnicalSupportChangeEmailForm} from '@system-admin/_lib/components/technical-support/technical-support-change-email-form';
-import {TechnicalSupportDeleteRecordsForm} from '@system-admin/_lib/components/technical-support/technical-support-delete-records-form';
+import {TechnicalSupportChangeEmailForm} from '@locale/(protected)/system-admin/_lib/components/technical-support/technical-support-change-email-form';
+import {TechnicalSupportDeleteRecordsForm} from '@locale/(protected)/system-admin/_lib/components/technical-support/technical-support-delete-records-form';
 import {useTranslations} from 'next-intl';
 
 const TechnicalSupportPage: React.FC = () => {

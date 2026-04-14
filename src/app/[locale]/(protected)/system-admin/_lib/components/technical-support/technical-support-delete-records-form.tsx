@@ -7,8 +7,8 @@ import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
-import {useTechnicalSupportDeleteRecordsForm} from '@system-admin/_lib/hooks/technical-support/use-technical-support-delete-records-form';
-import {TechnicalSupportDeletePasswordModal} from '@system-admin/_lib/components/technical-support/technical-support-delete-password-modal';
+import {useTechnicalSupportDeleteRecordsForm} from '@locale/(protected)/system-admin/_lib/hooks/technical-support/use-technical-support-delete-records-form';
+import {TechnicalSupportDeletePasswordModal} from '@locale/(protected)/system-admin/_lib/components/technical-support/technical-support-delete-password-modal';
 
 export const TechnicalSupportDeleteRecordsForm = (): React.ReactElement => {
 	const t = useTranslations('technical_support');

@@ -1,5 +1,5 @@
 import {IGuards} from '@auth/_lib/models/guard.interface';
-import {isAllowedToAccessTechnicalSupportPage} from '@system-admin/technical-support/_guard/guard';
+import {isAllowedToAccessTechnicalSupportPage} from '@locale/(protected)/system-admin/technical-support/_guard/guard';
 import {SYSTEM_ADMIN_ROUTES} from './constants/routes.constants';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isAllowedToAccessScreenVisibilityPage} from '@system-admin/screen-visibility/_guard/guard';

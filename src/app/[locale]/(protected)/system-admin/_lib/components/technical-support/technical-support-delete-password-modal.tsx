@@ -7,7 +7,7 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useTechnicalSupportDeletePasswordModal} from '@system-admin/_lib/hooks/technical-support/use-technical-support-delete-password-modal';
+import {useTechnicalSupportDeletePasswordModal} from '@locale/(protected)/system-admin/_lib/hooks/technical-support/use-technical-support-delete-password-modal';
 import {ITechnicalSupportDeletePasswordModalProps} from '@system-admin/_lib/models/technical-support.interface';
 
 export const TechnicalSupportDeletePasswordModal = ({

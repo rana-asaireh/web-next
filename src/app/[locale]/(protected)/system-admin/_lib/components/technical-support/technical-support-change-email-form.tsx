@@ -7,7 +7,7 @@ import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useTranslations} from 'next-intl';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useTechnicalSupportChangeEmailForm} from '@system-admin/_lib/hooks/technical-support/use-technical-support-change-email-form';
+import {useTechnicalSupportChangeEmailForm} from '@locale/(protected)/system-admin/_lib/hooks/technical-support/use-technical-support-change-email-form';
 
 export const TechnicalSupportChangeEmailForm = (): React.ReactElement => {
 	const t = useTranslations('technical_support');
