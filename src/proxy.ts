@@ -13,6 +13,7 @@ import {
 	ROUTES
 } from '@auth/_lib/constants/routes.constants';
 import {getDefaultRoute} from '@auth/_lib/utils/routes-management';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 
 /**
  * Middleware function that handles routing based on user authentication and locale.
@@ -110,10 +111,14 @@ const proxy = async (request: NextRequest): Promise<Response | ReturnType<typeof
 		}
 
 		if (isProtectedRoute && !isAuthenticated) {
+			const redirectTo = request.nextUrl.pathname + request.nextUrl.search;
+			url.searchParams.set('routeToRedirect', redirectTo);
+
 			return redirectToPage({
 				url,
 				locale,
-				target: ROUTES.LOGIN
+				withLocale: false,
+				target: ANGULAR_ROUTES.AUTH
 			});
 		}
 	}
