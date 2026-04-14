@@ -1,31 +1,38 @@
-FROM node:20.15.1 AS build
+FROM node:20 AS build
 
 WORKDIR /application
 
-# Read NPM_TOKEN securely from Docker BuildKit secret file
-RUN --mount=type=secret,id=npm_token \
-    mkdir -p ~/.npm && \
-    echo "@bloovo:registry=https://npm.pkg.github.com/" > ~/.npmrc && \
-    echo "//npm.pkg.github.com/:_authToken=$(cat /run/secrets/npm_token)" >> ~/.npmrc
-
+# Copy package files and install deps with npm token from BuildKit secret
 COPY package*.json ./
-RUN npm install && rm ~/.npmrc
 
+RUN --mount=type=secret,id=npm_token \
+    --mount=type=cache,target=/root/.npm \
+    echo "@bloovo:registry=https://npm.pkg.github.com/" > ~/.npmrc && \
+    echo "//npm.pkg.github.com/:_authToken=$(cat /run/secrets/npm_token)" >> ~/.npmrc && \
+    npm install && \
+    rm -f ~/.npmrc
 
 COPY . ./
-RUN npm run build 
 
-FROM node:20.15.1-slim AS Production
+ENV NODE_OPTIONS=--max-old-space-size=8192
 
-RUN echo "deb http://archive.debian.org/debian stretch main contrib non-free" > /etc/apt/sources.list
-RUN apt-get update &&\
-    apt-get install -y gettext vim
+RUN npm run build && \
+    rm -rf .next/cache .next/trace
+
+# ── Runtime stage ────────────────────────────────────────────────────────────
+FROM platformatic/node-caged:25-slim AS production
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /application
 
-COPY --from=build /application/.env.production ./
-COPY --from=build /application/next.config.mjs ./
+# Standalone output: server.js + minimal node_modules + .next
+COPY --from=build /application/.next/standalone ./
+COPY --from=build /application/.next/static ./.next/static
 COPY --from=build /application/public ./public
-COPY --from=build /application/.next ./.next
-COPY --from=build /application/node_modules ./node_modules
+COPY --from=build /application/.env.production ./
 COPY --from=build /application/synced-translations-payload.json ./
+
+CMD ["node", "server.js"]
