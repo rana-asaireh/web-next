@@ -5,6 +5,7 @@ import {hasPermissions, hasSuperAdminPermission} from '@users/_lib/utils/user-pe
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
 import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
+import {isAgency} from '@users/_lib/utils/user-type';
 
 export const AGENCY_PERMISSIONS = {
 	canViewAgencyPage: ({
@@ -45,9 +46,10 @@ export const AGENCY_PERMISSIONS = {
 	},
 	canViewAgencyDetails: ({user}: {user: IUserFullData}): IKbProtectedItem => {
 		const {permissions: userPermissions, type} = user || {};
+		const isAgencyUser = isAgency({userType: type});
 
 		return {
-			isVisible: hasSuperAdminPermission({userPermissions}) || type === 'Agency'
+			isVisible: hasSuperAdminPermission({userPermissions}) || isAgencyUser
 		};
 	}
 };

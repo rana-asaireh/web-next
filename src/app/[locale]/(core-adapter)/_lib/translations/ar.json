@@ -134,15 +134,16 @@
 		"start_date": "تاريخ بدء الدورة",
 		"end_date": "تاريخ انتهاء الدورة",
 		"visible_to_candidates": "مرئي للمرشحين",
-		"internal_course": "دورة داخلية"
+		"internal_course": "دورة داخلية",
+		"functional_area": "المجال الوظيفي",
+		"job_type": " نوع الوظيفة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
 		"courses": "الدورات",
 		"dashboard": "لوحة التحكم",
 		"jobs": "الوظائف",
-		"courses": "الدورات",
-		"my_courses": "دوراتي",
+ 		"my_courses": "دوراتي",
 		"all_courses": "جميع الدورات",
 		"screen_visibility": "رؤية الشاشة",
 		"referral_relationship": "نوع العلاقة مع المرشح",

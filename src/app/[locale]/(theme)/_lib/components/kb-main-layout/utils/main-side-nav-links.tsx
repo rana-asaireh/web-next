@@ -212,7 +212,9 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 	return [
 		{
 			label: t('agency_profile'),
-			route: AGENCY_ROUTES.AGENCY_SHARED_JOBS(user?._id || ''),
+			route: getRouteWithLocale({
+				route: AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS.replace('[agencyId]', user?._id || '')
+			}),
 			routesToActivate: [],
 			icon: IconUser,
 			...USER_AGENCY_PERMISSIONS.canViewAgencyTab()
@@ -344,11 +346,15 @@ export const mainSideNavLinkAdminUser = ({
 			route: getRouteWithLocale({
 				route: AGENCY_ROUTES.AGENCY_LIST
 			}),
-			routesToActivate: [AGENCY_ROUTES.AGENCY_LIST, AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
-			isVisible: AGENCY_PERMISSIONS.canViewAgencyPage({
+			routesToActivate: [
+				AGENCY_ROUTES.AGENCY_LIST,
+				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
+				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS
+			],
+			...AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
-			}).isVisible
+			})
 		},
 		{
 			label: t('candidate_search'),

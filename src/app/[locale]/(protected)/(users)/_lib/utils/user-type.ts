@@ -23,6 +23,14 @@ export const isAdmin = ({userType}: {userType: UserType}): boolean => {
 	return userType === USER_TYPE.ADMIN;
 };
 
+/**
+ * Checks if the user is an agency.
+ * @param userType - The type of the user.
+ * @returns boolean if the user is an agency
+ */
+export const isAgency = ({userType}: {userType: UserType}): boolean => {
+	return userType === USER_TYPE.AGENCY;
+};
 export const isJobSeeker = ({userType}: {userType: UserType}): boolean => {
 	return userType === USER_TYPE.JOBSEEKER;
 };
