@@ -822,7 +822,9 @@
 		"courses_list": "الدورات - قائمة",
 		"courses_create": "الدورات - إنشاء",
 		"courses_update": "الدورات - تحديث",
-		"courses_delete": "الدورات - حذف"
+		"courses_delete": "الدورات - حذف",
+		"courseApplications_bulk_link": "طلبات الدورات - ربط جماعي",
+		"course_applications": "طلبات الدورات"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
