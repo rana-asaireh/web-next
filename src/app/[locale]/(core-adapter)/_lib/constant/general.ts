@@ -27,3 +27,4 @@ export const IMAGE_MIME_TYPES = [
 ];
 
 export const STANDARD_DATE_FORMAT = 'YYYY-MM-DD';
+export const ROUTES_WITH_SUB_MENU = ['/settings', '/jobseeker/courses', '/jobs'];
