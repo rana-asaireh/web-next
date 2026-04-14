@@ -8,9 +8,9 @@ import {handleFormErrors} from '@bloovo/web-core/error';
 import {KbButton, KbInputsRenderer, ValuesTypes} from '@bloovo/web-core/ui';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
-import {SmsProviderFieldsRenderer} from '@system-admin/_lib/components/sms-settings/sms-provider-fields';
-import {useSmsSettingsForm} from '@system-admin/_lib/hooks/sms-settings/use-sms-settings';
-import {useSmsSettingsFormFields} from '@system-admin/_lib/hooks/sms-settings/use-sms-settings-form-fields';
+import {SmsProviderFieldsRenderer} from '@locale/(protected)/system-admin/_lib/components/sms-settings/sms-provider-fields';
+import {useSmsSettingsForm} from '@locale/(protected)/system-admin/_lib/hooks/sms-settings/use-sms-settings';
+import {useSmsSettingsFormFields} from '@locale/(protected)/system-admin/_lib/hooks/sms-settings/use-sms-settings-form-fields';
 import {IUseSmsSettingsFormFieldsProps} from '@system-admin/_lib/models/sms-settings.interface';
 
 export const SmsSettingsForm = ({inputSchema, defaultValues, providers}: IUseSmsSettingsFormFieldsProps): ReactNode => {
