@@ -7,15 +7,15 @@ import {SETTINGS_GUARDS} from '@settings/_lib/route-guards';
 import {FOLDERS_GUARDS} from '@folders/_lib/route-guards';
 import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {SETTINGS_ROUTES} from '@settings/_lib/constants/routes.constants';
-import {SYSTEM_ADMIN_GUARDS} from '@system-admin/_lib/route-guards';
-import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
-import {GRADUATES_GUARDS} from '@graduates/_lib/route-guards';
 import {FILES_GUARDS} from '@files/_lib/route-guards';
 import {AGENCY_GUARDS} from '@agency/_lib/route-guards';
+import {SYSTEM_ADMIN_GUARDS} from '@system-admin/_lib/route-guards';
+import {GRADUATES_GUARDS} from '@graduates/_lib/route-guards';
+import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 
 export const ROUTES = {
 	LANDING_PAGE: '/',
-	LOGIN: '/auth/login',
+	LOGIN: '/auth', //TODO:: to add the new login page route after refactor login
 	SIGN_UP: '/auth/signup-type',
 	FORGET_PASSWORD: '/auth/forget-password',
 	TERMS_AND_CONDITIONS: '/terms-and-conditions',
@@ -52,7 +52,8 @@ export const PROTECTED_ROUTES: IGuards = {
 	...SYSTEM_ADMIN_GUARDS,
 	...GRADUATES_GUARDS,
 	...FOLDERS_GUARDS,
-	...AGENCY_GUARDS
+	...AGENCY_GUARDS,
+	...SYSTEM_ADMIN_GUARDS
 };
 
 /**

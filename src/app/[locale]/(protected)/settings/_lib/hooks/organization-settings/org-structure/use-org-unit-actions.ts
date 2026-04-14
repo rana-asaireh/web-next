@@ -1,0 +1,98 @@
+import {useState} from 'react';
+import {TranslationValues, useTranslations} from 'next-intl';
+import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {ORG_STRUCTURE_API_LINKS} from '@settings/_lib/constants/api';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {useError} from '@bloovo/web-core/hooks';
+import {IOrgUnitPayload, IUseOrgUnitActionsReturn} from '@settings/_lib/models/org-structure/org-structure.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+
+export const useOrgUnitActions = ({orgId}: {orgId: string}): IUseOrgUnitActionsReturn => {
+	const t = useTranslations('org_structure_settings');
+	const {error, setErrors, resetErrors} = useError();
+	const [isLoading, setIsLoading] = useState(false);
+
+	function orgUnitActions() {
+		return {
+			create: async (unitData: IOrgUnitPayload) => {
+				await kbFetch(ORG_STRUCTURE_API_LINKS.CREATE_UNIT as string, {
+					method: 'POST',
+					payload: unitData
+				});
+			},
+			update: async (unitId: string, unitData: IOrgUnitPayload) => {
+				await kbFetch(ORG_STRUCTURE_API_LINKS.UPDATE_UNIT({unitId}), {
+					method: 'PUT',
+					payload: unitData
+				});
+			},
+			delete: async (unitId: string) => {
+				await kbFetch(ORG_STRUCTURE_API_LINKS.DELETE_UNIT({unitId}), {
+					method: 'DELETE'
+				});
+			}
+		};
+	}
+
+	const handleUnitAction = async (action: () => Promise<void>, successMessage: string): Promise<boolean> => {
+		setIsLoading(true);
+		resetErrors();
+		try {
+			await action();
+			showSuccessToast({message: successMessage});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [
+					ORG_STRUCTURE_API_LINKS.GET_UNITS(orgId),
+					ORG_STRUCTURE_API_LINKS.CREATE_UNIT,
+					'/org-structure-units'
+				]
+			});
+
+			return true;
+		} catch (err) {
+			setErrors(err as Error);
+
+			return false;
+		} finally {
+			setIsLoading(false);
+		}
+	};
+
+	const onAddUnit = async (unitData: IOrgUnitPayload): Promise<boolean> => {
+		return handleUnitAction(async () => {
+			await orgUnitActions().create(unitData);
+		}, t('unit_added_successfully'));
+	};
+
+	const onUpdateUnit = async (unitId: string, unitData: IOrgUnitPayload): Promise<boolean> => {
+		return handleUnitAction(async () => {
+			await orgUnitActions().update(unitId, unitData);
+		}, t('unit_updated_successfully'));
+	};
+
+	const onDeleteUnit = async (unitId: string): Promise<boolean> => {
+		return handleUnitAction(async () => {
+			await orgUnitActions().delete(unitId);
+		}, t('unit_deleted_successfully'));
+	};
+
+	const getModalTranslations = (unitName: string): ITranslateFunction => {
+		return (key: string, values?: TranslationValues) => {
+			const overrides: Record<string, () => string> = {
+				delete_content: () => t('delete_content', {name: unitName}),
+				restore_content: () => t('restore_content', {name: unitName})
+			};
+
+			return overrides[key]?.() ?? t(key, values);
+		};
+	};
+
+	return {
+		isLoading,
+		error,
+		onAddUnit,
+		onUpdateUnit,
+		onDeleteUnit,
+		getModalTranslations
+	};
+};
