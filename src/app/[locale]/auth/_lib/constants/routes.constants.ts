@@ -15,7 +15,7 @@ import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 
 export const ROUTES = {
 	LANDING_PAGE: '/',
-	LOGIN: '/auth/login',
+	LOGIN: '/auth', //TODO:: to add the new login page route after refactor login
 	SIGN_UP: '/auth/signup-type',
 	FORGET_PASSWORD: '/auth/forget-password',
 	TERMS_AND_CONDITIONS: '/terms-and-conditions',
