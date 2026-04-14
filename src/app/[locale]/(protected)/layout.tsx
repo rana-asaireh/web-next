@@ -1,12 +1,12 @@
 'use client';
 
 import React from 'react';
-import KbProtectedMainLayout from '@theme/_lib/components/kb-main-layout/kb-protected-main-layout';
 import {useTranslations} from 'next-intl';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {usePathname} from 'next/navigation';
 import {getSubMenuLinksByRoute} from '@theme/_lib/components/kb-main-layout/utils/get-sub-menu-items';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import KbSubMenuLayout from '@theme/_lib/components/kb-main-layout/kb-sub-menu-layout';
 
 const Layout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const t = useTranslations('side_navigation');
@@ -15,7 +15,7 @@ const Layout: React.FC<{children: React.ReactNode}> = ({children}) => {
 	const pathname = usePathname();
 	const subItems = getSubMenuLinksByRoute({pathname, t, user: user!, websiteSettings});
 
-	return <KbProtectedMainLayout subItems={subItems}>{children}</KbProtectedMainLayout>;
+	return <KbSubMenuLayout subItems={subItems}>{children}</KbSubMenuLayout>;
 };
 
 export default Layout;
