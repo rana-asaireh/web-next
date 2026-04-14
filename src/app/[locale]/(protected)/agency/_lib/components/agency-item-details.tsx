@@ -43,7 +43,7 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 	});
 	const agencyData: IAgency | IUserFullData | undefined = (isAdminUser ? agency : userFullData) || undefined;
 	if (!agencyData) return null;
-	const {country, city, name, email, phone_number} = agencyData as IAgency;
+	const {country, city, name, email, phone_number, deleted} = agencyData as IAgency;
 	const {jobs_assigned, jobs_active, profiles_uploaded} = statistics || {
 		jobs_assigned: 0,
 		jobs_active: 0,
@@ -64,7 +64,7 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 							</Text>
 						</Text>
 						<KbListSecondaryCardActions
-							item={agencyData as IKbListCardItem}
+							item={{...agencyData, canDeleted: !deleted, canRestore: deleted} as IKbListCardItem}
 							itemTitle={name}
 							t={t}
 							actionsModalSchema={{

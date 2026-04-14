@@ -4,20 +4,18 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {useTranslations} from 'next-intl';
-import {IKbTab} from '@bloovo/web-core/ui';
-import {usePathname} from 'next/navigation';
-import {getActiveTab} from '@agency/_lib/utils/agency';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {usePathname, useRouter} from 'next/navigation';
+import {getActiveTab, getAgencyTabs} from '@agency/_lib/utils/agency';
 
-export const AgencyDetailsTabs = ({
-	handleChangeTab,
-	agencyTabs
-}: {
-	handleChangeTab: ({value}: {value: string}) => void;
-	agencyTabs: IKbTab[];
-}): React.ReactNode => {
+export const AgencyDetailsTabs = ({agencyId}: {agencyId: string}): React.ReactNode => {
 	const t = useTranslations('agency');
 	const pathname = usePathname();
+	const router = useRouter();
+	const agencyTabs = getAgencyTabs({t, agencyId});
+	const handleChangeTab = ({value}: {value: string}) => {
+		router.push(`${AGENCY_ROUTES.AGENCY_BASE_ROUTE({agencyId, selectedTab: value})}`);
+	};
 
 	return (
 		<>

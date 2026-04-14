@@ -216,7 +216,7 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 			route: getRouteWithLocale({
 				route: AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS.replace('[agencyId]', user?._id || '')
 			}),
-			routesToActivate: [],
+			routesToActivate: [AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS],
 			icon: IconUser,
 			...USER_AGENCY_PERMISSIONS.canViewAgencyTab()
 		}
@@ -350,7 +350,8 @@ export const mainSideNavLinkAdminUser = ({
 			routesToActivate: [
 				AGENCY_ROUTES.AGENCY_LIST,
 				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
-				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS
+				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS,
+				AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS
 			],
 			...AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,

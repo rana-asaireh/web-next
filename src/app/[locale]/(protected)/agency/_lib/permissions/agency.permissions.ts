@@ -51,5 +51,20 @@ export const AGENCY_PERMISSIONS = {
 		return {
 			isVisible: hasSuperAdminPermission({userPermissions}) || isAgencyUser
 		};
+	},
+	canCreateAgencySharedDocuments: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.AGENCY_DOCUMENTS_CREATE]
+		};
+	},
+	canEditAgencySharedDocuments: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.AGENCY_DOCUMENTS_UPDATE]
+		};
+	},
+	canDeleteAgencySharedDocuments: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.AGENCY_DOCUMENTS_DELETE]
+		};
 	}
 };
