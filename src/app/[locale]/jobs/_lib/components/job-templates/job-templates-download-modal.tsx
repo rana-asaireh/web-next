@@ -4,12 +4,12 @@ import {useTranslations} from 'next-intl';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 import {KbBlockquoteMessage, KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getJobTemplatesDownloadButtonSchema} from '@jobs/_lib/utils/job-templates/job-templates-schema';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {FormProvider} from 'react-hook-form';
 import {Box, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
+import {getJobTemplatesDownloadButtonSchema} from '@locale/jobs/_lib/utils/job-templates/job-templates-schema';
 
 export const JobTemplatesDownloadModal = (): React.ReactElement => {
 	const t = useTranslations('job_templates');

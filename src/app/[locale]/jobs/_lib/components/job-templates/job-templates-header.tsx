@@ -9,9 +9,9 @@ import {JOB_TEMPLATES_APIS} from '@jobs/_lib/constants/apis';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 import {useRouter} from 'next/navigation';
 import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
-import {JobTemplatesImportModal} from '@jobs/_lib/components/job-templates/job-templates-import-modal';
-import {JobTemplatesDownloadModal} from '@jobs/_lib/components/job-templates/job-templates-download-modal';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {JobTemplatesDownloadModal} from '@locale/jobs/_lib/components/job-templates/job-templates-download-modal';
+import {JobTemplatesImportModal} from '@locale/jobs/_lib/components/job-templates/job-templates-import-modal';
 
 export const JobTemplatesHeader = (): React.ReactElement => {
 	const t = useTranslations('job_templates');

@@ -1,6 +1,5 @@
 import React from 'react';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
-import {getJobTemplatesImportButtonSchema} from '@jobs/_lib/utils/job-templates/job-templates-schema';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 import {KbBlockquoteMessage, KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
@@ -11,6 +10,7 @@ import {Box, List} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useImportJobTemplates} from '@jobs/_lib/hooks/job-templates/use-import-job-templates';
 import {useDisclosure} from '@mantine/hooks';
+import {getJobTemplatesImportButtonSchema} from '@locale/jobs/_lib/utils/job-templates/job-templates-schema';
 
 export const JobTemplatesImportModal = (): React.ReactElement => {
 	const t = useTranslations('job_templates');
