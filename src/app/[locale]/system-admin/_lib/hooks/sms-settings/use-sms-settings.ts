@@ -15,13 +15,12 @@ export const useSmsSettingsForm = ({
 	const t = useTranslations('sms_settings');
 	const {setErrors} = useError();
 	const {reValidateWebsiteSettings} = useWebsiteSettings();
-	const providersById: Record<string, ISmsServiceProvider> = Object.fromEntries(
-		(providers ?? []).map((provider) => [provider._id, provider])
-	);
 
 	const onSubmit = async (data: FieldValues): Promise<void> => {
 		const serviceProviderId = data.sms_service_id;
-		const requiredFieldKeys = Object.keys(providersById[serviceProviderId]?.required_fields ?? {});
+		const requiredFieldKeys = Object.keys(
+			providers.find((provider) => provider._id === serviceProviderId)?.required_fields ?? {}
+		);
 		const sms_service_config = Object.fromEntries(
 			requiredFieldKeys.map((requiredFieldKey) => [requiredFieldKey, data.sms_service_config[requiredFieldKey]])
 		);

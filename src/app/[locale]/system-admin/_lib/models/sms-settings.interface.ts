@@ -1,4 +1,4 @@
-import {FieldValues, UseFormReturn} from 'react-hook-form';
+import {UseFormReturn} from 'react-hook-form';
 import {InputSchema} from '@bloovo/web-core/ui';
 
 export interface ISmsServiceProvider {
@@ -9,13 +9,10 @@ export interface ISmsServiceProvider {
 	enabled?: boolean;
 }
 
+export type SmsServiceProviderName = 'twilio' | 'unifonic';
+
 export interface IActiveSmsServiceResponse extends ISmsServiceProvider {
 	sms_enabled?: boolean;
-	created_at: string;
-	updated_at: string;
-	created_by?: {at: string};
-	updated_by?: {at: string};
-	__v?: number;
 	sms_service_id: string;
 }
 
@@ -36,25 +33,31 @@ export interface IUseSmsSettingsPrepareFormDataReturn extends IUseSmsSettingsFor
 export interface IUseSmsSettingsFormFieldsProps {
 	inputSchema: InputSchema[];
 	defaultValues: ISmsSettingsFormValues;
+	providers: ISmsServiceProvider[];
 }
 
 export interface IUseSmsSettingsFormFieldsReturn {
 	methods: UseFormReturn<ISmsSettingsFormValues>;
-	handleSubmit: UseFormReturn<ISmsSettingsFormValues>['handleSubmit'];
 	formState: UseFormReturn<ISmsSettingsFormValues>['formState'];
-	onSubmit: (data: FieldValues) => Promise<void>;
+	providers: ISmsServiceProvider[];
 	enabledField: InputSchema;
 	serviceDropdownField: InputSchema | undefined;
-	configFieldSchemas: InputSchema[];
+	selectedProviderName: SmsServiceProviderName | null;
+	twilioFieldSchemas: InputSchema[];
+	unifonicFieldSchemas: InputSchema[];
 	fieldsLocked: boolean;
 	applyProviderConfigTemplate: (serviceId: string) => void;
+	applySmsEnabledState: (enabled: boolean) => void;
 }
 
 export interface ISmsSettingsFormFieldsProps {
 	enabledField: InputSchema;
 	serviceDropdownField: InputSchema | undefined;
-	configFieldSchemas: InputSchema[];
+	selectedProviderName: SmsServiceProviderName | null;
+	twilioFieldSchemas: InputSchema[];
+	unifonicFieldSchemas: InputSchema[];
 	fieldsLocked: boolean;
+	onEnabledChange: (enabled: boolean) => void;
 	onProviderChange: (serviceId: string) => void;
 	submitLabel: string;
 	isSubmitting: boolean;

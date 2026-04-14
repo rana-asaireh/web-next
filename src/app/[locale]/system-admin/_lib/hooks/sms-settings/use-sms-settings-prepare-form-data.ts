@@ -6,10 +6,8 @@ import {
 	ISmsServiceProvider,
 	IUseSmsSettingsPrepareFormDataReturn
 } from '@system-admin/_lib/models/sms-settings.interface';
-import {
-	generateSmsSettingsInputSchema,
-	getSmsSettingsDefaultValues
-} from '@system-admin/_lib/utils/sms-settings-schema';
+import {getSmsSettingsInputSchema} from '@system-admin/_lib/utils/sms-settings.schema';
+import {getSmsSettingsDefaultValues} from '@system-admin/_lib/utils/sms-settings-default-values';
 
 export const useSmsSettingsPrepareFormData = (): IUseSmsSettingsPrepareFormDataReturn => {
 	const t = useTranslations('sms_settings');
@@ -19,21 +17,15 @@ export const useSmsSettingsPrepareFormData = (): IUseSmsSettingsPrepareFormDataR
 	const {data: activeSmsService, isLoading: isLoadingActive} = useKbFetch<IActiveSmsServiceResponse>({
 		url: SMS_SETTINGS_APIS.GET_ACTIVE_SMS_SERVICE
 	});
+
 	const providers: ISmsServiceProvider[] = providersData ?? [];
-	const inputSchema = generateSmsSettingsInputSchema({
-		t,
-		providers
-	});
-	const defaultValues = getSmsSettingsDefaultValues({
-		providers,
-		activeSmsService
-	});
-	const awaitingInitialData = isLoadingProviders || isLoadingActive;
-	const isLoading = awaitingInitialData;
+	const inputSchema = getSmsSettingsInputSchema({t, providers});
+	const defaultValues = getSmsSettingsDefaultValues({providers, activeSmsService});
 
 	return {
 		inputSchema,
 		defaultValues,
-		isLoading
+		providers,
+		isLoading: isLoadingProviders || isLoadingActive
 	};
 };
