@@ -142,6 +142,12 @@ export const redirectToAuthorizedRoute = async ({
 				withLocale: false
 			});
 			break;
+		case USER_TYPE.COMPANY:
+			handleRouting({
+				targetUrl: DEFAULT_ROUTES.COMPANY,
+				router
+			});
+			break;
 		default:
 			//TODO:: will replace it with the refactored login page when done
 			// If user type is not recognized, redirect to login page

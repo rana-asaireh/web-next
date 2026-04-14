@@ -1,5 +1,6 @@
 import {ReactNode} from 'react';
 import {Card, Group, Stack, Text} from '@mantine/core';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
 
 /**
  * KbPillInfoItem component represents a single shared detail item.
@@ -18,9 +19,9 @@ export const KbPillInfoItem = ({label, value, icon}: {label: string; value: stri
 			<Card bg="primary.1" p="sm" radius="md" miw="200px" withBorder>
 				<Group gap="sm">
 					{icon}
-					<Text size="sm" fw={500} c="gray.7">
+					<KbTruncatedText tooltipText={value} textSchema={{fz: 'sm', fw: 500, c: 'gray.7', maw: '80%'}}>
 						{value}
-					</Text>
+					</KbTruncatedText>
 				</Group>
 			</Card>
 		</Stack>
