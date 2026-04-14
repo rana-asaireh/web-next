@@ -25,7 +25,7 @@ const OrgUnitApprovers = (): ReactNode => {
 	return (
 		<Stack gap="xs">
 			<Flex justify="space-between" align="center">
-				<InputLabel>{`${config.label}${isMultiLevelApproversEnabled ? ` ${t('you_can_select_multiple')}` : ''}`}</InputLabel>
+				<InputLabel>{`${config.label} ${t('you_can_select_multiple')}`}</InputLabel>
 				{isMultiLevelApproversEnabled && (
 					<KbInputsRenderer
 						inputSchema={{
