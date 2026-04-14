@@ -38,7 +38,7 @@ export const CareerFairEventsCard = ({
 		<KbListPrimaryCard>
 			<Flex align="flex-start" gap="md">
 				{imageSrc ? (
-					<Box>
+					<Box w={123}>
 						<KbImage
 							schema={{
 								src: imageSrc,
