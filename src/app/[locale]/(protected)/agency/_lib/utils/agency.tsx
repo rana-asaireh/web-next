@@ -1,0 +1,95 @@
+import {IKbTab} from '@bloovo/web-core/ui';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {
+	IAgencyApplicationsListItemDataProps,
+	IAgencyApplicationsListItemDataReturns
+} from '@agency/_lib/models/shared-applications.interface';
+import {SharedJobsDetails} from '@agency/_lib/components/shared-jobs/shared-jobs-details';
+
+export const getActiveTab = ({tabs, pathname}: {tabs: IKbTab[]; pathname: string}): string => {
+	return tabs.find((tab) => pathname.includes(tab.value))?.value || tabs[0]?.value;
+};
+export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: string}): IKbTab[] => {
+	return [
+		{
+			label: t('shared_jobs_details'),
+			value: 'shared-jobs',
+			component: <SharedJobsDetails agencyId={agencyId} />
+		},
+		{
+			label: t('pending_shared_applicants'),
+			value: '/shared-applications/applications/pending'
+		},
+		{
+			label: t('completed_shared_applicants'),
+			value: '/shared-applications/applications/completed'
+		},
+		{
+			label: t('employees'),
+			value: '/employees'
+		},
+		{
+			label: t('shared_documents'),
+			value: '/shared-documents'
+		}
+	];
+};
+export const generateAgencyApplicationsListItemData = ({
+	jssi,
+	application_reference_id,
+	full_name,
+	at,
+	from,
+	original_registration_form,
+	current_stage,
+	t,
+	location
+}: IAgencyApplicationsListItemDataProps): IAgencyApplicationsListItemDataReturns[] => {
+	return [
+		{
+			label: t('ref_id'),
+			value: jssi,
+			valueColor: 'primary'
+		},
+		{
+			label: t('application_id'),
+			value: application_reference_id,
+			valuePrefix: '#',
+			valueColor: 'primary'
+		},
+		{
+			value: full_name,
+			valueColor: 'inherit',
+			fontSize: '15px',
+			fw: 500
+		},
+		{
+			value: location,
+			valueColor: 'inherit',
+			fontSize: '13px'
+		},
+		{
+			label: t('uploaded_on'),
+			value: at,
+			valueColor: 'inherit'
+		},
+		{
+			label: t('uploaded_by'),
+			value: from,
+			valueColor: 'primary',
+			valueTextTransform: 'capitalize'
+		},
+		{
+			value: original_registration_form,
+			valueColor: 'inherit',
+			fontSize: '13px',
+			valueTextTransform: 'capitalize'
+		},
+		{
+			label: t('current_stage'),
+			value: current_stage,
+			valueColor: 'primary',
+			valueTextTransform: 'capitalize'
+		}
+	];
+};

@@ -24,3 +24,8 @@ export const FILE_API_CONFIG_PUBLIC_BUCKET: IFileUploadApiConfig = {
 	...BASE_FILE_API_CONFIG,
 	uploadFileUrl: '/files?public=true'
 };
+export const FILE_API_CONFIG_WITH_LOCAL_API_SERVER: IFileUploadApiConfig = {
+	...BASE_FILE_API_CONFIG,
+	uploadFileUrl: '/files',
+	withLocalApiServer: true
+};
