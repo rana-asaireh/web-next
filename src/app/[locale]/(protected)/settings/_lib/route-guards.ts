@@ -21,6 +21,7 @@ import {
 	SETTINGS_EVALUATION_FORM_ROUTES,
 	BENEFITS_AND_DEDUCTIONS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
 import {isAllowedToAccessDynamicDocumentsList} from '@settings/(main-layout-with-side-navigation)/dynamic-documents/list/_guards/gaurd';
@@ -109,6 +110,8 @@ import {isAllowedToAccessBenefitsAndDeductionsCreatePage} from '@settings/(main-
 import {isAllowedToAccessBenefitsAndDeductionsUpdatePage} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/update/[id]/_guards/guard';
 import {isAllowedToAccessAlertTemplates} from '@settings/(base-layout)/alert-templates/_guards/guard';
 import {ALERT_TEMPLATES_ROUTES} from './constants/alert-templates.constant';
+import {isAllowedToAccessJobTemplatesCreate} from '@settings/(main-layout-with-side-navigation)/job-templates/create/_guards/guard';
+import {isAllowedToAccessJobTemplatesUpdate} from '@settings/(main-layout-with-side-navigation)/job-templates/update/[id]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 	guards: {
@@ -259,7 +262,11 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 			isAllowedToAccessBenefitsAndDeductionsCreatePage({user}),
 		[BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE]: (user: IUserFullData) =>
 			isAllowedToAccessBenefitsAndDeductionsUpdatePage({user}),
-		[ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessAlertTemplates({user})
+		[ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessAlertTemplates({user}),
+		[JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE]: (user: IUserFullData) =>
+			isAllowedToAccessJobTemplatesCreate({user}),
+		[JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE]: (user: IUserFullData) =>
+			isAllowedToAccessJobTemplatesUpdate({user})
 	},
 	screenKey: SCREEN_KEYS.SETTINGS
 });

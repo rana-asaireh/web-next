@@ -49,7 +49,11 @@ export const JOB_TEMPLATES_APIS = {
 		jobTemplateId: string;
 		isRestore?: boolean;
 	}): string => `/job-templates/${jobTemplateId}?_restore=${isRestore}`,
-	GET_ORGANIZATIONS_LIST: '/org-structures/current-user?populate=false'
+	GET_ORGANIZATIONS_LIST: '/org-structures/current-user?populate=false',
+	GET_BY_ID: (id: string): string => `/job-templates/${id}`,
+	CREATE: '/job-templates',
+	UPDATE: (id: string): string => `/job-templates/${id}`,
+	JOB_CODE_SUGGESTIONS: '/job-templates/job-code-suggestion'
 };
 
 export const APPLICATION_STAGES_API_LINKS = {

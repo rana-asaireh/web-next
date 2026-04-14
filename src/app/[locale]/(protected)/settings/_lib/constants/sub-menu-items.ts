@@ -61,6 +61,7 @@ import {SETTINGS_EVALUATION_FORM_PERMISSIONS} from '@settings/_lib/permissions/s
 import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
 import {COMPANIES_PERMISSIONS} from '@company/_lib/permissions/company.permissions';
 import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -372,8 +373,12 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('job_templates'),
-			route: ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES],
+			route: getRouteWithLocale({route: JOB_TEMPLATES_ROUTES.JOB_TEMPLATES}),
+			routesToActivate: [
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE
+			],
 			...USER_JOB_TEMPLATE_PERMISSIONS.canViewJobTemplatesPage({
 				user
 			})
