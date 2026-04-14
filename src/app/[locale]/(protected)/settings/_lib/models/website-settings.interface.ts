@@ -317,8 +317,7 @@ export interface IScreenVisibility {
 
 // Refactored IWebsiteSettings
 export interface IWebsiteSettings
-	extends
-		ICompanyBrandingSettings,
+	extends ICompanyBrandingSettings,
 		ILandingPageScriptsSettings,
 		ISeoSettings,
 		ICommunicationSettings,
