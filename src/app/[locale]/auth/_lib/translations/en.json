@@ -17,24 +17,6 @@
 		"login_title": "Log in to Your Account",
 		"login_subtitle": "Welcome back! Please enter your details.",
 		"forget_password": "Forgot password",
-		"forget_password_page": {
-			"dont_worry": "Don’t worry, it happens.",
-			"reset_line": "Reset your <highlight>{type}</highlight> here.",
-			"resetPassword": "Forget Password",
-			"resetMFA": "Multi Factor Code",
-			"forget_pass_note": "Please enter the address associated with your account.",
-			"email_sent_msg": "Check your email for a link to reset your password.",
-			"go_to_login": "Go To Log In",
-			"submit": "Submit",
-			"check_your_email": "Check your email for resetting your",
-			"sent_email": "An email has been sent to",
-			"instructions": "with instructions for resetting your",
-			"go_home": "Go Home"
-		},
-		"forget_password_success": {
-			"resetMFA": "Multi Factor Code",
-			"resetPassword": "Password"
-		},
 		"not_user": "This account doesn't exist",
 		"users_delegations": "Users Delegations",
 		"switch_to_jobseeker": "Switch to Jobseeker",
@@ -47,6 +29,20 @@
 		"agency": "Agency",
 		"system": "System",
 		"back_to_my_account": "Back to My Account",
-		"comma": ", "
+		"comma": ", ",
+		"dont_worry": "Don’t worry, it happens.",
+		"reset_line": "Reset your <highlight>{type}</highlight> here.",
+		"resetPassword": "Forget Password",
+		"resetMFA": "Multi Factor Code",
+		"forget_pass_note": "Please enter the address associated with your account.",
+		"email_sent_msg": "Check your email for a link to reset your password.",
+		"go_to_login": "Go To Log In",
+		"submit": "Submit",
+		"check_your_email": "Check your email for resetting your",
+		"sent_email": "An email has been sent to",
+		"instructions": "with instructions for resetting your",
+		"go_home": "Go Home",
+		"resetMFA_success": "Multi Factor Code",
+		"resetPassword_success": "Password"
 	}
 }
