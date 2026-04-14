@@ -27,25 +27,25 @@
         "./src/app/[locale]/auth/*"
       ],
       "@admin/*": [
-        "./src/app/[locale]/(users)/admin/*"
+        "./src/app/[locale]/(protected)/(users)/admin/*"
       ],
       "@emails/*": [
         "./src/app/[locale]/(emails)/*"
       ],
       "@users/*": [
-        "./src/app/[locale]/(users)/*"
+        "./src/app/[locale]/(protected)/(users)/*"
       ],
       "@jobs/*": [
-        "./src/app/[locale]/jobs/*"
+        "./src/app/[locale]/(protected)/jobs/*"
       ],
       "@settings/*": [
-        "./src/app/[locale]/settings/*"
+        "./src/app/[locale]/(protected)/settings/*"
       ],
       "@search/*": [
-        "./src/app/[locale]/search/*"
+        "./src/app/[locale]/(protected)/search/*"
       ],
       "@dashboard/*": [
-        "./src/app/[locale]/dashboard/*"
+        "./src/app/[locale]/(protected)/dashboard/*"
       ],
       "@public-module/*": [
         "./src/app/[locale]/public/*"
@@ -60,31 +60,31 @@
         "./src/app/[locale]/(notifications)/*"
       ],
       "@folders/*": [
-        "./src/app/[locale]/folders/*"
+        "./src/app/[locale]/(protected)/folders/*"
       ],
       "@theme/*": [
         "./src/app/[locale]/(theme)/*"
       ],
       "@agency/*": [
-        "./src/app/[locale]/agency/*"
+        "./src/app/[locale]/(protected)/agency/*"
       ],
       "@career/*": [
-        "./src/app/[locale]/career-fair-events/*"
+        "./src/app/[locale]/(protected)/career-fair-events/*"
       ],
       "@multi-employer/*": [
-        "./src/app/[locale]/multi-employer/*"
+        "./src/app/[locale]/(protected)/multi-employer/*"
       ],
       "@system-admin/*": [
-        "./src/app/[locale]/system-admin/*"
+        "./src/app/[locale]/(protected)/system-admin/*"
       ],
       "@graduates/*": [
-        "./src/app/[locale]/graduates/*"
+        "./src/app/[locale]/(protected)/graduates/*"
       ],
       "@files/*": [
         "./src/app/[locale]/files/*"
       ],
       "@company/*": [
-        "./src/app/[locale]/company/*"
+        "./src/app/[locale]/(protected)/company/*"
       ],
       "@locale/*": [
         "./src/app/[locale]/*"

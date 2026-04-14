@@ -1,0 +1,45 @@
+'use client';
+
+import {Flex, Title} from '@mantine/core';
+import {useTranslations} from 'next-intl';
+import {getAddNewJobTemplateButtonSchema} from '@settings/_lib/utils/job-templates-schema';
+import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
+import {useJobTemplateItem} from '@settings/_lib/components/job-templates/hooks/use-job-template-item';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {USER_PERMISSIONS} from '@users/_lib/constants/user-permissions.constant';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
+import {KbButton} from '@bloovo/web-core/ui';
+
+const JobTemplatesHeader = ({revalidateApiKey}: {revalidateApiKey: string}): React.ReactNode => {
+	const t = useTranslations('job_templates');
+	const {onClickAddButton} = useJobTemplateItem();
+
+	return (
+		<>
+			<Flex
+				gap={{base: 'md', sm: 'none'}}
+				align={{sm: 'center'}}
+				direction={{base: 'column', sm: 'row'}}
+				justify="space-between"
+			>
+				<Title order={3}>{t('title')}</Title>
+				<Flex direction={{base: 'column', md: 'row'}} gap="sm">
+					<DropdownStatusSearch revalidateApiKey={revalidateApiKey} />
+					<KbProtected
+						requiredPermissions={[
+							USER_PERMISSIONS.JOB_TEMPLATES_LIST,
+							USER_PERMISSIONS.JOB_TEMPLATES_CREATE
+						]}
+						allowedUserTypes={[USER_TYPE.ADMIN]}
+					>
+						<KbButton schema={getAddNewJobTemplateButtonSchema({t})} onClick={onClickAddButton} />
+					</KbProtected>
+				</Flex>
+			</Flex>
+			<KbTopSearchPrimaryInput />
+		</>
+	);
+};
+
+export default JobTemplatesHeader;
