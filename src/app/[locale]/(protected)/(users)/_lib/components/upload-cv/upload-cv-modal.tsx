@@ -10,9 +10,9 @@ import {Box, Flex, Grid, GridCol, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useFileUpload} from '@bloovo/web-core/inputs';
+import {IUploadCvModalProps} from '@users/_lib/models/user.interface';
 import {CertificateCard} from '@users/_lib/components/candidate-certificate/certificate-card';
 import {AddCertificateModal} from '@users/_lib/components/candidate-certificate/add-certificate-modal';
-import {IUploadCvModalProps} from '@users/_lib/models/user.interface';
 
 export const UploadCvModal = ({
 	jobPostId,

@@ -8,12 +8,12 @@ import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 import {isAdmin, isAgency} from '@users/_lib/utils/user-type';
-import {UploadCvModal} from '@users/_lib/components/upload-cv/upload-cv-modal';
 import {ImportBulkCv} from '@agency/_lib/components/shared-jobs/import-bulk-cv';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useDisclosure} from '@mantine/hooks';
+import {UploadCvModal} from '@users/_lib/components/upload-cv/upload-cv-modal';
 
 export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.ReactElement => {
 	const tCore = useTranslations('core');
