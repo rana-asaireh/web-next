@@ -2,7 +2,7 @@ name: hyrdd-staging-oci-ci-cd
 on:
   push: 
     branches:
-      - staging 
+      - amr
 jobs:
   hyrdd-staging-oci-ci:
     name: hyrdd-web-core staging oci ci/cd
