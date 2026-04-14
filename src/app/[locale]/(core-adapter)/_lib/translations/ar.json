@@ -1,7 +1,7 @@
 {
 	"core": {
 		"create_option": "إنشاء {value}",
-		"comma": "،",
+		"comma": "، ",
 		"select": "اختر",
 		"conditional_validation":"فشل التحقق",
 		"access_denied": "تم رفض الوصول.",
@@ -288,8 +288,9 @@
 		"customization": "المخصص",
 		"email_log": "سجل البريد الإلكتروني",
 		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
-		"completed_shared_applicants": "المتقدمون المشاركون المكتملون"
-	},
+		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
+      "subscription_expiry": "انتهاء الاشتراك"
+    },
 	"others": {
 		"offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",
 		"api_error": "حدث خطأ API",
