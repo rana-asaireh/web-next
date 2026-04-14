@@ -1,4 +1,26 @@
 {
+	"technical_support": {
+		"technical_support_settings": "إعدادات الدعم الفني",
+		"change_email": "تغيير البريد الإلكتروني",
+		"user_email": "البريد الإلكتروني للمستخدم",
+		"select": "اختر",
+		"enter": "أدخل",
+		"new_email": "البريد الإلكتروني الجديد",
+		"are_you_sure_you_want_to_change_email": "هل أنت متأكد أنك تريد تغيير البريد الإلكتروني؟",
+		"email_changed_successfully": "تم تغيير البريد الإلكتروني بنجاح",
+		"delete_records": "حذف السجلات",
+		"models": "النماذج",
+		"object_ids": "معرّفات الكائنات",
+		"delete_records_by_ids": "حذف السجلات بواسطة المعرفات",
+		"you_are_about_to_permanently_delete": "أنت على وشك حذف العناصر من النظام بشكل دائم. لا يمكن التراجع عن هذا الإجراء. يرجى التأكيد عن طريق إدخال كلمة المرور الخاصة بك أدناه",
+		"ids_deleted_successfully": "تم حذف المعرفات بنجاح",
+		"password": "كلمة المرور",
+		"enter_your_password": "أدخل كلمة المرور",
+		"at_least_8_length": "كلمة المرور يجب أن تكون على الأقل 8 أحرف",
+		"confirmation": "تأكيد",
+		"submit": "إرسال",
+		"close": "إغلاق"
+	},
     "screen_visibility": {
         "screen_visibility": "إظهار الشاشات",
         "submit": "حفظ",

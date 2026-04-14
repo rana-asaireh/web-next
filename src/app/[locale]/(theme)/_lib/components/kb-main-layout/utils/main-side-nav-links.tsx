@@ -120,9 +120,9 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('technical_support'),
 			icon: IconHexagonMinus2,
-			route: SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewTechnicalSupportTab(),
-			routesToActivate: []
+			route: getRouteWithLocale({route: SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewTechnicalSupportTab({user}),
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT]
 		},
 		{
 			label: t('screen_visibility'),
