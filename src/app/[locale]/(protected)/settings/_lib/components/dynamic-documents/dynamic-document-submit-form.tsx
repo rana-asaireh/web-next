@@ -1,0 +1,77 @@
+import React, {useEffect} from 'react';
+import {useTranslations} from 'next-intl';
+import {KbButton, KbInputsRenderer, KbCopy} from '@bloovo/web-core/ui';
+import {Flex, Group, ScrollArea, SimpleGrid, Text} from '@mantine/core';
+import {FormProvider} from 'react-hook-form';
+import {useDynamicDocumentForm} from '@settings/_lib/hooks/use-dynamic-document-form';
+import {ICreateDynamicDocumentProps, IDynamicDocumentForm} from '@settings/_lib/models/dynamic-documents-interface';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
+import {useScreen} from '@bloovo/web-core/hooks';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {handleFormErrors} from '@bloovo/web-core/error';
+import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
+
+export const DynamicDocumentSubmitForm = ({id}: ICreateDynamicDocumentProps): React.ReactElement => {
+	const t = useTranslations('dynamic_document');
+	const {onSubmit, inputSchema, variables, isSubmitLoading, selectedDoc, title, submitLabel} = useDynamicDocumentForm(
+		{id}
+	);
+	const {isMediumScreen} = useScreen();
+	const methods = useZodForm<IDynamicDocumentForm>({inputSchema});
+	useEffect(() => {
+		const {name, content} = selectedDoc || {};
+		methods.reset({
+			name: name,
+			content: content
+		});
+	}, [selectedDoc, methods]);
+
+	return (
+		<Flex direction="column">
+			<KbBackWithTitle title={title} withBack />
+			<KbListPrimaryCard>
+				<FormProvider {...methods}>
+					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
+						<SimpleGrid spacing="sm">
+							<KbInputsRenderer inputSchema={inputSchema[0]} />
+							<Text fw={500}>{t('list_of_variables')}</Text>
+							<ScrollArea h="200px" type="auto" dir="horizontal" scrollbarSize="7px">
+								<Flex direction="row" wrap="wrap" gap="sm">
+									{variables?.map((name: string) => (
+										<KbCopy
+											key={name}
+											variable={`\${${name}}`}
+											align="center"
+											size="md"
+											radius={4}
+											mih={10}
+											bg={'var(--mantine-border-light)'}
+											c="misc.4"
+											style={{direction: 'ltr'}}
+										/>
+									))}
+								</Flex>
+							</ScrollArea>
+							<KbInputsRenderer inputSchema={inputSchema[1]} />
+						</SimpleGrid>
+						<KbProtected {...SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS.canCreateDynamicDocumentsSettings()}>
+							<Group justify="flex-end" mt="md">
+								<KbButton
+									schema={{
+										label: submitLabel,
+										type: 'submit',
+										fullWidth: isMediumScreen,
+										loading: isSubmitLoading,
+										disabled: isSubmitLoading
+									}}
+								/>
+							</Group>
+						</KbProtected>
+					</form>
+				</FormProvider>
+			</KbListPrimaryCard>
+		</Flex>
+	);
+};

@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {Badge, Box, Flex} from '@mantine/core';
+import {Badge, Box, Flex, Group} from '@mantine/core';
 import NotificationsMenu from '@notifications/_lib/notifications-menu/notifications-menu';
 import {HeaderLanguageSelector} from './header-language-selector';
 import HeaderHelpMessages from './header-help-message';
@@ -37,8 +37,10 @@ const HeaderAuthorizedActionsBar = (): ReactNode => {
 					<HeaderLanguageSelector />
 				</Box>
 			</Flex>
-			<NotificationsMenu />
-			<HeaderHelpMessages />
+			<Group gap="sm">
+				<NotificationsMenu />
+				<HeaderHelpMessages />
+			</Group>
 			<Box visibleFrom="md">
 				<HeaderUserMenu />
 			</Box>

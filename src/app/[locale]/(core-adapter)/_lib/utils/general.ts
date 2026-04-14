@@ -11,12 +11,25 @@ const apiBaseUrl = process.env.NEXT_PUBLIC_API_SERVER;
  * @param target - The target page path within the locale.
  * @returns A Response object that performs the redirection.
  */
-export const redirectToPage = ({url, locale, target}: {url: URL; locale: string; target: string}): Response => {
-	url.pathname = `/${locale}/${target}`;
+export const redirectToPage = ({
+	url,
+	locale,
+	target,
+	withLocale = true
+}: {
+	url: URL;
+	locale: string;
+	target: string;
+	withLocale?: boolean;
+}): Response => {
+	if (withLocale) {
+		url.pathname = `/${locale}/${target}`;
+	} else {
+		url.pathname = `${target}`;
+	}
 
 	return Response.redirect(url);
 };
-
 // Remove the locale from the pathname
 export const excludeLocaleFromPath = ({pathname}: {pathname: string}): string => {
 	const localePattern = new RegExp(`^/(${locales.join('|')})`);
@@ -64,3 +77,5 @@ export const getRouteWithLocale = ({route}: {route: string}): string => {
 
 	return `/${locale}${route}`;
 };
+
+export const isClient = typeof window !== 'undefined';

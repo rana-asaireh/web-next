@@ -1,8 +1,9 @@
 {
 	"core": {
 		"create_option": "إنشاء {value}",
-		"comma": "،",
+		"comma": "، ",
 		"select": "اختر",
+		"conditional_validation":"فشل التحقق",
 		"access_denied": "تم رفض الوصول.",
 		"invalid_type_validation": "نوع غير صالح",
 		"required_validation": "حقل إجباري",
@@ -19,6 +20,7 @@
 		"positive_validation": "يجب أن تكون القيمة موجبة",
 		"negative_validation": "يجب أن تكون القيمة سلبية",
 		"multiple_of_validation": "يجب أن تكون القيمة من مضاعفات {value}",
+		"location_text":"{cityName}، {countryName}",
 		"date_validation": "تاريخ غير صالح",
 		"time_validation": "وقت غير صالح",
 		"match_validation": "القيمة لا تتطابق مع النمط المطلوب",
@@ -99,7 +101,8 @@
 		"deleted": "محذوف",
 		"close": "إغلاق",
 		"confirm": "تأكيد",
-		"preview": "معاينة"
+		"preview": "معاينة",
+       "import": "استيراد"
 	},
 	"filter": {
 		"search": "بحث",
@@ -114,12 +117,34 @@
 		"accordion_role": "دور المستخدم",
 		"accordion_organization_structure": "الهيكل التنظيمي للمستخدم",
 		"accordion_status": "الحالة",
-		"created_by": "تم الإنشاء بواسطة"
+		"created_by": "تم الإنشاء بواسطة",
+		"salary_range": " نطاق الراتب",
+		"first_name": "الاسم الأول",
+		"last_name": "اسم العائلة",
+		"email": "البريد الإلكتروني",
+		"phone_number": "رقم الهاتف",
+		"agency_name": "اسم الوكالة",
+		"course_title": "عنوان الدورة",
+		"course_id": "معرّف الدورة",
+		"location_type": "الموقع",
+		"country": "الدولة",
+		"city": "المدينة",
+		"sector": "القطاع",
+		"language": "اللغة",
+		"start_date": "تاريخ بدء الدورة",
+		"end_date": "تاريخ انتهاء الدورة",
+		"visible_to_candidates": "مرئي للمرشحين",
+		"internal_course": "دورة داخلية"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
+		"courses": "الدورات",
 		"dashboard": "لوحة التحكم",
 		"jobs": "الوظائف",
+		"courses": "الدورات",
+		"my_courses": "دوراتي",
+		"all_courses": "جميع الدورات",
+		"screen_visibility": "رؤية الشاشة",
 		"referral_relationship": "نوع العلاقة مع المرشح",
 		"candidate_search": "البحث عن المرشحين",
 		"algorithmus": "الخوارزمي",
@@ -242,6 +267,7 @@
 		"folders": "المجلدات",
 		"agencies": "وكالات",
 		"career_fair_events": "معارض الوظائف",
+		"graduated_candidates": "مرشحون متخرجون",
 		"jobseeker_all_jobs": "جميع الوظائف",
 		"jobseeker_my_jobs": "وظائفي",
 		"jobseeker_referred_candidates": "المرشحون الموصى بهم",
@@ -258,14 +284,22 @@
 		"edit_landing_page": "تحرير الصفحة الرئيسية",
 		"sms_settings": "إعدادات الرسائل",
 		"login_providers": "مزودات تسجيل الدخول",
-		"customization": "المخصص"
-	},
+		"customization": "المخصص",
+		"email_log": "سجل البريد الإلكتروني",
+		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
+		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
+      "subscription_expiry": "انتهاء الاشتراك"
+    },
 	"others": {
 		"offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",
 		"api_error": "حدث خطأ API",
 		"user_not_found": "لم يتم العثور على المستخدم",
 		"expired_system": "انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام",
 		"account_banned": "تم تقييد هذا الملف الشخصي. يرجى التواصل مع الدعم لمزيد من المعلومات.",
-		"session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول"
+		"session_interrupted": "الجلسة انتهت، تم الدخول من جهاز آخر إلى نفس الحساب، أعد تسجيل الدخول",
+		"force_logout": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى",
+		"on": "في",
+		"submit": "إرسال",
+		"close": "اغلاق"
 	}
 }

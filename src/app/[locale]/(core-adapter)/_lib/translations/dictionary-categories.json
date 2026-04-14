@@ -111,6 +111,17 @@
 			}
 		},
 		{
+			"key": "subscription_expiry",
+			"translations": {
+				"AR": {
+					"name": "انتهاء الاشتراك"
+				},
+				"EN": {
+					"name": "Subscription Expiry"
+				}
+			}
+		},
+		{
 			"key": "notifications",
 			"translations": {
 				"AR": {
@@ -264,16 +275,16 @@
 				}
 			}
 		},
-        {
-            "key": "exportable_fields",
-            "translations": {
-                "AR": {
-                    "name": "الحقول القابلة للتصدير"
-                },
-                "EN": {
-                    "name": "Exportable Fields"
-                }
-            }
+		{
+			"key": "exportable_fields",
+			"translations": {
+				"AR": {
+					"name": "الحقول القابلة للتصدير"
+				},
+				"EN": {
+					"name": "Exportable Fields"
+				}
+			}
 		},
 		{
 			"key": "face_to_face_interview",
@@ -285,7 +296,7 @@
 					"name": "Face to Face Interview Questions"
 				}
 			}
-        },
+		},
 		{
 			"key": "exportable_fields",
 			"translations": {
@@ -307,7 +318,7 @@
 					"name": "Customizing Interview Fields"
 				}
 			}
-        },
+		},
 		{
 			"key": "exportable_fields",
 			"translations": {
@@ -356,7 +367,7 @@
 			"key": "others",
 			"translations": {
 				"EN": {
-					"name": "others"
+					"name": "Others"
 				},
 				"AR": {
 					"name": "آخرون"
@@ -389,7 +400,7 @@
 			"key": "agency",
 			"translations": {
 				"EN": {
-					"name": "agency"
+					"name": "Agency"
 				},
 				"AR": {
 					"name": "الوكالة"
@@ -400,7 +411,7 @@
 			"key": "assessment_builder",
 			"translations": {
 				"EN": {
-					"name": "assessment_builder"
+					"name": "Assessment Builder"
 				},
 				"AR": {
 					"name": "منشئ التقييمات"
@@ -411,7 +422,7 @@
 			"key": "candidate_search",
 			"translations": {
 				"EN": {
-					"name": "candidate_search"
+					"name": "Candidate Search"
 				},
 				"AR": {
 					"name": "بحث المرشح"
@@ -422,7 +433,7 @@
 			"key": "career_fair_events",
 			"translations": {
 				"EN": {
-					"name": "career_fair_events"
+					"name": "Career Fair Events"
 				},
 				"AR": {
 					"name": "فعاليات معرض التوظيف"
@@ -444,7 +455,7 @@
 			"key": "fields_list",
 			"translations": {
 				"EN": {
-					"name": "fields_list"
+					"name": "Fields List"
 				},
 				"AR": {
 					"name": "قائمة الحقول"
@@ -452,10 +463,21 @@
 			}
 		},
 		{
+			"key": "folders",
+			"translations": {
+				"EN": {
+					"name": "Folders"
+				},
+				"AR": {
+					"name": "المجلدات"
+				}
+			}
+		},
+		{
 			"key": "forget_password",
 			"translations": {
 				"EN": {
-					"name": "forget_password"
+					"name": "Forget Password"
 				},
 				"AR": {
 					"name": "نسيت كلمة السر!"
@@ -466,7 +488,7 @@
 			"key": "home_page",
 			"translations": {
 				"EN": {
-					"name": "home_page"
+					"name": "Home Page"
 				},
 				"AR": {
 					"name": "الصفحة الرئيسية"
@@ -477,7 +499,7 @@
 			"key": "internal_database",
 			"translations": {
 				"EN": {
-					"name": "internal_database"
+					"name": "Internal Database"
 				},
 				"AR": {
 					"name": "قاعدة البيانات الداخلية"
@@ -488,7 +510,7 @@
 			"key": "interview",
 			"translations": {
 				"EN": {
-					"name": "interview"
+					"name": "Interview"
 				},
 				"AR": {
 					"name": "مقابلة"
@@ -499,7 +521,7 @@
 			"key": "inviews",
 			"translations": {
 				"EN": {
-					"name": "inviews"
+					"name": "Inviews"
 				},
 				"AR": {
 					"name": "انفيوز"
@@ -521,7 +543,7 @@
 			"key": "landing_page",
 			"translations": {
 				"EN": {
-					"name": "landing_page"
+					"name": "Landing Page"
 				},
 				"AR": {
 					"name": "صفحة البداية"
@@ -532,7 +554,7 @@
 			"key": "login",
 			"translations": {
 				"EN": {
-					"name": "login"
+					"name": "Login"
 				},
 				"AR": {
 					"name": "تسجيل الدخول"
@@ -543,7 +565,7 @@
 			"key": "man_power_plan",
 			"translations": {
 				"EN": {
-					"name": "man_power_plan"
+					"name": "Man Power Plan"
 				},
 				"AR": {
 					"name": "خطة القوى العاملة"
@@ -554,7 +576,7 @@
 			"key": "multi_employer",
 			"translations": {
 				"EN": {
-					"name": "multi_employer"
+					"name": "Multi Employer"
 				},
 				"AR": {
 					"name": "أرباب العمل"
@@ -565,7 +587,7 @@
 			"key": "nouns",
 			"translations": {
 				"EN": {
-					"name": "nouns"
+					"name": "Nouns"
 				},
 				"AR": {
 					"name": "أسماء"
@@ -573,21 +595,10 @@
 			}
 		},
 		{
-			"key": "others",
-			"translations": {
-				"EN": {
-					"name": "others"
-				},
-				"AR": {
-					"name": "آخرون"
-				}
-			}
-		},
-		{
 			"key": "page_not_found",
 			"translations": {
 				"EN": {
-					"name": "page_not_found"
+					"name": "Page Not Found"
 				},
 				"AR": {
 					"name": "الصفحة غير موجودة"
@@ -598,7 +609,7 @@
 			"key": "privacy",
 			"translations": {
 				"EN": {
-					"name": "privacy"
+					"name": "Privacy"
 				},
 				"AR": {
 					"name": "الخصوصية"
@@ -620,7 +631,7 @@
 			"key": "registration",
 			"translations": {
 				"EN": {
-					"name": "registration"
+					"name": "Registration"
 				},
 				"AR": {
 					"name": "التسجيل"
@@ -631,7 +642,7 @@
 			"key": "reset_multi_factor_authentication",
 			"translations": {
 				"EN": {
-					"name": "reset_multi_factor_authentication"
+					"name": "Reset Multi-Factor Authentication"
 				},
 				"AR": {
 					"name": "إعادة تعيين المصادقة متعددة العوامل"
@@ -642,7 +653,7 @@
 			"key": "reset_password",
 			"translations": {
 				"EN": {
-					"name": "reset_password"
+					"name": "Reset Password"
 				},
 				"AR": {
 					"name": "إعادة ضبط كلمة السر"
@@ -653,7 +664,7 @@
 			"key": "signup",
 			"translations": {
 				"EN": {
-					"name": "signup"
+					"name": "Signup"
 				},
 				"AR": {
 					"name": "التسجيل"
@@ -664,7 +675,7 @@
 			"key": "talent_acquisition",
 			"translations": {
 				"EN": {
-					"name": "talent_acquisition"
+					"name": "Talent Acquisition"
 				},
 				"AR": {
 					"name": "اكتساب المواهب"
@@ -686,7 +697,7 @@
 			"key": "technical_settings",
 			"translations": {
 				"EN": {
-					"name": "technical_settings"
+					"name": "Technical Settings"
 				},
 				"AR": {
 					"name": "الإعدادات التقنية"
@@ -697,7 +708,7 @@
 			"key": "terms_and_conditions",
 			"translations": {
 				"EN": {
-					"name": "terms_and_conditions"
+					"name": "Terms & Conditions"
 				},
 				"AR": {
 					"name": "الشروط والأحكام"
@@ -719,7 +730,7 @@
 			"key": "user_settings",
 			"translations": {
 				"EN": {
-					"name": "user_settings"
+					"name": "User Settings"
 				},
 				"AR": {
 					"name": "إعدادات المستخدم"
@@ -730,34 +741,34 @@
 			"key": "validation",
 			"translations": {
 				"EN": {
-					"name": "validation"
+					"name": "Validation"
 				},
 				"AR": {
 					"name": "المصادقة"
 				}
 			}
-        },
-        {
-            "key": "job_vacancy_requisition",
-            "translations": {
-                "AR": {
-                    "name": "طلب شاغر وظيفي"
-                },
-                "EN": {
-                    "name": "Job Vacancy Requisition"
-                }
-            }
-        },
-        {
-            "key": "inviews",
-            "translations": {
-                "AR": {
-                    "name": "إنفيوز"
-                },
-                "EN": {
-                    "name": "Inviews"
-                }
-            }
+		},
+		{
+			"key": "job_vacancy_requisition",
+			"translations": {
+				"AR": {
+					"name": "طلب شاغر وظيفي"
+				},
+				"EN": {
+					"name": "Job Vacancy Requisition"
+				}
+			}
+		},
+		{
+			"key": "inviews",
+			"translations": {
+				"AR": {
+					"name": "إنفيوز"
+				},
+				"EN": {
+					"name": "Inviews"
+				}
+			}
 		},
 		{
 			"key": "job_vacancy_requisition",
@@ -858,27 +869,38 @@
 				}
 			}
 		},
+		{
+			"key": "routing_docs",
+			"translations": {
+				"AR": {
+					"name": "مستندات التوجيه"
+				},
+				"EN": {
+					"name": "Routing Docs"
+				}
+			}
+		},
       {
-        "key": "routing_docs",
+        "key": "graduates_search",
         "translations": {
           "AR": {
-            "name": "مستندات التوجيه"
+            "name": "البحث عن الخريجين"
           },
           "EN": {
-            "name": "Routing Docs"
+            "name": "Graduates Search"
           }
         }
       },
-      {
-        "key": "granted_users",
-        "translations": {
-          "AR": {
-            "name": "المستخدمين الممنوحين"
-          },
-          "EN": {
-            "name": "Granted Users"
-          }
-        }
+		{
+			"key": "granted_users",
+			"translations": {
+				"AR": {
+					"name": "المستخدمين الممنوحين"
+				},
+				"EN": {
+					"name": "Granted Users"
+				}
+			}
 		},
 		{
 			"key": "org_structure_settings",
@@ -890,6 +912,149 @@
 					"name": "Org Structure Settings"
 				}
 			}
-      }
+		},
+		{
+			"key": "job_templates",
+			"translations": {
+				"AR": {
+					"name": " قوالب الوظائف"
+				},
+				"EN": {
+					"name": " Job Templates"
+				}
+			}
+		},
+		{
+			"key": "hiring_program",
+			"translations": {
+				"AR": {
+					"name": "برنامج التوظيف"
+				},
+				"EN": {
+					"name": "Hiring Program"
+				}
+			}
+		},
+		{
+			"key": "salary_range",
+			"translations": {
+				"AR": {
+					"name": "سلم الرواتب"
+				},
+				"EN": {
+					"name": "Salary Range"
+				}
+			}
+		},
+		{
+			"key": "offer_letter",
+			"translations": {
+				"AR": {
+					"name": "خطاب العرض"
+				},
+				"EN": {
+					"name": "offer letter"
+				}
+			}
+		},
+		{
+			"key": "evaluation_form",
+			"translations": {
+				"EN": {
+					"name": "Evaluation Form"
+				},
+				"AR": {
+					"name": "نموذج التقييم"
+				}
+			}
+		},
+		{
+			"key": "salary_scale_structure",
+			"translations": {
+				"AR": {
+					"name": "هيكل سلم الرواتب"
+				},
+				"EN": {
+					"name": "Salary Scale Structure"
+				}
+			}
+		},
+		{
+			"key": "files",
+			"translations": {
+				"AR": {
+					"name": "الملفات"
+				},
+				"EN": {
+					"name": "Files"
+				}
+			}
+		},
+		{
+			"key": "stages_builder",
+			"translations": {
+				"AR": {
+					"name": "منشئ المراحل"
+				},
+				"EN": {
+					"name": "Stages Builder"
+				}
+			}
+		},
+		{
+			"key": "companies",
+			"translations": {
+				"AR": {
+					"name": "الشركات"
+				},
+				"EN": {
+					"name": "Companies"
+				}
+			}
+		},
+		{
+			"key": "screen_visibility",
+			"translations": {
+				"AR": {
+					"name": "إظهار الشاشات"
+				},
+				"EN": {
+					"name": "Screen Visibility"
+				}
+			}
+		},
+		{
+			"key": "courses",
+			"translations": {
+				"AR": {
+					"name": "الدورات"
+				},
+				"EN": {
+					"name": "Courses"
+				}
+			}
+      },
+	  {
+		"key": "benefits_and_deductions",
+		"translations": {
+		  "AR": {
+			"name": "المزايا والخصومات"
+		  },
+		  "EN": {
+			"name": "Benefits and Deductions"
+		  }
+		}
+      },
+      {
+        "key": "alert_templates",
+        "translations": {
+          "AR": {
+            "name": "قوالب الإشعارات"
+          },
+          "EN": {
+            "name": "Alert Templates"
+          }
+        }
+	  }
 	]
 }
