@@ -10,18 +10,18 @@ import {getGraduateBulkSelectionSchema} from '@graduates/_lib/utils/graduate-sea
 
 const GraduateBulkSelectionHeader = ({
 	pageIds,
-	totalDocs,
+	totalEligibleDocs,
 	totalPages = 1
 }: {
 	pageIds: string[];
-	totalDocs: number;
+	totalEligibleDocs: number;
 	totalPages?: number;
 }): React.ReactNode => {
 	const t = useTranslations('core');
 	const tGraduates = useTranslations('graduates_search');
 	const {selectedIds, isSelectAllPages, handleInputChange} = useGraduateBulkSelection({pageIds});
 	const hasSelection = selectedIds.length > 0 || isSelectAllPages;
-	const selectedCount = isSelectAllPages ? totalDocs : selectedIds.length;
+	const selectedCount = isSelectAllPages ? totalEligibleDocs : selectedIds.length;
 	const {selectFirstPage: selectCurrentPageSchema, selectAllPages: selectAllPagesSchema} =
 		getGraduateBulkSelectionSchema({t});
 

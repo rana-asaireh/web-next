@@ -24,6 +24,7 @@ export interface IUseGraduateSearchList {
 	graduateSearchListData: IGraduateCandidates | undefined;
 	errorGraduateSearchList?: Errors | null;
 	isGraduateSearchListLoading: boolean;
+	totalEligibleDocs: number;
 }
 export interface IGraduateCandidates extends IElasticResponse {
 	docs: IGraduateCandidate[];

@@ -19,7 +19,8 @@ const GraduateSearchPage = (): ReactNode => {
 	const t = useTranslations('graduates_search');
 	const {userFullData} = useCurrentUserContext();
 	const {settings} = useWebsiteSettings();
-	const {graduateSearchListData, errorGraduateSearchList, isGraduateSearchListLoading} = useGraduateSearchList();
+	const {graduateSearchListData, errorGraduateSearchList, isGraduateSearchListLoading, totalEligibleDocs} =
+		useGraduateSearchList();
 	const isAdmin = hasSuperAdminPermission({userPermissions: userFullData!.permissions});
 	const {page, totalPages, totalDocs, docs: graduateSearchListDocs = []} = graduateSearchListData || {};
 	const unlinkedCandidatesIds =
@@ -51,7 +52,7 @@ const GraduateSearchPage = (): ReactNode => {
 						<Box mb="sm">
 							<GraduateBulkSelectionHeader
 								pageIds={unlinkedCandidatesIds}
-								totalDocs={totalDocs || 0}
+								totalEligibleDocs={totalEligibleDocs}
 								totalPages={totalPages || 1}
 							/>
 						</Box>
