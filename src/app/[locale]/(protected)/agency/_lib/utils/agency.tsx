@@ -7,6 +7,7 @@ import {
 } from '@agency/_lib/models/shared-applications.interface';
 import AgencyApplicationsList from '@agency/_lib/components/shared-applications/agency-applications-list';
 import {SharedJobsDetails} from '@agency/_lib/components/shared-jobs/shared-jobs-details';
+import {AgencyEmployeeList} from '@agency/_lib/components/agency-employees/agency-employee-list';
 
 export const getActiveTab = ({tabs, pathname}: {tabs: IKbTab[]; pathname: string}): string => {
 	return tabs.find((tab) => pathname.includes(tab.value))?.value || tabs[0]?.value;
@@ -29,7 +30,8 @@ export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: s
 		},
 		{
 			label: t('employees'),
-			value: '/employees'
+			value: '/employees',
+			component: <AgencyEmployeeList agencyId={agencyId} />
 		},
 		{
 			label: t('shared_documents'),

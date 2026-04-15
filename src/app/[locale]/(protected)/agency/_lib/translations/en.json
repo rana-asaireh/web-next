@@ -103,7 +103,6 @@
 		"end_date": "End Date",
 		"document": "Documents",
 		"cv_uploaded_successfully": " CV uploaded successfully ",
-		"shared_documents": "Shared Documents",
 		"reference_id": "Reference ID",
 		"view_onboarding": "View Onboarding",
 		"onboarding_form": "Onboarding Form",
@@ -115,7 +114,15 @@
 		"application_id": "Application ID",
 		"uploaded_on": "Uploaded On",
 		"uploaded_by": "Uploaded by",
-		"current_stage": "Current Stage"
-
+		"current_stage": "Current Stage",
+		"shared_documents": "Shared Documents",
+		"update_employee": "Update Employee",
+		"create_new_employee": "Create new employee",
+		"employee_deleted_successfully": "Employee deleted successfully",
+		"employee_restored_successfully": "Employee restored successfully",
+		"employee_added_successfully": "Employee added successfully",
+		"employee_updated_successfully": "Employee updated successfully",
+		"delete_employee_content": "Are you sure you want to delete this employee?",
+		"restore_employee_content": "Are you sure you want to restore this employee?"
 	}
 }

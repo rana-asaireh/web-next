@@ -33,6 +33,7 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 	const queryString = searchParamsUrl.toString();
 	const {type: userType} = userFullData as IUserFullData;
 	const isAdminUser = isAdmin({userType});
+
 	const {data: agency} = useKbFetch<IAgency>({
 		url: AGENCY_APIS.GET_BY_ID({agencyId}),
 		shouldHitApi: !!agencyId && isAdminUser
@@ -55,7 +56,7 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 	return (
 		<>
 			<KbListPrimaryCard>
-				<Stack gap="md">
+				<Stack gap="md" h={'fit-content'}>
 					<Flex justify="space-between" gap="sm">
 						<Text style={{wordBreak: 'break-all'}}>
 							{name}

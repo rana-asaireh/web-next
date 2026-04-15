@@ -66,5 +66,14 @@ export const AGENCY_PERMISSIONS = {
 		return {
 			requiredPermissions: [USER_PERMISSIONS.AGENCY_DOCUMENTS_DELETE]
 		};
-	}
+	},
+	canCreateEmployee: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.AGENCY_EMPLOYEE_CREATE]
+	}),
+	canDeleteRestoreEmployee: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.AGENCY_EMPLOYEE_DELETE]
+	}),
+	canUpdateEmployee: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.AGENCY_EMPLOYEE_UPDATE]
+	})
 };

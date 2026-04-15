@@ -36,7 +36,7 @@
 		"add": "إضافة",
 		"update": "تحديث",
 		"create_new_agency": "إنشاء وكالة جديدة",
-		"phone_number":"رقم الهاتف المحمول",
+		"phone_number":"رقم الهاتف",
 		"select":"اختر",
 		"enter":"أدخل",
 		"details": "التفاصيل",
@@ -99,7 +99,6 @@
 		"document": "المستند",
 		"cv_uploaded_successfully": " تم تحميل السيرة الذاتية بنجاح",
 		"add_certificates": "رفع شهادة",
-		"shared_documents": "الوثائق المشاركة",
 		"reference_id": "رقم المرجع",
 		"view_onboarding": "عرض التأهيل",
 		"onboarding_form": "نموذج التأهيل",
@@ -111,6 +110,16 @@
 		"application_id": "معرّف الطلب",
 		"uploaded_on": "تاريخ الرفع",
 		"uploaded_by": "تم الرفع بواسطة",
- 		"current_stage": "المرحلة الحالية"
+ 		"current_stage": "المرحلة الحالية",
+		"shared_documents": "الوثائق المشاركة",
+		"update_employee": "تحديث الموظف",
+		"create_new_employee": "انشئ موظف جديد",
+		"email_id":"عنوان البريد الالكتروني",
+		"employee_deleted_successfully": "تم حذف الموظف بنجاح",
+		"employee_restored_successfully": "تم إستعادة الموظف بنجاح",
+		"employee_added_successfully": "تمت إضافة الموظف بنجاح",
+		"employee_updated_successfully": "تم تحديث الموظف بنجاح",
+		"delete_employee_content": "هل أنت متأكد أنك تريد حذف هذا الموظف؟",
+		"restore_employee_content": "هل أنت متأكد أنك تريد استعادة هذا الموظف؟"
 	}
 }

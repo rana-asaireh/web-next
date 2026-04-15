@@ -30,6 +30,7 @@
 		"or_drag_and_drop": "أو قم بسحب الملف وتركه",
 		"only_files_with_max_of_size_mb": "الملفات المسموحة فقط {acceptedFile} والحجم الاقصى {maxSize} ميغابايت",
 		"delete": "حذف",
+		"restore": "استرجاع",
 		"re_upload": "اعد الرفع",
 		"uploaded_file": "الملف المرفوع {num}",
 		"back": "عودة",
@@ -102,7 +103,8 @@
 		"close": "إغلاق",
 		"confirm": "تأكيد",
 		"preview": "معاينة",
-		"import": "استيراد"
+		"import": "استيراد",
+		"create_new": "إنشاء جديد"
 	},
 	"filter": {
 		"search": "بحث",
