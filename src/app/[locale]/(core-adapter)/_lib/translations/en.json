@@ -29,6 +29,7 @@
 		"or_drag_and_drop": "or drag and drop",
 		"only_files_with_max_of_size_mb": "Only {acceptedFile} files with max of size {maxSize}MB",
 		"delete": "Delete",
+		"restore": "Restore",
 		"re_upload": "Re-Upload",
 		"uploaded_file": "Uploaded File {num}",
 		"phone_validation": "Phone is invalid.",
@@ -99,7 +100,8 @@
 		"close": "Close",
 		"confirm": "Confirm",
 		"preview": "Preview",
-		"import": "Import"
+		"import": "Import",
+		"create_new": "Create New"
     },
 	"filter": {
 		"search": "Search",

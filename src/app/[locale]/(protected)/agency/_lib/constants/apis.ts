@@ -33,3 +33,13 @@ export const AGENCY_APIS = {
 		`/agencies/shared-applications?checklist_status=${checklist_status}&agency=${agencyId}`,
 	GET_UPLOADED_APPLICATIONS: '/agencies/uploaded-job-applications'
 };
+
+export const AGENCY_EMPLOYEE_APIS = {
+	SEARCH: ({queryString}: {queryString?: string} = {}): string =>
+		`/agencies/employees${queryString ? `?${queryString}` : ''}`,
+	GET_AGENCY_EMPLOYEE_APIS: '/agencies/employees',
+	CREATE: '/agencies/employees',
+	UPDATE: ({employeeId}: {employeeId: string}): string => `/agencies/employees/${employeeId}`,
+	DELETE: ({employeeId, isRestore = false}: {employeeId: string; isRestore?: boolean}): string =>
+		`/agencies/employees/${employeeId}${isRestore ? '?_restore=true' : ''}`
+};

@@ -122,7 +122,14 @@
 		"agency_applications": "Applications",
 		"delete_candidate_content": "Are you sure you want to delete {name}?",
 		"delete_candidate_title": "Delete Candidate",
-		"candidate_deleted_successfully": "{name} deleted successfully"
-
+		"candidate_deleted_successfully": "{name} deleted successfully",
+		"update_employee": "Update Employee",
+		"create_new_employee": "Create new employee",
+		"employee_deleted_successfully": "Employee deleted successfully",
+		"employee_restored_successfully": "Employee restored successfully",
+		"employee_added_successfully": "Employee added successfully",
+		"employee_updated_successfully": "Employee updated successfully",
+		"delete_employee_content": "Are you sure you want to delete this employee?",
+		"restore_employee_content": "Are you sure you want to restore this employee?"
 	}
 }

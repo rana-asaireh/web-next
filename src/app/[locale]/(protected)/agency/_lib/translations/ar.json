@@ -36,7 +36,7 @@
 		"add": "إضافة",
 		"update": "تحديث",
 		"create_new_agency": "إنشاء وكالة جديدة",
-		"phone_number":"رقم الهاتف المحمول",
+		"phone_number":"رقم الهاتف",
 		"select":"اختر",
 		"enter":"أدخل",
 		"details": "التفاصيل",
@@ -118,6 +118,15 @@
 		"agency_applications": "طلبات الوكالة",
 		"delete_candidate_content": "هل أنت متأكد أنك تريد حذف {name}؟",
 		"delete_candidate_title": "حذف المرشح",
-		"candidate_deleted_successfully": "تم حذف {name} بنجاح"
+		"candidate_deleted_successfully": "تم حذف {name} بنجاح",
+		"update_employee": "تحديث الموظف",
+		"create_new_employee": "انشئ موظف جديد",
+		"email_id":"عنوان البريد الالكتروني",
+		"employee_deleted_successfully": "تم حذف الموظف بنجاح",
+		"employee_restored_successfully": "تم إستعادة الموظف بنجاح",
+		"employee_added_successfully": "تمت إضافة الموظف بنجاح",
+		"employee_updated_successfully": "تم تحديث الموظف بنجاح",
+		"delete_employee_content": "هل أنت متأكد أنك تريد حذف هذا الموظف؟",
+		"restore_employee_content": "هل أنت متأكد أنك تريد استعادة هذا الموظف؟"
 	}
 }

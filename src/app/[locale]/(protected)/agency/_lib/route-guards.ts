@@ -8,6 +8,7 @@ import {isAllowedToAccessAgencyUploadedJobApplications} from '@agency/applicatio
 import {isAllowedToAccessAgencySharedJobs} from '@agency/[agencyId]/shared-jobs/_guards/guard';
 import {isAllowedToAccessAgencyUploadedAgencyCandidates} from '@agency/agency-candidates/_guards/guard';
 import {isAllowedToAccessAgencyPendingSharedApplication} from '@agency/[agencyId]/shared-pending-applications/_guards/guard';
+import {isAllowedToAccessAgencyEmployees} from '@agency/[agencyId]/employees/_guards/guard';
 
 export const AGENCY_GUARDS: IGuards = {
 	[AGENCY_ROUTES.AGENCY_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
@@ -19,5 +20,6 @@ export const AGENCY_GUARDS: IGuards = {
 	[AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES]: (user: IUserFullData) =>
 		isAllowedToAccessAgencyUploadedAgencyCandidates({user}),
 	[AGENCY_ROUTES.AGENCY_PENDING_APPLICATIONS]: (user: IUserFullData) =>
-		isAllowedToAccessAgencyPendingSharedApplication({user})
+		isAllowedToAccessAgencyPendingSharedApplication({user}),
+	[AGENCY_ROUTES.AGENCY_EMPLOYEES]: (user: IUserFullData) => isAllowedToAccessAgencyEmployees({user})
 };

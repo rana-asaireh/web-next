@@ -29,6 +29,9 @@ export const AGENCY_ROUTES = {
 				return getRouteWithLocale({
 					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.PENDING_SHARED_APPLICATIONS}`
 				});
+			case AGENCY_TAB_KEYS.EMPLOYEES:
+				return getRouteWithLocale({route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.EMPLOYEES}`});
+
 			default:
 				return `/agency/agency-details/${agencyId}${selectedTab}`;
 		}
@@ -62,10 +65,12 @@ export const AGENCY_ROUTES = {
 				: getRouteWithLocale({
 						route: `${AGENCY_ROUTES.UPLOADED_JOB_APPLICATION}?${uploadedJobApplicationQueryParams}`
 					}),
-	AGENCY_PENDING_APPLICATIONS: '/agency/[agencyId]/shared-pending-applications'
+	AGENCY_PENDING_APPLICATIONS: '/agency/[agencyId]/shared-pending-applications',
+	AGENCY_EMPLOYEES: `/agency/[agencyId]/employees`
 };
 export const AGENCY_DYNAMIC_ROUTES = [
 	AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS,
 	AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS,
-	AGENCY_ROUTES.AGENCY_PENDING_APPLICATIONS
+	AGENCY_ROUTES.AGENCY_PENDING_APPLICATIONS,
+	AGENCY_ROUTES.AGENCY_EMPLOYEES
 ];
