@@ -1,0 +1,78 @@
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import {useSharedDocuments} from '@agency/_lib/hooks/shared-documents/use-shared-documents';
+import {AGENCY_APIS} from '@agency/_lib/constants/apis';
+import {Box, SimpleGrid} from '@mantine/core';
+import {ISharedDocuments} from '@agency/_lib/models/shared-documents.interface';
+import {IconPlus} from '@tabler/icons-react';
+import React from 'react';
+import {useTranslations} from 'next-intl';
+import {SharedDocumentsCard} from '@agency/_lib/components/shared-documents/shared-documents-card';
+import {KbButton} from '@bloovo/web-core/ui';
+import {CreateDocumentModal} from '@agency/_lib/components/shared-documents/create-document-modal';
+import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+
+export const SharedDocumentsList = ({agencyId}: {agencyId: string}): React.ReactElement => {
+	const t = useTranslations('agency');
+	const {
+		isLoading,
+		documentsList,
+		onClickEditButton,
+		onClickDeleteButton,
+		isCreateDocModalOpen,
+		onCloseEmployeeForm,
+		openCreateDocModal,
+		selectedDocument,
+		requiredPermissions
+	} = useSharedDocuments({agencyId});
+	const {totalPages, page} = documentsList || {
+		page: 1,
+		totalPages: 1
+	};
+
+	return (
+		<KbPrimaryListLayout
+			page={page}
+			pages={totalPages}
+			isLoading={isLoading}
+			totalDocs={documentsList?.docs?.length}
+			searchResetConfig={{
+				keysToRevalidate: [AGENCY_APIS.GET_SHARED_DOCUMENTS({agencyId})]
+			}}
+			headerSecondaryChildren={
+				<Box flex={1} w={{base: '100%', lg: 'auto'}}>
+					<KbProtected {...AGENCY_PERMISSIONS.canCreateAgencySharedDocuments()}>
+						<KbButton
+							schema={{
+								label: t('upload_new_document'),
+								size: 'lg',
+								leftSection: <IconPlus size={20} stroke={2} />
+							}}
+							onClick={openCreateDocModal}
+						/>
+					</KbProtected>
+				</Box>
+			}
+		>
+			<SimpleGrid cols={{base: 1, lg: 2}}>
+				{documentsList?.docs?.map((document: ISharedDocuments) => {
+					return (
+						<SharedDocumentsCard
+							key={document._id}
+							document={document}
+							onClickEditButton={onClickEditButton}
+							onClickDeleteButton={onClickDeleteButton}
+							requiredPermissions={requiredPermissions}
+						/>
+					);
+				})}
+			</SimpleGrid>
+			<CreateDocumentModal
+				opened={isCreateDocModalOpen}
+				onClose={onCloseEmployeeForm}
+				selectedDocument={selectedDocument}
+				agencyId={agencyId}
+			/>
+		</KbPrimaryListLayout>
+	);
+};

@@ -7,8 +7,13 @@ export const AGENCY_APIS = {
 	UPDATE: ({agencyId}: {agencyId: string}): string => `/agencies/${agencyId}`,
 	DELETE: ({agencyId, isRestore = false}: {agencyId: string; isRestore?: boolean}): string =>
 		`/agencies/${agencyId}${isRestore ? '?_restore=true' : ''}`,
-	GET_SHEARED_JOBS: ({agencyId}: {agencyId: string}): string => `/agencies/shared-jobs?agency=${agencyId}`,
 	GET_AGENCY_STATISTICS: ({agencyId}: {agencyId: string}): string => `/agencies/statistics?id=${agencyId}`,
+	GET_SHARED_DOCUMENTS: ({agencyId}: {agencyId: string}): string => `/agencies/${agencyId}/documents`,
+	DELETE_SHARED_DOCUMENT: ({agencyId, documentId}: {agencyId: string; documentId: string}): string =>
+		`/agencies/${agencyId}/documents/${documentId}`,
+	CREATE_SHARED_DOCUMENT: `/agencies/documents`,
+	UPDATE_SHARED_DOCUMENT: ({documentId}: {documentId: string}): string => `/agencies/documents/${documentId}`,
+	GET_SHEARED_JOBS: ({agencyId}: {agencyId: string}): string => `/agencies/shared-jobs?agency=${agencyId}`,
 	// Bulk CV operations
 	BULK_CVS_TEMPLATE: '/agencies/bulk-cvs-template',
 	BULK_CANDIDATE_TEMPLATE: '/agencies/bulk-candidate-template',

@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import {
 	IconArrowsExchange,
 	IconBriefcase,
@@ -216,7 +217,8 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 			}),
 			routesToActivate: [
 				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION,
-				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES
+				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES,
+				AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS
 			],
 			icon: IconUser,
 			...USER_AGENCY_PERMISSIONS.canViewAgencyTab()
@@ -353,7 +355,8 @@ export const mainSideNavLinkAdminUser = ({
 				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
 				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS,
 				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION,
-				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES
+				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES,
+				AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS
 			],
 			...AGENCY_PERMISSIONS.canViewAgencyPage({user, websiteSettings})
 		},
@@ -503,6 +506,5 @@ export const mainSideNavLinkAdminUser = ({
 					user
 				}).isVisible && !!defaultPageFormSettings
 		}
-		// eslint-disable-next-line max-lines
 	];
 };

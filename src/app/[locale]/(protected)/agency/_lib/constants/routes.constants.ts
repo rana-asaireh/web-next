@@ -21,6 +21,10 @@ export const AGENCY_ROUTES = {
 		switch (selectedTab) {
 			case AGENCY_TAB_KEYS.SHARED_JOBS:
 				return getRouteWithLocale({route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.SHARED_JOBS}`});
+			case AGENCY_TAB_KEYS.SHARED_DOCUMENTS:
+				return getRouteWithLocale({
+					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.SHARED_DOCUMENTS}`
+				});
 			default:
 				return `/agency/agency-details/${agencyId}${selectedTab}`;
 		}
@@ -55,4 +59,4 @@ export const AGENCY_ROUTES = {
 						route: `${AGENCY_ROUTES.UPLOADED_JOB_APPLICATION}?${uploadedJobApplicationQueryParams}`
 					})
 };
-export const AGENCY_DYNAMIC_ROUTES = [AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS];
+export const AGENCY_DYNAMIC_ROUTES = [AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS, AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS];
