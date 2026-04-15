@@ -2,7 +2,8 @@ import {IUserApiResponse} from '@users/_lib/models/user.interface';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
 import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
-import {redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
+import {getDefaultRoute, redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
+import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import {CURRENT_USER_APIS} from '../constants/apis';
@@ -51,10 +52,13 @@ export const handleUserStateUpdate = async ({
 	await clearGlobalSwrCache();
 	// Revalidate user-related data
 	await mutate(CURRENT_USER_APIS.ME);
+	const userType = currentUser.type;
+	const redirectTo = getDefaultRoute({type: userType});
+	broadcast('auth-change', {userType, redirectTo});
 
 	// Redirect to default page based on user type
 	redirectToDefaultPage({
-		userType: currentUser.type,
+		userType,
 		router,
 		withLocale: false
 	});

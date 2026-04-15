@@ -10,7 +10,6 @@ import {handleRouting, redirectToDefaultPage} from '@auth/_lib/utils/routes-mana
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
-import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 
 /**
  * Filters out the current acting user from the list of delegation users.
@@ -107,7 +106,6 @@ export const getMainHeaderUserMenuItems = ({
 						label: isJobseeker ? t('switch_to_admin') : t('switch_to_jobseeker'),
 						icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick: () => {
-							broadcast('user-type-change');
 							switchUser();
 						}
 					}
@@ -126,7 +124,6 @@ export const getMainHeaderUserMenuItems = ({
 											key: 'mainAccount',
 											label: t('back_to_my_account'),
 											onClick: () => {
-												broadcast('delegation-change', {userId});
 												delegateUser({});
 											},
 											highlighted: true
