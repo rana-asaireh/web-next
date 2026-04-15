@@ -9,7 +9,7 @@ import {
 export const toSmsServiceProviderName = (value?: string | null): SmsServiceProviderName | null => {
 	const key = (value ?? '').toLowerCase();
 
-	return key === 'twilio' || key === 'unifonic' ? (key as SmsServiceProviderName) : null;
+	return key ? (key as SmsServiceProviderName) : null;
 };
 
 export const buildSmsProviderRequiredFieldsTemplate = (
