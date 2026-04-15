@@ -45,7 +45,6 @@
 		"pending_shared_applicants": "Pending Shared Applicants",
 		"completed_shared_applicants": "Completed Shared Applicants",
 		"employees": "Employees",
-		"shared_documents": "Shared Documents",
 		"create_document": "Upload document",
 		"edit_document": "Update document",
 		"file": "File",
@@ -103,6 +102,20 @@
 		"institute_name": "Institute Name",
 		"end_date": "End Date",
 		"document": "Documents",
-		"cv_uploaded_successfully": " CV uploaded successfully "
- 	}
+		"cv_uploaded_successfully": " CV uploaded successfully ",
+		"shared_documents": "Shared Documents",
+		"reference_id": "Reference ID",
+		"view_onboarding": "View Onboarding",
+		"onboarding_form": "Onboarding Form",
+		"applications": "Applications",
+		"uploaded_cvs": "Uploaded CVs",
+		"pending": "Pending",
+		"completed": "Completed",
+		"ref_id": "Ref ID",
+		"application_id": "Application ID",
+		"uploaded_on": "Uploaded On",
+		"uploaded_by": "Uploaded by",
+		"current_stage": "Current Stage"
+
+	}
 }

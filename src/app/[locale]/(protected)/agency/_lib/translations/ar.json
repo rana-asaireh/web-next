@@ -44,7 +44,6 @@
 		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
 		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
 		"employees": "الموظفين",
-		"shared_documents": "الوثائق المشاركة",
 		"create_document": "رفع المستند",
 		"edit_document": "تحديث المستند",
 		"file": "الملف",
@@ -99,6 +98,19 @@
 		"institute_name": "اسم المعهد",
 		"document": "المستند",
 		"cv_uploaded_successfully": " تم تحميل السيرة الذاتية بنجاح",
-		"add_certificates": "رفع شهادة"
+		"add_certificates": "رفع شهادة",
+		"shared_documents": "الوثائق المشاركة",
+		"reference_id": "رقم المرجع",
+		"view_onboarding": "عرض التأهيل",
+		"onboarding_form": "نموذج التأهيل",
+		"applications": "التطبيقات",
+		"uploaded_cvs": "السير الذاتية المحملة",
+		"pending": "قيد الانتظار",
+		"completed": "مكتمل",
+		"ref_id": "الرقم المرجعي",
+		"application_id": "معرّف الطلب",
+		"uploaded_on": "تاريخ الرفع",
+		"uploaded_by": "تم الرفع بواسطة",
+ 		"current_stage": "المرحلة الحالية"
 	}
 }
