@@ -8,7 +8,7 @@ import {Errors} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {USER_SETTINGS_APIS, CURRENT_USER_APIS} from '@users/_lib/constants/apis';
-import {MICROSOFT_API_KEY} from '@users/_lib/constants/constants';
+import {getMicrosoftOAuthAuthorizeUrl} from '@users/_lib/utils/microsoft-oauth';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {IUseIntegrationSettingsReturn} from '@users/_lib/models/user-settings.interface';
 
@@ -20,31 +20,22 @@ export const useIntegrationSettings = (): IUseIntegrationSettingsReturn => {
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const [loading, setLoading] = useState(false);
 	const {setErrors, resetErrors} = useError();
-	// Extract OAuth callback parameters from URL: Microsoft redirects back with 'code' on success
-	// or 'error'/'error_description' on failure after user authorizes/denies the app
 	const code = searchParams.get('code');
 	const error = searchParams.get('error');
 	const errorDescription = searchParams.get('error_description');
 
-	const handleMicrosoftAuth = async (authCode: string) => {
+	const handleMicrosoftAuth = async (code: string): Promise<void> => {
 		resetErrors();
 		setLoading(true);
 		try {
 			await kbFetch(USER_SETTINGS_APIS.UPDATE_MICROSOFT_AUTH({action: 'LOGIN'}), {
 				method: 'PUT',
-				payload: {code: authCode}
+				payload: {code}
 			});
 			showSuccessToast({message: t('account_connected_successfully')});
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [CURRENT_USER_APIS.ME]
 			});
-			// Clean up query params: Remove OAuth callback parameters (code, session_state) from URL
-			// after successful authentication to prevent re-processing on page refresh/navigation
-			const params = new URLSearchParams(searchParams.toString());
-			params.delete('code');
-			params.delete('session_state');
-			const queryString = params.toString();
-			router.replace(queryString ? `${pathname}?${queryString}` : pathname);
 		} catch (err) {
 			setErrors(err as Errors);
 		} finally {
@@ -53,24 +44,32 @@ export const useIntegrationSettings = (): IUseIntegrationSettingsReturn => {
 	};
 
 	useEffect(() => {
-		code
-			? handleMicrosoftAuth(code)
-			: error &&
-				showDangerToast({message: errorDescription || error || t('error_while_logging_in_to_microsoft')});
-	}, [code, error, errorDescription, handleMicrosoftAuth, t]);
+		if (code) {
+			const params = new URLSearchParams(searchParams.toString());
+			params.delete('code');
+			params.delete('session_state');
+			const queryString = params.toString();
+			router.replace(queryString ? `${pathname}?${queryString}` : pathname);
+			handleMicrosoftAuth(code);
+
+			return;
+		}
+
+		if (error) {
+			showDangerToast({message: t('error_while_logging_in_to_microsoft')});
+			const params = new URLSearchParams(searchParams.toString());
+			params.delete('error');
+			params.delete('error_description');
+			const queryString = params.toString();
+			router.replace(queryString ? `${pathname}?${queryString}` : pathname);
+		}
+	}, [code, error, errorDescription, pathname, router, searchParams, handleMicrosoftAuth]);
 
 	const redirectToMicrosoftLogin = () => {
-		const requiredFields = websiteSettings?.microsoft_settings?.required_fields;
-		if (!requiredFields || !requiredFields.client_id || !requiredFields.scope) return;
+		const redirectUrl = window.location.origin + pathname;
+		const authUrl = getMicrosoftOAuthAuthorizeUrl(websiteSettings, redirectUrl);
+		if (!authUrl) return;
 		setLoading(true);
-		// Use current pathname for redirect_uri to match what's registered in Azure AD
-		const redirectUri = location.origin + pathname;
-		const authUrl = MICROSOFT_API_KEY({
-			clientId: requiredFields.client_id,
-			scope: requiredFields.scope,
-			redirectUri
-		});
-		// External redirect requires window.location.href (router.push doesn't work for external URLs)
 		window.location.href = authUrl;
 	};
 

@@ -46,6 +46,17 @@ export interface IUseIntegrationSettingsReturn {
 	revokeMicrosoftAuth: () => Promise<void>;
 }
 
+export type MicrosoftAuthAction = 'LOGIN' | 'LOGOUT';
+
+export interface IMicrosoftWebsiteSettingsForOAuth {
+	microsoft_settings?: {
+		required_fields?: {
+			client_id?: string;
+			scope?: string;
+		};
+	};
+}
+
 export interface IMfaVerificationFormValues {
 	code: string;
 }
@@ -136,9 +147,7 @@ export interface IAdminData {
 }
 
 export interface IUpdateEmployerProfileFormData
-	extends IEmployerInfo,
-		Omit<IEmployerCompanyInfo, 'establishment_date'>,
-		IAdminData {
+	extends IEmployerInfo, Omit<IEmployerCompanyInfo, 'establishment_date'>, IAdminData {
 	establishment_date?: Date | null;
 	login_email: string;
 }
