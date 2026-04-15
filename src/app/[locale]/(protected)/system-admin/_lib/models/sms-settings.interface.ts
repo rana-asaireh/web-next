@@ -1,5 +1,6 @@
 import {UseFormReturn} from 'react-hook-form';
 import {InputSchema} from '@bloovo/web-core/ui';
+import {ValuesTypes} from '@bloovo/web-core/ui';
 
 export interface ISmsServiceProvider {
 	_id: string;
@@ -39,7 +40,6 @@ export interface IUseSmsSettingsFormFieldsProps {
 export interface IUseSmsSettingsFormFieldsReturn {
 	methods: UseFormReturn<ISmsSettingsFormValues>;
 	formState: UseFormReturn<ISmsSettingsFormValues>['formState'];
-	providers: ISmsServiceProvider[];
 	enabledField: InputSchema;
 	serviceDropdownField: InputSchema | undefined;
 	selectedProviderName: SmsServiceProviderName | null;
@@ -50,15 +50,26 @@ export interface IUseSmsSettingsFormFieldsReturn {
 	applySmsEnabledState: (enabled: boolean) => void;
 }
 
-export interface ISmsSettingsFormFieldsProps {
-	enabledField: InputSchema;
-	serviceDropdownField: InputSchema | undefined;
-	selectedProviderName: SmsServiceProviderName | null;
-	twilioFieldSchemas: InputSchema[];
-	unifonicFieldSchemas: InputSchema[];
-	fieldsLocked: boolean;
-	onEnabledChange: (enabled: boolean) => void;
-	onProviderChange: (serviceId: string) => void;
-	submitLabel: string;
-	isSubmitting: boolean;
+export interface ISmsProviderFieldsRendererProps {
+	providerName: SmsServiceProviderName | null;
+	schemasByProvider: Record<SmsServiceProviderName, InputSchema[]>;
+}
+
+export interface IApplySmsEnabledState {
+	(enabled: boolean): void;
+}
+
+export interface IApplySmsEnabledFromInputValueArgs {
+	inputValue?: ValuesTypes;
+	applySmsEnabledState: IApplySmsEnabledState;
+}
+
+export interface IWithDisabledArgs {
+	schemas: InputSchema[];
+	disabled: boolean;
+}
+
+export interface IGetSmsSettingsDefaultValuesArgs {
+	providers: ISmsServiceProvider[];
+	activeSmsService?: IActiveSmsServiceResponse;
 }

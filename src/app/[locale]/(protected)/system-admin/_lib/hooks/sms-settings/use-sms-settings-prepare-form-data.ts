@@ -18,14 +18,13 @@ export const useSmsSettingsPrepareFormData = (): IUseSmsSettingsPrepareFormDataR
 		url: SMS_SETTINGS_APIS.GET_ACTIVE_SMS_SERVICE
 	});
 
-	const providers: ISmsServiceProvider[] = providersData ?? [];
-	const inputSchema = getSmsSettingsInputSchema({t, providers});
-	const defaultValues = getSmsSettingsDefaultValues({providers, activeSmsService});
+	const inputSchema = getSmsSettingsInputSchema({t, providers: providersData ?? []});
+	const defaultValues = getSmsSettingsDefaultValues({providers: providersData ?? [], activeSmsService});
 
 	return {
 		inputSchema,
 		defaultValues,
-		providers,
+		providers: providersData ?? [],
 		isLoading: isLoadingProviders || isLoadingActive
 	};
 };

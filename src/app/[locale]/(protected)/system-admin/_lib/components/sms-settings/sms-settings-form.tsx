@@ -11,6 +11,7 @@ import {KbFormButtonWrapper} from '@core-adapter/_lib/components/kb-form-button-
 import {SmsProviderFieldsRenderer} from '@locale/(protected)/system-admin/_lib/components/sms-settings/sms-provider-fields';
 import {useSmsSettingsForm} from '@locale/(protected)/system-admin/_lib/hooks/sms-settings/use-sms-settings';
 import {useSmsSettingsFormFields} from '@locale/(protected)/system-admin/_lib/hooks/sms-settings/use-sms-settings-form-fields';
+import {applySmsEnabledFromInputValue} from '@locale/(protected)/system-admin/_lib/utils/sms-settings-form-fields';
 import {IUseSmsSettingsFormFieldsProps} from '@system-admin/_lib/models/sms-settings.interface';
 
 export const SmsSettingsForm = ({inputSchema, defaultValues, providers}: IUseSmsSettingsFormFieldsProps): ReactNode => {
@@ -37,8 +38,7 @@ export const SmsSettingsForm = ({inputSchema, defaultValues, providers}: IUseSms
 						<KbInputsRenderer
 							inputSchema={enabledField}
 							onInputChange={({inputValue}: {inputValue?: ValuesTypes}) => {
-								const nextEnabled = !!(inputValue as string[])?.includes('sms_enabled');
-								applySmsEnabledState(nextEnabled);
+								applySmsEnabledFromInputValue({inputValue, applySmsEnabledState});
 							}}
 						/>
 						<SimpleGrid cols={{base: 1, sm: 3}} spacing="md">

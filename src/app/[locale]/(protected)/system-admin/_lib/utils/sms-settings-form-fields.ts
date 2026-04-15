@@ -1,8 +1,13 @@
 import {InputSchema} from '@bloovo/web-core/ui';
-import {SmsServiceProviderName} from '@system-admin/_lib/models/sms-settings.interface';
+import {SMS_ENABLED_CHECKBOX_VALUE} from '@locale/(protected)/system-admin/_lib/utils/sms-settings.schema';
+import {
+	IApplySmsEnabledFromInputValueArgs,
+	IWithDisabledArgs,
+	SmsServiceProviderName
+} from '@system-admin/_lib/models/sms-settings.interface';
 
-export const toSmsServiceProviderName = (value: unknown): SmsServiceProviderName | null => {
-	const key = `${value ?? ''}`.toLowerCase();
+export const toSmsServiceProviderName = (value?: string | null): SmsServiceProviderName | null => {
+	const key = (value ?? '').toLowerCase();
 
 	return key === 'twilio' || key === 'unifonic' ? (key as SmsServiceProviderName) : null;
 };
@@ -15,5 +20,13 @@ export const buildSmsProviderRequiredFieldsTemplate = (
 	);
 };
 
-export const withDisabled = (schemas: InputSchema[], disabled: boolean): InputSchema[] =>
+export const withDisabled = ({schemas, disabled}: IWithDisabledArgs): InputSchema[] =>
 	schemas.map((schema) => ({...schema, disabled}));
+
+export const applySmsEnabledFromInputValue = ({
+	inputValue,
+	applySmsEnabledState
+}: IApplySmsEnabledFromInputValueArgs): void => {
+	const nextEnabled = !!(inputValue as string[] | undefined)?.includes(SMS_ENABLED_CHECKBOX_VALUE);
+	applySmsEnabledState(nextEnabled);
+};

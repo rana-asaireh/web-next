@@ -52,13 +52,12 @@ export const useSmsSettingsFormFields = ({
 
 	const [enabledField, ...restFields] = inputSchema;
 	const serviceDropdownField = restFields.find((field) => field.name === 'sms_service_id');
-	const twilioFieldSchemas = withDisabled(twilioBaseSchemas, fieldsLocked);
-	const unifonicFieldSchemas = withDisabled(unifonicBaseSchemas, fieldsLocked);
+	const twilioFieldSchemas = withDisabled({schemas: twilioBaseSchemas, disabled: fieldsLocked});
+	const unifonicFieldSchemas = withDisabled({schemas: unifonicBaseSchemas, disabled: fieldsLocked});
 
 	return {
 		methods,
 		formState,
-		providers,
 		enabledField,
 		serviceDropdownField,
 		selectedProviderName,

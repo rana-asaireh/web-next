@@ -1,9 +1,9 @@
 {
-    "screen_visibility": {
-        "screen_visibility": "Screen Visibility",
-        "submit": "Submit",
-        "updated_successfully": "Screen visibility updated successfully"
-    },
+	"screen_visibility": {
+		"screen_visibility": "Screen Visibility",
+		"submit": "Submit",
+		"updated_successfully": "Screen visibility updated successfully"
+	},
 	"subscription_expiry": {
 		"subscription_expiry_date": "Subscription Expiry Date",
 		"display_the_notification": "Display the Notification",
@@ -31,15 +31,13 @@
 		"sms_settings": "SMS Settings",
 		"sms_enabled": "SMS Enabled",
 		"sms_service_provider": "SMS Service Provider",
-		"enter": "Enter",
 		"submit": "Submit",
 		"settings_updated_successfully": "Submitted successfully",
 		"api_sid": "API SID",
-		"api_username": "API Username",
 		"api_link": "API Link",
 		"account_sid": "Account SID",
 		"auth_token": "Auth Token",
 		"from_number": "From Number",
 		"select": "Select"
-		}
 	}
+}
