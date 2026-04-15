@@ -74,7 +74,9 @@
 		"end_date": "End Date",
 		"document": "Documents",
 		"enter": "Enter",
-		"update": "Update"
+		"update": "Update",
+		"institute": "Institute",
+		"attachment": "Attachment"
 	},
 	"granted_users":{
 		"job_title":"Job Title",

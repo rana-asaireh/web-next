@@ -24,7 +24,7 @@ export const useUploadCv = ({
 	isUploadCvModalOpened,
 	closeUploadCvModal
 }: {
-	jobPostId?: string;
+	jobPostId: string;
 	agencyId: string;
 	isUploadCvModalOpened: boolean;
 	closeUploadCvModal: () => void;
@@ -63,7 +63,6 @@ export const useUploadCv = ({
 	useEffect(() => {
 		return () => {
 			methods.reset({});
-			resetErrors();
 		};
 	}, [isUploadCvModalOpened]);
 
@@ -91,7 +90,7 @@ export const useUploadCv = ({
 				message: t('cv_uploaded_successfully')
 			});
 			await revalidateByBaseApiKeys({keysToRevalidate: [AGENCY_APIS.GET_SHEARED_JOBS({agencyId})]});
-			closeUploadCvModal?.();
+			closeUploadCvModal();
 		} catch (error) {
 			setErrors(error as Error);
 		}

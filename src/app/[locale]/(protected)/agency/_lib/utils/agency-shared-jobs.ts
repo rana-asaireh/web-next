@@ -1,8 +1,8 @@
 import {
-	AGENCY_CANDIDATE_FIELDS_MAP_ARABIC,
-	AGENCY_CANDIDATE_FIELDS_MAP_ENGLISH,
-	FIELDS_MAP_ARABIC,
-	FIELDS_MAP_ENGLISH,
+	EXCEL_AGENCY_CANDIDATE_FIELDS_MAP_ARABIC,
+	EXCEL_AGENCY_CANDIDATE_FIELDS_MAP_ENGLISH,
+	EXCEL_FIELDS_MAP_ARABIC,
+	EXCEL_FIELDS_MAP_ENGLISH,
 	SPISICAL_FIELD_KEYS
 } from '@agency/_lib/constants/constant';
 import {
@@ -19,10 +19,10 @@ export const getFieldsMap = ({
 	isArabic: boolean;
 }): IBulkCVFieldsMap | IAgencyCandidateFieldsMap => {
 	if (isAgencyCandidateProtectedWorkFlow) {
-		return isArabic ? AGENCY_CANDIDATE_FIELDS_MAP_ARABIC : AGENCY_CANDIDATE_FIELDS_MAP_ENGLISH;
+		return isArabic ? EXCEL_AGENCY_CANDIDATE_FIELDS_MAP_ARABIC : EXCEL_AGENCY_CANDIDATE_FIELDS_MAP_ENGLISH;
 	}
 
-	return isArabic ? FIELDS_MAP_ARABIC : FIELDS_MAP_ENGLISH;
+	return isArabic ? EXCEL_FIELDS_MAP_ARABIC : EXCEL_FIELDS_MAP_ENGLISH;
 };
 /**
  * Parse a single row from the Excel file

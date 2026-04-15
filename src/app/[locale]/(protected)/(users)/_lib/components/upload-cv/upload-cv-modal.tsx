@@ -1,29 +1,26 @@
 import React from 'react';
-import {IconArrowBarUp} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {KbBlockquoteMessage, KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
-import {useScreen} from '@bloovo/web-core/hooks';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useUploadCv} from '@users/_lib/hooks/use-upload-cv';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {Box, Flex, Grid, GridCol, Text} from '@mantine/core';
+import {Box, Flex, Grid, Text} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useFileUpload} from '@bloovo/web-core/inputs';
 import {IUploadCvModalProps} from '@users/_lib/models/user.interface';
 import {CertificateCard} from '@users/_lib/components/candidate-certificate/certificate-card';
-import {AddCertificateModal} from '@users/_lib/components/candidate-certificate/add-certificate-modal';
+import {SubmitCertificateModal} from '@users/_lib/components/candidate-certificate/submit-certificate-modal';
+import {miscColors} from '@theme/_lib/utils/theme.constant';
 
 export const UploadCvModal = ({
 	jobPostId,
 	agencyId,
 	shouldShowCertificateSection,
-	uploadCvExternalHandlerComponent,
+	uploadCvHandlerComponent,
 	isUploadCvModalOpened,
-	openUploadCvModal,
 	closeUploadCvModal
 }: IUploadCvModalProps): React.ReactElement => {
-	const {isMediumScreen} = useScreen();
 	const t = useTranslations('agency');
 
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
@@ -52,20 +49,7 @@ export const UploadCvModal = ({
 
 	return (
 		<>
-			{uploadCvExternalHandlerComponent ? (
-				uploadCvExternalHandlerComponent
-			) : (
-				<KbButton
-					schema={{
-						size: 'lg',
-						label: t('upload_cv'),
-						rightSection: <IconArrowBarUp size={20} stroke={2} />,
-						variant: 'light',
-						fullWidth: !!isMediumScreen
-					}}
-					onClick={openUploadCvModal}
-				/>
-			)}
+			{uploadCvHandlerComponent}
 			<KbModal
 				modalSchema={{
 					closeIcon: true,
@@ -83,22 +67,22 @@ export const UploadCvModal = ({
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
 						<Grid gutter="md" mt="md">
 							{inputSchema?.map((schema) => (
-								<GridCol key={schema.name} span={schema.columnsSpan}>
+								<Grid.Col key={schema.name} span={schema.columnsSpan}>
 									<KbInputsRenderer inputSchema={schema} />
-								</GridCol>
+								</Grid.Col>
 							))}
 						</Grid>
-						<Flex bg="#f6f7fb" my="md" p="md" direction={'column'} bdrs={'md'}>
+						<Flex bg={miscColors[10]} my="md" p="md" direction="column" bdrs="md">
 							{!shouldShowCertificateSection && <Text>{t('summary')}</Text>}
 							<Grid gutter="md" mt="md">
 								{fileUploadFields?.map((schema) => (
-									<GridCol key={schema.name} span={schema.columnsSpan}>
+									<Grid.Col key={schema.name} span={schema.columnsSpan}>
 										<KbInputsRenderer
 											inputSchema={schema}
 											onFileUploadStart={onFileUploadStart}
 											onFileUploadEnd={onFileUploadEnd}
 										/>
-									</GridCol>
+									</Grid.Col>
 								))}
 							</Grid>
 						</Flex>
@@ -117,7 +101,7 @@ export const UploadCvModal = ({
 										);
 									})}
 								</Grid>
-								<AddCertificateModal
+								<SubmitCertificateModal
 									addCertificate={addCertificate}
 									updateCertificate={updateCertificate}
 									isAddCertificateModalOpened={isAddCertificateModalOpened}
@@ -125,6 +109,17 @@ export const UploadCvModal = ({
 									closeAddCertificateModal={closeAddCertificateModal}
 									certificateData={certificateData}
 									setCertificateData={setCertificateData}
+									handlerComponent={
+										<KbButton
+											schema={{
+												type: 'button',
+												label: t('add_certificates'),
+												fullWidth: false,
+												variant: 'light'
+											}}
+											onClick={openAddCertificateModal}
+										/>
+									}
 								/>
 							</>
 						)}
