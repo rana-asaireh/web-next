@@ -113,6 +113,9 @@ export interface IAgencyApplicant {
 	};
 	deleted?: boolean;
 	application_reference_id?: string;
+	created_by: {
+		name: string;
+	};
 }
 
 /**
