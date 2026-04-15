@@ -1,6 +1,7 @@
 FROM node:20 AS build
 
 WORKDIR /application
+ENV NODE_OPTIONS=--max-old-space-size=4096
 
 # Copy package files and install deps with npm token from BuildKit secret
 COPY package*.json ./

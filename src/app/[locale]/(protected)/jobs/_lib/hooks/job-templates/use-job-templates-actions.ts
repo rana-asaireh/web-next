@@ -102,9 +102,9 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 
 	const successMessageMap: Record<ActionType, (name: string) => string> = {
 		create: (name) => t('job_templates_created_successfully', {name}),
-		update: (name) => t('job_templates_updated_successfully', {name}),
-		delete: (name) => t('job_templates_delete_successfully', {name}),
-		restore: (name) => t('job_templates_restored_successfully', {name})
+		update: (name) => t('job_templates_update_successfully', {name}),
+		delete: (name) => t('job_template_deleted_successfully', {name}),
+		restore: (name) => t('job_template_restored_successfully', {name})
 	};
 
 	return {

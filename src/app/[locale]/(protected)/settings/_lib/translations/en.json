@@ -1754,7 +1754,7 @@
 		"can_assign_recruiter": "Approver can assign recruiter",
 		"levels": "Levels"
 	},
-	"hiring_program": {
+ 	"hiring_program": {
 		"hiring_program": "Hiring Program",
 		"hiring_programs": "Hiring Programs",
 		"create_new_hiring_program": "Create New Hiring Program",
