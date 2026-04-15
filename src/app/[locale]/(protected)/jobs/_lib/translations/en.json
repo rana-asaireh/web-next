@@ -27,6 +27,7 @@
 		"upload_job_template": "Upload Job Template",
 		"job_template_imported_successfully": "Bulk upload completed successfully check your email for detailed report",
 		"job_template_imported_empty_file": "The imported file is empty",
-		"job_templates_created_successfully": "{name} job templates have been created successfully"
+		"job_templates_created_successfully": "{name} job templates have been created successfully",
+		"invalid_file": "Invalid file. Please upload a file that matches the required format and try again"
 	}
 }

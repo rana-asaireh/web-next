@@ -25,8 +25,9 @@
 		"import_job_template": "استيراد قالب الوظيفة",
 		"job_template": "قالب الوظيفة",
 		"upload_job_template": "رفع قالب الوظيفة",
-		"job_template_imported_successfully":"اكتمل التحميل المجمع بنجاح تحقق من بريدك الإلكتروني للحصول على تقرير مفصل",
+		"job_template_imported_successfully": "اكتمل التحميل المجمع بنجاح تحقق من بريدك الإلكتروني للحصول على تقرير مفصل",
 		"job_template_imported_empty_file": "الملف المستورد فارغ",
-		"job_templates_created_successfully": "تم إنشاء قوالب الوظائف {name} بنجاح"
+		"job_templates_created_successfully": "تم إنشاء قوالب الوظائف {name} بنجاح",
+		"invalid_file": "الملف غير صالح. يرجى رفع ملف يتوافق مع التنسيق المطلوب والمحاولة مرة أخرى."
 	}
 }

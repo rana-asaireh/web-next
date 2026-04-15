@@ -40,7 +40,7 @@ export const useImportJobTemplates = ({
 		try {
 			setValidationErrorsMessage([]);
 			const {import_file} = values || {};
-			const payload = await parseJobTemplateExcelFile(import_file);
+			const payload = await parseJobTemplateExcelFile({file: import_file, t});
 			if (!payload.length) {
 				setValidationErrorsMessage([t('job_template_imported_empty_file')]);
 

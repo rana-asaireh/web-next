@@ -6,16 +6,28 @@ import {
 	IJobTemplatesError
 } from '@jobs/_lib/models/job-templates/job-templates-interface';
 import {convertStringsWithCommasIntoArray} from '@bloovo/web-core/utils';
+import {ITranslateFunction} from '@bloovo/web-core/models';
 
 /**
  * Parses an Excel file and extracts job template data
  */
-export const parseJobTemplateExcelFile = async (file: File): Promise<IBulkJobTemplateObject[]> => {
+export const parseJobTemplateExcelFile = async ({
+	file,
+	t
+}: {
+	file: File;
+	t: ITranslateFunction;
+}): Promise<IBulkJobTemplateObject[]> => {
 	const ExcelJS = await import('exceljs');
 	const buffer = await getArrayBufferFromInput({input: file});
 	const workbook = new ExcelJS.Workbook();
 	await workbook.xlsx.load(buffer);
-	const sheet = workbook.worksheets[0];
+	const sheet = workbook.getWorksheet('Bulk Upload');
+
+	if (!sheet) {
+		throw new Error(t('invalid_file'));
+	}
+
 	const rows = [] as IBulkJobTemplateObject[];
 	let header: ExcelJS.Row | undefined;
 
