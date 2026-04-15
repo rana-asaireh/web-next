@@ -62,31 +62,37 @@ export interface IBulkCvData {
 }
 
 /**
- * Bulk CV upload field mapping for Excel parsing
+ * Base interface with common candidate fields
  */
-export interface IBulkCVFieldsMap {
+export interface IBaseCandidateFields {
 	first_name: string;
 	last_name: string;
 	email: string;
 	mobile_number: string;
 	job_title: string;
+	gender: string;
+	nationality: string;
+	highest_education: string;
+	years_of_experience: string;
+	job_post: string;
+	profile_picture: string;
+}
+
+/**
+ * Bulk CV upload field mapping for Excel parsing
+ */
+export interface IBulkCVFieldsMap extends IBaseCandidateFields {
 	sector_experience: string;
 	current_country_of_residence: string;
 	current_city_of_residence: string;
-	gender: string;
-	profile_picture: string;
 	cvs: string;
 	date_of_birth: string;
-	nationality: string;
-	highest_education: string;
 	certificates: string;
-	years_of_experience: string;
 	last_month_salary: string;
 	expected_monthly_salary: string;
 	availability: string;
 	visa_status: string;
 	visa_expiry_date: string;
-	job_post: string;
 	expected_monthly_salary_percentage_range: string;
 	summary: string;
 }
@@ -94,48 +100,43 @@ export interface IBulkCVFieldsMap {
 /**
  * Agency candidate field mapping for bulk upload
  */
-export interface IAgencyCandidateFieldsMap {
-	first_name: string;
-	last_name: string;
-	email: string;
-	mobile_number: string;
-	job_title: string;
-	gender: string;
+export interface IAgencyCandidateFieldsMap extends IBaseCandidateFields {
 	cv_link: string;
-	nationality: string;
-	highest_education: string;
-	years_of_experience: string;
-	job_post: string;
-	profile_picture: string;
 }
 
 /**
- * Bulk CV row data for validation
+ * Base interface with common candidate object fields (optional values)
  */
-export interface IBulkCVObject {
+export interface IBaseCandidateObject {
 	first_name?: string;
 	last_name?: string;
 	email?: string;
 	mobile_number?: string;
 	job_title?: string;
+	gender?: string;
+	nationality?: string;
+	highest_education?: string;
+	years_of_experience?: string;
+	job_post?: string;
+	profile_picture?: string;
+}
+
+/**
+ * Bulk CV row data for validation
+ */
+export interface IBulkCVObject extends IBaseCandidateObject {
 	sector_experience?: string;
 	current_country_of_residence?: string;
 	current_city_of_residence?: string;
-	gender?: string;
-	profile_picture?: string;
 	cvs?: string[];
 	cv_link?: string[];
 	date_of_birth?: string;
-	nationality?: string;
-	highest_education?: string;
 	certificates?: string[];
-	years_of_experience?: string;
 	last_month_salary?: string;
 	expected_monthly_salary?: string;
 	availability?: string;
 	visa_status?: string;
 	visa_expiry_date?: string;
-	job_post?: string;
 	expected_monthly_salary_percentage_range?: string;
 	summary?: string;
 }

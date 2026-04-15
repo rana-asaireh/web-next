@@ -1,25 +1,24 @@
-import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import React from 'react';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {Box, Grid, GridCol} from '@mantine/core';
+import {Box, Grid} from '@mantine/core';
 import {FormProvider} from 'react-hook-form';
 import {handleFormErrors} from '@bloovo/web-core/error';
-import {useAddCertificateModal} from '@users/_lib/hooks/use-add-certificate-modal';
+import {useSubmitCertificateModal} from '@users/_lib/hooks/use-submit-certificate-modal';
 import {useFileUpload} from '@bloovo/web-core/inputs';
 import {ICertificateModalProps} from '@users/_lib/models/user.interface';
 
-export const AddCertificateModal = ({
+export const SubmitCertificateModal = ({
 	addCertificate,
 	updateCertificate,
 	closeAddCertificateModal,
-	openAddCertificateModal,
 	isAddCertificateModalOpened,
 	certificateData,
 	setCertificateData,
-	externalHandlerComponent
+	handlerComponent
 }: ICertificateModalProps): React.ReactElement => {
-	const {addCertificateMethods, handleAddCertificate, inputSchema} = useAddCertificateModal({
+	const {addCertificateMethods, handleSubmitCertificate, inputSchema} = useSubmitCertificateModal({
 		certificateData,
 		addCertificate,
 		updateCertificate,
@@ -31,20 +30,7 @@ export const AddCertificateModal = ({
 
 	return (
 		<Box mt={'md'}>
-			{externalHandlerComponent ? (
-				externalHandlerComponent
-			) : (
-				<KbButton
-					schema={{
-						type: 'button',
-						label: t('add_certificates'),
-						fullWidth: false,
-						variant: 'light'
-					}}
-					onClick={openAddCertificateModal}
-				/>
-			)}
-
+			{handlerComponent}
 			<KbModal
 				modalSchema={{
 					closeIcon: true,
@@ -53,7 +39,7 @@ export const AddCertificateModal = ({
 					size: 'xl',
 					disabled: isUploading
 				}}
-				onSubmitClick={addCertificateMethods.handleSubmit(handleAddCertificate, handleFormErrors)}
+				onSubmitClick={addCertificateMethods.handleSubmit(handleSubmitCertificate, handleFormErrors)}
 				onCloseModal={() => {
 					closeAddCertificateModal();
 					setCertificateData({
@@ -68,17 +54,19 @@ export const AddCertificateModal = ({
 				opened={isAddCertificateModalOpened}
 			>
 				<FormProvider {...addCertificateMethods}>
-					<Grid gutter="md" mt="md">
-						{inputSchema?.map((schema) => (
-							<GridCol key={schema.name} span={schema.columnsSpan}>
-								<KbInputsRenderer
-									inputSchema={schema}
-									onFileUploadStart={onFileUploadStart}
-									onFileUploadEnd={onFileUploadEnd}
-								/>
-							</GridCol>
-						))}
-					</Grid>
+					<form onSubmit={addCertificateMethods.handleSubmit(handleSubmitCertificate, handleFormErrors)}>
+						<Grid gutter="md" mt="md">
+							{inputSchema?.map((schema) => (
+								<Grid.Col key={schema.name} span={schema.columnsSpan}>
+									<KbInputsRenderer
+										inputSchema={schema}
+										onFileUploadStart={onFileUploadStart}
+										onFileUploadEnd={onFileUploadEnd}
+									/>
+								</Grid.Col>
+							))}
+						</Grid>
+					</form>
 				</FormProvider>
 			</KbModal>
 		</Box>

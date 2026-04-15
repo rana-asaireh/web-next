@@ -74,7 +74,9 @@
 		"end_date": " تاريخ الانتهاء",
 		"document": "المستند",
 		"enter": "أدخل",
-		"update": "تحديث"
+		"update": "تحديث",
+		"institute": "معهد",
+ 		"attachment": "مرفق"
 	},
 	"granted_users":{
 		"job_title":"المسمى الوظيفي:",

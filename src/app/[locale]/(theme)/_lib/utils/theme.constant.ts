@@ -261,7 +261,8 @@ export const miscColors = [
 	'#1f1f1f', //$gray-700
 	'#1f1f1f1a', //$gray-700-light
 	'#e5e5e5', //$gray-light
-	'#837d7d' //$gray-light2
+	'#837d7d', //$gray-light2
+	'#f6f7fb' //$gray-light3
 ] as unknown as MantineColorsTuple;
 
 //  color shades for the warning color

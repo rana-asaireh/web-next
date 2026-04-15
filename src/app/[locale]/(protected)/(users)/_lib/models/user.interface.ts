@@ -126,11 +126,11 @@ export interface ICertificateModalBase {
 export interface ICertificateModalProps extends ICertificateModalBase {
 	openAddCertificateModal: () => void;
 	isAddCertificateModalOpened: boolean;
-	externalHandlerComponent?: React.ReactElement;
+	handlerComponent: React.ReactElement;
 }
 export interface ICertificateModalReturn {
 	addCertificateMethods: ReturnType<typeof useZodForm<ICertificatesData>>;
-	handleAddCertificate: (data: ICertificatesData) => void;
+	handleSubmitCertificate: (data: ICertificatesData) => void;
 	inputSchema: ReturnType<typeof addCertificatesSchema>;
 }
 export interface ICertificateCardProps {
@@ -179,6 +179,7 @@ export interface IUploadCvData {
 	job_post: string;
 	certificates: ICertificatesData[];
 }
+
 export interface IFieldCustomization {
 	availability?: boolean;
 	certificates?: boolean;
@@ -204,10 +205,10 @@ export interface IFieldCustomization {
 	years_of_experience?: boolean;
 }
 export interface IUploadCvModalProps {
-	jobPostId?: string;
+	jobPostId: string;
 	agencyId: string;
 	shouldShowCertificateSection: boolean;
-	uploadCvExternalHandlerComponent?: React.ReactNode;
+	uploadCvHandlerComponent?: React.ReactNode;
 	isUploadCvModalOpened: boolean;
 	openUploadCvModal: () => void;
 	closeUploadCvModal: () => void;
