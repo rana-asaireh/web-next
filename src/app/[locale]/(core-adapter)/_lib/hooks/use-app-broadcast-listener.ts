@@ -4,13 +4,10 @@ import {mutate} from 'swr';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
 import {appChannel} from '@core-adapter/_lib/utils/broadcast';
-import {useAccountTypeSwitching} from '@users/_lib/hooks/use-account-type-switching';
-import {useUserDelegation} from '@users/_lib/hooks/use-user-delegation';
+import {redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
 
 const useAppBroadcastListener = (): void => {
 	const router = useRouter();
-	const {toggleUserAccountType} = useAccountTypeSwitching();
-	const {delegateUser} = useUserDelegation();
 
 	useEffect(() => {
 		const handleMessage = async ({data}: MessageEvent) => {
@@ -22,6 +19,17 @@ const useAppBroadcastListener = (): void => {
 						mutate(CURRENT_USER_APIS.ME),
 						mutate(CURRENT_USER_APIS.CURRENT_USER_COOKIE_DATA)
 					]);
+
+					if (payload.userType) {
+						//TODO: will replace it when finish refactor default page
+						redirectToDefaultPage({
+							userType: payload.userType,
+							router,
+							withLocale: false
+						});
+
+						return;
+					}
 					router.replace(payload?.redirectTo ?? '/');
 					break;
 
@@ -32,14 +40,6 @@ const useAppBroadcastListener = (): void => {
 					router.replace(newRoute);
 					break;
 				}
-
-				case 'user-type-change':
-					toggleUserAccountType();
-					break;
-
-				case 'delegation-change':
-					delegateUser({userId: payload?.userId});
-					break;
 			}
 		};
 
