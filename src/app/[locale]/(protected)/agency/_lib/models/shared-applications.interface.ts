@@ -125,6 +125,21 @@ export interface IAgencyApplicationsListItemProps {
 	applicant: IAgencyApplicant;
 	fromUploadedJobApplications?: boolean;
 }
+/**
+ * Elastic response for agency applicants
+ */
+export interface IAgencyApplicantsElasticResponse extends IElasticResponse {
+	docs: IAgencyApplicant[];
+}
+/**
+ * Return type for useAgencyApplicationsList hook
+ */
+export interface IUseAgencyApplicationsListReturn {
+	applicationList: IAgencyApplicants | undefined;
+	isLoading: boolean;
+	page: number;
+	totalPages: number;
+}
 export interface IAgencyApplicationsListItemDataProps {
 	jssi?: string;
 	application_reference_id?: string;
