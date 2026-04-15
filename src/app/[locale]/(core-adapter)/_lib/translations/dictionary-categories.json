@@ -430,7 +430,7 @@
 			}
 		},
 		{
-			"key": "career_fair_events",
+			"key": "career_fair_event",
 			"translations": {
 				"EN": {
 					"name": "Career Fair Events"
@@ -741,7 +741,7 @@
 			"key": "validation",
 			"translations": {
 				"EN": {
-					"name": "Validation"
+					"name": "validation"
 				},
 				"AR": {
 					"name": "المصادقة"

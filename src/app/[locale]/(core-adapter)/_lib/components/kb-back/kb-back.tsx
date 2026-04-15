@@ -5,7 +5,7 @@ import {useRouter} from 'next/navigation';
 import {KbBack as KbBackCore} from '@bloovo/web-core/ui';
 import {useScreen} from '@bloovo/web-core/hooks';
 import {IconArrowLeft} from '@tabler/icons-react';
-import {Flex, Text} from '@mantine/core';
+import {ActionIcon, Group, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
@@ -30,18 +30,14 @@ export const KbBack = ({route, withLocale = false}: {route?: string; withLocale?
 
 	return (
 		<KbBackCore route={redirectTo} router={useRouter()}>
-			<Flex
-				bg="white"
-				h={{base: '30', md: '40'}}
-				w={{base: '70', md: '40'}}
-				align="center"
-				justify="center"
-				bd="1px solid misc.2"
-				bdrs="md"
-			>
-				<IconArrowLeft size={iconSize} />
-				{isMediumScreen && <Text size="sm">{t('back')}</Text>}
-			</Flex>
+			<ActionIcon.Group>
+				<ActionIcon component="div" variant="linkOutline" size="lg" radius="md" w="fit-content">
+					<Group p={{base: 'md', md: 0}} gap="xs" align="center" c="black">
+						<IconArrowLeft size={iconSize} />
+						{isMediumScreen && <Text>{t('back')}</Text>}
+					</Group>
+				</ActionIcon>
+			</ActionIcon.Group>
 		</KbBackCore>
 	);
 };

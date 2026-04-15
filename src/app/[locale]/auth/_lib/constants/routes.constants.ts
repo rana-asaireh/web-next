@@ -12,6 +12,7 @@ import {AGENCY_GUARDS} from '@agency/_lib/route-guards';
 import {SYSTEM_ADMIN_GUARDS} from '@system-admin/_lib/route-guards';
 import {GRADUATES_GUARDS} from '@graduates/_lib/route-guards';
 import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
+import {CAREER_FAIR_EVENT_GUARDS} from '@career/_lib/route-guards';
 
 export const ROUTES = {
 	LANDING_PAGE: '/',
@@ -48,7 +49,7 @@ export const PROTECTED_ROUTES: IGuards = {
 	...GRADUATES_GUARDS,
 	...FOLDERS_GUARDS,
 	...AGENCY_GUARDS,
-	...SYSTEM_ADMIN_GUARDS
+	...CAREER_FAIR_EVENT_GUARDS
 };
 
 /**
@@ -74,7 +75,8 @@ export const PROTECTED_MODULE_ROUTES = [
 	'/account-settings',
 	'/jobs',
 	'/graduates',
-	'/system-admin'
+	'/system-admin',
+	'/career-fair-events'
 ];
 
 export const DEFAULT_ROUTES = {

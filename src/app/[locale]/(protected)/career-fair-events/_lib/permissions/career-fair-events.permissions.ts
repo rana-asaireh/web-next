@@ -33,5 +33,23 @@ export const CAREER_FAIR_EVENTS_PERMISSIONS = {
 							userPermissions: permissions
 						})))
 		};
-	}
+	},
+	canCreateCareerFairEvents: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_CREATE]
+		};
+	},
+	canUpdateCareerFairEvents: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_UPDATE]
+		};
+	},
+	canDeleteCareerFairEvents: (): IKbProtectedItem => {
+		return {
+			requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_DELETE]
+		};
+	},
+	canShowCareerFairEventsDetails: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.CAREER_FAIR_EVENTS_DETAILS]
+	})
 };

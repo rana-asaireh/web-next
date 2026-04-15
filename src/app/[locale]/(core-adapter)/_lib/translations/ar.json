@@ -107,6 +107,15 @@
 		"create_new": "إنشاء جديد"
 	},
 	"filter": {
+		"registration_date_to": "تاريخ التسجيل إلى",
+		"registration_date_from": "تاريخ التسجيل من",
+		"experience_level": "مستوى الخبرة",
+		"gender": "الجنس",
+		"nationality": "الجنسية",
+		"name": "الاسم",
+		"phone_number":"رقم الهاتف",
+		"email": "البريد الإلكتروني",
+		"fields_of_study":"أعلى مستوى تعليمي",
 		"search": "بحث",
 		"reset": "إعادة ضبط",
 		"filter": "تصفية",

@@ -17,6 +17,7 @@ import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
 import {ReadonlyURLSearchParams} from 'next/navigation';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {AGENCY_DYNAMIC_ROUTES} from '@agency/_lib/constants/routes.constants';
+import {CAREER_FAIR_EVENTS_DYNAMIC_ROUTES} from '@career/_lib/constants/routes.constants';
 
 export const getDefaultRoute = ({
 	type,
@@ -50,9 +51,13 @@ export const findMatchedDynamicRoute = ({route, path}: {route: string; path: str
 
 // Find the first route pattern that matches the current path
 export const getMatchedDynamicRoutesIndex = ({currentPath}: {currentPath: string}): string | undefined => {
-	return [...SETTINGS_DYNAMIC_ROUTES, ...USERS_DYNAMIC_ROUTES, ...JOBS_DYNAMIC_ROUTES, ...AGENCY_DYNAMIC_ROUTES].find(
-		(route) => findMatchedDynamicRoute({route, path: currentPath})
-	);
+	return [
+		...SETTINGS_DYNAMIC_ROUTES,
+		...USERS_DYNAMIC_ROUTES,
+		...JOBS_DYNAMIC_ROUTES,
+		...AGENCY_DYNAMIC_ROUTES,
+		...CAREER_FAIR_EVENTS_DYNAMIC_ROUTES
+	].find((route) => findMatchedDynamicRoute({route, path: currentPath}));
 };
 
 /**

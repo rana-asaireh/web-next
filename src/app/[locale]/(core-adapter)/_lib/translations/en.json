@@ -104,6 +104,15 @@
 	"create_new": "Create New"
     },
 	"filter": {
+		"registration_date_to": "Registration Date To",
+		"registration_date_from": "Registration Date From",
+		"experience_level": "Experience Level",
+		"gender": "Gender",
+		"nationality": "Nationality",
+		"name": "Name",
+		"phone_number":"Phone Number",
+		"email": "Email",
+		"fields_of_study":"Fields Of Study",
 		"search": "Search",
 		"reset": "Reset",
 		"filter": "Filter",

@@ -107,7 +107,6 @@ export const getMainSideNavLinks = ({
 		...mainSideNavLinkAgencyUser({t, user})
 	];
 };
-
 export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; user: IUserFullData}): INavItem[] => {
 	return [
 		{
@@ -208,7 +207,6 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		}
 	];
 };
-
 export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; user?: IUserFullData}): INavItem[] => {
 	return [
 		{
@@ -222,7 +220,6 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 		}
 	];
 };
-
 export const mainSideNavLinkJobSeekerUser = ({
 	t,
 	user,
@@ -277,7 +274,6 @@ export const mainSideNavLinkJobSeekerUser = ({
 		}
 	];
 };
-
 export const mainSideNavLinkAdminUser = ({
 	t,
 	websiteSettings,
@@ -372,13 +368,20 @@ export const mainSideNavLinkAdminUser = ({
 		},
 		{
 			label: t('career_fair_events'),
-			route: CAREER_FAIR_EVENTS_ROUTES.CAREER_FAIR_EVENTS_LIST,
+			route: getRouteWithLocale({
+				route: CAREER_FAIR_EVENTS_ROUTES.LIST
+			}),
 			icon: IconSchool,
 			...CAREER_FAIR_EVENTS_PERMISSIONS.canViewCareerFairEventsPage({
 				user,
 				websiteSettings
 			}),
-			routesToActivate: []
+			routesToActivate: [
+				CAREER_FAIR_EVENTS_ROUTES.LIST,
+				CAREER_FAIR_EVENTS_ROUTES.CREATE,
+				CAREER_FAIR_EVENTS_ROUTES.UPDATE,
+				CAREER_FAIR_EVENTS_ROUTES.DETAILS
+			]
 		},
 		{
 			label: t('graduated_candidates'),
