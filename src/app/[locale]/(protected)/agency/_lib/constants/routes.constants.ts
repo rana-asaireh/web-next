@@ -2,11 +2,11 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const AGENCY_TAB_KEYS = {
 	//TODO: update the route to the real route in each story
-	SHARED_JOBS: 'shared-jobs',
-	PENDING_SHARED_APPLICATIONS: 'pending-shared-applications',
-	COMPLETED_SHARED_APPLICATIONS: 'completed-shared-applications',
-	EMPLOYEES: 'employees',
-	SHARED_DOCUMENTS: 'shared-documents'
+	SHARED_JOBS: '/shared-jobs',
+	PENDING_SHARED_APPLICATIONS: '/shared-pending-applications',
+	COMPLETED_SHARED_APPLICATIONS: '/completed-shared-applications',
+	EMPLOYEES: '/employees',
+	SHARED_DOCUMENTS: '/shared-documents'
 } as const;
 
 export const AGENCY_ROUTES = {
@@ -24,6 +24,10 @@ export const AGENCY_ROUTES = {
 			case AGENCY_TAB_KEYS.SHARED_DOCUMENTS:
 				return getRouteWithLocale({
 					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.SHARED_DOCUMENTS}`
+				});
+			case AGENCY_TAB_KEYS.PENDING_SHARED_APPLICATIONS:
+				return getRouteWithLocale({
+					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.PENDING_SHARED_APPLICATIONS}`
 				});
 			default:
 				return `/agency/agency-details/${agencyId}${selectedTab}`;
@@ -57,6 +61,11 @@ export const AGENCY_ROUTES = {
 					})
 				: getRouteWithLocale({
 						route: `${AGENCY_ROUTES.UPLOADED_JOB_APPLICATION}?${uploadedJobApplicationQueryParams}`
-					})
+					}),
+	AGENCY_PENDING_APPLICATIONS: '/agency/[agencyId]/shared-pending-applications'
 };
-export const AGENCY_DYNAMIC_ROUTES = [AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS, AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS];
+export const AGENCY_DYNAMIC_ROUTES = [
+	AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS,
+	AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS,
+	AGENCY_ROUTES.AGENCY_PENDING_APPLICATIONS
+];

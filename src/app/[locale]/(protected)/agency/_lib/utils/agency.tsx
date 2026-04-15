@@ -1,11 +1,12 @@
 import {IKbTab} from '@bloovo/web-core/ui';
 import {SharedDocumentsList} from '@agency/_lib/components/shared-documents/shared-documents-list';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {SharedJobsDetails} from '@agency/_lib/components/shared-jobs/shared-jobs-details';
 import {
 	IAgencyApplicationsListItemDataProps,
 	IAgencyApplicationsListItemDataReturns
 } from '@agency/_lib/models/shared-applications.interface';
-import {SharedJobsDetails} from '@agency/_lib/components/shared-jobs/shared-jobs-details';
+import AgencyApplicationsList from '@agency/_lib/components/shared-applications/agency-applications-list';
 
 export const getActiveTab = ({tabs, pathname}: {tabs: IKbTab[]; pathname: string}): string => {
 	return tabs.find((tab) => pathname.includes(tab.value))?.value || tabs[0]?.value;
@@ -19,7 +20,8 @@ export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: s
 		},
 		{
 			label: t('pending_shared_applicants'),
-			value: '/shared-applications/applications/pending'
+			value: '/shared-pending-applications',
+			component: <AgencyApplicationsList agencyId={agencyId} />
 		},
 		{
 			label: t('completed_shared_applicants'),

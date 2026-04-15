@@ -98,8 +98,8 @@
 		"deleted": "Deleted",
 		"close": "Close",
 		"confirm": "Confirm",
-      "preview": "Preview",
-      "import": "Import"
+		"preview": "Preview",
+		"import": "Import"
     },
 	"filter": {
 		"search": "Search",
@@ -134,13 +134,18 @@
 		"visible_to_candidates": "Visible to Candidates",
 		"internal_course": "Internal Course",
 		"functional_area": "Functional Area",
-		"job_type": "Job Type"
+		"job_type": "Job Type",
+		"registration_form": "Registration Form",
+		"name": "Name",
+		"mobile_number": "Mobile Number",
+		"reference_id_number": "Reference ID Number",
+		"gender": "Gender"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
 		"courses": "Courses",
 		"jobs": "Jobs",
-		"my_courses": "My Courses",
+ 		"my_courses": "My Courses",
 		"all_courses": "All Courses",
 		"screen_visibility": "Screen Visibility",
 		"candidate_search": "Candidate Search",

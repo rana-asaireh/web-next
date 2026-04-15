@@ -86,25 +86,16 @@ const AgencyApplicationsListItem = ({
 					</Flex>
 					<Stack gap="xs">
 						{agencyApplicationsListItemData.map(
-							({value, label, valuePrefix, valueColor, valueTextTransform, fontSize, fw}) => {
+							({value, label, valuePrefix, valueColor, valueTextTransform, fontSize = '13px', fw}) => {
 								return (
 									<Group align="center" gap="xs">
-										{label && <Text fz={fontSize ? fontSize : '13px'}>{label}:</Text>}
+										{label && <Text fz={fontSize}>{label}:</Text>}
 										{value && (
 											<Flex align={locale === 'AR' ? 'revert' : 'flex-start'}>
-												<Text
-													fz={fontSize ? fontSize : '13px'}
-													c={valueColor}
-													tt={valueTextTransform}
-												>
+												<Text fz={fontSize} c={valueColor} tt={valueTextTransform}>
 													{valuePrefix}
 												</Text>
-												<Text
-													fz={fontSize ? fontSize : '13px'}
-													c={valueColor}
-													tt={valueTextTransform}
-													fw={fw}
-												>
+												<Text fz={fontSize} c={valueColor} tt={valueTextTransform} fw={fw}>
 													{value}
 												</Text>
 											</Flex>

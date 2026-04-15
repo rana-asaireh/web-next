@@ -28,5 +28,8 @@ export const AGENCY_APIS = {
 	GET_AGENCY_CANDIDATES: ({jobId}: {jobId: string}): string =>
 		`/agencies/agency-candidates/${jobId}?sort=created_at%253A-1`,
 	DELETE_AGENCY_CANDIDATES: ({candidateId}: {candidateId?: string}): string =>
-		`/agencies/remove-agency-candidate/${candidateId}`
+		`/agencies/remove-agency-candidate/${candidateId}`,
+	GET_SHARED_APPLICATIONS: ({checklist_status, agencyId}: {checklist_status: string; agencyId: string}): string =>
+		`/agencies/shared-applications?checklist_status=${checklist_status}&agency=${agencyId}`,
+	GET_UPLOADED_APPLICATIONS: '/agencies/uploaded-job-applications'
 };

@@ -135,6 +135,11 @@
 		"end_date": "تاريخ انتهاء الدورة",
 		"visible_to_candidates": "مرئي للمرشحين",
 		"internal_course": "دورة داخلية",
+		"registration_form": " نموذج التسجيل",
+		"name": "الاسم",
+		"mobile_number": "رقم الهاتف",
+		"reference_id_number": "الرقم المرجعي",
+		"gender": "الجنس",
 		"functional_area": "المجال الوظيفي",
 		"job_type": " نوع الوظيفة"
 	},
