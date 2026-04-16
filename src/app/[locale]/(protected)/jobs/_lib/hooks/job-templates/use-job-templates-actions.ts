@@ -83,11 +83,13 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 							route: JOB_TEMPLATES_ROUTES.JOB_TEMPLATES
 						})
 					});
-					if (actionType === 'update') {
-						await revalidateByBaseApiKeys({
-							keysToRevalidate: [JOB_TEMPLATES_APIS.GET_BY_ID(formValue._id)]
-						});
-					}
+					await revalidateByBaseApiKeys({
+						keysToRevalidate: [
+							actionType === 'create'
+								? JOB_TEMPLATES_APIS.JOB_CODE_SUGGESTIONS
+								: JOB_TEMPLATES_APIS.GET_BY_ID(formValue._id)
+						]
+					});
 				} else if (['delete', 'restore'].includes(actionType)) {
 					await revalidateByBaseApiKeys({
 						keysToRevalidate: [JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST]
@@ -102,7 +104,7 @@ export const useJobTemplatesActions = ({closeModal}: IJobTemplatesActionsProps):
 
 	const successMessageMap: Record<ActionType, (name: string) => string> = {
 		create: (name) => t('job_templates_created_successfully', {name}),
-		update: (name) => t('job_templates_update_successfully', {name}),
+		update: (name) => t('job_templates_updated_successfully', {name}),
 		delete: (name) => t('job_template_deleted_successfully', {name}),
 		restore: (name) => t('job_template_restored_successfully', {name})
 	};
