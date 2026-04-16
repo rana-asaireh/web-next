@@ -56,7 +56,14 @@ export const useImportJobTemplates = ({
 			await revalidateByBaseApiKeys({keysToRevalidate: [JOB_TEMPLATES_APIS.GET_JOB_TEMPLATES_LIST]});
 			closeImportModal();
 		} catch (error) {
+			const message = (error as Error)?.message;
 			const errors = (error as IJobTemplatesError)?.errors || [];
+			if (typeof message == 'string' && !errors.length) {
+				setValidationErrorsMessage([message]);
+
+				return;
+			}
+
 			const errorMessages = getImportTemplateErrorMessages({errors});
 			setValidationErrorsMessage(errorMessages);
 		}
