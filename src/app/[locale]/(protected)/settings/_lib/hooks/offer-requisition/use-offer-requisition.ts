@@ -71,7 +71,7 @@ const useOfferRequisition = (): IUseOfferRequisition => {
 	};
 
 	const onApprovalFlowSelectionClick = ({approversFirst}: {approversFirst: boolean}) => {
-		if (!!approvers_first === approversFirst) {
+		if (approvers_first === approversFirst) {
 			return;
 		}
 
