@@ -26,7 +26,8 @@ export const useForgetPassword = ({emailType}: {emailType: ForgetPasswordType}):
 	});
 
 	const methods = useZodForm<{email: string}>({
-		inputSchema: [forgetPasswordSchema]
+		inputSchema: [forgetPasswordSchema],
+		mode: 'onChange'
 	});
 
 	const handleForgetPassword = async ({payload, recaptchaToken}: IHandleForgetPassword): Promise<void> => {
