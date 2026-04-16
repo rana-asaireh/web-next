@@ -1,7 +1,0 @@
-.progressSection{
-    /*To match Figma design*/
-    /* without it if we have small number like 1 the number won't be shown on progress because the width is too small */
-    min-width: 8% !important;
-   justify-content: flex-start
-}
-
