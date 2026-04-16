@@ -7,7 +7,10 @@
 	min-width: 250px;
 	--ofs: calc(-1 * var(--o)); /* Offset used for radial gradient positioning */
 	--sz: calc(var(--r) + var(--o)); /* Size of the radial gradient circles */
-	--bg-color: var(--mantine-color-body, white); /* Base background color */
+	--bg-color: var(--mantine-color-body); /* Base background color - White like header */
+	:global([data-kb-filled-layout='true']) & {
+		--bg-color: var(--mantine-color-body-filled);
+	}
 	--cnr: left bottom; /* Corner position for LTR gradients */
 	position: relative; /* Allows absolute positioning of inner corner */
 	overflow: hidden; /* Clip overflowing parts of inner box */
