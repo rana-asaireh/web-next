@@ -112,7 +112,7 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			label: t('website_settings'),
 			icon: IconTool,
 			route: SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab(),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab({user}),
 			routesToActivate: []
 		},
 		{
