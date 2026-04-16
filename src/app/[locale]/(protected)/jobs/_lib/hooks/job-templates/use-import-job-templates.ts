@@ -57,12 +57,13 @@ export const useImportJobTemplates = ({
 			closeImportModal();
 		} catch (error) {
 			const message = (error as Error)?.message;
-			if (typeof message == 'string') {
+			const errors = (error as IJobTemplatesError)?.errors || [];
+			if (typeof message == 'string' && !errors.length) {
 				setValidationErrorsMessage([message]);
 
 				return;
 			}
-			const errors = (error as IJobTemplatesError)?.errors || [];
+
 			const errorMessages = getImportTemplateErrorMessages({errors});
 			setValidationErrorsMessage(errorMessages);
 		}
