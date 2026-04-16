@@ -65,7 +65,7 @@ const SubscriptionExpiry = (): ReactNode => {
 							<Text size="xs">
 								(
 								<Text component="span" c="red">
-									{t('value_days_remaining', {
+									{t('count_days_remaining', {
 										value: getDaysDifference({endDate})
 									})}
 								</Text>
