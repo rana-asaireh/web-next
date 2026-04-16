@@ -1,20 +1,22 @@
 import {GridColProps} from '@mantine/core';
+import {IJobDetailStat} from './dashboard-jobs-breakdown.interface';
 
 export interface IDashboardComponent {
-	id: string;
+	key: string;
 	title: string;
-	isHidden: boolean;
-	gridColProps?: GridColProps;
+	is_hidden: boolean;
+	grid_col_props?: GridColProps;
 }
 
 export interface IDashboardSection {
-	id: string;
+	key: string;
 	title: string;
-	isHidden: boolean;
-	hideTitle?: boolean;
+	is_hidden: boolean;
+	hide_title?: boolean;
 	components: IDashboardComponent[];
 }
 
 export interface IDashboardLayout {
 	sections: IDashboardSection[];
+	job_detail_stats: IJobDetailStat[];
 }

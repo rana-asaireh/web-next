@@ -9,9 +9,9 @@ export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD_JOB_ANALYTICS: '/dashboard/job-analytics',
 	ADMIN_DASHBOARD_CANDIDATE_ANALYTICS: '/admin/dashboard/candidate-analytics',
 	ADMIN_DASHBOARD_JOB_REQUISITIONS: '/admin/dashboard/job-requisitions',
-	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/top-keywords-search',
-	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS: '/admin/dashboard/dashboard-vacancy-analytics-details',
-	ADMIN_DASHBOARD_RECRUITER_CONVERSIONS: '/dashboard/job-analytics/recruiter-conversions'
+	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/job-analytics/top-key-words-searched',
+	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS: '/admin/dashboard/job-analytics/vacancy-details',
+	ADMIN_DASHBOARD_RECRUITER_CONVERSIONS: '/admin/dashboard/job-analytics/recruiter-conversions'
 };
 export const DASHBOARD_ROUTES = {
 	DASHBOARD: (user?: IUserFullData): string => {
@@ -28,7 +28,7 @@ export const DASHBOARD_ROUTES = {
 			case USER_TYPE.ADMIN:
 				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH;
 			default:
-				return '/dashboard/top-keywords-search';
+				return '/admin/dashboard/job-analytics/top-key-words-searched';
 		}
 	},
 	VACANCIES_ANALYTICS_DETAILS: (userType?: UserType | undefined): string => {
@@ -36,7 +36,7 @@ export const DASHBOARD_ROUTES = {
 			case USER_TYPE.ADMIN:
 				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS;
 			default:
-				return '/dashboard/dashboard-vacancy-analytics-details';
+				return '/admin/dashboard/job-analytics/vacancy-details';
 		}
 	},
 	RECRUITER_CONVERSIONS: (userType?: UserType | undefined): string => {
@@ -44,7 +44,7 @@ export const DASHBOARD_ROUTES = {
 			case USER_TYPE.ADMIN:
 				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_RECRUITER_CONVERSIONS;
 			default:
-				return '/dashboard/job-analytics/recruiter-conversions';
+				return '/admin/dashboard/job-analytics/recruiter-conversions';
 		}
 	}
 };

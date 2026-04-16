@@ -18,8 +18,8 @@ export interface IDashboardFormData {
 	quarterlyApplication?: string;
 	yearly?: string;
 	quarterly?: string;
-	vacancyAnalysisType?: string;
-	vacancyAnalysisYear?: string;
+	vacancy_analysis_type?: string;
+	vacancy_analysis_year?: string;
 	locationType?: string;
 	jobStatus?: string;
 	jobStatusLocation?: string[];
@@ -47,7 +47,7 @@ export interface DashboardDraggableWrapperProps {
 }
 
 export interface DashboardSortableListProps {
-	items: Array<{id: string}>;
+	items: Array<{key: string}>;
 	children: React.ReactNode;
 	strategy?: SortingStrategy;
 	onReorder: (activeId: string, overId: string) => void;
@@ -69,26 +69,36 @@ export interface DashboardLayoutProps {
 	componentMap: Record<string, React.ReactNode>;
 	layout: IDashboardLayout;
 	isEditMode: boolean;
-	reorderSections: (activeId: string, overId: string) => void;
-	reorderComponents: (sectionId: string, activeId: string, overId: string) => void;
-	toggleSectionVisibility: (sectionId: string) => void;
-	toggleComponentVisibility: (sectionId: string, componentId: string) => void;
+	reorderSections: (args: {activeId: string; overId: string}) => void;
+	reorderComponents: (args: {sectionId: string; activeId: string; overId: string}) => void;
+	toggleSectionVisibility: (args: {sectionId: string}) => void;
+	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
 	sectionTitleActions?: Record<string, React.ReactNode>;
 }
 
 export interface IUseDashboardLayout {
 	layout: IDashboardLayout;
 	isEditMode: boolean;
-	toggleEditMode: () => void;
-	reorderSections: (activeId: string, overId: string) => void;
-	reorderComponents: (sectionId: string, activeId: string, overId: string) => void;
-	toggleSectionVisibility: (sectionId: string) => void;
-	toggleComponentVisibility: (sectionId: string, componentId: string) => void;
-	resetLayout: () => void;
+	isLoading: boolean;
+	isSaving: boolean;
+	toggleEditMode: () => Promise<void>;
+	reorderSections: (args: {activeId: string; overId: string}) => void;
+	reorderComponents: (args: {sectionId: string; activeId: string; overId: string}) => void;
+	toggleSectionVisibility: (args: {sectionId: string}) => void;
+	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
+	reorderStats: (activeId: string, overId: string) => void;
+	toggleStatVisibility: (key: string) => void;
+	resetLayout: () => Promise<void>;
 }
 
 export interface IDashboardTab {
 	value: string;
 	label: string;
 	path: string;
+}
+
+export interface IDashboardReportModalProps {
+	opened: boolean;
+	onClose: () => void;
+	onConfirm: (data: {stageTemplate: string}) => void;
 }

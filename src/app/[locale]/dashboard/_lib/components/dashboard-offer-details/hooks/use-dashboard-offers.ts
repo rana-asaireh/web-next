@@ -7,15 +7,15 @@ export const useDashboardOffers = (): IUseDashboardOffers => {
 	const searchParams = useSearchParams();
 	const queryString = new URLSearchParams(Array.from(searchParams?.entries() || [])).toString();
 
-	const {data: offersData, isLoading} = useKbFetch<IDashboardOffers>({
-		url: `${API_LINKS.OFFERS}?${queryString}`,
+	const {data, isLoading} = useKbFetch<IDashboardOffers>({
+		url: `${API_LINKS.APPLICANTS_ANALYSIS}?${queryString}`,
 		swrOptions: {
 			revalidateOnMount: true
 		}
 	});
 
 	return {
-		offersData,
+		offersData: data,
 		isLoading
 	};
 };

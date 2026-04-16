@@ -3,6 +3,7 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema, IKbSegmentedControl, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import dayjs from 'dayjs';
 import {SEGMENTED_DATE_OPTIONS} from '@dashboard/_lib/constants/constants';
@@ -12,13 +13,15 @@ export const getDashboardFilterByTimePeriodSchema = ({
 	defaultInputData = {},
 	dateFrom,
 	dateTo,
-	inputKey = ''
+	inputKey = '',
+	locale
 }: {
 	t: ITranslateFunction;
 	defaultInputData?: IDashboardFilterByTimeDefaultInputData;
 	dateFrom?: Date | string;
 	dateTo?: Date | string;
 	inputKey: string;
+	locale: string;
 }): InputSchema[] => {
 	const {yearsDropdown, minDate} = defaultInputData || {};
 	const todayDate = dayjs(new Date()).toDate();
@@ -95,7 +98,7 @@ export const getDashboardFilterByTimePeriodSchema = ({
 			options: ({data}) => {
 				const backendOptions =
 					(data as ITranslatedEntity[])?.map((status) => ({
-						label: status.name,
+						label: getFieldTranslation({field: status, locale}) || status.name,
 						value: status._id,
 						id: status._id
 					})) || [];

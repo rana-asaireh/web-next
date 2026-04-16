@@ -3,6 +3,7 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbSegmentedControl, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const getSegmentedCountryCitySchema = ({t}: {t: ITranslateFunction}): IKbSegmentedControl => {
 	return {
@@ -20,7 +21,7 @@ export const getSegmentedCountryCitySchema = ({t}: {t: ITranslateFunction}): IKb
 		]
 	};
 };
-export const getNumberOfJobStatusSchema = ({t}: {t: ITranslateFunction}): InputSchema => {
+export const getNumberOfJobStatusSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema => {
 	return {
 		name: 'jobStatus',
 		inputType: INPUT_TYPE.DROPDOWN_MULTI_SELECT,
@@ -31,7 +32,7 @@ export const getNumberOfJobStatusSchema = ({t}: {t: ITranslateFunction}): InputS
 		options: ({data}) => {
 			return (
 				(data as ITranslatedEntity[])?.map((status) => ({
-					label: status.name,
+					label: getFieldTranslation({field: status, locale}) || status.name,
 					value: status._id,
 					id: status._id
 				})) || []

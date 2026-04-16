@@ -1,7 +1,6 @@
-import {useEffect} from 'react';
 import {useFormContext} from 'react-hook-form';
 import {useDirection} from '@mantine/core';
-import {useSearchParams} from 'next/navigation';
+import {useSearchParams, useRouter} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
@@ -10,15 +9,16 @@ import {
 	IDashboardVacanciesAnalysis,
 	IDashboardVacanciesAnalysisBucket,
 	IUseDashboardVacanciesAnalytics
-} from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
+} from '@dashboard/_lib/models/dashboard-vacancies-analytics-wrapper.interface';
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
 
 const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 	const t = useTranslations('dashboard');
-	const {watch, setValue} = useFormContext();
+	const {watch, getValues} = useFormContext();
 	const searchParams = useSearchParams();
+	const router = useRouter();
 	const {dir: direction} = useDirection();
 	const {userLightData} = useCurrentUserContext();
 
@@ -29,7 +29,6 @@ const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 		getVacancyAnalysisLegends,
 		getAllCountriesOrCitiesInfo,
 		getFormattedAllCountriesOrCities,
-		checkIfFormValuesAreDifferentFromQueryParams,
 		dashboardVacancyAnalysisQueryString
 	} = useDashboardVacancyAnalyticsDetails();
 
@@ -37,22 +36,6 @@ const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 		url: `${API_LINKS.VACANCIES_ANALYSIS}?${dashboardVacancyAnalysisQueryString}`,
 		swrOptions: {revalidateOnMount: true}
 	});
-
-	const vacancyAnalysisType = searchParams?.get('vacancyAnalysisType') as string;
-	const vacancyAnalysisYear = searchParams?.get('vacancyAnalysisYear') as string;
-
-	useEffect(() => {
-		if (
-			checkIfFormValuesAreDifferentFromQueryParams({
-				vacancyAnalysisType,
-				vacancyAnalysisYear,
-				watchedFields: watch
-			})
-		) {
-			setValue('vacancyAnalysisType', vacancyAnalysisType);
-			setValue('vacancyAnalysisYear', vacancyAnalysisYear);
-		}
-	}, [vacancyAnalysisType, vacancyAnalysisYear]);
 
 	const allCitiesOrCountriesInfo = getAllCountriesOrCitiesInfo({
 		allCitiesOrCountries: data?.allCitiesOrCountries,
@@ -76,10 +59,24 @@ const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 	const rawChartData = formatChartData({chartsData: chartsDataWithAllCountriesOrCities});
 	const chartData = direction === DIRECTIONS.LTR ? rawChartData : rawChartData?.reverse();
 
-	const [watchedVacancyAnalysisType, watchedVacancyAnalysisYear] = watch([
-		'vacancyAnalysisType',
-		'vacancyAnalysisYear'
-	]);
+	watch(['vacancy_analysis_type', 'vacancy_analysis_year']);
+
+	const vacanciesAnalyticsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
+
+	const handleNavigateToDetails = () => {
+		const formValues = getValues();
+		const params = new URLSearchParams(Object.fromEntries(searchParams?.entries() ?? []));
+		const type = formValues.vacancy_analysis_type;
+		const year = formValues.vacancy_analysis_year;
+
+		if (type) {
+			params.set('vacancy_analysis_type', type);
+		}
+		if (year) {
+			params.set('vacancy_analysis_year', year);
+		}
+		router.push(`${vacanciesAnalyticsPage}?${params.toString()}`);
+	};
 
 	return {
 		isLoading,
@@ -88,10 +85,8 @@ const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 		chartData,
 		segmentedSchema: getSegmentedCountryCitySchema({t}),
 		vacancyYearSchema: getVacancyYearSchema(),
-		searchParams,
-		watchedVacancyAnalysisType,
-		watchedVacancyAnalysisYear,
-		vacanciesAnalyticsPage: DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type)
+		vacanciesAnalyticsPage,
+		handleNavigateToDetails
 	};
 };
 

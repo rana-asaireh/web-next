@@ -61,3 +61,7 @@ export interface IUseDashboardFunnelAnalytics {
 	processData: IProcessItem[];
 	isLoading: boolean;
 }
+
+export interface IDashboardFunnelAnalyticsProps {
+	type?: 'funnel' | 'process' | 'metrics' | 'all';
+}

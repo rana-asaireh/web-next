@@ -1,201 +1,221 @@
 import {IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
+import {DEFAULT_JOB_DETAILS_STATS} from './dashboard-job-details.constants';
 
 export const DEFAULT_DASHBOARD_LAYOUT: IDashboardLayout = {
 	sections: [
 		{
-			id: 'job-and-vacancy-stats',
+			key: 'job-and-vacancy-stats',
 			title: 'job_and_vacancy_stats',
-			isHidden: false,
+			is_hidden: false,
 			components: [
 				{
-					id: 'published-jobs',
+					key: 'published-jobs',
 					title: 'published_jobs',
-					isHidden: false,
-					gridColProps: {span: {md: 6, lg: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {md: 6, lg: 4}}
 				},
 				{
-					id: 'active-vacancies',
+					key: 'active-vacancies',
 					title: 'active_vacancies',
-					isHidden: false,
-					gridColProps: {span: {md: 6, lg: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {md: 6, lg: 4}}
 				},
 				{
-					id: 'expired-vacancies',
+					key: 'expired-vacancies',
 					title: 'expired_vacancies',
-					isHidden: false,
-					gridColProps: {span: {md: 6, lg: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {md: 6, lg: 4}}
 				}
 			]
 		},
 		{
-			id: 'applications-stats',
+			key: 'applications-stats',
 			title: 'applications_stats',
-			isHidden: false,
+			is_hidden: false,
 			components: [
 				{
-					id: 'jobs-vs-applications',
+					key: 'jobs-vs-applications',
 					title: 'jobs_vs_applications',
-					isHidden: false
+					is_hidden: false
 				}
 			]
 		},
 		{
-			id: 'jobs-by-countries-cities',
+			key: 'jobs-by-countries-cities',
 			title: 'jobs_by_countries_cities',
-			isHidden: false,
+			is_hidden: false,
 			components: [
 				{
-					id: 'jobs-by-locations',
+					key: 'jobs-by-locations',
 					title: 'jobs_by_locations',
-					isHidden: false,
-					gridColProps: {span: {md: 6}}
+					is_hidden: false,
+					grid_col_props: {span: {md: 6}}
 				},
 				{
-					id: 'activities',
+					key: 'activities',
 					title: 'activities',
-					isHidden: false,
-					gridColProps: {span: {md: 6}}
+					is_hidden: false,
+					grid_col_props: {span: {md: 6}}
 				}
 			]
 		},
 		{
-			id: 'job-sourcing-summary',
+			key: 'job-sourcing-summary',
 			title: 'job_sourcing_summary',
-			isHidden: false,
+			is_hidden: false,
 			components: [
 				{
-					id: 'job-sourcing-summary',
+					key: 'job-sourcing-summary',
 					title: 'job_sourcing_summary',
-					isHidden: false
+					is_hidden: false
 				}
 			]
 		},
 		{
-			id: 'applicants-analysis',
+			key: 'applicants-analysis',
 			title: 'applicants_analysis',
-			isHidden: false,
+			is_hidden: false,
 			components: [
 				{
-					id: 'applicants-analysis-by-country',
+					key: 'applicants-analysis-by-country',
 					title: 'by_country',
-					isHidden: false,
-					gridColProps: {span: {base: 12, sm: 6, lg: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {base: 12, sm: 6, lg: 4}}
 				},
 				{
-					id: 'applicants-analysis-by-city',
+					key: 'applicants-analysis-by-city',
 					title: 'by_city',
-					isHidden: false,
-					gridColProps: {span: {base: 12, sm: 6, lg: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {base: 12, sm: 6, lg: 4}}
 				},
 				{
-					id: 'applicants-analysis-by-nationality',
+					key: 'applicants-analysis-by-nationality',
 					title: 'by_nationality',
-					isHidden: false,
-					gridColProps: {span: {base: 12, sm: 6, lg: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {base: 12, sm: 6, lg: 4}}
 				},
 				{
-					id: 'applicants-analysis-by-age-groups',
+					key: 'applicants-analysis-by-age-groups',
 					title: 'by_age_groups',
-					isHidden: false,
-					gridColProps: {span: {base: 12, sm: 6, lg: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {base: 12, sm: 6, lg: 4}}
 				},
 				{
-					id: 'applicants-analysis-by-education',
+					key: 'applicants-analysis-by-education',
 					title: 'by_education_background',
-					isHidden: false,
-					gridColProps: {span: {base: 12, sm: 6, lg: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {base: 12, sm: 6, lg: 4}}
 				},
 				{
-					id: 'applicants-analysis-by-gender',
+					key: 'applicants-analysis-by-gender',
 					title: 'by_gender',
-					isHidden: false,
-					gridColProps: {span: {base: 12, sm: 6, lg: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {base: 12, sm: 6, lg: 4}}
 				}
 			]
 		},
 		{
-			id: 'job-details-section',
+			key: 'job-details-section',
 			title: 'job_details',
-			isHidden: false,
+			is_hidden: false,
 			components: [
 				{
-					id: 'job-details',
+					key: 'job-details',
 					title: 'job_details',
-					isHidden: false,
-					gridColProps: {span: {md: 8}}
+					is_hidden: false,
+					grid_col_props: {span: {md: 8}}
 				},
 				{
-					id: 'offer-details',
+					key: 'offer-details',
 					title: 'offer_details',
-					isHidden: false,
-					gridColProps: {span: {md: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {md: 4}}
 				}
 			]
 		},
 		{
-			id: 'hiring-pipeline',
+			key: 'hiring-pipeline',
 			title: 'hiring_pipeline',
-			isHidden: false,
-			hideTitle: true,
+			is_hidden: false,
+			hide_title: true,
 			components: [
 				{
-					id: 'current-hiring-status',
-					title: 'hiring_pipeline',
-					isHidden: false
+					key: 'current-hiring-status',
+					title: 'current_hiring_status',
+					is_hidden: false
+				},
+				{
+					key: 'last-stage-status',
+					title: 'last_stage_status',
+					is_hidden: false
 				}
 			]
 		},
 		{
-			id: 'funnel-analytics-section',
+			key: 'funnel-analytics-section',
 			title: 'funnel_analytics',
-			isHidden: false,
-			hideTitle: true,
+			is_hidden: false,
+			hide_title: false,
 			components: [
 				{
-					id: 'funnel-analytics',
-					title: 'funnel_analytics',
-					isHidden: false
+					key: 'recruitment-funnel',
+					title: 'recruitment_funnel',
+					is_hidden: false,
+					grid_col_props: {span: {md: 4}}
+				},
+				{
+					key: 'recruitment-process-length',
+					title: 'length_of_recruitment_process',
+					is_hidden: false,
+					grid_col_props: {span: {md: 4}}
+				},
+				{
+					key: 'recruitment-metrics',
+					title: 'recruitment_metrics',
+					is_hidden: false,
+					grid_col_props: {span: {md: 4}}
 				}
 			]
 		},
 		{
-			id: 'recruitment-conversions-section',
+			key: 'recruitment-conversions-section',
 			title: 'recruitment_conversions',
-			isHidden: false,
-			hideTitle: true,
+			is_hidden: false,
+			hide_title: true,
 			components: [
 				{
-					id: 'recruitment-conversions',
+					key: 'recruitment-conversions',
 					title: 'recruitment_conversions',
-					isHidden: false
+					is_hidden: false
 				}
 			]
 		},
 		{
-			id: 'job-lists-section',
+			key: 'job-lists-section',
 			title: 'job_lists',
-			isHidden: false,
-			hideTitle: true,
+			is_hidden: false,
+			hide_title: true,
 			components: [
 				{
-					id: 'recently-added-jobs',
+					key: 'recently-added-jobs',
 					title: 'recently_added_jobs_v1',
-					isHidden: false,
-					gridColProps: {span: {md: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {md: 4}}
 				},
 				{
-					id: 'soon-to-expire-jobs',
+					key: 'soon-to-expire-jobs',
 					title: 'soon_to_expire_jobs',
-					isHidden: false,
-					gridColProps: {span: {md: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {md: 4}}
 				},
 				{
-					id: 'expired-job-list',
+					key: 'expired-job-list',
 					title: 'expired_jobs_v1',
-					isHidden: false,
-					gridColProps: {span: {md: 4}}
+					is_hidden: false,
+					grid_col_props: {span: {md: 4}}
 				}
 			]
 		}
-	]
+	],
+	job_detail_stats: DEFAULT_JOB_DETAILS_STATS
 };

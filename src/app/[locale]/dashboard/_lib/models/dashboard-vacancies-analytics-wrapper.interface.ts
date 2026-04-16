@@ -1,7 +1,6 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbSegmentedControl, InputSchema, IKbTableHead, IKbTableRow, IKbTableBodyRow} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
-import {ReadonlyURLSearchParams} from 'next/navigation';
 
 export interface Vacancies {
 	value: number;
@@ -60,10 +59,8 @@ export interface IUseDashboardVacanciesAnalytics {
 	chartData: IFormatVacancyChartData[] | undefined;
 	segmentedSchema: IKbSegmentedControl;
 	vacancyYearSchema: InputSchema;
-	searchParams: ReadonlyURLSearchParams | null;
-	watchedVacancyAnalysisType: string;
-	watchedVacancyAnalysisYear: string;
 	vacanciesAnalyticsPage: string;
+	handleNavigateToDetails: () => void;
 }
 
 export interface IUseDashboardVacancyAnalyticsDetailsData {
@@ -105,21 +102,21 @@ export interface IDashboardVacancyDetails {
 		allCitiesOrCountriesInfo: IKbTableRow | undefined
 	) => IDashboardVacanciesAnalysisBucket;
 	getApiQueryParamPage: ({
-		searchParamsVacancyAnalysisType,
-		watchedFieldsVacancyAnalysisType,
+		searchParams_vacancy_analysis_type,
+		watchedFields_vacancy_analysis_type,
 		searchParamsPage
 	}: {
-		searchParamsVacancyAnalysisType: string;
-		watchedFieldsVacancyAnalysisType: string;
+		searchParams_vacancy_analysis_type: string;
+		watchedFields_vacancy_analysis_type: string;
 		searchParamsPage: number;
 	}) => string;
 	checkIfFormValuesAreDifferentFromQueryParams: ({
-		vacancyAnalysisType,
-		vacancyAnalysisYear,
+		vacancy_analysis_type,
+		vacancy_analysis_year,
 		watchedFields
 	}: {
-		vacancyAnalysisType: string;
-		vacancyAnalysisYear: string;
+		vacancy_analysis_type: string;
+		vacancy_analysis_year: string;
 		watchedFields: FieldValues;
 	}) => boolean;
 }

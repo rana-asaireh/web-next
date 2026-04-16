@@ -2,7 +2,7 @@ import {IconDownload} from '@tabler/icons-react';
 import dayjs from 'dayjs';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
-import {IKbButton, IKbOption, InputSchema} from '@bloovo/web-core/ui';
+import {IKbButton, IKbOption, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
@@ -114,7 +114,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 	return [
 		{
 			name: 'posted_from',
-			placeholder: t('date_from'),
+			placeholder: t('select'),
 			inputType: INPUT_TYPE.DATE_PICKER,
 			maxDate: todayDate,
 			filterConfig: {
@@ -123,7 +123,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 		},
 		{
 			name: 'posted_to',
-			placeholder: t('date_to'),
+			placeholder: t('select'),
 			inputType: INPUT_TYPE.DATE_PICKER,
 			maxDate: todayDate,
 			filterConfig: {
@@ -132,7 +132,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 		},
 		{
 			name: 'country',
-			placeholder: t('country'),
+			placeholder: t('select'),
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			searchable: true,
@@ -153,7 +153,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'city',
-			placeholder: t('city'),
+			placeholder: t('select'),
 			searchable: true,
 			clearable: true,
 			dropdownConfig: {
@@ -171,7 +171,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 		},
 		{
 			name: 'sector',
-			placeholder: t('sector'),
+			placeholder: t('select'),
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			searchable: true,
@@ -192,7 +192,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'functional_area',
-			placeholder: t('functional_area'),
+			placeholder: t('select'),
 			searchable: true,
 			clearable: true,
 			dropdownConfig: {
@@ -211,7 +211,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			name: 'job_type',
-			placeholder: t('job_type'),
+			placeholder: t('select'),
 			searchable: true,
 			clearable: true,
 			dropdownConfig: {
@@ -228,7 +228,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 		},
 		{
 			name: 'job_recruiter',
-			placeholder: t('recruiter_name'),
+			placeholder: t('select'),
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			multiselect: true,
@@ -251,7 +251,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 		},
 		{
 			name: 'by_user',
-			placeholder: t('by_user'),
+			placeholder: t('select'),
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			multiselect: true,
@@ -274,7 +274,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 		},
 		{
 			name: 'job_status',
-			placeholder: t('job_status'),
+			placeholder: t('select'),
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			searchable: true,
@@ -283,12 +283,12 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 				api: '/job-post/statuses'
 			},
 			options: ({data}): IKbOption[] => {
-				const statuses = (data as Array<{_id: string; name: string}>) || [];
+				const statuses = (data as Array<ITranslatedEntity>) || [];
 
 				return statuses.map((status) => ({
 					id: status._id,
 					value: status._id,
-					label: status.name
+					label: getFieldTranslation({field: status, locale})
 				}));
 			},
 			filterConfig: {
@@ -297,7 +297,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 		},
 		{
 			name: 'job_post',
-			placeholder: t('job_title'),
+			placeholder: t('select'),
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			multiselect: true,
@@ -306,22 +306,16 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 				api: JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST
 			},
 			options: ({data}): IKbOption[] => {
-				const jobs =
-					(data as Array<{
-						_id: string;
-						job_title: string;
-						translations?: Record<string, {job_title: string}>;
-					}>) || [];
+				const jobs = (data as Array<ITranslatedEntity>) || [];
 
 				return jobs.map((job) => ({
 					id: job._id,
 					value: job._id,
-					label:
-						getFieldTranslation({
-							field: job,
-							translationKey: 'job_title',
-							locale
-						}) || job.job_title
+					label: getFieldTranslation({
+						field: job,
+						translationKey: 'job_title',
+						locale
+					})
 				}));
 			},
 			filterConfig: {
@@ -330,7 +324,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 		},
 		{
 			name: 'org_structure',
-			placeholder: t('org_structure'),
+			placeholder: t('select'),
 			inputType: INPUT_TYPE.DROPDOWN,
 			SWRConfig,
 			multiselect: true,
@@ -339,18 +333,15 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES
 			},
 			options: ({data}): IKbOption[] => {
-				const orgs =
-					(data as Array<{_id: string; name: string; translations?: Record<string, {name: string}>}>) || [];
+				const orgs = (data as Array<ITranslatedEntity>) || [];
 
 				return orgs.map((org) => ({
 					id: org._id,
 					value: org._id,
-					label:
-						getFieldTranslation({
-							field: org,
-							translationKey: 'name',
-							locale
-						}) || org.name
+					label: getFieldTranslation({
+						field: org,
+						locale
+					})
 				}));
 			},
 			filterConfig: {
@@ -368,19 +359,4 @@ export const getDashboardFilterFormSchema = ({
 	lookupType: UserType;
 }): InputSchema[] => {
 	return [...getDashboardFilterFormBaseSchema({t, lookupType})];
-};
-
-export const getAdminDashboardFilterFormSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType: UserType;
-}): InputSchema[] => {
-	return [
-		...getDashboardFilterFormBaseSchema({
-			t,
-			lookupType
-		})
-	];
 };

@@ -1,9 +1,7 @@
 import {useFormContext, FieldValues, useWatch} from 'react-hook-form';
 import {useEffect, useCallback} from 'react';
-import {
-	getDashboardFilterApplicationSchema,
-	getDashboardSelectedSegmentInputSchema
-} from '@dashboard/_lib/utils/dashboard-filter-application-schema';
+import {getDashboardFilterApplicationSchema} from '@dashboard/_lib/utils/dashboard-filter-application-schema';
+import {getDashboardSelectedSegmentInputSchema} from '@dashboard/_lib/utils/dashboard-filter-by-time-period-schema';
 import {useTranslations} from 'next-intl';
 import {SEGMENTED_DATE_OPTIONS} from '@dashboard/_lib/constants/constants';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
@@ -46,7 +44,8 @@ const useDashboardFilterApplication = ({
 	});
 	const dashboardSelectedSegmentInputSchema = getDashboardSelectedSegmentInputSchema({
 		timeFrame,
-		dashboardFilterApplicationSchema
+		dashboardFilterByTimePeriodSchema: dashboardFilterApplicationSchema,
+		inputKey: ''
 	});
 
 	const onSegmentChange = ({inputName}: {inputName: string}): void => {

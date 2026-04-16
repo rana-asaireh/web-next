@@ -7,7 +7,7 @@ const DashboardPrimarySectionCardWrapper: React.FC<{
 	return (
 		<Card p="md" bg="#fff" radius="lg" h="100%">
 			{headerChildren && (
-				<CardSection withBorder inheritPadding py={10} c="dark.9">
+				<CardSection withBorder inheritPadding py="md" c="dark.9">
 					{headerChildren}
 				</CardSection>
 			)}

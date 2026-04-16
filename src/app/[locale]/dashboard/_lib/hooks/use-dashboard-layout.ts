@@ -1,23 +1,72 @@
-import {useLocalStorage} from '@mantine/hooks';
+'use client';
+
 import {IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
+import {DEFAULT_JOB_DETAILS_STATS} from '@dashboard/_lib/constants/dashboard-job-details.constants';
 import {IUseDashboardLayout} from '@dashboard/_lib/models/dashboard.interface';
 import {DEFAULT_DASHBOARD_LAYOUT} from '@dashboard/_lib/constants/dashboard-layout.constants';
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import {arrayMove} from '@dnd-kit/sortable';
+import {kbFetch} from '@bloovo/web-core/utils';
+import {API_LINKS} from '@dashboard/_lib/constants/api';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 
 export const useDashboardLayout = (): IUseDashboardLayout => {
 	const [isEditMode, setIsEditMode] = useState(false);
-	const [layout, setLayout] = useLocalStorage<IDashboardLayout>({
-		key: 'dashboard-layout-v5',
-		defaultValue: DEFAULT_DASHBOARD_LAYOUT
+	const [layout, setLayout] = useState<IDashboardLayout>({sections: [], job_detail_stats: []});
+	const [isSaving, setIsSaving] = useState(false);
+
+	const {data, isLoading} = useKbFetch<IDashboardLayout>({
+		url: API_LINKS.DASHBOARD_LAYOUT
 	});
 
-	const toggleEditMode = () => setIsEditMode((previous) => !previous);
+	useEffect(() => {
+		if (data) {
+			setLayout({
+				sections: !!data.sections?.length ? data.sections : DEFAULT_DASHBOARD_LAYOUT.sections,
+				job_detail_stats: DEFAULT_JOB_DETAILS_STATS
+			});
+		}
+	}, [data]);
 
-	const reorderSections = (activeId: string, overId: string) => {
+	const saveLayout = async (layoutToSave: IDashboardLayout): Promise<void> => {
+		setIsSaving(true);
+		try {
+			await kbFetch(API_LINKS.DASHBOARD_LAYOUT, {
+				method: 'PUT',
+				payload: layoutToSave
+			});
+		} finally {
+			setIsSaving(false);
+		}
+	};
+
+	const resetLayout = async (): Promise<void> => {
+		setIsSaving(true);
+		try {
+			await kbFetch(API_LINKS.DASHBOARD_LAYOUT, {
+				method: 'DELETE'
+			});
+			setLayout({
+				sections: DEFAULT_DASHBOARD_LAYOUT.sections,
+				job_detail_stats: DEFAULT_JOB_DETAILS_STATS
+			});
+			setIsEditMode(false);
+		} finally {
+			setIsSaving(false);
+		}
+	};
+
+	const toggleEditMode = async (): Promise<void> => {
+		if (isEditMode) {
+			await saveLayout(layout);
+		}
+		setIsEditMode((prev) => !prev);
+	};
+
+	const reorderSections = ({activeId, overId}: {activeId: string; overId: string}): void => {
 		setLayout((currentLayout) => {
-			const oldIndex = currentLayout.sections.findIndex((section) => section.id === activeId);
-			const newIndex = currentLayout.sections.findIndex((section) => section.id === overId);
+			const oldIndex = currentLayout.sections.findIndex((section) => section.key === activeId);
+			const newIndex = currentLayout.sections.findIndex((section) => section.key === overId);
 
 			return {
 				...currentLayout,
@@ -26,13 +75,21 @@ export const useDashboardLayout = (): IUseDashboardLayout => {
 		});
 	};
 
-	const reorderComponents = (sectionId: string, activeId: string, overId: string) => {
+	const reorderComponents = ({
+		sectionId,
+		activeId,
+		overId
+	}: {
+		sectionId: string;
+		activeId: string;
+		overId: string;
+	}): void => {
 		setLayout((currentLayout) => ({
 			...currentLayout,
 			sections: currentLayout.sections.map((section) => {
-				if (section.id === sectionId) {
-					const oldIndex = section.components.findIndex((component) => component.id === activeId);
-					const newIndex = section.components.findIndex((component) => component.id === overId);
+				if (section.key === sectionId) {
+					const oldIndex = section.components.findIndex((component) => component.key === activeId);
+					const newIndex = section.components.findIndex((component) => component.key === overId);
 
 					return {
 						...section,
@@ -45,24 +102,24 @@ export const useDashboardLayout = (): IUseDashboardLayout => {
 		}));
 	};
 
-	const toggleSectionVisibility = (sectionId: string) => {
+	const toggleSectionVisibility = ({sectionId}: {sectionId: string}): void => {
 		setLayout((currentLayout) => ({
 			...currentLayout,
 			sections: currentLayout.sections.map((section) =>
-				section.id === sectionId ? {...section, isHidden: !section.isHidden} : section
+				section.key === sectionId ? {...section, is_hidden: !section.is_hidden} : section
 			)
 		}));
 	};
 
-	const toggleComponentVisibility = (sectionId: string, componentId: string) => {
+	const toggleComponentVisibility = ({sectionId, componentId}: {sectionId: string; componentId: string}): void => {
 		setLayout((currentLayout) => ({
 			...currentLayout,
 			sections: currentLayout.sections.map((section) => {
-				if (section.id === sectionId) {
+				if (section.key === sectionId) {
 					return {
 						...section,
 						components: section.components.map((component) =>
-							component.id === componentId ? {...component, isHidden: !component.isHidden} : component
+							component.key === componentId ? {...component, is_hidden: !component.is_hidden} : component
 						)
 					};
 				}
@@ -72,16 +129,39 @@ export const useDashboardLayout = (): IUseDashboardLayout => {
 		}));
 	};
 
-	const resetLayout = () => setLayout(DEFAULT_DASHBOARD_LAYOUT);
+	const reorderStats = (activeId: string, overId: string): void => {
+		setLayout((currentLayout) => {
+			const oldIndex = currentLayout.job_detail_stats.findIndex((stat) => stat.key === activeId);
+			const newIndex = currentLayout.job_detail_stats.findIndex((stat) => stat.key === overId);
+
+			return {
+				...currentLayout,
+				job_detail_stats: arrayMove(currentLayout.job_detail_stats, oldIndex, newIndex)
+			};
+		});
+	};
+
+	const toggleStatVisibility = (key: string): void => {
+		setLayout((currentLayout) => ({
+			...currentLayout,
+			job_detail_stats: currentLayout.job_detail_stats.map((stat) =>
+				stat.key === key ? {...stat, isHidden: !stat.isHidden} : stat
+			)
+		}));
+	};
 
 	return {
 		layout,
 		isEditMode,
+		isLoading,
+		isSaving,
 		toggleEditMode,
 		reorderSections,
 		reorderComponents,
 		toggleSectionVisibility,
 		toggleComponentVisibility,
+		reorderStats,
+		toggleStatVisibility,
 		resetLayout
 	};
 };

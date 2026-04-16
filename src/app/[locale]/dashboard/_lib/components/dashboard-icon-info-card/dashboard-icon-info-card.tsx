@@ -1,5 +1,3 @@
-'use client';
-
 import {Group, ThemeIcon, Text, Stack, Skeleton, Tooltip} from '@mantine/core';
 import React from 'react';
 import {IconSizeValues, infoColorsArray} from '@bloovo/web-core/theme';
@@ -14,7 +12,7 @@ const DashboardIconInfoCard = ({
 	bgIcon,
 	isLoading,
 	iconSize = 'lg',
-	themeIconSize = 'lg'
+	themeIconSize = 'md'
 }: IDashboardIconInfoCard): React.ReactNode => {
 	return (
 		<Group wrap="nowrap" align="center" gap="md">
@@ -23,7 +21,7 @@ const DashboardIconInfoCard = ({
 					bg={bgIcon || infoColorsArray[1]}
 					c={colorIcon || infoColorsArray[6]}
 					size={themeIconSize}
-					radius="md"
+					radius="lg"
 				>
 					<Icon size={IconSizeValues?.[iconSize]} stroke={2} />
 				</ThemeIcon>

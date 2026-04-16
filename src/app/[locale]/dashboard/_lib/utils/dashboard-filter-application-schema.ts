@@ -5,6 +5,7 @@ import {InputSchema, IKbSegmentedControl} from '@bloovo/web-core/ui';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import dayjs from 'dayjs';
 import {SEGMENTED_DATE_OPTIONS} from '@dashboard/_lib/constants/constants';
+import {generateYearOptions} from '@core-adapter/_lib/utils/general';
 
 export const getDashboardFilterApplicationSchema = ({
 	t,
@@ -20,11 +21,7 @@ export const getDashboardFilterApplicationSchema = ({
 	const {minDate} = defaultInputData || {};
 	const todayDate = dayjs(new Date()).toDate();
 	const formattedMinDate = minDate ? dayjs(minDate).toDate() : dayjs().subtract(10, 'year').toDate();
-	const yearsOptions = ['2023', '2024', '2025', '2026'].map((year) => ({
-		id: year,
-		label: year,
-		value: year
-	}));
+	const yearsOptions = generateYearOptions();
 
 	return [
 		{
@@ -80,14 +77,4 @@ export const getDashboardSegmentsApplicationSchema = ({t}: {t: ITranslateFunctio
 			{label: t('custom'), value: SEGMENTED_DATE_OPTIONS.CUSTOM}
 		]
 	};
-};
-
-export const getDashboardSelectedSegmentInputSchema = ({
-	dashboardFilterApplicationSchema,
-	timeFrame
-}: {
-	dashboardFilterApplicationSchema: InputSchema[];
-	timeFrame?: string;
-}): InputSchema[] => {
-	return dashboardFilterApplicationSchema.filter((field) => field.name === timeFrame);
 };

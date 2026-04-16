@@ -5,31 +5,31 @@ import {
 	IDashboardVacancyDetails,
 	IFormatVacancyChartData,
 	Vacancies
-} from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
+} from '../models/dashboard-vacancies-analytics-wrapper.interface';
 import {FieldValues, useFormContext} from 'react-hook-form';
 import {
 	getSegmentedCountryCitySchema,
 	getVacancyYearSchema
-} from '@dashboard/_lib/utils/dasboard-vacancy-analytics-details';
+} from '@dashboard/_lib/utils/dashboard-vacancy-analytics-details';
 import {useSearchParams} from 'next/navigation';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbTableHead, IKbTableRow, IKbTableBodyRow} from '@bloovo/web-core/ui';
 import {excludeKeysFormSearchParams, getFieldTranslation} from '@bloovo/web-core/utils';
 import {useWatch} from 'react-hook-form';
-import {useLocale} from 'next-intl';
+import {useDashboardLocale} from '@dashboard/_lib/hooks/use-dashboard-locale';
 
 const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 	const {control} = useFormContext() || {};
-	const locale = useLocale()?.toUpperCase();
+	const locale = useDashboardLocale();
 	const searchParams = useSearchParams();
 
-	const vacancyAnalysisType = useWatch({
+	const vacancy_analysis_type = useWatch({
 		control,
-		name: 'vacancyAnalysisType'
+		name: 'vacancy_analysis_type'
 	}) as string;
-	const vacancyAnalysisYear = useWatch({
+	const vacancy_analysis_year = useWatch({
 		control,
-		name: 'vacancyAnalysisYear'
+		name: 'vacancy_analysis_year'
 	}) as string;
 
 	const searchParamsExcluded = excludeKeysFormSearchParams({
@@ -47,12 +47,9 @@ const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 
 	const queryParamsObj: Record<string, string> = {
 		...searchParamsExcluded,
-		vacancy_analysis_type: vacancyAnalysisType
+		vacancy_analysis_type: vacancy_analysis_type,
+		...(vacancy_analysis_year && {vacancy_analysis_year})
 	};
-
-	if (vacancyAnalysisYear) {
-		queryParamsObj.vacancy_analysis_year = vacancyAnalysisYear;
-	}
 
 	const dashboardVacancyAnalysisQueryString = new URLSearchParams(queryParamsObj).toString();
 
@@ -77,7 +74,7 @@ const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 	};
 
 	function getVacancyAnalyticsTableDetailsHead({t}: {t: ITranslateFunction}): IKbTableHead {
-		const isSegmentedControlValueEqualCountry = vacancyAnalysisType === 'country';
+		const isSegmentedControlValueEqualCountry = vacancy_analysis_type === 'country';
 
 		return [
 			{
@@ -104,7 +101,7 @@ const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 	};
 
 	const getAllCountriesAndCitiesName = ({t}: {t: ITranslateFunction}): string => {
-		return vacancyAnalysisType === 'country' ? t('all_countries') : t('all_cities');
+		return vacancy_analysis_type === 'country' ? t('all_countries') : t('all_cities');
 	};
 
 	const getAllCountriesOrCitiesInfo = ({
@@ -174,33 +171,33 @@ const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 	};
 
 	const getApiQueryParamPage = ({
-		searchParamsVacancyAnalysisType,
-		watchedFieldsVacancyAnalysisType,
+		searchParams_vacancy_analysis_type,
+		watchedFields_vacancy_analysis_type,
 		searchParamsPage
 	}: {
-		searchParamsVacancyAnalysisType: string;
-		watchedFieldsVacancyAnalysisType: string;
+		searchParams_vacancy_analysis_type: string;
+		watchedFields_vacancy_analysis_type: string;
 		searchParamsPage: number;
 	}): string => {
 		// When Segmented Value is changed from country to city or vice versa page should be reset to 1.
-		const isSegmentedValueChanged = searchParamsVacancyAnalysisType !== watchedFieldsVacancyAnalysisType;
+		const isSegmentedValueChanged = searchParams_vacancy_analysis_type !== watchedFields_vacancy_analysis_type;
 
 		return isSegmentedValueChanged ? `1` : `${searchParamsPage}` || '1';
 	};
 
 	const checkIfFormValuesAreDifferentFromQueryParams = ({
-		vacancyAnalysisType,
-		vacancyAnalysisYear,
+		vacancy_analysis_type,
+		vacancy_analysis_year,
 		watchedFields
 	}: {
-		vacancyAnalysisType: string;
-		vacancyAnalysisYear: string;
+		vacancy_analysis_type: string;
+		vacancy_analysis_year: string;
 		watchedFields: FieldValues;
 	}): boolean =>
-		!!vacancyAnalysisType &&
-		!!vacancyAnalysisYear &&
-		(vacancyAnalysisType !== watchedFields.vacancyAnalysisType ||
-			vacancyAnalysisYear !== watchedFields.vacancyAnalysisYear);
+		!!vacancy_analysis_type &&
+		!!vacancy_analysis_year &&
+		(vacancy_analysis_type !== watchedFields.vacancy_analysis_type ||
+			vacancy_analysis_year !== watchedFields.vacancy_analysis_year);
 
 	return {
 		dashboardVacancyAnalysisQueryString,

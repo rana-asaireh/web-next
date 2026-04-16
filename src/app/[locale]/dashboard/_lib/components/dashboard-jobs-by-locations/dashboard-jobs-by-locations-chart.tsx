@@ -40,7 +40,7 @@ const DashboardJobsByLocationsChart = ({
 							{
 								name: 'doc_count',
 								label: t('no_of_jobs_series_title'),
-								color: 'yellow.6'
+								color: 'primary'
 							}
 						]}
 						dataKey={'key_as_string'}

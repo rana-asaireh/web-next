@@ -15,7 +15,8 @@ const DashboardHiringStatusSection = ({
 	isLoading,
 	locale,
 	noResultsLabel,
-	stageTemplatePlaceholder
+	stageTemplatePlaceholder,
+	onBucketClick
 }: DashboardHiringStatusSectionProps): React.ReactNode => {
 	const templateSchema = getDashboardHiringStatusTemplateSchema({
 		fieldName,
@@ -37,7 +38,11 @@ const DashboardHiringStatusSection = ({
 
 							return (
 								<GridCol key={bucket.key} span={{base: 12, sm: 6}}>
-									<DashboardHiringStatusItem count={count} label={label} />
+									<DashboardHiringStatusItem
+										count={count}
+										label={label}
+										onClick={onBucketClick ? () => onBucketClick(bucket) : undefined}
+									/>
 								</GridCol>
 							);
 						})}
@@ -60,7 +65,7 @@ const DashboardHiringStatusSection = ({
 	};
 
 	return (
-		<Stack gap="sm">
+		<Stack gap="sm" h="100%">
 			<Group justify="space-between" align="center" wrap="nowrap" px={4}>
 				<Title order={5} tt="uppercase" fw="500" c="primary">
 					{title}
@@ -69,7 +74,7 @@ const DashboardHiringStatusSection = ({
 					<KbInputsRenderer inputSchema={templateSchema} />
 				</Box>
 			</Group>
-			<Card p="md" bg="white" radius="lg">
+			<Card p="md" bg="white" radius="lg" flex={1}>
 				{renderContent()}
 			</Card>
 		</Stack>

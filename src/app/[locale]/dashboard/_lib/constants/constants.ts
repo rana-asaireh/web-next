@@ -49,7 +49,27 @@ export const ACTIVITY_TRANSLATION_KEYS = [
 	'moved_to',
 	'joining_date',
 	'is_set',
-	'offer'
+	'offer',
+	'shared',
+	'accepted_reschedule_interview',
+	'rejected_reschedule_interview',
+	'candidate_rescheduled_interview',
+	'interview_has_been_canceled',
+	'interview_has_been_accepted',
+	'interview_has_been_rejected',
+	'interview_has_been_rescheduled',
+	'invitation_accepted',
+	'invitation_rejected',
+	'candidate_put_on_hold',
+	'candidate_release_from_on_hold',
+	'has_shared_with_you',
+	'profile_has_been_shared',
+	'profile_has_been_accepted',
+	'profile_has_been_rejected',
+	'this_invitation_has_been_rejected',
+	'this_invitation_has_been_accepted',
+	'stage_name_has_been_rejected_reason',
+	'stage_name_has_been_accepted_reason'
 ];
 
 export const LOCATION_KEYS_MAP = {

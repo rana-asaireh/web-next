@@ -13,13 +13,17 @@ export const useLogsDetails = ({
 	log,
 	fullName,
 	jobTitle,
+	stageName,
 	companyName,
+	createdBy,
 	t
 }: {
 	log: IProcessLogComment | undefined;
 	fullName?: string;
 	companyName?: string;
 	jobTitle?: string;
+	stageName?: string;
+	createdBy?: string;
 	t: ITranslateFunction;
 }): {
 	document: {
@@ -63,8 +67,9 @@ export const useLogsDetails = ({
 
 	// Data replacements based on log details
 	const processLogActionsValues = {
-		candidate_name: fullName,
-		job_title: jobTitle,
+		candidate_name: fullName || '',
+		job_title: jobTitle || '',
+		stageName: stageName || '',
 		value: formatProcessLogValueBasedOnType({
 			value: details?.value as string,
 			locale,
@@ -72,7 +77,8 @@ export const useLogsDetails = ({
 		}),
 		name: convertArrayToString({value: details?.name, t}),
 		rejection_reason: details?.reason,
-		company_name: companyName
+		company_name: companyName,
+		createdBy: createdBy || companyName || ''
 	};
 
 	// Handle translations with dynamic replacements

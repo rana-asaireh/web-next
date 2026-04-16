@@ -12,7 +12,7 @@ import DashboardPublishedJobsBreakdownWrapper from '@dashboard/_lib/components/d
 import DashboardReportButton from '@dashboard/_lib/components/dashboard-report/dashboard-report-button';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {use} from 'react';
-import {getAdminDashboardFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
+import {getDashboardFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
 
@@ -24,7 +24,7 @@ const AdminDashboard = (props: {searchParams: Promise<Record<string, string | st
 		defaultValues: getDashboardDefaultValues()
 	});
 	const {lookupType} = useUserLookupType();
-	const adminDashboardFilterSchema = getAdminDashboardFilterFormSchema({
+	const adminDashboardFilterSchema = getDashboardFilterFormSchema({
 		t,
 		lookupType
 	});

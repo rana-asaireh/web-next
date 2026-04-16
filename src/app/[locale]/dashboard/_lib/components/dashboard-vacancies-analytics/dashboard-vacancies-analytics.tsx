@@ -1,7 +1,6 @@
 import React, {ReactNode} from 'react';
 import {Box, Divider, Group, ScrollArea, SimpleGrid, Stack, Text, useDirection} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {useRouter} from 'next/navigation';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
@@ -10,18 +9,8 @@ import useDashboardVacanciesAnalytics from './hooks/use-dashboard-vacancies-anal
 
 const DashboardVacanciesAnalytics = (): ReactNode => {
 	const t = useTranslations('dashboard');
-	const router = useRouter();
-	const {
-		isLoading,
-		legends,
-		chartData,
-		segmentedSchema,
-		vacancyYearSchema,
-		searchParams,
-		watchedVacancyAnalysisType,
-		watchedVacancyAnalysisYear,
-		vacanciesAnalyticsPage
-	} = useDashboardVacanciesAnalytics();
+	const {isLoading, legends, chartData, segmentedSchema, vacancyYearSchema, handleNavigateToDetails} =
+		useDashboardVacanciesAnalytics();
 	const {dir: direction} = useDirection();
 
 	return (
@@ -41,20 +30,10 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 						<KbButton
 							schema={{
 								label: t('details'),
-								variant: 'default',
+								variant: 'light',
 								fullWidth: false
 							}}
-							onClick={() =>
-								router.push(
-									`${vacanciesAnalyticsPage}?${new URLSearchParams({
-										...Object.fromEntries(searchParams?.entries() ?? []),
-										...{
-											vacancyAnalysisType: watchedVacancyAnalysisType,
-											vacancyAnalysisYear: watchedVacancyAnalysisYear
-										}
-									}).toString()}`
-								)
-							}
+							onClick={handleNavigateToDetails}
 						></KbButton>
 					)}
 				</Group>

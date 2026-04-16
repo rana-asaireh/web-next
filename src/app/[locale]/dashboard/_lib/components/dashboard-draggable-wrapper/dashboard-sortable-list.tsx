@@ -1,5 +1,3 @@
-'use client';
-
 import {
 	DndContext,
 	closestCenter,
@@ -13,9 +11,11 @@ import {
 	defaultDropAnimationSideEffects
 } from '@dnd-kit/core';
 import {SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy} from '@dnd-kit/sortable';
-import {ReactNode, useState} from 'react';
+import {ReactNode, useState, createContext} from 'react';
 import {Box} from '@mantine/core';
 import {DashboardSortableListProps} from '@dashboard/_lib/models/dashboard.interface';
+
+export const DashboardDragContext = createContext<{activeId: string | null}>({activeId: null});
 
 const DashboardSortableList = ({
 	items,
@@ -52,8 +52,8 @@ const DashboardSortableList = ({
 			onDragEnd={handleDragEnd}
 			onDragCancel={() => setActiveId(null)}
 		>
-			<SortableContext items={items.map((item) => item.id)} strategy={strategy}>
-				{children}
+			<SortableContext items={items.map((item) => item.key)} strategy={strategy}>
+				<DashboardDragContext.Provider value={{activeId}}>{children}</DashboardDragContext.Provider>
 			</SortableContext>
 
 			<DragOverlay

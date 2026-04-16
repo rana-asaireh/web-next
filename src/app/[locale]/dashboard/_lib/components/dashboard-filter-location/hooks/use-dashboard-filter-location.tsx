@@ -1,10 +1,8 @@
 import {useFormContext, FieldValues} from 'react-hook-form';
-import {useEffect, useCallback} from 'react';
-import {
-	getDashboardFilterLocationSchema,
-	getDashboardSelectedSegmentInputSchema
-} from '@dashboard/_lib/utils/dashboard-filter-location-schema';
-import {useTranslations} from 'next-intl';
+import {useEffect} from 'react';
+import {getDashboardFilterLocationSchema} from '@dashboard/_lib/utils/dashboard-filter-location-schema';
+import {getDashboardSelectedSegmentInputSchema} from '@dashboard/_lib/utils/dashboard-filter-by-time-period-schema';
+import {useTranslations, useLocale} from 'next-intl';
 import {SEGMENTED_DATE_OPTIONS} from '@dashboard/_lib/constants/constants';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
@@ -19,6 +17,7 @@ const useDashboardFilterLocation = ({
 }): IUseDashboardFilterLocation => {
 	const {watch, setValue} = useFormContext<IDashboardFormData>();
 	const t = useTranslations('dashboard');
+	const locale = useLocale();
 
 	const [timeFrame, dateFrom, dateTo, yearly, status] = watch([
 		'timeFrameLocation',
@@ -40,63 +39,67 @@ const useDashboardFilterLocation = ({
 		t,
 		defaultInputData,
 		dateFrom,
-		dateTo
+		dateTo,
+		locale
 	});
 	const dashboardSelectedSegmentInputSchema = getDashboardSelectedSegmentInputSchema({
 		timeFrame,
-		dashboardFilterLocationSchema
+		dashboardFilterByTimePeriodSchema: dashboardFilterLocationSchema,
+		inputKey: 'Location'
 	});
 
 	const onSegmentChange = ({inputName}: {inputName: string}): void => {
 		setValue('timeFrameLocation', inputName);
 	};
 
-	const getQueryParamsBasedOnTimeOptions = useCallback(
-		({searchParams, additionalParams}: {searchParams: ReadonlyURLSearchParams; additionalParams?: FieldValues}) => {
-			const currentParams = Object.fromEntries(searchParams.entries());
-			const {keysMap} = defaultInputData;
+	const getQueryParamsBasedOnTimeOptions = ({
+		searchParams,
+		additionalParams
+	}: {
+		searchParams: ReadonlyURLSearchParams;
+		additionalParams?: FieldValues;
+	}): FieldValues => {
+		const currentParams = Object.fromEntries(searchParams.entries());
+		const {keysMap} = defaultInputData;
 
-			const params: FieldValues = {
-				...currentParams,
-				...additionalParams
-			};
+		const params: FieldValues = {
+			...currentParams,
+			...additionalParams
+		};
 
-			const timeFrameKey = keysMap?.timeFrame || 'time_frame';
-			const yearlyKey = keysMap?.yearly || 'year';
-			const dateFromKey = keysMap?.dateFrom || 'custom_from';
-			const dateToKey = keysMap?.dateTo || 'custom_to';
+		const timeFrameKey = keysMap?.timeFrame || 'time_frame';
+		const yearlyKey = keysMap?.yearly || 'year';
+		const dateFromKey = keysMap?.dateFrom || 'custom_from';
+		const dateToKey = keysMap?.dateTo || 'custom_to';
 
-			delete params[timeFrameKey];
-			delete params[yearlyKey];
-			delete params[dateFromKey];
-			delete params[dateToKey];
+		delete params[timeFrameKey];
+		delete params[yearlyKey];
+		delete params[dateFromKey];
+		delete params[dateToKey];
 
-			switch (timeFrame) {
-				case SEGMENTED_DATE_OPTIONS.YEARLY:
-					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.YEARLY;
-					if (yearly) params[yearlyKey] = yearly;
-					break;
-				case SEGMENTED_DATE_OPTIONS.CUSTOM:
-					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.CUSTOM;
-					if (dateFrom) params[dateFromKey] = dayjs(dateFrom).format('YYYY-MM-DD');
-					if (dateTo) params[dateToKey] = dayjs(dateTo).format('YYYY-MM-DD');
-					break;
-				default:
-					params[timeFrameKey] = 'all';
-					break;
-			}
+		switch (timeFrame) {
+			case SEGMENTED_DATE_OPTIONS.YEARLY:
+				params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.YEARLY;
+				if (yearly) params[yearlyKey] = yearly;
+				break;
+			case SEGMENTED_DATE_OPTIONS.CUSTOM:
+				params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.CUSTOM;
+				if (dateFrom) params[dateFromKey] = dayjs(dateFrom).format('YYYY-MM-DD');
+				if (dateTo) params[dateToKey] = dayjs(dateTo).format('YYYY-MM-DD');
+				break;
+			default:
+				params[timeFrameKey] = 'all';
+				break;
+		}
 
-			// Handle Status
-			if (status && status.length > 0) {
-				params['jobs_by_country_status'] = status;
-			} else {
-				delete params['jobs_by_country_status'];
-			}
+		if (status && status.length > 0) {
+			params['jobs_by_country_status'] = status;
+		} else {
+			delete params['jobs_by_country_status'];
+		}
 
-			return params;
-		},
-		[defaultInputData, timeFrame, dateFrom, dateTo, yearly, status]
-	);
+		return params;
+	};
 
 	return {
 		onSegmentChange,

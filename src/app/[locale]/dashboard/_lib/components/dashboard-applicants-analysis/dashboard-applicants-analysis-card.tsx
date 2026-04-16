@@ -19,7 +19,7 @@ const DashboardApplicantsAnalysisCard = ({
 	const buckets: IElasticAggregationBucket[] = data?.buckets || [];
 
 	return (
-		<Card shadow="sm" p="0">
+		<Card shadow="sm" p="0" h="100%">
 			<Text size="sm" fw="700" c="dark.9" p="md">
 				{title}
 			</Text>

@@ -1,4 +1,5 @@
-import type {ElementType} from 'react';
+import {ElementType} from 'react';
+import {IModalActiveState} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 
 export interface IDashboardJobBreakdown {
 	total_published_jobs: number;
@@ -48,7 +49,7 @@ export interface IJobsAgeing {
 }
 
 export interface IJobDetailStat {
-	id: string;
+	key: string;
 	isHidden: boolean;
 }
 
@@ -60,6 +61,9 @@ export interface StatConfig {
 
 export interface DashboardJobDetailsProps {
 	isEditMode?: boolean;
+	stats: IJobDetailStat[];
+	reorderStats: (activeId: string, overId: string) => void;
+	toggleStatVisibility: (key: string) => void;
 }
 
 export interface DashboardJobDetailStatProps {
@@ -77,4 +81,20 @@ export interface IUseDashboardJobDetailsLayout {
 export interface IUseDashboardJobDetails {
 	data: IDashboardJobBreakdown | undefined;
 	isLoading: boolean;
+}
+
+export interface IUseDashboardJobDetailsModal {
+	modalState: IModalActiveState | null;
+	closeModal: () => void;
+	handleStatClick: (statId: string) => void;
+}
+
+export interface IDashboardJobDetailsViewProps {
+	stats: IJobDetailStat[];
+	statConfigs: Record<string, StatConfig>;
+	data: IDashboardJobBreakdown | undefined;
+	isLoading: boolean;
+	modalState: IModalActiveState | null;
+	closeModal: () => void;
+	handleStatClick: (statId: string) => void;
 }

@@ -31,6 +31,8 @@ export interface DashboardHiringStatusItemProps {
 	count: number;
 	label: string;
 	isLoading?: boolean;
+	/** Called when the user clicks the item card */
+	onClick?: () => void;
 }
 
 export interface DashboardHiringStatusSectionProps {
@@ -41,6 +43,8 @@ export interface DashboardHiringStatusSectionProps {
 	locale: string;
 	noResultsLabel: string;
 	stageTemplatePlaceholder: string;
+	/** Called when the user clicks a bucket card */
+	onBucketClick?: (bucket: IHiringStatusBucket) => void;
 }
 
 export interface IUseDashboardLastStageStatus {
@@ -51,4 +55,8 @@ export interface IUseDashboardLastStageStatus {
 export interface IUseDashboardHiringStatus {
 	hiringStatusData: IDashboardHiringStatus | undefined;
 	isLoading: boolean;
+}
+
+export interface IDashboardHiringStatusProps {
+	type?: 'current' | 'last' | 'all';
 }

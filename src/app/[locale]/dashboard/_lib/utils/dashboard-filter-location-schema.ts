@@ -3,29 +3,29 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema, IKbSegmentedControl, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import dayjs from 'dayjs';
 import {SEGMENTED_DATE_OPTIONS} from '@dashboard/_lib/constants/constants';
+import {generateYearOptions} from '@core-adapter/_lib/utils/general';
 
 export const getDashboardFilterLocationSchema = ({
 	t,
 	defaultInputData = {},
 	dateFrom,
-	dateTo
+	dateTo,
+	locale
 }: {
 	t: ITranslateFunction;
 	defaultInputData?: IDashboardFilterByTimeDefaultInputData;
 	dateFrom?: Date | string;
 	dateTo?: Date | string;
+	locale: string;
 }): InputSchema[] => {
 	const {minDate} = defaultInputData || {};
 	const todayDate = dayjs(new Date()).toDate();
 	const formattedMinDate = minDate ? dayjs(minDate).toDate() : dayjs().subtract(10, 'year').toDate();
-	const yearsOptions = ['2023', '2024', '2025', '2026'].map((year) => ({
-		id: year,
-		label: year,
-		value: year
-	}));
+	const yearsOptions = generateYearOptions();
 
 	return [
 		{
@@ -70,7 +70,7 @@ export const getDashboardFilterLocationSchema = ({
 			options: ({data}) => {
 				return (
 					(data as ITranslatedEntity[])?.map((status) => ({
-						label: status.name,
+						label: getFieldTranslation({field: status, locale}) || status.name,
 						value: status._id,
 						id: status._id
 					})) || []
@@ -92,18 +92,4 @@ export const getDashboardSegmentsLocationSchema = ({t}: {t: ITranslateFunction})
 			{label: t('custom'), value: SEGMENTED_DATE_OPTIONS.CUSTOM}
 		]
 	};
-};
-
-export const getDashboardSelectedSegmentInputSchema = ({
-	dashboardFilterLocationSchema,
-	timeFrame
-}: {
-	dashboardFilterLocationSchema: InputSchema[];
-	timeFrame?: string;
-}): InputSchema[] => {
-	return dashboardFilterLocationSchema.filter((field) => {
-		const targetName = timeFrame === SEGMENTED_DATE_OPTIONS.YEARLY ? 'yearlyLocation' : timeFrame;
-
-		return field.name === targetName || field.name === 'jobStatusLocation';
-	});
 };

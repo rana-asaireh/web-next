@@ -1,6 +1,6 @@
 'use client';
 
-import {Box, ScrollArea, Skeleton, Stack, Text} from '@mantine/core';
+import {Box, ScrollArea, Skeleton, Stack, Text, useDirection} from '@mantine/core';
 import {KbNoResult} from '@bloovo/web-core/ui';
 import {DashboardFunnelBarsSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 import DashboardFunnelBar from './dashboard-funnel-bar';
@@ -10,6 +10,9 @@ const DashboardFunnelBarsSection = ({
 	isLoading,
 	noDataLabel
 }: DashboardFunnelBarsSectionProps): React.ReactNode => {
+	const {dir} = useDirection();
+	const isRtl = dir === 'rtl';
+
 	if (isLoading) {
 		return (
 			<Stack gap="xs">
@@ -34,25 +37,27 @@ const DashboardFunnelBarsSection = ({
 			{rejectedItems.length > 0 && (
 				<Stack gap="xs" mt="xs">
 					{rejectedItems.map((item, index) => {
-						const barWidth = item.percentage > 0 ? item.percentage : 5;
+						const isJD = item.label === 'JD';
+						const barWidth = isJD ? 100 : item.percentage > 0 ? item.percentage : 5;
 
 						return (
 							<Box
 								key={index}
-								px="xs"
-								py={6}
+								px="sm"
+								py="xs"
+								mih={44}
 								bg="red.0"
 								w={`${barWidth}%`}
 								miw={110}
 								style={{
 									border: '1px dashed var(--mantine-color-red-4)',
-									borderRadius: '2px 6px 6px 2px'
+									borderRadius: isJD ? '6px' : isRtl ? '6px 0px 0px 6px' : '0px 6px 6px 0px'
 								}}
 							>
 								<Text fw={700} size="xs" c="red.6">
 									{item.rejected}
 								</Text>
-								<Text size="xs" c="red.5">
+								<Text size="xs" c="red.5" style={{wordBreak: 'break-word'}}>
 									{item.label}
 								</Text>
 							</Box>

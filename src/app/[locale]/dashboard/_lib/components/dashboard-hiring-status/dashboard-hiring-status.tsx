@@ -1,43 +1,63 @@
 'use client';
 
 import React from 'react';
-import {Stack} from '@mantine/core';
-import {useTranslations, useLocale} from 'next-intl';
-import {useDashboardHiringStatus} from './hooks/use-dashboard-hiring-status';
-import {useDashboardLastStageStatus} from '../dashboard-last-stage-status/hooks/use-dashboard-last-stage-status';
 import DashboardHiringStatusSection from './dashboard-hiring-status-section';
+import DashboardAnalyticsModal from '../dashboard-analytics-modal/dashboard-analytics-modal';
+import {useDashboardHiringStatusState} from './hooks/use-dashboard-hiring-status-state';
+import {useTranslations} from 'next-intl';
+import {IDashboardHiringStatusProps} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
 
-const DashboardHiringStatus = (): React.ReactNode => {
+const DashboardHiringStatus = ({type = 'all'}: IDashboardHiringStatusProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
-	const locale = useLocale();
+	const {
+		hiringBuckets,
+		lastStageBuckets,
+		isHiringLoading,
+		isLastStageLoading,
+		modalState,
+		closeModal,
+		handleBucketClick,
+		locale
+	} = useDashboardHiringStatusState();
 
-	const {hiringStatusData, isLoading: isHiringLoading} = useDashboardHiringStatus();
-	const {lastStageStatusData, isLoading: isLastStageLoading} = useDashboardLastStageStatus();
-
-	const hiringBuckets = hiringStatusData?.stages?.current_stage?.buckets || [];
-	const lastStageBuckets = lastStageStatusData?.stages?.last_stage_counts?.buckets || [];
+	const isCurrent = type === 'all' || type === 'current';
+	const isLast = type === 'all' || type === 'last';
 
 	return (
-		<Stack gap="md">
-			<DashboardHiringStatusSection
-				title={t('current_hiring_status')}
-				fieldName="hiring_status_stage_template"
-				buckets={hiringBuckets}
-				isLoading={isHiringLoading}
-				locale={locale}
-				noResultsLabel={t('no_results_found')}
-				stageTemplatePlaceholder={t('stage_template')}
+		<>
+			{isCurrent && (
+				<DashboardHiringStatusSection
+					title={t('current_hiring_status')}
+					fieldName="hiring_status_stage_template"
+					buckets={hiringBuckets}
+					isLoading={isHiringLoading}
+					locale={locale}
+					noResultsLabel={t('no_results_found')}
+					stageTemplatePlaceholder={t('stage_template')}
+					onBucketClick={(bucket) => handleBucketClick(bucket, 'current')}
+				/>
+			)}
+
+			{isLast && (
+				<DashboardHiringStatusSection
+					title={t('last_stage_status')}
+					fieldName="last_stage_status_template"
+					buckets={lastStageBuckets}
+					isLoading={isLastStageLoading}
+					locale={locale}
+					noResultsLabel={t('no_results_found')}
+					stageTemplatePlaceholder={t('stage_template')}
+					onBucketClick={(bucket) => handleBucketClick(bucket, 'last')}
+				/>
+			)}
+
+			<DashboardAnalyticsModal
+				schema={modalState?.schema ?? null}
+				params={modalState?.params ?? {}}
+				opened={!!modalState}
+				onClose={closeModal}
 			/>
-			<DashboardHiringStatusSection
-				title={t('last_stage_status')}
-				fieldName="last_stage_status_template"
-				buckets={lastStageBuckets}
-				isLoading={isLastStageLoading}
-				locale={locale}
-				noResultsLabel={t('no_results_found')}
-				stageTemplatePlaceholder={t('stage_template')}
-			/>
-		</Stack>
+		</>
 	);
 };
 

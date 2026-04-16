@@ -1,6 +1,6 @@
-import {IDashboardChartLegend} from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
 import {IApplicationsStatsChartData, IStat} from '@dashboard/_lib/models/dashboard-jobs-vs-applications.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IDashboardChartLegend} from '../models/dashboard-vacancies-analytics-wrapper.interface';
 
 export const getApplicationsStatsLegends = ({t}: {t: ITranslateFunction}): IDashboardChartLegend[] => {
 	return [

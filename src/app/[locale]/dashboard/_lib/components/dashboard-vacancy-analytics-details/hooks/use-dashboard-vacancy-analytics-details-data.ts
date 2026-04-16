@@ -7,7 +7,7 @@ import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {
 	IDashboardVacanciesAnalysis,
 	IUseDashboardVacancyAnalyticsDetailsData
-} from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
+} from '@dashboard/_lib/models/dashboard-vacancies-analytics-wrapper.interface';
 import {convertSearchParamsToQueryString, updateQueryString} from '@bloovo/web-core/utils';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
 import {VACANCY_ANALYTICS_DETAILS_PAGE_LIMIT} from '@dashboard/_lib/constants/constants';
@@ -31,12 +31,12 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 		checkIfFormValuesAreDifferentFromQueryParams
 	} = useDashboardVacancyAnalyticsDetails();
 
-	const methods = useFormContext<{vacancyAnalysisType: string; vacancyAnalysisYear: string}>();
+	const methods = useFormContext<{vacancy_analysis_type: string; vacancy_analysis_year: string}>();
 	const watchedFields = methods.watch();
 
-	const {vacancyAnalysisType, vacancyAnalysisYear} = searchParams || {};
-	const vacancyAnalysisTypeAsString = vacancyAnalysisType as string;
-	const vacancyAnalysisYearAsString = vacancyAnalysisYear as string;
+	const {vacancy_analysis_type, vacancy_analysis_year} = searchParams || {};
+	const vacancy_analysis_type_as_string = vacancy_analysis_type as string;
+	const vacancy_analysis_year_as_string = vacancy_analysis_year as string;
 
 	const apiSearchParams = {
 		...searchParams,
@@ -44,8 +44,8 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 		...(!!searchParams.page && {
 			page: getApiQueryParamPage({
 				searchParamsPage: page,
-				searchParamsVacancyAnalysisType: vacancyAnalysisTypeAsString,
-				watchedFieldsVacancyAnalysisType: watchedFields?.vacancyAnalysisType
+				searchParams_vacancy_analysis_type: vacancy_analysis_type_as_string,
+				watchedFields_vacancy_analysis_type: watchedFields?.vacancy_analysis_type
 			})
 		})
 	};
@@ -53,17 +53,17 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 	useEffect(() => {
 		if (
 			checkIfFormValuesAreDifferentFromQueryParams({
-				vacancyAnalysisType: vacancyAnalysisTypeAsString,
-				vacancyAnalysisYear: vacancyAnalysisYearAsString,
+				vacancy_analysis_type: vacancy_analysis_type_as_string,
+				vacancy_analysis_year: vacancy_analysis_year_as_string,
 				watchedFields
 			})
 		) {
 			methods.reset({
-				vacancyAnalysisType: vacancyAnalysisTypeAsString,
-				vacancyAnalysisYear: vacancyAnalysisYearAsString
+				vacancy_analysis_type: vacancy_analysis_type_as_string,
+				vacancy_analysis_year: vacancy_analysis_year_as_string
 			});
 		}
-	}, [vacancyAnalysisType, vacancyAnalysisYear]);
+	}, [vacancy_analysis_type, vacancy_analysis_year]);
 
 	useEffect(() => {
 		updateQueryString({
@@ -72,7 +72,7 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 			router,
 			scroll: false
 		});
-	}, [apiSearchParams.page, apiSearchParams.vacancyAnalysisType, apiSearchParams.vacancyAnalysisYear]);
+	}, [apiSearchParams.page, apiSearchParams.vacancy_analysis_type, apiSearchParams.vacancy_analysis_year]);
 
 	const queryParams = new URLSearchParams({
 		...apiSearchParams,

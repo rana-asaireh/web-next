@@ -25,10 +25,10 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	});
 	const vacancyYearSchema = getVacancyYearSchema();
 	const searchParams = Object.fromEntries(useSearchParams() ?? []);
-	const {vacancyAnalysisType, vacancyAnalysisYear} = searchParams;
+	const {vacancy_analysis_type, vacancy_analysis_year} = searchParams;
 	const queryString = new URLSearchParams({
-		...(vacancyAnalysisType && {vacancyAnalysisType}),
-		...(vacancyAnalysisYear && {vacancyAnalysisYear})
+		...(vacancy_analysis_type && {vacancy_analysis_type}),
+		...(vacancy_analysis_year && {vacancy_analysis_year})
 	}).toString();
 
 	const {userLightData} = useCurrentUserContext();

@@ -44,3 +44,43 @@ export interface IDashboardActivity {
 	};
 	createdAt: string;
 }
+
+export interface IDashboardProcessLogComment {
+	at: string;
+	by?: {full_name?: string; first_name?: string; last_name?: string; delegatee?: {full_name?: string}};
+	delegatee?: {full_name?: string};
+	comment: string[];
+	reason?: string;
+	type?: string;
+}
+
+export interface IDashboardProcessLogEntry {
+	_id?: string;
+	created_at?: string;
+	created_by?: {
+		_id?: string;
+		full_name?: string;
+		first_name?: string;
+		last_name?: string;
+		delegatee?: {full_name?: string};
+	};
+	stage?: {name?: string; translations?: Record<string, {name?: string}>};
+	moved_back?: boolean;
+	comments?: IDashboardProcessLogComment[];
+}
+
+export interface IDashboardProcessLogsProps {
+	processLogs: IDashboardProcessLogEntry[];
+	isLoading: boolean;
+	fullName: string;
+	jobTitle?: string;
+}
+
+export interface IProcessLogPayloadEntry {
+	action: string;
+	action_by?: string;
+	date?: string;
+	time?: string;
+	file?: string;
+	is_stage?: boolean;
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import {Card, Flex, Group, Skeleton, Stack, Text, ThemeIcon} from '@mantine/core';
+import {Box, Card, Flex, Group, Skeleton, Stack, Text, ThemeIcon} from '@mantine/core';
 import {KbAnalyticsCardProps} from '@core-adapter/_lib/model/kb-analytics-card.interface';
 import {buildMantineIconColor} from '@core-adapter/_lib/utils/kb-analytics-card.utils';
 
@@ -16,17 +16,17 @@ const KbAnalyticsCard = ({
 	bg = 'white',
 	isLoading,
 	withIconCircled,
-	p = 'md',
+	p = 'sm',
 	radius = 'md',
 	withBorder,
 	shadow = 'xs'
 }: KbAnalyticsCardProps): React.ReactNode => {
 	const renderContent = () => (
-		<Stack gap="xs">
+		<Stack gap="0">
 			<Text component="span" fw={500} fz={28} c="dark.9">
 				{value}
 			</Text>
-			<Text component="span" size="md" fw="normal">
+			<Text component="span" fw="normal">
 				{label}
 			</Text>
 		</Stack>
@@ -54,12 +54,12 @@ const KbAnalyticsCard = ({
 					<Skeleton h={15} w="40%" radius="xs" />
 				</Stack>
 			) : (
-				<Flex justify="space-between" align="center" gap="md">
-					<Group>
-						{iconPosition === 'left' && renderIcon()}
+				<Flex justify="space-between" align="flex-start" gap="md">
+					<Group align="center">
+						{iconPosition === 'left' && <Box pt={4}>{renderIcon()}</Box>}
 						{renderContent()}
 					</Group>
-					{iconPosition === 'right' && renderIcon()}
+					{iconPosition === 'right' && <Box pt={4}>{renderIcon()}</Box>}
 				</Flex>
 			)}
 		</Card>
