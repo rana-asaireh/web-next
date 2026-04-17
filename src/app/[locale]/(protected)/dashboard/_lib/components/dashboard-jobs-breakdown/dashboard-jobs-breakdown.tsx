@@ -2,12 +2,12 @@
 
 import React, {useState} from 'react';
 import {Card, Grid, GridCol, Text, Stack, Title, Skeleton} from '@mantine/core';
-import DashboardIconInfoCard from '@locale/dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
+import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconBriefcase} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {formatNumber} from '@bloovo/web-core/utils';
-import {useDashboardJobDetails} from '@locale/dashboard/_lib/components/dashboard-job-details/hooks/use-dashboard-job-details';
-import DashboardAnalyticsModal from '@locale/dashboard/_lib/components/dashboard-analytics-modal/dashboard-analytics-modal';
+import {useDashboardJobDetails} from '@dashboard/_lib/components/dashboard-job-details/hooks/use-dashboard-job-details';
+import DashboardAnalyticsModal from '@dashboard/_lib/components/dashboard-analytics-modal/dashboard-analytics-modal';
 import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/job-details-schema';
 import {
 	DASHBOARD_JOB_STATUS,

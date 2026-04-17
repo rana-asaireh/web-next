@@ -1,12 +1,12 @@
 'use client';
 
 import {Flex, Grid, GridCol, Stack, Text, Title} from '@mantine/core';
-import DashboardPublishedJobsBreakdownWrapper from '@locale/dashboard/_lib/components/dashboard-published-jobs-breakdown-wrapper/dashboard-published-jobs-breakdown-wrapper';
-import DashboardVacanciesAnalyticsWrapper from '@locale/dashboard/_lib/components/dashboard-vacancies-analytics-wrapper/dashboard-vacancies-analytics-wrapper';
+import DashboardPublishedJobsBreakdownWrapper from '@dashboard/_lib/components/dashboard-published-jobs-breakdown-wrapper/dashboard-published-jobs-breakdown-wrapper';
+import DashboardVacanciesAnalyticsWrapper from '@dashboard/_lib/components/dashboard-vacancies-analytics-wrapper/dashboard-vacancies-analytics-wrapper';
 import {useTranslations} from 'next-intl';
-import DashboardPublishedAndExpiredJobsBreakdownWrapper from '@locale/dashboard/_lib/components/dashboard-published-and-expired-jobs-breakdown-wrapper/dashboard-published-and-expired-jobs-breakdown-wrapper';
+import DashboardPublishedAndExpiredJobsBreakdownWrapper from '@dashboard/_lib/components/dashboard-published-and-expired-jobs-breakdown-wrapper/dashboard-published-and-expired-jobs-breakdown-wrapper';
 import DashboardReportButton from '@dashboard/_lib/components/dashboard-report/dashboard-report-button';
-import DashboardPrimarySectionCardWrapper from '@locale/dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
 import DashboardJobsVsApplications from '@dashboard/_lib/components/dashboard-jobs-vs-applications/dashboard-jobs-vs-applications';
 import DashboardJobsByLocations from '@dashboard/_lib/components/dashboard-jobs-by-locations/dashboard-jobs-by-locations';
 import DashboardActivities from '@dashboard/_lib/components/dashboard-activities/dashboard-activities';
@@ -18,7 +18,7 @@ import {getDashboardFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filt
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import useUserLookupType from '@core-adapter/_lib/hooks/use-lookup-type';
-import DashboardTabs from '@locale/dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
+import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
 
 const Dashboard = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const t = useTranslations('dashboard');

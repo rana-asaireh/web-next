@@ -1,7 +1,7 @@
 import {Group, ThemeIcon, Text, Stack, Skeleton, Tooltip} from '@mantine/core';
 import React from 'react';
 import {IconSizeValues, infoColorsArray} from '@bloovo/web-core/theme';
-import {IDashboardIconInfoCard} from '@locale/dashboard/_lib/models/dashboard-icon-info-card.interface';
+import {IDashboardIconInfoCard} from '@dashboard/_lib/models/dashboard-icon-info-card.interface';
 import {formatNumber} from '@bloovo/web-core/utils';
 
 const DashboardIconInfoCard = ({

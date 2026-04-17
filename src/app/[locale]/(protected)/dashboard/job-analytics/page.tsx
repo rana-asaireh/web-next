@@ -1,11 +1,11 @@
 'use client';
 
 import {Box, Flex, Stack, Group} from '@mantine/core';
-import DashboardPublishedJobsBreakdownWrapper from '@locale/dashboard/_lib/components/dashboard-published-jobs-breakdown-wrapper/dashboard-published-jobs-breakdown-wrapper';
+import DashboardPublishedJobsBreakdownWrapper from '@dashboard/_lib/components/dashboard-published-jobs-breakdown-wrapper/dashboard-published-jobs-breakdown-wrapper';
 import {useTranslations} from 'next-intl';
 import {useDashboardLocale} from '@dashboard/_lib/hooks/use-dashboard-locale';
-import DashboardActiveVacanciesBreakdownWrapper from '@locale/dashboard/_lib/components/dashboard-active-vacancies-breakdown-wrapper/dashboard-active-vacancies-breakdown-wrapper';
-import DashboardExpiredVacanciesBreakdownWrapper from '@locale/dashboard/_lib/components/dashboard-expired-vacancies-breakdown-wrapper/dashboard-expired-vacancies-breakdown-wrapper';
+import DashboardActiveVacanciesBreakdownWrapper from '@dashboard/_lib/components/dashboard-active-vacancies-breakdown-wrapper/dashboard-active-vacancies-breakdown-wrapper';
+import DashboardExpiredVacanciesBreakdownWrapper from '@dashboard/_lib/components/dashboard-expired-vacancies-breakdown-wrapper/dashboard-expired-vacancies-breakdown-wrapper';
 import DashboardReportButton from '@dashboard/_lib/components/dashboard-report/dashboard-report-button';
 import {FormProvider, useForm} from 'react-hook-form';
 import {getDashboardDefaultValues} from '@dashboard/_lib/utils/dashboard';
@@ -31,8 +31,8 @@ import DashboardSoonToExpireJobs from '@dashboard/_lib/components/dashboard-soon
 import DashboardExpiredJobs from '@dashboard/_lib/components/dashboard-expired-jobs/dashboard-expired-jobs';
 import DashboardJobDetails from '@dashboard/_lib/components/dashboard-job-details/dashboard-job-details';
 import DashboardApplicantsAnalysisSub from '@dashboard/_lib/components/dashboard-applicants-analysis/dashboard-applicants-analysis-sub';
-import DashboardTabs from '@locale/dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
-import DashboardJobAnalyticsSkeleton from '@locale/dashboard/_lib/components/dashboard-skeletons/dashboard-job-analytics-skeleton';
+import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
+import DashboardJobAnalyticsSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-job-analytics-skeleton';
 import {getDashboardFunnelAnalyticsTemplateSchema} from '@dashboard/_lib/utils/dashboard-funnel-analytics-schema';
 
 const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {

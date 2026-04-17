@@ -3,7 +3,7 @@
 		"create_option": "إنشاء {value}",
 		"comma": "، ",
 		"select": "اختر",
-		"conditional_validation":"فشل التحقق",
+		"conditional_validation": "فشل التحقق",
 		"access_denied": "تم رفض الوصول.",
 		"invalid_type_validation": "نوع غير صالح",
 		"required_validation": "حقل إجباري",
@@ -20,7 +20,7 @@
 		"positive_validation": "يجب أن تكون القيمة موجبة",
 		"negative_validation": "يجب أن تكون القيمة سلبية",
 		"multiple_of_validation": "يجب أن تكون القيمة من مضاعفات {value}",
-		"location_text":"{cityName}، {countryName}",
+		"location_text": "{cityName}، {countryName}",
 		"date_validation": "تاريخ غير صالح",
 		"time_validation": "وقت غير صالح",
 		"match_validation": "القيمة لا تتطابق مع النمط المطلوب",
@@ -102,7 +102,7 @@
 		"close": "إغلاق",
 		"confirm": "تأكيد",
 		"preview": "معاينة",
-       "import": "استيراد"
+		"import": "استيراد"
 	},
 	"filter": {
 		"search": "بحث",
@@ -134,14 +134,20 @@
 		"start_date": "تاريخ بدء الدورة",
 		"end_date": "تاريخ انتهاء الدورة",
 		"visible_to_candidates": "مرئي للمرشحين",
-		"internal_course": "دورة داخلية"
+		"internal_course": "دورة داخلية",
+		"functional_area": "المجال الوظيفي",
+		"job_type": "نوع الوظيفة",
+		"recruiter_name": "اسم مسؤول التوظيف",
+		"by_user": "بواسطة المستخدم",
+		"job_status": "حالة الوظيفة",
+		"job_title": "مسمى الوظيفة",
+		"org_structure": "الهيكل التنظيمي"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
 		"courses": "الدورات",
 		"dashboard": "لوحة التحكم",
 		"jobs": "الوظائف",
-		"courses": "الدورات",
 		"my_courses": "دوراتي",
 		"all_courses": "جميع الدورات",
 		"screen_visibility": "رؤية الشاشة",
@@ -288,8 +294,8 @@
 		"email_log": "سجل البريد الإلكتروني",
 		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
 		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
-      "subscription_expiry": "انتهاء الاشتراك"
-    },
+		"subscription_expiry": "انتهاء الاشتراك"
+	},
 	"others": {
 		"offline_error": "أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.",
 		"api_error": "حدث خطأ API",

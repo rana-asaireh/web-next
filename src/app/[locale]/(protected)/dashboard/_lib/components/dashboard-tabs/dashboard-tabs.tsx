@@ -4,7 +4,7 @@ import {ReactNode} from 'react';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {useTranslations} from 'next-intl';
 import {usePathname} from 'next/navigation';
-import {getDashboardTabs} from '@locale/dashboard/_lib/utils/dashboard-tabs';
+import {getDashboardTabs} from '@dashboard/_lib/utils/dashboard-tabs';
 import {Flex} from '@mantine/core';
 
 const DashboardTabs = ({rightSection}: {rightSection?: ReactNode}): ReactNode => {

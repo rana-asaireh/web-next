@@ -79,3 +79,17 @@ export const getRouteWithLocale = ({route}: {route: string}): string => {
 };
 
 export const isClient = typeof window !== 'undefined';
+
+const START_YEAR = 2023;
+
+export const generateYearOptions = (): {id: string; label: string; value: string}[] => {
+	const currentYear = new Date().getFullYear();
+
+	return Array.from({length: currentYear - START_YEAR + 1}, (_, i) => {
+		const year = String(START_YEAR + i);
+
+		return {id: year, label: year, value: year};
+	});
+};
+
+export const getCurrentYear = (): string => String(new Date().getFullYear());
