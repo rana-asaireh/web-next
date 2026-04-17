@@ -1,0 +1,51 @@
+import {
+	IElasticAggregationBucket,
+	IGenderAggregation,
+	IGenderPercentages
+} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
+
+/**
+ * Calculates male, female, and not-specified gender percentages from raw gender aggregation data.
+ */
+export const calculateGenderPercentages = ({gender}: {gender?: IGenderAggregation}): IGenderPercentages => {
+	const maleCount = gender?.male?.doc_count || 0;
+	const femaleCount = gender?.female?.doc_count || 0;
+	const notSpecifiedCount = gender?.not_specified?.doc_count || 0;
+	const totalGenderCount = maleCount + femaleCount + notSpecifiedCount;
+
+	return {
+		malePercentage: totalGenderCount > 0 ? (maleCount / totalGenderCount) * 100 : 0,
+		femalePercentage: totalGenderCount > 0 ? (femaleCount / totalGenderCount) * 100 : 0,
+		notSpecifiedPercentage: totalGenderCount > 0 ? (notSpecifiedCount / totalGenderCount) * 100 : 0
+	};
+};
+
+/**
+ * Resolves the display label for an applicants analysis bucket.
+ * Matches legacy logic: name || value.buckets[0].key || key || '0'
+ */
+export const getAnalysisLabel = ({bucket}: {bucket: IElasticAggregationBucket}): string => {
+	if (bucket.value?.buckets?.[0]?.key) {
+		return bucket.value.buckets[0].key;
+	}
+
+	return bucket.key || '0';
+};
+
+/**
+ * Calculates the percentage for an applicants analysis bucket.
+ * Matches legacy logic: percentage || ((doc_count / total) * 100)
+ */
+export const getAnalysisPercentage = ({bucket, total}: {bucket: IElasticAggregationBucket; total: number}): number => {
+	if (bucket.percentage !== undefined && bucket.percentage !== null) {
+		return bucket.percentage;
+	}
+
+	if (!total || total === 0) {
+		return 0;
+	}
+
+	const docCount = bucket.doc_count || 0;
+
+	return (docCount / total) * 100;
+};

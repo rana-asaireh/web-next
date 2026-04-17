@@ -1,0 +1,5 @@
+export const STAGE_ORDER = {
+	UNSUCCESSFUL: 1000,
+	SUCCESSFUL: 999,
+	JUNK: 2000
+};
