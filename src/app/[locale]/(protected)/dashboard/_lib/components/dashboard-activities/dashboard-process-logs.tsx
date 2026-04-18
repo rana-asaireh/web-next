@@ -123,7 +123,7 @@ const DashboardProcessLogs = ({
 														</Text>
 														{comment.reason && (
 															<Text c={LAYOUT_COLORS.HEADING} fz="sm">
-																{t('rejection_reason')}
+																{t('log_rejection_reason')}
 																{comment.reason.startsWith('talent_acquisition.') &&
 																!comment.reason.includes(' ')
 																	? t(

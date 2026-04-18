@@ -7,6 +7,7 @@ import {DashboardHiringStatusSectionProps} from '@dashboard/_lib/models/dashboar
 import {getDashboardHiringStatusTemplateSchema} from '@dashboard/_lib/utils/dashboard-hiring-status-schema';
 import DashboardHiringStatusItem from './dashboard-hiring-status-item';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {STAGE_ORDER} from '@dashboard/_lib/constants/dashboard-funnel-analytics.constants';
 
 const DashboardHiringStatusSection = ({
 	title,
@@ -27,20 +28,22 @@ const DashboardHiringStatusSection = ({
 	const renderContent = (): React.ReactNode => {
 		if (!isLoading && buckets.length > 0) {
 			return (
-				<Grid gutter="md">
+				<Grid>
 					{buckets
 						.sort((bucketA, bucketB) => bucketA.order - bucketB.order)
 						.map((bucket) => {
-							const count = bucket.value?.buckets?.[0]?.doc_count ?? 0;
+							const bucketValue = bucket.value?.buckets?.[0];
+							const count = bucketValue?.doc_count ?? 0;
 							const label =
 								getFieldTranslation({field: bucket, locale, translationKey: 'name'}) ||
-								(bucket.value?.buckets?.[0]?.key ?? bucket.key);
+								(bucketValue?.key ?? bucket.key);
 
 							return (
-								<GridCol key={bucket.key} span={{base: 12, sm: 6}}>
+								<GridCol key={bucket.key} span={{base: 12, sm: 4}}>
 									<DashboardHiringStatusItem
 										count={count}
 										label={label}
+										isUnsuccessful={bucket.order === STAGE_ORDER.UNSUCCESSFUL}
 										onClick={onBucketClick ? () => onBucketClick(bucket) : undefined}
 									/>
 								</GridCol>
@@ -54,9 +57,9 @@ const DashboardHiringStatusSection = ({
 		}
 
 		return (
-			<Grid gutter="md">
+			<Grid>
 				{[...Array(4)].map((_, index) => (
-					<GridCol key={index} span={{base: 12, sm: 6}}>
+					<GridCol key={index} span={{base: 12, sm: 4}}>
 						<DashboardHiringStatusItem count={0} label="" isLoading />
 					</GridCol>
 				))}
@@ -74,7 +77,7 @@ const DashboardHiringStatusSection = ({
 					<KbInputsRenderer inputSchema={templateSchema} />
 				</Box>
 			</Group>
-			<Card p="md" bg="white" radius="lg" flex={1}>
+			<Card p="md" bg={!!buckets?.length ? 'transparent' : '#fff'} radius="lg" flex={1}>
 				{renderContent()}
 			</Card>
 		</Stack>

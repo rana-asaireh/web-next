@@ -8,7 +8,7 @@ import {
 } from '@dashboard/_lib/models/dashboard-hiring-status.interface';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 
-export const useDashboardLastStageStatus = (): IUseDashboardLastStageStatus => {
+const useDashboardLastStageStatus = (): IUseDashboardLastStageStatus => {
 	const searchParams = useSearchParams();
 	const {control} = useFormContext<IDashboardFormData>();
 	const templateId = useWatch({control, name: 'last_stage_status_template'});

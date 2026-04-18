@@ -6,7 +6,7 @@ import {lastStageStatusSchema} from '@dashboard/_lib/utils/analytics-modal-schem
 import {IHiringStatusBucket} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
 import {IModalActiveState} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import {useDashboardHiringStatus} from './use-dashboard-hiring-status';
-import {useDashboardLastStageStatus} from '../../dashboard-last-stage-status/hooks/use-dashboard-last-stage-status';
+import useDashboardLastStageStatus from '@dashboard/_lib//hooks/use-dashboard-last-stage-status';
 
 export const useDashboardHiringStatusState = (): {
 	hiringBuckets: IHiringStatusBucket[];

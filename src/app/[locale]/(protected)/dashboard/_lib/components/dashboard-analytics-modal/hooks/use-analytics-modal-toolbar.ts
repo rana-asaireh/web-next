@@ -109,7 +109,7 @@ export const useAnalyticsModalToolbar = ({
 			...common,
 			inputType: INPUT_TYPE.SWITCH,
 			label: t(filter.labelKey),
-			size: 'md' as const
+			size: 'sm' as const
 		};
 	});
 

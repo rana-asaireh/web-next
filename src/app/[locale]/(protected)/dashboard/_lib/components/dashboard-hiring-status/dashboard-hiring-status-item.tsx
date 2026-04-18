@@ -8,6 +8,7 @@ const DashboardHiringStatusItem = ({
 	count,
 	label,
 	isLoading,
+	isUnsuccessful,
 	onClick
 }: DashboardHiringStatusItemProps): React.ReactNode => {
 	if (isLoading) {
@@ -22,31 +23,24 @@ const DashboardHiringStatusItem = ({
 	}
 
 	return (
-		<Card
-			withBorder={false}
-			radius="md"
-			p="md"
-			bg="gray.0"
-			onClick={onClick}
-			style={onClick ? {cursor: 'pointer'} : undefined}
-		>
-			<Group gap="md" align="center">
+		<Card withBorder={false} radius="md" p="md" onClick={onClick} style={onClick ? {cursor: 'pointer'} : undefined}>
+			<Group gap="sm" align="center">
 				<Box
-					bg="primary.0"
+					bg={isUnsuccessful ? 'red.0' : 'primary.1'}
+					miw={127}
+					mih={77}
+					bdrs="lg"
 					style={{
 						display: 'flex',
 						alignItems: 'center',
-						justifyContent: 'center',
-						minWidth: 72,
-						minHeight: 60,
-						borderRadius: 8
+						justifyContent: 'center'
 					}}
 				>
-					<Text fw={600} size="xl" c="dark.8">
+					<Text fw="normal" size="34px" c={isUnsuccessful ? 'danger' : 'dark.8'}>
 						{count}
 					</Text>
 				</Box>
-				<Text size="sm" fw={500} c="dark.7">
+				<Text fw="normal" c="dark.7">
 					{label}
 				</Text>
 			</Group>

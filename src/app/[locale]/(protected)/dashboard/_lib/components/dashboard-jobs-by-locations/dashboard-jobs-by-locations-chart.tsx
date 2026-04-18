@@ -14,7 +14,6 @@ const DashboardJobsByLocationsChart = ({
 		: jobsByLocationData?.city?.buckets;
 
 	const {dir: direction} = useDirection();
-
 	const data = direction === DIRECTIONS.LTR ? chartData : chartData?.toReversed();
 
 	return (

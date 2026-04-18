@@ -46,26 +46,34 @@ const baseColumns: IModalColumnDef[] = [
 	}
 ];
 
-const mapHit = (
-	hit: IRawApiData,
-	locale: string,
-	params: IDashboardAnalyticsModalParams,
-	t: (key: string) => string
-): IRawApiData => {
+const mapHit = ({
+	hit,
+	locale,
+	params,
+	t
+}: {
+	hit: IRawApiData;
+	locale: string;
+	params: IDashboardAnalyticsModalParams;
+	t: (key: string) => string;
+}): IRawApiData => {
 	const src = toRecord(hit._source) ?? hit;
 	const id = (hit._id ?? toRecord(src)._id) as string | undefined;
 	const {jobStatus, jobSection} = params;
 	const isVacancyStats = jobSection === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS;
 
-	const numberOfVacancies =
-		(toRecord(src.basic_details).number_of_vacancies as number) ?? (src.number_of_vacancies as number) ?? 0;
-	const closedVacancies = (src.closed_vacancies as number) ?? 0;
+	const basicDetails = toRecord(src.basic_details);
+	const extraDetails = toRecord(src.extra_details);
 
-	const orgStructure = toRecord(toRecord(src.basic_details).org_structure);
+	const numberOfVacancies = (basicDetails.number_of_vacancies as number) ?? (src.number_of_vacancies as number) ?? 0;
+	const closedVacancies = (src.closed_vacancies as number) ?? 0;
+	const unfilledVacancies = Math.max(0, numberOfVacancies - closedVacancies);
+
+	const orgStructure = toRecord(basicDetails.org_structure);
 	const orgStructureName =
 		(getTranslation(orgStructure.translations, locale).name as string) ?? (orgStructure.name as string) ?? '';
 
-	const cityArray = Array.isArray(src.extra_details) ? [] : toArray(toRecord(src.extra_details).job_city ?? src.city);
+	const cityArray = Array.isArray(src.extra_details) ? [] : toArray(extraDetails.job_city ?? src.city);
 	const cities = cityArray
 		.map(
 			(cityItem) =>
@@ -75,17 +83,13 @@ const mapHit = (
 		)
 		.join(t('comma') || ', ');
 
-	const jobCountry = toRecord(toRecord(src.extra_details).job_country);
+	const jobCountry = toRecord(extraDetails.job_country);
 	const srcTranslations = getTranslation(src.translations, locale);
-	const extraDetails = toRecord(src.extra_details);
 
 	return {
 		job_number: (src.job_post_number as string) ?? (src.job_number as string) ?? '',
 		job_title:
-			(srcTranslations.title as string) ??
-			(toRecord(src.basic_details).title as string) ??
-			(src.job_title as string) ??
-			'',
+			(srcTranslations.title as string) ?? (basicDetails.title as string) ?? (src.job_title as string) ?? '',
 		country:
 			(getTranslation(jobCountry.translations, locale).job_post as string) ??
 			(jobCountry.name as string) ??
@@ -98,12 +102,12 @@ const mapHit = (
 		(jobStatus === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE || jobStatus === DASHBOARD_JOB_STATUS.EXPIRED)
 			? {
 					filled_Vacancies: closedVacancies,
-					unfilled_Vacancies: Math.max(0, numberOfVacancies - closedVacancies)
+					unfilled_Vacancies: unfilledVacancies
 				}
 			: {}),
 		...(!isVacancyStats
 			? {
-					number_of_open_vacancies: Math.max(0, numberOfVacancies - closedVacancies),
+					number_of_open_vacancies: unfilledVacancies,
 					salary_range:
 						extraDetails.expected_monthly_salary_from != null
 							? `${extraDetails.expected_monthly_salary_from} - ${extraDetails.expected_monthly_salary_to}`
@@ -114,11 +118,15 @@ const mapHit = (
 		expiration_date: formatDate({dateStr: (extraDetails.expiry_date ?? src.expiration_date) as string}),
 		...(isVacancyStats && jobStatus === DASHBOARD_JOB_STATUS.PUBLISHED
 			? {
-					status:
-						(getTranslation(toRecord(toRecord(src.latest_status).status).translations, locale)
-							?.name as string) ??
-						(toRecord(toRecord(src.latest_status).status).name as string) ??
-						''
+					status: (() => {
+						const latestStatus = toRecord(toRecord(src.latest_status).status);
+
+						return (
+							(getTranslation(latestStatus.translations, locale)?.name as string) ??
+							(latestStatus.name as string) ??
+							''
+						);
+					})()
 				}
 			: {}),
 		_id: id
@@ -127,20 +135,17 @@ const mapHit = (
 
 export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 	id: 'job-details',
-
 	getTitle: (translationFn, params) => {
 		const statusKey = params.jobStatus?.replace(/-/g, '_') ?? 'job_details';
 
 		return resolveDashboardTitle({t: translationFn, rawTitle: params.title || statusKey});
 	},
-
 	search: {
 		show: true,
 		type: 'dropdown',
 		placeholderKey: 'search_by_job_title_v2',
 		searchKey: 'name'
 	},
-
 	columns: (params: IDashboardAnalyticsModalParams): IModalColumnDef[] => {
 		const {jobStatus, jobSection} = params;
 		const isVacancyStats = jobSection === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS;
@@ -171,9 +176,7 @@ export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 
 		return cols;
 	},
-
 	getEndpoint: (params) => `${API_LINKS.MODAL_JOB_POST_DETAILS}/${params.jobStatus ?? ''}`,
-
 	buildQueryParams: (
 		params: IDashboardAnalyticsModalParams,
 		state: IDashboardAnalyticsModalState
@@ -184,7 +187,6 @@ export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 
 		return qp;
 	},
-
 	mapResponse: (
 		raw: IDashboardModalResponse,
 		params: IDashboardAnalyticsModalParams,
@@ -193,14 +195,14 @@ export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 	): IDashboardModalMapped => {
 		if (raw?.hits?.hits) {
 			return {
-				rows: raw.hits.hits.map((hit) => mapHit(hit as IRawApiData, locale, params, t)),
+				rows: raw.hits.hits.map((hit) => mapHit({hit: hit as IRawApiData, locale, params, t})),
 				totalDocs: typeof raw.hits.total === 'object' ? (raw.hits.total?.value ?? 0) : (raw.hits.total ?? 0),
 				limit: 10
 			};
 		}
 		if (raw?.docs) {
 			return {
-				rows: raw.docs.map((doc) => mapHit(doc as IRawApiData, locale, params, t)),
+				rows: raw.docs.map((doc) => mapHit({hit: doc as IRawApiData, locale, params, t})),
 				totalDocs: raw.totalDocs ?? 0,
 				limit: raw.limit ?? 10
 			};
@@ -208,7 +210,6 @@ export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 
 		return {rows: [], totalDocs: 0, limit: 10};
 	},
-
 	export: {
 		getEndpoint: (params) => `${API_LINKS.EXPORT_JOB_POST_DETAILS}/${params.jobStatus ?? ''}`
 	}

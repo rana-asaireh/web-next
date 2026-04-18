@@ -23,7 +23,6 @@ const DashboardJobDetails = ({
 	const t = useTranslations('dashboard');
 	const {data, isLoading} = useDashboardJobDetails();
 	const {modalState, closeModal, handleStatClick} = useDashboardJobDetailsModal();
-
 	const statConfigs = getStatConfigs({t});
 
 	if (!isLoading && !data) {

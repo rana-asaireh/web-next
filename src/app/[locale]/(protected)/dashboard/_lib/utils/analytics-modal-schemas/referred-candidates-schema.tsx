@@ -14,7 +14,7 @@ import {IRawApiData} from '@dashboard/_lib/models/common.types';
 
 import {formatDate, toRecord, getTranslation} from './dashboard-schemas-shared-methods';
 
-const mapHit = (hit: IRawApiData, locale: string, _t: (key: string) => string): IRawApiData => {
+const mapHit = ({hit, locale}: {hit: IRawApiData; locale: string}): IRawApiData => {
 	const src = toRecord(hit._source) ?? hit;
 	const id = (hit._id ?? toRecord(src)._id) as string | undefined;
 	const jobseeker = toRecord(src.jobseeker);
@@ -23,14 +23,16 @@ const mapHit = (hit: IRawApiData, locale: string, _t: (key: string) => string): 
 
 	const jobPostTranslations = getTranslation(jobPost.translations, locale);
 	const currentStageTranslations = getTranslation(currentStage.translations, locale);
+	const referralRelationship = toRecord(jobseeker.referral_relationship);
+	const uploadedBy = toRecord(src.uploaded_by);
 
 	return {
 		ref_number: ((jobseeker.jssi ?? src.ref_number) as string) ?? '',
 		candidate_name: ((jobseeker.full_name ?? src.candidate_name) as string) ?? '',
-		referred_by: ((toRecord(src.uploaded_by).name ?? src.referred_by) as string) ?? '',
+		referred_by: ((uploadedBy.name ?? src.referred_by) as string) ?? '',
 		referral_relationship:
-			(getTranslation(toRecord(jobseeker.referral_relationship).translations, locale).job_seeker as string) ??
-			(toRecord(jobseeker.referral_relationship).name as string) ??
+			(getTranslation(referralRelationship.translations, locale).job_seeker as string) ??
+			(referralRelationship.name as string) ??
 			(src.referral_relationship as string) ??
 			'',
 		creation_date: formatDate({dateStr: (src.created_at ?? src.creation_date) as string}),
@@ -51,15 +53,12 @@ const mapHit = (hit: IRawApiData, locale: string, _t: (key: string) => string): 
 
 export const referredCandidatesSchema: IDashboardAnalyticsModalSchema = {
 	id: 'referred-candidates',
-
 	getTitle: (translationFn) => translationFn('referred_candidates'),
-
 	search: {
 		show: true,
 		placeholderKey: 'search_by_candidate_name',
 		searchKey: 'term'
 	},
-
 	columns: [
 		{key: 'ref_number', headerKey: 'ref_number'},
 		{key: 'candidate_name', headerKey: 'candidate_name_v2'},
@@ -91,9 +90,7 @@ export const referredCandidatesSchema: IDashboardAnalyticsModalSchema = {
 				)
 		}
 	],
-
 	getEndpoint: () => API_LINKS.MODAL_REFERRED_CANDIDATES,
-
 	buildQueryParams: (
 		_params: IDashboardAnalyticsModalParams,
 		state: IDashboardAnalyticsModalState
@@ -103,23 +100,21 @@ export const referredCandidatesSchema: IDashboardAnalyticsModalSchema = {
 
 		return qp;
 	},
-
 	mapResponse: (
 		raw: IDashboardModalResponse,
 		_params: IDashboardAnalyticsModalParams,
-		locale: string,
-		t: (key: string) => string
+		locale: string
 	): IDashboardModalMapped => {
 		if (raw?.hits?.hits) {
 			return {
-				rows: raw.hits.hits.map((hit) => mapHit(hit as IRawApiData, locale, t)),
+				rows: raw.hits.hits.map((hit) => mapHit({hit: hit as IRawApiData, locale})),
 				totalDocs: typeof raw.hits.total === 'object' ? (raw.hits.total?.value ?? 0) : (raw.hits.total ?? 0),
 				limit: 10
 			};
 		}
 		if (raw?.docs) {
 			return {
-				rows: (raw.docs as IRawApiData[]).map((doc) => mapHit(doc, locale, t)),
+				rows: (raw.docs as IRawApiData[]).map((doc) => mapHit({hit: doc, locale})),
 				totalDocs: raw.totalDocs ?? 0,
 				limit: raw.limit ?? 10
 			};
@@ -127,7 +122,6 @@ export const referredCandidatesSchema: IDashboardAnalyticsModalSchema = {
 
 		return {rows: [], totalDocs: 0, limit: 10};
 	},
-
 	export: {
 		getEndpoint: () => API_LINKS.EXPORT_REFERRED_CANDIDATES
 	}
