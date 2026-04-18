@@ -50,8 +50,30 @@ export const useDashboardFunnelAnalytics = (): IUseDashboardFunnelAnalytics => {
 		swrOptions: {revalidateOnMount: true}
 	});
 
+	const PROCESS_STAGES_ORDER = [
+		'avg_interview',
+		'avg_assessment',
+		'avg_checklist_with_upload',
+		'avg_offer_cycle',
+		'avg_profile_approval',
+		'avg_reviewed',
+		'avg_successful',
+		'avg_unsuccessful',
+		'avg_inviews'
+	];
+
 	const processData: IProcessItem[] = Object.entries(processRaw?.[0] ?? {})
-		.filter(([, days]) => days !== null && days !== undefined)
+		.filter(([key, days]) => {
+			const normalizedKey = key.toLowerCase();
+
+			return days !== null && days !== undefined && PROCESS_STAGES_ORDER.includes(normalizedKey);
+		})
+		.sort(([keyA], [keyB]) => {
+			const indexA = PROCESS_STAGES_ORDER.indexOf(keyA.toLowerCase());
+			const indexB = PROCESS_STAGES_ORDER.indexOf(keyB.toLowerCase());
+
+			return indexA - indexB;
+		})
 		.map(([key, days]) => {
 			const normalizedKey = key.toLowerCase();
 			const label = messages.dashboard?.[normalizedKey]

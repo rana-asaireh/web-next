@@ -36,12 +36,10 @@ const DashboardFunnelProcessSection = ({
 					<Group key={index} gap="lg" align="stretch" wrap="nowrap">
 						<Box w={10} miw={12} bg="primary.4" bdrs="md" mih={66} style={{flexShrink: 0}} />
 						<Stack gap={2} justify="center">
-							<Text fw={700} size="md" c="primary.6">
+							<Text c="primary">
 								{item.avg_days} {t('days')}
 							</Text>
-							<Text size="sm" c="misc.5">
-								{item.label}
-							</Text>
+							<Text c="primary">{item.label}</Text>
 						</Stack>
 					</Group>
 				))}
