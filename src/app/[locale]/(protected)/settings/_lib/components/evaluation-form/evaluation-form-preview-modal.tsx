@@ -44,11 +44,7 @@ export const EvaluationFormPreviewModal = ({
 			additionalFooterChildren={<EvaluationFormPreviewFooter handlePrint={handlePrint} />}
 		>
 			<Box ref={contentRef}>
-				<KbDynamicHtml
-					template={content}
-					variables={evaluationFormLayoutVariables}
-					px={{base: 'sm', md: 'xl'}}
-				/>
+				<KbDynamicHtml template={content} variables={evaluationFormLayoutVariables} />
 			</Box>
 		</KbModal>
 	);
