@@ -2,13 +2,12 @@ import {IUserApiResponse} from '@users/_lib/models/user.interface';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
 import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
-import {getDefaultRoute, redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
+import {getUserDefaultPagePath} from '@auth/_lib/utils/default-routes';
 import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
-import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
-import {CURRENT_USER_APIS} from '../constants/apis';
-import {mutate} from 'swr';
-import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {getAllUserPermissionNames} from '@users/_lib/utils/user-permissions';
 
 /**
  * Shared utility function for handling user state updates after account switching or delegation.
@@ -20,15 +19,16 @@ import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
  *
  * @param userSwitchResponse - The response from the switch/delegation API
  * @param currentUserData - Current user light data for remember me preference
+ * @param websiteSettings - Required for permission-aware default routes (same as login)
  */
 export const handleUserStateUpdate = async ({
 	userSwitchResponse,
 	currentUserData,
-	router
+	websiteSettings
 }: {
 	userSwitchResponse: IUserApiResponse;
 	currentUserData: IUserLightData;
-	router: AppRouterInstance;
+	websiteSettings: IWebsiteSettings;
 }): Promise<void> => {
 	const {refresh_token, token, user} = userSwitchResponse;
 	const currentUser = decryptUserData({user});
@@ -48,18 +48,10 @@ export const handleUserStateUpdate = async ({
 		remember: currentUserData?.rememberMe || false
 	});
 
-	// Clear all SWR caches to prevent session data leakage between different user contexts
-	await clearGlobalSwrCache();
-	// Revalidate user-related data
-	await mutate(CURRENT_USER_APIS.ME);
 	const userType = currentUser.type;
-	const redirectTo = getDefaultRoute({type: userType});
+	const permissions = userType === USER_TYPE.ADMIN ? getAllUserPermissionNames({roles: currentUser.roles}) : [];
+	const redirectTo = getUserDefaultPagePath({user: {...currentUser, permissions}, websiteSettings});
 	broadcast('auth-change', {userType, redirectTo});
 
-	// Redirect to default page based on user type
-	redirectToDefaultPage({
-		userType,
-		router,
-		withLocale: false
-	});
+	window.location.href = redirectTo;
 };
