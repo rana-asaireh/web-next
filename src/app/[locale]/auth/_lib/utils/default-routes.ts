@@ -10,14 +10,13 @@ import {JOBS_PERMISSIONS} from '@jobs/_lib/permissions/jobs.permissions';
 import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 import {GRADUATE_SEARCH_PERMISSIONS} from '@graduates/_lib/permissions/graduates.permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {SYSTEM_ADMIN_ROUTES} from '@system-admin/_lib/constants/routes.constants';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {mainSideNavLinkAdminUser} from '@theme/_lib/components/kb-main-layout/utils/main-side-nav-links';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {IJobseekerUserData, IUserFullData} from '@users/_lib/models/user-data.interface';
 import {getUserRoleKeys} from '@users/_lib/utils/user-permissions';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {USER_DEFAULT_PAGE_MAP} from '@auth/_lib/constants/constants';
 
 export const getAdminFixedRoleDefaultPage = ({
 	user,
@@ -147,25 +146,12 @@ export const getAgencyDefaultPagePath = ({user}: {user: IUserFullData}): string 
 	return AGENCY_ROUTES.AGENCY_SHARED_JOBS(user._id);
 };
 
-export const getUserDefaultPagePath = ({
+export const getUserDefaultPage = ({
 	user,
 	websiteSettings
 }: {
 	user: IUserFullData;
 	websiteSettings: IWebsiteSettings;
 }): string => {
-	switch (user.type) {
-		case USER_TYPE.ADMIN:
-			return getAdminDefaultPagePath({user, websiteSettings});
-		case USER_TYPE.JOBSEEKER:
-			return getJobSeekerDefaultPagePath({user});
-		case USER_TYPE.COMPANY:
-			return getCompanyDefaultPagePath({user, websiteSettings});
-		case USER_TYPE.AGENCY:
-			return getAgencyDefaultPagePath({user});
-		case USER_TYPE.SYSTEM:
-			return SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS;
-		default:
-			return '';
-	}
+	return USER_DEFAULT_PAGE_MAP[user.type as keyof typeof USER_DEFAULT_PAGE_MAP]({user, websiteSettings});
 };

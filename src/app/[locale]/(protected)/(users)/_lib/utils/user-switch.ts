@@ -2,7 +2,7 @@ import {IUserApiResponse} from '@users/_lib/models/user.interface';
 import {decryptUserData} from '@auth/_lib/utils/user-encryption';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
 import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
-import {getUserDefaultPagePath} from '@auth/_lib/utils/default-routes';
+import {getUserDefaultPage} from '@auth/_lib/utils/default-routes';
 import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
@@ -50,7 +50,7 @@ export const handleUserStateUpdate = async ({
 
 	const userType = currentUser.type;
 	const permissions = userType === USER_TYPE.ADMIN ? getAllUserPermissionNames({roles: currentUser.roles}) : [];
-	const redirectTo = getUserDefaultPagePath({user: {...currentUser, permissions}, websiteSettings});
+	const redirectTo = getUserDefaultPage({user: {...currentUser, permissions}, websiteSettings});
 	broadcast('auth-change', {userType, redirectTo});
 
 	window.location.href = redirectTo;
