@@ -1,7 +1,7 @@
 import {Flex, Skeleton, Box} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React from 'react';
-import useDashboardFilterApplication from '@dashboard/_lib/components/dashboard-filter-application/hooks/use-dashboard-filter-application';
+import useDashboardFilterApplication from '@dashboard/_lib/hooks/use-dashboard-filter-application';
 import {getDashboardSegmentsApplicationSchema} from '@dashboard/_lib/utils/dashboard-filter-application-schema';
 import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';

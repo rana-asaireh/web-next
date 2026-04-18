@@ -7,7 +7,7 @@ import {useTranslations} from 'next-intl';
 import {getApplicationsStatsLegends} from '@dashboard/_lib/utils/dashboard-jobs-vs-applications';
 import DashboardFilterApplication from '@dashboard/_lib/components/dashboard-filter-application/dashboard-filter-application';
 import {getApplicationsStatsSchema} from '@dashboard/_lib/utils/dashboard-jobs-vs-applications-schema';
-import useDashboardJobsVsApplications from '@dashboard/_lib/components/dashboard-jobs-vs-applications/hooks/use-dashboard-jobs-vs-applications';
+import useDashboardJobsVsApplications from '@dashboard/_lib/hooks/use-dashboard-jobs-vs-applications';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {DIRECTIONS} from '@bloovo/web-core/constants';

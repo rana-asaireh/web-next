@@ -3,7 +3,7 @@
 import {useTranslations} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {getDashboardReportButtonSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
-import {useDashboardReport} from './hooks/use-dashboard-report';
+import {useDashboardReport} from '../../hooks/use-dashboard-report';
 import {KbButton} from '@bloovo/web-core/ui';
 import DashboardReportModal from './dashboard-report-modal';
 

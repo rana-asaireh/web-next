@@ -2,7 +2,7 @@
 
 import React from 'react';
 import KbAnalyticsCard from '@core-adapter/_lib/components/kb-analytics-card/kb-analytics-card';
-import {useDashboardJobDetails} from './hooks/use-dashboard-job-details';
+import {useDashboardJobDetails} from '../../hooks/dashboard-job-details/use-dashboard-job-details';
 import {DashboardJobDetailStatProps} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
 
 const DashboardJobDetailStat = ({label, icon, getValue}: DashboardJobDetailStatProps): React.ReactNode => {

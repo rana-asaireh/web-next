@@ -5,7 +5,7 @@ import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
 import {KbButton, KbInputsRenderer, KbBarChart, KbLegend, KbNoResultWrapper} from '@bloovo/web-core/ui';
-import useDashboardVacanciesAnalytics from './hooks/use-dashboard-vacancies-analytics';
+import useDashboardVacanciesAnalytics from '../../hooks/use-dashboard-vacancies-analytics';
 
 const DashboardVacanciesAnalytics = (): ReactNode => {
 	const t = useTranslations('dashboard');

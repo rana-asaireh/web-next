@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import {Grid, GridCol} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {useDashboardJobSources} from './hooks/use-dashboard-job-sources';
+import {useDashboardJobSources} from '../../hooks/use-dashboard-job-sources';
 import DashboardSourceCard from './dashboard-source-card';
 import {DEFAULT_JOB_SOURCES} from '@dashboard/_lib/constants/dashboard-job-sourcing.constants';
 import {getJobSourceIcon, resolveSourceLabel} from '@dashboard/_lib/utils/dashboard-job-sourcing';

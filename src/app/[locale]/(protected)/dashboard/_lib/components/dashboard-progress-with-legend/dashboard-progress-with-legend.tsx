@@ -1,6 +1,6 @@
 import {ReactNode} from 'react';
 import {Group, Progress, Skeleton, Stack} from '@mantine/core';
-import useDashboardProgressWithLegend from '@dashboard/_lib/components/dashboard-progress-with-legend/hooks/use-dashboard-progress-with-legned';
+import useDashboardProgressWithLegend from '@dashboard/_lib/hooks/use-dashboard-progress-with-legned';
 import classes from './styles/dashboard.progress-with-legend.module.css';
 import {useTranslations} from 'next-intl';
 import {KbLegend} from '@bloovo/web-core/ui';

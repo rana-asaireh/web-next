@@ -7,7 +7,7 @@ import {IconUser, IconUserFilled} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {formatNumber} from '@bloovo/web-core/utils';
-import {useDashboardJobDetails} from '@dashboard/_lib/components/dashboard-job-details/hooks/use-dashboard-job-details';
+import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
 import {KbStatisticCard} from '@bloovo/web-core/ui';
 
 const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => {

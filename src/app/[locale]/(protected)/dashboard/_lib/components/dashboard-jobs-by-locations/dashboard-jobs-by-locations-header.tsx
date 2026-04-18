@@ -1,7 +1,7 @@
 'use client';
 
 import DashboardFilterLocation from '@dashboard/_lib/components/dashboard-filter-location/dashboard-filter-location';
-import {useDashboardJobsByLocations} from './hooks/use-dashboard-jobs-by-locations';
+import {useDashboardJobsByLocations} from '../../hooks/use-dashboard-jobs-by-locations';
 
 const DashboardJobsByLocationsHeader = ({isLoading}: {isLoading: boolean}): React.ReactNode => {
 	const {jobsByLocationsHeaderInputData} = useDashboardJobsByLocations();

@@ -6,7 +6,7 @@ import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-inf
 import {IconSearch} from '@tabler/icons-react';
 import {Card, Flex, Grid, GridCol, Skeleton} from '@mantine/core';
 import {getTopSearchPrimaryInputSchema} from '@dashboard/_lib/utils/top-keywords-search-schema';
-import useTopKeywordsSearchWrapper from './hooks/use-top-keywords-search-wrapper';
+import useTopKeywordsSearchWrapper from '../../hooks/use-top-keywords-search-wrapper';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {TopSearchWrapper, KbNoResultWrapper} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';

@@ -8,7 +8,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {FieldValues, useFormContext, useWatch} from 'react-hook-form';
 import {useEffect, useState} from 'react';
-import useDashboardFilterLocation from '@dashboard/_lib/components/dashboard-filter-location/hooks/use-dashboard-filter-location';
+import useDashboardFilterLocation from '@dashboard/_lib/hooks/use-dashboard-filter-location';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {LOCATION_KEYS_MAP} from '@dashboard/_lib/constants/constants';

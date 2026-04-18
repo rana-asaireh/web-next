@@ -3,7 +3,7 @@
 import {useState} from 'react';
 import {Card, CardSection, Stack, Text, UnstyledButton} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {useDashboardOffers} from './hooks/use-dashboard-offers';
+import {useDashboardOffers} from '../../hooks/use-dashboard-offers';
 import {IconFileText} from '@tabler/icons-react';
 import {KbNoResult} from '@bloovo/web-core/ui';
 import KbAnalyticsCard from '@core-adapter/_lib/components/kb-analytics-card/kb-analytics-card';

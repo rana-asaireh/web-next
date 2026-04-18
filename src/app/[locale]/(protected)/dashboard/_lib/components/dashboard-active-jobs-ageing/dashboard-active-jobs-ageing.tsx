@@ -6,7 +6,7 @@ import {KbStatisticCard} from '@bloovo/web-core/ui';
 import {formatNumber} from '@bloovo/web-core/utils';
 import {ACTIVE_JOBS_AGEING_LEGEND_LABELS} from '@dashboard/_lib/constants/constants';
 import {getDashboardActiveJobsAgeingValues} from '@dashboard/_lib/utils/dashboard-active-jobs-ageing';
-import {useDashboardJobDetails} from '@dashboard/_lib/components/dashboard-job-details/hooks/use-dashboard-job-details';
+import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
 
 const DashboardActiveJobsAgeing = (): ReactNode => {
 	const t = useTranslations('dashboard');

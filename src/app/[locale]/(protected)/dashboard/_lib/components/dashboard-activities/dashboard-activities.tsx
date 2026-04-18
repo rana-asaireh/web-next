@@ -5,7 +5,7 @@ import {CardSection, Stack, Flex, ScrollArea, Text, Box} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import DashboardActivitiesHeader from './dashboard-activities-header';
 import {FormProvider} from 'react-hook-form';
-import {useDashboardActivities} from './hooks/use-dashboard-activities';
+import {useDashboardActivities} from '../../hooks/dashboard-activities/use-dashboard-activities';
 import DashboardActivitiesItem from './dashboard-activities-item';
 import DashboardActivitiesLoading from './dashboard-activities-loading';
 import {KbPaginationNumbers, KbNoResult} from '@bloovo/web-core/ui';

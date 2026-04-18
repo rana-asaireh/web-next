@@ -5,7 +5,7 @@ import {CardSection, Divider, Flex, Group, Skeleton, Stack, Text, Box, ScrollAre
 import {useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
-import {useDashboardRecruitmentConversions} from './hooks/use-dashboard-recruitment-conversions';
+import {useDashboardRecruitmentConversions} from '../../hooks/use-dashboard-recruitment-conversions';
 import {KbButton, KbInputsRenderer, KbNoResult} from '@bloovo/web-core/ui';
 import DashboardRecruiterGradientBar from './dashboard-recruiter-gradient-bar';
 import DashboardRecruiterHighlightCard from './dashboard-recruiter-highlight-card';

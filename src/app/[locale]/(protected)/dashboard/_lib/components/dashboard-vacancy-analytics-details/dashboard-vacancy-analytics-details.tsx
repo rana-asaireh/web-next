@@ -3,7 +3,7 @@ import {Box, Flex, Skeleton, Stack} from '@mantine/core';
 import DashboardVacancyAnalyticsDetailsHeader from '@dashboard/dashboard-vacancy-analytics-details/dashboard-vacancy-analytics-details-header/dashboard-vacancy-analytics-details-header';
 import {KbNoResultWrapper, KbTable} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
-import useDashboardVacancyAnalyticsDetailsData from './hooks/use-dashboard-vacancy-analytics-details-data';
+import useDashboardVacancyAnalyticsDetailsData from '../../hooks/use-dashboard-vacancy-analytics-details-data';
 
 const DashboardVacancyAnalyticsDetails = ({
 	searchParams

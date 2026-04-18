@@ -1,7 +1,7 @@
 import {Flex, Skeleton, Box} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import React from 'react';
-import useDashboardFilterLocation from '@dashboard/_lib/components/dashboard-filter-location/hooks/use-dashboard-filter-location';
+import useDashboardFilterLocation from '@dashboard/_lib/hooks/use-dashboard-filter-location';
 import {getDashboardSegmentsLocationSchema} from '@dashboard/_lib/utils/dashboard-filter-location-schema';
 import {KbInputsRenderer, InputSchema} from '@bloovo/web-core/ui';
 import {IDashboardFilterLocationProps} from '@dashboard/_lib/models/dashboard-filter-location.interface';

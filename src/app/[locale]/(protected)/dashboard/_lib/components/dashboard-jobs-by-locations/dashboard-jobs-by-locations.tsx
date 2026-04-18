@@ -7,7 +7,7 @@ import DashboardJobsByLocationsChart from './dashboard-jobs-by-locations-chart';
 import {CardSection, Flex, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
-import {useDashboardJobsByLocations} from './hooks/use-dashboard-jobs-by-locations';
+import {useDashboardJobsByLocations} from '../../hooks/use-dashboard-jobs-by-locations';
 import {KbNoResult} from '@bloovo/web-core/ui';
 
 const DashboardJobsByLocations = (): React.ReactNode => {

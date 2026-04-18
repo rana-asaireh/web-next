@@ -5,7 +5,7 @@ import {IconArrowUp, IconArrowDown, IconSearch} from '@tabler/icons-react';
 import {FormProvider} from 'react-hook-form';
 import {KbButton, KbInputsRenderer, KbSegmentedControl} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
-import {useAnalyticsModalToolbar} from '../hooks/use-analytics-modal-toolbar';
+import {useAnalyticsModalToolbar} from '../../../hooks/dashboard-analytics-modal/use-analytics-modal-toolbar';
 import AnalyticsModalExport from './analytics-modal-export';
 import {IAnalyticsModalToolbarProps, SortOrder} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 

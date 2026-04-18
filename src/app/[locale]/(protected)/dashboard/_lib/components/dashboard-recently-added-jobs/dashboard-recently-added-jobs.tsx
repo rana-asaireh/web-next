@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import {useDashboardJobPostSearch} from '../dashboard-job-post-search/hooks/use-dashboard-job-post-search';
+import {useDashboardJobPostSearch} from '../../hooks/use-dashboard-job-post-search';
 import DashboardJobList from '../dashboard-job-list/dashboard-job-list';
 
 const DashboardRecentlyAddedJobs = (): React.ReactNode => {

@@ -10,7 +10,7 @@ import {FieldValues, useFormContext, useWatch} from 'react-hook-form';
 import {useEffect, useState} from 'react';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {useSearchParams} from 'next/navigation';
-import useDashboardFilterApplication from '@dashboard/_lib/components/dashboard-filter-application/hooks/use-dashboard-filter-application';
+import useDashboardFilterApplication from '@dashboard/_lib/hooks/use-dashboard-filter-application';
 import {ORIENTATION} from '@bloovo/web-core/models';
 import {SCREEN_BREAK_POINTS_NUMBERS} from '@bloovo/web-core/theme';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';

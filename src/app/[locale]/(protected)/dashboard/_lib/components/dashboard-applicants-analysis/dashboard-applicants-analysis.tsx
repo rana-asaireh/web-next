@@ -3,7 +3,7 @@
 import React from 'react';
 import {Grid, GridCol, Progress, SimpleGrid, Skeleton, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {useDashboardApplicantsAnalysis} from './hooks/use-dashboard-applicants-analysis';
+import {useDashboardApplicantsAnalysis} from '../../hooks/use-dashboard-applicants-analysis';
 import DashboardApplicantsAnalysisCard from './dashboard-applicants-analysis-card';
 import DashboardApplicantsAnalysisGender from './dashboard-applicants-analysis-gender';
 import {KbNoResult} from '@bloovo/web-core/ui';

@@ -2,7 +2,7 @@ import {Flex, Skeleton, Box} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import React from 'react';
-import useDashboardFilterByTimePeriod from '@dashboard/_lib/components/dashboard-filter-by-time-period/hooks/use-dashboard-filter-by-time-period';
+import useDashboardFilterByTimePeriod from '@dashboard/_lib/hooks/use-dashboard-filter-by-time-period';
 import {getDashboardSegmentsDateButtonsSchema} from '@dashboard/_lib/utils/dashboard-filter-by-time-period-schema';
 import {InputSchema, KbDropdownByApi, KbInputsRenderer} from '@bloovo/web-core/ui';
 

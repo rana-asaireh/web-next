@@ -3,8 +3,8 @@
 import {IconFileSpreadsheet} from '@tabler/icons-react';
 import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
-import {useAnalyticsModalExport} from '../hooks/use-analytics-modal-export';
 import {IAnalyticsModalExportProps} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
+import {useAnalyticsModalExport} from '@dashboard/_lib/hooks/dashboard-analytics-modal/use-analytics-modal-export';
 
 const AnalyticsModalExport = ({exportUrl}: IAnalyticsModalExportProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
