@@ -1,12 +1,11 @@
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
-import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {useSearchParams} from 'next/navigation';
 import {useState} from 'react';
 import dayjs from 'dayjs';
 import {useFormContext} from 'react-hook-form';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
 import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils';
-import {removeNullableFields} from '@dashboard/_lib/utils/dashboard';
+import {buildDashboardReportQueryString, getDashboardReportEndpoint} from '@dashboard/_lib/utils/dashboard-report';
 
 export const useDashboardReport = ({
 	t,
@@ -32,22 +31,16 @@ export const useDashboardReport = ({
 		try {
 			setLoading(true);
 
-			const additionalParams = removeNullableFields({
-				fields: {
-					jobStatus,
-					vacancy_analysis_type,
-					vacancy_analysis_year,
-					currentDate,
-					stage_template: args?.stageTemplate
-				}
+			const queryString = buildDashboardReportQueryString({
+				searchParams: searchParams ? new URLSearchParams(searchParams.toString()) : new URLSearchParams(),
+				jobStatus: jobStatus as string,
+				vacancy_analysis_type: vacancy_analysis_type as string,
+				vacancy_analysis_year: vacancy_analysis_year as string,
+				currentDate,
+				stageTemplate: args?.stageTemplate
 			});
 
-			const generateExportDashboardQuery = new URLSearchParams({
-				...Object.fromEntries(searchParams?.entries() || []),
-				...(additionalParams as Record<string, string>)
-			}).toString();
-
-			await kbFetch(`${API_LINKS.DASHBOARD_REPORT}?${generateExportDashboardQuery}`);
+			await kbFetch(getDashboardReportEndpoint({queryString}));
 			showSuccessToast({
 				title: t('generate_report'),
 				message: t('generate_report_description'),

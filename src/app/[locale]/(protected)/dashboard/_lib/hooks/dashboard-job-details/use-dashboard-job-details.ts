@@ -5,19 +5,37 @@ import {
 	IDashboardJobBreakdown,
 	IUseDashboardJobDetails
 } from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
+import {IDashboardApplicantsAnalysis} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
 
 export const useDashboardJobDetails = (): IUseDashboardJobDetails => {
 	const searchParams = useSearchParams();
 	const queryString = new URLSearchParams(Array.from(searchParams?.entries() || [])).toString();
 
-	const {data, isLoading} = useKbFetch<IDashboardJobBreakdown>({
+	const {data: jobsBreakdownData, isLoading: isLoadingJobs} = useKbFetch<IDashboardJobBreakdown>({
 		url: `${API_LINKS.JOBS_BREAKDOWN}?${queryString}`,
 		swrOptions: {
 			revalidateOnMount: true
 		}
 	});
 
-	return {data, isLoading};
+	const {data: applicantsAnalysisData, isLoading: isLoadingApplicants} = useKbFetch<IDashboardApplicantsAnalysis>({
+		url: `${API_LINKS.APPLICANTS_ANALYSIS}?${queryString}`,
+		swrOptions: {
+			revalidateOnMount: true
+		}
+	});
+
+	const mergedData = jobsBreakdownData
+		? {
+				...jobsBreakdownData,
+				total_number_of_transfer: applicantsAnalysisData?.total_number_of_transfer ?? 0
+			}
+		: undefined;
+
+	return {
+		data: mergedData,
+		isLoading: isLoadingJobs || isLoadingApplicants
+	};
 };
 
 export default useDashboardJobDetails;

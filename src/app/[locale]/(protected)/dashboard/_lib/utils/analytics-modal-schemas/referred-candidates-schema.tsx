@@ -1,4 +1,3 @@
-import React from 'react';
 import {IconEye} from '@tabler/icons-react';
 import {Center} from '@mantine/core';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
@@ -11,10 +10,9 @@ import {
 	IDashboardModalResponse
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
-
 import {formatDate, toRecord, getTranslation} from './dashboard-schemas-shared-methods';
 
-const mapHit = ({hit, locale}: {hit: IRawApiData; locale: string}): IRawApiData => {
+const mapReferredCandidateHit = ({hit, locale}: {hit: IRawApiData; locale: string}): IRawApiData => {
 	const src = toRecord(hit._source) ?? hit;
 	const id = (hit._id ?? toRecord(src)._id) as string | undefined;
 	const jobseeker = toRecord(src.jobseeker);
@@ -107,14 +105,14 @@ export const referredCandidatesSchema: IDashboardAnalyticsModalSchema = {
 	): IDashboardModalMapped => {
 		if (raw?.hits?.hits) {
 			return {
-				rows: raw.hits.hits.map((hit) => mapHit({hit: hit as IRawApiData, locale})),
+				rows: raw.hits.hits.map((hit) => mapReferredCandidateHit({hit: hit as IRawApiData, locale})),
 				totalDocs: typeof raw.hits.total === 'object' ? (raw.hits.total?.value ?? 0) : (raw.hits.total ?? 0),
 				limit: 10
 			};
 		}
 		if (raw?.docs) {
 			return {
-				rows: (raw.docs as IRawApiData[]).map((doc) => mapHit({hit: doc, locale})),
+				rows: (raw.docs as IRawApiData[]).map((doc) => mapReferredCandidateHit({hit: doc, locale})),
 				totalDocs: raw.totalDocs ?? 0,
 				limit: raw.limit ?? 10
 			};

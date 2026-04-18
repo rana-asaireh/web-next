@@ -12,6 +12,7 @@ import {
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
+import {buildRecruitmentConversionsQueryString} from '@dashboard/_lib/utils/dashboard-recruitment-conversions';
 
 export const useDashboardRecruitmentConversions = (): IDashboardRecruitmentConversionsHookResult => {
 	const searchParams = useSearchParams();
@@ -25,16 +26,14 @@ export const useDashboardRecruitmentConversions = (): IDashboardRecruitmentConve
 
 	const morePageUrl = DASHBOARD_ROUTES.RECRUITER_CONVERSIONS(userLightData?.type);
 
-	const queryString = useMemo(() => {
-		const base = new URLSearchParams(Array.from(searchParams?.entries() || []));
-		base.set('limit', '3');
-		if (compareParams) {
-			compareParams.recruiters.forEach((id) => base.append('recruiters', id));
-			compareParams.job_posts.forEach((id) => base.append('job_posts', id));
-		}
-
-		return base.toString();
-	}, [searchParams, compareParams]);
+	const queryString = useMemo(
+		() =>
+			buildRecruitmentConversionsQueryString({
+				searchParams: searchParams ? new URLSearchParams(searchParams.toString()) : undefined,
+				compareParams
+			}),
+		[searchParams, compareParams]
+	);
 
 	const {data, isLoading} = useKbFetch<IDashboardRecruitmentConversions>({
 		url: `${API_LINKS.RECRUITMENT_CONVERSIONS}?${queryString}`,

@@ -1,13 +1,12 @@
-import {useFormContext, FieldValues, useWatch} from 'react-hook-form';
-import {useEffect, useCallback} from 'react';
+import {useFormContext, useWatch} from 'react-hook-form';
+import {useEffect} from 'react';
 import {getDashboardFilterApplicationSchema} from '@dashboard/_lib/utils/dashboard-filter-application-schema';
 import {getDashboardSelectedSegmentInputSchema} from '@dashboard/_lib/utils/dashboard-filter-by-time-period-schema';
 import {useTranslations} from 'next-intl';
 import {SEGMENTED_DATE_OPTIONS} from '@dashboard/_lib/constants/constants';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import {IDashboardFormData, IUseDashboardFilterApplication} from '@dashboard/_lib/models/dashboard.interface';
-import dayjs from 'dayjs';
-import {ReadonlyURLSearchParams} from 'next/navigation';
+import {getQueryParamsBasedOnTimeOptions} from '@dashboard/_lib/utils/dashboard-filter-application';
 
 const useDashboardFilterApplication = ({
 	defaultInputData = {}
@@ -52,54 +51,19 @@ const useDashboardFilterApplication = ({
 		setValue('timeFrameApplication', inputName);
 	};
 
-	const getQueryParamsBasedOnTimeOptions = useCallback(
-		({searchParams, additionalParams}: {searchParams: ReadonlyURLSearchParams; additionalParams?: FieldValues}) => {
-			const currentParams = Object.fromEntries(searchParams.entries());
-			const {keysMap} = defaultInputData;
-
-			const params: FieldValues = {
-				...currentParams,
-				...additionalParams
-			};
-
-			const timeFrameKey = keysMap?.timeFrame || 'time_frame';
-			const yearlyKey = keysMap?.yearly || 'year';
-			const dateFromKey = keysMap?.dateFrom || 'custom_from';
-			const dateToKey = keysMap?.dateTo || 'custom_to';
-
-			delete params[timeFrameKey];
-			delete params[yearlyKey];
-			delete params[dateFromKey];
-			delete params[dateToKey];
-
-			switch (timeFrame) {
-				case SEGMENTED_DATE_OPTIONS.YEARLY:
-					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.YEARLY;
-					params[yearlyKey] = yearly || lastYearAdded;
-					break;
-				case SEGMENTED_DATE_OPTIONS.QUARTERLY:
-					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.QUARTERLY;
-					params[yearlyKey] = quarterly || lastYearAdded;
-					break;
-				case SEGMENTED_DATE_OPTIONS.CUSTOM:
-					params[timeFrameKey] = SEGMENTED_DATE_OPTIONS.CUSTOM;
-					if (dateFrom) params[dateFromKey] = dayjs(dateFrom).format('YYYY-MM-DD');
-					if (dateTo) params[dateToKey] = dayjs(dateTo).format('YYYY-MM-DD');
-					break;
-				case SEGMENTED_DATE_OPTIONS.ALL:
-				default:
-					params[timeFrameKey] = 'all_time';
-					break;
-			}
-
-			return params;
-		},
-		[defaultInputData, timeFrame, dateFrom, dateTo, yearly, quarterly]
-	);
-
 	return {
 		onSegmentChange,
-		getQueryParamsBasedOnTimeOptions,
+		getQueryParamsBasedOnTimeOptions: (args) =>
+			getQueryParamsBasedOnTimeOptions({
+				...args,
+				defaultInputData,
+				timeFrame,
+				yearly: yearly as string,
+				quarterly: quarterly as string,
+				dateFrom,
+				dateTo,
+				lastYearAdded
+			}),
 		dashboardSelectedSegmentInputSchema
 	};
 };

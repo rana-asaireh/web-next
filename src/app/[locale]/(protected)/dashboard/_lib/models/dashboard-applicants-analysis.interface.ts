@@ -35,6 +35,7 @@ export interface IDashboardApplicantsAnalysis {
 			gender: IGenderAggregation;
 		};
 	};
+	total_number_of_transfer: number;
 }
 
 export interface DashboardApplicantsAnalysisCardProps {

@@ -1,0 +1,123 @@
+import {IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
+import {arrayMove} from '@dnd-kit/sortable';
+
+export const reorderDashboardSections = ({
+	layout,
+	activeId,
+	overId
+}: {
+	layout: IDashboardLayout;
+	activeId: string;
+	overId: string;
+}): IDashboardLayout => {
+	const oldIndex = layout.sections.findIndex((section) => section.key === activeId);
+	const newIndex = layout.sections.findIndex((section) => section.key === overId);
+
+	return {
+		...layout,
+		sections: arrayMove(layout.sections, oldIndex, newIndex)
+	};
+};
+
+export const reorderDashboardComponents = ({
+	layout,
+	sectionId,
+	activeId,
+	overId
+}: {
+	layout: IDashboardLayout;
+	sectionId: string;
+	activeId: string;
+	overId: string;
+}): IDashboardLayout => {
+	return {
+		...layout,
+		sections: layout.sections.map((section) => {
+			if (section.key === sectionId) {
+				const oldIndex = section.components.findIndex((component) => component.key === activeId);
+				const newIndex = section.components.findIndex((component) => component.key === overId);
+
+				return {
+					...section,
+					components: arrayMove(section.components, oldIndex, newIndex)
+				};
+			}
+
+			return section;
+		})
+	};
+};
+
+export const toggleDashboardSectionVisibility = ({
+	layout,
+	sectionId
+}: {
+	layout: IDashboardLayout;
+	sectionId: string;
+}): IDashboardLayout => {
+	return {
+		...layout,
+		sections: layout.sections.map((section) =>
+			section.key === sectionId ? {...section, is_hidden: !section.is_hidden} : section
+		)
+	};
+};
+
+export const toggleDashboardComponentVisibility = ({
+	layout,
+	sectionId,
+	componentId
+}: {
+	layout: IDashboardLayout;
+	sectionId: string;
+	componentId: string;
+}): IDashboardLayout => {
+	return {
+		...layout,
+		sections: layout.sections.map((section) => {
+			if (section.key === sectionId) {
+				return {
+					...section,
+					components: section.components.map((component) =>
+						component.key === componentId ? {...component, is_hidden: !component.is_hidden} : component
+					)
+				};
+			}
+
+			return section;
+		})
+	};
+};
+
+export const reorderDashboardStats = ({
+	layout,
+	activeId,
+	overId
+}: {
+	layout: IDashboardLayout;
+	activeId: string;
+	overId: string;
+}): IDashboardLayout => {
+	const oldIndex = layout.job_detail_stats.findIndex((stat) => stat.key === activeId);
+	const newIndex = layout.job_detail_stats.findIndex((stat) => stat.key === overId);
+
+	return {
+		...layout,
+		job_detail_stats: arrayMove(layout.job_detail_stats, oldIndex, newIndex)
+	};
+};
+
+export const toggleDashboardStatVisibility = ({
+	layout,
+	statKey
+}: {
+	layout: IDashboardLayout;
+	statKey: string;
+}): IDashboardLayout => {
+	return {
+		...layout,
+		job_detail_stats: layout.job_detail_stats.map((stat) =>
+			stat.key === statKey ? {...stat, isHidden: !stat.isHidden} : stat
+		)
+	};
+};

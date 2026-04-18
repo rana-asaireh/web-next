@@ -5,10 +5,17 @@ import {DEFAULT_JOB_DETAILS_STATS} from '@dashboard/_lib/constants/dashboard-job
 import {IUseDashboardLayout} from '@dashboard/_lib/models/dashboard.interface';
 import {DEFAULT_DASHBOARD_LAYOUT} from '@dashboard/_lib/constants/dashboard-layout.constants';
 import {useState, useEffect} from 'react';
-import {arrayMove} from '@dnd-kit/sortable';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {
+	reorderDashboardSections,
+	reorderDashboardComponents,
+	toggleDashboardSectionVisibility,
+	toggleDashboardComponentVisibility,
+	reorderDashboardStats,
+	toggleDashboardStatVisibility
+} from '@dashboard/_lib/utils/dashboard-layout';
 
 export const useDashboardLayout = (): IUseDashboardLayout => {
 	const [isEditMode, setIsEditMode] = useState(false);
@@ -64,15 +71,7 @@ export const useDashboardLayout = (): IUseDashboardLayout => {
 	};
 
 	const reorderSections = ({activeId, overId}: {activeId: string; overId: string}): void => {
-		setLayout((currentLayout) => {
-			const oldIndex = currentLayout.sections.findIndex((section) => section.key === activeId);
-			const newIndex = currentLayout.sections.findIndex((section) => section.key === overId);
-
-			return {
-				...currentLayout,
-				sections: arrayMove(currentLayout.sections, oldIndex, newIndex)
-			};
-		});
+		setLayout((currentLayout) => reorderDashboardSections({layout: currentLayout, activeId, overId}));
 	};
 
 	const reorderComponents = ({
@@ -84,70 +83,25 @@ export const useDashboardLayout = (): IUseDashboardLayout => {
 		activeId: string;
 		overId: string;
 	}): void => {
-		setLayout((currentLayout) => ({
-			...currentLayout,
-			sections: currentLayout.sections.map((section) => {
-				if (section.key === sectionId) {
-					const oldIndex = section.components.findIndex((component) => component.key === activeId);
-					const newIndex = section.components.findIndex((component) => component.key === overId);
-
-					return {
-						...section,
-						components: arrayMove(section.components, oldIndex, newIndex)
-					};
-				}
-
-				return section;
-			})
-		}));
+		setLayout((currentLayout) => reorderDashboardComponents({layout: currentLayout, sectionId, activeId, overId}));
 	};
 
 	const toggleSectionVisibility = ({sectionId}: {sectionId: string}): void => {
-		setLayout((currentLayout) => ({
-			...currentLayout,
-			sections: currentLayout.sections.map((section) =>
-				section.key === sectionId ? {...section, is_hidden: !section.is_hidden} : section
-			)
-		}));
+		setLayout((currentLayout) => toggleDashboardSectionVisibility({layout: currentLayout, sectionId}));
 	};
 
 	const toggleComponentVisibility = ({sectionId, componentId}: {sectionId: string; componentId: string}): void => {
-		setLayout((currentLayout) => ({
-			...currentLayout,
-			sections: currentLayout.sections.map((section) => {
-				if (section.key === sectionId) {
-					return {
-						...section,
-						components: section.components.map((component) =>
-							component.key === componentId ? {...component, is_hidden: !component.is_hidden} : component
-						)
-					};
-				}
-
-				return section;
-			})
-		}));
+		setLayout((currentLayout) =>
+			toggleDashboardComponentVisibility({layout: currentLayout, sectionId, componentId})
+		);
 	};
 
 	const reorderStats = (activeId: string, overId: string): void => {
-		setLayout((currentLayout) => {
-			const oldIndex = currentLayout.job_detail_stats.findIndex((stat) => stat.key === activeId);
-			const newIndex = currentLayout.job_detail_stats.findIndex((stat) => stat.key === overId);
-
-			return {
-				...currentLayout,
-				job_detail_stats: arrayMove(currentLayout.job_detail_stats, oldIndex, newIndex)
-			};
-		});
+		setLayout((currentLayout) => reorderDashboardStats({layout: currentLayout, activeId, overId}));
 	};
 
 	const toggleStatVisibility = (key: string): void => {
-		setLayout((currentLayout) => ({
-			...currentLayout,
-			job_detail_stats: currentLayout.job_detail_stats.map((stat) =>
-				stat.key === key ? {...stat, isHidden: !stat.isHidden} : stat
-			)
-		}));
+		setLayout((currentLayout) => toggleDashboardStatVisibility({layout: currentLayout, statKey: key}));
 	};
 
 	return {

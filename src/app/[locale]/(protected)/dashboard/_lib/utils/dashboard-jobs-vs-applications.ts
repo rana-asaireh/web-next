@@ -14,16 +14,12 @@ export const getApplicationsStatsLegends = ({t}: {t: ITranslateFunction}): IDash
 		}
 	];
 };
-export const getApplicationsStatsChartData = ({
-	chartsData
-}: {
-	chartsData?: IStat[];
-}): IApplicationsStatsChartData[] | undefined => {
-	return chartsData?.map((chartsData) => {
+export const getApplicationsStatsChartData = ({chartsData}: {chartsData?: IStat[]}): IApplicationsStatsChartData[] => {
+	return (chartsData || []).map((item: IStat) => {
 		return {
-			applicationsVsJobs: chartsData.key_as_string,
-			applications: chartsData?.job_application,
-			jobs: chartsData?.job_post
+			applicationsVsJobs: item.key_as_string || item.key?.toString() || '',
+			applications: Number(item?.job_application || 0),
+			jobs: Number(item?.job_post || 0)
 		};
 	});
 };

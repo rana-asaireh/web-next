@@ -5,10 +5,13 @@ import {
 	IDashboardJobPostSearch,
 	IUseDashboardJobPostSearch
 } from '@dashboard/_lib/models/dashboard-job-post-search.interface';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 
 export const useDashboardJobPostSearch = (): IUseDashboardJobPostSearch => {
 	const searchParams = useSearchParams();
-	const queryString = new URLSearchParams(Array.from(searchParams?.entries() || [])).toString();
+	const queryString = convertSearchParamsToQueryString({
+		searchParams: Object.fromEntries(searchParams?.entries() || [])
+	});
 
 	const {data: jobPostSearchData, isLoading} = useKbFetch<IDashboardJobPostSearch>({
 		url: `${API_LINKS.JOB_POST_SEARCH}?${queryString}`,

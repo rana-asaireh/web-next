@@ -85,12 +85,10 @@ export interface IDashboardVacancyDetails {
 	getVacancyAnalyticsTableDetailsHead: ({t}: {t: ITranslateFunction}) => IKbTableHead;
 	getAllCountriesOrCitiesInfo: ({
 		allCitiesOrCountries,
-		page,
 		t
 	}: {
 		t: ITranslateFunction;
 		allCitiesOrCountries?: AllCitiesOrCountries;
-		page: number;
 	}) => IKbTableRow | undefined;
 
 	getVacancyAnalyticsDetailsBody: ({
@@ -101,22 +99,6 @@ export interface IDashboardVacancyDetails {
 	getFormattedAllCountriesOrCities: (
 		allCitiesOrCountriesInfo: IKbTableRow | undefined
 	) => IDashboardVacanciesAnalysisBucket;
-	getApiQueryParamPage: ({
-		searchParams_vacancy_analysis_type,
-		watchedFields_vacancy_analysis_type,
-		searchParamsPage
-	}: {
-		searchParams_vacancy_analysis_type: string;
-		watchedFields_vacancy_analysis_type: string;
-		searchParamsPage: number;
-	}) => string;
-	checkIfFormValuesAreDifferentFromQueryParams: ({
-		vacancy_analysis_type,
-		vacancy_analysis_year,
-		watchedFields
-	}: {
-		vacancy_analysis_type: string;
-		vacancy_analysis_year: string;
-		watchedFields: FieldValues;
-	}) => boolean;
+	resolveVacancyAnalyticsPageNumber: ({searchParamsPage}: {searchParamsPage: number}) => string;
+	checkIfFormValuesAreDifferentFromQueryParams: ({watchedFields}: {watchedFields: FieldValues}) => boolean;
 }

@@ -1,4 +1,3 @@
-import React from 'react';
 import {IconEye} from '@tabler/icons-react';
 import {Center} from '@mantine/core';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
@@ -16,7 +15,6 @@ import {
 	DASHBOARD_JOB_SECTIONS
 } from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
-
 import {formatDate, toRecord, toArray, getTranslation} from './dashboard-schemas-shared-methods';
 import {resolveDashboardTitle} from '@dashboard/_lib/utils/dashboard';
 
@@ -46,7 +44,7 @@ const baseColumns: IModalColumnDef[] = [
 	}
 ];
 
-const mapHit = ({
+const mapJobDetailHit = ({
 	hit,
 	locale,
 	params,
@@ -195,14 +193,14 @@ export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 	): IDashboardModalMapped => {
 		if (raw?.hits?.hits) {
 			return {
-				rows: raw.hits.hits.map((hit) => mapHit({hit: hit as IRawApiData, locale, params, t})),
+				rows: raw.hits.hits.map((hit) => mapJobDetailHit({hit: hit as IRawApiData, locale, params, t})),
 				totalDocs: typeof raw.hits.total === 'object' ? (raw.hits.total?.value ?? 0) : (raw.hits.total ?? 0),
 				limit: 10
 			};
 		}
 		if (raw?.docs) {
 			return {
-				rows: raw.docs.map((doc) => mapHit({hit: doc as IRawApiData, locale, params, t})),
+				rows: raw.docs.map((doc) => mapJobDetailHit({hit: doc as IRawApiData, locale, params, t})),
 				totalDocs: raw.totalDocs ?? 0,
 				limit: raw.limit ?? 10
 			};

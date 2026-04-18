@@ -7,13 +7,9 @@ import {
 	IFunnelAnalyticsItem,
 	IRecruitmentProcessResponse
 } from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
-import {
-	IFunnelItem,
-	IProcessItem,
-	IUseDashboardFunnelAnalytics
-} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
+import {IUseDashboardFunnelAnalytics} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
-import {formatRecruitmentProcessKey} from '@dashboard/_lib/utils/dashboard-funnel-analytics';
+import {getFunnelData, getProcessData} from '@dashboard/_lib/utils/dashboard-funnel-analytics';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 
 export const useDashboardFunnelAnalytics = (): IUseDashboardFunnelAnalytics => {
@@ -34,57 +30,14 @@ export const useDashboardFunnelAnalytics = (): IUseDashboardFunnelAnalytics => {
 		swrOptions: {revalidateOnMount: true}
 	});
 
-	const funnelData: IFunnelItem[] = (funnelRaw ?? [])
-		.filter((item) => item.total_applications === undefined)
-		.sort((itemA, itemB) => (itemA.order ?? 0) - (itemB.order ?? 0))
-		.map((item) => ({
-			label: item.translations?.[lang]?.name || (item.name ?? ''),
-			count: Number(item.count ?? 0),
-			percentage: Number(item.percentage ?? 0),
-			order: item.order,
-			rejected: Number(item.rejected ?? 0)
-		}));
+	const funnelData = getFunnelData({funnelRaw, lang});
 
 	const {data: processRaw, isLoading: isProcessLoading} = useKbFetch<IRecruitmentProcessResponse>({
 		url: `${API_LINKS.RECRUITMENT_PROCESS}?${queryString}`,
 		swrOptions: {revalidateOnMount: true}
 	});
 
-	const PROCESS_STAGES_ORDER = [
-		'avg_interview',
-		'avg_assessment',
-		'avg_checklist_with_upload',
-		'avg_offer_cycle',
-		'avg_profile_approval',
-		'avg_reviewed',
-		'avg_successful',
-		'avg_unsuccessful',
-		'avg_inviews'
-	];
-
-	const processData: IProcessItem[] = Object.entries(processRaw?.[0] ?? {})
-		.filter(([key, days]) => {
-			const normalizedKey = key.toLowerCase();
-
-			return days !== null && days !== undefined && PROCESS_STAGES_ORDER.includes(normalizedKey);
-		})
-		.sort(([keyA], [keyB]) => {
-			const indexA = PROCESS_STAGES_ORDER.indexOf(keyA.toLowerCase());
-			const indexB = PROCESS_STAGES_ORDER.indexOf(keyB.toLowerCase());
-
-			return indexA - indexB;
-		})
-		.map(([key, days]) => {
-			const normalizedKey = key.toLowerCase();
-			const label = messages.dashboard?.[normalizedKey]
-				? t(normalizedKey as Parameters<typeof t>[0])
-				: formatRecruitmentProcessKey({rawKey: key});
-
-			return {
-				label,
-				avg_days: parseFloat(Number(days).toFixed(1))
-			};
-		});
+	const processData = getProcessData({processRaw, messages, t});
 
 	return {
 		funnelData,

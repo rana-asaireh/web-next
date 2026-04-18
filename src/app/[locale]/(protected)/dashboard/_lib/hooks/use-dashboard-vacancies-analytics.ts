@@ -39,7 +39,6 @@ const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 
 	const allCitiesOrCountriesInfo = getAllCountriesOrCitiesInfo({
 		allCitiesOrCountries: data?.allCitiesOrCountries,
-		page: 1,
 		t
 	});
 	const formattedAllCountriesOrCities = getFormattedAllCountriesOrCities(allCitiesOrCountriesInfo);

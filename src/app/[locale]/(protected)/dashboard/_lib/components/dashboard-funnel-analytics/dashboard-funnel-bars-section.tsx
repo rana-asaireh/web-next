@@ -4,6 +4,7 @@ import {Box, ScrollArea, Skeleton, Stack, Text, useDirection} from '@mantine/cor
 import {KbNoResult} from '@bloovo/web-core/ui';
 import {DashboardFunnelBarsSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 import DashboardFunnelBar from './dashboard-funnel-bar';
+import {getFunnelBarsRejectedItems, getFunnelBarWidth} from '@dashboard/_lib/utils/dashboard-funnel-analytics';
 
 const DashboardFunnelBarsSection = ({
 	funnelData,
@@ -25,7 +26,7 @@ const DashboardFunnelBarsSection = ({
 
 	if (!funnelData.length) return <KbNoResult label={noDataLabel} />;
 
-	const rejectedItems = funnelData.filter((item) => item.rejected > 0);
+	const rejectedItems = getFunnelBarsRejectedItems({funnelData});
 
 	return (
 		<ScrollArea.Autosize mah={380} offsetScrollbars scrollbarSize={6}>
@@ -38,7 +39,7 @@ const DashboardFunnelBarsSection = ({
 				<Stack gap="xs" mt="xs">
 					{rejectedItems.map((item, index) => {
 						const isJD = item.label === 'JD';
-						const barWidth = isJD ? 100 : item.percentage > 0 ? item.percentage : 5;
+						const barWidth = getFunnelBarWidth({percentage: item.percentage, label: item.label});
 
 						return (
 							<Box

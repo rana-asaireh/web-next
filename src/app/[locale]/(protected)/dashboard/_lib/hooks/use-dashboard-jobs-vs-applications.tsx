@@ -15,8 +15,9 @@ import {ORIENTATION} from '@bloovo/web-core/models';
 import {SCREEN_BREAK_POINTS_NUMBERS} from '@bloovo/web-core/theme';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {getApplicationsStatsChartData} from '@dashboard/_lib/utils/dashboard-jobs-vs-applications';
 
-const useDashboardJobsVsApplications = (): {
+export const useDashboardJobsVsApplications = (): {
 	isLoading: boolean;
 	orientationDivider: ORIENTATION;
 	applicationsStatsData?: IDashboardJobsVsApplications;
@@ -73,22 +74,13 @@ const useDashboardJobsVsApplications = (): {
 		}
 	}, [dateFrom, dateTo, yearly, quarterly, timeFrame, searchParams, getQueryParamsBasedOnTimeOptions, queryParams]);
 
-	const getChartData = (chartsData: IStat[]): IApplicationsStatsChartData[] => {
-		return (chartsData || []).map((item: IStat) => {
-			return {
-				applicationsVsJobs: item.key_as_string || item.key?.toString() || '',
-				applications: Number(item?.job_application || 0),
-				jobs: Number(item?.job_post || 0)
-			};
-		});
-	};
-
 	return {
 		jobsVsApplicationsHeaderInputData,
 		orientationDivider,
 		applicationsStatsData,
 		isLoading,
-		getChartData
+		getChartData: (chartsData) => getApplicationsStatsChartData({chartsData})
 	};
 };
+
 export default useDashboardJobsVsApplications;

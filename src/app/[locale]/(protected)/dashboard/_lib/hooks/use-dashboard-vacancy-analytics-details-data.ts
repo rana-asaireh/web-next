@@ -1,4 +1,4 @@
-import {useEffect} from 'react';
+import {useEffect, useMemo} from 'react';
 import {useFormContext} from 'react-hook-form';
 import {usePathname, useRouter} from 'next/navigation';
 import {useTranslations} from 'next-intl';
@@ -27,7 +27,7 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 		getAllCountriesOrCitiesInfo,
 		getVacancyAnalyticsTableDetailsHead,
 		getVacancyAnalyticsDetailsBody,
-		getApiQueryParamPage,
+		resolveVacancyAnalyticsPageNumber,
 		checkIfFormValuesAreDifferentFromQueryParams
 	} = useDashboardVacancyAnalyticsDetails();
 
@@ -38,32 +38,33 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 	const vacancy_analysis_type_as_string = vacancy_analysis_type as string;
 	const vacancy_analysis_year_as_string = vacancy_analysis_year as string;
 
-	const apiSearchParams = {
-		...searchParams,
-		...watchedFields,
-		...(!!searchParams.page && {
-			page: getApiQueryParamPage({
-				searchParamsPage: page,
-				searchParams_vacancy_analysis_type: vacancy_analysis_type_as_string,
-				watchedFields_vacancy_analysis_type: watchedFields?.vacancy_analysis_type
+	const apiSearchParams = useMemo(
+		() => ({
+			...searchParams,
+			...watchedFields,
+			...(!!searchParams.page && {
+				page: resolveVacancyAnalyticsPageNumber({
+					searchParamsPage: page
+				})
 			})
-		})
-	};
+		}),
+		[page, searchParams, watchedFields]
+	);
 
 	useEffect(() => {
-		if (
-			checkIfFormValuesAreDifferentFromQueryParams({
-				vacancy_analysis_type: vacancy_analysis_type_as_string,
-				vacancy_analysis_year: vacancy_analysis_year_as_string,
-				watchedFields
-			})
-		) {
+		if (checkIfFormValuesAreDifferentFromQueryParams({watchedFields})) {
 			methods.reset({
 				vacancy_analysis_type: vacancy_analysis_type_as_string,
 				vacancy_analysis_year: vacancy_analysis_year_as_string
 			});
 		}
-	}, [vacancy_analysis_type, vacancy_analysis_year]);
+	}, [
+		vacancy_analysis_type,
+		vacancy_analysis_type_as_string,
+		vacancy_analysis_year,
+		vacancy_analysis_year_as_string,
+		watchedFields
+	]);
 
 	useEffect(() => {
 		updateQueryString({
@@ -72,12 +73,9 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 			router,
 			scroll: false
 		});
-	}, [apiSearchParams.page, apiSearchParams.vacancy_analysis_type, apiSearchParams.vacancy_analysis_year]);
+	}, [apiSearchParams, pathname]);
 
-	const queryParams = new URLSearchParams({
-		...apiSearchParams,
-		limit: VACANCY_ANALYTICS_DETAILS_PAGE_LIMIT
-	}).toString();
+	const queryParams = new URLSearchParams(apiSearchParams as Record<string, string>).toString();
 
 	const {data, isLoading} = useKbFetch<IDashboardVacanciesAnalysis>({
 		url: `${API_LINKS.VACANCIES_ANALYSIS}?${queryParams}`,
@@ -95,8 +93,7 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 
 	const countriesOrCitiesInfo = getAllCountriesOrCitiesInfo({
 		t,
-		allCitiesOrCountries: data?.allCitiesOrCountries,
-		page
+		allCitiesOrCountries: data?.allCitiesOrCountries
 	});
 	if (countriesOrCitiesInfo) body?.unshift(countriesOrCitiesInfo);
 

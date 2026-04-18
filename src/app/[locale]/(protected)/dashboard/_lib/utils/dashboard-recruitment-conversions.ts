@@ -1,3 +1,9 @@
+import {
+	IRecruitmentCompareParams,
+	IRecruiterConversion,
+	IFunnelAnalysisItem
+} from '../models/dashboard-recruitment-conversions.interface';
+
 /**
  * Returns the Mantine background color token for a recruiter gradient bar segment by index.
  */
@@ -11,3 +17,45 @@ export const getRecruiterBarBgColor = ({index}: {index: number}): string => {
  * Returns the text color for a recruiter bar segment — white on dark segments, dark on light segments.
  */
 export const getRecruiterBarTextColor = ({index}: {index: number}): string => (index === 0 ? 'white' : 'dark.8');
+
+export const buildRecruitmentConversionsQueryString = ({
+	searchParams,
+	compareParams,
+	limit = '3'
+}: {
+	searchParams?: URLSearchParams;
+	compareParams: IRecruitmentCompareParams | null;
+	limit?: string;
+}): string => {
+	const base = new URLSearchParams(Array.from(searchParams?.entries() || []));
+	base.set('limit', limit);
+	if (compareParams) {
+		compareParams.recruiters.forEach((id) => base.append('recruiters', id));
+		compareParams.job_posts.forEach((id) => base.append('job_posts', id));
+	}
+
+	return base.toString();
+};
+
+export const getRecruiterBarBorderRadius = ({
+	isFirst,
+	isLast,
+	isRTL
+}: {
+	isFirst: boolean;
+	isLast: boolean;
+	isRTL: boolean;
+}): string => {
+	if (isFirst) return isRTL ? '0 6px 6px 0' : '6px 0 0 6px';
+	if (isLast) return isRTL ? '6px 0 0 6px' : '0 6px 6px 0';
+
+	return '0';
+};
+
+export const getJobTitle = ({item, locale}: {item: IRecruiterConversion; locale: string}): string => {
+	return item.job_post?.translations?.[locale.toUpperCase()]?.title || item.job_post?.basic_details?.title || '';
+};
+
+export const getStageName = ({funnelItem, locale}: {funnelItem: IFunnelAnalysisItem; locale: string}): string => {
+	return funnelItem.stage?.translations?.[locale.toUpperCase()]?.name || funnelItem.stage?.name || '';
+};

@@ -104,7 +104,15 @@ const successfulColumns: IModalColumnDef[] = [
 	{key: 'job_code', headerKey: 'job_code'}
 ];
 
-const mapHit = ({hit, locale, t}: {hit: IRawApiData; locale: string; t: (key: string) => string}): IRawApiData => {
+const mapJobApplicationHit = ({
+	hit,
+	locale,
+	t
+}: {
+	hit: IRawApiData;
+	locale: string;
+	t: (key: string) => string;
+}): IRawApiData => {
 	const src = toRecord(hit._source) ?? hit;
 	const id = (hit._id ?? toRecord(src)._id) as string | undefined;
 
@@ -260,14 +268,14 @@ export const jobApplicationsSchema: IDashboardAnalyticsModalSchema = {
 	): IDashboardModalMapped => {
 		if (raw?.hits?.hits) {
 			return {
-				rows: raw.hits.hits.map((hit) => mapHit({hit: hit as IRawApiData, locale, t})),
+				rows: raw.hits.hits.map((hit) => mapJobApplicationHit({hit: hit as IRawApiData, locale, t})),
 				totalDocs: typeof raw.hits.total === 'object' ? (raw.hits.total?.value ?? 0) : (raw.hits.total ?? 0),
 				limit: 10
 			};
 		}
 		if (raw?.docs) {
 			return {
-				rows: raw.docs.map((doc) => mapHit({hit: doc as IRawApiData, locale, t})),
+				rows: raw.docs.map((doc) => mapJobApplicationHit({hit: doc as IRawApiData, locale, t})),
 				totalDocs: raw.totalDocs ?? 0,
 				limit: raw.limit ?? 10
 			};
@@ -275,6 +283,7 @@ export const jobApplicationsSchema: IDashboardAnalyticsModalSchema = {
 
 		return {rows: [], totalDocs: 0, limit: 10};
 	},
+
 	export: {
 		getEndpoint: () => API_LINKS.EXPORT_APPLICATIONS_DETAILS
 	}

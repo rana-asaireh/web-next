@@ -5,10 +5,13 @@ import {
 	IDashboardApplicantsAnalysis,
 	IUseDashboardApplicantsAnalysis
 } from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
+import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 
 export const useDashboardApplicantsAnalysis = (): IUseDashboardApplicantsAnalysis => {
 	const searchParams = useSearchParams();
-	const queryString = new URLSearchParams(Array.from(searchParams?.entries() || [])).toString();
+	const queryString = convertSearchParamsToQueryString({
+		searchParams: Object.fromEntries(searchParams?.entries() || [])
+	});
 
 	const {data: applicantsAnalysisData, isLoading} = useKbFetch<IDashboardApplicantsAnalysis>({
 		url: `${API_LINKS.APPLICANTS_ANALYSIS}?${queryString}`,
