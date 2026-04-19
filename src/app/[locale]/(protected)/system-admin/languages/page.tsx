@@ -61,7 +61,7 @@ const SystemAdminLanguagesPage = (): React.ReactNode => {
 				</SimpleGrid>
 			</KbPrimaryListLayout>
 
-			<LanguagesModal opened={isEditModalOpened} onClose={closeEditModal} language={selectedLanguage} />
+			<LanguagesModal opened={isEditModalOpened} onCloseAction={closeEditModal} language={selectedLanguage} />
 		</>
 	);
 };
