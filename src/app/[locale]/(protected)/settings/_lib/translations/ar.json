@@ -23,7 +23,7 @@
 		"account_manager": "مدير الحساب",
 		"start_date": "وقت البدء",
 		"email": "البريد الإلكتروني",
-		"value_days_remaining": "متبقي {value} يوم"
+		"count_days_remaining": "متبقي {value} يوم"
 	},
 	"settings_dictionary": {
 		"title": "القاموس",
