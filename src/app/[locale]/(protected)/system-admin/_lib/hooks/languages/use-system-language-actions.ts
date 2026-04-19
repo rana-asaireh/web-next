@@ -29,14 +29,13 @@ import {ActionType} from '@core-adapter/_lib/model/form.type';
 
 export const useSystemLanguageActions = ({
 	language,
-	onClose
+	onCloseAction
 }: {
 	language?: ISystemLanguage | null;
-	onClose?: () => void;
+	onCloseAction?: () => void;
 }): IUseSystemLanguageActions => {
 	const t = useTranslations('languages');
 	const searchParams = useSearchParams();
-	const params = new URLSearchParams(searchParams);
 	const status = searchParams.get('status') || 'active';
 	const isEditMode = !!language?._id;
 	const inputSchema = getSystemLanguageFormSchema({t, isEdit: isEditMode});
@@ -44,12 +43,19 @@ export const useSystemLanguageActions = ({
 		inputSchema
 	});
 
-	if (!params.get('page')) params.append('page', '1');
-	if (!params.get('status')) params.append('status', 'active');
-	if (!params.get('limit')) params.append('limit', '10');
-	if (!params.get('sort')) params.append('sort', 'created_at:desc');
+	const DEFAULT_PARAMS = {
+		page: '1',
+		status: 'active',
+		limit: '10',
+		sort: 'created_at:desc'
+	};
 
-	const url = `${SYSTEM_LANGUAGES_APIS.LIST}?${params.toString()}`;
+	const finalParams = new URLSearchParams({
+		...DEFAULT_PARAMS,
+		...Object.fromEntries(searchParams.entries())
+	});
+
+	const url = `${SYSTEM_LANGUAGES_APIS.LIST}?${finalParams.toString()}`;
 	const {
 		data,
 		isLoading,
@@ -62,7 +68,7 @@ export const useSystemLanguageActions = ({
 				...data,
 				docs: (data.docs || []).map((language) => ({
 					...language,
-					deleted: status === 'deleted' ? true : status === 'active' ? false : !!language.deleted
+					deleted: status === 'deleted' || (status !== 'active' && language.deleted)
 				}))
 			}
 		: undefined;
@@ -127,17 +133,14 @@ export const useSystemLanguageActions = ({
 		};
 	};
 
-	const getSuccessMessage = ({actionType}: {actionType: ActionType}): string => {
-		switch (actionType) {
-			case 'create':
-				return t('added_successfully');
-			case 'update':
-				return t('updated_successfully');
-			case 'delete':
-				return t('deleted_successfully');
-			case 'restore':
-				return t('restored_successfully');
-		}
+	const successMessageMap: Record<ActionType, (name: string) => string> = {
+		create: (name) => t('course_created_successfully', {name}),
+		update: (name) => t('course_updated_successfully', {name}),
+		delete: (name) => t('course_deleted_successfully', {name}),
+		restore: (name) => t('course_restored_successfully', {name})
+	};
+	const getSuccessMessage = ({actionType, name}: {actionType: ActionType; name: string}): string => {
+		return successMessageMap[actionType](name);
 	};
 
 	const saveLanguage = async ({values, language}: ISystemLanguageFormSubmitArgs): Promise<boolean> => {
@@ -146,18 +149,18 @@ export const useSystemLanguageActions = ({
 
 		try {
 			const actions = systemLanguageActions();
-
 			const actionType: ActionType = language ? 'update' : 'create';
-
 			await actions[actionType]({
 				values,
 				language
 			});
-
 			await revalidateLanguages();
 
 			showSuccessToast({
-				message: getSuccessMessage({actionType})
+				message: getSuccessMessage({
+					actionType: actionType,
+					name: language?.name ?? ''
+				})
 			});
 
 			return true;
@@ -188,9 +191,11 @@ export const useSystemLanguageActions = ({
 			await actions[finalAction]({language});
 
 			await revalidateLanguages();
-
 			showSuccessToast({
-				message: getSuccessMessage({actionType: finalAction})
+				message: getSuccessMessage({
+					actionType: finalAction,
+					name: language?.name ?? ''
+				})
 			});
 
 			return true;
@@ -211,7 +216,7 @@ export const useSystemLanguageActions = ({
 	const handleClose = (): void => {
 		methods.reset(getSystemLanguageDefaultValues());
 		methods.clearErrors();
-		onClose?.();
+		onCloseAction?.();
 	};
 
 	const handleSubmit = async (): Promise<void> => {

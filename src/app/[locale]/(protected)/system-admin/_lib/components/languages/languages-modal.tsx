@@ -9,11 +9,11 @@ import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {ILanguagesFormModalProps} from '@system-admin/_lib/models/system-language.interface';
 import {useSystemLanguageActions} from '@system-admin/_lib/hooks/languages/use-system-language-actions';
 
-const LanguagesFormModal = ({opened, onClose, language}: ILanguagesFormModalProps): React.ReactNode => {
+const LanguagesSubmitModal = ({opened, onCloseAction, language}: ILanguagesFormModalProps): React.ReactNode => {
 	const t = useTranslations('languages');
 	const {methods, inputSchema, isSubmitting, isEditMode, handleSubmit, handleClose} = useSystemLanguageActions({
 		language,
-		onClose
+		onCloseAction
 	});
 
 	const modalTitle = isEditMode ? t('update_language') : t('create_language');
@@ -47,4 +47,4 @@ const LanguagesFormModal = ({opened, onClose, language}: ILanguagesFormModalProp
 	);
 };
 
-export default LanguagesFormModal;
+export default LanguagesSubmitModal;

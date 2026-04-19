@@ -28,14 +28,14 @@ export interface ISystemLanguageFormValues {
 
 export interface IUseSystemLanguageActionsProps {
 	language?: ISystemLanguage | null;
-	onClose?: () => void;
+	onCloseAction?: () => void;
 }
 
 export interface ISystemLanguageFormSubmitArgs extends Pick<IUseSystemLanguageActionsProps, 'language'> {
 	values: ISystemLanguageFormValues;
 }
 
-export interface ILanguagesFormModalProps extends Pick<IUseSystemLanguageActionsProps, 'language' | 'onClose'> {
+export interface ILanguagesFormModalProps extends Pick<IUseSystemLanguageActionsProps, 'language' | 'onCloseAction'> {
 	opened: boolean;
 }
 

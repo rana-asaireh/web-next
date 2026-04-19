@@ -29,9 +29,6 @@ export const getSystemLanguageCardItem = (language: ISystemLanguage): ISystemLan
 	};
 };
 
-/**
- * Title Builder
- */
 export const getSystemLanguageTitle = ({
 	language,
 	t
@@ -44,9 +41,6 @@ export const getSystemLanguageTitle = ({
 	return language.is_default ? `${title} (${t('default')})` : title;
 };
 
-/**
- * Default Form Values
- */
 export const getSystemLanguageDefaultValues = (language?: ISystemLanguage | null): ISystemLanguageFormValues => {
 	const {name, native_name, abbreviation, right_to_left, is_default} = language || {};
 
@@ -59,9 +53,6 @@ export const getSystemLanguageDefaultValues = (language?: ISystemLanguage | null
 	};
 };
 
-/**
- * Form Schema
- */
 export const getSystemLanguageFormSchema = ({t, isEdit}: {t: ITranslateFunction; isEdit: boolean}): InputSchema[] => {
 	return [
 		{
@@ -108,9 +99,6 @@ export const getSystemLanguageFormSchema = ({t, isEdit}: {t: ITranslateFunction;
 	];
 };
 
-/**
- * Normalize Payload (API)
- */
 export const normalizeSystemLanguagePayload = ({
 	values,
 	isEdit

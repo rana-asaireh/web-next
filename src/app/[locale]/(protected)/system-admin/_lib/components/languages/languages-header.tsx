@@ -9,7 +9,7 @@ import {KbButton} from '@bloovo/web-core/ui';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import DropdownStatusSearch from '@theme/_lib/components/dropdown-status-search/dropdown-status-search';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
-import LanguagesModal from '@system-admin/_lib/components/languages/languages-modal';
+import LanguagesSubmitModal from '@system-admin/_lib/components/languages/languages-modal';
 
 export const LanguagesHeader = ({queryString}: {queryString: string}): ReactNode => {
 	const t = useTranslations('languages');
@@ -52,7 +52,7 @@ export const LanguagesHeader = ({queryString}: {queryString: string}): ReactNode
 				</KbProtected>
 			</Flex>
 
-			<LanguagesModal opened={opened} onClose={close} />
+			<LanguagesSubmitModal opened={opened} onCloseAction={close} />
 		</>
 	);
 };
