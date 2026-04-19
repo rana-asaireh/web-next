@@ -143,7 +143,7 @@ export const getAgencyDefaultPagePath = ({user}: {user: IUserFullData}): string 
 		return '';
 	}
 
-	return AGENCY_ROUTES.AGENCY_SHARED_JOBS(user._id);
+	return AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS.replace('[agencyId]', user._id);
 };
 
 export const getUserDefaultPage = ({
