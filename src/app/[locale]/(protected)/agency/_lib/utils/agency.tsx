@@ -16,7 +16,7 @@ export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: s
 	return [
 		{
 			label: t('shared_jobs_details'),
-			value: 'shared-jobs',
+			value: '/shared-jobs',
 			component: <SharedJobsDetails agencyId={agencyId} />
 		},
 		{

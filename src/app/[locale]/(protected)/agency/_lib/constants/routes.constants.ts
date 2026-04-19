@@ -14,9 +14,8 @@ export const AGENCY_ROUTES = {
 	AGENCY_APPLICATIONS_DETAILS: 'agency/application-details',
 	AGENCY_SHARED_DOCUMENTS: '/agency/[agencyId]/shared-documents',
 	AGENCY_DETAILS_SHARED_JOBS: '/agency/[agencyId]/shared-jobs',
-	AGENCY_ITEM_DETAILS: ({isAdminUser, agencyId}: {isAdminUser: boolean; agencyId: string}): string => {
-		return isAdminUser ? `/agency/details/${agencyId}/shared-jobs` : `/agency/${agencyId}/shared-jobs`;
-	},
+	AGENCY_ITEM_DETAILS: ({agencyId}: {agencyId: string}): string =>
+		getRouteWithLocale({route: `/agency/${agencyId}/shared-jobs`}),
 	AGENCY_BASE_ROUTE: ({agencyId, selectedTab}: {agencyId: string; selectedTab: string}): string => {
 		switch (selectedTab) {
 			case AGENCY_TAB_KEYS.SHARED_JOBS:
