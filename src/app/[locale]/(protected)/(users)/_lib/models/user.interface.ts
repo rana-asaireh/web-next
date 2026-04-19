@@ -121,11 +121,11 @@ export interface ICertificateModalBase {
 	setCertificateData: React.Dispatch<React.SetStateAction<IUpdateCertificateData>>;
 	addCertificate: (data: ICertificatesData) => void;
 	updateCertificate: UseFieldArrayUpdate<IUploadCvData, 'certificates'>;
-	closeAddCertificateModal: () => void;
+	closeSubmitCertificateModal: () => void;
 }
 export interface ICertificateModalProps extends ICertificateModalBase {
-	openAddCertificateModal: () => void;
-	isAddCertificateModalOpened: boolean;
+	openSubmitCertificateModal: () => void;
+	isSubmitCertificateModalOpened: boolean;
 	handlerComponent: React.ReactElement;
 }
 export interface ICertificateModalReturn {
@@ -148,9 +148,9 @@ export interface IUploadCvReturn {
 	inputSchema: InputSchema[];
 	onSubmit: (data: IUploadCvData) => void;
 	error: Errors | null;
-	closeAddCertificateModal: () => void;
-	openAddCertificateModal: () => void;
-	isAddCertificateModalOpened: boolean;
+	closeSubmitCertificateModal: () => void;
+	openSubmitCertificateModal: () => void;
+	isSubmitCertificateModalOpened: boolean;
 	addCertificate: UseFieldArrayAppend<IUploadCvData, 'certificates'>;
 	removeCertificate: UseFieldArrayRemove;
 	updateCertificate: UseFieldArrayUpdate<IUploadCvData, 'certificates'>;
