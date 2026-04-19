@@ -23,7 +23,13 @@ export interface IDashboardRecruitmentConversions {
 		docs: IRecruiterConversion[];
 		totalDocs: number;
 		limit: number;
+		page?: number;
 		totalPages: number;
+		pagingCounter?: number;
+		hasPrevPage?: boolean;
+		hasNextPage?: boolean;
+		prevPage?: number | null;
+		nextPage?: number | null;
 	};
 	min?: {full_name: string}; // Fastest recruiter
 	max?: {full_name: string}; // Slowest recruiter
@@ -63,4 +69,13 @@ export interface IDashboardRecruitmentConversionsHookResult {
 	locale: string;
 	handleCompare: () => void;
 	morePageUrl: string;
+}
+export interface IUseDashboardRecruiterConversionsWrapperResponse {
+	recruitmentConversionsData: IDashboardRecruitmentConversions | undefined;
+	isLoadingRecruitmentConversions: boolean;
+	page: number;
+	pages: number;
+	dashboardPage: string;
+	recruiterConversionsPage: string;
+	recruitmentConversionsParams: URLSearchParams;
 }

@@ -12,7 +12,7 @@ export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD_JOB_REQUISITIONS: '/admin/dashboard/job-requisitions',
 	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/dashboard/job-analytics/top-keywords-searched',
 	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS: '/dashboard/job-analytics/vacancy-details',
-	ADMIN_DASHBOARD_RECRUITER_CONVERSIONS: '/admin/dashboard/job-analytics/recruiter-conversions'
+	ADMIN_DASHBOARD_RECRUITER_CONVERSIONS: '/dashboard/job-analytics/recruiter-conversions'
 };
 export const DASHBOARD_ROUTES = {
 	DASHBOARD: (user?: IUserFullData): string => {
@@ -43,9 +43,9 @@ export const DASHBOARD_ROUTES = {
 	RECRUITER_CONVERSIONS: (userType?: UserType | undefined): string => {
 		switch (userType) {
 			case USER_TYPE.ADMIN:
-				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_RECRUITER_CONVERSIONS;
+				return getRouteWithLocale({route: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_RECRUITER_CONVERSIONS});
 			default:
-				return '/admin/dashboard/job-analytics/recruiter-conversions';
+				return getRouteWithLocale({route: '/dashboard/job-analytics/recruiter-conversions'});
 		}
 	}
 };
