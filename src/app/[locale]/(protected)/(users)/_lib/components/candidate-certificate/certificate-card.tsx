@@ -1,15 +1,15 @@
 import {formatDate} from '@bloovo/web-core/utils';
-import {KbCardActionButton} from '@bloovo/web-core/ui';
+import {KbButton, KbCardActionButton, KbTruncatedText} from '@bloovo/web-core/ui';
 import {IconPaperclip, IconPencilMinus, IconTrash} from '@tabler/icons-react';
-import {Flex, Grid, Text} from '@mantine/core';
+import {Flex, Grid} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import React from 'react';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {FILES_ROUTES} from '@files/_lib/constants/routes.constants';
-import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {ICertificateCardProps} from '@users/_lib/models/user.interface';
+import {miscColors} from '@theme/_lib/utils/theme.constant';
 
 export const CertificateCard = ({
 	certificateItem,
@@ -32,29 +32,49 @@ export const CertificateCard = ({
 				md: 6
 			}}
 		>
-			<Flex justify="space-between" bg="#f6f7fb" mt="md" p="md">
+			<Flex justify="space-between" bg={miscColors[10]} mt="md" p="md">
 				<Flex direction="column" gap="sm">
-					<Text c="misc.5">
+					<KbTruncatedText
+						tooltipText={`${certificate} ${t('certificate')}`}
+						textSchema={{
+							c: 'misc.5'
+						}}
+					>
 						{certificate} {t('certificate')}
-					</Text>
-					<Text c="misc.4">
+					</KbTruncatedText>
+					<KbTruncatedText
+						tooltipText={`${institute_name} ${t('institute')}`}
+						textSchema={{
+							c: 'misc.4'
+						}}
+					>
 						{institute_name} {t('institute')}
-					</Text>
+					</KbTruncatedText>
 					{start_date && (
-						<Text c="misc.4">
+						<KbTruncatedText
+							tooltipText={`${t('start_date')} : ${formatDate({
+								dateString: start_date || '',
+								locale
+							})} `}
+							textSchema={{
+								c: 'misc.4'
+							}}
+						>
 							{t('start_date')} :
 							{formatDate({
 								dateString: start_date || '',
 								locale
 							})}
-						</Text>
+						</KbTruncatedText>
 					)}
-					<KbLink href={documentRoute} target="_blank">
-						<Flex variant="light" onClick={handleViewDocument}>
-							<IconPaperclip size={20} stroke={2} />
-							{t('attachment')}
-						</Flex>
-					</KbLink>
+					<KbButton
+						schema={{
+							leftSection: <IconPaperclip size={20} stroke={2} />,
+							label: t('attachment'),
+							variant: 'light'
+						}}
+						onClick={handleViewDocument}
+					/>
 				</Flex>
 				<Flex direction="column" gap="sm">
 					<KbCardActionButton

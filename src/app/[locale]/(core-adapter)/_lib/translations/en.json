@@ -4,7 +4,7 @@
 		"comma": ", ",
 		"access_denied": "Access denied.",
 		"select": "Select",
-		"conditional_validation": "Validation failed",
+		"conditional_validation":"Validation failed",
 		"invalid_type_validation": "Invalid type",
 		"required_validation": "Required Field",
 		"length_validation": "Invalid length, expected {value}",
@@ -21,7 +21,7 @@
 		"negative_validation": "Value must be negative",
 		"multiple_of_validation": "Value must be a multiple of {value}",
 		"date_validation": "Invalid date",
-		"location_text": "{cityName}, {countryName}",
+		"location_text":"{cityName}, {countryName}",
 		"time_validation": "Invalid time",
 		"match_validation": "Value does not match the required pattern",
 		"regex_validation": "Value does not match the required pattern",
@@ -101,18 +101,13 @@
 		"confirm": "Confirm",
 		"preview": "Preview",
 		"import": "Import",
-	"create_new": "Create New"
+		"create_new": "Create New"
     },
 	"filter": {
 		"registration_date_to": "Registration Date To",
 		"registration_date_from": "Registration Date From",
-		"experience_level": "Experience Level",
 		"gender": "Gender",
-		"nationality": "Nationality",
 		"name": "Name",
-		"phone_number":"Phone Number",
-		"email": "Email",
-		"fields_of_study":"Fields Of Study",
 		"search": "Search",
 		"reset": "Reset",
 		"filter": "Filter",
@@ -127,7 +122,7 @@
 		"accordion_organization_structure": "Organization Structure",
 		"accordion_status": "Status",
 		"created_by": "Created By",
-		"salary_range": "Salary Range",
+        "salary_range": "Salary Range",
 		"agency_name": "Agency Name",
 		"country": "Country",
 		"city": "City",
@@ -181,18 +176,14 @@
 		"demob_date_to": "Demob Date To",
 		"graduation_date_from": "Graduation Date From",
 		"graduation_date_to": "Graduation Date To",
-		"registration_date_to": "Registration Date To",
-		"registration_date_from": "Registration Date From",
 		"performance_measurement_from": "Performance Measurement From",
 		"performance_measurement_to": "Performance Measurement To",
 		"field_of_study": "Field Of Study",
 		"agencies": "Agencies",
 		"company_association": "Company Association",
 		"linked_company_name": "Linked Company Name",
-		"name": "Name",
 		"mobile_number": "Mobile Number",
-		"reference_id_number": "Reference ID Number",
-		"gender": "Gender"
+		"reference_id_number": "Reference ID Number"
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
@@ -222,8 +213,8 @@
 		"countries_cities": "Countries & Cities",
 		"education_level": "Education Levels",
 		"universities": "Universities",
-		"pending_shared_applicants": "Pending Shared Applicants",
-		"completed_shared_applicants": "Completed Shared Applicants",
+	    "pending_shared_applicants":"Pending Shared Applicants",
+        "completed_shared_applicants":"Completed Shared Applicants",
 		"study_major": "Study Majors",
 		"experience_level": "Experience Levels",
 		"gender": "Gender",
@@ -350,6 +341,6 @@
 		"on": "on",
 		"submit": "Submit",
 		"close": "Close",
-		"force_logout": "Your session has expired. Please log in again"
+ 		"force_logout": "Your session has expired. Please log in again"
 	}
 }

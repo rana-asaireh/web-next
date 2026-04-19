@@ -14,22 +14,21 @@ export const AGENCY_ROUTES = {
 	AGENCY_DETAILS_SHARED_JOBS: '/agency/[agencyId]/shared-jobs',
 	AGENCY_APPLICATIONS_DETAILS: 'agency/application-details',
 	AGENCY_SHARED_DOCUMENTS: '/agency/[agencyId]/shared-documents',
+	AGENCY_ITEM_DETAILS: ({agencyId}: {agencyId: string}): string =>
+		getRouteWithLocale({route: `/agency/${agencyId}/shared-jobs`}),
 	AGENCY_DETAILS: '/agency/[agencyId]',
 	AGENCY_PENDING_APPLICATIONS: '/agency/[agencyId]/shared-pending-applications',
 	AGENCY_APPLICATION_DETAILS: ({applicationId}: {applicationId: string}): string =>
 		`/agency/application-details/${applicationId}`,
 	AGENCY_EMPLOYEES: `/agency/[agencyId]/employees`,
-	AGENCY_ITEM_DETAILS: ({isAdminUser, agencyId}: {isAdminUser: boolean; agencyId: string}): string => {
-		return isAdminUser ? `/agency/details/${agencyId}/shared-jobs` : `/agency/${agencyId}/shared-jobs`;
-	},
 	AGENCY_BASE_ROUTE: ({agencyId, selectedTab}: {agencyId: string; selectedTab: string}): string => {
 		switch (selectedTab) {
+			case AGENCY_TAB_KEYS.SHARED_JOBS:
+				return getRouteWithLocale({route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.SHARED_JOBS}`});
 			case AGENCY_TAB_KEYS.SHARED_DOCUMENTS:
 				return getRouteWithLocale({
 					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.SHARED_DOCUMENTS}`
 				});
-			case AGENCY_TAB_KEYS.SHARED_JOBS:
-				return getRouteWithLocale({route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.SHARED_JOBS}`});
 			case AGENCY_TAB_KEYS.PENDING_SHARED_APPLICATIONS:
 				return getRouteWithLocale({
 					route: `/agency/${agencyId}/${AGENCY_TAB_KEYS.PENDING_SHARED_APPLICATIONS}`
@@ -41,45 +40,37 @@ export const AGENCY_ROUTES = {
 				return `/agency/agency-details/${agencyId}${selectedTab}`;
 		}
 	},
-	UPLOADED_JOB_APPLICATION: ({jobTitle, jobId, id}: {jobTitle: string; jobId: string; id: string}): string =>
-		`/agency/uploaded-job-applications/applications;jobTitle=${jobTitle};jobId=${jobId};id=${id}`,
 	TALENT_ACQUISITION_AGENCY_APPLICATION: ({jobId, id}: {jobId: string; id: string}): string =>
 		`/admin/talent-acquisition/application/${jobId}?agency=${id}`,
-	UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES: ({
-		jobTitle,
-		jobId,
-		id
-	}: {
-		jobTitle: string;
-		jobId: string;
-		id: string;
-	}): string => `/agency/uploaded-job-applications/agency-candidates;jobTitle=${jobTitle};jobId=${jobId};id=${id}`,
+	UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES: `/agency/agency-candidates`,
+	UPLOADED_JOB_APPLICATION: `/agency/applications`,
+	AGENCY_JOB_DETAILS: ({jobId}: {jobId: string}): string => `/agency/job-details/${jobId}`,
 	AGENCY_JOB_POST_DETAILS: ({
 		isAdminUser,
 		jobId,
 		agencyId,
-		jobTitle,
-		isAgencyCandidateProtectedWorkFlow
+		isAgencyCandidateProtectedWorkFlow,
+		uploadedJobApplicationQueryParams
 	}: {
 		isAdminUser: boolean;
 		jobId: string;
 		agencyId: string;
-		jobTitle: string;
 		isAgencyCandidateProtectedWorkFlow: boolean;
+		uploadedJobApplicationQueryParams: URLSearchParams;
 	}): string =>
 		isAdminUser
 			? AGENCY_ROUTES.TALENT_ACQUISITION_AGENCY_APPLICATION({jobId, id: agencyId})
 			: isAgencyCandidateProtectedWorkFlow
-				? AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES({
-						jobId,
-						jobTitle,
-						id: agencyId
+				? getRouteWithLocale({
+						route: `${AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES}?${uploadedJobApplicationQueryParams}`
 					})
-				: AGENCY_ROUTES.UPLOADED_JOB_APPLICATION({jobId, jobTitle, id: agencyId})
+				: getRouteWithLocale({
+						route: `${AGENCY_ROUTES.UPLOADED_JOB_APPLICATION}?${uploadedJobApplicationQueryParams}`
+					})
 };
 export const AGENCY_DYNAMIC_ROUTES = [
 	AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS,
-	AGENCY_ROUTES.AGENCY_PENDING_APPLICATIONS,
 	AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS,
+	AGENCY_ROUTES.AGENCY_PENDING_APPLICATIONS,
 	AGENCY_ROUTES.AGENCY_EMPLOYEES
 ];

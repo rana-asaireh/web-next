@@ -1,12 +1,12 @@
 import {IKbTab} from '@bloovo/web-core/ui';
 import {SharedDocumentsList} from '@agency/_lib/components/shared-documents/shared-documents-list';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import {SharedJobsDetails} from '@agency/_lib/components/shared-jobs/shared-jobs-details';
 import {
 	IAgencyApplicationsListItemDataProps,
 	IAgencyApplicationsListItemDataReturns
 } from '@agency/_lib/models/shared-applications.interface';
 import AgencyApplicationsList from '@agency/_lib/components/shared-applications/agency-applications-list';
-import {SharedJobsDetails} from '@agency/_lib/components/shared-jobs/shared-jobs-details';
 import {AgencyEmployeeList} from '@agency/_lib/components/agency-employees/agency-employee-list';
 
 export const getActiveTab = ({tabs, pathname}: {tabs: IKbTab[]; pathname: string}): string => {
@@ -16,7 +16,7 @@ export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: s
 	return [
 		{
 			label: t('shared_jobs_details'),
-			value: 'shared-jobs',
+			value: '/shared-jobs',
 			component: <SharedJobsDetails agencyId={agencyId} />
 		},
 		{
@@ -40,7 +40,6 @@ export const getAgencyTabs = ({t, agencyId}: {t: ITranslateFunction; agencyId: s
 		}
 	];
 };
-
 export const generateAgencyApplicationsListItemData = ({
 	jssi,
 	application_reference_id,
@@ -68,11 +67,13 @@ export const generateAgencyApplicationsListItemData = ({
 			value: full_name,
 			valueColor: 'inherit',
 			fontSize: '15px',
-			fw: 500
+			fw: 500,
+			name: 'full_name'
 		},
 		{
 			value: location,
-			valueColor: 'inherit'
+			valueColor: 'inherit',
+			fontSize: '13px'
 		},
 		{
 			label: t('uploaded_on'),
@@ -82,11 +83,13 @@ export const generateAgencyApplicationsListItemData = ({
 		{
 			label: t('uploaded_by'),
 			value: from,
-			valueColor: 'primary'
+			valueColor: 'primary',
+			valueTextTransform: 'capitalize'
 		},
 		{
 			value: original_registration_form,
 			valueColor: 'inherit',
+			fontSize: '13px',
 			valueTextTransform: 'capitalize'
 		},
 		{

@@ -24,6 +24,11 @@ export const FILE_API_CONFIG_PUBLIC_BUCKET: IFileUploadApiConfig = {
 	...BASE_FILE_API_CONFIG,
 	uploadFileUrl: '/files?public=true'
 };
+
+// whether to use a local api server for file operations,
+// default: false Replace external base URL with internal interceptor link
+// From: http://dev-staging.hyrddsa.com/api/files?fileKey=...
+// To:/be-api/files?fileKey=...
 export const FILE_API_CONFIG_WITH_LOCAL_API_SERVER: IFileUploadApiConfig = {
 	...BASE_FILE_API_CONFIG,
 	uploadFileUrl: '/files',

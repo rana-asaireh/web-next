@@ -4,9 +4,9 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import KbTabs from '@core-adapter/_lib/components/kb-tabs/kb-tabs';
 import {useTranslations} from 'next-intl';
-import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {usePathname, useRouter} from 'next/navigation';
 import {getActiveTab, getAgencyTabs} from '@agency/_lib/utils/agency';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const AgencyDetailsTabs = ({agencyId}: {agencyId: string}): React.ReactNode => {
 	const t = useTranslations('agency');

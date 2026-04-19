@@ -209,6 +209,7 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		}
 	];
 };
+
 export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; user?: IUserFullData}): INavItem[] => {
 	return [
 		{
@@ -216,12 +217,19 @@ export const mainSideNavLinkAgencyUser = ({t, user}: {t: ITranslateFunction; use
 			route: getRouteWithLocale({
 				route: AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS.replace('[agencyId]', user?._id || '')
 			}),
-			routesToActivate: [AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS, AGENCY_ROUTES.AGENCY_EMPLOYEES],
+			routesToActivate: [
+				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION,
+				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES,
+				AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS,
+				AGENCY_ROUTES.AGENCY_EMPLOYEES,
+				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS
+			],
 			icon: IconUser,
 			...USER_AGENCY_PERMISSIONS.canViewAgencyTab()
 		}
 	];
 };
+
 export const mainSideNavLinkJobSeekerUser = ({
 	t,
 	user,
@@ -276,6 +284,7 @@ export const mainSideNavLinkJobSeekerUser = ({
 		}
 	];
 };
+
 export const mainSideNavLinkAdminUser = ({
 	t,
 	websiteSettings,
@@ -345,15 +354,14 @@ export const mainSideNavLinkAdminUser = ({
 			routesToActivate: [
 				AGENCY_ROUTES.AGENCY_LIST,
 				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
-				AGENCY_ROUTES.AGENCY_DETAILS,
-				AGENCY_ROUTES.AGENCY_PENDING_APPLICATIONS,
+				AGENCY_ROUTES.AGENCY_DETAILS_SHARED_JOBS,
+				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION,
+				AGENCY_ROUTES.UPLOADED_JOB_APPLICATION_AGENCY_CANDIDATES,
 				AGENCY_ROUTES.AGENCY_SHARED_DOCUMENTS,
+				AGENCY_ROUTES.AGENCY_PENDING_APPLICATIONS,
 				AGENCY_ROUTES.AGENCY_EMPLOYEES
 			],
-			...AGENCY_PERMISSIONS.canViewAgencyPage({
-				user,
-				websiteSettings
-			})
+			...AGENCY_PERMISSIONS.canViewAgencyPage({user, websiteSettings})
 		},
 		{
 			label: t('candidate_search'),

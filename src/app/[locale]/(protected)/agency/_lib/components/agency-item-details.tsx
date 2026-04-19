@@ -54,7 +54,7 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 	const countryName = getFieldTranslation({field: country, locale, translationKey: 'job_post'});
 
 	return (
-		<>
+		<Box h="fit-content">
 			<KbListPrimaryCard>
 				<Stack gap="md" h={'fit-content'}>
 					<Flex justify="space-between" gap="sm">
@@ -136,6 +136,6 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 			</KbListPrimaryCard>
 
 			<AgencyFormModal opened={opened} onClose={close} agency={agency} queryString={queryString} />
-		</>
+		</Box>
 	);
 };

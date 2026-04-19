@@ -121,16 +121,16 @@ export interface ICertificateModalBase {
 	setCertificateData: React.Dispatch<React.SetStateAction<IUpdateCertificateData>>;
 	addCertificate: (data: ICertificatesData) => void;
 	updateCertificate: UseFieldArrayUpdate<IUploadCvData, 'certificates'>;
-	closeAddCertificateModal: () => void;
+	closeSubmitCertificateModal: () => void;
 }
 export interface ICertificateModalProps extends ICertificateModalBase {
-	openAddCertificateModal: () => void;
-	isAddCertificateModalOpened: boolean;
-	externalHandlerComponent?: React.ReactElement;
+	openSubmitCertificateModal: () => void;
+	isSubmitCertificateModalOpened: boolean;
+	handlerComponent: React.ReactElement;
 }
 export interface ICertificateModalReturn {
 	addCertificateMethods: ReturnType<typeof useZodForm<ICertificatesData>>;
-	handleAddCertificate: (data: ICertificatesData) => void;
+	handleSubmitCertificate: (data: ICertificatesData) => void;
 	inputSchema: ReturnType<typeof addCertificatesSchema>;
 }
 export interface ICertificateCardProps {
@@ -148,9 +148,9 @@ export interface IUploadCvReturn {
 	inputSchema: InputSchema[];
 	onSubmit: (data: IUploadCvData) => void;
 	error: Errors | null;
-	closeAddCertificateModal: () => void;
-	openAddCertificateModal: () => void;
-	isAddCertificateModalOpened: boolean;
+	closeSubmitCertificateModal: () => void;
+	openSubmitCertificateModal: () => void;
+	isSubmitCertificateModalOpened: boolean;
 	addCertificate: UseFieldArrayAppend<IUploadCvData, 'certificates'>;
 	removeCertificate: UseFieldArrayRemove;
 	updateCertificate: UseFieldArrayUpdate<IUploadCvData, 'certificates'>;
@@ -179,6 +179,7 @@ export interface IUploadCvData {
 	job_post: string;
 	certificates: ICertificatesData[];
 }
+
 export interface IFieldCustomization {
 	availability?: boolean;
 	certificates?: boolean;
@@ -204,10 +205,10 @@ export interface IFieldCustomization {
 	years_of_experience?: boolean;
 }
 export interface IUploadCvModalProps {
-	jobPostId?: string;
+	jobPostId: string;
 	agencyId: string;
 	shouldShowCertificateSection: boolean;
-	uploadCvExternalHandlerComponent?: React.ReactNode;
+	uploadCvHandlerComponent?: React.ReactNode;
 	isUploadCvModalOpened: boolean;
 	openUploadCvModal: () => void;
 	closeUploadCvModal: () => void;

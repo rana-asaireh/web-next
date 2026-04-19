@@ -3,6 +3,7 @@ import {PRE_OFFER_STATUS} from '@jobs/_lib/constants/constants';
 
 export interface IStage {
 	_id: string;
+	name: string;
 	stage: IStageClone;
 }
 

@@ -23,6 +23,7 @@ export interface IKbPrimaryListLayoutProps {
 	customPageKey?: string;
 	numberOfLoadingActions?: number;
 	updateOnSubmit?: boolean;
+	withSearch?: boolean;
 	additionalParams?: Record<string, string[]>;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
@@ -33,4 +34,5 @@ export interface IKbPrimaryListLayoutHeaderProps {
 	searchCustomConfigs?: ITopSearchPrimaryConfigs;
 	subHeaderChildren?: ReactNode;
 	updateOnSubmit?: boolean;
+	withSearch?: boolean;
 }

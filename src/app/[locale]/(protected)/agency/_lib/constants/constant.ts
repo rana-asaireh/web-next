@@ -3,7 +3,7 @@ import {IAgencyCandidateFieldsMap, IBulkCVFieldsMap} from '@agency/_lib/models/a
 /**
  * Field mappings for bulk CV upload - English
  */
-export const FIELDS_MAP_ENGLISH: IBulkCVFieldsMap = {
+export const EXCEL_FIELDS_MAP_ENGLISH: IBulkCVFieldsMap = {
 	first_name: 'First Name',
 	last_name: 'Last Name',
 	email: 'Email',
@@ -33,7 +33,7 @@ export const FIELDS_MAP_ENGLISH: IBulkCVFieldsMap = {
 /**
  * Field mappings for bulk CV upload - Arabic
  */
-export const FIELDS_MAP_ARABIC: IBulkCVFieldsMap = {
+export const EXCEL_FIELDS_MAP_ARABIC: IBulkCVFieldsMap = {
 	first_name: 'الإسم الأوّل',
 	last_name: 'الإسم الأخير',
 	email: 'البريد الإلكتروني',
@@ -63,7 +63,7 @@ export const FIELDS_MAP_ARABIC: IBulkCVFieldsMap = {
 /**
  * Field mappings for agency candidate - English
  */
-export const AGENCY_CANDIDATE_FIELDS_MAP_ENGLISH: IAgencyCandidateFieldsMap = {
+export const EXCEL_AGENCY_CANDIDATE_FIELDS_MAP_ENGLISH: IAgencyCandidateFieldsMap = {
 	first_name: 'First Name',
 	last_name: 'Last Name',
 	email: 'Email',
@@ -81,7 +81,7 @@ export const AGENCY_CANDIDATE_FIELDS_MAP_ENGLISH: IAgencyCandidateFieldsMap = {
 /**
  * Field mappings for agency candidate - Arabic
  */
-export const AGENCY_CANDIDATE_FIELDS_MAP_ARABIC: IAgencyCandidateFieldsMap = {
+export const EXCEL_AGENCY_CANDIDATE_FIELDS_MAP_ARABIC: IAgencyCandidateFieldsMap = {
 	first_name: 'الإسم الأوّل',
 	last_name: 'الإسم الأخير',
 	email: 'البريد الإلكتروني',
@@ -108,3 +108,9 @@ export const SPISICAL_FIELD_KEYS = {
 	AVAILABILITY: 'availability',
 	VISA_EXPIRY_DATE: 'visa_expiry_date'
 } as const;
+export const APPLICATION_STATUS = {
+	REJECTED: '0',
+	ACCEPTED: '1',
+	PENDING: '2',
+	COMPLETED: '3'
+};

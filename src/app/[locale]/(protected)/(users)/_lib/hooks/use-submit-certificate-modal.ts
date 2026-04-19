@@ -4,12 +4,12 @@ import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {useTranslations} from 'next-intl';
 import {ICertificateModalBase, ICertificateModalReturn, ICertificatesData} from '@users/_lib/models/user.interface';
 
-export const useAddCertificateModal = ({
+export const useSubmitCertificateModal = ({
 	certificateData,
 	setCertificateData,
 	addCertificate,
 	updateCertificate,
-	closeAddCertificateModal
+	closeSubmitCertificateModal
 }: ICertificateModalBase): ICertificateModalReturn => {
 	const t = useTranslations('users_list');
 	const inputSchema = addCertificatesSchema({t});
@@ -34,7 +34,7 @@ export const useAddCertificateModal = ({
 			setCertificateData(defaultValues);
 		};
 	}, []);
-	const handleAddCertificate = (data: ICertificatesData): void => {
+	const handleSubmitCertificate = (data: ICertificatesData): void => {
 		if (certificateData.index !== -1) {
 			updateCertificate(certificateData?.index, data);
 		} else {
@@ -42,12 +42,12 @@ export const useAddCertificateModal = ({
 		}
 		setCertificateData(defaultValues);
 		addCertificateMethods.reset();
-		closeAddCertificateModal();
+		closeSubmitCertificateModal();
 	};
 
 	return {
 		addCertificateMethods,
-		handleAddCertificate,
+		handleSubmitCertificate,
 		inputSchema
 	};
 };

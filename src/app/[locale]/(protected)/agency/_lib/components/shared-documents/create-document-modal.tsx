@@ -41,7 +41,7 @@ export const CreateDocumentModal = ({
 				<form onSubmit={form.handleSubmit(handleSubmit, handleFormErrors)}>
 					<Grid>
 						{inputSchema.map((schema) => (
-							<Grid.Col key={schema.name} span={12}>
+							<Grid.Col key={schema.name} span={12} mb={schema.name === 'file_key' ? 'md' : ''}>
 								<KbInputsRenderer
 									inputSchema={schema}
 									onFileUploadEnd={onFileUploadEnd}

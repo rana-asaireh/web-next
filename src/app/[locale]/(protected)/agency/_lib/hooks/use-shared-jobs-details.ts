@@ -3,9 +3,10 @@ import {AGENCY_APIS} from '@agency/_lib/constants/apis';
 import {useSearchParams} from 'next/navigation';
 import {ISharedJobsList, ISharedJobsReturn} from '@agency/_lib/models/agency-shared-jobs.interface';
 import {useTransition} from 'react';
-import {downloadFile, kbFetch} from '@bloovo/web-core/utils';
+import {kbFetch} from '@bloovo/web-core/utils';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {getStreamableFileUrlByNextServer} from '@core-adapter/_lib/utils/general';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {FILES_ROUTES} from '@files/_lib/constants/routes.constants';
 
 export const useSharedJobsDetails = ({agencyId}: {agencyId: string}): ISharedJobsReturn => {
 	const searchParams = useSearchParams();
@@ -32,13 +33,10 @@ export const useSharedJobsDetails = ({agencyId}: {agencyId: string}): ISharedJob
 				: AGENCY_APIS.BULK_CVS_TEMPLATE;
 			const {file_key} = await kbFetch<{file_key: string}>(apiUrl);
 			if (file_key) {
-				const fileUrl = getStreamableFileUrlByNextServer({
-					id: file_key
+				const documentRoute = getRouteWithLocale({
+					route: `${FILES_ROUTES.DOWNLOAD}?fileKey=${file_key}`
 				});
-				await downloadFile({
-					fileUrl,
-					fileName: 'bulk-candidate-upload-template.xlsx'
-				});
+				window.open(documentRoute, '_blank', 'noopener,noreferrer');
 			}
 		});
 	};

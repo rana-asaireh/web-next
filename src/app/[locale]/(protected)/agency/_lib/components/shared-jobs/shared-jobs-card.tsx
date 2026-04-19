@@ -1,7 +1,7 @@
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Flex, SimpleGrid, Text} from '@mantine/core';
 import {ISharedJob} from '@agency/_lib/models/agency-shared-jobs.interface';
-import {KbTruncatedText} from '@bloovo/web-core/ui';
+import {KbButton, KbTruncatedText} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {useLocale, useTranslations} from 'next-intl';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
@@ -14,9 +14,13 @@ import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useDisclosure} from '@mantine/hooks';
 import {UploadCvModal} from '@users/_lib/components/upload-cv/upload-cv-modal';
+import {IconArrowBarUp} from '@tabler/icons-react';
+import React from 'react';
+import {useScreen} from '@bloovo/web-core/hooks';
 
 export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.ReactElement => {
 	const tCore = useTranslations('core');
+	const {isMediumScreen} = useScreen();
 	const t = useTranslations('agency');
 	const [isUploadCvModalOpened, {open: openUploadCvModal, close: closeUploadCvModal}] = useDisclosure(false);
 	const locale = useLocale();
@@ -33,7 +37,9 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 	const {job_city, job_country} = extra_details || {};
 	const cityName = getFieldTranslation({field: job_city?.[0], locale, translationKey: 'job_post'});
 	const countryName = getFieldTranslation({field: job_country, locale, translationKey: 'job_post'});
-	const encodedJobTitle = encodeURIComponent(title);
+	const uploadedJobApplicationQueryParams = new URLSearchParams();
+	if (!uploadedJobApplicationQueryParams.has('jobId')) uploadedJobApplicationQueryParams.set('jobId', _id);
+	if (!uploadedJobApplicationQueryParams.has('agencyId')) uploadedJobApplicationQueryParams.set('agencyId', agencyId);
 
 	return (
 		<KbLink
@@ -41,8 +47,8 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 				isAdminUser,
 				jobId: _id,
 				agencyId,
-				jobTitle: encodedJobTitle,
-				isAgencyCandidateProtectedWorkFlow
+				isAgencyCandidateProtectedWorkFlow,
+				uploadedJobApplicationQueryParams
 			})}
 			underline={'never'}
 		>
@@ -106,6 +112,18 @@ export const SharedJobsCard = ({sharedJob}: {sharedJob: ISharedJob}): React.Reac
 									isUploadCvModalOpened={isUploadCvModalOpened}
 									openUploadCvModal={openUploadCvModal}
 									closeUploadCvModal={closeUploadCvModal}
+									uploadCvHandlerComponent={
+										<KbButton
+											schema={{
+												size: 'lg',
+												label: t('upload_cv'),
+												rightSection: <IconArrowBarUp size={20} stroke={2} />,
+												variant: 'light',
+												fullWidth: !!isMediumScreen
+											}}
+											onClick={openUploadCvModal}
+										/>
+									}
 								/>
 								<ImportBulkCv jobPostId={_id} agencyId={agencyId} />
 							</Flex>

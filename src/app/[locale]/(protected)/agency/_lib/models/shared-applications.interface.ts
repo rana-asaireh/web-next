@@ -94,13 +94,6 @@ export interface ISharedWithAgency {
 }
 
 /**
- * Props for agency applications list item component
- */
-export interface IAgencyApplicationsListItemProps {
-	applicant: IAgencyApplicant;
-}
-
-/**
  * Agency applicant interface - represents a job application shared with agency.
  * Uses snake_case properties to match API response format.
  */
@@ -120,19 +113,18 @@ export interface IAgencyApplicant {
 	};
 	deleted?: boolean;
 	application_reference_id?: string;
+	created_by: {
+		name: string;
+	};
 }
 
 /**
- * Formatted agency applicants list
+ * Props for agency applications list item component
  */
-export interface IAgencyApplicants {
-	docs: IAgencyApplicant[];
-	totalDocs?: number;
-	page?: number;
-	totalPages?: number;
-	limit?: number;
+export interface IAgencyApplicationsListItemProps {
+	applicant: IAgencyApplicant;
+	fromUploadedJobApplications?: boolean;
 }
-
 /**
  * Elastic response for agency applicants
  */
@@ -157,7 +149,7 @@ export interface IAgencyApplicationsListItemDataProps {
 	original_registration_form?: string;
 	current_stage?: string;
 	t: ITranslateFunction;
-	location: string;
+	location?: string;
 }
 export interface IAgencyApplicationsListItemDataReturns {
 	label?: string;
@@ -167,4 +159,11 @@ export interface IAgencyApplicationsListItemDataReturns {
 	valueTextTransform?: string;
 	fontSize?: string;
 	fw?: number;
+	name?: string;
+}
+/**
+ * Formatted agency applicants list
+ */
+export interface IAgencyApplicants extends IElasticResponse {
+	docs: IAgencyApplicant[];
 }

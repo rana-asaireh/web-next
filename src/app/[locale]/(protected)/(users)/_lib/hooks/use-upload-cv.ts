@@ -24,13 +24,13 @@ export const useUploadCv = ({
 	isUploadCvModalOpened,
 	closeUploadCvModal
 }: {
-	jobPostId?: string;
+	jobPostId: string;
 	agencyId: string;
 	isUploadCvModalOpened: boolean;
 	closeUploadCvModal: () => void;
 }): IUploadCvReturn => {
 	const t = useTranslations('agency');
-	const [isAddCertificateModalOpened, {open: openAddCertificateModal, close: closeAddCertificateModal}] =
+	const [isSubmitCertificateModalOpened, {open: openSubmitCertificateModal, close: closeSubmitCertificateModal}] =
 		useDisclosure(false);
 	const [certificateData, setCertificateData] = useState<IUpdateCertificateData>({
 		certificate: '',
@@ -63,7 +63,6 @@ export const useUploadCv = ({
 	useEffect(() => {
 		return () => {
 			methods.reset({});
-			resetErrors();
 		};
 	}, [isUploadCvModalOpened]);
 
@@ -91,13 +90,13 @@ export const useUploadCv = ({
 				message: t('cv_uploaded_successfully')
 			});
 			await revalidateByBaseApiKeys({keysToRevalidate: [AGENCY_APIS.GET_SHEARED_JOBS({agencyId})]});
-			closeUploadCvModal?.();
+			closeUploadCvModal();
 		} catch (error) {
 			setErrors(error as Error);
 		}
 	};
 	const handleUpdateCertificate = ({index, data}: {index: number; data: ICertificatesData}): void => {
-		openAddCertificateModal();
+		openSubmitCertificateModal();
 		setCertificateData({...data, index});
 	};
 
@@ -106,9 +105,9 @@ export const useUploadCv = ({
 		inputSchema,
 		onSubmit,
 		error,
-		closeAddCertificateModal,
-		openAddCertificateModal,
-		isAddCertificateModalOpened,
+		closeSubmitCertificateModal,
+		openSubmitCertificateModal,
+		isSubmitCertificateModalOpened,
 		addCertificate,
 		removeCertificate,
 		updateCertificate,
