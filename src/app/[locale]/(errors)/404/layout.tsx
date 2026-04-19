@@ -8,11 +8,7 @@ import {useScreen} from '@bloovo/web-core/hooks';
 import KbMainFooter from '@theme/_lib/components/kb-main-footer/kb-main-footer';
 import KbTestingModeBanner from '@theme/_lib/components/kb-main-layout/kb-testing-mode-banner';
 
-const ErrorsLayout = ({
-	children
-}: {
-	children: React.ReactNode;
-}): React.ReactNode => {
+const ErrorsLayout = ({children}: {children: React.ReactNode}): React.ReactNode => {
 	const {isSmallScreen} = useScreen();
 
 	return (
