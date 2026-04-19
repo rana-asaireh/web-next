@@ -1,9 +1,10 @@
-import React, {memo, ReactNode} from 'react';
-import {Box, Flex, Skeleton, Stack} from '@mantine/core';
-import DashboardVacancyAnalyticsDetailsHeader from '@dashboard/dashboard-vacancy-analytics-details/dashboard-vacancy-analytics-details-header/dashboard-vacancy-analytics-details-header';
-import {KbNoResultWrapper, KbTable} from '@bloovo/web-core/ui';
+import {ReactNode} from 'react';
+import {Center, Flex, Stack} from '@mantine/core';
+import DashboardVacancyAnalyticsDetailsHeader from '@dashboard/_lib/components/dashboard-vacancy-analytics-details/dashboard-vacancy-analytics-details-header';
+import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
-import useDashboardVacancyAnalyticsDetailsData from '../../hooks/use-dashboard-vacancy-analytics-details-data';
+import useDashboardVacancyAnalyticsDetailsData from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details-data';
+import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 
 const DashboardVacancyAnalyticsDetails = ({
 	searchParams
@@ -15,13 +16,28 @@ const DashboardVacancyAnalyticsDetails = ({
 	return (
 		<Stack>
 			<DashboardVacancyAnalyticsDetailsHeader />
-			{!isLoading && <KbTable tableRows={body} tableHead={head}></KbTable>}
-			{!isLoading && !body?.length && (
-				<Box h={500}>
+
+			{!isLoading && !body?.length ? (
+				<Center mih="80vh">
 					<KbNoResultWrapper />
-				</Box>
+				</Center>
+			) : (
+				<KbTable
+					tableRows={body}
+					tableHead={head}
+					isLoading={isLoading}
+					layout="auto"
+					verticalSpacing="md"
+					horizontalSpacing="md"
+					striped
+					styles={{
+						th: {
+							backgroundColor: '#fff',
+							fontWeight: 600
+						}
+					}}
+				/>
 			)}
-			{isLoading && <Skeleton w={'100%'} h={500} />}
 
 			{!!pages && (
 				<Flex justify="flex-end" mt="lg">
@@ -32,4 +48,4 @@ const DashboardVacancyAnalyticsDetails = ({
 	);
 };
 
-export default memo(DashboardVacancyAnalyticsDetails);
+export default DashboardVacancyAnalyticsDetails;

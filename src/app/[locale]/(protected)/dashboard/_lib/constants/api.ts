@@ -11,7 +11,7 @@ export const API_LINKS = {
 	CANDIDATE_SEARCH: `${BASE}/total-keyword-search`,
 
 	/** Used by: DashboardVacanciesAnalytics, DashboardVacancyAnalyticsDetails */
-	VACANCIES_ANALYSIS: `${BASE}/vacancies-country-city`,
+	VACANCIES_ANALYSIS: `${BASE}/vacancies-analysis`,
 
 	/** Used by: useDashboardJobsVsApplications */
 	APPLICATION_STATS: `${BASE}/jobs-vs-applications`,

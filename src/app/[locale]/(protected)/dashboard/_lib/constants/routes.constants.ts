@@ -1,8 +1,9 @@
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {UserType} from '@users/_lib/models/user.type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {isAllowedToAccessDashboardJobAnalytics} from '@users/admin/dashboard/job-analytics/_guards/guards';
+import {isAllowedToAccessDashboardJobAnalytics} from '@dashboard/job-analytics/_guards/guards';
 import {isAllowedToAccessDashboardCandidateAnalytics} from '@users/admin/dashboard/candidate-analytics/_guards/guard';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD: '/admin/dashboard',
@@ -10,7 +11,7 @@ export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD_CANDIDATE_ANALYTICS: '/admin/dashboard/candidate-analytics',
 	ADMIN_DASHBOARD_JOB_REQUISITIONS: '/admin/dashboard/job-requisitions',
 	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/job-analytics/top-key-words-searched',
-	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS: '/admin/dashboard/job-analytics/vacancy-details',
+	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS: '/dashboard/job-analytics/vacancy-details',
 	ADMIN_DASHBOARD_RECRUITER_CONVERSIONS: '/admin/dashboard/job-analytics/recruiter-conversions'
 };
 export const DASHBOARD_ROUTES = {
@@ -34,9 +35,9 @@ export const DASHBOARD_ROUTES = {
 	VACANCIES_ANALYTICS_DETAILS: (userType?: UserType | undefined): string => {
 		switch (userType) {
 			case USER_TYPE.ADMIN:
-				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS;
+				return getRouteWithLocale({route: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS});
 			default:
-				return '/admin/dashboard/job-analytics/vacancy-details';
+				return getRouteWithLocale({route: '/dashboard/job-analytics/vacancy-details'});
 		}
 	},
 	RECRUITER_CONVERSIONS: (userType?: UserType | undefined): string => {

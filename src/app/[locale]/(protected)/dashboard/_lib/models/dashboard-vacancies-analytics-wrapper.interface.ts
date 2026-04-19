@@ -1,6 +1,12 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbSegmentedControl, InputSchema, IKbTableHead, IKbTableRow, IKbTableBodyRow} from '@bloovo/web-core/ui';
-import {FieldValues} from 'react-hook-form';
+import {
+	IKbSegmentedControl,
+	InputSchema,
+	IKbTableHead,
+	IKbTableRow,
+	IKbTableBodyRow,
+	IElasticResponse
+} from '@bloovo/web-core/ui';
 
 export interface Vacancies {
 	value: number;
@@ -15,7 +21,6 @@ export interface IDashboardVacanciesAnalysisBucket {
 	filledVacancies?: Vacancies;
 	unfilledVacancies?: Vacancies;
 	totalVacancies?: Vacancies;
-	// Legacy keys
 	filled_vacancies?: number;
 	unfilled_vacancies?: number;
 	closed_vacancies?: number;
@@ -25,7 +30,7 @@ export interface IDashboardVacanciesAnalysisBucket {
 
 export type AllCitiesOrCountries = Omit<IDashboardVacanciesAnalysisBucket, 'name'> & {total: number | Vacancies};
 
-export interface IDashboardVacanciesAnalysis {
+export interface IDashboardVacanciesAnalysis extends IElasticResponse {
 	doc_count_error_upper_bound?: number;
 	sum_other_doc_count?: number;
 	buckets?: IDashboardVacanciesAnalysisBucket[];
@@ -99,6 +104,4 @@ export interface IDashboardVacancyDetails {
 	getFormattedAllCountriesOrCities: (
 		allCitiesOrCountriesInfo: IKbTableRow | undefined
 	) => IDashboardVacanciesAnalysisBucket;
-	resolveVacancyAnalyticsPageNumber: ({searchParamsPage}: {searchParamsPage: number}) => string;
-	checkIfFormValuesAreDifferentFromQueryParams: ({watchedFields}: {watchedFields: FieldValues}) => boolean;
 }
