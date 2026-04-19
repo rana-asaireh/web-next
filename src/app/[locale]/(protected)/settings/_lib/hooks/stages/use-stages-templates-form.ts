@@ -24,8 +24,10 @@ export const useStagesTemplatesForm = ({
 		defaultLanguage,
 		isLoading: isLoadingLanguages
 	} = useLanguages({shouldHitApi: isOpenTemplateModal});
-
-	const inputSchemas = getStageTemplateFormInputSchema({t, locale, languages});
+	const languagesForInputSchema = (['EN', 'AR'] as const).flatMap((code) =>
+		languages.filter((lang) => lang.abbreviation?.toUpperCase() === code)
+	);
+	const inputSchemas = getStageTemplateFormInputSchema({t, locale, languages: languagesForInputSchema});
 
 	const methods = useZodForm<IStageTemplateFormValues>({
 		inputSchema: inputSchemas
@@ -40,10 +42,13 @@ export const useStagesTemplatesForm = ({
 
 	const onSubmit = async (values: IStageTemplateFormValues) => {
 		const name = getFieldTranslation({field: values, locale: defaultLanguage?.abbreviation || 'EN'});
+		const translations = {...template?.translations, ...values.translations};
+
 		await submitStageTemplate({
 			actionType,
 			payload: {
 				...values,
+				translations,
 				...(template ? {stage_template_id: template?._id || ''} : {}),
 				name
 			},
