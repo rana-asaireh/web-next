@@ -36,7 +36,10 @@ export const SharedDocumentsCard = ({
 					<KbTruncatedText tooltipText={description} textSchema={{c: 'misc.5', size: 'sm'}}>
 						{description}
 					</KbTruncatedText>
-					<KbTruncatedText tooltipText={updated_at} textSchema={{c: 'misc.5', size: 'sm'}}>
+					<KbTruncatedText
+						tooltipText={formatDate({dateString: updated_at, locale})}
+						textSchema={{c: 'misc.5', size: 'sm'}}
+					>
 						{formatDate({dateString: updated_at, locale})}
 					</KbTruncatedText>
 				</Flex>
