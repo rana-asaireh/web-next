@@ -18,7 +18,10 @@ export const useSelectedTemplate = (): IUseSelectedTemplate => {
 
 	const handleAddTemplate = (): void => {
 		setSelectedTemplate(null);
-		setIsCreating(true);
+		setIsCreating(false);
+		queueMicrotask(() => {
+			setIsCreating(true);
+		});
 	};
 
 	const stopCreating = (): void => {

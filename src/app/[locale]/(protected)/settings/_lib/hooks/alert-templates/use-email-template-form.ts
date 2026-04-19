@@ -169,6 +169,8 @@ export const useEmailTemplateForm = ({
 	useEffect(() => {
 		methods.reset({...getFormData()});
 		setIsPreviewOpen(false);
+		setError(null);
+		setIsSubmitting(false);
 	}, [selectedTemplate, isAddTemplateMode, languages, alertType]);
 
 	const successMessages: Record<string, string> = {
