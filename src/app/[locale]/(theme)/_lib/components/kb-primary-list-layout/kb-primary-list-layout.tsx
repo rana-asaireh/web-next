@@ -77,7 +77,7 @@ const KbPrimaryListLayout = ({
 	customPageKey = 'page',
 	numberOfLoadingActions,
 	updateOnSubmit,
-	withSearch = false
+	withSearch = true
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 
