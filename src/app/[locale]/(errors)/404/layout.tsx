@@ -14,7 +14,7 @@ const ErrorsLayout = ({children}: {children: React.ReactNode}): React.ReactNode 
 	return (
 		<AppShell bg={LAYOUT_COLORS.BODY_BG} header={{height: 85}}>
 			<KbTestingModeBanner />
-			<Container size={isSmallScreen ? 'sm' : 'lg'} data-kb-filled-layout="true">
+			<Container size={isSmallScreen ? 'sm' : 'lg'}>
 				<KbMainHeader />
 				<AppShell.Main bg="body">
 					<Flex direction="column">{children}</Flex>
