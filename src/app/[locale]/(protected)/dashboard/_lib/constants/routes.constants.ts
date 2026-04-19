@@ -10,7 +10,7 @@ export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD_JOB_ANALYTICS: '/dashboard/job-analytics',
 	ADMIN_DASHBOARD_CANDIDATE_ANALYTICS: '/admin/dashboard/candidate-analytics',
 	ADMIN_DASHBOARD_JOB_REQUISITIONS: '/admin/dashboard/job-requisitions',
-	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/admin/dashboard/job-analytics/top-key-words-searched',
+	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/dashboard/job-analytics/top-keywords-searched',
 	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS: '/dashboard/job-analytics/vacancy-details',
 	ADMIN_DASHBOARD_RECRUITER_CONVERSIONS: '/admin/dashboard/job-analytics/recruiter-conversions'
 };
@@ -27,9 +27,9 @@ export const DASHBOARD_ROUTES = {
 	TOP_KEYWORDS_SEARCH: (userType?: UserType | undefined): string => {
 		switch (userType) {
 			case USER_TYPE.ADMIN:
-				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH;
+				return getRouteWithLocale({route: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH});
 			default:
-				return '/admin/dashboard/job-analytics/top-key-words-searched';
+				return getRouteWithLocale({route: '/dashboard/job-analytics/top-keywords-searched'});
 		}
 	},
 	VACANCIES_ANALYTICS_DETAILS: (userType?: UserType | undefined): string => {

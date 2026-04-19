@@ -6,7 +6,7 @@ import {useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import {formatNumber} from '@bloovo/web-core/utils';
 import {KbButton, KbNoResultWrapper, KbStatisticCard} from '@bloovo/web-core/ui';
-import useDashboardTopKeywordsSearch from '../../hooks/use-dashboard-top-keywords-search';
+import useDashboardTopKeywordsSearch from '@dashboard/_lib/hooks/use-dashboard-top-keywords-search';
 
 const DashboardTopKeyWordsSearch = (): ReactNode => {
 	const t = useTranslations('dashboard');

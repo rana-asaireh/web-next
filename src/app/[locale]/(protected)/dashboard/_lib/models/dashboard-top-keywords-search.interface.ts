@@ -1,8 +1,3 @@
-export interface IDashboardTopKeywordBucket {
-	key: string;
-	doc_count: number;
-}
-
 export interface IDashboardTopKeywordsSearch {
 	search?: {
 		total_searches: number;
@@ -11,15 +6,17 @@ export interface IDashboardTopKeywordsSearch {
 				_id: string;
 				count: number;
 			}[];
+			totalDocs?: number;
+			limit?: number;
+			page?: number;
+			totalPages?: number;
+			pagingCounter?: number;
+			hasPrevPage?: boolean;
+			hasNextPage?: boolean;
+			prevPage?: number | null;
+			nextPage?: number | null;
 		};
 	};
-	topKeyword?: {
-		buckets: IDashboardTopKeywordBucket[];
-	};
-	totalDocs?: {
-		value?: number;
-	};
-	total_searches?: number;
 }
 
 export interface IUseDashboardTopKeywordsSearch {
