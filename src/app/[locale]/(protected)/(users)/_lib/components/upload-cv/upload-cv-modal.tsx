@@ -29,9 +29,9 @@ export const UploadCvModal = ({
 		inputSchema,
 		onSubmit,
 		error,
-		closeAddCertificateModal,
-		openAddCertificateModal,
-		isAddCertificateModalOpened,
+		closeSubmitCertificateModal,
+		openSubmitCertificateModal,
+		isSubmitCertificateModalOpened,
 		addCertificate,
 		removeCertificate,
 		updateCertificate,
@@ -104,9 +104,9 @@ export const UploadCvModal = ({
 								<SubmitCertificateModal
 									addCertificate={addCertificate}
 									updateCertificate={updateCertificate}
-									isAddCertificateModalOpened={isAddCertificateModalOpened}
-									openAddCertificateModal={openAddCertificateModal}
-									closeAddCertificateModal={closeAddCertificateModal}
+									isSubmitCertificateModalOpened={isSubmitCertificateModalOpened}
+									openSubmitCertificateModal={openSubmitCertificateModal}
+									closeSubmitCertificateModal={closeSubmitCertificateModal}
 									certificateData={certificateData}
 									setCertificateData={setCertificateData}
 									handlerComponent={
@@ -117,7 +117,7 @@ export const UploadCvModal = ({
 												fullWidth: false,
 												variant: 'light'
 											}}
-											onClick={openAddCertificateModal}
+											onClick={openSubmitCertificateModal}
 										/>
 									}
 								/>

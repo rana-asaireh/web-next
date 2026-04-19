@@ -9,7 +9,7 @@ export const useSubmitCertificateModal = ({
 	setCertificateData,
 	addCertificate,
 	updateCertificate,
-	closeAddCertificateModal
+	closeSubmitCertificateModal
 }: ICertificateModalBase): ICertificateModalReturn => {
 	const t = useTranslations('users_list');
 	const inputSchema = addCertificatesSchema({t});
@@ -42,7 +42,7 @@ export const useSubmitCertificateModal = ({
 		}
 		setCertificateData(defaultValues);
 		addCertificateMethods.reset();
-		closeAddCertificateModal();
+		closeSubmitCertificateModal();
 	};
 
 	return {

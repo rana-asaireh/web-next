@@ -12,8 +12,8 @@ import {ICertificateModalProps} from '@users/_lib/models/user.interface';
 export const SubmitCertificateModal = ({
 	addCertificate,
 	updateCertificate,
-	closeAddCertificateModal,
-	isAddCertificateModalOpened,
+	isSubmitCertificateModalOpened,
+	closeSubmitCertificateModal,
 	certificateData,
 	setCertificateData,
 	handlerComponent
@@ -22,7 +22,7 @@ export const SubmitCertificateModal = ({
 		certificateData,
 		addCertificate,
 		updateCertificate,
-		closeAddCertificateModal,
+		closeSubmitCertificateModal,
 		setCertificateData
 	});
 	const {isUploading, onFileUploadStart, onFileUploadEnd} = useFileUpload();
@@ -41,7 +41,7 @@ export const SubmitCertificateModal = ({
 				}}
 				onSubmitClick={addCertificateMethods.handleSubmit(handleSubmitCertificate, handleFormErrors)}
 				onCloseModal={() => {
-					closeAddCertificateModal();
+					closeSubmitCertificateModal();
 					setCertificateData({
 						certificate: '',
 						document: '',
@@ -51,7 +51,7 @@ export const SubmitCertificateModal = ({
 						index: -1
 					});
 				}}
-				opened={isAddCertificateModalOpened}
+				opened={isSubmitCertificateModalOpened}
 			>
 				<FormProvider {...addCertificateMethods}>
 					<form onSubmit={addCertificateMethods.handleSubmit(handleSubmitCertificate, handleFormErrors)}>
