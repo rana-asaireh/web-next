@@ -1057,17 +1057,6 @@
 			}
 		},
 		{
-			"key": "currency_exchange",
-			"translations": {
-				"AR": {
-					"name": "صرف العملات"
-				},
-				"EN": {
-					"name": "Currency Exchange"
-				}
-			}
-		},
-		{
 			"key": "benefits_and_deductions",
 			"translations": {
 				"AR": {
@@ -1086,6 +1075,17 @@
 				},
 				"EN": {
 					"name": "Alert Templates"
+				}
+			}
+		},
+		{
+			"key": "languages",
+			"translations": {
+				"AR": {
+					"name": "اللغات"
+				},
+				"EN": {
+					"name": "Languages"
 				}
 			}
 		}

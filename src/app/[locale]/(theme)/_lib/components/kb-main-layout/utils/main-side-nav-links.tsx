@@ -174,9 +174,11 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('languages'),
 			icon: IconWorld,
-			route: SYSTEM_ADMIN_ROUTES.LANGUAGES,
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_ROUTES.LANGUAGES
+			}),
 			...SYSTEM_ADMIN_PERMISSIONS.canViewLanguagesTab(),
-			routesToActivate: []
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.LANGUAGES]
 		},
 		{
 			label: t('email_log'),
