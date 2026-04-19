@@ -62,6 +62,7 @@ import {COMPANIES_PERMISSIONS} from '@company/_lib/permissions/company.permissio
 import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {ALERT_TEMPLATES_ROUTES} from './alert-templates.constant';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -363,10 +364,8 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('alert_templates'),
-			route: getRouteWithLocale({
-				route: ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES
-			}),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES],
+			route: getRouteWithLocale({route: ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES}),
+			routesToActivate: [ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES],
 			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewAlertTemplatesSettingsPage({
 				user
 			})
