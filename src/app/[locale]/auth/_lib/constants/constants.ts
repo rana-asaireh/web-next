@@ -1,4 +1,11 @@
+import {getAdminDefaultPagePath, getAgencyDefaultPagePath} from '@auth/_lib/utils/default-routes';
+import {getCompanyDefaultPagePath} from '@auth/_lib/utils/default-routes';
+import {getJobSeekerDefaultPagePath} from '@auth/_lib/utils/default-routes';
 import {IKbPasswordAcceptanceListItem} from '@bloovo/web-core/inputs';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+import {SYSTEM_ADMIN_ROUTES} from '@system-admin/_lib/constants/routes.constants';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export const LOGIN_COOKIE_EXPIRATION_PERIOD = 60 * 60 * 24 * 30;
 
@@ -23,3 +30,13 @@ export const PASSWORD_LENGTH_STRENGTH_NUMBERS = {
 };
 
 export const PASSWORD_REGEX_PATTERN: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+export const USER_DEFAULT_PAGE_MAP = {
+	[USER_TYPE.ADMIN]: ({user, websiteSettings}: {user: IUserFullData; websiteSettings: IWebsiteSettings}): string =>
+		getAdminDefaultPagePath({user, websiteSettings}),
+	[USER_TYPE.JOBSEEKER]: ({user}: {user: IUserFullData}): string => getJobSeekerDefaultPagePath({user}),
+	[USER_TYPE.COMPANY]: ({user, websiteSettings}: {user: IUserFullData; websiteSettings: IWebsiteSettings}): string =>
+		getCompanyDefaultPagePath({user, websiteSettings}),
+	[USER_TYPE.AGENCY]: ({user}: {user: IUserFullData}): string => getAgencyDefaultPagePath({user}),
+	[USER_TYPE.SYSTEM]: (): string => SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS
+};

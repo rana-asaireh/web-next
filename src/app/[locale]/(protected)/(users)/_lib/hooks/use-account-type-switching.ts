@@ -3,7 +3,7 @@ import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {IUserApiResponse} from '@users/_lib/models/user.interface';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {handleUserStateUpdate} from '@users/_lib/utils/user-switch';
-import {useRouter} from 'next/navigation';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 /**
  * Custom hook for handling user account type switching functionality.
@@ -18,7 +18,7 @@ export const useAccountTypeSwitching = (): {
 	toggleUserAccountType: () => Promise<void>;
 } => {
 	const {userLightData} = useCurrentUserContext();
-	const router = useRouter();
+	const {settings} = useWebsiteSettings();
 	/**
 	 * Toggles user account type between admin and jobseeker.
 	 * This allows admins to switch to a jobseeker view and vice versa,
@@ -33,7 +33,7 @@ export const useAccountTypeSwitching = (): {
 		await handleUserStateUpdate({
 			userSwitchResponse: apiResponse,
 			currentUserData: userLightData,
-			router
+			websiteSettings: settings!
 		});
 	};
 
