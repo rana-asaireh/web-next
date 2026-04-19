@@ -134,10 +134,10 @@ export const useSystemLanguageActions = ({
 	};
 
 	const successMessageMap: Record<ActionType, (name: string) => string> = {
-		create: (name) => t('course_created_successfully', {name}),
-		update: (name) => t('course_updated_successfully', {name}),
-		delete: (name) => t('course_deleted_successfully', {name}),
-		restore: (name) => t('course_restored_successfully', {name})
+		create: (name) => t('added_successfully', {name}),
+		update: (name) => t('updated_successfully', {name}),
+		delete: (name) => t('deleted_successfully', {name}),
+		restore: (name) => t('restored_successfully', {name})
 	};
 	const getSuccessMessage = ({actionType, name}: {actionType: ActionType; name: string}): string => {
 		return successMessageMap[actionType](name);
