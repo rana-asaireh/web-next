@@ -7,6 +7,7 @@ import {AGENCY_APIS} from '@agency/_lib/constants/apis';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {IUseAgencyListActionsReturn, AgencyActionType, IAgency} from '@agency/_lib/models/agency.interface';
 import {useError} from '@bloovo/web-core/hooks';
+import {useRouter} from 'next/navigation';
 
 /**
  * Hook for managing agency actions like create, update, delete, and restore.
@@ -25,6 +26,7 @@ export const useAgencyListActions = ({
 }): IUseAgencyListActionsReturn => {
 	const t = useTranslations('agency');
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const router = useRouter();
 	const {setErrors} = useError();
 
 	const agencyActions = () => {
@@ -54,7 +56,15 @@ export const useAgencyListActions = ({
 		};
 	};
 
-	const onSubmit = async ({formValue, actionType}: {formValue: FieldValues; actionType: AgencyActionType}) => {
+	const onSubmit = async ({
+		formValue,
+		actionType,
+		fromDetails
+	}: {
+		formValue: FieldValues;
+		actionType: AgencyActionType;
+		fromDetails?: boolean;
+	}) => {
 		setIsSubmitting(true);
 		try {
 			const actions = agencyActions();
@@ -64,11 +74,13 @@ export const useAgencyListActions = ({
 			showSuccessToast({
 				message: getSuccessMessage({actionType, agency: formValue as IAgency})
 			});
-
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [AGENCY_APIS.SEARCH({queryString})]
+				keysToRevalidate: [AGENCY_APIS.SEARCH({queryString})],
+				revalidate: fromDetails || undefined
 			});
-
+			if (fromDetails) {
+				router.back();
+			}
 			closeModal?.();
 		} catch (error) {
 			setErrors(error as Errors);

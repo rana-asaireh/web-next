@@ -69,7 +69,15 @@ export interface IUseAgencyListReturn {
  */
 export interface IUseAgencyListActionsReturn {
 	isSubmitting: boolean;
-	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: AgencyActionType}) => Promise<void>;
+	onSubmit: ({
+		formValue,
+		actionType,
+		fromDetails
+	}: {
+		formValue: FieldValues;
+		actionType: AgencyActionType;
+		fromDetails?: boolean;
+	}) => Promise<void>;
 }
 
 /**

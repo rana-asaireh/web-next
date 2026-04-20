@@ -27,10 +27,10 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 	const {userFullData} = useCurrentUserContext();
 	const [opened, {open, close}] = useDisclosure(false);
 	const searchParams = useSearchParams();
-	const {onSubmit} = useAgencyListActions({});
 	const searchParamsUrl = new URLSearchParams(searchParams);
 	if (!searchParamsUrl.get('page')) searchParamsUrl.set('page', '1');
 	const queryString = searchParamsUrl.toString();
+	const {onSubmit} = useAgencyListActions({queryString});
 	const {type: userType} = userFullData as IUserFullData;
 	const isAdminUser = isAdmin({userType});
 
@@ -77,7 +77,8 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 							onClickDeleteButton={({item, actionType}) =>
 								onSubmit({
 									formValue: item,
-									actionType: actionType as AgencyActionType
+									actionType: actionType as AgencyActionType,
+									fromDetails: true
 								})
 							}
 							requiredPermissions={{
