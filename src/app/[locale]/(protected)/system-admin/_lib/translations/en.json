@@ -19,6 +19,8 @@
 		"created_on": "Created on",
 		"created_successfully": "Currency exchange created successfully",
 		"updated_successfully": "Currency exchange updated successfully",
+		"value_should_be_min_or_more": "Minimum value should be {value} or more",
+		"value_should_be_max_or_less": "Maximum value should be {value} or less",
 		"restore_title": "",
 		"restore_content": ""
 	},

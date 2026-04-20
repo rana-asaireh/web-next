@@ -20,7 +20,9 @@ export const useCurrencyExchangeForm = ({
 	const t = useTranslations('currency_exchange');
 	const locale = useLocale();
 	const methods = useZodForm<ICurrencyExchangeFormValues>({
-		inputSchema: getCurrencyExchangeFormSchema({t, isEdit: Boolean(initialValue), locale})
+		inputSchema: getCurrencyExchangeFormSchema({t, isEdit: Boolean(initialValue), locale}),
+		validateDependencyFields: true,
+		mode: 'onChange'
 	});
 	const {reset} = methods;
 

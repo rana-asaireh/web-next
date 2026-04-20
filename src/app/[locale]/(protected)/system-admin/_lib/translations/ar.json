@@ -19,6 +19,8 @@
 		"created_on": "تاريخ الإنشاء",
 		"created_successfully": "تم إنشاء تحويل العملة بنجاح",
 		"updated_successfully": "تم تحديث تحويل العملة بنجاح",
+		"value_should_be_min_or_more": "يجب أن تكون القيمة الدنيا {value} أو أكثر",
+		"value_should_be_max_or_less": "يجب أن تكون القيمة القصوى {value} او أقل ",
 		"restore_title": "",
 		"restore_content": ""
 	},
