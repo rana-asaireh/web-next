@@ -27,7 +27,11 @@ export const SurveyBuilderListPreviewWithLayout: React.FC<ISurveyBuilderListPrev
 	const {settings} = useWebsiteSettings();
 	const templateVariables = {
 		company_name: settings?.company_name || '',
-		logo: <KbLogo />,
+		logo: (
+			<Box my="md">
+				<KbLogo />
+			</Box>
+		),
 		content: (
 			<FeedBackForm
 				categories={categories}

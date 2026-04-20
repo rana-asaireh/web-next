@@ -1,3 +1,4 @@
+import {Box} from '@mantine/core';
 import {useLocale} from 'next-intl';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
@@ -26,7 +27,11 @@ export const useSurveyBuilderThemePreviewLayout = ({
 
 	const surveyBuilderThemeVariables = {
 		company_name: companyName,
-		logo: <KbLogo />,
+		logo: (
+			<Box my="md">
+				<KbLogo />
+			</Box>
+		),
 		content: <SurveyBuilderThemeForm methods={methods} themeContent={themeContent} />
 	};
 
