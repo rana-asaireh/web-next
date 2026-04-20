@@ -119,7 +119,8 @@ export const getAllCountriesOrCitiesInfo = ({
 		t,
 		vacancy_analysis_type
 	});
-	const totalValue = (allCitiesOrCountries?.total as Vacancies)?.value ?? (allCitiesOrCountries?.total as number);
+	const {total, filledVacancies, unfilledVacancies, closed_vacancies, open_vacancies} = allCitiesOrCountries ?? {};
+	const totalValue = (total as Vacancies)?.value ?? (total as number);
 	const shouldAddAllCountriesOrCities = !!totalValue;
 
 	return shouldAddAllCountriesOrCities
@@ -127,17 +128,11 @@ export const getAllCountriesOrCitiesInfo = ({
 				{key: 'name', value: allCountriesAndCitiesName},
 				{
 					key: 'filledVacancies',
-					value:
-						(allCitiesOrCountries?.filledVacancies as Vacancies)?.value ??
-						allCitiesOrCountries?.filledVacancies ??
-						allCitiesOrCountries?.closed_vacancies
+					value: (filledVacancies as Vacancies)?.value ?? filledVacancies ?? closed_vacancies
 				},
 				{
 					key: 'unfilledVacancies',
-					value:
-						(allCitiesOrCountries?.unfilledVacancies as Vacancies)?.value ??
-						allCitiesOrCountries?.unfilledVacancies ??
-						allCitiesOrCountries?.open_vacancies
+					value: (unfilledVacancies as Vacancies)?.value ?? unfilledVacancies ?? open_vacancies
 				}
 			]
 		: undefined;

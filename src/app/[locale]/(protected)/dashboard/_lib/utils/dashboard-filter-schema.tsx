@@ -285,11 +285,11 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 			options: ({data}): IKbOption[] => {
 				const statuses = (data as Array<ITranslatedEntity>) || [];
 
-				return statuses.map((status) => ({
-					id: status._id,
-					value: status._id,
-					label: getFieldTranslation({field: status, locale})
-				}));
+				return statuses.map((status) => {
+					const {_id} = status;
+
+					return {id: _id, value: _id, label: getFieldTranslation({field: status, locale})};
+				});
 			},
 			filterConfig: {
 				accordianLabel: 'job_status'
@@ -308,15 +308,15 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 			options: ({data}): IKbOption[] => {
 				const jobs = (data as Array<ITranslatedEntity>) || [];
 
-				return jobs.map((job) => ({
-					id: job._id,
-					value: job._id,
-					label: getFieldTranslation({
-						field: job,
-						translationKey: 'job_title',
-						locale
-					})
-				}));
+				return jobs.map((job) => {
+					const {_id} = job;
+
+					return {
+						id: _id,
+						value: _id,
+						label: getFieldTranslation({field: job, translationKey: 'job_title', locale})
+					};
+				});
 			},
 			filterConfig: {
 				accordianLabel: 'job_title'
@@ -335,14 +335,11 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 			options: ({data}): IKbOption[] => {
 				const orgs = (data as Array<ITranslatedEntity>) || [];
 
-				return orgs.map((org) => ({
-					id: org._id,
-					value: org._id,
-					label: getFieldTranslation({
-						field: org,
-						locale
-					})
-				}));
+				return orgs.map((org) => {
+					const {_id} = org;
+
+					return {id: _id, value: _id, label: getFieldTranslation({field: org, locale})};
+				});
 			},
 			filterConfig: {
 				accordianLabel: 'org_structure'

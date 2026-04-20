@@ -48,7 +48,7 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 								tooltipProps={{
 									wrapperStyle: {
 										direction,
-										right: '0px',
+										right: 0,
 										width: 220
 									}
 								}}

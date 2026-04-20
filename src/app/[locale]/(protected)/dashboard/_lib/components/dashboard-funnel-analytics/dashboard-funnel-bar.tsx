@@ -2,13 +2,12 @@ import {Box, Text, useDirection} from '@mantine/core';
 import {DashboardFunnelBarProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 import {getFunnelBarBgColor, getFunnelBarTextColor} from '@dashboard/_lib/utils/dashboard-funnel-analytics';
 
-const DashboardFunnelBar = ({item, index}: DashboardFunnelBarProps): React.ReactNode => {
+const DashboardFunnelBar = ({item, index, isLast}: DashboardFunnelBarProps): React.ReactNode => {
 	const {dir} = useDirection();
 	const isRtl = dir === 'rtl';
 	const barBgColor = getFunnelBarBgColor({index, order: item.order});
 	const barTextColor = getFunnelBarTextColor({index, order: item.order});
-	const isJD = item.label === 'JD';
-	const barWidth = isJD ? 100 : item.percentage > 0 ? item.percentage : 5;
+	const barWidth = isLast ? 100 : item.percentage > 0 ? item.percentage : 5;
 
 	return (
 		<Box
@@ -19,7 +18,7 @@ const DashboardFunnelBar = ({item, index}: DashboardFunnelBarProps): React.React
 			w={`${barWidth}%`}
 			miw={110}
 			style={{
-				borderRadius: isJD ? '6px' : isRtl ? '6px 0px 0px 6px' : '0px 6px 6px 0px',
+				borderRadius: isLast ? '6px' : isRtl ? '6px 0 0 6px' : '0 6px 6px 0',
 				display: 'flex',
 				flexDirection: 'column',
 				justifyContent: 'center'

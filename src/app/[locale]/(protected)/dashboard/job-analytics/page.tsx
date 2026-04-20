@@ -2,11 +2,10 @@
 
 import {Box, Flex, Stack, Group} from '@mantine/core';
 import DashboardPublishedJobsBreakdownWrapper from '@dashboard/_lib/components/dashboard-published-jobs-breakdown-wrapper/dashboard-published-jobs-breakdown-wrapper';
-import {useTranslations} from 'next-intl';
-import {useDashboardLocale} from '@dashboard/_lib/hooks/use-dashboard-locale';
+import {useLocale, useTranslations} from 'next-intl';
 import DashboardActiveVacanciesBreakdownWrapper from '@dashboard/_lib/components/dashboard-active-vacancies-breakdown-wrapper/dashboard-active-vacancies-breakdown-wrapper';
 import DashboardExpiredVacanciesBreakdownWrapper from '@dashboard/_lib/components/dashboard-expired-vacancies-breakdown-wrapper/dashboard-expired-vacancies-breakdown-wrapper';
-import DashboardReportButton from '@dashboard/_lib/components/dashboard-report/dashboard-report-button';
+import DashboardReportModal from '@dashboard/_lib/components/dashboard-report/dashboard-report-modal';
 import {FormProvider, useForm} from 'react-hook-form';
 import {getDashboardDefaultValues} from '@dashboard/_lib/utils/dashboard';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
@@ -37,7 +36,7 @@ import {getDashboardFunnelAnalyticsTemplateSchema} from '@dashboard/_lib/utils/d
 
 const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const t = useTranslations('dashboard');
-	const locale = useDashboardLocale();
+	const locale = useLocale().toUpperCase();
 	const methods = useForm<IDashboardFormData>({
 		defaultValues: getDashboardDefaultValues()
 	});
@@ -126,6 +125,7 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 	return (
 		<Stack gap="xl">
 			<DashboardTabs
+				//TODO:: to be added directly inside
 				rightSection={
 					<Group gap="sm">
 						<KbButton
@@ -174,7 +174,7 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 													filterSchema={dashboardFilterSchema}
 													apiLink={API_LINKS.DASHBOARD_ACTIVITIES}
 												/>
-												<DashboardReportButton />
+												<DashboardReportModal />
 											</Flex>
 										)
 									}

@@ -2,16 +2,22 @@
 
 import {Stack} from '@mantine/core';
 import {useTranslations, useLocale} from 'next-intl';
+import {useDisclosure} from '@mantine/hooks';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useForm, FormProvider} from 'react-hook-form';
 import {getDashboardFunnelAnalyticsTemplateSchema} from '@dashboard/_lib/utils/dashboard-funnel-analytics-schema';
-import {IDashboardReportModalProps} from '@dashboard/_lib/models/dashboard.interface';
+import {getDashboardReportButtonSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
+import {useDashboardReport} from '@dashboard/_lib/hooks/use-dashboard-report';
+import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
 
-const DashboardReportModal = ({opened, onClose, onConfirm}: IDashboardReportModalProps): React.ReactNode => {
+const DashboardReportModal = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const tc = useTranslations('core');
 	const locale = useLocale();
+	const [opened, {open, close}] = useDisclosure(false);
+	const {exportData, loading} = useDashboardReport({t, onSuccess: close});
 	const methods = useForm<{stageTemplate: string}>({
 		defaultValues: {stageTemplate: ''}
 	});
@@ -23,27 +29,38 @@ const DashboardReportModal = ({opened, onClose, onConfirm}: IDashboardReportModa
 	templateSchema.label = t('stage_template');
 
 	const handleSubmit = methods.handleSubmit((data) => {
-		onConfirm({stageTemplate: data.stageTemplate});
+		exportData({stageTemplate: data.stageTemplate});
 	});
 
 	return (
-		<KbModal
-			opened={opened}
-			setOpened={onClose}
-			onCloseModal={onClose}
-			onSubmitClick={handleSubmit}
-			modalSchema={{
-				title: t('stage_template'),
-				closeIcon: true,
-				closeLabel: tc('close')
-			}}
-		>
-			<FormProvider {...methods}>
-				<Stack>
-					<KbInputsRenderer inputSchema={templateSchema} />
-				</Stack>
-			</FormProvider>
-		</KbModal>
+		<>
+			<KbProtected {...DASHBOARD_PERMISSIONS.canExportDashboardReport()}>
+				<KbButton
+					schema={{
+						...getDashboardReportButtonSchema({t}),
+						loading
+					}}
+					onClick={open}
+				/>
+			</KbProtected>
+			<KbModal
+				opened={opened}
+				setOpened={close}
+				onCloseModal={close}
+				onSubmitClick={handleSubmit}
+				modalSchema={{
+					title: t('stage_template'),
+					closeIcon: true,
+					closeLabel: tc('close')
+				}}
+			>
+				<FormProvider {...methods}>
+					<Stack>
+						<KbInputsRenderer inputSchema={templateSchema} />
+					</Stack>
+				</FormProvider>
+			</KbModal>
+		</>
 	);
 };
 

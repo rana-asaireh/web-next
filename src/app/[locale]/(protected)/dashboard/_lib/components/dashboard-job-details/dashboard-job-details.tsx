@@ -46,18 +46,18 @@ const DashboardJobDetails = ({
 	return (
 		<DashboardSortableList items={stats} onReorder={reorderStats} strategy={rectSortingStrategy}>
 			<Grid>
-				{stats.map((stat) => {
-					const config = statConfigs[stat.key];
+				{stats.map(({key, isHidden}, index) => {
+					const config = statConfigs[key];
 					if (!config) return null;
-					const isFullWidth = stat.key === 'total-referred';
+					const isFullWidth = index === stats.length - 1;
 
 					return (
-						<Grid.Col key={stat.key} span={isFullWidth ? 12 : {base: 12, sm: 6, md: 4}}>
+						<Grid.Col key={key} span={isFullWidth ? 12 : {base: 12, sm: 6, md: 4}}>
 							<DashboardDraggableWrapper
-								id={stat.key}
-								isHidden={stat.isHidden}
+								id={key}
+								isHidden={isHidden}
 								isEditMode={isEditMode}
-								onToggleVisibility={() => toggleStatVisibility(stat.key)}
+								onToggleVisibility={() => toggleStatVisibility(key)}
 							>
 								<KbStatisticCard
 									label={config.titleKey}

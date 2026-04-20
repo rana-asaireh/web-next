@@ -1,7 +1,38 @@
+import React from 'react';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {KbTruncatedText} from '@bloovo/web-core/ui';
+import {IModalColumnDef} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
+import {DropdownApiData, DropdownItem} from '@dashboard/_lib/models/common.types';
 
-type DropdownItem = string | Record<string, unknown>;
-type DropdownApiData = DropdownItem[] | {docs?: DropdownItem[]};
+export const buildModalTableRows = ({
+	rows,
+	resolvedColumns,
+	locale
+}: {
+	rows: Record<string, unknown>[];
+	resolvedColumns: IModalColumnDef[];
+	locale: string;
+}): {key: string; value: React.ReactNode}[][] | undefined => {
+	if (!rows.length) return undefined;
+
+	return rows.map((row) =>
+		resolvedColumns.map(({key, render}) => {
+			if (render) {
+				return {key, value: render(row, locale)};
+			}
+			const text = String(row[key] ?? '');
+
+			return {
+				key,
+				value: React.createElement(KbTruncatedText, {
+					tooltipText: text || '—',
+					textSchema: {size: 'md', c: 'misc.4', maw: 150},
+					children: text || '—'
+				})
+			};
+		})
+	);
+};
 
 export const mapDropdownOptions = ({
 	data,
@@ -15,10 +46,8 @@ export const mapDropdownOptions = ({
 
 	return list.map((item, index) => {
 		const itemRecord = item && typeof item === 'object' ? (item as Record<string, unknown>) : null;
-		const id =
-			(itemRecord?._id as string) ??
-			(itemRecord?.id as string) ??
-			(typeof item === 'string' ? item : `opt-${index}`);
+		const {_id, basic_details, job_title, title, name, label: itemLabel} = itemRecord ?? {};
+		const id = (_id as string) ?? (typeof item === 'string' ? item : `opt-${index}`);
 
 		const label =
 			typeof item === 'string'
@@ -28,11 +57,11 @@ export const mapDropdownOptions = ({
 						translationKey: 'job_title',
 						locale
 					}) ||
-					((itemRecord?.basic_details as Record<string, unknown>)?.title as string) ||
-					(itemRecord?.job_title as string) ||
-					(itemRecord?.title as string) ||
-					(itemRecord?.name as string) ||
-					(itemRecord?.label as string) ||
+					((basic_details as Record<string, unknown>)?.title as string) ||
+					(job_title as string) ||
+					(title as string) ||
+					(name as string) ||
+					(itemLabel as string) ||
 					String(id);
 
 		return {

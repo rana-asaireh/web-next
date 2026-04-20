@@ -1,6 +1,8 @@
-export interface IFunnelAnalysisStage {
+import {ITranslations} from '@bloovo/web-core/ui';
+
+export interface IFunnelAnalysisStage extends Record<string, unknown> {
 	name: string;
-	translations?: Record<string, {name?: string}>;
+	translations?: ITranslations;
 }
 
 export interface IFunnelAnalysisItem {

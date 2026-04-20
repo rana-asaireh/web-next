@@ -19,11 +19,10 @@ export const useDashboardRecruitmentConversions = (): IDashboardRecruitmentConve
 	const locale = useLocale();
 	const {userLightData} = useCurrentUserContext();
 	const [compareParams, setCompareParams] = useState<IRecruitmentCompareParams | null>(null);
-
 	const {control} = useFormContext<IDashboardFormData>();
-	const selectedRecruiters = (useWatch({control, name: 'rc_recruiters'}) as string[]) ?? [];
-	const selectedJobs = (useWatch({control, name: 'rc_jobs'}) as string[]) ?? [];
-
+	const [rawRecruiters, rawJobs] = useWatch({control, name: ['rc_recruiters', 'rc_jobs']});
+	const selectedRecruiters: string[] = (rawRecruiters as string[]) ?? [];
+	const selectedJobs: string[] = (rawJobs as string[]) ?? [];
 	const morePageUrl = DASHBOARD_ROUTES.RECRUITER_CONVERSIONS(userLightData?.type);
 
 	const queryString = useMemo(

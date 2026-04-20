@@ -65,7 +65,7 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 												tooltipProps={{
 													wrapperStyle: {
 														direction,
-														right: '0px',
+														right: 0,
 														maxWidth: 150
 													}
 												}}

@@ -14,8 +14,9 @@ import DashboardApplicantsAnalysisGender from './dashboard-applicants-analysis-g
 const DashboardApplicantsAnalysisSub = ({type}: DashboardApplicantsAnalysisSubProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const {applicantsAnalysisData, isLoading} = useDashboardApplicantsAnalysis();
-	const applications = applicantsAnalysisData?.percentages?.applications;
-	const total = applicantsAnalysisData?.percentages?.total || 0;
+	const percentages = applicantsAnalysisData?.percentages;
+	const applications = percentages?.applications;
+	const total = percentages?.total || 0;
 
 	if (type === 'gender') {
 		const genderObj = applications?.gender;

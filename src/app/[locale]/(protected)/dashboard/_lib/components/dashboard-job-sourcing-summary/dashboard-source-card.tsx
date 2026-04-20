@@ -5,7 +5,7 @@ const DashboardSourceCard = ({
 	source,
 	count,
 	Icon,
-	color = 'blue',
+	color = 'primary',
 	isLoading
 }: DashboardSourceCardProps): React.ReactNode => {
 	return (

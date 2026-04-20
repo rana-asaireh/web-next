@@ -13,7 +13,7 @@ import {
 import {
 	DASHBOARD_JOB_STATUS,
 	DASHBOARD_JOB_SECTIONS
-} from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
+} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
 import {formatDate, toRecord, toArray, getTranslation} from './dashboard-schemas-shared-methods';
 import {resolveDashboardTitle} from '@dashboard/_lib/utils/dashboard';

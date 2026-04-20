@@ -12,7 +12,7 @@ import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/jo
 import {
 	DASHBOARD_JOB_STATUS,
 	DASHBOARD_JOB_SECTIONS
-} from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
+} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 
 const DashboardJobsBreakdown = (): React.ReactNode => {
 	const t = useTranslations('dashboard');

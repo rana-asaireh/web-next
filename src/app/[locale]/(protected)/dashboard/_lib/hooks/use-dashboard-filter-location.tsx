@@ -18,11 +18,10 @@ const useDashboardFilterLocation = ({
 	const t = useTranslations('dashboard');
 	const locale = useLocale();
 
-	const timeFrame = useWatch({control, name: 'timeFrameLocation'});
-	const dateFrom = useWatch({control, name: 'dateFromLocation'});
-	const dateTo = useWatch({control, name: 'dateToLocation'});
-	const yearly = useWatch({control, name: 'yearlyLocation'});
-	const status = useWatch({control, name: 'jobStatusLocation'});
+	const [timeFrame, dateFrom, dateTo, yearly, status] = useWatch({
+		control,
+		name: ['timeFrameLocation', 'dateFromLocation', 'dateToLocation', 'yearlyLocation', 'jobStatusLocation']
+	});
 
 	const lastYearAdded: string = (yearly as string) || (defaultInputData?.yearsDropdown?.[0] as string);
 

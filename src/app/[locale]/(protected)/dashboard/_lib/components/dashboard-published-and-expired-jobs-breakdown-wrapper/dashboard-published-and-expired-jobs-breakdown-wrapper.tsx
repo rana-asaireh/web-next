@@ -16,6 +16,16 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => 
 	const {job_analysis} = data || {};
 	const publishedBreakdowns = job_analysis?.active_vacancies_breakdown;
 	const expiredBreakdowns = job_analysis?.expired_vacancies_breakdown;
+	const {
+		number_of_vacancies: publishedCount,
+		closed_vacancies: publishedClosed,
+		open_vacancies: publishedOpen
+	} = publishedBreakdowns ?? {};
+	const {
+		number_of_vacancies: expiredCount,
+		closed_vacancies: expiredClosed,
+		open_vacancies: expiredOpen
+	} = expiredBreakdowns ?? {};
 
 	return (
 		<DashboardPrimarySectionCardWrapper
@@ -29,20 +39,18 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => 
 				<Stack>
 					<KbStatisticCard
 						label={t('no_of_vacancies')}
-						value={formatNumber({
-							value: publishedBreakdowns?.number_of_vacancies
-						})}
+						value={formatNumber({value: publishedCount})}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_filled_vacancies')}
-						value={publishedBreakdowns?.closed_vacancies?.toString()}
+						value={publishedClosed?.toString()}
 						Icon={IconUser}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_unfilled_vacancies')}
-						value={publishedBreakdowns?.open_vacancies?.toString()}
+						value={publishedOpen?.toString()}
 						Icon={IconUserFilled}
 						isLoading={isLoading}
 					/>
@@ -57,22 +65,20 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => 
 				<Stack>
 					<KbStatisticCard
 						label={t('no_of_vacancies')}
-						value={formatNumber({
-							value: expiredBreakdowns?.number_of_vacancies
-						})}
+						value={formatNumber({value: expiredCount})}
 						bgInfoCard={LAYOUT_COLORS.DANGER_0}
 						valueColor={LAYOUT_COLORS.DANGER_4}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_filled_vacancies')}
-						value={expiredBreakdowns?.closed_vacancies?.toString()}
+						value={expiredClosed?.toString()}
 						Icon={IconUser}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_unfilled_vacancies')}
-						value={expiredBreakdowns?.open_vacancies?.toString()}
+						value={expiredOpen?.toString()}
 						Icon={IconUserFilled}
 						isLoading={isLoading}
 					/>

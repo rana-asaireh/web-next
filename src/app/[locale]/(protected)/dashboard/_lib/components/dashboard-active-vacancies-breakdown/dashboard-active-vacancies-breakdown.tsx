@@ -12,24 +12,21 @@ import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/jo
 import {
 	DASHBOARD_JOB_STATUS,
 	DASHBOARD_JOB_SECTIONS
-} from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
+} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 
 const DashboardActiveVacanciesBreakdown = (): React.JSX.Element => {
 	const t = useTranslations('dashboard');
 	const {data, isLoading} = useDashboardJobDetails();
 	const [modalOpen, setModalOpen] = useState(false);
 	const activeVacancies = data?.job_analysis?.active_vacancies_breakdown;
+	const {number_of_vacancies, closed_vacancies, open_vacancies} = activeVacancies ?? {};
 
 	return (
 		<Stack h="100%">
 			<Card bg="primary.1" p="md" bdrs="lg" style={{cursor: 'pointer'}} onClick={() => setModalOpen(true)}>
 				<Stack gap={0}>
 					<Title order={2} fw="normal" c="dark.9">
-						{isLoading ? (
-							<Skeleton h={32} w="100%" mb="sm" />
-						) : (
-							formatNumber({value: activeVacancies?.number_of_vacancies})
-						)}
+						{isLoading ? <Skeleton h={32} w="100%" mb="sm" /> : formatNumber({value: number_of_vacancies})}
 					</Title>
 					<Text size="sm" fw="bold" c="dark.9">
 						{t('no_of_vacancies')}
@@ -39,7 +36,7 @@ const DashboardActiveVacanciesBreakdown = (): React.JSX.Element => {
 			<Stack>
 				<DashboardIconInfoCard
 					title={t('filled_vacancies_v1')}
-					value={activeVacancies?.closed_vacancies?.toString()}
+					value={closed_vacancies?.toString()}
 					Icon={IconUserFilled}
 					colorIcon="green.6"
 					bgIcon="green.1"
@@ -47,7 +44,7 @@ const DashboardActiveVacanciesBreakdown = (): React.JSX.Element => {
 				/>
 				<DashboardIconInfoCard
 					title={t('unfilled_vacancies')}
-					value={activeVacancies?.open_vacancies?.toString()}
+					value={open_vacancies?.toString()}
 					Icon={IconUser}
 					colorIcon="blue.6"
 					bgIcon="blue.1"

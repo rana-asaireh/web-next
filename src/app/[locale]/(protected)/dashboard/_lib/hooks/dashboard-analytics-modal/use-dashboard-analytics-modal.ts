@@ -1,17 +1,16 @@
-import React, {useState, useEffect} from 'react';
+import {useState, useEffect} from 'react';
 import {useSearchParams} from 'next/navigation';
-import {useTranslations} from 'next-intl';
-import {useDashboardLocale} from '@dashboard/_lib/hooks/use-dashboard-locale';
-import {KbTruncatedText} from '@bloovo/web-core/ui';
+import {useLocale, useTranslations} from 'next-intl';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	buildModalFetchUrl,
 	buildModalExportUrl
 } from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-modal-export';
+import {buildModalTableRows} from '@dashboard/_lib/utils/dashboard-analytics-modal';
 import {
 	ANALYTICS_MODAL_DEFAULT_PAGE,
 	ANALYTICS_MODAL_DEFAULT_SORT
-} from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
+} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {
 	IDashboardAnalyticsModalHookArgs,
 	IDashboardModalResponse,
@@ -28,7 +27,7 @@ export const useDashboardAnalyticsModal = ({
 	opened
 }: IDashboardAnalyticsModalHookArgs): IUseDashboardAnalyticsModal => {
 	const t = useTranslations('dashboard');
-	const locale = useDashboardLocale();
+	const locale = useLocale().toUpperCase();
 	const searchParams = useSearchParams();
 	const [page, setPage] = useState(ANALYTICS_MODAL_DEFAULT_PAGE);
 	const [search, setSearch] = useState('');
@@ -57,11 +56,8 @@ export const useDashboardAnalyticsModal = ({
 		: [];
 
 	const title = schema ? schema.getTitle(t, params) : '';
-
 	const state = {page, search, sortOrder, filterValues};
-
 	const exportUrl = schema && opened ? buildModalExportUrl(schema, params, state, searchParams) : null;
-
 	const fetchUrl = schema && opened ? buildModalFetchUrl(schema, params, state, searchParams) : null;
 
 	const {data: rawData, isLoading} = useKbFetch<IDashboardModalResponse>({
@@ -72,30 +68,10 @@ export const useDashboardAnalyticsModal = ({
 
 	const mapped =
 		schema && rawData ? schema.mapResponse(rawData, params, locale, t) : {rows: [], totalDocs: 0, limit: 10};
-
 	const totalPages = mapped.limit > 0 ? Math.ceil(mapped.totalDocs / mapped.limit) : 0;
-
 	const tableHead = resolvedColumns.map((col) => ({key: col.key, value: t(col.headerKey)}));
 
-	const tableRows = mapped.rows.length
-		? mapped.rows.map((row) =>
-				resolvedColumns.map((col) => {
-					if (col.render) {
-						return {key: col.key, value: col.render(row, locale)};
-					}
-					const text = String(row[col.key] ?? '');
-
-					return {
-						key: col.key,
-						value: React.createElement(KbTruncatedText, {
-							tooltipText: text || '—',
-							textSchema: {size: 'md', c: 'misc.4', maw: 150},
-							children: text || '—'
-						})
-					};
-				})
-			)
-		: undefined;
+	const tableRows = buildModalTableRows({rows: mapped.rows, resolvedColumns, locale});
 
 	const handleSearch = (value: string): void => {
 		setSearch(value);

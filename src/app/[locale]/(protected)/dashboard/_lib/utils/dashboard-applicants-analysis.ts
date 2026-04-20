@@ -25,8 +25,9 @@ export const calculateGenderPercentages = ({gender}: {gender?: IGenderAggregatio
  * Matches legacy logic: name || value.buckets[0].key || key || '0'
  */
 export const getAnalysisLabel = ({bucket}: {bucket: IElasticAggregationBucket}): string => {
-	if (bucket.value?.buckets?.[0]?.key) {
-		return bucket.value.buckets[0].key;
+	const firstBucketKey = bucket.value?.buckets?.[0]?.key;
+	if (firstBucketKey) {
+		return firstBucketKey;
 	}
 
 	return bucket.key || '0';

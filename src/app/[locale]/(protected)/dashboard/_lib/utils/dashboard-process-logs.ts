@@ -2,6 +2,52 @@ import type {
 	IDashboardProcessLogEntry,
 	IProcessLogPayloadEntry
 } from '@dashboard/_lib/models/dashboard-activities.interface';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {PROCESS_LOG_DOCUMENT_COMMENT_KEYS} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
+
+export const isProcessLogDocumentComment = ({commentWords}: {commentWords: string[]}): boolean =>
+	commentWords.some(
+		(word) =>
+			word.startsWith('talent_acquisition.') &&
+			PROCESS_LOG_DOCUMENT_COMMENT_KEYS.has(word.slice('talent_acquisition.'.length))
+	);
+
+export const resolveProcessLogComment = ({
+	by,
+	delegatee,
+	commentWords,
+	reason,
+	stageName,
+	fullName,
+	jobTitle,
+	t
+}: {
+	by?: {full_name?: string; first_name?: string};
+	delegatee?: {full_name?: string};
+	commentWords: string[];
+	reason?: string;
+	stageName: string;
+	fullName?: string;
+	jobTitle?: string;
+	t: ITranslateFunction;
+}): {commentBy: string | undefined; commentText: string; hasDocument: boolean; isRejectionReason: boolean} => {
+	const commentBy = by?.full_name ?? delegatee?.full_name ?? by?.first_name;
+	const commentText = commentWords
+		.map((word) => {
+			if (word.startsWith('talent_acquisition.') && !word.includes(' ')) {
+				const key = word.slice('talent_acquisition.'.length);
+
+				return t(key, {stageName, candidate_name: fullName ?? '', job_title: jobTitle ?? ''});
+			}
+
+			return word;
+		})
+		.join(' ');
+	const hasDocument = isProcessLogDocumentComment({commentWords}) && !!reason;
+	const isRejectionReason = !hasDocument && !!reason;
+
+	return {commentBy, commentText, hasDocument, isRejectionReason};
+};
 
 export const buildProcessLogPayload = ({
 	processLogs,

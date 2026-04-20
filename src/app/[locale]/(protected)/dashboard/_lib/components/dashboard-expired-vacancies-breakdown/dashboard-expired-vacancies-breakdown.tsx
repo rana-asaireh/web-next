@@ -12,24 +12,21 @@ import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/jo
 import {
 	DASHBOARD_JOB_STATUS,
 	DASHBOARD_JOB_SECTIONS
-} from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
+} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 
 const DashboardExpiredVacanciesBreakdown = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const {data, isLoading} = useDashboardJobDetails();
 	const [modalOpen, setModalOpen] = useState(false);
 	const expiredVacancies = data?.job_analysis?.expired_vacancies_breakdown;
+	const {number_of_vacancies, closed_vacancies, open_vacancies} = expiredVacancies ?? {};
 
 	return (
 		<Stack h="100%">
 			<Card bg="red.0" p="md" bdrs="lg" style={{cursor: 'pointer'}} onClick={() => setModalOpen(true)}>
 				<Stack gap={0}>
 					<Title order={2} fw="normal" c="red.4">
-						{isLoading ? (
-							<Skeleton h={32} w="100%" mb="sm" />
-						) : (
-							formatNumber({value: expiredVacancies?.number_of_vacancies})
-						)}
+						{isLoading ? <Skeleton h={32} w="100%" mb="sm" /> : formatNumber({value: number_of_vacancies})}
 					</Title>
 					<Text size="sm" fw="bold" c="dark.9">
 						{t('no_of_expired_vacancies_label')}
@@ -39,7 +36,7 @@ const DashboardExpiredVacanciesBreakdown = (): React.ReactNode => {
 			<Stack>
 				<DashboardIconInfoCard
 					title={t('vacancies_hired_for')}
-					value={expiredVacancies?.closed_vacancies?.toString()}
+					value={closed_vacancies?.toString()}
 					Icon={IconCircleCheckFilled}
 					colorIcon="green.6"
 					bgIcon="green.1"
@@ -47,7 +44,7 @@ const DashboardExpiredVacanciesBreakdown = (): React.ReactNode => {
 				/>
 				<DashboardIconInfoCard
 					title={t('vacancies_still_vacant')}
-					value={expiredVacancies?.open_vacancies?.toString()}
+					value={open_vacancies?.toString()}
 					Icon={IconUserPlus}
 					colorIcon="blue.6"
 					bgIcon="blue.1"

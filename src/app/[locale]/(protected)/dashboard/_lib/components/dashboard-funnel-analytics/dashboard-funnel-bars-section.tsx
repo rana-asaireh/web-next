@@ -30,14 +30,19 @@ const DashboardFunnelBarsSection = ({
 		<ScrollArea.Autosize mah={380} offsetScrollbars scrollbarSize={6}>
 			<Stack gap="xs">
 				{funnelData.map((item, index) => (
-					<DashboardFunnelBar key={index} item={item} index={index} />
+					<DashboardFunnelBar
+						key={index}
+						item={item}
+						index={index}
+						isLast={index === funnelData.length - 1}
+					/>
 				))}
 			</Stack>
 			{rejectedItems.length > 0 && (
 				<Stack gap="xs" mt="xs">
 					{rejectedItems.map((item, index) => {
-						const isJD = item.label === 'JD';
-						const barWidth = getFunnelBarWidth({percentage: item.percentage, label: item.label});
+						const isLast = index === rejectedItems.length - 1;
+						const barWidth = getFunnelBarWidth({percentage: item.percentage, isLast});
 
 						return (
 							<Box
@@ -50,7 +55,7 @@ const DashboardFunnelBarsSection = ({
 								miw={110}
 								style={{
 									border: '1px dashed var(--mantine-color-red-4)',
-									borderRadius: isJD ? '6px' : isRtl ? '6px 0px 0px 6px' : '0px 6px 6px 0px'
+									borderRadius: isLast ? '6px' : isRtl ? '6px 0 0 6px' : '0 6px 6px 0'
 								}}
 							>
 								<Text fw={700} size="xs" c="red.6">

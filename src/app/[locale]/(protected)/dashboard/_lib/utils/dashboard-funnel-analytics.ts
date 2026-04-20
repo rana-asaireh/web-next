@@ -1,4 +1,3 @@
-import {STAGE_ORDER, PROCESS_STAGES_ORDER} from '@dashboard/_lib/constants/dashboard-funnel-analytics.constants';
 import {
 	IFunnelAnalyticsItem,
 	IFunnelItem,
@@ -6,6 +5,8 @@ import {
 	IRecruitmentProcessResponse
 } from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 import {LanguagesAbbreviations, ITranslateFunction} from '@bloovo/web-core/models';
+import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
+import {PROCESS_STAGES_ORDER} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 
 /**
  * Converts a raw avg_ process key into a human-readable label.
@@ -23,9 +24,9 @@ export const formatRecruitmentProcessKey = ({rawKey}: {rawKey: string}): string 
  * Returns the Mantine background color token for a funnel bar based on its index and stage order.
  */
 export const getFunnelBarBgColor = ({index, order}: {index: number; order?: number}): string => {
-	if (order === STAGE_ORDER.UNSUCCESSFUL) return 'red.1';
-	if (order === STAGE_ORDER.SUCCESSFUL) return 'primary.4';
-	if (order === STAGE_ORDER.JUNK) return 'primary.2';
+	if (order === STAGES_ORDER.UNSUCCESSFUL) return 'red.1';
+	if (order === STAGES_ORDER.SUCCESSFUL) return 'primary.4';
+	if (order === STAGES_ORDER.JUNK) return 'primary.2';
 	const shade = Math.max(6 - index, 4);
 
 	return `primary.${shade}`;
@@ -35,8 +36,8 @@ export const getFunnelBarBgColor = ({index, order}: {index: number; order?: numb
  * Returns the Mantine text color token for a funnel bar based on its index and stage order.
  */
 export const getFunnelBarTextColor = ({index, order}: {index: number; order?: number}): string => {
-	if (order === STAGE_ORDER.UNSUCCESSFUL) return 'red.7';
-	if (order === STAGE_ORDER.SUCCESSFUL || order === STAGE_ORDER.JUNK) return 'dark.5';
+	if (order === STAGES_ORDER.UNSUCCESSFUL) return 'red.7';
+	if (order === STAGES_ORDER.SUCCESSFUL || order === STAGES_ORDER.JUNK) return 'dark.5';
 
 	return index < 1 ? 'white' : 'dark.8';
 };
@@ -98,8 +99,6 @@ export const getFunnelBarsRejectedItems = ({funnelData}: {funnelData: IFunnelIte
 	return funnelData.filter((item) => item.rejected > 0);
 };
 
-export const getFunnelBarWidth = ({percentage, label}: {percentage: number; label: string}): number => {
-	const isJD = label === 'JD';
-
-	return isJD ? 100 : percentage > 0 ? percentage : 5;
+export const getFunnelBarWidth = ({percentage, isLast}: {percentage: number; isLast: boolean}): number => {
+	return isLast ? 100 : percentage > 0 ? percentage : 5;
 };

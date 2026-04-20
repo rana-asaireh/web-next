@@ -5,7 +5,7 @@ import DashboardPublishedJobsBreakdownWrapper from '@dashboard/_lib/components/d
 import DashboardVacanciesAnalyticsWrapper from '@dashboard/_lib/components/dashboard-vacancies-analytics-wrapper/dashboard-vacancies-analytics-wrapper';
 import {useTranslations} from 'next-intl';
 import DashboardPublishedAndExpiredJobsBreakdownWrapper from '@dashboard/_lib/components/dashboard-published-and-expired-jobs-breakdown-wrapper/dashboard-published-and-expired-jobs-breakdown-wrapper';
-import DashboardReportButton from '@dashboard/_lib/components/dashboard-report/dashboard-report-button';
+import DashboardReportModal from '@dashboard/_lib/components/dashboard-report/dashboard-report-modal';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
 import DashboardJobsVsApplications from '@dashboard/_lib/components/dashboard-jobs-vs-applications/dashboard-jobs-vs-applications';
 import DashboardJobsByLocations from '@dashboard/_lib/components/dashboard-jobs-by-locations/dashboard-jobs-by-locations';
@@ -45,7 +45,7 @@ const Dashboard = (props: {searchParams: Promise<Record<string, string | string[
 							filterSchema={dashboardFilterSchema}
 							apiLink={API_LINKS.DASHBOARD_ACTIVITIES}
 						/>
-						<DashboardReportButton />
+						<DashboardReportModal />
 					</Flex>
 				</Flex>
 				<DashboardPrimarySectionCardWrapper>

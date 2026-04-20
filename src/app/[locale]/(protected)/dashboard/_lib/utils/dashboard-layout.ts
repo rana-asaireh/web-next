@@ -33,13 +33,14 @@ export const reorderDashboardComponents = ({
 	return {
 		...layout,
 		sections: layout.sections.map((section) => {
-			if (section.key === sectionId) {
-				const oldIndex = section.components.findIndex((component) => component.key === activeId);
-				const newIndex = section.components.findIndex((component) => component.key === overId);
+			const {key, components} = section;
+			if (key === sectionId) {
+				const oldIndex = components.findIndex((component) => component.key === activeId);
+				const newIndex = components.findIndex((component) => component.key === overId);
 
 				return {
 					...section,
-					components: arrayMove(section.components, oldIndex, newIndex)
+					components: arrayMove(components, oldIndex, newIndex)
 				};
 			}
 
@@ -75,10 +76,11 @@ export const toggleDashboardComponentVisibility = ({
 	return {
 		...layout,
 		sections: layout.sections.map((section) => {
-			if (section.key === sectionId) {
+			const {key, components} = section;
+			if (key === sectionId) {
 				return {
 					...section,
-					components: section.components.map((component) =>
+					components: components.map((component) =>
 						component.key === componentId ? {...component, is_hidden: !component.is_hidden} : component
 					)
 				};

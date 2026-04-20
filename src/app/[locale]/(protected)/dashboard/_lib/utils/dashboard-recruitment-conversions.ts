@@ -1,3 +1,4 @@
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {
 	IRecruitmentCompareParams,
 	IRecruiterConversion,
@@ -53,9 +54,14 @@ export const getRecruiterBarBorderRadius = ({
 };
 
 export const getJobTitle = ({item, locale}: {item: IRecruiterConversion; locale: string}): string => {
-	return item.job_post?.translations?.[locale.toUpperCase()]?.title || item.job_post?.basic_details?.title || '';
+	const {job_post} = item;
+	const lang = locale.toUpperCase();
+
+	return job_post?.translations?.[lang]?.title || job_post?.basic_details?.title || '';
 };
 
 export const getStageName = ({funnelItem, locale}: {funnelItem: IFunnelAnalysisItem; locale: string}): string => {
-	return funnelItem.stage?.translations?.[locale.toUpperCase()]?.name || funnelItem.stage?.name || '';
+	const {stage} = funnelItem;
+
+	return getFieldTranslation({field: stage, locale: locale.toUpperCase()});
 };

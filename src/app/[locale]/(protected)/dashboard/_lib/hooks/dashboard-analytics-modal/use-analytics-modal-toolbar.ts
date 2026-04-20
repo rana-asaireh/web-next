@@ -4,7 +4,7 @@ import {useLocale, useTranslations} from 'next-intl';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {mapDropdownOptions} from '@dashboard/_lib/utils/dashboard-analytics-modal';
-import {MODAL_SEARCH_FIELD} from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
+import {MODAL_SEARCH_FIELD} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {
 	IUseAnalyticsModalToolbarArgs,
 	IUseAnalyticsModalToolbar,
@@ -40,15 +40,15 @@ export const useAnalyticsModalToolbar = ({
 
 	const searchInputSchema = (() => {
 		if (!schema?.search.show) return null;
-
-		const isDropdown = schema.search.type === 'dropdown';
-		const placeholder = schema.search.placeholderKey ? t(schema.search.placeholderKey) : t('search');
+		const {search} = schema;
+		const isDropdown = search.type === 'dropdown';
+		const placeholder = search.placeholderKey ? t(search.placeholderKey) : t('search');
 
 		if (isDropdown) {
 			const api =
-				typeof schema.search.api === 'function'
-					? schema.search.api(params)
-					: schema.search.api || '/dashboard/jobs-titles?limit=200';
+				typeof search.api === 'function'
+					? search.api(params)
+					: search.api || '/dashboard/jobs-titles?limit=200';
 
 			return {
 				name: MODAL_SEARCH_FIELD,

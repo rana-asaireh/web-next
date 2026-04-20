@@ -82,18 +82,18 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 		swrOptions: {revalidateOnMount: true}
 	});
 
+	const {allCitiesOrCountries, buckets, docs} = data ?? {};
+	const {total} = allCitiesOrCountries ?? {};
 	const pages = Math.ceil(
-		((typeof data?.allCitiesOrCountries?.total === 'object'
-			? data?.allCitiesOrCountries?.total?.value
-			: data?.allCitiesOrCountries?.total) || 0) / Number(VACANCY_ANALYTICS_DETAILS_PAGE_LIMIT)
+		((typeof total === 'object' ? total?.value : total) || 0) / Number(VACANCY_ANALYTICS_DETAILS_PAGE_LIMIT)
 	);
 
 	const head = getVacancyAnalyticsTableDetailsHead({t});
-	const body = getVacancyAnalyticsDetailsBody({buckets: data?.buckets || data?.docs});
+	const body = getVacancyAnalyticsDetailsBody({buckets: buckets || docs});
 
 	const countriesOrCitiesInfo = getAllCountriesOrCitiesInfo({
 		t,
-		allCitiesOrCountries: data?.allCitiesOrCountries
+		allCitiesOrCountries
 	});
 	if (countriesOrCitiesInfo) body?.unshift(countriesOrCitiesInfo);
 

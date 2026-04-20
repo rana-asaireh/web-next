@@ -15,11 +15,11 @@ import {
 import {useSearchParams} from 'next/navigation';
 import {excludeKeysFormSearchParams} from '@bloovo/web-core/utils';
 import {useWatch} from 'react-hook-form';
-import {useDashboardLocale} from '@dashboard/_lib/hooks/use-dashboard-locale';
+import {useLocale} from 'next-intl';
 
 const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 	const {control} = useFormContext() || {};
-	const locale = useDashboardLocale();
+	const locale = useLocale().toUpperCase();
 	const searchParams = useSearchParams();
 
 	const vacancy_analysis_type = useWatch({

@@ -1,5 +1,5 @@
 import {IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
-import {DEFAULT_JOB_DETAILS_STATS} from './dashboard-job-details.constants';
+import {DEFAULT_JOB_DETAILS_STATS} from './dashboard-jobs-analytics.constants';
 
 export const DEFAULT_DASHBOARD_LAYOUT: IDashboardLayout = {
 	sections: [

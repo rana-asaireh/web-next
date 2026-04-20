@@ -45,7 +45,8 @@ export const getDashboardFilterLocationSchema = ({
 					inputType: INPUT_TYPE.DATE_PICKER,
 					valuePath: 'dateFrom',
 					minDate: formattedMinDate,
-					maxDate: dateTo ? dayjs(dateTo).toDate() : todayDate
+					maxDate: dateTo ? dayjs(dateTo).toDate() : todayDate,
+					size: 'md'
 				},
 				{
 					name: 'dateToLocation',
@@ -53,7 +54,8 @@ export const getDashboardFilterLocationSchema = ({
 					valuePath: 'dateTo',
 					inputType: INPUT_TYPE.DATE_PICKER,
 					minDate: dateFrom ? dayjs(dateFrom).toDate() : formattedMinDate,
-					maxDate: todayDate
+					maxDate: todayDate,
+					size: 'md'
 				}
 			]
 		},
@@ -74,7 +76,8 @@ export const getDashboardFilterLocationSchema = ({
 				);
 			},
 			placeholder: t('status'),
-			searchable: true
+			searchable: true,
+			size: 'md'
 		}
 	];
 };

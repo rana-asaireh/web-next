@@ -16,22 +16,23 @@ const DashboardJobDetailsView = ({
 	handleStatClick
 }: IDashboardJobDetailsViewProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
+	const {schema, params} = modalState ?? {};
 
 	return (
 		<>
 			<Grid>
 				{stats
 					.filter((stat) => !stat.isHidden)
-					.map((stat) => {
-						const config = statConfigs[stat.key];
+					.map(({key}, index, arr) => {
+						const config = statConfigs[key];
 						if (!config) return null;
-						const isFullWidth = stat.key === 'total-referred';
-						const hasModal = !!getStatModalState({statId: stat.key, t});
+						const isFullWidth = index === arr.length - 1;
+						const hasModal = !!getStatModalState({statId: key, t});
 
 						return (
-							<Grid.Col key={stat.key} span={isFullWidth ? 12 : {base: 12, sm: 6, md: 4}}>
+							<Grid.Col key={key} span={isFullWidth ? 12 : {base: 12, sm: 6, md: 4}}>
 								{hasModal ? (
-									<UnstyledButton onClick={() => handleStatClick(stat.key)} w="100%" h="100%">
+									<UnstyledButton onClick={() => handleStatClick(key)} w="100%" h="100%">
 										<KbStatisticCard
 											label={config.titleKey}
 											value={data ? config.getValue(data).toString() : '0'}
@@ -61,8 +62,8 @@ const DashboardJobDetailsView = ({
 			</Grid>
 
 			<DashboardAnalyticsModal
-				schema={modalState?.schema ?? null}
-				params={modalState?.params ?? {}}
+				schema={schema ?? null}
+				params={params ?? {}}
 				opened={!!modalState}
 				onClose={closeModal}
 			/>

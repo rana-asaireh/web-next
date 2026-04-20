@@ -9,10 +9,8 @@ const DashboardJobsByLocationsChart = ({
 	jobsByLocationData,
 	isFilterByCountry
 }: IDashboardJobsByLocationsChartProps): React.ReactNode => {
-	const chartData = isFilterByCountry
-		? jobsByLocationData?.jobs_by_country || jobsByLocationData?.country?.buckets
-		: jobsByLocationData?.city?.buckets;
-
+	const {jobs_by_country, country, city} = jobsByLocationData ?? {};
+	const chartData = isFilterByCountry ? jobs_by_country || country?.buckets : city?.buckets;
 	const {dir: direction} = useDirection();
 	const data = direction === DIRECTIONS.LTR ? chartData : chartData?.toReversed();
 
@@ -25,7 +23,7 @@ const DashboardJobsByLocationsChart = ({
 						tooltipProps={{
 							wrapperStyle: {
 								direction,
-								right: '0px',
+								right: 0,
 								maxWidth: 150
 							}
 						}}

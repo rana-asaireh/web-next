@@ -12,14 +12,15 @@ const DashboardTopKeyWordsSearch = (): ReactNode => {
 	const t = useTranslations('dashboard');
 	const router = useRouter();
 	const {topKeywordsData, isLoading, canShowMoreButton, topKeywordsSearchPage} = useDashboardTopKeywordsSearch();
-	const topKeywordsSearchBuckets = topKeywordsData?.search?.common_keywords?.docs;
+	const {search} = topKeywordsData ?? {};
+	const topKeywordsSearchBuckets = search?.common_keywords?.docs;
 
 	return (
 		<>
 			<Box py="md">
 				<KbStatisticCard
 					label={t('no_of_searches_in_candidate_search')}
-					value={formatNumber({value: topKeywordsData?.search?.total_searches})}
+					value={formatNumber({value: search?.total_searches})}
 					isLoading={isLoading}
 					bgInfoCard="primary.1"
 					valueColor="dark.9"

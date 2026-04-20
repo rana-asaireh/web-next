@@ -102,5 +102,8 @@ export const DASHBOARD_PERMISSIONS = {
 			isSiteEmployer({
 				user
 			})
+	}),
+	canExportDashboardReport: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW_EXPORT_TO_EXCEL]
 	})
 };

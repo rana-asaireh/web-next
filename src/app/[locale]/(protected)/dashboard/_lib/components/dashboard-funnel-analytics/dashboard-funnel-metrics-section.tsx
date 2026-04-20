@@ -1,7 +1,7 @@
 import {Grid, ScrollArea, Skeleton, SimpleGrid} from '@mantine/core';
 import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
 import {DashboardFunnelMetricsSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
-import {STAGE_ORDER} from '@dashboard/_lib/constants/dashboard-funnel-analytics.constants';
+import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
 
 const DashboardFunnelMetricsSection = ({
 	funnelData,
@@ -27,7 +27,7 @@ const DashboardFunnelMetricsSection = ({
 			<Grid gutter="sm">
 				{funnelData.map((item, index) => {
 					const isLastOdd = isOdd && index === funnelData.length - 1;
-					const isUnsuccessful = item.order === STAGE_ORDER.UNSUCCESSFUL;
+					const isUnsuccessful = item.order === STAGES_ORDER.UNSUCCESSFUL;
 
 					return (
 						<Grid.Col key={index} span={isLastOdd ? 12 : 6}>

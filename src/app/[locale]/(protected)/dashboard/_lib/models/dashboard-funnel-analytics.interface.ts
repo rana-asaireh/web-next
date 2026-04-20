@@ -23,6 +23,7 @@ export interface DashboardFunnelSubCardProps {
 export interface DashboardFunnelBarProps {
 	item: IFunnelItem;
 	index: number;
+	isLast: boolean;
 }
 
 export interface DashboardFunnelBarsSectionProps {

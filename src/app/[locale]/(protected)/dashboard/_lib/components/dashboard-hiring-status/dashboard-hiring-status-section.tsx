@@ -5,7 +5,7 @@ import {DashboardHiringStatusSectionProps} from '@dashboard/_lib/models/dashboar
 import {getDashboardHiringStatusTemplateSchema} from '@dashboard/_lib/utils/dashboard-hiring-status-schema';
 import DashboardHiringStatusItem from './dashboard-hiring-status-item';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {STAGE_ORDER} from '@dashboard/_lib/constants/dashboard-funnel-analytics.constants';
+import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
 
 const DashboardHiringStatusSection = ({
 	title,
@@ -41,7 +41,7 @@ const DashboardHiringStatusSection = ({
 									<DashboardHiringStatusItem
 										count={count}
 										label={label}
-										isUnsuccessful={bucket.order === STAGE_ORDER.UNSUCCESSFUL}
+										isUnsuccessful={bucket.order === STAGES_ORDER.UNSUCCESSFUL}
 										onClick={onBucketClick ? () => onBucketClick(bucket) : undefined}
 									/>
 								</Grid.Col>

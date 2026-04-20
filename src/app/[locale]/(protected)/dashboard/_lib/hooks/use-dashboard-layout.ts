@@ -1,5 +1,4 @@
 import {IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
-import {DEFAULT_JOB_DETAILS_STATS} from '@dashboard/_lib/constants/dashboard-job-details.constants';
 import {IUseDashboardLayout} from '@dashboard/_lib/models/dashboard.interface';
 import {DEFAULT_DASHBOARD_LAYOUT} from '@dashboard/_lib/constants/dashboard-layout.constants';
 import {useState, useEffect} from 'react';
@@ -14,6 +13,7 @@ import {
 	reorderDashboardStats,
 	toggleDashboardStatVisibility
 } from '@dashboard/_lib/utils/dashboard-layout';
+import {DEFAULT_JOB_DETAILS_STATS} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 
 export const useDashboardLayout = (): IUseDashboardLayout => {
 	const [isEditMode, setIsEditMode] = useState(false);
