@@ -8,8 +8,7 @@ export const SmsProviderFieldsRenderer = ({
 	providerName,
 	schemasByProvider
 }: ISmsProviderFieldsRendererProps): ReactNode => {
-	if (!providerName) return null;
-	const schemas: InputSchema[] = schemasByProvider[providerName] ?? [];
+	const schemas: InputSchema[] = schemasByProvider?.[providerName] ?? [];
 
 	return (
 		<>

@@ -3,12 +3,52 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {SMS_PROVIDER_FIELDS} from '@system-admin/_lib/constants/constants';
-import {ISmsServiceProvider, SmsServiceProviderName} from '@system-admin/_lib/models/sms-settings.interface';
+import {
+	IGetSmsSettingsDefaultValuesArgs,
+	ISmsServiceProvider,
+	ISmsSettingsFormValues,
+	IWithDisabledArgs,
+	SmsServiceProviderName
+} from '@system-admin/_lib/models/sms-settings.interface';
 
 export const SMS_ENABLED_CHECKBOX_VALUE = 'sms_enabled';
+const ALL_PROVIDER_CONFIG_KEYS = [...new Set(Object.values(SMS_PROVIDER_FIELDS).flat())];
 
-const isSmsFormEnabled = (smsEnabledValues: string[]): boolean =>
-	!!smsEnabledValues?.includes(SMS_ENABLED_CHECKBOX_VALUE);
+export const getSmsSettingsDefaultValues = ({
+	providers,
+	activeSmsService
+}: IGetSmsSettingsDefaultValuesArgs): ISmsSettingsFormValues => {
+	const smsEnabled = activeSmsService?.enabled === true;
+	const sms_service_id =
+		smsEnabled && providers.some((provider) => provider._id === activeSmsService?._id) ? activeSmsService?._id : '';
+	const sms_service_config = Object.fromEntries(
+		ALL_PROVIDER_CONFIG_KEYS.map((key) => [key, activeSmsService?.required_fields?.[key] ?? ''])
+	);
+
+	return {
+		sms_enabled: smsEnabled ? [SMS_ENABLED_CHECKBOX_VALUE] : [],
+		sms_service_id,
+		sms_service_config
+	};
+};
+
+export const toSmsServiceProviderName = (value?: string | null): SmsServiceProviderName | null => {
+	const key = (value ?? '').toLowerCase();
+
+	return key ? (key as SmsServiceProviderName) : null;
+};
+
+export const buildSmsProviderRequiredFieldsTemplate = (
+	requiredFields: Record<string, string> | undefined
+): Record<string, string> =>
+	Object.fromEntries(
+		Object.entries(requiredFields ?? {}).map(([fieldKey, fieldValue]) => [fieldKey, fieldValue ?? ''])
+	);
+
+export const withDisabled = ({schemas, disabled}: IWithDisabledArgs): InputSchema[] =>
+	schemas.map((schema) => ({...schema, disabled}));
+
+const isSmsFormEnabled = (smsEnabledValues: string[] | undefined): boolean => !!smsEnabledValues?.length;
 
 const buildSmsConfigFieldSchema = ({
 	fieldKey,
@@ -83,10 +123,10 @@ export const getSmsSettingsInputSchema = ({
 	t: ITranslateFunction;
 	providers: ISmsServiceProvider[];
 }): InputSchema[] => {
-	const providerOptions = (providers ?? []).map((provider) => ({
-		label: provider.name,
-		value: provider._id,
-		id: provider._id
+	const providerOptions = (providers ?? []).map(({name, _id}) => ({
+		label: name,
+		value: _id,
+		id: _id
 	}));
 
 	return [

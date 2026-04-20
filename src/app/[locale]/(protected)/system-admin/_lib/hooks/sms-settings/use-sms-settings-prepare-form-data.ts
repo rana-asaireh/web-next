@@ -6,8 +6,7 @@ import {
 	ISmsServiceProvider,
 	IUseSmsSettingsPrepareFormDataReturn
 } from '@system-admin/_lib/models/sms-settings.interface';
-import {getSmsSettingsInputSchema} from '@system-admin/_lib/utils/sms-settings.schema';
-import {getSmsSettingsDefaultValues} from '@system-admin/_lib/utils/sms-settings-default-values';
+import {getSmsSettingsDefaultValues, getSmsSettingsInputSchema} from '@system-admin/_lib/utils/sms-settings.schema';
 
 export const useSmsSettingsPrepareFormData = (): IUseSmsSettingsPrepareFormDataReturn => {
 	const t = useTranslations('sms_settings');

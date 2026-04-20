@@ -1,17 +1,18 @@
-import {useState} from 'react';
 import {useTranslations} from 'next-intl';
+import {useWatch} from 'react-hook-form';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {
 	IUseSmsSettingsFormFieldsProps,
 	IUseSmsSettingsFormFieldsReturn,
-	ISmsSettingsFormValues
+	ISmsSettingsFormValues,
+	SmsServiceProviderName
 } from '@system-admin/_lib/models/sms-settings.interface';
-import {getSmsProviderConfigSchemas} from '@system-admin/_lib/utils/sms-settings.schema';
 import {
 	buildSmsProviderRequiredFieldsTemplate,
 	toSmsServiceProviderName,
-	withDisabled
-} from '@system-admin/_lib/utils/sms-settings-form-fields';
+	withDisabled,
+	getSmsProviderConfigSchemas
+} from '@system-admin/_lib/utils/sms-settings.schema';
 
 export const useSmsSettingsFormFields = ({
 	inputSchema,
@@ -19,12 +20,6 @@ export const useSmsSettingsFormFields = ({
 	providers
 }: IUseSmsSettingsFormFieldsProps): IUseSmsSettingsFormFieldsReturn => {
 	const t = useTranslations('sms_settings');
-	const [smsEnabled, setSmsEnabled] = useState(() => !!defaultValues.sms_enabled?.includes('sms_enabled'));
-	const [serviceId, setServiceId] = useState(() => defaultValues.sms_service_id ?? '');
-	const fieldsLocked = !smsEnabled;
-	const selectedProviderName = toSmsServiceProviderName(
-		providers.find((provider) => provider._id === serviceId)?.name
-	);
 	const {twilio: twilioBaseSchemas, unifonic: unifonicBaseSchemas} = getSmsProviderConfigSchemas({t, providers});
 
 	const methods = useZodForm<ISmsSettingsFormValues>({
@@ -33,27 +28,29 @@ export const useSmsSettingsFormFields = ({
 		validateDependencyFields: true,
 		shouldUnregister: false
 	});
-	const {setValue, formState} = methods;
+	const {setValue, formState, control} = methods;
+	const smsEnabledValues = useWatch({control, name: 'sms_enabled', defaultValue: defaultValues.sms_enabled});
+	const smsEnabled = !!smsEnabledValues?.length;
+	const serviceId = useWatch({control, name: 'sms_service_id'});
+	const selectedProviderName = toSmsServiceProviderName(
+		providers.find((provider) => provider._id === serviceId)?.name
+	) as SmsServiceProviderName;
 
 	const applyProviderConfigTemplate = (serviceProviderId: string): void => {
-		setServiceId(serviceProviderId);
+		setValue('sms_service_id', serviceProviderId, {shouldValidate: false, shouldDirty: true});
 		const requiredFields = providers.find((provider) => provider._id === serviceProviderId)?.required_fields;
 		const template = buildSmsProviderRequiredFieldsTemplate(requiredFields);
-
 		setValue(
 			'sms_service_config',
 			{...methods.getValues('sms_service_config'), ...template},
 			{shouldValidate: false}
 		);
 	};
-	const applySmsEnabledState = (enabled: boolean): void => {
-		setSmsEnabled(enabled);
-	};
-
 	const [enabledField, ...restFields] = inputSchema;
 	const serviceDropdownField = restFields.find((field) => field.name === 'sms_service_id');
-	const twilioFieldSchemas = withDisabled({schemas: twilioBaseSchemas, disabled: fieldsLocked});
-	const unifonicFieldSchemas = withDisabled({schemas: unifonicBaseSchemas, disabled: fieldsLocked});
+	const [twilioFieldSchemas, unifonicFieldSchemas] = [twilioBaseSchemas, unifonicBaseSchemas].map((schemas) =>
+		withDisabled({schemas, disabled: !smsEnabled})
+	);
 
 	return {
 		methods,
@@ -63,8 +60,7 @@ export const useSmsSettingsFormFields = ({
 		selectedProviderName,
 		twilioFieldSchemas,
 		unifonicFieldSchemas,
-		fieldsLocked,
-		applyProviderConfigTemplate,
-		applySmsEnabledState
+		smsEnabled,
+		applyProviderConfigTemplate
 	};
 };
