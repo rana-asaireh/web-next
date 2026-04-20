@@ -78,7 +78,7 @@ export const useAgencyListActions = ({
 				keysToRevalidate: [AGENCY_APIS.SEARCH({queryString})],
 				revalidate: fromDetails || undefined
 			});
-			if (fromDetails) {
+			if (fromDetails && actionType === 'delete') {
 				router.back();
 			}
 			closeModal?.();
