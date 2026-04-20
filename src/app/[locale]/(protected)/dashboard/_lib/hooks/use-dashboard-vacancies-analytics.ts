@@ -13,6 +13,7 @@ import {
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
+import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
 
 const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 	const t = useTranslations('dashboard');
@@ -36,6 +37,8 @@ const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 		url: `${API_LINKS.VACANCIES_ANALYSIS}?${dashboardVacancyAnalysisQueryString}`,
 		swrOptions: {revalidateOnMount: true}
 	});
+
+	const {yearsDropdown: jobPostYearsDropdown} = useDashboardJobDetails();
 
 	const allCitiesOrCountriesInfo = getAllCountriesOrCitiesInfo({
 		allCitiesOrCountries: data?.allCitiesOrCountries,
@@ -83,7 +86,7 @@ const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 		legends: getVacancyAnalysisLegends({t}),
 		chartData,
 		segmentedSchema: getSegmentedCountryCitySchema({t}),
-		vacancyYearSchema: getVacancyYearSchema(),
+		vacancyYearSchema: getVacancyYearSchema(data?.years_dropdown ?? jobPostYearsDropdown),
 		vacanciesAnalyticsPage,
 		handleNavigateToDetails
 	};

@@ -10,11 +10,10 @@ import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {KbButton} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
-
 import DashboardProcessLogs from './dashboard-process-logs';
-import {useDashboardProcessLogs} from '../../hooks/dashboard-activities/use-dashboard-process-logs';
-import {useDashboardProcessLogsDownload} from '../../hooks/dashboard-activities/use-dashboard-process-logs-download';
-import {useDashboardActivitiesItem} from '../../hooks/dashboard-activities/use-dashboard-activities-item';
+import {useDashboardProcessLogs} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-process-logs';
+import {useDashboardProcessLogsDownload} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-process-logs-download';
+import {useDashboardActivitiesItem} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-activities-item';
 import {ACTIVITY_TRANSLATION_KEYS} from '@dashboard/_lib/constants/constants';
 
 const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): React.ReactNode => {

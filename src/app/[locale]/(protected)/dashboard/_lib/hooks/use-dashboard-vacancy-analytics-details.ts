@@ -1,4 +1,4 @@
-import {IDashboardVacancyDetails} from '../models/dashboard-vacancies-analytics-wrapper.interface';
+import {IDashboardVacancyDetails} from '@dashboard/_lib/models/dashboard-vacancies-analytics-wrapper.interface';
 import {useFormContext} from 'react-hook-form';
 import {
 	getSegmentedCountryCitySchema,

@@ -1,5 +1,3 @@
-'use client';
-
 import {Stack, Skeleton} from '@mantine/core';
 import {KbNoResult} from '@bloovo/web-core/ui';
 import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';

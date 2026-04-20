@@ -75,7 +75,7 @@ export interface IUseDashboardVacancyAnalyticsDetailsData {
 export interface IDashboardVacancyDetails {
 	dashboardVacancyAnalysisQueryString: string;
 	getSegmentedCountryCitySchema: ({t}: {t: ITranslateFunction}) => IKbSegmentedControl;
-	getVacancyYearSchema: () => InputSchema;
+	getVacancyYearSchema: (yearsDropdown?: string[]) => InputSchema;
 	formatChartData: ({
 		chartsData
 	}: {

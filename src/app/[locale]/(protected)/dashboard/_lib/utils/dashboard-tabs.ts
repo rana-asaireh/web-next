@@ -1,7 +1,7 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {IDashboardTab} from '../models/dashboard.interface';
-import {ADMIN_DASHBOARD_ROUTES} from '../constants/routes.constants';
+import {IDashboardTab} from '@dashboard/_lib/models/dashboard.interface';
+import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 
 export const getDashboardTabs = ({t}: {t: ITranslateFunction}): IDashboardTab[] => {
 	return [

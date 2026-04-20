@@ -7,7 +7,7 @@ import {
 	DashboardApplicantsAnalysisSubProps
 } from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
 import {ApplicantsAnalysisType} from '@dashboard/_lib/models/dashboard-applicants-analysis.type';
-import {useDashboardApplicantsAnalysis} from '../../hooks/use-dashboard-applicants-analysis';
+import {useDashboardApplicantsAnalysis} from '@dashboard/_lib/hooks/use-dashboard-applicants-analysis';
 import DashboardApplicantsAnalysisCard from './dashboard-applicants-analysis-card';
 import DashboardApplicantsAnalysisGender from './dashboard-applicants-analysis-gender';
 

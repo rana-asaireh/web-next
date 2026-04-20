@@ -2,7 +2,7 @@ import {
 	IRecruitmentCompareParams,
 	IRecruiterConversion,
 	IFunnelAnalysisItem
-} from '../models/dashboard-recruitment-conversions.interface';
+} from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
 
 /**
  * Returns the Mantine background color token for a recruiter gradient bar segment by index.

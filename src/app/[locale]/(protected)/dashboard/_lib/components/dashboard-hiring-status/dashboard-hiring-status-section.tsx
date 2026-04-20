@@ -1,7 +1,5 @@
-'use client';
-
 import React from 'react';
-import {Card, Grid, GridCol, Group, Box, Stack, Title} from '@mantine/core';
+import {Card, Grid, Group, Box, Stack, Title} from '@mantine/core';
 import {KbInputsRenderer, KbNoResult} from '@bloovo/web-core/ui';
 import {DashboardHiringStatusSectionProps} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
 import {getDashboardHiringStatusTemplateSchema} from '@dashboard/_lib/utils/dashboard-hiring-status-schema';
@@ -39,14 +37,14 @@ const DashboardHiringStatusSection = ({
 								(bucketValue?.key ?? bucket.key);
 
 							return (
-								<GridCol key={bucket.key} span={{base: 12, sm: 4}}>
+								<Grid.Col key={bucket.key} span={{base: 12, sm: 4}}>
 									<DashboardHiringStatusItem
 										count={count}
 										label={label}
 										isUnsuccessful={bucket.order === STAGE_ORDER.UNSUCCESSFUL}
 										onClick={onBucketClick ? () => onBucketClick(bucket) : undefined}
 									/>
-								</GridCol>
+								</Grid.Col>
 							);
 						})}
 				</Grid>
@@ -59,9 +57,9 @@ const DashboardHiringStatusSection = ({
 		return (
 			<Grid>
 				{[...Array(4)].map((_, index) => (
-					<GridCol key={index} span={{base: 12, sm: 4}}>
+					<Grid.Col key={index} span={{base: 12, sm: 4}}>
 						<DashboardHiringStatusItem count={0} label="" isLoading />
-					</GridCol>
+					</Grid.Col>
 				))}
 			</Grid>
 		);

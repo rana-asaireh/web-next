@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import {Grid, GridCol, Progress, SimpleGrid, Skeleton, Stack} from '@mantine/core';
+import {Grid, Progress, SimpleGrid, Skeleton, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {useDashboardApplicantsAnalysis} from '../../hooks/use-dashboard-applicants-analysis';
+import {useDashboardApplicantsAnalysis} from '@dashboard/_lib/hooks/use-dashboard-applicants-analysis';
 import DashboardApplicantsAnalysisCard from './dashboard-applicants-analysis-card';
 import DashboardApplicantsAnalysisGender from './dashboard-applicants-analysis-gender';
 import {KbNoResult} from '@bloovo/web-core/ui';
@@ -15,21 +15,20 @@ const DashboardApplicantsAnalysis = (): React.ReactNode => {
 	const applications = applicantsAnalysisData?.percentages?.applications;
 	const total = applicantsAnalysisData?.percentages?.total || 0;
 	const {gender, country, city, nationality, age_group, education} = applications || {};
-
 	const {malePercentage, femalePercentage, notSpecifiedPercentage} = calculateGenderPercentages({gender});
 
 	if (isLoading) {
 		return (
 			<Grid gutter="xl">
 				{[...Array(6)].map((_, index) => (
-					<GridCol key={index} span={{base: 12, md: 4}}>
+					<Grid.Col key={index} span={{base: 12, md: 4}}>
 						<Stack gap="xs">
 							<Skeleton h={16} w="50%" radius="xs" />
 							{[...Array(3)].map((_, barIndex) => (
 								<Progress key={barIndex} value={0} striped animated />
 							))}
 						</Stack>
-					</GridCol>
+					</Grid.Col>
 				))}
 			</Grid>
 		);

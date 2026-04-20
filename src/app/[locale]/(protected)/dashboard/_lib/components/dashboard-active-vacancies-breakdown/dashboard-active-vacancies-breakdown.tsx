@@ -18,7 +18,6 @@ const DashboardActiveVacanciesBreakdown = (): React.JSX.Element => {
 	const t = useTranslations('dashboard');
 	const {data, isLoading} = useDashboardJobDetails();
 	const [modalOpen, setModalOpen] = useState(false);
-
 	const activeVacancies = data?.job_analysis?.active_vacancies_breakdown;
 
 	return (

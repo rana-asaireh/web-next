@@ -1,5 +1,3 @@
-'use client';
-
 import {IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
 import {DEFAULT_JOB_DETAILS_STATS} from '@dashboard/_lib/constants/dashboard-job-details.constants';
 import {IUseDashboardLayout} from '@dashboard/_lib/models/dashboard.interface';

@@ -1,5 +1,3 @@
-'use client';
-
 import {Card, Text, Box, Progress, Stack, Group, ScrollArea, Flex, Skeleton, Divider} from '@mantine/core';
 import {KbNoResult} from '@bloovo/web-core/ui';
 import {

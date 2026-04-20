@@ -1,5 +1,3 @@
-'use client';
-
 import {Flex} from '@mantine/core';
 import {getDashboardSegmentedActivitiesSchema} from '@dashboard/_lib/utils/dashboard-activities-schema';
 import {ITranslateFunction} from '@bloovo/web-core/models';

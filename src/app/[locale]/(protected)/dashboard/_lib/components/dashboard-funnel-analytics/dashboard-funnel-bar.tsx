@@ -1,5 +1,3 @@
-'use client';
-
 import {Box, Text, useDirection} from '@mantine/core';
 import {DashboardFunnelBarProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 import {getFunnelBarBgColor, getFunnelBarTextColor} from '@dashboard/_lib/utils/dashboard-funnel-analytics';

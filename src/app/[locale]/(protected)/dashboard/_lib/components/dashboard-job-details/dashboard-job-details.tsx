@@ -1,13 +1,13 @@
 'use client';
 
 import React from 'react';
-import {Grid, GridCol} from '@mantine/core';
+import {Grid} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {rectSortingStrategy} from '@dnd-kit/sortable';
 import {KbNoResult} from '@bloovo/web-core/ui';
-import KbAnalyticsCard from '@core-adapter/_lib/components/kb-analytics-card/kb-analytics-card';
-import {useDashboardJobDetails} from '../../hooks/dashboard-job-details/use-dashboard-job-details';
-import {useDashboardJobDetailsModal} from '../../hooks/dashboard-job-details/use-dashboard-job-details-modal';
+import {KbStatisticCard} from '@bloovo/web-core/ui';
+import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
+import {useDashboardJobDetailsModal} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details-modal';
 import DashboardSortableList from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-sortable-list';
 import DashboardDraggableWrapper from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-draggable-wrapper';
 import {DashboardJobDetailsProps} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
@@ -45,32 +45,31 @@ const DashboardJobDetails = ({
 
 	return (
 		<DashboardSortableList items={stats} onReorder={reorderStats} strategy={rectSortingStrategy}>
-			<Grid gutter="md">
+			<Grid>
 				{stats.map((stat) => {
 					const config = statConfigs[stat.key];
 					if (!config) return null;
 					const isFullWidth = stat.key === 'total-referred';
 
 					return (
-						<GridCol key={stat.key} span={isFullWidth ? 12 : {base: 12, sm: 6, md: 4}}>
+						<Grid.Col key={stat.key} span={isFullWidth ? 12 : {base: 12, sm: 6, md: 4}}>
 							<DashboardDraggableWrapper
 								id={stat.key}
 								isHidden={stat.isHidden}
 								isEditMode={isEditMode}
 								onToggleVisibility={() => toggleStatVisibility(stat.key)}
 							>
-								<KbAnalyticsCard
+								<KbStatisticCard
 									label={config.titleKey}
 									value={data ? config.getValue(data).toString() : '0'}
-									icon={config.icon}
-									iconPosition="right"
-									iconSize={28}
-									iconColor="primary.4"
+									RightIcon={config.icon}
+									iconSize="28"
+									cardThemeColor="var(--mantine-color-primary-4)"
+									bgInfoCard="white"
 									isLoading={isLoading}
-									shadow="none"
 								/>
 							</DashboardDraggableWrapper>
-						</GridCol>
+						</Grid.Col>
 					);
 				})}
 			</Grid>

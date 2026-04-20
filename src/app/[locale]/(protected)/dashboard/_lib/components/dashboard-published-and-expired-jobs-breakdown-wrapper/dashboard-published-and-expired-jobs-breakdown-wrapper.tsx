@@ -1,6 +1,6 @@
 'use client';
 
-import {Text, CardSection, Stack} from '@mantine/core';
+import {Text, Stack, Card} from '@mantine/core';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
 import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconUser, IconUserFilled} from '@tabler/icons-react';
@@ -25,7 +25,7 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => 
 				</Text>
 			}
 		>
-			<CardSection withBorder inheritPadding py="md">
+			<Card.Section withBorder inheritPadding py="md">
 				<Stack>
 					<KbStatisticCard
 						label={t('no_of_vacancies')}
@@ -47,13 +47,13 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => 
 						isLoading={isLoading}
 					/>
 				</Stack>
-			</CardSection>
-			<CardSection withBorder inheritPadding py="md">
+			</Card.Section>
+			<Card.Section withBorder inheritPadding py="md">
 				<Text fw="bold" c="dark.9">
 					{t('expired_jobs_breakdown')}
 				</Text>
-			</CardSection>
-			<CardSection withBorder inheritPadding py="md">
+			</Card.Section>
+			<Card.Section withBorder inheritPadding py="md">
 				<Stack>
 					<KbStatisticCard
 						label={t('no_of_vacancies')}
@@ -77,7 +77,7 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => 
 						isLoading={isLoading}
 					/>
 				</Stack>
-			</CardSection>
+			</Card.Section>
 		</DashboardPrimarySectionCardWrapper>
 	);
 };

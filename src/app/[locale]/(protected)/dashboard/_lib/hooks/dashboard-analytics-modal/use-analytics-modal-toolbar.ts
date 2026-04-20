@@ -1,5 +1,3 @@
-'use client';
-
 import {useRef, useEffect} from 'react';
 import {useForm} from 'react-hook-form';
 import {useLocale, useTranslations} from 'next-intl';

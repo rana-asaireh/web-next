@@ -4,10 +4,10 @@ import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashb
 import DashboardJobsByLocationsHeader from './dashboard-jobs-by-locations-header';
 import DashboardJobsByLocationsFilterBy from './dashboard-jobs-by-locations-filter-by';
 import DashboardJobsByLocationsChart from './dashboard-jobs-by-locations-chart';
-import {CardSection, Flex, Stack} from '@mantine/core';
+import {Card, Flex, Stack} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
-import {useDashboardJobsByLocations} from '../../hooks/use-dashboard-jobs-by-locations';
+import {useDashboardJobsByLocations} from '@dashboard/_lib/hooks/use-dashboard-jobs-by-locations';
 import {KbNoResult} from '@bloovo/web-core/ui';
 
 const DashboardJobsByLocations = (): React.ReactNode => {
@@ -16,7 +16,7 @@ const DashboardJobsByLocations = (): React.ReactNode => {
 
 	return (
 		<DashboardPrimarySectionCardWrapper headerChildren={<DashboardJobsByLocationsHeader isLoading={isLoading} />}>
-			<CardSection withBorder inheritPadding py="md">
+			<Card.Section withBorder inheritPadding py="md">
 				<DashboardJobsByLocationsFilterBy
 					isFilterByCountry={isFilterByCountry}
 					total={
@@ -52,7 +52,7 @@ const DashboardJobsByLocations = (): React.ReactNode => {
 						</Flex>
 					)
 				)}
-			</CardSection>
+			</Card.Section>
 		</DashboardPrimarySectionCardWrapper>
 	);
 };

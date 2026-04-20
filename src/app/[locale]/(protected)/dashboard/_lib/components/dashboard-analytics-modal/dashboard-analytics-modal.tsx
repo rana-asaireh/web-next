@@ -2,7 +2,7 @@
 
 import {Stack, ScrollArea} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {useDashboardAnalyticsModal} from '../../hooks/dashboard-analytics-modal/use-dashboard-analytics-modal';
+import {useDashboardAnalyticsModal} from '@dashboard/_lib/hooks/dashboard-analytics-modal/use-dashboard-analytics-modal';
 import {IDashboardAnalyticsModalProps} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import AnalyticsModalToolbar from './analytics-modal-toolbar';
 import AnalyticsModalTable from './analytics-modal-table';

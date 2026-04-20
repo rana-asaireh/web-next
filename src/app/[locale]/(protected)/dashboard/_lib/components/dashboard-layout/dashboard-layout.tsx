@@ -1,9 +1,9 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {Flex, Grid, GridCol, Stack} from '@mantine/core';
-import DashboardDraggableWrapper from '../dashboard-draggable-wrapper/dashboard-draggable-wrapper';
-import DashboardSortableList from '../dashboard-draggable-wrapper/dashboard-sortable-list';
+import {Flex, Grid, Stack} from '@mantine/core';
+import DashboardDraggableWrapper from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-draggable-wrapper';
+import DashboardSortableList from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-sortable-list';
 import {rectSortingStrategy} from '@dnd-kit/sortable';
 import {Title} from '@mantine/core';
 import {DashboardLayoutProps} from '@dashboard/_lib/models/dashboard.interface';
@@ -66,7 +66,7 @@ const DashboardLayout = ({
 														section.components.length === 1 && section.hide_title;
 
 													return (
-														<GridCol
+														<Grid.Col
 															key={component.key}
 															{...(component.grid_col_props || {span: 12})}
 														>
@@ -83,7 +83,7 @@ const DashboardLayout = ({
 															>
 																{componentMap[component.key]}
 															</DashboardDraggableWrapper>
-														</GridCol>
+														</Grid.Col>
 													);
 												})}
 											</Grid>

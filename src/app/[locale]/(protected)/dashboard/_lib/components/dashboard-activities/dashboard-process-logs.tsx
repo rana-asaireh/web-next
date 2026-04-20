@@ -1,5 +1,3 @@
-'use client';
-
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {Badge, Box, Divider, Flex, Stack, Text, Title} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
@@ -24,7 +22,7 @@ const DashboardProcessLogs = ({
 	if (!processLogs.length) return <KbNoResultWrapper />;
 
 	return (
-		<Stack gap="md">
+		<Stack>
 			{processLogs.map((entry, entryIndex) => {
 				const stageName = getFieldTranslation({field: entry.stage, locale: lang}) || entry.stage?.name || '';
 				const movedLabel = entry.moved_back ? t('moved_back_to') : t('moved_to');
@@ -35,7 +33,7 @@ const DashboardProcessLogs = ({
 						: null);
 
 				return (
-					<Stack key={entry._id ?? entryIndex} gap="md">
+					<Stack key={entry._id ?? entryIndex}>
 						<Box>
 							{entry.created_at && (
 								<Text fz="sm" c={LAYOUT_COLORS.SUB_HEADING} mb={4}>

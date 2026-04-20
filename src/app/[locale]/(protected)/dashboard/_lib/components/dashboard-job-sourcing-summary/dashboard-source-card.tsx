@@ -1,5 +1,3 @@
-'use client';
-
 import {Paper, Group, ThemeIcon, Stack, Text, Skeleton} from '@mantine/core';
 import {DashboardSourceCardProps} from '@dashboard/_lib/models/dashboard-job-sources.interface';
 

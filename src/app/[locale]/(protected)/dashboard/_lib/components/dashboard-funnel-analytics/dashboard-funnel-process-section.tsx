@@ -1,5 +1,3 @@
-'use client';
-
 import {Box, Group, ScrollArea, Skeleton, Stack, Text} from '@mantine/core';
 import {KbNoResult} from '@bloovo/web-core/ui';
 import {DashboardFunnelProcessSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';

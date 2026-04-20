@@ -1,5 +1,3 @@
-'use client';
-
 import {Box, Card, Text} from '@mantine/core';
 import {DashboardFunnelSubCardProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 

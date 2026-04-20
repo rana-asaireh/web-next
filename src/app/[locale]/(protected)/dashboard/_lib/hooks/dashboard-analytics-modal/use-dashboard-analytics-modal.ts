@@ -1,5 +1,3 @@
-'use client';
-
 import React, {useState, useEffect} from 'react';
 import {useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
@@ -32,7 +30,6 @@ export const useDashboardAnalyticsModal = ({
 	const t = useTranslations('dashboard');
 	const locale = useDashboardLocale();
 	const searchParams = useSearchParams();
-
 	const [page, setPage] = useState(ANALYTICS_MODAL_DEFAULT_PAGE);
 	const [search, setSearch] = useState('');
 	const [sortOrder, setSortOrder] = useState<SortOrder>(ANALYTICS_MODAL_DEFAULT_SORT);

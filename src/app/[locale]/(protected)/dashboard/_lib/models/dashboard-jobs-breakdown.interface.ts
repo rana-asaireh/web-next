@@ -1,7 +1,8 @@
-import {ElementType} from 'react';
 import {IModalActiveState} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
+import type {TablerIcon} from '@core-adapter/_lib/model/tabler-icon.type';
 
 export interface IDashboardJobBreakdown {
+	years_dropdown?: string[];
 	total_published_jobs: number;
 	cancelled_job: number;
 	total_on_hold_count: number;
@@ -55,7 +56,7 @@ export interface IJobDetailStat {
 
 export interface StatConfig {
 	titleKey: string;
-	icon: ElementType;
+	icon: TablerIcon;
 	getValue: (data: IDashboardJobBreakdown) => number;
 }
 
@@ -68,7 +69,7 @@ export interface DashboardJobDetailsProps {
 
 export interface DashboardJobDetailStatProps {
 	label: string;
-	icon: ElementType;
+	icon: TablerIcon;
 	getValue: (data: IDashboardJobBreakdown) => number;
 }
 
@@ -81,6 +82,7 @@ export interface IUseDashboardJobDetailsLayout {
 export interface IUseDashboardJobDetails {
 	data: IDashboardJobBreakdown | undefined;
 	isLoading: boolean;
+	yearsDropdown?: string[];
 }
 
 export interface IUseDashboardJobDetailsModal {

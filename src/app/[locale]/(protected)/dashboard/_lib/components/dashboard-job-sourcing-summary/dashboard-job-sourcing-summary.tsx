@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
-import {Grid, GridCol} from '@mantine/core';
+import {Grid} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import {useDashboardJobSources} from '../../hooks/use-dashboard-job-sources';
+import {useDashboardJobSources} from '@dashboard/_lib/hooks/use-dashboard-job-sources';
 import DashboardSourceCard from './dashboard-source-card';
 import {DEFAULT_JOB_SOURCES} from '@dashboard/_lib/constants/dashboard-job-sourcing.constants';
 import {getJobSourceIcon, resolveSourceLabel} from '@dashboard/_lib/utils/dashboard-job-sourcing';
@@ -36,7 +36,7 @@ const DashboardJobSourcingSummary = (): React.ReactNode => {
 	return (
 		<Grid gutter="md" mt="md">
 			{enrichedSources.map((enrichedSource, index) => (
-				<GridCol key={index} span={{base: 12, sm: 6, md: 4}}>
+				<Grid.Col key={index} span={{base: 12, sm: 6, md: 4}}>
 					<DashboardSourceCard
 						source={resolveSourceLabel({source: enrichedSource.source, t})}
 						count={enrichedSource.count}
@@ -44,7 +44,7 @@ const DashboardJobSourcingSummary = (): React.ReactNode => {
 						color={enrichedSource.color}
 						isLoading={isLoading}
 					/>
-				</GridCol>
+				</Grid.Col>
 			))}
 		</Grid>
 	);

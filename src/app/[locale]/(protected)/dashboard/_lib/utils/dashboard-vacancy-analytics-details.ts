@@ -2,14 +2,13 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbSegmentedControl, InputSchema, IKbTableHead, IKbTableRow, IKbTableBodyRow} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {generateYearOptions} from '@core-adapter/_lib/utils/general';
 import {
 	AllCitiesOrCountries,
 	IDashboardVacanciesAnalysisBucket,
 	IDashboardChartLegend,
 	IFormatVacancyChartData,
 	Vacancies
-} from '../models/dashboard-vacancies-analytics-wrapper.interface';
+} from '@dashboard/_lib/models/dashboard-vacancies-analytics-wrapper.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {FieldValues} from 'react-hook-form';
 
@@ -29,9 +28,11 @@ export const getSegmentedCountryCitySchema = ({t}: {t: ITranslateFunction}): IKb
 		]
 	};
 };
-export const getVacancyYearSchema = (): InputSchema => {
+export const getVacancyYearSchema = (yearsDropdown?: string[]): InputSchema => {
+	const yearsOptions = yearsDropdown?.map((year) => ({id: year, label: year, value: year})) ?? [];
+
 	return {
-		options: () => generateYearOptions(),
+		options: () => yearsOptions,
 		name: 'vacancy_analysis_year',
 		inputType: INPUT_TYPE.DROPDOWN,
 		SWRConfig,

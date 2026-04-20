@@ -18,11 +18,10 @@ const DashboardExpiredVacanciesBreakdown = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const {data, isLoading} = useDashboardJobDetails();
 	const [modalOpen, setModalOpen] = useState(false);
-
 	const expiredVacancies = data?.job_analysis?.expired_vacancies_breakdown;
 
 	return (
-		<Stack gap="md" h="100%">
+		<Stack h="100%">
 			<Card bg="red.0" p="md" bdrs="lg" style={{cursor: 'pointer'}} onClick={() => setModalOpen(true)}>
 				<Stack gap={0}>
 					<Title order={2} fw="normal" c="red.4">

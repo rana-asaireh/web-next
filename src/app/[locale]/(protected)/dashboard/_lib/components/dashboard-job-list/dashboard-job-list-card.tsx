@@ -1,5 +1,3 @@
-'use client';
-
 import {Box, Card, Group, Stack, Text} from '@mantine/core';
 import {DashboardJobListCardProps} from '@dashboard/_lib/models/dashboard-job-post-search.interface';
 import {JOB_LIST_CARD_THEME} from '@dashboard/_lib/constants/dashboard-job-list.constants';

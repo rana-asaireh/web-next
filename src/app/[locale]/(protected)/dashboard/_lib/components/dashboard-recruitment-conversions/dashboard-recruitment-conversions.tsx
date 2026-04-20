@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import {CardSection, Divider, Flex, Group, Skeleton, Stack, Text, Box, ScrollArea} from '@mantine/core';
+import {Divider, Flex, Group, Skeleton, Stack, Text, Box, ScrollArea, Card} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
-import {useDashboardRecruitmentConversions} from '../../hooks/use-dashboard-recruitment-conversions';
+import {useDashboardRecruitmentConversions} from '@dashboard/_lib/hooks/use-dashboard-recruitment-conversions';
 import {KbButton, KbInputsRenderer, KbNoResult} from '@bloovo/web-core/ui';
 import DashboardRecruiterGradientBar from './dashboard-recruiter-gradient-bar';
 import DashboardRecruiterHighlightCard from './dashboard-recruiter-highlight-card';
@@ -19,8 +19,8 @@ const DashboardRecruitmentConversions = (): React.ReactNode => {
 	const router = useRouter();
 	const {data, isLoading, locale, handleCompare, morePageUrl} = useDashboardRecruitmentConversions();
 	const docs = data?.records?.docs ?? [];
-	const fastest = data?.min;
-	const slowest = data?.max;
+	const fastest = data?.min?.full_name;
+	const slowest = data?.max?.full_name;
 	const recruiterSchema = getRecruitmentConversionsRecruiterSchema({t});
 	const jobSchema = getRecruitmentConversionsJobSchema({t, locale});
 
@@ -43,7 +43,7 @@ const DashboardRecruitmentConversions = (): React.ReactNode => {
 				</Group>
 			}
 		>
-			<CardSection inheritPadding py="md">
+			<Card.Section inheritPadding py="md">
 				<Flex gap="md" align="stretch" direction={{base: 'column', lg: 'row'}}>
 					<Stack gap="lg" w={{base: '100%', lg: 350}} miw={{base: 'unset', lg: 350}}>
 						<Box>
@@ -103,35 +103,26 @@ const DashboardRecruitmentConversions = (): React.ReactNode => {
 						)}
 					</Box>
 
-					<Stack
-						gap="md"
-						w={{base: '100%', lg: 300}}
-						miw={{base: 'unset', lg: 300}}
-						style={{alignSelf: 'stretch'}}
-					>
+					<Stack w={{base: '100%', lg: 300}} miw={{base: 'unset', lg: 300}} style={{alignSelf: 'stretch'}}>
 						{isLoading && (
 							<>
 								<Skeleton h={100} radius="md" />
 								<Skeleton h={100} radius="md" />
 							</>
 						)}
-						{!isLoading && fastest?.full_name && (
+						{!isLoading && fastest && (
 							<DashboardRecruiterHighlightCard
-								name={fastest.full_name}
+								name={fastest}
 								label={t('fastest_recruiter')}
 								bg="green.0"
 							/>
 						)}
-						{!isLoading && slowest?.full_name && (
-							<DashboardRecruiterHighlightCard
-								name={slowest.full_name}
-								label={t('slowest_recruiter')}
-								bg="red.0"
-							/>
+						{!isLoading && slowest && (
+							<DashboardRecruiterHighlightCard name={slowest} label={t('slowest_recruiter')} bg="red.0" />
 						)}
 					</Stack>
 				</Flex>
-			</CardSection>
+			</Card.Section>
 		</DashboardPrimarySectionCardWrapper>
 	);
 };

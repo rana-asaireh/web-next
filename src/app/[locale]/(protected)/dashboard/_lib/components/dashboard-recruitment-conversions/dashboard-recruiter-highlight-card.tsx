@@ -1,5 +1,3 @@
-'use client';
-
 import {Box, Text} from '@mantine/core';
 import {DashboardRecruiterHighlightCardProps} from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
 

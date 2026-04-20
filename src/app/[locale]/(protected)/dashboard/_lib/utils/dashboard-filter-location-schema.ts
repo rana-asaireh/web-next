@@ -7,7 +7,6 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import dayjs from 'dayjs';
 import {SEGMENTED_DATE_OPTIONS} from '@dashboard/_lib/constants/constants';
-import {generateYearOptions} from '@core-adapter/_lib/utils/general';
 
 export const getDashboardFilterLocationSchema = ({
 	t,
@@ -22,10 +21,10 @@ export const getDashboardFilterLocationSchema = ({
 	dateTo?: Date | string;
 	locale: string;
 }): InputSchema[] => {
-	const {minDate} = defaultInputData || {};
+	const {minDate, yearsDropdown} = defaultInputData || {};
 	const todayDate = dayjs(new Date()).toDate();
 	const formattedMinDate = minDate ? dayjs(minDate).toDate() : dayjs().subtract(10, 'year').toDate();
-	const yearsOptions = generateYearOptions();
+	const yearsOptions = yearsDropdown?.map((year) => ({id: year, label: year, value: year})) ?? [];
 
 	return [
 		{
@@ -38,7 +37,7 @@ export const getDashboardFilterLocationSchema = ({
 			options: () => yearsOptions
 		},
 		{
-			name: SEGMENTED_DATE_OPTIONS.CUSTOM,
+			name: `${SEGMENTED_DATE_OPTIONS.CUSTOM}Location`,
 			children: [
 				{
 					name: 'dateFromLocation',
@@ -46,8 +45,7 @@ export const getDashboardFilterLocationSchema = ({
 					inputType: INPUT_TYPE.DATE_PICKER,
 					valuePath: 'dateFrom',
 					minDate: formattedMinDate,
-					maxDate: dateTo ? dayjs(dateTo).toDate() : todayDate,
-					size: 'md'
+					maxDate: dateTo ? dayjs(dateTo).toDate() : todayDate
 				},
 				{
 					name: 'dateToLocation',
@@ -55,8 +53,7 @@ export const getDashboardFilterLocationSchema = ({
 					valuePath: 'dateTo',
 					inputType: INPUT_TYPE.DATE_PICKER,
 					minDate: dateFrom ? dayjs(dateFrom).toDate() : formattedMinDate,
-					maxDate: todayDate,
-					size: 'md'
+					maxDate: todayDate
 				}
 			]
 		},
@@ -77,8 +74,7 @@ export const getDashboardFilterLocationSchema = ({
 				);
 			},
 			placeholder: t('status'),
-			searchable: true,
-			size: 'md'
+			searchable: true
 		}
 	];
 };

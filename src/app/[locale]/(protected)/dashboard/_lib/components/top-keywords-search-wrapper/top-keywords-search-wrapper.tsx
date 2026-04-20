@@ -1,12 +1,12 @@
 'use client';
 
-import React, {ReactNode} from 'react';
+import {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconSearch} from '@tabler/icons-react';
-import {Card, Flex, Grid, GridCol, Skeleton} from '@mantine/core';
+import {Card, Flex, Grid, Skeleton} from '@mantine/core';
 import {getTopSearchPrimaryInputSchema} from '@dashboard/_lib/utils/top-keywords-search-schema';
-import useTopKeywordsSearchWrapper from '../../hooks/use-top-keywords-search-wrapper';
+import useTopKeywordsSearchWrapper from '@dashboard/_lib/hooks/use-top-keywords-search-wrapper';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {TopSearchWrapper, KbNoResultWrapper} from '@bloovo/web-core/ui';
 import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
@@ -18,18 +18,17 @@ const TopKeywordsSearchWrapper = ({searchParams}: {searchParams: Record<string, 
 		useTopKeywordsSearchWrapper({
 			searchParams
 		});
-
 	const topKeywordsSearchBuckets = topKeywordsData?.topKeyword?.buckets || [];
 
 	return (
 		<>
 			<TopSearchWrapper>
 				<Grid justify="space-between" align="center">
-					<GridCol span={{sm: 6, lg: 3}}>
+					<Grid.Col span={{sm: 6, lg: 3}}>
 						<KbBack route={dashboardPage} />
-					</GridCol>
+					</Grid.Col>
 
-					<GridCol span={{sm: 6, lg: 9}}>
+					<Grid.Col span={{sm: 6, lg: 9}}>
 						<Flex justify="flex-end" gap="sm">
 							<KbTopSearchPrimaryInput
 								resetConfig={{
@@ -39,13 +38,13 @@ const TopKeywordsSearchWrapper = ({searchParams}: {searchParams: Record<string, 
 								schema={getTopSearchPrimaryInputSchema({t})}
 							/>
 						</Flex>
-					</GridCol>
+					</Grid.Col>
 				</Grid>
 			</TopSearchWrapper>
 			<Grid>
 				{!isLoadingTopKeywords &&
 					topKeywordsSearchBuckets?.map(({key, doc_count}, index) => (
-						<GridCol span={{md: 6, lg: 4, xl: 3}} key={`${key}${index}`}>
+						<Grid.Col span={{md: 6, lg: 4, xl: 3}} key={`${key}${index}`}>
 							<Card>
 								<DashboardIconInfoCard
 									key={`${key}${index}`}
@@ -56,22 +55,22 @@ const TopKeywordsSearchWrapper = ({searchParams}: {searchParams: Record<string, 
 									themeIconSize="xl"
 								></DashboardIconInfoCard>
 							</Card>
-						</GridCol>
+						</Grid.Col>
 					))}
 
 				{isLoadingTopKeywords &&
 					[...Array(12)].map((skeleton, index) => {
 						return (
-							<GridCol span={{md: 6, lg: 4, xl: 3}} key={`${skeleton}-${index}`}>
+							<Grid.Col span={{md: 6, lg: 4, xl: 3}} key={`${skeleton}-${index}`}>
 								<Skeleton w="100%" h={80} />
-							</GridCol>
+							</Grid.Col>
 						);
 					})}
 
 				{!isLoadingTopKeywords && !topKeywordsSearchBuckets?.length && (
-					<GridCol h="70vh">
+					<Grid.Col h="70vh">
 						<KbNoResultWrapper />
-					</GridCol>
+					</Grid.Col>
 				)}
 			</Grid>
 			{!!pages && (

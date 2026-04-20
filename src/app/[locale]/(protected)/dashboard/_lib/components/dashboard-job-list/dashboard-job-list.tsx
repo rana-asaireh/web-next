@@ -1,6 +1,4 @@
-'use client';
-
-import {Card, CardSection, ScrollArea, Skeleton, Stack, Text} from '@mantine/core';
+import {Card, ScrollArea, Skeleton, Stack, Text} from '@mantine/core';
 import {KbNoResult} from '@bloovo/web-core/ui';
 import {DashboardJobListProps} from '@dashboard/_lib/models/dashboard-job-post-search.interface';
 import DashboardJobListCard from './dashboard-job-list-card';
@@ -8,13 +6,13 @@ import DashboardJobListCard from './dashboard-job-list-card';
 const DashboardJobList = ({title, jobs, isLoading, color, noDataLabel}: DashboardJobListProps): React.ReactNode => {
 	return (
 		<Card p="md" bg="white" radius="lg" h="100%">
-			<CardSection inheritPadding p="md" mb="xs" withBorder>
+			<Card.Section inheritPadding p="md" mb="xs" withBorder>
 				<Text size="md" fw="bold" c="dark.9">
 					{title}
 				</Text>
-			</CardSection>
+			</Card.Section>
 
-			<CardSection inheritPadding py="sm">
+			<Card.Section inheritPadding py="sm">
 				{isLoading ? (
 					<Stack gap="sm">
 						{[...Array(5)].map((_, index) => (
@@ -32,7 +30,7 @@ const DashboardJobList = ({title, jobs, isLoading, color, noDataLabel}: Dashboar
 				) : (
 					<KbNoResult label={noDataLabel} />
 				)}
-			</CardSection>
+			</Card.Section>
 		</Card>
 	);
 };

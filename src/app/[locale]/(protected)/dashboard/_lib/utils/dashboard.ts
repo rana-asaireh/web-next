@@ -1,13 +1,13 @@
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {FieldValues} from 'react-hook-form';
-import {getCurrentYear} from '@core-adapter/_lib/utils/general';
 import {ITranslateFunction} from '@bloovo/web-core/models';
+import dayjs from 'dayjs';
 
 export const removeNullableFields = ({fields}: {fields: FieldValues}): Record<string, unknown> =>
 	Object.fromEntries(Object.entries(fields).filter(([_key, value]) => value != null && value !== ''));
 
 export const getDashboardDefaultValues = (): IDashboardFormData => {
-	const currentYear = getCurrentYear();
+	const currentYear = String(dayjs().year());
 
 	return {
 		vacancy_analysis_type: 'country',

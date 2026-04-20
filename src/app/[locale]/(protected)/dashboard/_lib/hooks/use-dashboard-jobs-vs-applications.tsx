@@ -16,6 +16,7 @@ import {SCREEN_BREAK_POINTS_NUMBERS} from '@bloovo/web-core/theme';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getApplicationsStatsChartData} from '@dashboard/_lib/utils/dashboard-jobs-vs-applications';
+import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
 
 export const useDashboardJobsVsApplications = (): {
 	isLoading: boolean;
@@ -51,9 +52,18 @@ export const useDashboardJobsVsApplications = (): {
 
 	const applicationsStatsData: IDashboardJobsVsApplications | undefined = rawData?.jobs_vs_applications || rawData;
 
+	const {yearsDropdown: jobPostYearsDropdown} = useDashboardJobDetails();
+
+	const mergedYearsDropdown = Array.from(
+		new Set([
+			...(rawData?.years_dropdown ?? applicationsStatsData?.years_dropdown ?? []),
+			...(jobPostYearsDropdown ?? [])
+		])
+	);
+
 	const jobsVsApplicationsHeaderInputData: IDashboardFilterByTimeDefaultInputData = {
-		yearsDropdown: applicationsStatsData?.years_dropdown,
-		minDate: applicationsStatsData?.min_date,
+		yearsDropdown: mergedYearsDropdown.length ? mergedYearsDropdown : undefined,
+		minDate: rawData?.min_date ?? applicationsStatsData?.min_date,
 		keysMap: {
 			timeFrame: 'time_frame',
 			dateFrom: 'custom_from',

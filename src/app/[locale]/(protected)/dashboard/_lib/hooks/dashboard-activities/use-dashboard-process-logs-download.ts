@@ -1,5 +1,3 @@
-'use client';
-
 import {useState} from 'react';
 import {useTranslations, useLocale} from 'next-intl';
 import {kbFetch, downloadFile, showDangerToast} from '@bloovo/web-core/utils';

@@ -1,13 +1,13 @@
 'use client';
 
-import React from 'react';
+import {ReactNode} from 'react';
 import DashboardHiringStatusSection from './dashboard-hiring-status-section';
-import DashboardAnalyticsModal from '../dashboard-analytics-modal/dashboard-analytics-modal';
-import {useDashboardHiringStatusState} from '../../hooks/dashboard-hiring-status/use-dashboard-hiring-status-state';
+import DashboardAnalyticsModal from '@dashboard/_lib/components/dashboard-analytics-modal/dashboard-analytics-modal';
+import {useDashboardHiringStatusState} from '@dashboard/_lib/hooks/dashboard-hiring-status/use-dashboard-hiring-status-state';
 import {useTranslations} from 'next-intl';
 import {IDashboardHiringStatusProps} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
 
-const DashboardHiringStatus = ({type = 'all'}: IDashboardHiringStatusProps): React.ReactNode => {
+const DashboardHiringStatus = ({type = 'all'}: IDashboardHiringStatusProps): ReactNode => {
 	const t = useTranslations('dashboard');
 	const {
 		hiringBuckets,

@@ -12,6 +12,7 @@ import useDashboardFilterLocation from '@dashboard/_lib/hooks/use-dashboard-filt
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {LOCATION_KEYS_MAP} from '@dashboard/_lib/constants/constants';
+import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
 
 export const useDashboardJobsByLocations = (): IUseDashboardJobsByLocationsResponse => {
 	const {control} = useFormContext<IDashboardFormData>();
@@ -42,8 +43,14 @@ export const useDashboardJobsByLocations = (): IUseDashboardJobsByLocationsRespo
 		}
 	});
 
+	const {yearsDropdown: jobPostYearsDropdown} = useDashboardJobDetails();
+
+	const mergedYearsDropdown = Array.from(
+		new Set([...(jobsByLocationData?.years_dropdown ?? []), ...(jobPostYearsDropdown ?? [])])
+	);
+
 	const jobsByLocationsHeaderInputData: IDashboardFilterByTimeDefaultInputData = {
-		yearsDropdown: jobsByLocationData?.years_dropdown,
+		yearsDropdown: mergedYearsDropdown.length ? mergedYearsDropdown : undefined,
 		minDate: jobsByLocationData?.min_date,
 		keysMap: LOCATION_KEYS_MAP
 	};

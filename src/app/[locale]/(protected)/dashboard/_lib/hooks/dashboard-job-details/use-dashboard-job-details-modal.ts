@@ -1,5 +1,3 @@
-'use client';
-
 import {useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {getStatModalState} from '@dashboard/_lib/utils/dashboard-job-details';

@@ -1,5 +1,3 @@
-'use client';
-
 import {Card, Text, Group, Badge, Stack} from '@mantine/core';
 import {DashboardJobCardProps} from '@dashboard/_lib/models/dashboard-job-post-search.interface';
 import {IconMapPin, IconCalendar} from '@tabler/icons-react';

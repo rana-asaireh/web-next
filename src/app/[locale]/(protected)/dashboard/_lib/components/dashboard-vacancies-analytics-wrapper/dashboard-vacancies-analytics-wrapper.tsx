@@ -1,5 +1,3 @@
-'use client';
-
 import {Divider, Text} from '@mantine/core';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
 import {useTranslations} from 'next-intl';

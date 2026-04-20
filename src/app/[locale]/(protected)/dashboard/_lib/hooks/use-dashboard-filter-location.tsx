@@ -40,7 +40,7 @@ const useDashboardFilterLocation = ({
 		locale
 	});
 	const dashboardSelectedSegmentInputSchema = getDashboardSelectedSegmentInputSchema({
-		timeFrame,
+		timeFrame: timeFrame ? `${timeFrame as string}Location` : timeFrame,
 		dashboardFilterByTimePeriodSchema: dashboardFilterLocationSchema,
 		inputKey: 'Location'
 	});

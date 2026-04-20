@@ -1,5 +1,3 @@
-'use client';
-
 import {Box, Flex, Stack, Text} from '@mantine/core';
 import {DashboardRecruiterGradientBarProps} from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
 import {

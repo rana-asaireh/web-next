@@ -34,7 +34,8 @@ export const useDashboardJobDetails = (): IUseDashboardJobDetails => {
 
 	return {
 		data: mergedData,
-		isLoading: isLoadingJobs || isLoadingApplicants
+		isLoading: isLoadingJobs || isLoadingApplicants,
+		yearsDropdown: jobsBreakdownData?.years_dropdown
 	};
 };
 

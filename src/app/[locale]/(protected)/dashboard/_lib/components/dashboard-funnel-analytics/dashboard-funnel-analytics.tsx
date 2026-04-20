@@ -3,7 +3,7 @@
 import React from 'react';
 import {Box, Flex, Group, Stack, Title} from '@mantine/core';
 import {useTranslations, useLocale} from 'next-intl';
-import {useDashboardFunnelAnalytics} from '../../hooks/use-dashboard-funnel-analytics';
+import {useDashboardFunnelAnalytics} from '@dashboard/_lib/hooks/use-dashboard-funnel-analytics';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {getDashboardFunnelAnalyticsTemplateSchema} from '@dashboard/_lib/utils/dashboard-funnel-analytics-schema';
 import DashboardFunnelSubCard from './dashboard-funnel-sub-card';

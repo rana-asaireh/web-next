@@ -1,7 +1,5 @@
-'use client';
-
 import React from 'react';
-import {CardSection, Text} from '@mantine/core';
+import {Card, Text} from '@mantine/core';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
 import {useTranslations} from 'next-intl';
 import DashboardActiveVacanciesBreakdown from '@dashboard/_lib/components/dashboard-active-vacancies-breakdown/dashboard-active-vacancies-breakdown';
@@ -18,12 +16,12 @@ const DashboardActiveVacanciesBreakdownWrapper = (): React.ReactNode => {
 				</Text>
 			}
 		>
-			<CardSection withBorder inheritPadding py="md">
+			<Card.Section withBorder inheritPadding py="md">
 				<DashboardActiveVacanciesBreakdown />
-			</CardSection>
-			<CardSection withBorder inheritPadding py="md">
+			</Card.Section>
+			<Card.Section withBorder inheritPadding py="md">
 				<DashboardVacanciesAnalytics />
-			</CardSection>
+			</Card.Section>
 		</DashboardPrimarySectionCardWrapper>
 	);
 };

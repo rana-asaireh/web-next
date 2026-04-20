@@ -1,6 +1,6 @@
 'use client';
 
-import {Flex, Grid, GridCol, Stack, Text, Title} from '@mantine/core';
+import {Flex, Grid, Stack, Text, Title} from '@mantine/core';
 import DashboardPublishedJobsBreakdownWrapper from '@dashboard/_lib/components/dashboard-published-jobs-breakdown-wrapper/dashboard-published-jobs-breakdown-wrapper';
 import DashboardVacanciesAnalyticsWrapper from '@dashboard/_lib/components/dashboard-vacancies-analytics-wrapper/dashboard-vacancies-analytics-wrapper';
 import {useTranslations} from 'next-intl';
@@ -54,15 +54,15 @@ const Dashboard = (props: {searchParams: Promise<Record<string, string | string[
 					</Text>
 				</DashboardPrimarySectionCardWrapper>
 				<Grid>
-					<GridCol span={{md: 6, lg: 4}}>
+					<Grid.Col span={{md: 6, lg: 4}}>
 						<DashboardPublishedJobsBreakdownWrapper />
-					</GridCol>
-					<GridCol span={{md: 6, lg: 4}}>
+					</Grid.Col>
+					<Grid.Col span={{md: 6, lg: 4}}>
 						<DashboardPublishedAndExpiredJobsBreakdownWrapper />
-					</GridCol>
-					<GridCol span={{md: 6, lg: 4}}>
+					</Grid.Col>
+					<Grid.Col span={{md: 6, lg: 4}}>
 						<DashboardVacanciesAnalyticsWrapper />
-					</GridCol>
+					</Grid.Col>
 				</Grid>
 				<DashboardPrimarySectionCardWrapper>
 					<Text ta="center" fw="bold">
@@ -77,12 +77,12 @@ const Dashboard = (props: {searchParams: Promise<Record<string, string | string[
 					</Text>
 				</DashboardPrimarySectionCardWrapper>
 				<Grid>
-					<GridCol span={{md: 6}}>
+					<Grid.Col span={{md: 6}}>
 						<DashboardJobsByLocations />
-					</GridCol>
-					<GridCol span={{md: 6}}>
+					</Grid.Col>
+					<Grid.Col span={{md: 6}}>
 						<DashboardActivities />
-					</GridCol>
+					</Grid.Col>
 				</Grid>
 			</FormProvider>
 		</Stack>
