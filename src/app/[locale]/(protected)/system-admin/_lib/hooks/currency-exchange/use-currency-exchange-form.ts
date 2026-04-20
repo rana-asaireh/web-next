@@ -2,7 +2,7 @@
 
 import {useEffect} from 'react';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {
 	ICurrencyExchangeFormValues,
 	IUseCurrencyExchangeFormParams,
@@ -18,8 +18,9 @@ export const useCurrencyExchangeForm = ({
 	onClose
 }: IUseCurrencyExchangeFormParams): IUseCurrencyExchangeFormReturn => {
 	const t = useTranslations('currency_exchange');
+	const locale = useLocale();
 	const methods = useZodForm<ICurrencyExchangeFormValues>({
-		inputSchema: getCurrencyExchangeFormSchema({t, isEdit: Boolean(initialValue)})
+		inputSchema: getCurrencyExchangeFormSchema({t, isEdit: Boolean(initialValue), locale})
 	});
 	const {reset} = methods;
 

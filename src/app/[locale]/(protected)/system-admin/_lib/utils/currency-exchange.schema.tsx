@@ -4,13 +4,16 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {LOOKUP_LINKS} from '@settings/_lib/constants/api';
 import {CURRENCY_EXCHANGE} from '@system-admin/_lib/constants/constants';
 import {ICurrencyLookupRow} from '@system-admin/_lib/models/currency-exchange.interface';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
 
 export const getCurrencyExchangeFormSchema = ({
 	t,
-	isEdit
+	isEdit,
+	locale
 }: {
 	t: (key: string) => string;
 	isEdit: boolean;
+	locale: string;
 }): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.DROPDOWN,
@@ -27,7 +30,7 @@ export const getCurrencyExchangeFormSchema = ({
 			(data as ICurrencyLookupRow[]).map((row) => ({
 				id: row._id,
 				value: row._id,
-				label: row.name
+				label: getFieldTranslation({locale, field: row})
 			})),
 		disabled: isEdit
 	},
@@ -46,7 +49,7 @@ export const getCurrencyExchangeFormSchema = ({
 			(data as ICurrencyLookupRow[]).map((row) => ({
 				id: row._id,
 				value: row._id,
-				label: row.name
+				label: getFieldTranslation({locale, field: row})
 			})),
 		disabled: isEdit
 	},
