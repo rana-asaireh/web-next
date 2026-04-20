@@ -42,6 +42,9 @@ export const useAgencyListActions = ({
 					method: 'PUT',
 					payload
 				});
+				await revalidateByBaseApiKeys({
+					keysToRevalidate: [AGENCY_APIS.GET_BY_ID({agencyId: payload._id})]
+				});
 			},
 			delete: async ({...payload}: FieldValues) => {
 				await kbFetch(AGENCY_APIS.DELETE({agencyId: payload._id, isRestore: false}), {
