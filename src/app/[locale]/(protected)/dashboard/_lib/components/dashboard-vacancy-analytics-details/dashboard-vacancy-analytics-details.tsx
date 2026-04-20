@@ -1,4 +1,6 @@
-import React, {memo, ReactNode} from 'react';
+'use client';
+
+import {memo, ReactNode} from 'react';
 import {Box, Flex, Skeleton, Stack} from '@mantine/core';
 import DashboardVacancyAnalyticsDetailsHeader from '@dashboard/dashboard-vacancy-analytics-details/dashboard-vacancy-analytics-details-header/dashboard-vacancy-analytics-details-header';
 import {KbNoResultWrapper, KbTable} from '@bloovo/web-core/ui';
