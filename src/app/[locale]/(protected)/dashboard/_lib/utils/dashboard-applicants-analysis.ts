@@ -1,16 +1,20 @@
 import {
+	IElasticAggregation,
 	IElasticAggregationBucket,
 	IGenderAggregation,
-	IGenderPercentages
+	IGenderPercentages,
+	IDashboardApplicantsAnalysis
 } from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
+import {ApplicantsAnalysisType} from '@dashboard/_lib/models/dashboard-applicants-analysis.type';
 
 /**
  * Calculates male, female, and not-specified gender percentages from raw gender aggregation data.
  */
 export const calculateGenderPercentages = ({gender}: {gender?: IGenderAggregation}): IGenderPercentages => {
-	const maleCount = gender?.male?.doc_count || 0;
-	const femaleCount = gender?.female?.doc_count || 0;
-	const notSpecifiedCount = gender?.not_specified?.doc_count || 0;
+	const {male, female, not_specified} = gender ?? {};
+	const maleCount = male?.doc_count ?? 0;
+	const femaleCount = female?.doc_count ?? 0;
+	const notSpecifiedCount = not_specified?.doc_count ?? 0;
 	const totalGenderCount = maleCount + femaleCount + notSpecifiedCount;
 
 	return {
@@ -31,6 +35,34 @@ export const getAnalysisLabel = ({bucket}: {bucket: IElasticAggregationBucket}):
 	}
 
 	return bucket.key || '0';
+};
+
+export const APPLICANTS_ANALYSIS_TITLE_KEYS: Record<Exclude<ApplicantsAnalysisType, 'gender'>, string> = {
+	country: 'by_country',
+	city: 'by_city',
+	nationality: 'by_nationality',
+	age_group: 'by_age_groups',
+	education: 'by_education_background'
+};
+
+export const getApplicantsAnalysisDataByType = ({
+	applications,
+	type
+}: {
+	applications: IDashboardApplicantsAnalysis['percentages']['applications'] | undefined;
+	type: Exclude<ApplicantsAnalysisType, 'gender'>;
+}): IElasticAggregation | undefined => {
+	if (!applications) return undefined;
+	const {country, city, nationality, age_group, education} = applications;
+	const dataMap: Record<Exclude<ApplicantsAnalysisType, 'gender'>, IElasticAggregation> = {
+		country,
+		city,
+		nationality,
+		age_group,
+		education
+	};
+
+	return dataMap[type];
 };
 
 /**

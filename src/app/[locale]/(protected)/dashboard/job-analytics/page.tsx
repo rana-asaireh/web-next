@@ -1,10 +1,7 @@
 'use client';
 
-import {Box, Flex, Stack, Group} from '@mantine/core';
-import DashboardPublishedJobsBreakdownWrapper from '@dashboard/_lib/components/dashboard-published-jobs-breakdown-wrapper/dashboard-published-jobs-breakdown-wrapper';
+import {Flex, Stack, Group} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
-import DashboardActiveVacanciesBreakdownWrapper from '@dashboard/_lib/components/dashboard-active-vacancies-breakdown-wrapper/dashboard-active-vacancies-breakdown-wrapper';
-import DashboardExpiredVacanciesBreakdownWrapper from '@dashboard/_lib/components/dashboard-expired-vacancies-breakdown-wrapper/dashboard-expired-vacancies-breakdown-wrapper';
 import DashboardReportModal from '@dashboard/_lib/components/dashboard-report/dashboard-report-modal';
 import {FormProvider, useForm} from 'react-hook-form';
 import {getDashboardDefaultValues} from '@dashboard/_lib/utils/dashboard';
@@ -15,24 +12,12 @@ import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import DashboardLayout from '@dashboard/_lib/components/dashboard-layout/dashboard-layout';
 import {useDashboardLayout} from '@dashboard/_lib/hooks/use-dashboard-layout';
-import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {KbButton} from '@bloovo/web-core/ui';
 import {IconEdit, IconDeviceFloppy, IconRefresh} from '@tabler/icons-react';
-import DashboardJobsVsApplications from '@dashboard/_lib/components/dashboard-jobs-vs-applications/dashboard-jobs-vs-applications';
-import DashboardJobsByLocations from '@dashboard/_lib/components/dashboard-jobs-by-locations/dashboard-jobs-by-locations';
-import DashboardActivities from '@dashboard/_lib/components/dashboard-activities/dashboard-activities';
-import DashboardJobSourcingSummary from '@dashboard/_lib/components/dashboard-job-sourcing-summary/dashboard-job-sourcing-summary';
-import DashboardOfferDetails from '@dashboard/_lib/components/dashboard-offer-details/dashboard-offer-details';
-import DashboardHiringStatus from '@dashboard/_lib/components/dashboard-hiring-status/dashboard-hiring-status';
-import DashboardFunnelAnalytics from '@dashboard/_lib/components/dashboard-funnel-analytics/dashboard-funnel-analytics';
-import DashboardRecruitmentConversions from '@dashboard/_lib/components/dashboard-recruitment-conversions/dashboard-recruitment-conversions';
-import DashboardRecentlyAddedJobs from '@dashboard/_lib/components/dashboard-recently-added-jobs/dashboard-recently-added-jobs';
-import DashboardSoonToExpireJobs from '@dashboard/_lib/components/dashboard-soon-to-expire-jobs/dashboard-soon-to-expire-jobs';
-import DashboardExpiredJobs from '@dashboard/_lib/components/dashboard-expired-jobs/dashboard-expired-jobs';
-import DashboardJobDetails from '@dashboard/_lib/components/dashboard-job-details/dashboard-job-details';
-import DashboardApplicantsAnalysisSub from '@dashboard/_lib/components/dashboard-applicants-analysis/dashboard-applicants-analysis-sub';
+import DashboardFunnelSectionTitle from '@dashboard/_lib/components/dashboard-funnel-analytics/dashboard-funnel-section-title';
 import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
 import DashboardJobAnalyticsSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-job-analytics-skeleton';
-import {getDashboardFunnelAnalyticsTemplateSchema} from '@dashboard/_lib/utils/dashboard-funnel-analytics-schema';
+import {getDashboardComponentMap} from '@dashboard/_lib/utils/dashboard-component-map';
 
 const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -62,64 +47,7 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 		locale: locale as string
 	});
 
-	const funnelTemplateSchema = getDashboardFunnelAnalyticsTemplateSchema({
-		placeholder: t('stage_template'),
-		locale: locale as string
-	});
-
-	const componentMap: Record<string, React.ReactNode> = {
-		// Job & vacancy stats
-		'published-jobs': <DashboardPublishedJobsBreakdownWrapper />,
-		'active-vacancies': <DashboardActiveVacanciesBreakdownWrapper />,
-		'expired-vacancies': <DashboardExpiredVacanciesBreakdownWrapper />,
-
-		// Applications stats
-		'jobs-vs-applications': <DashboardJobsVsApplications />,
-
-		// Jobs by locations
-		'jobs-by-locations': <DashboardJobsByLocations />,
-		activities: <DashboardActivities />,
-
-		// Job sourcing
-		'job-sourcing-summary': <DashboardJobSourcingSummary />,
-
-		// Applicants analysis - individual cards
-		'applicants-analysis-by-country': <DashboardApplicantsAnalysisSub type="country" />,
-		'applicants-analysis-by-city': <DashboardApplicantsAnalysisSub type="city" />,
-		'applicants-analysis-by-nationality': <DashboardApplicantsAnalysisSub type="nationality" />,
-		'applicants-analysis-by-age-groups': <DashboardApplicantsAnalysisSub type="age_group" />,
-		'applicants-analysis-by-education': <DashboardApplicantsAnalysisSub type="education" />,
-		'applicants-analysis-by-gender': <DashboardApplicantsAnalysisSub type="gender" />,
-
-		// Job details (internal drag-and-drop for individual stats)
-		'job-details': (
-			<DashboardJobDetails
-				isEditMode={isEditMode}
-				stats={layout.job_detail_stats}
-				reorderStats={reorderStats}
-				toggleStatVisibility={toggleStatVisibility}
-			/>
-		),
-
-		// Offer details
-		'offer-details': <DashboardOfferDetails />,
-
-		// Hiring pipeline
-		'current-hiring-status': <DashboardHiringStatus type="current" />,
-		'last-stage-status': <DashboardHiringStatus type="last" />,
-
-		// Analytics
-		'recruitment-funnel': <DashboardFunnelAnalytics type="funnel" />,
-		'recruitment-process-length': <DashboardFunnelAnalytics type="process" />,
-		'recruitment-metrics': <DashboardFunnelAnalytics type="metrics" />,
-		'recruitment-conversions': <DashboardRecruitmentConversions />,
-
-		// Job lists
-		'recently-added-jobs': <DashboardRecentlyAddedJobs />,
-		'soon-to-expire-jobs': <DashboardSoonToExpireJobs />,
-		'expired-job-list': <DashboardExpiredJobs />
-	};
-
+	const componentMap = getDashboardComponentMap({isEditMode, layout, reorderStats, toggleStatVisibility});
 	const firstVisibleSection = useMemo(() => layout.sections.find((section) => !section.is_hidden), [layout.sections]);
 
 	return (
@@ -179,11 +107,7 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 										)
 									}
 								: {}),
-							'funnel-analytics-section': (
-								<Box w={220}>
-									<KbInputsRenderer inputSchema={funnelTemplateSchema} />
-								</Box>
-							)
+							'funnel-analytics-section': <DashboardFunnelSectionTitle />
 						}}
 					/>
 				</FormProvider>

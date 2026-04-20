@@ -12,6 +12,7 @@ export interface IFunnelAnalyticsItem {
 
 import type {ReactNode} from 'react';
 import {IRecruitmentProcessResponse} from '@dashboard/_lib/models/dashboard-funnel-analytics.type';
+import {FunnelAnalyticsType} from './common.types';
 
 export type {IRecruitmentProcessResponse};
 
@@ -64,5 +65,5 @@ export interface IUseDashboardFunnelAnalytics {
 }
 
 export interface IDashboardFunnelAnalyticsProps {
-	type?: 'funnel' | 'process' | 'metrics' | 'all';
+	type: FunnelAnalyticsType;
 }
