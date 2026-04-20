@@ -8,7 +8,7 @@ import {Errors} from '@bloovo/web-core/models';
 import {kbFetch, showSuccessToast, showDangerToast} from '@bloovo/web-core/utils';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {USER_SETTINGS_APIS, CURRENT_USER_APIS} from '@users/_lib/constants/apis';
-import {getMicrosoftOAuthAuthorizeUrl} from '@users/_lib/utils/microsoft-oauth';
+import {getMicrosoftOAuthAuthorizeUrl} from '@users/_lib/utils/user-settings/microsoft-oauth';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {IUseIntegrationSettingsReturn} from '@users/_lib/models/user-settings.interface';
 
