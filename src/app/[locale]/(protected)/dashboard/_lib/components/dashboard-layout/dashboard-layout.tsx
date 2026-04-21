@@ -10,7 +10,7 @@ import {DashboardLayoutProps} from '@dashboard/_lib/models/dashboard.interface';
 import {useTranslations} from 'next-intl';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {hasAccessibleSectionComponent} from '@dashboard/_lib/utils/dashboard-layout';
+import {getDashboardSectionStretching, hasAccessibleSectionComponent} from '@dashboard/_lib/utils/dashboard-layout';
 
 const DashboardLayout = ({
 	componentMap,
@@ -78,14 +78,18 @@ const DashboardLayout = ({
 															required_permissions
 														}) => {
 															if (!isEditMode && is_hidden) return null;
-
 															const isSingleComponentSection =
 																components.length === 1 && hide_title;
+															const equalSpan = getDashboardSectionStretching({
+																components,
+																isEditMode
+															});
 
 															return (
 																<Grid.Col
 																	key={componentKey}
 																	{...(grid_col_props || {span: 12})}
+																	{...(equalSpan !== null ? {span: equalSpan} : {})}
 																>
 																	<KbProtected
 																		requiredPermissions={required_permissions}

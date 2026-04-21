@@ -13,6 +13,19 @@ export const hasAccessibleSectionComponent = ({
 	);
 };
 
+export const getDashboardSectionStretching = ({
+	components,
+	isEditMode
+}: {
+	components: IDashboardComponent[];
+	isEditMode: boolean;
+}): number | null => {
+	const componentsLength = components.length;
+	const visibleCount = isEditMode ? componentsLength : components.filter((component) => !component.is_hidden).length;
+
+	return componentsLength <= 3 && visibleCount < componentsLength ? Math.floor(12 / visibleCount) : null;
+};
+
 export const reorderDashboardSections = ({
 	layout,
 	activeId,
