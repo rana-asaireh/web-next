@@ -8,6 +8,9 @@ import {rectSortingStrategy} from '@dnd-kit/sortable';
 import {Title} from '@mantine/core';
 import {DashboardLayoutProps} from '@dashboard/_lib/models/dashboard.interface';
 import {useTranslations} from 'next-intl';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
+import {areAllSectionComponentsPermissionBlocked} from '@dashboard/_lib/utils/dashboard-layout';
 
 const DashboardLayout = ({
 	componentMap,
@@ -20,6 +23,7 @@ const DashboardLayout = ({
 	sectionTitleActions
 }: DashboardLayoutProps): ReactNode => {
 	const t = useTranslations('dashboard');
+	const {hasPermission} = useLoggedInUserPermissions();
 
 	return (
 		<Stack gap="xl">
@@ -31,7 +35,13 @@ const DashboardLayout = ({
 					{layout.sections.map(
 						({key: sectionKey, components, is_hidden: sectionIsHidden, hide_title, title}) => {
 							const allComponentsHidden = components.every((component) => component.is_hidden);
-							if (!isEditMode && (sectionIsHidden || allComponentsHidden)) return null;
+							if (
+								!isEditMode &&
+								(sectionIsHidden ||
+									allComponentsHidden ||
+									areAllSectionComponentsPermissionBlocked({components, hasPermission}))
+							)
+								return null;
 
 							return (
 								<DashboardDraggableWrapper
@@ -61,7 +71,12 @@ const DashboardLayout = ({
 											>
 												<Grid align="stretch">
 													{components.map(
-														({key: componentKey, is_hidden, grid_col_props}) => {
+														({
+															key: componentKey,
+															is_hidden,
+															grid_col_props,
+															required_permissions
+														}) => {
 															if (!isEditMode && is_hidden) return null;
 
 															const isSingleComponentSection =
@@ -72,21 +87,25 @@ const DashboardLayout = ({
 																	key={componentKey}
 																	{...(grid_col_props || {span: 12})}
 																>
-																	<DashboardDraggableWrapper
-																		id={componentKey}
-																		isHidden={is_hidden}
-																		onToggleVisibility={() =>
-																			toggleComponentVisibility({
-																				sectionId: sectionKey,
-																				componentId: componentKey
-																			})
-																		}
-																		isEditMode={
-																			isEditMode && !isSingleComponentSection
-																		}
+																	<KbProtected
+																		requiredPermissions={required_permissions}
 																	>
-																		{componentMap[componentKey]}
-																	</DashboardDraggableWrapper>
+																		<DashboardDraggableWrapper
+																			id={componentKey}
+																			isHidden={is_hidden}
+																			onToggleVisibility={() =>
+																				toggleComponentVisibility({
+																					sectionId: sectionKey,
+																					componentId: componentKey
+																				})
+																			}
+																			isEditMode={
+																				isEditMode && !isSingleComponentSection
+																			}
+																		>
+																			{componentMap[componentKey]}
+																		</DashboardDraggableWrapper>
+																	</KbProtected>
 																</Grid.Col>
 															);
 														}

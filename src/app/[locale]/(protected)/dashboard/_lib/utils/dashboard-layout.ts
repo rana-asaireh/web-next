@@ -1,5 +1,17 @@
-import {IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
+import {IDashboardComponent, IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
 import {arrayMove} from '@dnd-kit/sortable';
+
+export const areAllSectionComponentsPermissionBlocked = ({
+	components,
+	hasPermission
+}: {
+	components: IDashboardComponent[];
+	hasPermission: (args: {requiredPermissions: string[]}) => boolean;
+}): boolean => {
+	return !components.some(
+		({required_permissions}) => !required_permissions || hasPermission({requiredPermissions: required_permissions})
+	);
+};
 
 export const reorderDashboardSections = ({
 	layout,

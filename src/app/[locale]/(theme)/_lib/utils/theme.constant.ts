@@ -196,6 +196,13 @@ export const modalVariables = {
 				'--modal-size': '1140px'
 			}
 		};
+	},
+	[MODAL_SIZE.XXL]: (): IItemVars => {
+		return {
+			root: {
+				'--modal-size': '100%'
+			}
+		};
 	}
 };
 
