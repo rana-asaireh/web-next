@@ -13,10 +13,22 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {IAdminUserData, IJobseekerUserData} from '@users/_lib/models/user-data.interface';
 import {isAdmin} from '@users/_lib/utils/user-type';
+import {formatDateTime} from '@bloovo/web-core/utils';
+import {useLocale} from 'next-intl';
+import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {useTranslations} from 'use-intl';
 
 export function AgencyEmployeeItem({employee, agencyId}: IAgencyEmployeeItemProps): React.ReactNode {
-	const {email, full_name, phone_number, deleted} = employee || {};
+	const {email, full_name, phone_number, deleted, last_login_date} = employee || {};
+	const t = useTranslations('agency');
 	const {userFullData} = useCurrentUserContext();
+	const locale = useLocale().toLocaleUpperCase() as LanguagesAbbreviations;
+	const lastActive = last_login_date
+		? formatDateTime({
+				locale,
+				date: new Date(last_login_date)
+			})
+		: '';
 	const {type: userType} = (userFullData as IAdminUserData & IJobseekerUserData) || {};
 	const isAdminUser = isAdmin({userType});
 	const {
@@ -47,6 +59,14 @@ export function AgencyEmployeeItem({employee, agencyId}: IAgencyEmployeeItemProp
 								tooltipText={phone_number}
 							>
 								{phone_number}
+							</KbTruncatedText>
+						)}
+						{lastActive && (
+							<KbTruncatedText
+								textSchema={{maw: 270, c: 'misc.5', size: 'sm'}}
+								tooltipText={t('last_active', {lastActive})}
+							>
+								{t('last_active', {lastActive})}
 							</KbTruncatedText>
 						)}
 					</Flex>

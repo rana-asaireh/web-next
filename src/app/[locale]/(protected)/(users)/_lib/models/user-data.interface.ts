@@ -36,6 +36,7 @@ export interface IJobseekerUserData extends IUserData {
 	driving_license: boolean;
 	confirmation_date: string;
 	is_user_switched: boolean;
+	parent?: IUserData | null;
 }
 export interface IAdminUserData extends IUserData, Omit<IKbListCardItem, 'type' | 'employer'> {
 	phone_number: string;
@@ -89,7 +90,9 @@ export interface IRole {
 }
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
-
+export interface IAgencyUserData {
+	parent: IUserFullData;
+}
 export interface IUserLightData extends Pick<
 	IUserData,
 	| '_id'
