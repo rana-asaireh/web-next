@@ -2,6 +2,7 @@
 export const ANGULAR_ROUTES = {
 	CHANGE_PASSWORD: '/user-settings/change-password',
 	ADMIN_DASHBOARD: '/admin/dashboard',
+	ADMIN_NO_PERMISSION: '/admin/no-permission',
 	JOB_SEEKER_PROFILE: '/job-seeker/profile',
 	AUTH: '/auth',
 	SIGN_UP: '/auth/jobseeker/signup',
