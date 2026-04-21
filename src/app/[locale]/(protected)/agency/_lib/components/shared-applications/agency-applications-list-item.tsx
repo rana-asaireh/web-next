@@ -128,7 +128,7 @@ const AgencyApplicationsListItem = ({
 						</Flex>
 					</Stack>
 				</Group>
-				{fromUploadedJobApplications && years_of_experience ? (
+				{years_of_experience ? (
 					<Flex
 						align="center"
 						justify="center"
