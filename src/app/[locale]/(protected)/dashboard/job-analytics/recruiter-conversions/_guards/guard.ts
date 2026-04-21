@@ -1,12 +1,15 @@
-import {isAllowedToAccessDashboardJobAnalytics} from '@dashboard/job-analytics/_guards/guards';
+import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
- * Checks if the user is allowed to access the Recruiter Conversions Dashboard route.
- * Currently proxies the parent Job Analytics permission.
- *
- * @param user - The complete user data profile.
+ * Checks if the user is allowed to access the Recruiter Conversions dashboard based on user details.
+ * @param {object} user - The user detail.
+ * @returns {boolean} - Returns true if the user is allowed to access the Recruiter Conversions page.
  */
 export const isAllowedToAccessRecruiterConversions = ({user}: {user?: IUserFullData}): boolean => {
-	return isAllowedToAccessDashboardJobAnalytics({user});
+	if (!user) return false;
+
+	return !!DASHBOARD_PERMISSIONS.canViewDashboardRecruiterConversionsPage({
+		user
+	}).isVisible;
 };

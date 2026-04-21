@@ -8,6 +8,7 @@ import useDashboardRecruiterConversionsWrapper from '../../hooks/use-dashboard-r
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import DashboardRecruiterGradientBar from '@dashboard/_lib/components/dashboard-recruitment-conversions/dashboard-recruiter-gradient-bar';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
+import {IconChevronRight} from '@tabler/icons-react';
 
 const DashboardRecruiterConversionsWrapper = ({
 	searchParams
@@ -33,11 +34,8 @@ const DashboardRecruiterConversionsWrapper = ({
 	return (
 		<Stack>
 			<Breadcrumbs
-				separator=">"
-				separatorMargin="sm"
-				styles={{
-					separator: {fontSize: '24px', color: 'var(--mantine-color-secondary-text)'}
-				}}
+				separator={<IconChevronRight fontSize={24} color="var(--mantine-color-secondary-text)" />}
+				separatorMargin="0"
 			>
 				<Anchor component={Link} href={dashboardPage} c="secondary" tt="uppercase">
 					{t('dashboard')}

@@ -34,6 +34,13 @@ const ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE: string[] = [
 	USER_PERMISSIONS.DASHBOARD_VIEW,
 	USER_PERMISSIONS.DASHBORD_ITEM_VIEW_CANDIDATE_ANALYTICS
 ];
+const ADMIN_DASHBOARD_VACANCY_DETAILS_PERMISSIONS_PAGE: string[] = [USER_PERMISSIONS.DASHBOARD_VIEW_JOBS_DETAILS];
+const ADMIN_DASHBOARD_RECRUITER_CONVERSIONS_PERMISSIONS_PAGE: string[] = [
+	USER_PERMISSIONS.DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS
+];
+const ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCHED_PERMISSIONS_PAGE: string[] = [
+	USER_PERMISSIONS.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES
+];
 const ADMIN_DASHBOARD_JOB_REQUISITIONS_PERMISSIONS_PAGE: string[] = [
 	USER_PERMISSIONS.DASHBOARD_VIEW_BUDGETED_VACANCIES,
 	USER_PERMISSIONS.DASHBOARD_VIEW_AVERAGE_TIME_TO_APPROVE_REQUISITION,
@@ -122,6 +129,87 @@ export const DASHBOARD_PERMISSIONS = {
 			isSiteEmployer({
 				user
 			})
+	}),
+	canViewDashboardVacancyDetailsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => ({
+		isVisible:
+			isScreenVisible({
+				screenVisibility: websiteSettings?.screen_visibility,
+				key: SCREEN_KEYS.DASHBOARD
+			}) &&
+			(isSuperAdmin({userPermissions: user.permissions}) ||
+				isSiteManager({user}) ||
+				isSiteEmployer({user}) ||
+				hasPermissions({
+					userPermissions: user.permissions ?? [],
+					requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW]
+				}) ||
+				hasPermissions({
+					userPermissions: user.permissions ?? [],
+					requiredPermissions: [
+						USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
+						...ADMIN_DASHBOARD_VACANCY_DETAILS_PERMISSIONS_PAGE
+					]
+				}))
+	}),
+	canViewDashboardRecruiterConversionsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => ({
+		isVisible:
+			isScreenVisible({
+				screenVisibility: websiteSettings?.screen_visibility,
+				key: SCREEN_KEYS.DASHBOARD
+			}) &&
+			(isSuperAdmin({userPermissions: user.permissions}) ||
+				isSiteManager({user}) ||
+				isSiteEmployer({user}) ||
+				hasPermissions({
+					userPermissions: user.permissions ?? [],
+					requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW]
+				}) ||
+				hasPermissions({
+					userPermissions: user.permissions ?? [],
+					requiredPermissions: [
+						USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
+						...ADMIN_DASHBOARD_RECRUITER_CONVERSIONS_PERMISSIONS_PAGE
+					]
+				}))
+	}),
+	canViewDashboardTopKeywordsSearchedPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => ({
+		isVisible:
+			isScreenVisible({
+				screenVisibility: websiteSettings?.screen_visibility,
+				key: SCREEN_KEYS.DASHBOARD
+			}) &&
+			(isSuperAdmin({userPermissions: user.permissions}) ||
+				isSiteManager({user}) ||
+				isSiteEmployer({user}) ||
+				hasPermissions({
+					userPermissions: user.permissions ?? [],
+					requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW]
+				}) ||
+				hasPermissions({
+					userPermissions: user.permissions ?? [],
+					requiredPermissions: [
+						USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
+						...ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCHED_PERMISSIONS_PAGE
+					]
+				}))
 	}),
 	canExportDashboardReport: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW_EXPORT_TO_EXCEL]

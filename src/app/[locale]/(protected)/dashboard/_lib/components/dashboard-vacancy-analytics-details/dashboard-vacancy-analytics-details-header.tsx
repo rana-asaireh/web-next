@@ -9,6 +9,7 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import Link from 'next/link';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {IconChevronRight} from '@tabler/icons-react';
 
 const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	const t = useTranslations('dashboard');
@@ -19,11 +20,8 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	return (
 		<Stack gap="xl">
 			<Breadcrumbs
-				separator=">"
-				separatorMargin="sm"
-				styles={{
-					separator: {fontSize: '24px', color: 'var(--mantine-color-secondary-text)'}
-				}}
+				separator={<IconChevronRight fontSize={24} color="var(--mantine-color-secondary-text)" />}
+				separatorMargin="0"
 			>
 				<Anchor component={Link} href={dashboardPage} c="secondary" tt="uppercase">
 					{t('dashboard')}

@@ -3,7 +3,7 @@
 import {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
-import {IconSearch} from '@tabler/icons-react';
+import {IconChevronRight, IconSearch} from '@tabler/icons-react';
 import {SimpleGrid, Breadcrumbs, Anchor, Text, Stack} from '@mantine/core';
 import Link from 'next/link';
 import useTopKeywordsSearchWrapper from '../../hooks/use-top-keywords-search-wrapper';
@@ -22,11 +22,8 @@ const TopKeywordsSearchWrapper = ({searchParams}: {searchParams: Record<string, 
 	return (
 		<Stack>
 			<Breadcrumbs
-				separator=">"
-				separatorMargin="sm"
-				styles={{
-					separator: {fontSize: '24px', color: 'var(--mantine-color-secondary-text)'}
-				}}
+				separator={<IconChevronRight fontSize={24} color="var(--mantine-color-secondary-text)" />}
+				separatorMargin="0"
 			>
 				<Anchor component={Link} href={dashboardPage} c="secondary" tt="uppercase">
 					{t('dashboard')}
