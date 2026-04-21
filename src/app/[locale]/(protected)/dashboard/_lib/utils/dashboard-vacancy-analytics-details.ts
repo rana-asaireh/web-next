@@ -4,6 +4,7 @@ import {IKbSegmentedControl, InputSchema, IKbTableHead, IKbTableRow, IKbTableBod
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {
 	AllCitiesOrCountries,
+	IDashboardVacanciesAnalysis,
 	IDashboardVacanciesAnalysisBucket,
 	IDashboardChartLegend,
 	IFormatVacancyChartData,
@@ -160,6 +161,25 @@ export const getVacancyAnalyticsDetailsBody = ({
 			}
 		];
 	});
+};
+
+export const getVacancyAnalyticsTotalAndPages = ({
+	data,
+	pageLimit
+}: {
+	data: IDashboardVacanciesAnalysis | undefined;
+	pageLimit: number;
+}): {apiTotal: number | undefined; pages: number} => {
+	const apiTotal =
+		(typeof data?.allCitiesOrCountries?.total === 'object'
+			? data?.allCitiesOrCountries?.total?.value
+			: data?.allCitiesOrCountries?.total) ||
+		data?.totalDocs ||
+		data?.total;
+
+	const pages = data?.pages ?? Math.ceil((apiTotal ?? (Array.isArray(data) ? data.length : 0)) / pageLimit);
+
+	return {apiTotal, pages};
 };
 
 export const getFormattedAllCountriesOrCities = (

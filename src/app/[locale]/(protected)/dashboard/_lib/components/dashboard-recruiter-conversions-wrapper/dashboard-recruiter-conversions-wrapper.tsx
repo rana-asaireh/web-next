@@ -1,10 +1,10 @@
 'use client';
 
-import React, {ReactNode} from 'react';
+import {ReactNode} from 'react';
 import {useTranslations, useLocale} from 'next-intl';
 import {Stack, Breadcrumbs, Anchor, Text} from '@mantine/core';
 import Link from 'next/link';
-import useDashboardRecruiterConversionsWrapper from '../../hooks/use-dashboard-recruiter-conversions-wrapper';
+import useDashboardRecruiterConversionsWrapper from '@dashboard/_lib/hooks/use-dashboard-recruiter-conversions-wrapper';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import DashboardRecruiterGradientBar from '@dashboard/_lib/components/dashboard-recruitment-conversions/dashboard-recruiter-gradient-bar';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';

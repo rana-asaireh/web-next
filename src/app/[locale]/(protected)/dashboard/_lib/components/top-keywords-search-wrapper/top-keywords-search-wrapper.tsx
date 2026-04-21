@@ -6,7 +6,7 @@ import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-inf
 import {IconChevronRight, IconSearch} from '@tabler/icons-react';
 import {SimpleGrid, Breadcrumbs, Anchor, Text, Stack} from '@mantine/core';
 import Link from 'next/link';
-import useTopKeywordsSearchWrapper from '../../hooks/use-top-keywords-search-wrapper';
+import useTopKeywordsSearchWrapper from '@dashboard/_lib/hooks/use-top-keywords-search-wrapper';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
@@ -17,7 +17,8 @@ const TopKeywordsSearchWrapper = ({searchParams}: {searchParams: Record<string, 
 			searchParams
 		});
 
-	const topKeywordsSearchBuckets = topKeywordsData?.search?.common_keywords?.docs || [];
+	const commonKeywords = topKeywordsData?.search?.common_keywords;
+	const topKeywordsSearchBuckets = commonKeywords?.docs || [];
 
 	return (
 		<Stack>
@@ -41,7 +42,7 @@ const TopKeywordsSearchWrapper = ({searchParams}: {searchParams: Record<string, 
 				page={page}
 				pages={pages}
 				isLoading={isLoadingTopKeywords}
-				totalDocs={topKeywordsData?.search?.common_keywords?.totalDocs || 0}
+				totalDocs={commonKeywords?.totalDocs || 0}
 				span={{md: 6, lg: 4, xl: 3}}
 				numberOfCards={12}
 				searchResetConfig={{

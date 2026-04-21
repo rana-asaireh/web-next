@@ -8,6 +8,7 @@ import {
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
 import {VACANCY_ANALYTICS_DETAILS_PAGE_LIMIT} from '@dashboard/_lib/constants/constants';
+import {getVacancyAnalyticsTotalAndPages} from '@dashboard/_lib/utils/dashboard-vacancy-analytics-details';
 
 const useDashboardVacancyAnalyticsDetailsData = ({
 	searchParams
@@ -28,16 +29,7 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 		swrOptions: {revalidateOnMount: true}
 	});
 
-	const apiTotal =
-		(typeof data?.allCitiesOrCountries?.total === 'object'
-			? data?.allCitiesOrCountries?.total?.value
-			: data?.allCitiesOrCountries?.total) ||
-		data?.totalDocs ||
-		data?.total;
-
-	const pages =
-		data?.pages ??
-		Math.ceil((apiTotal ?? (Array.isArray(data) ? data.length : 0)) / Number(VACANCY_ANALYTICS_DETAILS_PAGE_LIMIT));
+	const {pages} = getVacancyAnalyticsTotalAndPages({data, pageLimit: Number(VACANCY_ANALYTICS_DETAILS_PAGE_LIMIT)});
 
 	const head = getVacancyAnalyticsTableDetailsHead({t});
 	const body = getVacancyAnalyticsDetailsBody({
