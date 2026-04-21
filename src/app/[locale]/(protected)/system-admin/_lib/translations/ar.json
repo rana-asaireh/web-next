@@ -1,30 +1,33 @@
 {
-    "screen_visibility": {
-        "screen_visibility": "إظهار الشاشات",
-        "submit": "حفظ",
-        "updated_successfully": "تم تحديث إظهار الشاشات بنجاح"
-    },
-  "subscription_expiry": {
-    "subscription_expiry_date": "تاريخ انتهاء الاشتراك",
-    "display_the_notification": "عرض الإشعار",
-    "days_after_expiry": "عدد الأيام بعد الانتهاء",
-    "enable_expired_system": "تفعيل النظام بعد انتهاء الاشتراك",
-    "enable_display_notification": "تفعيل عرض الإشعارات",
-    "user_role": "دور المستخدم",
-    "select": "اختار",
-    "start_date": "تاريخ البدء",
-    "end_date": "تاريخ الانتهاء",
-    "update": "تحديث",
-    "settings_updated_successfully": "تم تحديث إعدادات انتهاء الاشتراك بنجاح",
-    "contact_emails": "بريد التواصل",
-    "email_id": "عنوان البريد الإلكتروني",
-    "account_manager": "مدير الحساب",
-    "add_contact_email": "إضافة بريد تواصل",
-    "minimum_date_is_date": "الحد الأدنى للتاريخ هو {date,date,dayMonthYear}",
-    "field_must_be_less_than": "{field} يجب ان يكون اقل من",
-    "field_must_be_more_than": "{field} يجب ان يكون اكبر من",
-    "phone_number": "رقم الهاتف",
-    "name": "الاسم",
-    "enter": "ادخل"
+	"screen_visibility": {
+		"screen_visibility": "إظهار الشاشات",
+		"submit": "حفظ",
+		"updated_successfully": "تم تحديث إظهار الشاشات بنجاح"
+	},
+	"subscription_expiry": {
+		"subscription_expiry_date": "تاريخ انتهاء الاشتراك",
+		"display_the_notification": "عرض الإشعار",
+		"days_after_expiry": "عدد الأيام بعد الانتهاء",
+		"enable_expired_system": "تفعيل النظام بعد انتهاء الاشتراك",
+		"enable_display_notification": "تفعيل عرض الإشعارات",
+		"user_role": "دور المستخدم",
+		"select": "اختار",
+		"start_date": "تاريخ البدء",
+		"end_date": "تاريخ الانتهاء",
+		"update": "تحديث",
+		"settings_updated_successfully": "تم تحديث إعدادات انتهاء الاشتراك بنجاح",
+		"contact_emails": "بريد التواصل",
+		"email_id": "عنوان البريد الإلكتروني",
+		"account_manager": "مدير الحساب",
+		"add_contact_email": "إضافة بريد تواصل",
+		"minimum_date_is_date": "الحد الأدنى للتاريخ هو {date,date,dayMonthYear}",
+		"field_must_be_less_than": "{field} يجب ان يكون اقل من",
+		"field_must_be_more_than": "{field} يجب ان يكون اكبر من",
+		"phone_number": "رقم الهاتف",
+		"name": "الاسم",
+		"enter": "ادخل"
+	},
+	"customization": {
+
   }
 }
