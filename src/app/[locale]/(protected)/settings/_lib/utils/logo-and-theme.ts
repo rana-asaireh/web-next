@@ -5,7 +5,7 @@ import {IBrandingThemeTabsProps} from '../models/branding-theme.interface';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {THEME_SETTINGS_ROUTES} from '../constants/routes.constants';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {IMAGE_MIME_TYPES} from '@files/_lib/constants/constants';
+import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 
 export const getLogoAndThemeInputEnSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {
 	return [
