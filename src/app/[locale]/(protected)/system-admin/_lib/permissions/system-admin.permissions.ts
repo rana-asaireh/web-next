@@ -4,8 +4,9 @@ import {isSystemAdmin} from '@users/_lib/utils/user-type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const SYSTEM_ADMIN_PERMISSIONS = {
-	canViewWebsiteSettingsTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewWebsiteSettingsTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM],
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewTechnicalSupportTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
