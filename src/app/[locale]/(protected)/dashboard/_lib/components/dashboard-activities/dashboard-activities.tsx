@@ -1,28 +1,38 @@
 'use client';
 
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
-import {CardSection, Stack, Flex, ScrollArea} from '@mantine/core';
+import {Stack, Flex, ScrollArea, Text, Box, Card} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import DashboardActivitiesHeader from './dashboard-activities-header';
 import {FormProvider} from 'react-hook-form';
-import {useDashboardActivities} from './hooks/use-dashboard-activities';
+import {useDashboardActivities} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-activities';
 import DashboardActivitiesItem from './dashboard-activities-item';
 import DashboardActivitiesLoading from './dashboard-activities-loading';
 import {KbPaginationNumbers, KbNoResult} from '@bloovo/web-core/ui';
 
 const DashboardActivities = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
-
 	const {dashboardActivitiesData, isLoading, currentPage, handlePageChange, methods} = useDashboardActivities();
 	const dashboardActivitiesDocList = dashboardActivitiesData?.docs || [];
 
 	return (
 		<FormProvider {...methods}>
-			<DashboardPrimarySectionCardWrapper headerChildren={<DashboardActivitiesHeader t={t} />}>
-				<CardSection withBorder inheritPadding py="md">
+			<DashboardPrimarySectionCardWrapper
+				headerChildren={
+					<Flex justify="space-between" align="center" w="100%">
+						<Text fw="bold" c="dark.9">
+							{t('activities')}
+						</Text>
+						<Box>
+							<DashboardActivitiesHeader t={t} />
+						</Box>
+					</Flex>
+				}
+			>
+				<Card.Section withBorder inheritPadding py="md">
 					{isLoading && !dashboardActivitiesDocList.length && <DashboardActivitiesLoading />}
 					{!!dashboardActivitiesDocList.length && (
-						<ScrollArea h={425} type="auto">
+						<ScrollArea h={425} type="auto" offsetScrollbars scrollbarSize={6}>
 							<Stack gap="sm">
 								{dashboardActivitiesDocList.map((activity, index) => (
 									<DashboardActivitiesItem key={index} activity={activity} />
@@ -45,7 +55,7 @@ const DashboardActivities = (): React.ReactNode => {
 							<KbNoResult label={t('no_data_available')} />
 						</Flex>
 					)}
-				</CardSection>
+				</Card.Section>
 			</DashboardPrimarySectionCardWrapper>
 		</FormProvider>
 	);

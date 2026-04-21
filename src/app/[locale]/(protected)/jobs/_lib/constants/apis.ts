@@ -1,7 +1,7 @@
 export const JOBS_API_LINKS = {
 	CREATE_PUBLISH_JOB: '',
 	CREATE_DRAFT_JOB: '',
-	JOB_STATUS: '',
+	JOB_STATUS: '/job-post/statuses',
 	JOBS_LIST: '',
 	JOB_APPLICATIONS_LIST: '',
 	INVITE_CANDIDATES_TO_JOB: '',
@@ -31,7 +31,8 @@ export const HIRING_PROCESS_API_LINKS = {
 	CREATE_INTERVIEW: '',
 	INTERVIEW_HISTORY: '',
 	UPLOAD_OFFER: '',
-	PROCESS_LOGS: '',
+	PROCESS_LOGS: '/job-applications/{application-id}/application-process-logs',
+	DOWNLOAD_PROCESS_LOGS: '/job-applications/application-process-logs-download',
 	OFFERS_LIST: '',
 	SHARE_OFFER_WITH_CANDIDATE: '',
 	GET_TEAM_FEEDS: '',

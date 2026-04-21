@@ -8,21 +8,79 @@ export interface IDashboardActivities extends IElasticResponse {
 
 export interface IDashboardActivity {
 	_id: string;
-	createdBy: {
+	job_application: {
 		_id: string;
-		companyName: string;
-	};
-	jobApplication: {
-		_id: string;
-		jobseeker: IJobseeker;
-	};
-	jobPost: {
-		jobInformation: {
-			jobTitle: string;
+		jobseeker: IJobseeker & {fullName: string};
+		job_post: {
+			_id: string;
+			basic_details: {
+				title: string;
+				org_structure: ITranslatedEntity;
+			};
+			translations?: {
+				[key: string]: {
+					title: string;
+				};
+			};
+			publishing_date: string;
 		};
-		publishedDate: string;
 	};
-	log: IProcessLogComment;
 	stage: ITranslatedEntity;
+	log?: IProcessLogComment;
+	createdBy?: {
+		companyName?: string;
+		fullName?: string;
+	};
+	comments: {
+		comment: string[];
+		by: {
+			_id: string;
+			full_name: string;
+		};
+		delegatee?: {
+			full_name: string;
+		};
+		action_at: string;
+	};
 	createdAt: string;
+}
+
+export interface IDashboardProcessLogComment {
+	at: string;
+	by?: {full_name?: string; first_name?: string; last_name?: string; delegatee?: {full_name?: string}};
+	delegatee?: {full_name?: string};
+	comment: string[];
+	reason?: string;
+	type?: string;
+}
+
+export interface IDashboardProcessLogEntry {
+	_id?: string;
+	created_at?: string;
+	created_by?: {
+		_id?: string;
+		full_name?: string;
+		first_name?: string;
+		last_name?: string;
+		delegatee?: {full_name?: string};
+	};
+	stage?: {name?: string; translations?: Record<string, {name?: string}>};
+	moved_back?: boolean;
+	comments?: IDashboardProcessLogComment[];
+}
+
+export interface IDashboardProcessLogsProps {
+	processLogs: IDashboardProcessLogEntry[];
+	isLoading: boolean;
+	fullName: string;
+	jobTitle?: string;
+}
+
+export interface IProcessLogPayloadEntry {
+	action: string;
+	action_by?: string;
+	date?: string;
+	time?: string;
+	file?: string;
+	is_stage?: boolean;
 }

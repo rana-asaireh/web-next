@@ -1,91 +1,89 @@
 'use client';
 
-import {Text, CardSection, Stack} from '@mantine/core';
+import {Text, Stack, Card} from '@mantine/core';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
 import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconUser, IconUserFilled} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
-import {IDashboardJobBreakdown} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
-import {API_LINKS} from '@dashboard/_lib/constants/api';
-import {useSearchParams} from 'next/navigation';
 import {formatNumber} from '@bloovo/web-core/utils';
+import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
 import {KbStatisticCard} from '@bloovo/web-core/ui';
 
 const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
-	const searchParams = useSearchParams();
-	const queryString = new URLSearchParams(Array?.from(searchParams?.entries()))?.toString();
-	const {data, isLoading} = useKbFetch<IDashboardJobBreakdown>({
-		url: `${API_LINKS.JOBS_BREAKDOWN}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
-	});
-	const {expiredBreakdowns, publishedBreakdowns} = data || {};
+	const {data, isLoading} = useDashboardJobDetails();
+	const {job_analysis} = data || {};
+	const publishedBreakdowns = job_analysis?.active_vacancies_breakdown;
+	const expiredBreakdowns = job_analysis?.expired_vacancies_breakdown;
+	const {
+		number_of_vacancies: publishedCount,
+		closed_vacancies: publishedClosed,
+		open_vacancies: publishedOpen
+	} = publishedBreakdowns ?? {};
+	const {
+		number_of_vacancies: expiredCount,
+		closed_vacancies: expiredClosed,
+		open_vacancies: expiredOpen
+	} = expiredBreakdowns ?? {};
 
 	return (
 		<DashboardPrimarySectionCardWrapper
 			headerChildren={
-				<Text fw="bold" size="md" c={LAYOUT_COLORS.HEADING}>
-					{t('Published_jobs_breakdown')}
+				<Text fw="bold" size="md" c="dark.9">
+					{t('published_jobs_breakdown')}
 				</Text>
 			}
 		>
-			<CardSection withBorder inheritPadding py="md">
+			<Card.Section withBorder inheritPadding py="md">
 				<Stack>
 					<KbStatisticCard
 						label={t('no_of_vacancies')}
-						value={formatNumber({
-							value: publishedBreakdowns?.totalVacancies
-						})}
+						value={formatNumber({value: publishedCount})}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_filled_vacancies')}
-						value={publishedBreakdowns?.filledVacancies}
+						value={publishedClosed?.toString()}
 						Icon={IconUser}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_unfilled_vacancies')}
-						value={publishedBreakdowns?.unfilledVacancies}
+						value={publishedOpen?.toString()}
 						Icon={IconUserFilled}
 						isLoading={isLoading}
 					/>
 				</Stack>
-			</CardSection>
-			<CardSection withBorder inheritPadding py="md">
-				<Text fw="bold" c={LAYOUT_COLORS.HEADING}>
+			</Card.Section>
+			<Card.Section withBorder inheritPadding py="md">
+				<Text fw="bold" c="dark.9">
 					{t('expired_jobs_breakdown')}
 				</Text>
-			</CardSection>
-			<CardSection withBorder inheritPadding py="md">
+			</Card.Section>
+			<Card.Section withBorder inheritPadding py="md">
 				<Stack>
 					<KbStatisticCard
 						label={t('no_of_vacancies')}
-						value={formatNumber({
-							value: expiredBreakdowns?.totalVacancies
-						})}
+						value={formatNumber({value: expiredCount})}
 						bgInfoCard={LAYOUT_COLORS.DANGER_0}
 						valueColor={LAYOUT_COLORS.DANGER_4}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_filled_vacancies')}
-						value={expiredBreakdowns?.filledVacancies}
+						value={expiredClosed?.toString()}
 						Icon={IconUser}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_unfilled_vacancies')}
-						value={expiredBreakdowns?.unfilledVacancies}
+						value={expiredOpen?.toString()}
 						Icon={IconUserFilled}
 						isLoading={isLoading}
 					/>
 				</Stack>
-			</CardSection>
+			</Card.Section>
 		</DashboardPrimarySectionCardWrapper>
 	);
 };

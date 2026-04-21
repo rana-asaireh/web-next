@@ -7,7 +7,8 @@ export const JOB_STATUS = {
 
 export const STAGES_ORDER = {
 	UNSUCCESSFUL: 1000,
-	SUCCESSFUL: 999
+	SUCCESSFUL: 999,
+	JUNK: 2000
 };
 
 export const PRE_OFFER_STATUS = {

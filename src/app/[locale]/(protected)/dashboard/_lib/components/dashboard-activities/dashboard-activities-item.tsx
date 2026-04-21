@@ -1,79 +1,101 @@
 'use client';
 
+import React from 'react';
 import {IDashboardActivity} from '@dashboard/_lib/models/dashboard-activities.interface';
 import {Card, Flex, Group, Stack, Text} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';
 import {useLocale, useTranslations} from 'next-intl';
-import {useDashboardActivitiesItem} from './hooks/use-dashboard-activities-item';
-import ProcessLogs from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/process-log/process-logs';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import {IconDownload} from '@tabler/icons-react';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {KbButton, KbModal} from '@bloovo/web-core/ui';
+import {KbButton, KbTruncatedText} from '@bloovo/web-core/ui';
+import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
+import DashboardProcessLogs from './dashboard-process-logs';
+import {useDashboardProcessLogs} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-process-logs';
+import {useDashboardProcessLogsDownload} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-process-logs-download';
+import {useDashboardActivitiesItem} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-activities-item';
+import {resolveActivityCommentText} from '@dashboard/_lib/utils/dashboard-activities';
 
 const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): React.ReactNode => {
 	const t = useTranslations('dashboard');
-	const locale = useLocale();
-	const [opened, {open, close}] = useDisclosure(false);
-	const {getActionText} = useDashboardActivitiesItem({activity});
-	const logSentence = getActionText();
-	const jobTitle = activity?.jobPost?.jobInformation?.jobTitle;
-	const fullName = activity?.jobApplication?.jobseeker?.fullName;
+	const locale = useLocale().toUpperCase();
+	const [opened, {open: openModal, close: closeModal}] = useDisclosure(false);
+	const {job_application, comments} = activity ?? {};
+	const {_id: applicationId, job_post: jobPost, jobseeker} = job_application ?? {};
+	const {translations, basic_details} = jobPost ?? {};
+	const jobTitle = translations?.[locale]?.title || basic_details?.title;
+	const fullName = jobseeker?.fullName;
+	const {getActionText, getTranslatedComment} = useDashboardActivitiesItem({activity, t, locale});
+	const actionText = getActionText();
+	const {processLogs, isLoading} = useDashboardProcessLogs({applicationId: opened ? applicationId : undefined});
+	const {isDownloading, handleDownload} = useDashboardProcessLogsDownload();
 
 	return (
 		<>
-			<Card bg={LAYOUT_COLORS.LIGHT_COLOR_INFO_BG} p="md" radius="sm">
+			<Card bg="primary.1" p="md" radius="lg">
 				<Stack gap="xs">
 					<Flex justify="space-between" align="center">
-						<Text fw="bold" c={LAYOUT_COLORS.HEADING}>
+						<KbTruncatedText tooltipText={jobTitle} textSchema={{fw: 'bold', size: 'sm', c: 'dark.9'}}>
 							{jobTitle}
-						</Text>
+						</KbTruncatedText>
 						<KbButton
-							schema={{
-								label: t('view_details'),
-								variant: 'default',
-								fullWidth: false
-							}}
-							onClick={open}
-						></KbButton>
+							schema={{label: t('view_details'), variant: 'light', fullWidth: false}}
+							onClick={openModal}
+						/>
 					</Flex>
 					<Group gap="xs">
-						<Text c={LAYOUT_COLORS.SUB_HEADING}>{t('published_on')}</Text>
-						<Text fw="bold" c={LAYOUT_COLORS.SUB_HEADING}>
+						<Text fw="lighter">{t('published_on')}</Text>
+						<Text fw="bold" c="dark.9">
 							{formatDate({
-								dateString: activity?.jobPost?.publishedDate,
+								dateString: jobPost?.publishing_date,
 								locale: locale as LanguagesAbbreviations
 							})}
 						</Text>
 					</Group>
-					<Text c={LAYOUT_COLORS.SUB_HEADING}>{fullName}</Text>
-					<Group gap="xs">
-						<Text c={LAYOUT_COLORS.SUB_HEADING} fw="bold">
-							{t('stage')}
-						</Text>
-						<Text c={LAYOUT_COLORS.SUB_HEADING}>
-							{getFieldTranslation({
-								field: activity.stage,
-								locale: locale.toUpperCase()
+					<Text c="dark.9">{fullName}</Text>
+					<Text fw="500">
+						{t('at_stage_v2', {
+							stageName: getFieldTranslation({field: activity.stage, locale})
+						})}
+					</Text>
+					{actionText ? (
+						<Text c="dark.9">{actionText}</Text>
+					) : (
+						<Text c="dark.9">
+							{resolveActivityCommentText({
+								commentParts: comments?.comment ?? [],
+								getTranslatedComment
 							})}
 						</Text>
-					</Group>
-					<Text c={LAYOUT_COLORS.SUB_HEADING}>{logSentence}</Text>
+					)}
 				</Stack>
 			</Card>
+
 			<KbModal
-				modalSchema={{
-					size: 'md',
-					closeIcon: true,
-					withoutFooter: true,
-					title: t('process_logs')
-				}}
+				modalSchema={{size: 'lg', closeIcon: true, withoutFooter: true, title: t('process_logs')}}
 				opened={opened}
-				setOpened={close}
-				allowedUserTypes={[USER_TYPE.ADMIN]}
+				setOpened={closeModal}
 			>
-				<ProcessLogs applicationId={activity?.jobApplication?._id} jobTitle={jobTitle} fullName={fullName} />
+				<Stack gap="md">
+					<Flex justify="flex-end">
+						<KbButton
+							schema={{
+								label: t('download_process_logs'),
+								fullWidth: false,
+								loading: isDownloading,
+								disabled: !processLogs.length,
+								leftSection: <IconDownload size={16} />
+							}}
+							onClick={() => handleDownload(processLogs)}
+						/>
+					</Flex>
+					<DashboardProcessLogs
+						processLogs={processLogs}
+						isLoading={isLoading}
+						fullName={fullName}
+						jobTitle={jobTitle}
+					/>
+				</Stack>
 			</KbModal>
 		</>
 	);

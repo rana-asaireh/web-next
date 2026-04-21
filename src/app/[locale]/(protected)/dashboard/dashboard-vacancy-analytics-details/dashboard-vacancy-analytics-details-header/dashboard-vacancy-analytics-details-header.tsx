@@ -1,3 +1,5 @@
+'use client';
+
 import {Flex, Skeleton} from '@mantine/core';
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
@@ -17,26 +19,22 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	const {getVacancyYearSchema, getSegmentedCountryCitySchema} = useDashboardVacancyAnalyticsDetails();
 	const t = useTranslations('dashboard');
 	const segmentedSchema = getSegmentedCountryCitySchema({t});
-	const {data: yearsOfVacancy, isLoading: isVacancyYearLoading} = useKbFetch<string[]>({
+	const {isLoading: isVacancyYearLoading} = useKbFetch<string[]>({
 		url: API_LINKS.VACANCIES_YEARS,
 		swrOptions: {
 			revalidateOnMount: true
 		}
 	});
-	const vacancyYearSchema = getVacancyYearSchema({
-		options: yearsOfVacancy,
-		t
-	});
+	const vacancyYearSchema = getVacancyYearSchema();
 	const searchParams = Object.fromEntries(useSearchParams() ?? []);
-	const {vacancyAnalysisType, vacancyAnalysisYear} = searchParams;
+	const {vacancy_analysis_type, vacancy_analysis_year} = searchParams;
 	const queryString = new URLSearchParams({
-		...(vacancyAnalysisType && {vacancyAnalysisType}),
-		...(vacancyAnalysisYear && {vacancyAnalysisYear})
+		...(vacancy_analysis_type && {vacancy_analysis_type}),
+		...(vacancy_analysis_year && {vacancy_analysis_year})
 	}).toString();
 
 	const {userLightData} = useCurrentUserContext();
 	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(userLightData as IUserFullData);
-
 	const vacanciesAnalyticsDetailsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
 
 	return (

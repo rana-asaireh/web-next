@@ -1,50 +1,38 @@
-import {Text, ThemeIcon} from '@mantine/core';
-import {IconAdjustmentsHorizontal, IconDownload} from '@tabler/icons-react';
+import {IconDownload} from '@tabler/icons-react';
 import dayjs from 'dayjs';
-import {infoColorsArray} from '@bloovo/web-core/theme';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
-import {LOOKUP_LINKS} from '@bloovo/web-core/inputs';
 import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
-import {IKbButton, InputSchema} from '@bloovo/web-core/ui';
+import {IKbButton, IKbOption, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
+import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
+import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
+import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
+import {LookupsType} from '@settings/_lib/models/lookups.type';
+import {LOOKUP_LINKS, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
+import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 
 export const getDashboardReportButtonSchema = ({t}: {t: ITranslateFunction}): IKbButton => {
 	return {
 		label: t('export'),
 		fullWidth: false,
-		variant: 'linkOutline',
-		leftSection: <IconDownload size={20} />
+		size: 'lg',
+		leftSection: <IconDownload size={18} />
 	};
 };
 
-const filterCounterIcon = ({count}: {count: number}): React.ReactElement => {
-	return (
-		<ThemeIcon c={infoColorsArray[6]} bg="white" radius="lg" size={20} variant="filled">
-			<Text fz="sm">{count}</Text>
-		</ThemeIcon>
-	);
-};
-
-export const getDashboardFilterButtonSchema = ({t, count}: {t: ITranslateFunction; count: number}): IKbButton => {
-	return {
-		label: t('filter'),
-		fullWidth: false,
-		leftSection: <IconAdjustmentsHorizontal size={20} />,
-		rightSection: !!count && filterCounterIcon({count})
-	};
-};
 const todayDate = dayjs(new Date()).utc(true).toDate();
 
 export const getDashboardFilterFormBaseSchema = ({
 	t,
-	lookupType
+	lookupType = 'job_post'
 }: {
 	t: ITranslateFunction;
 	lookupType: UserType;
 }): InputSchema[] => {
 	return [
 		{
-			name: 'date',
+			name: 'posted_date',
 			placeholder: t('date'),
 			inputType: INPUT_TYPE.DATE_PICKER,
 			type: 'range',
@@ -96,7 +84,7 @@ export const getDashboardFilterFormBaseSchema = ({
 		{
 			inputType: INPUT_TYPE.LOOKUP,
 			SWRConfig,
-			name: 'functionalArea',
+			name: 'functional_area',
 			placeholder: t('functional_area'),
 			lookup: {
 				key: LOOKUP_LINKS.FUNCTIONAL_AREAS,
@@ -109,7 +97,7 @@ export const getDashboardFilterFormBaseSchema = ({
 		{
 			inputType: INPUT_TYPE.LOOKUP,
 			SWRConfig,
-			name: 'jobType',
+			name: 'job_type',
 			placeholder: t('job_type'),
 			lookup: {
 				key: LOOKUP_LINKS.JOB_TYPES,
@@ -121,6 +109,245 @@ export const getDashboardFilterFormBaseSchema = ({
 		}
 	];
 };
+
+export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema[] => {
+	return [
+		{
+			name: 'posted_from',
+			placeholder: t('select'),
+			inputType: INPUT_TYPE.DATE_PICKER,
+			maxDate: todayDate,
+			filterConfig: {
+				accordianLabel: 'date_from'
+			}
+		},
+		{
+			name: 'posted_to',
+			placeholder: t('select'),
+			inputType: INPUT_TYPE.DATE_PICKER,
+			maxDate: todayDate,
+			filterConfig: {
+				accordianLabel: 'date_to'
+			}
+		},
+		{
+			name: 'country',
+			placeholder: t('select'),
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			searchable: true,
+			clearable: true,
+			dropdownConfig: {
+				api: buildLookupUrl({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					lookupValue: LOOKUPS.COUNTRIES,
+					listOrder: 'job_post:asc'
+				})
+			},
+			options: ({data}) => getLookupOptions({data, lookupType: 'job_post', locale}),
+			filterConfig: {
+				accordianLabel: 'country'
+			}
+		},
+		{
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			name: 'city',
+			placeholder: t('select'),
+			searchable: true,
+			clearable: true,
+			dropdownConfig: {
+				api: buildLookupUrl({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					lookupValue: LOOKUPS.CITIES,
+					listOrder: 'job_post:asc'
+				}),
+				affectingFieldKey: 'country'
+			},
+			options: ({data}) => getLookupOptions({data, lookupType: 'job_post', locale}),
+			filterConfig: {
+				accordianLabel: 'city'
+			}
+		},
+		{
+			name: 'sector',
+			placeholder: t('select'),
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			searchable: true,
+			clearable: true,
+			dropdownConfig: {
+				api: buildLookupUrl({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					lookupValue: LOOKUPS.SECTORS,
+					listOrder: 'job_post:asc'
+				})
+			},
+			options: ({data}) => getLookupOptions({data, lookupType: 'job_post', locale}),
+			filterConfig: {
+				accordianLabel: 'sector'
+			}
+		},
+		{
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			name: 'functional_area',
+			placeholder: t('select'),
+			searchable: true,
+			clearable: true,
+			dropdownConfig: {
+				api: buildLookupUrl({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					lookupValue: 'functional-areas',
+					listOrder: 'job_post:asc'
+				})
+			},
+			options: ({data}) => getLookupOptions({data, lookupType: 'job_post', locale}),
+			filterConfig: {
+				accordianLabel: 'functional_area'
+			}
+		},
+		{
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			name: 'job_type',
+			placeholder: t('select'),
+			searchable: true,
+			clearable: true,
+			dropdownConfig: {
+				api: buildLookupUrl({
+					lookupType: LOOKUP_TYPES.JOB_POST as LookupsType,
+					lookupValue: 'job-types',
+					listOrder: 'job_post:asc'
+				})
+			},
+			options: ({data}) => getLookupOptions({data, lookupType: 'job_post', locale}),
+			filterConfig: {
+				accordianLabel: 'job_type'
+			}
+		},
+		{
+			name: 'job_recruiter',
+			placeholder: t('select'),
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			multiselect: true,
+			searchable: true,
+			dropdownConfig: {
+				api: ADMIN_USERS_APIS.GET_USERS_BY_ROLE({status: 'active'})
+			},
+			options: ({data}): IKbOption[] => {
+				const users = (data as {_id: number | string; full_name: string}[]) || [];
+
+				return users.map((user) => ({
+					id: user._id,
+					value: user._id,
+					label: user.full_name || ''
+				}));
+			},
+			filterConfig: {
+				accordianLabel: 'recruiter_name'
+			}
+		},
+		{
+			name: 'by_user',
+			placeholder: t('select'),
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			multiselect: true,
+			searchable: true,
+			dropdownConfig: {
+				api: ADMIN_USERS_APIS.GET_USERS
+			},
+			options: ({data}): IKbOption[] => {
+				const users = (data as {_id: number | string; full_name: string}[]) || [];
+
+				return users.map((user) => ({
+					id: user._id,
+					value: user._id,
+					label: user.full_name || ''
+				}));
+			},
+			filterConfig: {
+				accordianLabel: 'by_user'
+			}
+		},
+		{
+			name: 'job_status',
+			placeholder: t('select'),
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			searchable: true,
+			clearable: true,
+			dropdownConfig: {
+				api: '/job-post/statuses'
+			},
+			options: ({data}): IKbOption[] => {
+				const statuses = (data as Array<ITranslatedEntity>) || [];
+
+				return statuses.map((status) => {
+					const {_id} = status;
+
+					return {id: _id, value: _id, label: getFieldTranslation({field: status, locale})};
+				});
+			},
+			filterConfig: {
+				accordianLabel: 'job_status'
+			}
+		},
+		{
+			name: 'job_post',
+			placeholder: t('select'),
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			multiselect: true,
+			searchable: true,
+			dropdownConfig: {
+				api: JOB_TEMPLATES_LINKS.JOB_TEMPLATES_LIST
+			},
+			options: ({data}): IKbOption[] => {
+				const jobs = (data as Array<ITranslatedEntity>) || [];
+
+				return jobs.map((job) => {
+					const {_id} = job;
+
+					return {
+						id: _id,
+						value: _id,
+						label: getFieldTranslation({field: job, translationKey: 'job_title', locale})
+					};
+				});
+			},
+			filterConfig: {
+				accordianLabel: 'job_title'
+			}
+		},
+		{
+			name: 'org_structure',
+			placeholder: t('select'),
+			inputType: INPUT_TYPE.DROPDOWN,
+			SWRConfig,
+			multiselect: true,
+			searchable: true,
+			dropdownConfig: {
+				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES
+			},
+			options: ({data}): IKbOption[] => {
+				const orgs = (data as Array<ITranslatedEntity>) || [];
+
+				return orgs.map((org) => {
+					const {_id} = org;
+
+					return {id: _id, value: _id, label: getFieldTranslation({field: org, locale})};
+				});
+			},
+			filterConfig: {
+				accordianLabel: 'org_structure'
+			}
+		}
+	];
+};
+
 export const getDashboardFilterFormSchema = ({
 	t,
 	lookupType
@@ -129,18 +356,4 @@ export const getDashboardFilterFormSchema = ({
 	lookupType: UserType;
 }): InputSchema[] => {
 	return [...getDashboardFilterFormBaseSchema({t, lookupType})];
-};
-export const getAdminDashboardFilterFormSchema = ({
-	t,
-	lookupType
-}: {
-	t: ITranslateFunction;
-	lookupType: UserType;
-}): InputSchema[] => {
-	return [
-		...getDashboardFilterFormBaseSchema({
-			t,
-			lookupType
-		})
-	];
 };

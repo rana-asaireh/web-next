@@ -140,11 +140,11 @@ export const customizeMantineModalBase = (): MantineThemeComponent =>
 export const customizeMantineDatePicker = (): MantineThemeComponent =>
 	DatePickerInput.extend({
 		defaultProps: {
-			size: BREAK_POINTS.SM as MantineSize
+			size: BREAK_POINTS.LG as MantineSize
 		},
 		vars: (_, props) => {
 			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
-				return inputVariables[BREAK_POINTS.LG]();
+				return inputVariables[props.size]();
 			}
 
 			return {wrapper: {}};

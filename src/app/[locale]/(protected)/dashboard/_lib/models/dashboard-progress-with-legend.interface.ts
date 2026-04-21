@@ -4,3 +4,9 @@ export interface ISectionAndLabelColor {
 		sectionColor: string;
 	};
 }
+
+export interface IDashboardProgressWithLegendProps {
+	values?: Readonly<number[]>;
+	legendLabels: Readonly<string>[];
+	isLoading: boolean;
+}

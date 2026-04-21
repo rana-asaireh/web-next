@@ -1,18 +1,32 @@
+export interface IDashboardTopKeywordBucket {
+	key: string;
+	doc_count: number;
+}
+
 export interface IDashboardTopKeywordsSearch {
-	topKeyword: {
-		doc_count_error_upper_bound: string;
-		sum_other_doc_count: string;
-		buckets: {
-			key: string;
-			doc_count: string;
-		}[];
+	search?: {
+		total_searches: number;
+		common_keywords: {
+			docs: {
+				_id: string;
+				count: number;
+			}[];
+		};
 	};
-	total: {
-		value?: string;
+	topKeyword?: {
+		buckets: IDashboardTopKeywordBucket[];
 	};
-	totalDocs: {
+	totalDocs?: {
 		value?: number;
 	};
+	total_searches?: number;
+}
+
+export interface IUseDashboardTopKeywordsSearch {
+	topKeywordsData: IDashboardTopKeywordsSearch | undefined;
+	isLoading: boolean;
+	canShowMoreButton: boolean;
+	topKeywordsSearchPage: string;
 }
 
 export interface IUseTopKeywordsSearchWrapperResponse {

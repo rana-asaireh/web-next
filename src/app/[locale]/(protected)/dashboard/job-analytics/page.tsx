@@ -1,0 +1,119 @@
+'use client';
+
+import {Flex, Stack, Group} from '@mantine/core';
+import {useLocale, useTranslations} from 'next-intl';
+import DashboardReportModal from '@dashboard/_lib/components/dashboard-report/dashboard-report-modal';
+import {FormProvider, useForm} from 'react-hook-form';
+import {getDashboardDefaultValues} from '@dashboard/_lib/utils/dashboard';
+import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
+import {use, useMemo} from 'react';
+import {getAnalyticsFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
+import {API_LINKS} from '@dashboard/_lib/constants/api';
+import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
+import DashboardLayout from '@dashboard/_lib/components/dashboard-layout/dashboard-layout';
+import {useDashboardLayout} from '@dashboard/_lib/hooks/use-dashboard-layout';
+import {KbButton} from '@bloovo/web-core/ui';
+import {IconEdit, IconDeviceFloppy, IconRefresh} from '@tabler/icons-react';
+import DashboardFunnelSectionTitle from '@dashboard/_lib/components/dashboard-funnel-analytics/dashboard-funnel-section-title';
+import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
+import DashboardJobAnalyticsSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-job-analytics-skeleton';
+import {getDashboardComponentMap} from '@dashboard/_lib/utils/dashboard-component-map';
+
+const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
+	const t = useTranslations('dashboard');
+	const locale = useLocale().toUpperCase();
+	const methods = useForm<IDashboardFormData>({
+		defaultValues: getDashboardDefaultValues()
+	});
+	const searchParams = use(props.searchParams);
+
+	const {
+		layout,
+		isEditMode,
+		isLoading,
+		isSaving,
+		toggleEditMode,
+		reorderSections,
+		reorderComponents,
+		toggleSectionVisibility,
+		toggleComponentVisibility,
+		reorderStats,
+		toggleStatVisibility,
+		resetLayout
+	} = useDashboardLayout();
+
+	const dashboardFilterSchema = getAnalyticsFilterFormSchema({
+		t,
+		locale: locale as string
+	});
+
+	const componentMap = getDashboardComponentMap({isEditMode, layout, reorderStats, toggleStatVisibility});
+	const firstVisibleSection = useMemo(() => layout.sections.find((section) => !section.is_hidden), [layout.sections]);
+
+	return (
+		<Stack gap="xl">
+			<DashboardTabs
+				//TODO:: to be added directly inside
+				rightSection={
+					<Group gap="sm">
+						<KbButton
+							schema={{
+								label: t('reset_dashboard'),
+								variant: 'light',
+								leftSection: <IconRefresh size={18} />,
+								fullWidth: false,
+								disabled: isLoading,
+								loading: isSaving
+							}}
+							onClick={resetLayout}
+						/>
+						<KbButton
+							schema={{
+								label: isEditMode ? t('save_layout') : t('edit_dashboard'),
+								leftSection: isEditMode ? <IconDeviceFloppy size={18} /> : <IconEdit size={18} />,
+								fullWidth: false,
+								disabled: isLoading,
+								loading: isSaving
+							}}
+							onClick={toggleEditMode}
+						/>
+					</Group>
+				}
+			/>
+			{isLoading ? (
+				<DashboardJobAnalyticsSkeleton />
+			) : (
+				<FormProvider {...methods}>
+					<DashboardLayout
+						componentMap={componentMap}
+						layout={layout}
+						isEditMode={isEditMode}
+						reorderSections={reorderSections}
+						reorderComponents={reorderComponents}
+						toggleSectionVisibility={toggleSectionVisibility}
+						toggleComponentVisibility={toggleComponentVisibility}
+						sectionTitleActions={{
+							...(firstVisibleSection
+								? {
+										[firstVisibleSection.key]: (
+											<Flex gap="sm" align="center">
+												<KbDrawerFilterWrapper
+													searchParamsUrl={searchParams}
+													filterSchema={dashboardFilterSchema}
+													apiLink={API_LINKS.DASHBOARD_ACTIVITIES}
+												/>
+												<DashboardReportModal />
+											</Flex>
+										)
+									}
+								: {}),
+							'funnel-analytics-section': <DashboardFunnelSectionTitle />
+						}}
+					/>
+				</FormProvider>
+			)}
+		</Stack>
+	);
+};
+
+export default JobAnalyticsPage;

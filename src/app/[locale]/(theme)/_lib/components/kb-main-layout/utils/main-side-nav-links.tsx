@@ -298,7 +298,7 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('dashboard'),
 			icon: IconDashboard,
-			route: DASHBOARD_ROUTES.DASHBOARD(user),
+			route: getRouteWithLocale({route: DASHBOARD_ROUTES.DASHBOARD(user, websiteSettings)}),
 			isVisible: DASHBOARD_PERMISSIONS.canViewDashboardPage(user, websiteSettings).isVisible,
 			routesToActivate: [
 				ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS,

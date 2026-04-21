@@ -1,60 +1,40 @@
-import React, {ReactNode} from 'react';
-import {Box, Divider, Group, Skeleton, Stack, Text} from '@mantine/core';
+import {ReactNode} from 'react';
+import {Box, Group, Skeleton, Stack, Text} from '@mantine/core';
 import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconSearch} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import {API_LINKS} from '@dashboard/_lib/constants/api';
-import {IDashboardTopKeywordsSearch} from '@dashboard/_lib/models/dashboard-top-keywords-search.interface';
-import {useRouter, useSearchParams} from 'next/navigation';
-import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
-import {useCurrentUserContext} from '@providers/current-user-provider';
-import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {useRouter} from 'next/navigation';
 import {formatNumber} from '@bloovo/web-core/utils';
 import {KbButton, KbNoResultWrapper, KbStatisticCard} from '@bloovo/web-core/ui';
-import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
+import useDashboardTopKeywordsSearch from '@dashboard/_lib/hooks/use-dashboard-top-keywords-search';
 
 const DashboardTopKeyWordsSearch = (): ReactNode => {
-	const searchParams = useSearchParams();
-	const queryString = new URLSearchParams([
-		...Array.from(searchParams?.entries()),
-		['category', 'candidate-search']
-	])?.toString();
 	const t = useTranslations('dashboard');
-	const {data, isLoading} = useKbFetch<IDashboardTopKeywordsSearch>({
-		url: `${API_LINKS.CANDIDATE_SEARCH}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
-	});
 	const router = useRouter();
-
-	const topKeywordsSearchBuckets = data?.topKeyword?.buckets;
-	const topKeywordsSearchBucketsLength = topKeywordsSearchBuckets?.length;
-	const canShowMoreButton = Number(topKeywordsSearchBucketsLength) > 2;
-
-	const {userLightData} = useCurrentUserContext();
-	const topKeywordsSearchPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(userLightData?.type);
+	const {topKeywordsData, isLoading, canShowMoreButton, topKeywordsSearchPage} = useDashboardTopKeywordsSearch();
+	const {search} = topKeywordsData ?? {};
+	const topKeywordsSearchBuckets = search?.common_keywords?.docs;
 
 	return (
 		<>
-			<Divider mx="-md" />
 			<Box py="md">
 				<KbStatisticCard
 					label={t('no_of_searches_in_candidate_search')}
-					value={formatNumber({value: data?.total?.value})}
+					value={formatNumber({value: search?.total_searches})}
 					isLoading={isLoading}
+					bgInfoCard="primary.1"
+					valueColor="dark.9"
 				/>
 			</Box>
-			<Divider mx="-md" />
 			<Group justify="space-between" align="center">
-				<Text py="md" fw="bold" c={LAYOUT_COLORS.HEADING}>
+				<Text py="md" fw="500" c="dark.9">
 					{t('top_keywords_searched')}
 				</Text>
 				{!isLoading && canShowMoreButton && (
 					<KbButton
 						schema={{
 							label: t('more'),
-							variant: 'default',
+							variant: 'light',
 							fullWidth: false
 						}}
 						onClick={() => router.push(topKeywordsSearchPage)}
@@ -63,20 +43,21 @@ const DashboardTopKeyWordsSearch = (): ReactNode => {
 				{isLoading && <Skeleton w={60} h={40} />}
 			</Group>
 
-			<Divider mx="-md" />
-			<Stack gap="sm" py="md">
+			<Stack py="md">
 				{!isLoading &&
 					topKeywordsSearchBuckets
 						?.slice(0, 2)
-						?.map(({key, doc_count}: {key: string; doc_count: string}) => (
+						?.map(({_id, count}: {_id: string; count: number}) => (
 							<DashboardIconInfoCard
-								key={`${doc_count}${key}`}
+								key={`${count}${_id}`}
 								Icon={IconSearch}
-								value={doc_count}
-								title={key}
+								value={count.toString()}
+								title={_id}
+								bgIcon="primary.1"
+								colorIcon="primary"
 							></DashboardIconInfoCard>
 						))}
-				{!isLoading && !topKeywordsSearchBucketsLength && <KbNoResultWrapper />}
+				{!isLoading && !topKeywordsSearchBuckets?.length && <KbNoResultWrapper />}
 				{isLoading &&
 					[...Array(2)]?.map((key, index) => (
 						<DashboardIconInfoCard
@@ -84,6 +65,8 @@ const DashboardTopKeyWordsSearch = (): ReactNode => {
 							Icon={IconSearch}
 							isLoading={isLoading}
 							title={key}
+							bgIcon="primary.1"
+							colorIcon="primary"
 						></DashboardIconInfoCard>
 					))}
 			</Stack>

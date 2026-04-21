@@ -23,39 +23,39 @@ export const getApplicationsStatsSchema = ({
 	t: ITranslateFunction;
 	applicationsStatsData?: IDashboardJobsVsApplications;
 }): {label: string; value: string; isCenter?: boolean}[] => {
-	const {totalNumberOfViews, avgViewsPerJobPost, applicationRatio, total} = applicationsStatsData || {};
+	const {total_number_of_views, avg_views_per_job_post, application_ratio, total} = applicationsStatsData || {};
 
 	return [
 		{
 			label: t('total_no_of_job_views'),
 			value: formatValueApplicationsStats({
-				value: totalNumberOfViews
+				value: total_number_of_views?.toString()
 			})
 		},
 		{
 			label: t('total_no_of_applications'),
 			value: formatValueApplicationsStats({
-				value: total?.jobApplications
+				value: total?.job_applications?.toString()
 			})
 		},
 		{
-			label: t('avg_no_of_views_per_job'),
+			label: t('avg_no_of_views_job'),
 			value: formatValueApplicationsStats({
-				value: avgViewsPerJobPost,
+				value: avg_views_per_job_post?.toString(),
 				defaultValue: '-'
 			})
 		},
 		{
-			label: t('avg_no_of_applications_per_job'),
+			label: t('avg_no_of_applications_job'),
 			value: formatValueApplicationsStats({
-				value: total?.avg,
+				value: total?.avg?.toString(),
 				defaultValue: '-'
 			})
 		},
 		{
 			label: t('applications_ratio'),
 			value: formatValueApplicationsStats({
-				value: applicationRatio,
+				value: application_ratio?.toString(),
 				defaultValue: '-',
 				suffix: '%'
 			}),

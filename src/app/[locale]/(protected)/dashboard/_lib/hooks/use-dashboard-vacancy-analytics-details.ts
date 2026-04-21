@@ -1,175 +1,81 @@
-import {
-	AllCitiesOrCountries,
-	IDashboardVacanciesAnalysisBucket,
-	IDashboardChartLegend,
-	IDashboardVacancyDetails,
-	IFormatVacancyChartData
-} from '@dashboard/_lib/models/dashboard-vacacnies-analytics-wrapper.interface';
-import {FieldValues, useFormContext} from 'react-hook-form';
+import {IDashboardVacancyDetails} from '@dashboard/_lib/models/dashboard-vacancies-analytics-wrapper.interface';
+import {useFormContext} from 'react-hook-form';
 import {
 	getSegmentedCountryCitySchema,
-	getVacancyYearSchema
-} from '@dashboard/_lib/utils/dasboard-vacancy-analytics-details';
-import {infoColorsArray} from '@bloovo/web-core/theme';
+	getVacancyYearSchema,
+	formatVacancyChartData,
+	getVacancyAnalysisLegends,
+	getVacancyAnalyticsTableDetailsHead,
+	getAllCountriesOrCitiesInfo,
+	getVacancyAnalyticsDetailsBody,
+	getFormattedAllCountriesOrCities,
+	resolveVacancyAnalyticsPageNumber,
+	checkIfFormValuesAreDifferentFromQueryParams
+} from '@dashboard/_lib/utils/dashboard-vacancy-analytics-details';
 import {useSearchParams} from 'next/navigation';
-import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbTableHead, IKbTableRow, IKbTableBodyRow} from '@bloovo/web-core/ui';
+import {excludeKeysFormSearchParams} from '@bloovo/web-core/utils';
+import {useWatch} from 'react-hook-form';
+import {useLocale} from 'next-intl';
 
 const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
-	const {watch} = useFormContext() || {};
-	const [vacancyAnalysisType, vacancyAnalysisYear] = watch(['vacancyAnalysisType', 'vacancyAnalysisYear']);
-
+	const {control} = useFormContext() || {};
+	const locale = useLocale().toUpperCase();
 	const searchParams = useSearchParams();
 
-	const dashboardVacancyAnalysisQueryString = new URLSearchParams({
-		...Object.fromEntries(searchParams),
-		vacancyAnalysisType,
-		vacancyAnalysisYear
-	}).toString();
+	const vacancy_analysis_type = useWatch({
+		control,
+		name: 'vacancy_analysis_type'
+	}) as string;
+	const vacancy_analysis_year = useWatch({
+		control,
+		name: 'vacancy_analysis_year'
+	}) as string;
 
-	const formatChartData = ({
-		chartsData
-	}: {
-		chartsData?: IDashboardVacanciesAnalysisBucket[];
-	}): IFormatVacancyChartData[] | undefined => {
-		return chartsData?.map((chartsData) => {
-			return {
-				countryName: chartsData.name,
-				filledVacancies: chartsData?.filledVacancies?.value,
-				unFilledVacancies: chartsData?.unfilledVacancies?.value
-			};
-		});
+	const searchParamsExcluded = excludeKeysFormSearchParams({
+		searchParams,
+		excludedKeys: [
+			'timeFrame',
+			'dateFrom',
+			'dateTo',
+			'yearly',
+			'vacancy_analysis_type',
+			'vacancy_analysis_year',
+			'page'
+		]
+	});
+
+	const queryParamsObj: Record<string, string> = {
+		...searchParamsExcluded,
+		vacancy_analysis_type: vacancy_analysis_type,
+		...(vacancy_analysis_year && {vacancy_analysis_year})
 	};
 
-	function getVacancyAnalyticsTableDetailsHead({t}: {t: ITranslateFunction}): IKbTableHead {
-		const isSegmentedControlValueEqualCountry = vacancyAnalysisType === 'country';
-
-		return [
-			{
-				key: 'name',
-				value: isSegmentedControlValueEqualCountry ? t('country_name') : t('city_name')
-			},
-
-			{key: 'filledVacancies', value: t('filled_vacancies')},
-			{key: 'unfilledVacancies', value: t('un_filled_vacancies')}
-		];
-	}
-
-	const getVacancyAnalysisLegends = ({t}: {t: ITranslateFunction}): IDashboardChartLegend[] => {
-		return [
-			{
-				label: t('filled_vacancies'),
-				backgroundColor: infoColorsArray[5]
-			},
-			{
-				label: t('un_filled_vacancies'),
-				backgroundColor: infoColorsArray[1]
-			}
-		];
-	};
-
-	const getAllCountriesAndCitiesName = ({t}: {t: ITranslateFunction}): string => {
-		return vacancyAnalysisType === 'country' ? t('all_countries') : t('all_cities');
-	};
-
-	const getAllCountriesOrCitiesInfo = ({
-		allCitiesOrCountries,
-		t
-	}: {
-		t: ITranslateFunction;
-		allCitiesOrCountries?: AllCitiesOrCountries;
-	}): IKbTableRow | undefined => {
-		const allCountriesAndCitiesName = getAllCountriesAndCitiesName({
-			t
-		});
-		const shouldAddAllCountriesOrCities = !!allCitiesOrCountries?.total?.value;
-
-		return shouldAddAllCountriesOrCities
-			? [
-					{key: 'name', value: allCountriesAndCitiesName},
-					{
-						key: 'filledVacancies',
-						value: allCitiesOrCountries?.filledVacancies?.value
-					},
-					{
-						key: 'unfilledVacancies',
-						value: allCitiesOrCountries?.unfilledVacancies?.value
-					}
-				]
-			: undefined;
-	};
-
-	const getVacancyAnalyticsDetailsBody = ({
-		buckets
-	}: {
-		buckets?: IDashboardVacanciesAnalysisBucket[];
-	}): IKbTableBodyRow | undefined => {
-		return buckets?.map(({name, filledVacancies, unfilledVacancies}) => {
-			return [
-				{key: 'name', value: name},
-				{key: 'filledVacancies', value: filledVacancies?.value},
-				{key: 'unfilledVacancies', value: unfilledVacancies?.value}
-			];
-		});
-	};
-
-	const getFormattedAllCountriesOrCities = (
-		allCitiesOrCountriesInfo: IKbTableRow | undefined
-	): IDashboardVacanciesAnalysisBucket => {
-		const allCountryOrCityName = allCitiesOrCountriesInfo?.[0]?.value as string;
-		const allCountryOrCityFilledVacancies = allCitiesOrCountriesInfo?.[1]?.value as number;
-		const allCountryOrCityUnFilledVacancies = allCitiesOrCountriesInfo?.[2]?.value as number;
-
-		return {
-			name: allCountryOrCityName || '',
-			filledVacancies: {value: allCountryOrCityFilledVacancies || 0},
-			unfilledVacancies: {
-				value: allCountryOrCityUnFilledVacancies || 0
-			}
-		};
-	};
-
-	const getApiQueryParamPage = ({
-		searchParamsVacancyAnalysisType,
-		watchedFieldsVacancyAnalysisType,
-		searchParamsPage
-	}: {
-		searchParamsVacancyAnalysisType: string;
-		watchedFieldsVacancyAnalysisType: string;
-		searchParamsPage: number;
-	}): string => {
-		// When Segmented Value is changed from country to city or vice versa page should be reset to 1.
-		const isSegmentedValueChanged = searchParamsVacancyAnalysisType !== watchedFieldsVacancyAnalysisType;
-
-		return isSegmentedValueChanged ? `1` : `${searchParamsPage}` || '1';
-	};
-
-	const checkIfFormValuesAreDifferentFromQueryParams = ({
-		vacancyAnalysisType,
-		vacancyAnalysisYear,
-		watchedFields
-	}: {
-		vacancyAnalysisType: string;
-		vacancyAnalysisYear: string;
-		watchedFields: FieldValues;
-	}): boolean =>
-		!!vacancyAnalysisType &&
-		!!vacancyAnalysisYear &&
-		(vacancyAnalysisType !== watchedFields.vacancyAnalysisType ||
-			vacancyAnalysisYear !== watchedFields.vacancyAnalysisYear);
+	const dashboardVacancyAnalysisQueryString = new URLSearchParams(queryParamsObj).toString();
 
 	return {
 		dashboardVacancyAnalysisQueryString,
 		getSegmentedCountryCitySchema,
 		getVacancyYearSchema,
-		formatChartData,
+		formatChartData: (args) => formatVacancyChartData({...args, locale}),
 		getVacancyAnalysisLegends,
-		getVacancyAnalyticsTableDetailsHead,
-		getAllCountriesOrCitiesInfo,
-		getVacancyAnalyticsDetailsBody,
+		getVacancyAnalyticsTableDetailsHead: (args) =>
+			getVacancyAnalyticsTableDetailsHead({...args, vacancy_analysis_type}),
+		getAllCountriesOrCitiesInfo: (args) => getAllCountriesOrCitiesInfo({...args, vacancy_analysis_type}),
+		getVacancyAnalyticsDetailsBody: (args) => getVacancyAnalyticsDetailsBody({...args, locale}),
 		getFormattedAllCountriesOrCities,
-		getApiQueryParamPage,
-		checkIfFormValuesAreDifferentFromQueryParams
+		resolveVacancyAnalyticsPageNumber: (args) =>
+			resolveVacancyAnalyticsPageNumber({
+				...args,
+				searchParams_vacancy_analysis_type: searchParams?.get('vacancy_analysis_type') || '',
+				watchedFields_vacancy_analysis_type: vacancy_analysis_type
+			}),
+		checkIfFormValuesAreDifferentFromQueryParams: (args) =>
+			checkIfFormValuesAreDifferentFromQueryParams({
+				...args,
+				vacancy_analysis_type: searchParams?.get('vacancy_analysis_type') || '',
+				vacancy_analysis_year: searchParams?.get('vacancy_analysis_year') || ''
+			})
 	};
 };
+
 export default useDashboardVacancyDetails;
