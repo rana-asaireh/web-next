@@ -35,9 +35,12 @@ const DashboardLayout = ({
 					{layout.sections.map(
 						({key: sectionKey, components, is_hidden: sectionIsHidden, hide_title, title}) => {
 							const allComponentsHidden = components.every((component) => component.is_hidden);
-							if (!isEditMode && (sectionIsHidden || allComponentsHidden)) return null;
-
-							if (!isEditMode && areAllSectionComponentsPermissionBlocked({components, hasPermission}))
+							if (
+								!isEditMode &&
+								(sectionIsHidden ||
+									allComponentsHidden ||
+									areAllSectionComponentsPermissionBlocked({components, hasPermission}))
+							)
 								return null;
 
 							return (

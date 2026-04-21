@@ -7,10 +7,11 @@ export const areAllSectionComponentsPermissionBlocked = ({
 }: {
 	components: IDashboardComponent[];
 	hasPermission: (args: {requiredPermissions: string[]}) => boolean;
-}): boolean =>
-	components.every(
-		({required_permissions}) => required_permissions && !hasPermission({requiredPermissions: required_permissions})
+}): boolean => {
+	return !components.some(
+		({required_permissions}) => !required_permissions || hasPermission({requiredPermissions: required_permissions})
 	);
+};
 
 export const reorderDashboardSections = ({
 	layout,
