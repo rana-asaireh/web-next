@@ -8,6 +8,7 @@ import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/das
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {IUseDashboardFilterLocation} from '@dashboard/_lib/models/dashboard-filter-location.interface';
 import {getQueryParamsBasedOnTimeOptions} from '@dashboard/_lib/utils/dashboard-filter-application';
+import {normalizeDashboardLocationStatusToStringArray} from '@dashboard/_lib/utils/dashboard';
 
 const useDashboardFilterLocation = ({
 	defaultInputData = {}
@@ -60,7 +61,9 @@ const useDashboardFilterLocation = ({
 				dateTo: dateTo as Date,
 				lastYearAdded,
 				inputKey: 'Location',
-				status: status?.join(t('comma'))
+				status:
+					normalizeDashboardLocationStatusToStringArray(status as string | string[]).join(t('comma')) ||
+					undefined
 			}),
 		dashboardSelectedSegmentInputSchema
 	};

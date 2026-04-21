@@ -34,7 +34,7 @@ const DashboardAnalyticsModal = ({schema, params, opened, onClose}: IDashboardAn
 		<KbModal
 			modalSchema={{
 				title: title,
-				size: 'xl',
+				size: 'xxl',
 				closeIcon: true,
 				withoutFooter: true
 			}}

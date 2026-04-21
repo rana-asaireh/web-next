@@ -8,7 +8,6 @@ import {getDashboardDefaultValues} from '@dashboard/_lib/utils/dashboard';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {use, useMemo} from 'react';
 import {getAnalyticsFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
-import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import DashboardLayout from '@dashboard/_lib/components/dashboard-layout/dashboard-layout';
 import {useDashboardLayout} from '@dashboard/_lib/hooks/use-dashboard-layout';
@@ -56,17 +55,19 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 				//TODO:: to be added directly inside
 				rightSection={
 					<Group gap="sm">
-						<KbButton
-							schema={{
-								label: t('reset_dashboard'),
-								variant: 'light',
-								leftSection: <IconRefresh size={18} />,
-								fullWidth: false,
-								disabled: isLoading,
-								loading: isSaving
-							}}
-							onClick={resetLayout}
-						/>
+						{isEditMode && (
+							<KbButton
+								schema={{
+									label: t('reset_dashboard'),
+									variant: 'light',
+									leftSection: <IconRefresh size={18} />,
+									fullWidth: false,
+									disabled: isLoading,
+									loading: isSaving
+								}}
+								onClick={resetLayout}
+							/>
+						)}
 						<KbButton
 							schema={{
 								label: isEditMode ? t('save_layout') : t('edit_dashboard'),
@@ -100,7 +101,7 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 												<KbDrawerFilterWrapper
 													searchParamsUrl={searchParams}
 													filterSchema={dashboardFilterSchema}
-													apiLink={API_LINKS.DASHBOARD_ACTIVITIES}
+													apiLink=""
 												/>
 												<DashboardReportModal />
 											</Flex>

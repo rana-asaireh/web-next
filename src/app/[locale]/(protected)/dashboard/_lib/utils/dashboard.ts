@@ -2,6 +2,23 @@ import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {FieldValues} from 'react-hook-form';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import dayjs from 'dayjs';
+import {DASHBOARD_FILTER_DATE_PARAMS_TO_FORMAT} from '../constants/dashboard-jobs-analytics.constants';
+
+export const formatDashboardDateParams = (params: URLSearchParams): URLSearchParams => {
+	const result = new URLSearchParams(params);
+	DASHBOARD_FILTER_DATE_PARAMS_TO_FORMAT.forEach((key) => {
+		const value = result.get(key);
+		if (value) {
+			const formatted = dayjs(value).format('YYYY-MM-DD');
+			if (formatted !== 'Invalid Date') result.set(key, formatted);
+		}
+	});
+
+	return result;
+};
+
+export const normalizeDashboardLocationStatusToStringArray = (value: string | string[] | undefined): string[] =>
+	Array.isArray(value) ? value : value ? [value] : [];
 
 export const removeNullableFields = ({fields}: {fields: FieldValues}): Record<string, unknown> =>
 	Object.fromEntries(Object.entries(fields).filter(([_key, value]) => value != null && value !== ''));
