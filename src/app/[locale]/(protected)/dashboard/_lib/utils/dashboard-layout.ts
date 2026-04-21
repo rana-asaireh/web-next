@@ -1,7 +1,7 @@
 import {IDashboardComponent, IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
 import {arrayMove} from '@dnd-kit/sortable';
 
-export const areAllSectionComponentsPermissionBlocked = ({
+export const hasAccessibleSectionComponent = ({
 	components,
 	hasPermission
 }: {

@@ -10,7 +10,7 @@ import {DashboardLayoutProps} from '@dashboard/_lib/models/dashboard.interface';
 import {useTranslations} from 'next-intl';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {areAllSectionComponentsPermissionBlocked} from '@dashboard/_lib/utils/dashboard-layout';
+import {hasAccessibleSectionComponent} from '@dashboard/_lib/utils/dashboard-layout';
 
 const DashboardLayout = ({
 	componentMap,
@@ -39,7 +39,7 @@ const DashboardLayout = ({
 								!isEditMode &&
 								(sectionIsHidden ||
 									allComponentsHidden ||
-									areAllSectionComponentsPermissionBlocked({components, hasPermission}))
+									hasAccessibleSectionComponent({components, hasPermission}))
 							)
 								return null;
 
