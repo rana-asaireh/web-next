@@ -66,8 +66,8 @@ export const useIntegrationSettings = (): IUseIntegrationSettingsReturn => {
 	}, [code, error, errorDescription, pathname, router, searchParams, handleMicrosoftAuth]);
 
 	const redirectToMicrosoftLogin = () => {
-		const redirectUrl = window.location.origin + pathname;
-		const authUrl = getMicrosoftOAuthAuthorizeUrl(websiteSettings, redirectUrl);
+		const redirectUri = window.location.origin + pathname;
+		const authUrl = getMicrosoftOAuthAuthorizeUrl(websiteSettings, redirectUri);
 		if (!authUrl) return;
 		setLoading(true);
 		window.location.href = authUrl;

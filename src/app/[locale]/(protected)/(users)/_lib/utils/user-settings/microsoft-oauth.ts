@@ -3,7 +3,7 @@ import {IMicrosoftWebsiteSettingsForOAuth} from '@users/_lib/models/user-setting
 
 export function getMicrosoftOAuthAuthorizeUrl(
 	websiteSettings: IMicrosoftWebsiteSettingsForOAuth | undefined,
-	redirectUrl: string
+	redirectUri: string
 ): string | null {
 	const requiredFields = websiteSettings?.microsoft_settings?.required_fields;
 	const clientId = requiredFields?.client_id;
@@ -13,7 +13,7 @@ export function getMicrosoftOAuthAuthorizeUrl(
 	return `${MICROSOFT_OAUTH_V2_AUTHORIZE_URL}?${new URLSearchParams({
 		client_id: clientId,
 		scope,
-		redirect_url: redirectUrl,
+		redirect_uri: redirectUri,
 		response_type: 'code',
 		response_mode: 'query'
 	}).toString()}`;
