@@ -56,17 +56,19 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 				//TODO:: to be added directly inside
 				rightSection={
 					<Group gap="sm">
-						<KbButton
-							schema={{
-								label: t('reset_dashboard'),
-								variant: 'light',
-								leftSection: <IconRefresh size={18} />,
-								fullWidth: false,
-								disabled: isLoading,
-								loading: isSaving
-							}}
-							onClick={resetLayout}
-						/>
+						{isEditMode && (
+							<KbButton
+								schema={{
+									label: t('reset_dashboard'),
+									variant: 'light',
+									leftSection: <IconRefresh size={18} />,
+									fullWidth: false,
+									disabled: isLoading,
+									loading: isSaving
+								}}
+								onClick={resetLayout}
+							/>
+						)}
 						<KbButton
 							schema={{
 								label: isEditMode ? t('save_layout') : t('edit_dashboard'),

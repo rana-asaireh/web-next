@@ -17,6 +17,7 @@ import {USERS_DYNAMIC_ROUTES} from '@users/_lib/constants/routes.constants';
 import {ReadonlyURLSearchParams} from 'next/navigation';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {AGENCY_DYNAMIC_ROUTES} from '@agency/_lib/constants/routes.constants';
+import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 
 export const getDefaultRoute = ({
 	type,
@@ -27,7 +28,7 @@ export const getDefaultRoute = ({
 }): string => {
 	//TODO: edit routes when refactor is done
 	const routes: {[key in UserType]?: () => string} = {
-		Admin: () => ANGULAR_ROUTES.ADMIN_DASHBOARD,
+		Admin: () => getRouteWithLocale({route: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS}),
 		Jobseeker: () => ANGULAR_ROUTES.JOB_SEEKER_PROFILE
 	};
 
