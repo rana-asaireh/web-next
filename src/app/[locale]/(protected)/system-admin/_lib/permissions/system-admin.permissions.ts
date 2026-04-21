@@ -22,8 +22,8 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewLoginProvidersTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),
-	canViewFormBuilderTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewFormBuilderTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewLanguagesTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
@@ -31,17 +31,17 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewSubscriptionExpiry: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),
-	canViewCustomizationTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewCustomizationTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
-	canViewFilterCustomizationPage: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewFilterCustomizationPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
-	canViewJobCustomizationPage: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewJobCustomizationPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
-	canViewCvCustomizationPage: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewCvCustomizationPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewEmailLogTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]

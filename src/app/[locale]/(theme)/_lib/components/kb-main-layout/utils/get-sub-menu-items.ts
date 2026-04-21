@@ -7,6 +7,10 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {ROUTES_WITH_SUB_MENU} from '@core-adapter/_lib/constant/general';
 import {getAdminJobsSideMenuLinks} from '@jobs/_lib/constants/sub-menu-items';
+import {
+	getSystemCustomizationSideMenuLinks,
+	getSystemFormBuilderSideMenuLinks
+} from '@system-admin/_lib/utils/sub-menu-items';
 
 export const getSubMenuLinksByRoute = ({
 	pathname,
@@ -24,7 +28,9 @@ export const getSubMenuLinksByRoute = ({
 	const subMenuLinks: Record<string, INavItem[]> = {
 		'/settings': getSettingsSideMenuLinks({t, user, websiteSettings}),
 		'/jobseeker/courses': getJobseekerCoursesSideMenuLinks({t, user, websiteSettings}),
-		'/jobs': getAdminJobsSideMenuLinks({t, user, websiteSettings})
+		'/jobs': getAdminJobsSideMenuLinks({t, user, websiteSettings}),
+		'/system-admin/(customization)': getSystemCustomizationSideMenuLinks({t, user}),
+		'/system-admin/form-builder': getSystemFormBuilderSideMenuLinks({t, user, websiteSettings})
 	};
 
 	return matchedRoute ? subMenuLinks[matchedRoute] : undefined;

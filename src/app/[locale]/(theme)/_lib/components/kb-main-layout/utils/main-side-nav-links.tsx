@@ -163,7 +163,7 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			label: t('form_builder'),
 			icon: IconCashEdit,
 			route: SYSTEM_ADMIN_ROUTES.FORM_BUILDER,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewFormBuilderTab(),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewFormBuilderTab({user}),
 			routesToActivate: [
 				FORM_BUILDER_ROUTES.FIELDS_BUILDER,
 				FORM_BUILDER_ROUTES.FORM_REGISTRATION,
@@ -197,7 +197,7 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			label: t('customization'),
 			icon: IconSettings2,
 			route: SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewCustomizationTab(),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewCustomizationTab({user}),
 			routesToActivate: [
 				SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,
 				SYSTEM_USER_CUSTOMIZATION_ROUTES.ADD_JOB,
