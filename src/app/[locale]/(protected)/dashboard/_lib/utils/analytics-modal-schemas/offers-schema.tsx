@@ -122,9 +122,14 @@ const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: 
 
 	const approversRecord = toRecord(approvers);
 	const approvedByJobseekerRecord = toRecord(approved_by_jobseeker);
-
+	const {action_at: approversActionAt, reason: approversReason, action_by: approversActionBy} = approversRecord;
+	const {
+		action_at: jobseekerActionAt,
+		reason: jobseekerReason,
+		joining_date: jobseekerJoiningDate
+	} = approvedByJobseekerRecord;
 	const isRejectedByApprovers = !approved_by_approvers;
-	const approverFullName = (toRecord(approversRecord.action_by).full_name as string) ?? '';
+	const approverFullName = (toRecord(approversActionBy).full_name as string) ?? '';
 	const candidateAdminType = isRejected
 		? isRejectedByApprovers
 			? 'admin'
@@ -135,19 +140,19 @@ const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: 
 
 	const rejectionOrAcceptanceDate = isRejected
 		? isRejectedByApprovers
-			? approversRecord.action_at
-			: approvedByJobseekerRecord.action_at
+			? approversActionAt
+			: jobseekerActionAt
 		: approvers_first
-			? approvedByJobseekerRecord.action_at
-			: approversRecord.action_at;
+			? jobseekerActionAt
+			: approversActionAt;
 
 	const rejOrAccReason = isRejected
 		? isRejectedByApprovers
-			? approversRecord.reason
-			: approvedByJobseekerRecord.reason
+			? approversReason
+			: jobseekerReason
 		: approvers_first
-			? approvedByJobseekerRecord.reason
-			: approversRecord.reason;
+			? jobseekerReason
+			: approversReason;
 
 	const byName = isRejected
 		? isRejectedByApprovers
@@ -157,8 +162,7 @@ const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: 
 			? (candidate_name as string)
 			: approverFullName;
 
-	const joiningDate = joining_date ?? approvedByJobseekerRecord.joining_date;
-
+	const joiningDate = joining_date ?? jobseekerJoiningDate;
 	const orgStructureRecord = toRecord(org_structure);
 	const countryRecord = toRecord(country);
 	const candidateNationalityRecord = toRecord(candidate_nationality);

@@ -1,5 +1,3 @@
-'use client';
-
 import {Flex} from '@mantine/core';
 import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';

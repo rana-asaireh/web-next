@@ -1,4 +1,4 @@
-import {Card, CardSection} from '@mantine/core';
+import {Card} from '@mantine/core';
 
 const DashboardPrimarySectionCardWrapper: React.FC<{
 	children: React.ReactNode;
@@ -7,9 +7,9 @@ const DashboardPrimarySectionCardWrapper: React.FC<{
 	return (
 		<Card p="md" bg="#fff" radius="lg" h="100%">
 			{headerChildren && (
-				<CardSection withBorder inheritPadding py="md" c="dark.9">
+				<Card.Section withBorder inheritPadding py="md" c="dark.9">
 					{headerChildren}
-				</CardSection>
+				</Card.Section>
 			)}
 			{children}
 		</Card>

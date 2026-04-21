@@ -15,7 +15,7 @@ import {
 import {
 	STAGE_ORDER_SUCCESSFUL,
 	STAGE_ORDER_UNSUCCESSFUL
-} from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
+} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
 
 import {
@@ -115,21 +115,17 @@ const mapJobApplicationHit = ({
 }): IRawApiData => {
 	const src = toRecord(hit._source) ?? hit;
 	const id = (hit._id ?? toRecord(src)._id) as string | undefined;
-
 	const jobseeker = toRecord(src.jobseeker);
 	const jobPost = toRecord(src.job_post);
 	const basicDetails = toRecord(jobPost.basic_details);
 	const extraDetails = toRecord(jobPost.extra_details);
 	const currentStage = toRecord(toRecord(src.current_stage).stage);
 	const currentStageTranslations = getTranslation(currentStage.translations, locale);
-
 	const stageOrder = (currentStage.order as number) ?? 0;
 	const isUnsuccessful = stageOrder === STAGE_ORDER_UNSUCCESSFUL;
 	const isSuccessful = stageOrder === STAGE_ORDER_SUCCESSFUL;
-
 	const joiningDateRaw = (src.joining_date as string) ?? '';
 	const joiningDate = formatDate({dateStr: joiningDateRaw});
-
 	const unsuccessfulStages = toArray(src.stages).filter((stage) => {
 		const stageRecord = toRecord(stage.stage);
 
@@ -142,38 +138,33 @@ const mapJobApplicationHit = ({
 	const rejectionComment = toRecord(
 		toArray(lastUnsuccessful.comments).find((comment) => (comment as IRawApiData).rejection_reason)
 	);
-	const rejectionReasonRecord = toRecord(rejectionComment.rejection_reason);
+	const rawRejectionReason = rejectionComment.rejection_reason;
+	const rejectionReasonRecord = toRecord(rawRejectionReason);
 	const rejectionReason =
-		(getTranslation(rejectionComment.rejection_reason, locale).name as string) ??
+		(getTranslation(rawRejectionReason, locale).name as string) ??
 		(rejectionReasonRecord.name as string) ??
 		(rejectionComment.reason as string) ??
 		'';
-
 	const rejectionBy = toRecord(rejectionComment.by);
 	const causedBy = (rejectionComment.caused_by as string) ?? (rejectionBy.full_name as string) ?? '';
 	const rejectedBy = (rejectionBy.full_name as string) ?? '';
-
 	const signedOffers = toArray(src.job_offers).filter(
 		(offer) => toRecord(toRecord(offer).approved_by_jobseeker).approved === 'accepted'
 	);
 	const lastSignedOffer = toRecord(signedOffers.at(-1));
 	const lastSignedOfferDate = toRecord(lastSignedOffer.approved_by_jobseeker).action_at as string | undefined;
-
 	const salaryScaleUnits = toArray(extraDetails.salary_scale_units);
 	const lastUnit = toRecord(salaryScaleUnits.at(-1));
 	const grade = (getTranslation(lastUnit.translations, locale).name as string) ?? (lastUnit.name as string) ?? '';
-
 	const hiringManagers = toArray(basicDetails.hiring_managers);
 	const lastHiringManager = toRecord(hiringManagers.at(-1));
 	const hiringManager = toArray(lastHiringManager.admins)
 		.map((admin) => (admin as IRawApiData).full_name)
 		.join(t('comma') || ', ');
-
 	const lastLevel = toRecord(src.last_level);
 	const lastLevelUnit = toRecord(lastLevel.last_unit);
 	const lastUnitTranslation = toRecord(toRecord(lastLevelUnit.translation)[locale]);
 	const unit = (lastUnitTranslation.name as string) ?? (lastLevelUnit.name as string) ?? '';
-
 	const dateOfBirth = jobseeker.date_of_birth as string | undefined;
 	const jobPostTranslations = getTranslation(jobPost.translations, locale);
 	const internalDbFields = toRecord(toRecord(jobseeker.internal_database_fields).additional_info);

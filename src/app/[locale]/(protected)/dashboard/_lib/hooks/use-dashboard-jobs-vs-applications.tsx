@@ -16,6 +16,7 @@ import {SCREEN_BREAK_POINTS_NUMBERS} from '@bloovo/web-core/theme';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getApplicationsStatsChartData} from '@dashboard/_lib/utils/dashboard-jobs-vs-applications';
+import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
 
 export const useDashboardJobsVsApplications = (): {
 	isLoading: boolean;
@@ -32,11 +33,12 @@ export const useDashboardJobsVsApplications = (): {
 		time_frame: 'all_time'
 	});
 
-	const timeFrame = useWatch({control, name: 'timeFrameApplication'});
-	const dateTo = useWatch({control, name: 'dateToApplication'});
-	const dateFrom = useWatch({control, name: 'dateFromApplication'});
-	const yearly = useWatch({control, name: 'yearly' as keyof IDashboardFormData});
-	const quarterly = useWatch({control, name: 'quarterly' as keyof IDashboardFormData});
+	const [timeFrame, dateTo, dateFrom, yearly, quarterly] = useWatch({
+		control,
+		name: ['timeFrameApplication', 'dateToApplication', 'dateFromApplication', 'yearly', 'quarterly'] as Array<
+			keyof IDashboardFormData
+		>
+	});
 
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: queryParams
@@ -49,11 +51,18 @@ export const useDashboardJobsVsApplications = (): {
 		}
 	});
 
-	const applicationsStatsData: IDashboardJobsVsApplications | undefined = rawData?.jobs_vs_applications || rawData;
+	const {jobs_vs_applications, years_dropdown, min_date} = rawData ?? {};
+	const applicationsStatsData: IDashboardJobsVsApplications | undefined = jobs_vs_applications || rawData;
+
+	const {yearsDropdown: jobPostYearsDropdown} = useDashboardJobDetails();
+
+	const mergedYearsDropdown = Array.from(
+		new Set([...(years_dropdown ?? applicationsStatsData?.years_dropdown ?? []), ...(jobPostYearsDropdown ?? [])])
+	);
 
 	const jobsVsApplicationsHeaderInputData: IDashboardFilterByTimeDefaultInputData = {
-		yearsDropdown: applicationsStatsData?.years_dropdown,
-		minDate: applicationsStatsData?.min_date,
+		yearsDropdown: mergedYearsDropdown.length ? mergedYearsDropdown : undefined,
+		minDate: min_date ?? applicationsStatsData?.min_date,
 		keysMap: {
 			timeFrame: 'time_frame',
 			dateFrom: 'custom_from',

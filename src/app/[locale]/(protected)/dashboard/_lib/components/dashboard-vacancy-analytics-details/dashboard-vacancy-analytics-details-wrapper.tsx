@@ -1,4 +1,6 @@
-import React, {ReactNode} from 'react';
+'use client';
+
+import {ReactNode} from 'react';
 import {FormProvider, useForm} from 'react-hook-form';
 import DashboardVacancyAnalyticsDetails from './dashboard-vacancy-analytics-details';
 

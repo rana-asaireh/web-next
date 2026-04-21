@@ -1,5 +1,3 @@
-'use client';
-
 import {Box, Flex, Stack, Text} from '@mantine/core';
 import {DashboardRecruiterGradientBarProps} from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
 import {
@@ -20,6 +18,7 @@ const DashboardRecruiterGradientBar = ({
 	const t = useTranslations('dashboard');
 	const {dir} = useDirection();
 	const isRTL = dir === 'rtl';
+	const {recruiter, average_days_to_hire, funnel_analysis} = item;
 	const jobTitle = getJobTitle({item, locale});
 
 	return (
@@ -27,7 +26,7 @@ const DashboardRecruiterGradientBar = ({
 			<Flex justify="space-between" align="flex-start" mb={8}>
 				<Stack gap={2}>
 					<Text fw={700} size="sm" c="misc.5">
-						{item.recruiter?.full_name}
+						{recruiter?.full_name}
 					</Text>
 					<Text size="sm" c="misc.5" fw={500}>
 						{jobTitle}
@@ -35,7 +34,7 @@ const DashboardRecruiterGradientBar = ({
 				</Stack>
 				<Stack gap={2} align="flex-end">
 					<Text fw={700} size="sm" c="primary.6">
-						{Number(item.average_days_to_hire ?? 0).toFixed(2)} {t('days')}
+						{Number(average_days_to_hire ?? 0).toFixed(2)} {t('days')}
 					</Text>
 					<Text size="sm" c="misc.5" fw={500}>
 						{avgLabel}
@@ -43,10 +42,10 @@ const DashboardRecruiterGradientBar = ({
 				</Stack>
 			</Flex>
 			<Flex gap={0}>
-				{(item.funnel_analysis ?? []).map((funnelItem, index) => {
+				{(funnel_analysis ?? []).map((funnelItem, index) => {
 					const stageName = getStageName({funnelItem, locale});
 					const isFirst = index === 0;
-					const isLast = index === (item.funnel_analysis ?? []).length - 1;
+					const isLast = index === (funnel_analysis ?? []).length - 1;
 					const borderRadius = getRecruiterBarBorderRadius({isFirst, isLast, isRTL});
 
 					return (

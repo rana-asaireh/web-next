@@ -1,3 +1,5 @@
+'use client';
+
 import {ReactNode} from 'react';
 import {Center, Flex, Stack} from '@mantine/core';
 import DashboardVacancyAnalyticsDetailsHeader from '@dashboard/_lib/components/dashboard-vacancy-analytics-details/dashboard-vacancy-analytics-details-header';

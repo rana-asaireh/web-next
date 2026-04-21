@@ -1,11 +1,11 @@
 'use client';
 
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
-import {CardSection, Stack, Flex, ScrollArea, Text, Box} from '@mantine/core';
+import {Stack, Flex, ScrollArea, Text, Box, Card} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import DashboardActivitiesHeader from './dashboard-activities-header';
 import {FormProvider} from 'react-hook-form';
-import {useDashboardActivities} from '../../hooks/dashboard-activities/use-dashboard-activities';
+import {useDashboardActivities} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-activities';
 import DashboardActivitiesItem from './dashboard-activities-item';
 import DashboardActivitiesLoading from './dashboard-activities-loading';
 import {KbPaginationNumbers, KbNoResult} from '@bloovo/web-core/ui';
@@ -29,7 +29,7 @@ const DashboardActivities = (): React.ReactNode => {
 					</Flex>
 				}
 			>
-				<CardSection withBorder inheritPadding py="md">
+				<Card.Section withBorder inheritPadding py="md">
 					{isLoading && !dashboardActivitiesDocList.length && <DashboardActivitiesLoading />}
 					{!!dashboardActivitiesDocList.length && (
 						<ScrollArea h={425} type="auto" offsetScrollbars scrollbarSize={6}>
@@ -55,7 +55,7 @@ const DashboardActivities = (): React.ReactNode => {
 							<KbNoResult label={t('no_data_available')} />
 						</Flex>
 					)}
-				</CardSection>
+				</Card.Section>
 			</DashboardPrimarySectionCardWrapper>
 		</FormProvider>
 	);

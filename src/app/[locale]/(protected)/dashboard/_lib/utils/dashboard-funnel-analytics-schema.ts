@@ -17,6 +17,7 @@ export const getDashboardFunnelAnalyticsTemplateSchema = ({
 	name: 'funnel_analytics_stage_template',
 	placeholder,
 	clearable: true,
+	multiselect: true,
 	SWRConfig,
 	dropdownConfig: {api: APPLICATION_STAGES_API_LINKS.GET_STAGE_TEMPLATES, searchTermKey: 'query'},
 	options: ({data}: IKbOptionsCallBackParams): IKbOption[] =>

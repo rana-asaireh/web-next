@@ -7,25 +7,24 @@ import {useDisclosure} from '@mantine/hooks';
 import {useLocale, useTranslations} from 'next-intl';
 import {IconDownload} from '@tabler/icons-react';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {KbButton} from '@bloovo/web-core/ui';
+import {KbButton, KbTruncatedText} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
-
 import DashboardProcessLogs from './dashboard-process-logs';
-import {useDashboardProcessLogs} from '../../hooks/dashboard-activities/use-dashboard-process-logs';
-import {useDashboardProcessLogsDownload} from '../../hooks/dashboard-activities/use-dashboard-process-logs-download';
-import {useDashboardActivitiesItem} from '../../hooks/dashboard-activities/use-dashboard-activities-item';
-import {ACTIVITY_TRANSLATION_KEYS} from '@dashboard/_lib/constants/constants';
+import {useDashboardProcessLogs} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-process-logs';
+import {useDashboardProcessLogsDownload} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-process-logs-download';
+import {useDashboardActivitiesItem} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-activities-item';
+import {resolveActivityCommentText} from '@dashboard/_lib/utils/dashboard-activities';
 
 const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): React.ReactNode => {
 	const t = useTranslations('dashboard');
-	const locale = useLocale();
+	const locale = useLocale().toUpperCase();
 	const [opened, {open: openModal, close: closeModal}] = useDisclosure(false);
-	const applicationId = activity?.job_application?._id;
-	const jobPost = activity?.job_application?.job_post;
-	const jobTitle = jobPost?.translations?.[locale.toUpperCase()]?.title || jobPost?.basic_details?.title;
-	const fullName = activity?.job_application?.jobseeker?.fullName;
-	const comments = activity?.comments;
+	const {job_application, comments} = activity ?? {};
+	const {_id: applicationId, job_post: jobPost, jobseeker} = job_application ?? {};
+	const {translations, basic_details} = jobPost ?? {};
+	const jobTitle = translations?.[locale]?.title || basic_details?.title;
+	const fullName = jobseeker?.fullName;
 	const {getActionText, getTranslatedComment} = useDashboardActivitiesItem({activity, t, locale});
 	const actionText = getActionText();
 	const {processLogs, isLoading} = useDashboardProcessLogs({applicationId: opened ? applicationId : undefined});
@@ -36,9 +35,9 @@ const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): Re
 			<Card bg="primary.1" p="md" radius="lg">
 				<Stack gap="xs">
 					<Flex justify="space-between" align="center">
-						<Text fw="bold" size="sm" c="dark.9">
+						<KbTruncatedText tooltipText={jobTitle} textSchema={{fw: 'bold', size: 'sm', c: 'dark.9'}}>
 							{jobTitle}
-						</Text>
+						</KbTruncatedText>
 						<KbButton
 							schema={{label: t('view_details'), variant: 'light', fullWidth: false}}
 							onClick={openModal}
@@ -56,23 +55,17 @@ const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): Re
 					<Text c="dark.9">{fullName}</Text>
 					<Text fw="500">
 						{t('at_stage_v2', {
-							stageName: getFieldTranslation({field: activity.stage, locale: locale.toUpperCase()})
+							stageName: getFieldTranslation({field: activity.stage, locale})
 						})}
 					</Text>
 					{actionText ? (
 						<Text c="dark.9">{actionText}</Text>
 					) : (
 						<Text c="dark.9">
-							{comments?.comment
-								?.map((part) => {
-									const cleanPart = part.replace('talent_acquisition.', '');
-									const isKey =
-										(part.startsWith('talent_acquisition.') && !cleanPart.includes(' ')) ||
-										ACTIVITY_TRANSLATION_KEYS.includes(cleanPart.toLowerCase());
-
-									return isKey ? getTranslatedComment(part) : cleanPart;
-								})
-								.join(' ')}
+							{resolveActivityCommentText({
+								commentParts: comments?.comment ?? [],
+								getTranslatedComment
+							})}
 						</Text>
 					)}
 				</Stack>

@@ -1,9 +1,5 @@
-'use client';
-
 import {IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
-import {DEFAULT_JOB_DETAILS_STATS} from '@dashboard/_lib/constants/dashboard-job-details.constants';
 import {IUseDashboardLayout} from '@dashboard/_lib/models/dashboard.interface';
-import {DEFAULT_DASHBOARD_LAYOUT} from '@dashboard/_lib/constants/dashboard-layout.constants';
 import {useState, useEffect} from 'react';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
@@ -16,6 +12,8 @@ import {
 	reorderDashboardStats,
 	toggleDashboardStatVisibility
 } from '@dashboard/_lib/utils/dashboard-layout';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {DEFAULT_JOB_DETAILS_STATS} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 
 export const useDashboardLayout = (): IUseDashboardLayout => {
 	const [isEditMode, setIsEditMode] = useState(false);
@@ -29,7 +27,7 @@ export const useDashboardLayout = (): IUseDashboardLayout => {
 	useEffect(() => {
 		if (data) {
 			setLayout({
-				sections: !!data.sections?.length ? data.sections : DEFAULT_DASHBOARD_LAYOUT.sections,
+				sections: data.sections,
 				job_detail_stats: DEFAULT_JOB_DETAILS_STATS
 			});
 		}
@@ -42,6 +40,10 @@ export const useDashboardLayout = (): IUseDashboardLayout => {
 				method: 'PUT',
 				payload: layoutToSave
 			});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [API_LINKS.DASHBOARD_LAYOUT],
+				revalidate: true
+			});
 		} finally {
 			setIsSaving(false);
 		}
@@ -53,9 +55,9 @@ export const useDashboardLayout = (): IUseDashboardLayout => {
 			await kbFetch(API_LINKS.DASHBOARD_LAYOUT, {
 				method: 'DELETE'
 			});
-			setLayout({
-				sections: DEFAULT_DASHBOARD_LAYOUT.sections,
-				job_detail_stats: DEFAULT_JOB_DETAILS_STATS
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [API_LINKS.DASHBOARD_LAYOUT],
+				revalidate: true
 			});
 			setIsEditMode(false);
 		} finally {

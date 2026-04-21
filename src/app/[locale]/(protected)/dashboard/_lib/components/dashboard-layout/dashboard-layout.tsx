@@ -1,9 +1,9 @@
 'use client';
 
 import {ReactNode} from 'react';
-import {Flex, Grid, GridCol, Stack} from '@mantine/core';
-import DashboardDraggableWrapper from '../dashboard-draggable-wrapper/dashboard-draggable-wrapper';
-import DashboardSortableList from '../dashboard-draggable-wrapper/dashboard-sortable-list';
+import {Flex, Grid, Stack} from '@mantine/core';
+import DashboardDraggableWrapper from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-draggable-wrapper';
+import DashboardSortableList from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-sortable-list';
 import {rectSortingStrategy} from '@dnd-kit/sortable';
 import {Title} from '@mantine/core';
 import {DashboardLayoutProps} from '@dashboard/_lib/models/dashboard.interface';
@@ -28,71 +28,77 @@ const DashboardLayout = ({
 				onReorder={(activeId, overId) => reorderSections({activeId, overId})}
 			>
 				<Stack gap="lg">
-					{layout.sections.map((section) => {
-						const allComponentsHidden = section.components.every((component) => component.is_hidden);
-						if (!isEditMode && (section.is_hidden || allComponentsHidden)) return null;
+					{layout.sections.map(
+						({key: sectionKey, components, is_hidden: sectionIsHidden, hide_title, title}) => {
+							const allComponentsHidden = components.every((component) => component.is_hidden);
+							if (!isEditMode && (sectionIsHidden || allComponentsHidden)) return null;
 
-						return (
-							<DashboardDraggableWrapper
-								key={section.key}
-								id={section.key}
-								isHidden={section.is_hidden}
-								onToggleVisibility={() => toggleSectionVisibility({sectionId: section.key})}
-								isEditMode={isEditMode}
-								isSection={true}
-							>
-								<Stack gap="md">
-									{!section.hide_title && (
-										<Flex justify="space-between" align="center">
-											<Title order={5} tt="uppercase" fw="500" c="primary">
-												{t(section.title)}
-											</Title>
-											{sectionTitleActions?.[section.key]}
-										</Flex>
-									)}
-									{!section.is_hidden || isEditMode ? (
-										<DashboardSortableList
-											items={section.components}
-											onReorder={(activeId, overId) =>
-												reorderComponents({sectionId: section.key, activeId, overId})
-											}
-											strategy={rectSortingStrategy}
-										>
-											<Grid align="stretch">
-												{section.components.map((component) => {
-													if (!isEditMode && component.is_hidden) return null;
+							return (
+								<DashboardDraggableWrapper
+									key={sectionKey}
+									id={sectionKey}
+									isHidden={sectionIsHidden}
+									onToggleVisibility={() => toggleSectionVisibility({sectionId: sectionKey})}
+									isEditMode={isEditMode}
+									isSection={true}
+								>
+									<Stack gap="md">
+										{!hide_title && (
+											<Flex justify="space-between" align="center">
+												<Title order={5} tt="uppercase" fw="500" c="primary">
+													{t(title)}
+												</Title>
+												{sectionTitleActions?.[sectionKey]}
+											</Flex>
+										)}
+										{!sectionIsHidden || isEditMode ? (
+											<DashboardSortableList
+												items={components}
+												onReorder={(activeId, overId) =>
+													reorderComponents({sectionId: sectionKey, activeId, overId})
+												}
+												strategy={rectSortingStrategy}
+											>
+												<Grid align="stretch">
+													{components.map(
+														({key: componentKey, is_hidden, grid_col_props}) => {
+															if (!isEditMode && is_hidden) return null;
 
-													const isSingleComponentSection =
-														section.components.length === 1 && section.hide_title;
+															const isSingleComponentSection =
+																components.length === 1 && hide_title;
 
-													return (
-														<GridCol
-															key={component.key}
-															{...(component.grid_col_props || {span: 12})}
-														>
-															<DashboardDraggableWrapper
-																id={component.key}
-																isHidden={component.is_hidden}
-																onToggleVisibility={() =>
-																	toggleComponentVisibility({
-																		sectionId: section.key,
-																		componentId: component.key
-																	})
-																}
-																isEditMode={isEditMode && !isSingleComponentSection}
-															>
-																{componentMap[component.key]}
-															</DashboardDraggableWrapper>
-														</GridCol>
-													);
-												})}
-											</Grid>
-										</DashboardSortableList>
-									) : null}
-								</Stack>
-							</DashboardDraggableWrapper>
-						);
-					})}
+															return (
+																<Grid.Col
+																	key={componentKey}
+																	{...(grid_col_props || {span: 12})}
+																>
+																	<DashboardDraggableWrapper
+																		id={componentKey}
+																		isHidden={is_hidden}
+																		onToggleVisibility={() =>
+																			toggleComponentVisibility({
+																				sectionId: sectionKey,
+																				componentId: componentKey
+																			})
+																		}
+																		isEditMode={
+																			isEditMode && !isSingleComponentSection
+																		}
+																	>
+																		{componentMap[componentKey]}
+																	</DashboardDraggableWrapper>
+																</Grid.Col>
+															);
+														}
+													)}
+												</Grid>
+											</DashboardSortableList>
+										) : null}
+									</Stack>
+								</DashboardDraggableWrapper>
+							);
+						}
+					)}
 				</Stack>
 			</DashboardSortableList>
 		</Stack>

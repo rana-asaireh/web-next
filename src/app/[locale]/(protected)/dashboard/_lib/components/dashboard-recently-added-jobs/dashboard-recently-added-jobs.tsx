@@ -1,9 +1,7 @@
-'use client';
-
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import {useDashboardJobPostSearch} from '../../hooks/use-dashboard-job-post-search';
-import DashboardJobList from '../dashboard-job-list/dashboard-job-list';
+import {useDashboardJobPostSearch} from '@dashboard/_lib/hooks/use-dashboard-job-post-search';
+import DashboardJobList from '@dashboard/_lib/components/dashboard-job-list/dashboard-job-list';
 
 const DashboardRecentlyAddedJobs = (): React.ReactNode => {
 	const t = useTranslations('dashboard');

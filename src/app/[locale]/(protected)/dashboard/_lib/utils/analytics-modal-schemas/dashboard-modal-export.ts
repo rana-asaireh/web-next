@@ -1,4 +1,4 @@
-import {MODAL_SEARCH_URL_KEY} from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
+import {MODAL_SEARCH_URL_KEY} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {
 	IDashboardAnalyticsModalSchema,
 	IDashboardAnalyticsModalParams,

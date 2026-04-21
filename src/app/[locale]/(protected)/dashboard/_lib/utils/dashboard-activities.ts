@@ -1,0 +1,49 @@
+import {ACTIVITY_TRANSLATION_KEYS} from '@dashboard/_lib/constants/constants';
+import {ITranslateFunction} from '@bloovo/web-core/models';
+import {IDashboardActivity} from '@dashboard/_lib/models/dashboard-activities.interface';
+
+export const resolveActivityStageName = ({rawStageName, t}: {rawStageName: string; t: ITranslateFunction}): string =>
+	rawStageName.includes(' ') || !rawStageName
+		? rawStageName
+		: t(rawStageName.toLowerCase(), {defaultValue: rawStageName});
+
+export const buildActivityTranslationValues = ({
+	activity,
+	lang,
+	stageName
+}: {
+	activity: IDashboardActivity;
+	lang: string;
+	stageName: string;
+}): {candidate_name: string; job_title: string; stageName: string; createdBy: string} => {
+	const {job_application, createdBy, comments} = activity;
+	const {jobseeker, job_post} = job_application ?? {};
+	const {translations, basic_details} = job_post ?? {};
+	const {fullName, companyName} = createdBy ?? {};
+	const {by, delegatee} = comments ?? {};
+
+	return {
+		candidate_name: jobseeker?.fullName || '',
+		job_title: translations?.[translations?.[lang] ? lang : 'EN']?.title || basic_details?.title || '',
+		stageName,
+		createdBy: fullName || companyName || by?.full_name || delegatee?.full_name || ''
+	};
+};
+
+export const resolveActivityCommentText = ({
+	commentParts,
+	getTranslatedComment
+}: {
+	commentParts: string[];
+	getTranslatedComment: (part: string) => string;
+}): string =>
+	commentParts
+		.map((part) => {
+			const cleanPart = part.replace('talent_acquisition.', '');
+			const isKey =
+				(part.startsWith('talent_acquisition.') && !cleanPart.includes(' ')) ||
+				ACTIVITY_TRANSLATION_KEYS.includes(cleanPart.toLowerCase());
+
+			return isKey ? getTranslatedComment(part) : cleanPart;
+		})
+		.join(' ');

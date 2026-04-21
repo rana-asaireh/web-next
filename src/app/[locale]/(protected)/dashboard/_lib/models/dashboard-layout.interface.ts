@@ -20,3 +20,10 @@ export interface IDashboardLayout {
 	sections: IDashboardSection[];
 	job_detail_stats: IJobDetailStat[];
 }
+
+export interface IDashboardComponentMapProps {
+	isEditMode: boolean;
+	layout: IDashboardLayout;
+	reorderStats: (activeId: string, overId: string) => void;
+	toggleStatVisibility: (key: string) => void;
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import {Text, CardSection, Stack} from '@mantine/core';
+import {Text, Stack, Card} from '@mantine/core';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
 import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconUser, IconUserFilled} from '@tabler/icons-react';
@@ -16,6 +16,16 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => 
 	const {job_analysis} = data || {};
 	const publishedBreakdowns = job_analysis?.active_vacancies_breakdown;
 	const expiredBreakdowns = job_analysis?.expired_vacancies_breakdown;
+	const {
+		number_of_vacancies: publishedCount,
+		closed_vacancies: publishedClosed,
+		open_vacancies: publishedOpen
+	} = publishedBreakdowns ?? {};
+	const {
+		number_of_vacancies: expiredCount,
+		closed_vacancies: expiredClosed,
+		open_vacancies: expiredOpen
+	} = expiredBreakdowns ?? {};
 
 	return (
 		<DashboardPrimarySectionCardWrapper
@@ -25,59 +35,55 @@ const DashboardPublishedAndExpiredJobsBreakdownWrapper = (): React.ReactNode => 
 				</Text>
 			}
 		>
-			<CardSection withBorder inheritPadding py="md">
+			<Card.Section withBorder inheritPadding py="md">
 				<Stack>
 					<KbStatisticCard
 						label={t('no_of_vacancies')}
-						value={formatNumber({
-							value: publishedBreakdowns?.number_of_vacancies
-						})}
+						value={formatNumber({value: publishedCount})}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_filled_vacancies')}
-						value={publishedBreakdowns?.closed_vacancies?.toString()}
+						value={publishedClosed?.toString()}
 						Icon={IconUser}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_unfilled_vacancies')}
-						value={publishedBreakdowns?.open_vacancies?.toString()}
+						value={publishedOpen?.toString()}
 						Icon={IconUserFilled}
 						isLoading={isLoading}
 					/>
 				</Stack>
-			</CardSection>
-			<CardSection withBorder inheritPadding py="md">
+			</Card.Section>
+			<Card.Section withBorder inheritPadding py="md">
 				<Text fw="bold" c="dark.9">
 					{t('expired_jobs_breakdown')}
 				</Text>
-			</CardSection>
-			<CardSection withBorder inheritPadding py="md">
+			</Card.Section>
+			<Card.Section withBorder inheritPadding py="md">
 				<Stack>
 					<KbStatisticCard
 						label={t('no_of_vacancies')}
-						value={formatNumber({
-							value: expiredBreakdowns?.number_of_vacancies
-						})}
+						value={formatNumber({value: expiredCount})}
 						bgInfoCard={LAYOUT_COLORS.DANGER_0}
 						valueColor={LAYOUT_COLORS.DANGER_4}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_filled_vacancies')}
-						value={expiredBreakdowns?.closed_vacancies?.toString()}
+						value={expiredClosed?.toString()}
 						Icon={IconUser}
 						isLoading={isLoading}
 					/>
 					<DashboardIconInfoCard
 						title={t('no_of_unfilled_vacancies')}
-						value={expiredBreakdowns?.open_vacancies?.toString()}
+						value={expiredOpen?.toString()}
 						Icon={IconUserFilled}
 						isLoading={isLoading}
 					/>
 				</Stack>
-			</CardSection>
+			</Card.Section>
 		</DashboardPrimarySectionCardWrapper>
 	);
 };

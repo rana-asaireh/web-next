@@ -1,3 +1,5 @@
+'use client';
+
 import {Anchor, Box, Breadcrumbs, Stack, Text} from '@mantine/core';
 import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
 import {ADMIN_DASHBOARD_ROUTES, DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';

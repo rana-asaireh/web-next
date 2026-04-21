@@ -1,7 +1,5 @@
-'use client';
-
 import React from 'react';
-import {CardSection, Text} from '@mantine/core';
+import {Card, Text} from '@mantine/core';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
 import {useTranslations} from 'next-intl';
 import DashboardExpiredVacanciesBreakdown from '@dashboard/_lib/components/dashboard-expired-vacancies-breakdown/dashboard-expired-vacancies-breakdown';
@@ -18,15 +16,15 @@ const DashboardExpiredVacanciesBreakdownWrapper = (): React.ReactNode => {
 				</Text>
 			}
 		>
-			<CardSection withBorder inheritPadding py="md">
+			<Card.Section withBorder inheritPadding py="md">
 				<DashboardExpiredVacanciesBreakdown />
-			</CardSection>
-			<CardSection withBorder inheritPadding py="md" pb="xs">
+			</Card.Section>
+			<Card.Section withBorder inheritPadding py="md" pb="xs">
 				<Text fw="bold" c="dark.9">
 					{t('candidate_searches')}
 				</Text>
 				<DashboardTopKeyWordsSearch />
-			</CardSection>
+			</Card.Section>
 		</DashboardPrimarySectionCardWrapper>
 	);
 };

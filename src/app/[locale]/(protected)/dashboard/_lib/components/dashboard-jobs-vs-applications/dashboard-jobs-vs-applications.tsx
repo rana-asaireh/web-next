@@ -2,7 +2,7 @@
 
 import React from 'react';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
-import {CardSection, Divider, Flex, Grid, GridCol, Group, ScrollArea, Stack, Text, useDirection} from '@mantine/core';
+import {Card, Divider, Flex, Grid, Group, ScrollArea, Stack, Text, useDirection} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {getApplicationsStatsLegends} from '@dashboard/_lib/utils/dashboard-jobs-vs-applications';
 import DashboardFilterApplication from '@dashboard/_lib/components/dashboard-filter-application/dashboard-filter-application';
@@ -40,9 +40,9 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 				</Flex>
 			}
 		>
-			<CardSection withBorder>
+			<Card.Section withBorder>
 				<Grid>
-					<GridCol span={{md: 6, lg: 7}} ps="lg" pe="md">
+					<Grid.Col span={{md: 6, lg: 7}} ps="lg" pe="md">
 						<Stack
 							gap="sm"
 							mt={{
@@ -65,7 +65,7 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 												tooltipProps={{
 													wrapperStyle: {
 														direction,
-														right: '0px',
+														right: 0,
 														maxWidth: 150
 													}
 												}}
@@ -108,13 +108,13 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 								))}
 							{isLoading && <DashboardBarChartSkeleton />}
 						</Stack>
-					</GridCol>
-					<GridCol span={{md: 6, lg: 5}} mx={0}>
+					</Grid.Col>
+					<Grid.Col span={{md: 6, lg: 5}} mx={0}>
 						<Flex h="100%" direction={{base: 'column', md: 'row'}}>
 							<Divider orientation={orientationDivider} h="100%" w={{base: '100%', md: 'auto'}} />
 							<Grid grow p="md">
 								{applicationsStatsSchema?.map(({label, value, isCenter}) => (
-									<GridCol span={{md: isCenter ? 12 : 6}} key={label}>
+									<Grid.Col span={{md: isCenter ? 12 : 6}} key={label}>
 										<KbStatisticCard
 											value={value}
 											label={label}
@@ -123,13 +123,13 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 											bgInfoCard="primary.1"
 											valueColor="dark.9"
 										></KbStatisticCard>
-									</GridCol>
+									</Grid.Col>
 								))}
 							</Grid>
 						</Flex>
-					</GridCol>
+					</Grid.Col>
 				</Grid>
-			</CardSection>
+			</Card.Section>
 		</DashboardPrimarySectionCardWrapper>
 	);
 };

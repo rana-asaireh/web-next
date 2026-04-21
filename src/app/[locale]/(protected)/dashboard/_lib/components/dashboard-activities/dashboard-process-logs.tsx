@@ -1,7 +1,5 @@
-'use client';
-
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {Badge, Box, Divider, Flex, Stack, Text, Title} from '@mantine/core';
+import {Badge, Box, Divider, Flex, Group, Stack, Text, Title} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
 import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
@@ -9,6 +7,8 @@ import {formatDateTime} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import ProcessLogsLoading from '@jobs/_lib/components/hiring-process/candidate-hiring-process-management-panel/process-log/process-logs-loading';
 import {IDashboardProcessLogsProps} from '@dashboard/_lib/models/dashboard-activities.interface';
+import DashboardProcessLogDocument from './dashboard-process-log-document';
+import {resolveProcessLogComment} from '@dashboard/_lib/utils/dashboard-process-logs';
 
 const DashboardProcessLogs = ({
 	processLogs,
@@ -17,143 +17,143 @@ const DashboardProcessLogs = ({
 	jobTitle
 }: IDashboardProcessLogsProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
-	const locale = useLocale() as LanguagesAbbreviations;
-	const lang = locale.toUpperCase();
+	const locale = useLocale().toUpperCase() as LanguagesAbbreviations;
 
 	if (isLoading) return <ProcessLogsLoading />;
 	if (!processLogs.length) return <KbNoResultWrapper />;
 
 	return (
-		<Stack gap="md">
-			{processLogs.map((entry, entryIndex) => {
-				const stageName = getFieldTranslation({field: entry.stage, locale: lang}) || entry.stage?.name || '';
-				const movedLabel = entry.moved_back ? t('moved_back_to') : t('moved_to');
-				const creatorName =
-					entry.created_by?.full_name ??
-					(entry.created_by?.first_name
-						? `${entry.created_by.first_name} ${entry.created_by.last_name ?? ''}`.trim()
-						: null);
+		<Stack>
+			{processLogs.map(
+				({stage, moved_back, created_by, created_at, _id, comments: entryComments}, entryIndex) => {
+					const stageName = getFieldTranslation({field: stage, locale}) || stage?.name || '';
+					const movedLabel = moved_back ? t('moved_back_to') : t('moved_to');
+					const {first_name, last_name, full_name} = created_by ?? {};
+					const creatorName = full_name ?? (first_name ? `${first_name} ${last_name ?? ''}`.trim() : null);
 
-				return (
-					<Stack key={entry._id ?? entryIndex} gap="md">
-						<Box>
-							{entry.created_at && (
-								<Text fz="sm" c={LAYOUT_COLORS.SUB_HEADING} mb={4}>
-									{formatDateTime({date: new Date(entry.created_at), locale}).replace('-', '')}
-								</Text>
-							)}
-
-							<Title order={6} fz={15} fw={600} mb="sm">
-								{creatorName ?? fullName}
-							</Title>
-
-							<Badge
-								w="fit-content"
-								h="fit-content"
-								radius="sm"
-								fs="italic"
-								tt="none"
-								bg="gray.2"
-								py="sm"
-							>
-								<Flex px="sm">
-									<Text c={LAYOUT_COLORS.HEADING} fz="sm">
-										{movedLabel} {stageName}
+					return (
+						<Stack key={_id ?? entryIndex}>
+							<Box>
+								{created_at && (
+									<Text fz="sm" c={LAYOUT_COLORS.SUB_HEADING} mb={4}>
+										{formatDateTime({date: new Date(created_at), locale}).replace('-', '')}
 									</Text>
-								</Flex>
-							</Badge>
+								)}
 
-							{!!(entry.comments ?? []).length && (
-								<Stack gap="xs" mt="md" ps="md">
-									{(entry.comments ?? []).map((comment, commentIndex) => {
-										const commentBy =
-											comment.by?.full_name ??
-											comment.delegatee?.full_name ??
-											comment.by?.first_name;
+								<Title order={6} fz={15} fw={600} mb="sm">
+									{creatorName ?? fullName}
+								</Title>
 
-										const commentText = (comment.comment ?? [])
-											.map((word) => {
-												if (word.startsWith('talent_acquisition.') && !word.includes(' ')) {
-													const key = word.slice('talent_acquisition.'.length) as Parameters<
-														typeof t
-													>[0];
+								<Badge
+									w="fit-content"
+									h="fit-content"
+									radius="sm"
+									fs="italic"
+									tt="none"
+									bg="gray.2"
+									py="sm"
+								>
+									<Flex px="sm">
+										<Text c={LAYOUT_COLORS.HEADING} fz="sm">
+											{movedLabel} {stageName}
+										</Text>
+									</Flex>
+								</Badge>
 
-													return t(key, {
+								{!!(entryComments ?? []).length && (
+									<Stack gap="xs" mt="md" ps="md">
+										{(entryComments ?? []).map(
+											({by, delegatee, reason, comment: commentWords = [], at}, commentIndex) => {
+												const {commentBy, commentText, hasDocument, isRejectionReason} =
+													resolveProcessLogComment({
+														by,
+														delegatee,
+														commentWords,
+														reason,
 														stageName,
-														candidate_name: fullName,
-														job_title: jobTitle ?? ''
+														fullName,
+														jobTitle,
+														t
 													});
-												}
 
-												return word;
-											})
-											.join(' ');
-
-										return (
-											<Box key={commentIndex}>
-												{commentBy && (
-													<Title order={6} fz={14} fw={600} mb={2}>
-														{commentBy}
-													</Title>
-												)}
-												{comment.at && (
-													<Text fz="sm" c={LAYOUT_COLORS.SUB_HEADING} mb={4}>
-														{formatDateTime({date: new Date(comment.at), locale}).replace(
-															'-',
-															''
+												return (
+													<Box key={commentIndex}>
+														{commentBy && (
+															<Title order={6} fz={14} fw={600} mb={2}>
+																{commentBy}
+															</Title>
 														)}
-													</Text>
-												)}
-												<Badge
-													w="fit-content"
-													h="fit-content"
-													radius="sm"
-													fs="italic"
-													tt="none"
-													bg="gray.2"
-													py="sm"
-												>
-													<Flex px="sm" wrap="wrap" gap={4}>
-														<Text
-															c={LAYOUT_COLORS.HEADING}
-															fz="sm"
-															className="white-space-pre-line"
-														>
-															{commentText}
-														</Text>
-														{comment.reason && (
-															<Text c={LAYOUT_COLORS.HEADING} fz="sm">
-																{t('log_rejection_reason')}
-																{comment.reason.startsWith('talent_acquisition.') &&
-																!comment.reason.includes(' ')
-																	? t(
-																			comment.reason
-																				.replace('talent_acquisition.', '')
-																				.toLowerCase() as Parameters<
-																				typeof t
-																			>[0]
-																		)
-																	: comment.reason}
-																&quot;
+														{at && (
+															<Text fz="sm" c={LAYOUT_COLORS.SUB_HEADING} mb={4}>
+																{formatDateTime({date: new Date(at), locale}).replace(
+																	'-',
+																	''
+																)}
 															</Text>
 														)}
-													</Flex>
-												</Badge>
-											</Box>
-										);
-									})}
-								</Stack>
-							)}
+														<Badge
+															w="fit-content"
+															h="fit-content"
+															radius="sm"
+															fs="italic"
+															tt="none"
+															bg="gray.2"
+															py="sm"
+														>
+															<Flex px="sm" wrap="wrap" gap={4} align="center">
+																<Text
+																	c={LAYOUT_COLORS.HEADING}
+																	fz="sm"
+																	className="white-space-pre-line"
+																>
+																	{commentText}
+																</Text>
+																{hasDocument && (
+																	<DashboardProcessLogDocument fileKey={reason!} />
+																)}
+																{isRejectionReason && (
+																	<Text c={LAYOUT_COLORS.HEADING} fz="sm">
+																		{t('log_rejection_reason')}
+																		{reason!.startsWith('talent_acquisition.') &&
+																		!reason!.includes(' ')
+																			? t(
+																					reason!
+																						.replace(
+																							'talent_acquisition.',
+																							''
+																						)
+																						.toLowerCase() as Parameters<
+																						typeof t
+																					>[0]
+																				)
+																			: reason}
+																		&quot;
+																	</Text>
+																)}
+															</Flex>
+														</Badge>
+													</Box>
+												);
+											}
+										)}
+									</Stack>
+								)}
 
-							<Text fz="sm" c={LAYOUT_COLORS.SUB_HEADING} mt="sm">
-								{t('at_stage_v2', {stageName})}
-							</Text>
-						</Box>
+								<Group gap="xs" mt="sm">
+									<Text fz="sm" c={LAYOUT_COLORS.SUB_HEADING}>
+										{t('at_stage')}:
+									</Text>
+									<Text fz="sm" fw={600} c={LAYOUT_COLORS.INFO_HEADING}>
+										{stageName}
+									</Text>
+								</Group>
+							</Box>
 
-						{entryIndex !== processLogs.length - 1 && <Divider />}
-					</Stack>
-				);
-			})}
+							{entryIndex !== processLogs.length - 1 && <Divider />}
+						</Stack>
+					);
+				}
+			)}
 		</Stack>
 	);
 };

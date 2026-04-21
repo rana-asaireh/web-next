@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {Card, Group, Text, Box, Skeleton} from '@mantine/core';
 import {DashboardHiringStatusItemProps} from '@dashboard/_lib/models/dashboard-hiring-status.interface';

@@ -12,6 +12,7 @@ import useDashboardFilterLocation from '@dashboard/_lib/hooks/use-dashboard-filt
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {LOCATION_KEYS_MAP} from '@dashboard/_lib/constants/constants';
+import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
 
 export const useDashboardJobsByLocations = (): IUseDashboardJobsByLocationsResponse => {
 	const {control} = useFormContext<IDashboardFormData>();
@@ -21,16 +22,18 @@ export const useDashboardJobsByLocations = (): IUseDashboardJobsByLocationsRespo
 		jobs_by_country_year: '2026',
 		vacancy_analysis_type: 'country'
 	});
-
-	const timeFrame = useWatch({control, name: 'timeFrameLocation'});
-	const dateFrom = useWatch({control, name: 'dateFromLocation'});
-	const dateTo = useWatch({control, name: 'dateToLocation'});
-	const yearly = useWatch({control, name: 'yearlyLocation'});
-	const locationType = useWatch({control, name: 'locationType'});
-	const jobStatus = useWatch({control, name: 'jobStatusLocation'});
-
+	const [timeFrame, dateFrom, dateTo, yearly, locationType, jobStatus] = useWatch({
+		control,
+		name: [
+			'timeFrameLocation',
+			'dateFromLocation',
+			'dateToLocation',
+			'yearlyLocation',
+			'locationType',
+			'jobStatusLocation'
+		]
+	});
 	const isFilterByCountry = locationType == 'country';
-
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: queryParams
 	});
@@ -41,10 +44,13 @@ export const useDashboardJobsByLocations = (): IUseDashboardJobsByLocationsRespo
 			revalidateOnMount: true
 		}
 	});
+	const {years_dropdown, min_date} = jobsByLocationData ?? {};
+	const {yearsDropdown: jobPostYearsDropdown} = useDashboardJobDetails();
+	const mergedYearsDropdown = Array.from(new Set([...(years_dropdown ?? []), ...(jobPostYearsDropdown ?? [])]));
 
 	const jobsByLocationsHeaderInputData: IDashboardFilterByTimeDefaultInputData = {
-		yearsDropdown: jobsByLocationData?.years_dropdown,
-		minDate: jobsByLocationData?.min_date,
+		yearsDropdown: mergedYearsDropdown.length ? mergedYearsDropdown : undefined,
+		minDate: min_date,
 		keysMap: LOCATION_KEYS_MAP
 	};
 

@@ -1,5 +1,3 @@
-'use client';
-
 import {Paper, Group, ThemeIcon, Stack, Text, Skeleton} from '@mantine/core';
 import {DashboardSourceCardProps} from '@dashboard/_lib/models/dashboard-job-sources.interface';
 
@@ -7,7 +5,7 @@ const DashboardSourceCard = ({
 	source,
 	count,
 	Icon,
-	color = 'blue',
+	color = 'primary',
 	isLoading
 }: DashboardSourceCardProps): React.ReactNode => {
 	return (

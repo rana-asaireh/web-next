@@ -76,7 +76,8 @@ export const getDashboardFilterByTimePeriodSchema = ({
 					inputType: INPUT_TYPE.DATE_PICKER,
 					valuePath: 'dateFrom',
 					minDate: formattedMinDate,
-					maxDate: dateTo ? dayjs(dateTo).toDate() : todayDate
+					maxDate: dateTo ? dayjs(dateTo).toDate() : todayDate,
+					size: 'md'
 				},
 				{
 					name: `dateTo${inputKey}`,
@@ -84,7 +85,8 @@ export const getDashboardFilterByTimePeriodSchema = ({
 					valuePath: 'dateTo',
 					inputType: INPUT_TYPE.DATE_PICKER,
 					minDate: dateFrom ? dayjs(dateFrom).toDate() : formattedMinDate,
-					maxDate: todayDate
+					maxDate: todayDate,
+					size: 'md'
 				}
 			]
 		},

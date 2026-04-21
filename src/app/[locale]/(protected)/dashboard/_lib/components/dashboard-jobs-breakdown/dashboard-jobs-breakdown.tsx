@@ -1,7 +1,7 @@
 'use client';
 
 import React, {useState} from 'react';
-import {Card, Grid, GridCol, Text, Stack, Title, Skeleton} from '@mantine/core';
+import {Card, Grid, Text, Stack, Title, Skeleton} from '@mantine/core';
 import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconBriefcase} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
@@ -12,13 +12,12 @@ import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/jo
 import {
 	DASHBOARD_JOB_STATUS,
 	DASHBOARD_JOB_SECTIONS
-} from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
+} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 
 const DashboardJobsBreakdown = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const {data, isLoading} = useDashboardJobDetails();
 	const [modalOpen, setModalOpen] = useState(false);
-
 	const total = data?.job_analysis?.total;
 
 	return (
@@ -38,7 +37,7 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 				</Stack>
 			</Card>
 			<Grid py="md" gutter="lg" breakpoints={{xs: '100px', sm: '200px', md: '300px', lg: '400px', xl: '500px'}}>
-				<GridCol span={{lg: 6}}>
+				<Grid.Col span={{lg: 6}}>
 					<DashboardIconInfoCard
 						title={t('active_jobs')}
 						value={total?.active_count?.toString()}
@@ -47,8 +46,8 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 						bgIcon="green.1"
 						isLoading={isLoading}
 					/>
-				</GridCol>
-				<GridCol span={{lg: 6}}>
+				</Grid.Col>
+				<Grid.Col span={{lg: 6}}>
 					<DashboardIconInfoCard
 						title={t('expired_jobs_v1')}
 						value={total?.expired_count?.toString()}
@@ -57,8 +56,8 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 						bgIcon="red.1"
 						isLoading={isLoading}
 					/>
-				</GridCol>
-				<GridCol span={{lg: 6}}>
+				</Grid.Col>
+				<Grid.Col span={{lg: 6}}>
 					<DashboardIconInfoCard
 						title={t('jobs_on_hold_v1')}
 						value={total?.on_hold_count?.toString()}
@@ -67,8 +66,8 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 						bgIcon="orange.1"
 						isLoading={isLoading}
 					/>
-				</GridCol>
-				<GridCol span={{lg: 6}}>
+				</Grid.Col>
+				<Grid.Col span={{lg: 6}}>
 					<DashboardIconInfoCard
 						title={t('jobs_on_cancelled')}
 						value={total?.cancelled_count?.toString()}
@@ -77,8 +76,8 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 						bgIcon="orange.1"
 						isLoading={isLoading}
 					/>
-				</GridCol>
-				<GridCol span={{lg: 6}}>
+				</Grid.Col>
+				<Grid.Col span={{lg: 6}}>
 					<DashboardIconInfoCard
 						title={t('closed_jobs')}
 						value={total?.closed_count?.toString()}
@@ -87,7 +86,7 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 						bgIcon="red.1"
 						isLoading={isLoading}
 					/>
-				</GridCol>
+				</Grid.Col>
 			</Grid>
 
 			<DashboardAnalyticsModal

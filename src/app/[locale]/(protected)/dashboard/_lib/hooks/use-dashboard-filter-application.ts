@@ -15,11 +15,18 @@ const useDashboardFilterApplication = ({
 }): IUseDashboardFilterApplication => {
 	const t = useTranslations('dashboard');
 	const {control, setValue} = useFormContext<IDashboardFormData>();
-	const timeFrame = useWatch({control, name: 'timeFrameApplication'});
-	const dateFrom = useWatch({control, name: 'dateFromApplication'});
-	const dateTo = useWatch({control, name: 'dateToApplication'});
-	const yearly = useWatch({control, name: SEGMENTED_DATE_OPTIONS.YEARLY as keyof IDashboardFormData});
-	const quarterly = useWatch({control, name: SEGMENTED_DATE_OPTIONS.QUARTERLY as keyof IDashboardFormData});
+	const [timeFrame, dateFrom, dateTo, yearly, quarterly] = useWatch({
+		control,
+		name: ['timeFrameApplication', 'dateFromApplication', 'dateToApplication', 'yearly', 'quarterly'] as Array<
+			keyof IDashboardFormData
+		>
+	}) as [
+		string | undefined,
+		string | Date | undefined,
+		string | Date | undefined,
+		string | undefined,
+		string | undefined
+	];
 
 	const lastYearAdded: string =
 		(yearly as string) || (quarterly as string) || (defaultInputData?.yearsDropdown?.[0] as string);

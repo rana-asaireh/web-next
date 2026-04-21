@@ -1,7 +1,7 @@
 import {findFirstAccessibleRoute} from '@auth/_lib/utils/accessible-routes';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
 import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
-import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
+import {ADMIN_DASHBOARD_ROUTES, DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
 import {ADMIN_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {JOBS_INTERVIEWS_PERMISSIONS} from '@jobs/_lib/permissions/jobs.interviews.permissions';
@@ -17,6 +17,7 @@ import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {IJobseekerUserData, IUserFullData} from '@users/_lib/models/user-data.interface';
 import {getUserRoleKeys} from '@users/_lib/utils/user-permissions';
 import {USER_DEFAULT_PAGE_MAP} from '@auth/_lib/constants/constants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const getAdminFixedRoleDefaultPage = ({
 	user,
@@ -87,7 +88,13 @@ export const getAdminDefaultPagePath = ({
 	websiteSettings: IWebsiteSettings;
 }): string => {
 	if (DASHBOARD_PERMISSIONS.canViewDashboardPage(user, websiteSettings).isVisible) {
-		return DASHBOARD_ROUTES.DASHBOARD(user);
+		//TODO:: this a temporary solution until dashboard reafactor finished
+		const dashboardRoute = DASHBOARD_ROUTES.DASHBOARD(user, websiteSettings);
+		if (dashboardRoute === ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS) {
+			return getRouteWithLocale({route: dashboardRoute});
+		}
+
+		return dashboardRoute;
 	}
 
 	const fixedRolePath = getAdminFixedRoleDefaultPage({user, websiteSettings});

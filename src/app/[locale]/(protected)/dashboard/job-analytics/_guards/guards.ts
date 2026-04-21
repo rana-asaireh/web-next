@@ -1,6 +1,6 @@
-import {hasPermissions} from '@users/_lib/utils/user-permissions';
 import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 /**
  * Checks if the user is allowed to access job analytics dashboard based on user details.
@@ -8,22 +8,18 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
  * @returns {boolean} - Returns true if the user is allowed to access job analytics dashboard.
  */
 
-export const isAllowedToAccessDashboardJobAnalytics = ({user}: {user?: IUserFullData}): boolean => {
+export const isAllowedToAccessDashboardJobAnalytics = ({
+	user,
+	websiteSettings
+}: {
+	user?: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
+}): boolean => {
 	if (user) {
-		const {permissions} = user;
-		const {requiredPermissions, isVisible} =
-			DASHBOARD_PERMISSIONS.canViewAdminDashboardJobAnalyticsPage({
-				user
-			}) || {};
-
-		return (
-			isVisible ||
-			(!!requiredPermissions &&
-				hasPermissions({
-					userPermissions: permissions,
-					requiredPermissions
-				}))
-		);
+		return !!DASHBOARD_PERMISSIONS.canViewAdminDashboardJobAnalyticsPage({
+			user,
+			websiteSettings
+		}).isVisible;
 	}
 
 	return false;

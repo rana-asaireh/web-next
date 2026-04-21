@@ -1,11 +1,9 @@
-'use client';
-
 import {Box, Card, Group, Stack, Text} from '@mantine/core';
 import {DashboardJobListCardProps} from '@dashboard/_lib/models/dashboard-job-post-search.interface';
-import {JOB_LIST_CARD_THEME} from '@dashboard/_lib/constants/dashboard-job-list.constants';
 import {useLocale, useTranslations} from 'next-intl';
 import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {JOB_LIST_CARD_THEME} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 
 const DashboardJobListCard = ({job, color}: DashboardJobListCardProps): React.ReactNode => {
 	const t = useTranslations('dashboard');

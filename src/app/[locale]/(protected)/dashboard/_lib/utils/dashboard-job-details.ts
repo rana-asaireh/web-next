@@ -15,7 +15,7 @@ import {referredCandidatesSchema} from '@dashboard/_lib/utils/analytics-modal-sc
 import {
 	DASHBOARD_JOB_STATUS,
 	DASHBOARD_JOB_SECTIONS
-} from '@dashboard/_lib/constants/dashboard-analytics-modal.constants';
+} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {IModalActiveState} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import {StatConfig} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
 

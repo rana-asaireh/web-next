@@ -5,7 +5,6 @@ import {InputSchema, IKbSegmentedControl} from '@bloovo/web-core/ui';
 import {IDashboardFilterByTimeDefaultInputData} from '@dashboard/_lib/models/dashboard-filter-by-time-period.interface';
 import dayjs from 'dayjs';
 import {SEGMENTED_DATE_OPTIONS} from '@dashboard/_lib/constants/constants';
-import {generateYearOptions} from '@core-adapter/_lib/utils/general';
 
 export const getDashboardFilterApplicationSchema = ({
 	t,
@@ -18,10 +17,10 @@ export const getDashboardFilterApplicationSchema = ({
 	dateFrom?: Date | string;
 	dateTo?: Date | string;
 }): InputSchema[] => {
-	const {minDate} = defaultInputData || {};
+	const {minDate, yearsDropdown} = defaultInputData || {};
 	const todayDate = dayjs(new Date()).toDate();
 	const formattedMinDate = minDate ? dayjs(minDate).toDate() : dayjs().subtract(10, 'year').toDate();
-	const yearsOptions = generateYearOptions();
+	const yearsOptions = yearsDropdown?.map((year) => ({id: year, label: year, value: year})) ?? [];
 
 	return [
 		{
@@ -51,7 +50,8 @@ export const getDashboardFilterApplicationSchema = ({
 					inputType: INPUT_TYPE.DATE_PICKER,
 					valuePath: 'dateFrom',
 					minDate: formattedMinDate,
-					maxDate: dateTo ? dayjs(dateTo).toDate() : todayDate
+					maxDate: dateTo ? dayjs(dateTo).toDate() : todayDate,
+					size: 'md'
 				},
 				{
 					name: 'dateToApplication',
@@ -59,7 +59,8 @@ export const getDashboardFilterApplicationSchema = ({
 					valuePath: 'dateTo',
 					inputType: INPUT_TYPE.DATE_PICKER,
 					minDate: dateFrom ? dayjs(dateFrom).toDate() : formattedMinDate,
-					maxDate: todayDate
+					maxDate: todayDate,
+					size: 'md'
 				}
 			]
 		}

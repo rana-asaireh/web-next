@@ -1,11 +1,10 @@
-'use client';
-
-import {Card, Text, Divider, Box, Grid, GridCol} from '@mantine/core';
+import React from 'react';
+import {Card, Text, Divider, Box, Grid} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import KbAnalyticsCard from '@core-adapter/_lib/components/kb-analytics-card/kb-analytics-card';
+import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
 import {IconGenderFemale, IconGenderMale} from '@tabler/icons-react';
 import {DashboardApplicantsAnalysisGenderProps} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
-import {KbNoResult} from '@bloovo/web-core/ui';
+import {withColor} from '@core-adapter/_lib/utils/icon';
 
 const DashboardApplicantsAnalysisGender = ({
 	malePercentage,
@@ -15,6 +14,8 @@ const DashboardApplicantsAnalysisGender = ({
 }: DashboardApplicantsAnalysisGenderProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const hasData = malePercentage > 0 || femalePercentage > 0 || notSpecifiedPercentage > 0;
+	const MaleIcon = withColor(IconGenderMale, 'var(--mantine-color-indigo-6)');
+	const FemaleIcon = withColor(IconGenderFemale, 'var(--mantine-color-pink-6)');
 
 	return (
 		<Card shadow="sm" p="0" radius="md" h="100%">
@@ -27,41 +28,34 @@ const DashboardApplicantsAnalysisGender = ({
 					<KbNoResult label={t('no_available_data')} />
 				) : (
 					<Grid>
-						<GridCol span={{base: 12, xs: 6}}>
-							<KbAnalyticsCard
+						<Grid.Col span={{base: 12, xs: 6}}>
+							<KbStatisticCard
 								label={t('male')}
 								value={`${malePercentage.toFixed(1)}%`}
-								icon={IconGenderMale}
-								iconPosition="left"
-								bg="indigo.0"
-								iconColor="indigo.6"
-								iconSize={40}
+								LeftIcon={MaleIcon}
+								bgInfoCard="indigo.0"
 								isLoading={isLoading}
-								shadow="none"
 							/>
-						</GridCol>
-						<GridCol span={{base: 12, xs: 6}}>
-							<KbAnalyticsCard
+						</Grid.Col>
+						<Grid.Col span={{base: 12, xs: 6}}>
+							<KbStatisticCard
 								label={t('female')}
 								value={`${femalePercentage.toFixed(1)}%`}
-								icon={IconGenderFemale}
-								iconPosition="left"
-								bg="pink.0"
-								iconColor="pink.6"
-								iconSize={40}
+								LeftIcon={FemaleIcon}
+								bgInfoCard="pink.0"
 								isLoading={isLoading}
-								shadow="none"
 							/>
-						</GridCol>
-						<GridCol span={12}>
-							<KbAnalyticsCard
-								label={t('not_specified')}
-								value={`${notSpecifiedPercentage.toFixed(1)}%`}
-								withBorder={true}
-								isLoading={isLoading}
-								shadow="none"
-							/>
-						</GridCol>
+						</Grid.Col>
+						<Grid.Col span={12}>
+							<Box bd="1px solid var(--mantine-border-light)" bdrs="md">
+								<KbStatisticCard
+									label={t('not_specified')}
+									value={`${notSpecifiedPercentage.toFixed(1)}%`}
+									bgInfoCard="white"
+									isLoading={isLoading}
+								/>
+							</Box>
+						</Grid.Col>
 					</Grid>
 				)}
 			</Box>

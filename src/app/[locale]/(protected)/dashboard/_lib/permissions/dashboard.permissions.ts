@@ -70,16 +70,36 @@ export const DASHBOARD_PERMISSIONS = {
 			requiredRoles: []
 		};
 	},
-	canViewAdminDashboardJobAnalyticsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW, ...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE],
+	canViewAdminDashboardJobAnalyticsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => ({
 		isVisible:
-			isSuperAdmin({userPermissions: user.permissions}) ||
-			isSiteManager({
-				user
-			}) ||
-			isSiteEmployer({
-				user
-			})
+			isScreenVisible({
+				screenVisibility: websiteSettings?.screen_visibility,
+				key: SCREEN_KEYS.DASHBOARD
+			}) &&
+			(isSuperAdmin({userPermissions: user.permissions}) ||
+				isSiteManager({
+					user
+				}) ||
+				isSiteEmployer({
+					user
+				}) ||
+				hasPermissions({
+					userPermissions: user.permissions ?? [],
+					requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW]
+				}) ||
+				hasPermissions({
+					userPermissions: user.permissions ?? [],
+					requiredPermissions: [
+						USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
+						...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE
+					]
+				}))
 	}),
 	canViewAdminDashboardCandidateAnalyticsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		requiredPermissions: ADMIN_DASHBOARD_CANDIDATE_ANALYTICS_PERMISSIONS_PAGE,
@@ -102,5 +122,8 @@ export const DASHBOARD_PERMISSIONS = {
 			isSiteEmployer({
 				user
 			})
+	}),
+	canExportDashboardReport: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW_EXPORT_TO_EXCEL]
 	})
 };

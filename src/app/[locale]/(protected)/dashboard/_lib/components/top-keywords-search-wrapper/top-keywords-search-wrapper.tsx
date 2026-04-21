@@ -1,6 +1,6 @@
 'use client';
 
-import React, {ReactNode} from 'react';
+import {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
 import {IconSearch} from '@tabler/icons-react';
