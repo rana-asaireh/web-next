@@ -129,3 +129,5 @@ export const PROCESS_LOG_DOCUMENT_COMMENT_KEYS = new Set([
 	'document_received',
 	'offer_shared'
 ]);
+
+export const DASHBOARD_FILTER_DATE_PARAMS_TO_FORMAT = ['posted_from', 'posted_to'];
