@@ -8,6 +8,7 @@ import AuthInfoSection from '@auth/_lib/components/auth-info-section/auth-info-s
 import {KbButton} from '@bloovo/web-core/ui';
 import {useRouter} from 'next/navigation';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 
 const ResetMfaSuccess: React.FC = () => {
 	const t = useTranslations('auth');
@@ -31,7 +32,7 @@ const ResetMfaSuccess: React.FC = () => {
 						}}
 						onClick={() =>
 							handleRouting({
-								targetUrl: '/auth',
+								targetUrl: ROUTES.LOGIN,
 								router,
 								withLocale: false
 							})

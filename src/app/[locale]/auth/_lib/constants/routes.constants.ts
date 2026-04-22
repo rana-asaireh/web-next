@@ -20,7 +20,7 @@ export const ROUTES = {
 	FORGET_PASSWORD: '/auth/forget-password',
 	TERMS_AND_CONDITIONS: '/terms-and-conditions',
 	PRIVACY: '/privacy',
-	RESET_PASSWORD: 'auth/reset-password',
+	RESET_PASSWORD: '/auth/reset-password',
 	JOBSEEKER_REGISTER: '/jobseeker-signup',
 	JOBSEEKER_SIGNUP_COMPLETED_CHECKPOINT: '/email-checkpoint/jobseeker-signup',
 	NOT_FOUND: '/404',
