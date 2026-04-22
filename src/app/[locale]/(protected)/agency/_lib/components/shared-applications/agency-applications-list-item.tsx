@@ -128,7 +128,7 @@ const AgencyApplicationsListItem = ({
 						</Flex>
 					</Stack>
 				</Group>
-				{fromUploadedJobApplications && years_of_experience ? (
+				{years_of_experience ? (
 					<Flex
 						align="center"
 						justify="center"
@@ -146,7 +146,7 @@ const AgencyApplicationsListItem = ({
 							{years_of_experience}
 						</Text>
 						<Text fz="12px" c={LAYOUT_COLORS.HEADING} ta="center">
-							{t('number_of_vacancies')}
+							{t('years_of_experience')}
 						</Text>
 					</Flex>
 				) : null}

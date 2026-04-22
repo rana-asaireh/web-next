@@ -130,6 +130,7 @@
 		"employee_added_successfully": "Employee added successfully",
 		"employee_updated_successfully": "Employee updated successfully",
 		"delete_employee_content": "Are you sure you want to delete this employee?",
-		"restore_employee_content": "Are you sure you want to restore this employee?"
+		"restore_employee_content": "Are you sure you want to restore this employee?",
+		"last_active": "Last active on {lastActive}"
 	}
 }

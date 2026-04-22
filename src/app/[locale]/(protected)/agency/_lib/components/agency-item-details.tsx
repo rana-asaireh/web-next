@@ -12,12 +12,13 @@ import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-c
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {AGENCY_APIS} from '@agency/_lib/constants/apis';
-import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {IAdminUserData} from '@users/_lib/models/user-data.interface';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {useDisclosure} from '@mantine/hooks';
 import {isAdmin} from '@users/_lib/utils/user-type';
 import useAgencyListActions from '@agency/_lib/hooks/use-agency-list-actions';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
+import {getAgencyData} from '@agency/_lib/utils/agency';
 
 export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => {
 	const t = useTranslations('agency');
@@ -31,9 +32,8 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 	if (!searchParamsUrl.get('page')) searchParamsUrl.set('page', '1');
 	const queryString = searchParamsUrl.toString();
 	const {onSubmit} = useAgencyListActions({queryString});
-	const {type: userType} = userFullData as IUserFullData;
+	const {type: userType} = userFullData as IAdminUserData;
 	const isAdminUser = isAdmin({userType});
-
 	const {data: agency} = useKbFetch<IAgency>({
 		url: AGENCY_APIS.GET_BY_ID({agencyId}),
 		shouldHitApi: !!agencyId && isAdminUser
@@ -42,7 +42,7 @@ export const AgencyItemDetails = ({agencyId}: {agencyId: string}): ReactNode => 
 		url: AGENCY_APIS.GET_AGENCY_STATISTICS({agencyId}),
 		shouldHitApi: !!agencyId
 	});
-	const agencyData: IAgency | IUserFullData | undefined = (isAdminUser ? agency : userFullData) || undefined;
+	const agencyData = getAgencyData({isAdminUser, agency, userFullData});
 	if (!agencyData) return null;
 	const {country, city, name, email, phone_number, deleted} = agencyData as IAgency;
 	const {jobs_assigned, jobs_active, profiles_uploaded} = statistics || {

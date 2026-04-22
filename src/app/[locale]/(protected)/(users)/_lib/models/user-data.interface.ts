@@ -99,7 +99,9 @@ export interface IRole {
 }
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
-
+export interface IAgencyUserData {
+	parent: IUserFullData;
+}
 export interface IUserLightData extends Pick<
 	IUserData,
 	| '_id'

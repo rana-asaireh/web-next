@@ -6,8 +6,24 @@ import {
 	IAgencyApplicationsListItemDataProps,
 	IAgencyApplicationsListItemDataReturns
 } from '@agency/_lib/models/shared-applications.interface';
+import {AgencyDataType, IGetAgencyDataParams} from '@agency/_lib/models/agency.interface';
+import {IAgencyUserData} from '@users/_lib/models/user-data.interface';
 import AgencyApplicationsList from '@agency/_lib/components/shared-applications/agency-applications-list';
 import {AgencyEmployeeList} from '@agency/_lib/components/agency-employees/agency-employee-list';
+
+export const getAgencyData = ({isAdminUser, agency, userFullData}: IGetAgencyDataParams): AgencyDataType => {
+	if (isAdminUser) {
+		return agency;
+	}
+
+	if (!userFullData) {
+		return undefined;
+	}
+
+	const agencyUserData = userFullData as unknown as IAgencyUserData;
+
+	return agencyUserData?.parent ?? userFullData;
+};
 
 export const getActiveTab = ({tabs, pathname}: {tabs: IKbTab[]; pathname: string}): string => {
 	return tabs.find((tab) => pathname.includes(tab.value))?.value || tabs[0]?.value;

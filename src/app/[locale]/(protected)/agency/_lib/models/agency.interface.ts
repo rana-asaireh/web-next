@@ -1,6 +1,7 @@
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {IKbListCardItem, InputSchema, IElasticResponse} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 /**
  * Agency source interface - represents the raw _source data from Elasticsearch
@@ -134,4 +135,18 @@ export interface IAgencyDetailsStatistics {
 	job_applications_uploaded: number;
 	jobs_assigned: number;
 	jobs_active: number;
+}
+
+/**
+ * Return type for getAgencyData utility function
+ */
+export type AgencyDataType = IAgency | IUserFullData | undefined;
+
+/**
+ * Parameters for getAgencyData utility function
+ */
+export interface IGetAgencyDataParams {
+	isAdminUser: boolean;
+	agency: IAgency | undefined;
+	userFullData: IUserFullData | undefined;
 }
