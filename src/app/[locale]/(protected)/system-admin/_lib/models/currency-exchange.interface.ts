@@ -80,3 +80,9 @@ export interface IUseCurrencyExchangeFormReturn {
 	methods: UseFormReturn<ICurrencyExchangeFormValues>;
 	onSubmit: (values: ICurrencyExchangeFormValues) => Promise<void>;
 }
+
+export interface ICurrencyExchangeFormSchemaArgs {
+	t: (key: string, values?: {[key: string]: string | number}) => string;
+	isEdit: boolean;
+	locale: string;
+}
