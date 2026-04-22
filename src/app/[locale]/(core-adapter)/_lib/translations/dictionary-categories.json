@@ -903,29 +903,29 @@
 			}
 		},
 		{
-		"key": "org_structure_settings",
-		"translations": {
-			"AR": {
-				"name": "إعدادات هيكل المنظمة"
-			},
-			"EN": {
-				"name": "Org Structure Settings"
+			"key": "org_structure_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات هيكل المنظمة"
+				},
+				"EN": {
+					"name": "Org Structure Settings"
+				}
 			}
-		}
-	},
-	{
-		"key": "validation",
-		"translations": {
-			"AR": {
-				"name": "المصادقة"
-			},
-			"EN": {
-				"name": "Validation"
+		},
+		{
+			"key": "validation",
+			"translations": {
+				"AR": {
+					"name": "المصادقة"
+				},
+				"EN": {
+					"name": "Validation"
+				}
 			}
-		}
-	},
-	{
-		"key": "job_templates",
+		},
+		{
+			"key": "job_templates",
 			"translations": {
 				"AR": {
 					"name": " قوالب الوظائف"
@@ -1086,6 +1086,17 @@
 				},
 				"EN": {
 					"name": "Languages"
+				}
+			}
+		},
+		{
+			"key": "sms_settings",
+			"translations": {
+				"AR": {
+					"name": "إعدادات الرسائل"
+				},
+				"EN": {
+					"name": "SMS Settings"
 				}
 			}
 		}

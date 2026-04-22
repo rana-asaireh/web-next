@@ -23,8 +23,8 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewEditLandingPageTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),
-	canViewSmsSettingsTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewSmsSettingsTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewLoginProvidersTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]

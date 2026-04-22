@@ -149,9 +149,9 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('sms_settings'),
 			icon: IconMessageCircle,
-			route: SYSTEM_ADMIN_ROUTES.SMS_SETTINGS,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewSmsSettingsTab(),
-			routesToActivate: []
+			route: getRouteWithLocale({route: SYSTEM_ADMIN_ROUTES.SMS_SETTINGS}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewSmsSettingsTab({user}),
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.SMS_SETTINGS]
 		},
 		{
 			label: t('login_providers'),

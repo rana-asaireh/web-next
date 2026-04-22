@@ -96,5 +96,18 @@
 		"restore_content": "Are you sure you want to restore?",
 		"delete_content": "Are you sure you want to delete?",
 		"delete_title": "Delete"
+	},
+	"sms_settings": {
+		"sms_settings": "SMS Settings",
+		"sms_enabled": "SMS Enabled",
+		"sms_service_provider": "SMS Service Provider",
+		"submit": "Submit",
+		"settings_updated_successfully": "Submitted successfully",
+		"api_sid": "API SID",
+		"api_link": "API Link",
+		"account_sid": "Account SID",
+		"auth_token": "Auth Token",
+		"from_number": "From Number",
+		"select": "Select"
 	}
 }

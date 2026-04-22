@@ -96,5 +96,18 @@
 		"confirmation": "تأكيد",
 		"submit": "إرسال",
 		"close": "إغلاق"
+	},
+	"sms_settings": {
+		"sms_settings": "إعدادات الرسائل",
+		"sms_enabled": "تفعيل الرسائل",
+		"sms_service_provider": "مزوّد خدمة الرسائل القصيرة",
+		"submit": "إرسال",
+		"settings_updated_successfully": "تم الإرسال بنجاح",
+		"api_sid": "رقم حساب المزود",
+		"api_link": "رابط واجهة برمجة التطبيقات",
+		"account_sid": "معرفة الخدمة",
+		"auth_token": "رمز المصادقة",
+		"from_number": "الرقم المرسل منه",
+		"select": "اختر"
 	}
 }
