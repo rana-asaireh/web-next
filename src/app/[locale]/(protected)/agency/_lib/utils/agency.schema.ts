@@ -7,7 +7,7 @@ import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import {IKbOptionsCallBackParams, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
-import {AGENCY_SHARED_DOCUMENTS_TYPES} from '@agency/_lib/constants/constant';
+import {ALL_FILES_TYPES} from '@core-adapter/_lib/constant/general';
 
 /**
  * Returns the filter schema for agency list page
@@ -175,7 +175,7 @@ export const getDocumentFormSchema = ({t, isEditMode}: {t: ITranslateFunction; i
 					label: t('file'),
 					fileInputType: 'DROPZONE' as const,
 					fileUploadCategory: FILE_UPLOAD_CATEGORY.DOCUMENT,
-					accept: AGENCY_SHARED_DOCUMENTS_TYPES,
+					accept: ALL_FILES_TYPES,
 					variant: 'outline',
 					validations: [{rule: 'required' as const}],
 					dropzoneProps: {

@@ -146,7 +146,7 @@ const AgencyApplicationsListItem = ({
 							{years_of_experience}
 						</Text>
 						<Text fz="12px" c={LAYOUT_COLORS.HEADING} ta="center">
-							{t('number_of_vacancies')}
+							{t('years_of_experience')}
 						</Text>
 					</Flex>
 				) : null}
