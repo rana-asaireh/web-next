@@ -10,7 +10,7 @@ export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD: '/admin/dashboard',
 	ADMIN_DASHBOARD_JOB_ANALYTICS: '/dashboard/job-analytics',
 	ADMIN_DASHBOARD_CANDIDATE_ANALYTICS: '/admin/dashboard/candidate-analytics',
-	ADMIN_DASHBOARD_JOB_REQUISITIONS: '/admin/dashboard/job-requisitions',
+	ADMIN_DASHBOARD_JOB_REQUISITIONS: '/dashboard/job-requisitions',
 	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/dashboard/job-analytics/top-keywords-searched',
 	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS: '/dashboard/job-analytics/vacancy-details',
 	ADMIN_DASHBOARD_RECRUITER_CONVERSIONS: '/dashboard/job-analytics/recruiter-conversions'

@@ -86,11 +86,27 @@ export const API_LINKS = {
 	/** Used by: useDashboardLayout – GET/PUT persisted dashboard layout */
 	DASHBOARD_LAYOUT: `/layout/dashboard`,
 
+	// ── Job Requisitions ────────────────────────────────────────────────────
+
+	/** Used by: useDashboardJobRequisitionsBudgeted */
+	JOB_REQUISITIONS_BUDGETED: `${BASE}/job-requisitions-budgeted-vacancies`,
+
+	/** Used by: useDashboardJobRequisitionsRequested */
+	JOB_REQUISITIONS_REQUESTED_STATS: `${BASE}/requested-vacancies-stats`,
+
+	/** Used by: useDashboardJobRequisitionsCalculation */
+	JOB_REQUISITIONS_CALCULATION: `${BASE}/requisition-calculation`,
+
 	// ── Activities – process logs ────────────────────────────────────────────
 
 	/** Used by: useDashboardProcessLogs – fetch process logs for a job application */
 	PROCESS_LOGS: '/job-applications/{id}/application-process-logs',
 
 	/** Used by: useDashboardProcessLogsDownload – POST to generate downloadable process log file */
-	DOWNLOAD_PROCESS_LOGS: '/job-applications/application-process-logs-download'
+	DOWNLOAD_PROCESS_LOGS: '/job-applications/application-process-logs-download',
+
+	JOB_REQUISITIONS_BREAKDOWN: `${BASE}/job-post-data`,
+
+	/** Used by: useDashboardJobRequisitionsLayout – GET/PUT persisted job requisitions layout */
+	JOB_REQUISITIONS_LAYOUT: `/layout/job-requisitions`
 };

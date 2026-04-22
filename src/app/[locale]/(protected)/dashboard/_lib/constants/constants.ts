@@ -78,3 +78,8 @@ export const LOCATION_KEYS_MAP = {
 	dateTo: 'jobs_by_country_to',
 	yearly: 'jobs_by_country_year'
 };
+
+export const JOB_REQUISITION_TIME_TYPES = {
+	ALL_JOBS: 'all_jobs',
+	SINGLE_JOBS: 'single_jobs'
+};

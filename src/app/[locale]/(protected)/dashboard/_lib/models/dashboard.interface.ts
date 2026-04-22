@@ -35,6 +35,10 @@ export interface IDashboardFormData {
 	funnel_analytics_stage_template?: string;
 	rc_recruiters?: string[];
 	rc_jobs?: string[];
+	selectedJobsType?: string;
+	job_post?: string;
+	budgeted_year?: string;
+	requested_year?: string;
 }
 
 export interface DashboardDraggableWrapperProps {
@@ -65,7 +69,7 @@ export interface IUseDashboardFilterApplication {
 	dashboardSelectedSegmentInputSchema: InputSchema[];
 }
 
-export interface DashboardLayoutProps {
+export interface IDashboardLayoutProps {
 	componentMap: Record<string, React.ReactNode>;
 	layout: IDashboardLayout;
 	isEditMode: boolean;
@@ -74,6 +78,7 @@ export interface DashboardLayoutProps {
 	toggleSectionVisibility: (args: {sectionId: string}) => void;
 	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
 	sectionTitleActions?: Record<string, React.ReactNode>;
+	sectionSubHeaders?: Record<string, React.ReactNode>;
 }
 
 export interface IUseDashboardLayout {
@@ -101,4 +106,65 @@ export interface IDashboardReportModalProps {
 	opened: boolean;
 	onClose: () => void;
 	onConfirm: (data: {stageTemplate: string}) => void;
+}
+
+export interface IRequisitionApprover {
+	approver: {
+		full_name: string;
+	};
+	took?: number;
+}
+
+export interface IRequisitionCalculationDoc {
+	_id?: string;
+	job_post: {
+		basic_details: {
+			title: string;
+		};
+		extra_details: {
+			start_date: string;
+			expiry_date: string;
+		};
+	};
+	total_time_to_approve: number;
+	approvers: IRequisitionApprover[];
+	fastest_approver?: IRequisitionApprover;
+	slowest_approver?: IRequisitionApprover;
+}
+
+export interface IDashboardBudgetedVacancies {
+	total_number_of_budgeted_vacancies_in_year?: number;
+	avg_days_to_approve?: number;
+	years_dropdown?: string[];
+}
+
+export interface IDashboardRequestedVacanciesStats {
+	total_number_of_requisitions?: number;
+	avg_time_to_publish?: number;
+	stats?: {
+		approved?: number;
+		pending?: number;
+		rejected?: number;
+		on_hold?: number;
+		cancelled?: number;
+	};
+	years_dropdown?: string[];
+}
+
+export interface IDashboardJobRequisitionCalculation {
+	data: {
+		docs: IRequisitionCalculationDoc[];
+		totalDocs: number;
+		limit: number;
+		page: number;
+		totalPages: number;
+	};
+	average_days_to_approve?: number;
+	fastest_approver?: IRequisitionApprover;
+	slowest_approver?: IRequisitionApprover;
+}
+
+export interface IDashboardYearSelectProps {
+	paramName: keyof Pick<IDashboardFormData, 'budgeted_year' | 'requested_year'>;
+	years?: (string | number)[];
 }
