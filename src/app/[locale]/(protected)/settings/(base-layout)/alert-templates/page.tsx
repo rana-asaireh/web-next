@@ -7,7 +7,8 @@ import AlertTemplatesContainer from '@settings/_lib/components/alert-templates/a
 import {useSelectedTemplate} from '@settings/_lib/hooks/alert-templates/use-selected-template';
 
 const AlertTemplatesPage = (): ReactNode => {
-	const {selectedTemplate, isAddTemplateMode, handleTemplateSelect, handleAddTemplate} = useSelectedTemplate();
+	const {selectedTemplate, isAddTemplateMode, addTemplateKey, handleTemplateSelect, handleAddTemplate} =
+		useSelectedTemplate();
 
 	return (
 		<Grid>
@@ -19,7 +20,11 @@ const AlertTemplatesPage = (): ReactNode => {
 				/>
 			</Grid.Col>
 			<Grid.Col span={{sm: 8}}>
-				<AlertTemplatesContainer selectedTemplate={selectedTemplate} isAddTemplateMode={isAddTemplateMode} />
+				<AlertTemplatesContainer
+					selectedTemplate={selectedTemplate}
+					isAddTemplateMode={isAddTemplateMode}
+					addTemplateKey={addTemplateKey}
+				/>
 			</Grid.Col>
 		</Grid>
 	);

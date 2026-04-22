@@ -6,6 +6,7 @@ import {IEmailTemplate, IUseSelectedTemplate} from '@settings/_lib/models/alert-
 export const useSelectedTemplate = (): IUseSelectedTemplate => {
 	const [selectedTemplate, setSelectedTemplate] = useState<IEmailTemplate | null>(null);
 	const [isAddTemplateMode, setIsCreating] = useState(false);
+	const [addTemplateKey, setAddTemplateKey] = useState(0);
 
 	const handleTemplateSelect = (template: IEmailTemplate): void => {
 		setSelectedTemplate(template);
@@ -18,10 +19,8 @@ export const useSelectedTemplate = (): IUseSelectedTemplate => {
 
 	const handleAddTemplate = (): void => {
 		setSelectedTemplate(null);
-		setIsCreating(false);
-		queueMicrotask(() => {
-			setIsCreating(true);
-		});
+		setIsCreating(true);
+		setAddTemplateKey((key) => key + 1);
 	};
 
 	const stopCreating = (): void => {
@@ -31,6 +30,7 @@ export const useSelectedTemplate = (): IUseSelectedTemplate => {
 	return {
 		selectedTemplate,
 		isAddTemplateMode,
+		addTemplateKey,
 		setSelectedTemplate,
 		handleTemplateSelect,
 		clearSelectedTemplate,

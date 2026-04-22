@@ -127,6 +127,7 @@ export interface IEmailTemplateDetailsProps {
 	selectedTemplate: IEmailTemplate | null;
 	alertType: AlertTemplatesTabValues;
 	isAddTemplateMode: boolean;
+	addTemplateKey: number;
 }
 export interface IEmailTemplatePreviewProps extends IPreviewFields {
 	onExitPreview: () => void;
@@ -149,6 +150,7 @@ export type IUseDateTimeCounterModalProps = IDateTimeCounterBase;
 export interface IUseSelectedTemplate {
 	selectedTemplate: IEmailTemplate | null;
 	isAddTemplateMode: boolean;
+	addTemplateKey: number;
 	setSelectedTemplate: (template: IEmailTemplate | null) => void;
 	handleTemplateSelect: (template: IEmailTemplate) => void;
 	clearSelectedTemplate: () => void;

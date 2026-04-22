@@ -41,11 +41,13 @@ export const useEmailTemplateForm = ({
 	selectedTemplate,
 	alertType,
 	isAddTemplateMode = false,
+	addTemplateKey = 0,
 	t
 }: {
 	selectedTemplate: IEmailTemplate | null;
 	alertType: AlertTemplatesTabValues;
 	isAddTemplateMode?: boolean;
+	addTemplateKey?: number;
 	t: ITranslateFunction;
 }): IUseEmailTemplateForm => {
 	const locale = useLocale().toUpperCase();
@@ -171,7 +173,7 @@ export const useEmailTemplateForm = ({
 		setIsPreviewOpen(false);
 		setError(null);
 		setIsSubmitting(false);
-	}, [selectedTemplate, isAddTemplateMode, languages, alertType]);
+	}, [selectedTemplate, isAddTemplateMode, addTemplateKey, languages, alertType]);
 
 	const successMessages: Record<string, string> = {
 		create: t('template_created_successfully'),

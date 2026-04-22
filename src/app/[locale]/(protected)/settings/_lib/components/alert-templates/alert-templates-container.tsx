@@ -15,10 +15,12 @@ import {AlertTemplatesTabValues} from '@settings/_lib/models/alert-templates/ale
 
 const AlertTemplatesContainer = ({
 	selectedTemplate,
-	isAddTemplateMode
+	isAddTemplateMode,
+	addTemplateKey
 }: {
 	selectedTemplate: IEmailTemplate | null;
 	isAddTemplateMode: boolean;
+	addTemplateKey: number;
 }): ReactNode => {
 	const t = useTranslations('alert_templates');
 	const {settings} = useWebsiteSettings();
@@ -49,6 +51,7 @@ const AlertTemplatesContainer = ({
 				selectedTemplate={selectedTemplate}
 				alertType={activeTab}
 				isAddTemplateMode={isAddTemplateMode}
+				addTemplateKey={addTemplateKey}
 			/>
 		</Card>
 	);
