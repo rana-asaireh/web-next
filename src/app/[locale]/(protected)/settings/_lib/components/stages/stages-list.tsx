@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box} from '@mantine/core';
+import {Stack} from '@mantine/core';
 import {KbDraggableList} from '@bloovo/web-core/ui';
 import {StagesListItem} from '@settings/_lib/components/stages/stages-list-item';
 import {IStagesListItem, IStagesListProps} from '@settings/_lib/models/stage.interface';
@@ -11,7 +11,7 @@ export const StagesList = ({
 	templateId
 }: IStagesListProps): React.ReactElement => {
 	return (
-		<Box>
+		<Stack gap="sm">
 			{!!orderedStages.length && (
 				<KbDraggableList<IStagesListItem>
 					items={orderedStages}
@@ -30,6 +30,6 @@ export const StagesList = ({
 					)}
 				/>
 			)}
-		</Box>
+		</Stack>
 	);
 };
