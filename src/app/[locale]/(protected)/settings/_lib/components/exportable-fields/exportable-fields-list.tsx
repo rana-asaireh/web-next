@@ -4,6 +4,8 @@ import ExportableField from './exportable-field';
 import {IExportableField} from '@settings/_lib/models/exportable-fields.interface';
 import {ExportableFieldsSkeleton} from './exportable-fields-loading';
 import {KbDraggableList} from '@bloovo/web-core/ui';
+import {useMediaQuery} from '@mantine/hooks';
+import {SCREEN_BREAK_POINTS} from '@bloovo/web-core/theme';
 
 /**
  * @description
@@ -26,6 +28,8 @@ const ExportableFieldsList = ({
 	setFields?: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	onReorder?: (items: IExportableField[]) => void;
 }): ReactNode => {
+	const isStacked = useMediaQuery(`(max-width: ${SCREEN_BREAK_POINTS.sm})`);
+
 	const renderedFieldsList = useMemo(() => {
 		if (withActions) {
 			return (
@@ -68,7 +72,11 @@ const ExportableFieldsList = ({
 				</Title>
 			</Card>
 
-			<ScrollArea h="80vh">{renderedFieldsList}</ScrollArea>
+			{isStacked ? (
+				<ScrollArea.Autosize mah="40vh">{renderedFieldsList}</ScrollArea.Autosize>
+			) : (
+				<ScrollArea h="80vh">{renderedFieldsList}</ScrollArea>
+			)}
 		</Stack>
 	);
 };

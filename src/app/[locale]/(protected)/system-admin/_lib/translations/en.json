@@ -28,6 +28,11 @@
 		"enter": "Enter"
 	},
 	"customization": {
-
+		"cv_customization": "CV Customization",
+		"required_fields": "Required Fields",
+		"optional_fields": "Optional Fields",
+		"update_changes": "Update Changes",
+		"updated_successfully_message": "Updated Successfully",
+		"failed_to_update_message": "Update Failed"
 	}
 }
