@@ -10,9 +10,11 @@ import {formatApproversToOptions} from '@settings/_lib/utils/org-structure/org-s
 import MultiSelectionDropdownApprovers from '@settings/_lib/components/dynamic-levels-form/multi-selection-dropdown-approvers/multi-selection-dropdown-approvers';
 import {useOrgUnitApprover} from '@settings/_lib/hooks/organization-settings/org-structure/use-org-unit-approver';
 import {Control, FieldValues, UseFormSetValue} from 'react-hook-form';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 const OrgUnitOfferRequisitionApprovers = (): ReactNode => {
 	const t = useTranslations('org_structure_settings');
+	const {settings: {enable_multi_level_approvals: isMultiLevelApproversEnabled} = {}} = useWebsiteSettings();
 	const {control, setValue, isMultiLevel, config, apiUrl, multiLevelFieldName} = useOrgUnitApprover({
 		name: 'offer_requisition_approvers',
 		levelsName: 'offer_requisition_approvers_levels',
@@ -24,16 +26,18 @@ const OrgUnitOfferRequisitionApprovers = (): ReactNode => {
 		<Stack gap="xs">
 			<Flex justify="space-between" align="center">
 				<InputLabel>{`${config.label} ${t('you_can_select_multiple')}`}</InputLabel>
-				<KbInputsRenderer
-					inputSchema={{
-						inputType: INPUT_TYPE.SWITCH,
-						name: multiLevelFieldName,
-						label: t('multi_approval')
-					}}
-				/>
+				{isMultiLevelApproversEnabled && (
+					<KbInputsRenderer
+						inputSchema={{
+							inputType: INPUT_TYPE.SWITCH,
+							name: multiLevelFieldName,
+							label: t('multi_approval')
+						}}
+					/>
+				)}
 			</Flex>
 
-			{isMultiLevel ? (
+			{isMultiLevelApproversEnabled && isMultiLevel ? (
 				<MultiSelectionDropdownApprovers
 					name={config.name}
 					counterName={config.counterName}
