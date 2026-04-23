@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {Box, Flex, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
@@ -23,7 +21,8 @@ export const StagesTemplatesDetailCard = ({template}: {template?: IStageTemplate
 	const [isEditModalOpen, {open: openEditModal, close: closeEditModal}] = useDisclosure(false);
 	const handleTemplateUpdated = async (): Promise<void> => {
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [STAGES_APIS.GET_TEMPLATE_BY_ID(template?._id || '')]
+			keysToRevalidate: [`${STAGES_APIS.GET_ALL_TEMPLATES}?`],
+			revalidate: true
 		});
 	};
 
