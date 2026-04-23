@@ -48,7 +48,7 @@ export const useStageListActions = ({stagesList}: {stagesList?: IStagesListItem[
 				method: 'DELETE'
 			});
 			showSuccessToast({
-				message: t('deleted_successfully', {name: itemName})
+				message: t('stage_deleted_successfully', {name: itemName})
 			});
 			await revalidateByBaseApiKeys({
 				keysToRevalidate: [STAGES_APIS.GET_ALL_STAGES]
