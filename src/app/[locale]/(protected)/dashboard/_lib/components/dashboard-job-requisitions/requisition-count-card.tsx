@@ -15,10 +15,17 @@ const RequisitionCountCard = ({
 
 	return (
 		<Stack>
-			<Card withBorder radius={0} bg="blue.0" py="lg" mih="100%">
+			<Card
+				withBorder
+				radius={0}
+				bg="blue.0"
+				py="md"
+				mih="100%"
+				style={{borderStartStartRadius: '4px', borderEndStartRadius: '4px'}}
+			>
 				<Group justify="space-between" align="center">
-					<Stack gap="lg" h="100%">
-						<Text component="div" fw={700} fz={32}>
+					<Stack h="100%">
+						<Text component="div" fw={500} fz={31}>
 							{isLoading ? <Skeleton h={36} w={60} /> : (total ?? 0)}
 						</Text>
 						<Text fw={500}>{t('no_of_requested_jobs')}</Text>
@@ -33,8 +40,8 @@ const RequisitionCountCard = ({
 			<Text fw={700} size="sm">
 				{t('average_time_to_publish_job')}
 			</Text>
-			<Divider />
-			<Box pe="md">
+			<Divider mt="2px" />
+			<Box pe="md" mt="sm">
 				<KbStatisticCard
 					label={t('time_to_publish_job_initial_requisition')}
 					value={Math.round(avgTimeToPublish || 0).toString()}

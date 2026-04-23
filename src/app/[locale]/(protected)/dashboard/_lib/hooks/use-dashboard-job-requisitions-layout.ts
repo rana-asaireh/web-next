@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import {IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
 import {
 	reorderDashboardSections,
@@ -6,20 +6,65 @@ import {
 	toggleDashboardSectionVisibility,
 	toggleDashboardComponentVisibility
 } from '@dashboard/_lib/utils/dashboard-layout';
-import {DEFAULT_JOB_REQUISITIONS_LAYOUT} from '@dashboard/_lib/constants/dashboard-job-requisitions.constants';
 import {IUseDashboardJobRequisitionsLayout} from '@dashboard/_lib/models/dashboard-job-requisitions.interface';
+import {API_LINKS} from '@dashboard/_lib/constants/api';
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {kbFetch} from '@bloovo/web-core/utils';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useDashboardJobRequisitionsLayout = (): IUseDashboardJobRequisitionsLayout => {
 	const [isEditMode, setIsEditMode] = useState(false);
-	const [layout, setLayout] = useState<IDashboardLayout>(DEFAULT_JOB_REQUISITIONS_LAYOUT);
+	const [layout, setLayout] = useState<IDashboardLayout>({sections: [], job_detail_stats: []});
+	const [isSaving, setIsSaving] = useState(false);
 
-	const toggleEditMode = (): void => {
+	const {data, isLoading} = useKbFetch<IDashboardLayout>({
+		url: API_LINKS.JOB_REQUISITIONS_LAYOUT
+	});
+
+	useEffect(() => {
+		if (data) {
+			setLayout({
+				sections: data.sections,
+				job_detail_stats: []
+			});
+		}
+	}, [data]);
+
+	const saveLayout = async (layoutToSave: IDashboardLayout): Promise<void> => {
+		setIsSaving(true);
+		try {
+			await kbFetch(API_LINKS.JOB_REQUISITIONS_LAYOUT, {
+				method: 'PUT',
+				payload: layoutToSave
+			});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [API_LINKS.JOB_REQUISITIONS_LAYOUT]
+			});
+		} finally {
+			setIsSaving(false);
+		}
+	};
+
+	const toggleEditMode = async (): Promise<void> => {
+		if (isEditMode) {
+			await saveLayout(layout);
+		}
 		setIsEditMode((prev) => !prev);
 	};
 
-	const resetLayout = (): void => {
-		setLayout(DEFAULT_JOB_REQUISITIONS_LAYOUT);
-		setIsEditMode(false);
+	const resetLayout = async (): Promise<void> => {
+		setIsSaving(true);
+		try {
+			await kbFetch(API_LINKS.JOB_REQUISITIONS_LAYOUT, {
+				method: 'DELETE'
+			});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [API_LINKS.JOB_REQUISITIONS_LAYOUT]
+			});
+			setIsEditMode(false);
+		} finally {
+			setIsSaving(false);
+		}
 	};
 
 	const reorderSections = ({activeId, overId}: {activeId: string; overId: string}): void => {
@@ -49,7 +94,8 @@ export const useDashboardJobRequisitionsLayout = (): IUseDashboardJobRequisition
 	return {
 		layout,
 		isEditMode,
-		isSaving: false,
+		isLoading,
+		isSaving,
 		toggleEditMode,
 		reorderSections,
 		reorderComponents,

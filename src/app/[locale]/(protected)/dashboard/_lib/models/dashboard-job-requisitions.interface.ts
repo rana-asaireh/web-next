@@ -56,13 +56,14 @@ export type TBreakdownType = 'org_structure' | 'country' | 'budgeted_salary';
 export interface IUseDashboardJobRequisitionsLayout {
 	layout: IDashboardLayout;
 	isEditMode: boolean;
+	isLoading: boolean;
 	isSaving: boolean;
-	toggleEditMode: () => void;
+	toggleEditMode: () => Promise<void>;
 	reorderSections: (args: {activeId: string; overId: string}) => void;
 	reorderComponents: (args: {sectionId: string; activeId: string; overId: string}) => void;
 	toggleSectionVisibility: (args: {sectionId: string}) => void;
 	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
-	resetLayout: () => void;
+	resetLayout: () => Promise<void>;
 }
 
 export interface IApproverStepperListProps {

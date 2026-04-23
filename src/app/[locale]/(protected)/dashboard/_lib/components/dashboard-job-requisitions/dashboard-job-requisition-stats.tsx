@@ -1,5 +1,5 @@
 import React from 'react';
-import {Box, Group, Stack, Text} from '@mantine/core';
+import {Box, Flex, Group, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbStatisticCard} from '@bloovo/web-core/ui';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
@@ -34,14 +34,16 @@ const DashboardJobRequisitionStats = (): React.ReactNode => {
 			<DashboardPrimarySectionCardWrapper
 				headerChildren={<Text fw={700}>{t('average_time_approve_requisition')}</Text>}
 			>
-				<Box pt="md" pb={0}>
-					<KbStatisticCard
-						label={t('time_to_approve_requisition')}
-						value={Math.round(avg_days_to_approve || 0).toString()}
-						isLoading={isLoading}
-						bgInfoCard="primary.1"
-					/>
-				</Box>
+				<Flex pb={0} align="center" h="100%" mt="md">
+					<Box w="100%">
+						<KbStatisticCard
+							label={t('time_to_approve_requisition')}
+							value={Math.round(avg_days_to_approve || 0).toString()}
+							isLoading={isLoading}
+							bgInfoCard="primary.1"
+						/>
+					</Box>
+				</Flex>
 			</DashboardPrimarySectionCardWrapper>
 		</Stack>
 	);
