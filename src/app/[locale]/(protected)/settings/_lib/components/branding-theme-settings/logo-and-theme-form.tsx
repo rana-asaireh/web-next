@@ -17,7 +17,7 @@ const LogoAndThemeForm: React.FC<ILogoAndThemeFormProps> = ({
 	const t = useTranslations();
 
 	return (
-		<Grid gutter="lg">
+		<Grid gap="lg">
 			{inputSchema.map((schema) => (
 				<GridCol span={schema.columnsSpan} key={schema.name} h="250px">
 					<KbInputsRenderer

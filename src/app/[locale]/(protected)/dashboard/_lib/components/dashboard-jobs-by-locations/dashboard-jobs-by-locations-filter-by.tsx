@@ -31,7 +31,7 @@ const DashboardJobsByLocationsFilterBy = ({
 				label={locationType}
 				isLoading={isLoading}
 			></KbStatisticCard>
-			<Grid justify="flex-end" gutter="sm">
+			<Grid justify="flex-end" gap="sm">
 				<GridCol span={{xs: 3, sm: 6}}>
 					<KbInputsRenderer inputSchema={segmentedCountryCitySchema}></KbInputsRenderer>
 				</GridCol>

@@ -30,7 +30,7 @@ const InputBuilderChoicesItem = ({
 			control={control}
 			defaultValue={field}
 			render={() => (
-				<Grid key={field.id} align="flex-start" gutter="sm">
+				<Grid key={field.id} align="flex-start" gap="sm">
 					<GridCol span="auto">
 						<KbInputsRenderer
 							inputSchema={{

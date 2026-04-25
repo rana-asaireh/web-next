@@ -6,7 +6,7 @@ const LoginInputs: React.FC<{
 	children: React.ReactNode;
 }> = ({loginInputsSchema, children}) => {
 	return (
-		<Grid gutter="lg">
+		<Grid gap="lg">
 			{loginInputsSchema.map((inputSchema) => (
 				<Grid.Col key={inputSchema.name} span={inputSchema.columnsSpan}>
 					<KbInputsRenderer inputSchema={inputSchema} />

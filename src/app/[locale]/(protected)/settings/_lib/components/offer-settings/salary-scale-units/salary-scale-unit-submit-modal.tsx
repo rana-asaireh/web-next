@@ -47,7 +47,7 @@ export const SalaryScaleUnitSubmitModal = ({
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
-					<Grid gutter="md">
+					<Grid>
 						{inputSchemas.map((schema) => (
 							<Grid.Col key={schema.name}>
 								<KbInputsRenderer

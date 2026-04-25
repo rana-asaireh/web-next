@@ -39,7 +39,7 @@ export const SelectedSortingCriteriasList = ({
 				) : (
 					<Flex direction="column" justify="center" gap="md">
 						{!isMediumScreen && (
-							<Grid gutter="md">
+							<Grid>
 								<GridCol span={{xxl: 9, md: 9, lg: 8}}>
 									<Text fw={500}>{t('selected_criterias')}</Text>
 								</GridCol>
@@ -54,7 +54,7 @@ export const SelectedSortingCriteriasList = ({
 									const safeName = item.name ?? '';
 
 									return (
-										<Grid key={item.id} mt={index == 0 ? '' : 'sm'} gutter="md">
+										<Grid key={item.id} mt={index == 0 ? '' : 'sm'}>
 											{isMediumScreen && (
 												<GridCol
 													span={

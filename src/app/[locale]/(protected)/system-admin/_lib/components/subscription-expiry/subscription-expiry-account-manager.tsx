@@ -13,7 +13,7 @@ const SubscriptionExpiryAccountManager = ({
 	return (
 		<Stack gap="md">
 			<Text fw="bold"> {t('account_manager')}</Text>
-			<Grid gutter="md">
+			<Grid>
 				{subscriptionExpiryAccountManagerSchema.map((schema) => (
 					<Grid.Col span={{base: 12, md: 6, lg: 4}} key={schema.name}>
 						<KbInputsRenderer inputSchema={schema} />

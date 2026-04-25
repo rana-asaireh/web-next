@@ -14,11 +14,11 @@ const SubscriptionExpiryContactEmails = ({contactEmailsSchema}: {contactEmailsSc
 	return (
 		<Stack gap="md">
 			<Text fw="bold"> {t('contact_emails')}</Text>
-			<Grid gutter="md">
+			<Grid>
 				{fields.map((field, index) => {
 					return (
 						<Grid.Col span={{base: 12, md: 4}} key={field.id}>
-							<Grid gutter="xs">
+							<Grid gap="xs">
 								{renderedSchemaFields.map((schemaField) => (
 									<Grid.Col span="auto" key={`${field.id}-${schemaField?.name}`}>
 										<KbInputsRenderer
