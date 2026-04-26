@@ -1,7 +1,7 @@
 'use client';
 
 import React, {use} from 'react';
-import {Grid, GridCol, Stack, Text} from '@mantine/core';
+import {Grid, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbPrimaryFilterCardWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-primary-filter-card-wrapper';
 import {publicJobsListPrimaryFilterSchema} from '@jobs/_lib/utils/public-jobs-list-primary-filter-schema';
@@ -24,15 +24,15 @@ const PublicJobsPage = (props: {searchParams: Promise<Record<string, string | st
 	return (
 		<Grid gutter="md">
 			{canShowSidebarFilter && (
-				<GridCol span={{base: 12, md: 4}}>
+				<Grid.Col span={{base: 12, md: 4}}>
 					<KbPrimaryFilterCardWrapper
 						filterSchema={filterSchema}
 						apiLink={JOBS_API_LINKS.PUBLIC_JOBS_LIST}
 						searchParamsUrl={searchParams}
 					/>
-				</GridCol>
+				</Grid.Col>
 			)}
-			<GridCol span={{base: 12, md: canShowSidebarFilter ? 8 : 12}}>
+			<Grid.Col span={{base: 12, md: canShowSidebarFilter ? 8 : 12}}>
 				<Stack gap="sm">
 					{!isAuthenticated && <Text fw={500}>{tJobs('all_jobs')}</Text>}
 					<JobsListWrapper>
@@ -46,7 +46,7 @@ const PublicJobsPage = (props: {searchParams: Promise<Record<string, string | st
 						/>
 					</JobsListWrapper>
 				</Stack>
-			</GridCol>
+			</Grid.Col>
 		</Grid>
 	);
 };

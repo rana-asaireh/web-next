@@ -2,11 +2,11 @@
 
 import React from 'react';
 import {Stack, Text, UnstyledButton, SimpleGrid, TextInput, Box, Flex, Divider, InputLabel} from '@mantine/core';
-import {IconBrandFacebook, IconBrandX, IconBrandLinkedin, IconBrandWhatsapp} from '@tabler/icons-react';
 import {IKbModalSchema, KbButton, KbCopy} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {usePublicJobShareModal} from '@jobs/_lib/hooks/use-public-job-share-modal';
 import {IPublicJobShareModalProps} from '@jobs/_lib/models/public-job-search.interface';
+import {SOCIAL_ICONS_MAP} from '@jobs/_lib/constants/public-jobs.constants';
 
 const PublicJobShareModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url, onClose}): React.ReactNode => {
 	const {
@@ -28,21 +28,6 @@ const PublicJobShareModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId
 		type: 'info'
 	};
 
-	const getIcon = (iconName: string) => {
-		switch (iconName) {
-			case 'facebook':
-				return <IconBrandFacebook size={32} />;
-			case 'x':
-				return <IconBrandX size={32} />;
-			case 'linkedin':
-				return <IconBrandLinkedin size={32} />;
-			case 'whatsapp':
-				return <IconBrandWhatsapp size={32} />;
-			default:
-				return null;
-		}
-	};
-
 	return (
 		<KbModal modalSchema={modalSchema} opened={opened} onCloseModal={onClose}>
 			<Stack gap="lg" p="md">
@@ -50,10 +35,10 @@ const PublicJobShareModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId
 					<Box bg="gray.0" p="xl" style={{borderRadius: '16px'}}>
 						<Stack align="center" gap="lg">
 							<SimpleGrid cols={2} spacing="sm">
-								{socialOptions.map((opt) => (
+								{socialOptions.map(({id, color, icon, href}) => (
 									<UnstyledButton
-										key={opt.id}
-										bg={opt.color}
+										key={id}
+										bg={color}
 										h={60}
 										w={60}
 										bdrs="md"
@@ -64,11 +49,11 @@ const PublicJobShareModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId
 											justifyContent: 'center',
 											transition: 'transform 0.2s'
 										}}
-										onClick={() => handleSocialShare(opt.href, opt.id)}
+										onClick={() => handleSocialShare(href, id)}
 										onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
 										onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
 									>
-										{getIcon(opt.icon)}
+										{SOCIAL_ICONS_MAP[icon]}
 									</UnstyledButton>
 								))}
 							</SimpleGrid>

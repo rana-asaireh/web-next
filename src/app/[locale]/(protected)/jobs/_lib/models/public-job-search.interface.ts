@@ -1,6 +1,6 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IElasticHit, IElasticResponse, InputSchema, ITranslations} from '@bloovo/web-core/ui';
-import {UseFormReturn, FieldValues} from 'react-hook-form';
+import {IElasticHit, IElasticResponse, ITranslatedEntity, ITranslations} from '@bloovo/web-core/ui';
+import {ICurrency} from '@settings/_lib/models/website-settings.interface';
 
 export interface IPublicJobHit extends IElasticHit {
 	_source: IPublicJobSource;
@@ -18,7 +18,7 @@ export interface IPublicJobSource {
 	extra_details: {
 		job_city: IJobLocation[];
 		job_country: IJobLocation;
-		salary_currency: ISalaryCurrency;
+		salary_currency: ICurrency;
 		expiry_date: string;
 		publishedDate?: string;
 		publishing_date?: string;
@@ -31,7 +31,7 @@ export interface IPublicJobSource {
 		is_applied?: boolean;
 		score?: number;
 		converted_currency?: string;
-		currency?: ISalaryCurrency;
+		currency?: ICurrency;
 	};
 	hidden_fields: {
 		monthly_salary_range: boolean;
@@ -42,9 +42,7 @@ export interface IPublicJobSource {
 	publishing_date?: string;
 }
 
-export interface IOrgStructureUnit {
-	_id: string;
-	translations: ITranslations;
+export interface IOrgStructureUnit extends ITranslatedEntity {
 	name: string;
 }
 
@@ -65,28 +63,12 @@ export interface IJobLocation {
 	nationality_translations?: ITranslations;
 }
 
-export interface ISalaryCurrency {
-	_id: string;
-	name: string;
-	symbol: string;
-	abbreviation: string;
-	translations: ITranslations;
-}
-
 export interface IPublicJobSearchResponse extends IElasticResponse {
 	hits: {
 		total: {value: number; relation: string};
 		hits: IPublicJobHit[];
 	};
 }
-
-export interface PublicJobReferModalProps {
-	jobId: string;
-	jobTitle: string;
-	opened: boolean;
-	onClose: () => void;
-}
-
 export interface PublicJobInfoSectionProps {
 	title: string;
 	company: string;
@@ -124,21 +106,6 @@ export interface IUsePublicJobCardResult {
 	canDisplayMonthlySalaryRange: boolean;
 	decodedCurrencyAbbreviation: string;
 	convertedCurrency: string;
-}
-
-export interface IUsePublicJobReferModalResult {
-	opened: boolean;
-	methods: UseFormReturn<FieldValues>;
-	loading: boolean;
-	submitError: string | null;
-	inputSchema: InputSchema[];
-	isUploading: boolean;
-	loadingDelete: boolean;
-	open: () => void;
-	handleClose: () => Promise<void>;
-	onSubmit: (data: FieldValues) => Promise<void>;
-	onFileUploadStart: (params: {key: string}) => void;
-	onFileUploadEnd: (params: {key: string; fileId?: string}) => void;
 }
 
 export interface ISocialShareOption {
