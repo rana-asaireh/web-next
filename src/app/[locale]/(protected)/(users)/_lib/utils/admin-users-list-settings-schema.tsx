@@ -250,7 +250,7 @@ export const getAdminUserModalBaseSchema = ({
 			isDebounced: true,
 			dropdownConfig: {
 				api: ADMIN_USERS_APIS.GET_ORG_STRUCTURES,
-				searchTermKey: 'name'
+				searchTermKey: 'search'
 			},
 			options: ({data}: IKbOptionsCallBackParams) =>
 				(Array.isArray(data) ? (data as ITranslatedEntity[]) : []).map((orgStructure: ITranslatedEntity) => ({

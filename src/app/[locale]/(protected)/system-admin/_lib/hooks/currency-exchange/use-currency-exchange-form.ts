@@ -15,7 +15,8 @@ export const useCurrencyExchangeForm = ({
 	initialValue,
 	actionType,
 	submitCurrencyExchange,
-	onClose
+	onClose,
+	resetErrors
 }: IUseCurrencyExchangeFormParams): IUseCurrencyExchangeFormReturn => {
 	const t = useTranslations('currency_exchange');
 	const locale = useLocale();
@@ -40,16 +41,21 @@ export const useCurrencyExchangeForm = ({
 		});
 	}, [opened, initialValue?._id, reset]);
 
+	const handleCloseModal = (): void => {
+		onClose();
+		resetErrors();
+	};
+
 	const onSubmit = async (values: ICurrencyExchangeFormValues) => {
 		const payload = actionType === 'update' && initialValue?._id ? {...values, _id: initialValue._id} : values;
 
 		await submitCurrencyExchange({
 			actionType,
 			payload,
-			closeModal: onClose,
+			closeModal: handleCloseModal,
 			resetForm: actionType === 'create' ? reset : undefined
 		});
 	};
 
-	return {methods, onSubmit};
+	return {methods, onSubmit, handleCloseModal};
 };

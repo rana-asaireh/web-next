@@ -127,11 +127,11 @@ const extractLanguageFields = ({
 	const {notification_title, notification_content} = extractNotificationTranslation({template, languageCode});
 
 	return {
-		subject,
-		content,
-		sms_content,
-		notification_title,
-		notification_content
+		subject: subject ?? '',
+		content: content ?? '',
+		sms_content: sms_content ?? '',
+		notification_title: notification_title ?? '',
+		notification_content: notification_content ?? ''
 	};
 };
 

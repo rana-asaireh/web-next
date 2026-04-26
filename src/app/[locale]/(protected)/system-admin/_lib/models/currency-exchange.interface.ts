@@ -55,6 +55,8 @@ export interface IUseCurrencyExchangeActionsReturn {
 	editingItem?: ICurrencyExchangeSettings;
 	isSubmitting: boolean;
 	submitCurrencyExchange: (args: ISubmitCurrencyExchangeArgs) => Promise<void>;
+	error: Errors | null;
+	resetErrors: () => void;
 }
 
 export interface ICurrencyExchangeModalProps {
@@ -64,7 +66,9 @@ export interface ICurrencyExchangeModalProps {
 	onClose: () => void;
 }
 
-export interface ICurrencyExchangeFormProps extends IUseCurrencyExchangeFormReturn {
+export interface ICurrencyExchangeFormProps {
+	methods: UseFormReturn<ICurrencyExchangeFormValues>;
+	onSubmit: (values: ICurrencyExchangeFormValues) => Promise<void>;
 	isEdit?: boolean;
 }
 
@@ -74,11 +78,13 @@ export interface IUseCurrencyExchangeFormParams {
 	submitCurrencyExchange: (args: ISubmitCurrencyExchangeArgs) => Promise<void>;
 	opened: boolean;
 	onClose: () => void;
+	resetErrors: () => void;
 }
 
 export interface IUseCurrencyExchangeFormReturn {
 	methods: UseFormReturn<ICurrencyExchangeFormValues>;
 	onSubmit: (values: ICurrencyExchangeFormValues) => Promise<void>;
+	handleCloseModal: () => void;
 }
 
 export interface ICurrencyExchangeFormSchemaArgs {

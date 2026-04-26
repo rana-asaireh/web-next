@@ -63,7 +63,7 @@ export const getCurrencyExchangeFormSchema = ({t, isEdit, locale}: ICurrencyExch
 					return {
 						isValid: value >= CURRENCY_EXCHANGE.MIN_RATE,
 						message: t('value_should_be_min_or_more', {
-							value: CURRENCY_EXCHANGE.MIN_RATE
+							value: CURRENCY_EXCHANGE.MIN_RATE.toFixed(8)
 						})
 					};
 				}
@@ -86,6 +86,6 @@ export const getCurrencyExchangeFormSchema = ({t, isEdit, locale}: ICurrencyExch
 		max: CURRENCY_EXCHANGE.MAX_RATE,
 		step: CURRENCY_EXCHANGE.RATE_STEP,
 		allowDecimal: true,
-		clampBehavior: 'none'
+		clampBehavior: 'blur'
 	}
 ];

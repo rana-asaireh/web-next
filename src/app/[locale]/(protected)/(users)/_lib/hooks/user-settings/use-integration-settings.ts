@@ -22,8 +22,6 @@ export const useIntegrationSettings = (): IUseIntegrationSettingsReturn => {
 	const {setErrors, resetErrors} = useError();
 	const code = searchParams.get('code');
 	const error = searchParams.get('error');
-	const errorDescription = searchParams.get('error_description');
-	const isMicrosoftOAuthHandled = searchParams.get('microsoft_auth_handled') === '1';
 
 	const handleMicrosoftAuth = async (code: string): Promise<void> => {
 		resetErrors();
@@ -46,7 +44,6 @@ export const useIntegrationSettings = (): IUseIntegrationSettingsReturn => {
 
 	useEffect(() => {
 		if (code) {
-			if (isMicrosoftOAuthHandled) return;
 			handleMicrosoftAuth(code);
 			const params = new URLSearchParams(searchParams.toString());
 			params.set('microsoft_auth_handled', '1');
@@ -60,11 +57,10 @@ export const useIntegrationSettings = (): IUseIntegrationSettingsReturn => {
 			showDangerToast({message: t('error_while_logging_in_to_microsoft')});
 			const params = new URLSearchParams(searchParams.toString());
 			params.delete('error');
-			params.delete('error_description');
 			const queryString = params.toString();
 			router.replace(queryString ? `${pathname}?${queryString}` : pathname);
 		}
-	}, [code, error, errorDescription, isMicrosoftOAuthHandled, pathname, router, searchParams, handleMicrosoftAuth]);
+	}, [code, error]);
 
 	const redirectToMicrosoftLogin = () => {
 		const redirectUri = window.location.origin + pathname;
