@@ -5,13 +5,11 @@ import {IEmailTemplate, IUseSelectedTemplate} from '@settings/_lib/models/alert-
 
 export const useSelectedTemplate = (): IUseSelectedTemplate => {
 	const [selectedTemplate, setSelectedTemplate] = useState<IEmailTemplate | null>(null);
-	const [isAddTemplateMode, setIsCreating] = useState(false);
-	const [hasCreated, setHasCreated] = useState(false);
+	const [isAddTemplateMode, setIsAddTemplateMode] = useState(false);
 
 	const handleTemplateSelect = (template: IEmailTemplate): void => {
 		setSelectedTemplate(template);
-		setIsCreating(false);
-		setHasCreated(false);
+		setIsAddTemplateMode(false);
 	};
 
 	const clearSelectedTemplate = (): void => {
@@ -20,23 +18,15 @@ export const useSelectedTemplate = (): IUseSelectedTemplate => {
 
 	const handleAddTemplate = (): void => {
 		setSelectedTemplate(null);
-		setIsCreating(true);
-		setHasCreated(false);
-	};
-
-	const stopCreating = (): void => {
-		setIsCreating(false);
+		setIsAddTemplateMode(true);
 	};
 
 	return {
 		selectedTemplate,
 		isAddTemplateMode,
-		hasCreated,
 		setSelectedTemplate,
-		setHasCreated,
 		handleTemplateSelect,
 		clearSelectedTemplate,
-		handleAddTemplate,
-		stopCreating
+		handleAddTemplate
 	};
 };
