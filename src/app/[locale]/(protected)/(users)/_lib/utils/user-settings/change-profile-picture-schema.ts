@@ -1,7 +1,7 @@
 import {InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE, FILE_INPUT_TYPE, FILE_UPLOAD_CATEGORY} from '@bloovo/web-core/constants';
-import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
+import {IMAGE_MIME_TYPES} from '@files/_lib/constants/constants';
 
 export const getChangeProfilePictureSchema = (): InputSchema[] => {
 	return [

@@ -7,10 +7,10 @@ import {IKbOptionsCallBackParams, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import dayjs from 'dayjs';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
-import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
 import {getLookupOptions, buildLookupUrl} from '@settings/_lib/utils/lookups';
 import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
+import {IMAGE_MIME_TYPES} from '@files/_lib/constants/constants';
 
 export const CareerFairEventCardSchema = ({
 	t,

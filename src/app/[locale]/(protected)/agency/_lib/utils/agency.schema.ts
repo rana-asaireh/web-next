@@ -7,7 +7,7 @@ import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
 import {IKbOptionsCallBackParams, LOOKUP_TYPES} from '@bloovo/web-core/inputs';
 import {LOOKUPS} from '@settings/_lib/constants/lookups.constant';
 import {FILE_API_CONFIG_PUBLIC_BUCKET} from '@core-adapter/_lib/constant/inputs';
-import {ALL_FILES_TYPES} from '@core-adapter/_lib/constant/general';
+import {ALL_FILES_TYPES} from '@files/_lib/constants/constants';
 
 /**
  * Returns the filter schema for agency list page
