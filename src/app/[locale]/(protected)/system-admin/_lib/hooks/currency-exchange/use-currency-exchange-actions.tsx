@@ -18,7 +18,7 @@ import type {
 
 export const useCurrencyExchangeActions = (): IUseCurrencyExchangeActionsReturn => {
 	const t = useTranslations('currency_exchange');
-	const {setErrors, resetErrors} = useError();
+	const {setErrors, resetErrors, error} = useError();
 	const [editingItem, setEditingItem] = useState<ICurrencyExchangeSettings | undefined>(undefined);
 	const [isOpenCreateModal, {open: openCreateModal, close: closeCreateModal}] = useDisclosure(false);
 	const [isOpenEditModal, {open: openEditModal, close: closeEditModal}] = useDisclosure(false);
@@ -89,6 +89,8 @@ export const useCurrencyExchangeActions = (): IUseCurrencyExchangeActionsReturn 
 		editingItem,
 		isSubmitting,
 		closeEditModal,
-		submitCurrencyExchange
+		submitCurrencyExchange,
+		error,
+		resetErrors
 	};
 };
