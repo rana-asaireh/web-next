@@ -1,9 +1,11 @@
 'use client';
 
-import {PDFViewer} from '@embedpdf/react-pdf-viewer';
 import {Container} from '@mantine/core';
 import classes from '@files/_lib/components/view/styles/view-file-preview.module.css';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import dynamic from 'next/dynamic';
+
+const PDFViewer = dynamic(() => import('@embedpdf/react-pdf-viewer').then((m) => m.PDFViewer), {ssr: false});
 
 export const ViewFilePreview = ({
 	viewingFileUrl,
