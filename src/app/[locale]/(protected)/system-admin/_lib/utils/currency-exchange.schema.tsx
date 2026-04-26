@@ -86,6 +86,6 @@ export const getCurrencyExchangeFormSchema = ({t, isEdit, locale}: ICurrencyExch
 		max: CURRENCY_EXCHANGE.MAX_RATE,
 		step: CURRENCY_EXCHANGE.RATE_STEP,
 		allowDecimal: true,
-		clampBehavior: 'none'
+		clampBehavior: 'blur'
 	}
 ];
