@@ -24,6 +24,7 @@ const nextConfig = {
 	},
 	productionBrowserSourceMaps: false,
 	reactCompiler: true,
+	transpilePackages: ['@embedpdf/snippet', '@embedpdf/react-pdf-viewer'],
 	experimental: {
 		serverSourceMaps: false,
 		optimizePackageImports: ['@mantine/core', '@mantine/hooks', '@tabler/icons-react', '@bloovo/web-core'],
