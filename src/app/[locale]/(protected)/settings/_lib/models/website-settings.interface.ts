@@ -305,6 +305,8 @@ export interface IGeneralSettings {
 	currencyLabel: string;
 	enable_business_partner?: boolean;
 	enable_multi_level_approvals?: boolean;
+	disable_print_pdf_in_view_file?: boolean;
+	disable_export_pdf_in_view_file?: boolean;
 }
 
 export interface IScreenVisibility {

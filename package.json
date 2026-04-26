@@ -31,6 +31,7 @@
 		"@next/eslint-plugin-next": "16.2.1",
 		"@tabler/icons-react": "3.31.0",
 		"@types/google-libphonenumber": "7.4.30",
+		"@embedpdf/react-pdf-viewer": "2.14.1",
 		"aos": "2.3.4",
 		"babel-plugin-react-compiler": "1.0.0",
 		"dayjs": "1.11.20",
