@@ -48,7 +48,8 @@ export const ViewFilePreview = ({
 				config={{
 					src: viewingFileUrl,
 					theme: {preference: 'light'},
-					disabledCategories
+					disabledCategories,
+					worker: false
 				}}
 				style={{width: '100%', height: 'calc(100vh - 30px)'}}
 			/>
