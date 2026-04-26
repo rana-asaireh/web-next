@@ -9,7 +9,8 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {
 	IEmailTemplate,
-	IUseCustomEmailTemplatesActions
+	IUseCustomEmailTemplatesActions,
+	EmailTemplateFormActionHandlers
 } from '@settings/_lib/models/alert-templates/alert-templates.interface';
 
 export const useCustomEmailTemplatesActions = (): IUseCustomEmailTemplatesActions => {
@@ -38,10 +39,16 @@ export const useCustomEmailTemplatesActions = (): IUseCustomEmailTemplatesAction
 		} as IKbListSecondaryCardActions['item'];
 	};
 
-	const handleEmailTemplateActions = ({id, alertType}: {id?: string; alertType?: string}): FormActionHandlers => {
+	const handleEmailTemplateActions = ({
+		id,
+		alertType
+	}: {
+		id?: string;
+		alertType?: string;
+	}): EmailTemplateFormActionHandlers => {
 		return {
 			create: async ({...payload}: FieldValues) => {
-				await kbFetch(ALERT_TEMPLATES_API_LINKS.CREATE_TEMPLATE, {
+				return kbFetch<IEmailTemplate>(ALERT_TEMPLATES_API_LINKS.CREATE_TEMPLATE, {
 					method: 'POST',
 					payload
 				});
