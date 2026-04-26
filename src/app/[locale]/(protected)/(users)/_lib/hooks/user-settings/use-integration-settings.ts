@@ -22,7 +22,6 @@ export const useIntegrationSettings = (): IUseIntegrationSettingsReturn => {
 	const {setErrors, resetErrors} = useError();
 	const code = searchParams.get('code');
 	const error = searchParams.get('error');
-	const errorDescription = searchParams.get('error_description');
 	const isMicrosoftOAuthHandled = searchParams.get('microsoft_auth_handled') === '1';
 
 	const handleMicrosoftAuth = async (code: string): Promise<void> => {
@@ -64,7 +63,7 @@ export const useIntegrationSettings = (): IUseIntegrationSettingsReturn => {
 			const queryString = params.toString();
 			router.replace(queryString ? `${pathname}?${queryString}` : pathname);
 		}
-	}, [code, error, errorDescription, isMicrosoftOAuthHandled, pathname, router, searchParams, handleMicrosoftAuth]);
+	}, [code, error, isMicrosoftOAuthHandled]);
 
 	const redirectToMicrosoftLogin = () => {
 		const redirectUri = window.location.origin + pathname;
