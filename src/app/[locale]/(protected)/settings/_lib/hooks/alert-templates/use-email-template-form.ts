@@ -41,13 +41,15 @@ export const useEmailTemplateForm = ({
 	selectedTemplate,
 	alertType,
 	isAddTemplateMode = false,
-	addTemplateKey = 0,
+	hasCreated = false,
+	setHasCreated,
 	t
 }: {
 	selectedTemplate: IEmailTemplate | null;
 	alertType: AlertTemplatesTabValues;
 	isAddTemplateMode?: boolean;
-	addTemplateKey?: number;
+	hasCreated?: boolean;
+	setHasCreated?: (value: boolean) => void;
 	t: ITranslateFunction;
 }): IUseEmailTemplateForm => {
 	const locale = useLocale().toUpperCase();
@@ -169,11 +171,12 @@ export const useEmailTemplateForm = ({
 
 	// Reset form when template changes or when creating new template
 	useEffect(() => {
+		if (hasCreated) return;
 		methods.reset({...getFormData()});
 		setIsPreviewOpen(false);
 		setError(null);
 		setIsSubmitting(false);
-	}, [selectedTemplate, isAddTemplateMode, addTemplateKey, languages, alertType]);
+	}, [selectedTemplate, isAddTemplateMode, hasCreated, languages, alertType]);
 
 	const successMessages: Record<string, string> = {
 		create: t('template_created_successfully'),
@@ -216,6 +219,10 @@ export const useEmailTemplateForm = ({
 			showSuccessToast({
 				message: isAddTemplateMode ? successMessages.create : successMessages.update
 			});
+
+			if (isAddTemplateMode) {
+				setHasCreated?.(true);
+			}
 		} catch (error) {
 			const apiError = error as Errors;
 			const errorMessage = apiError?.errors?.[0]?.error?.message;

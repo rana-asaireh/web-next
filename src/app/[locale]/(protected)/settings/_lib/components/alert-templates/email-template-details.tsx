@@ -18,7 +18,8 @@ const EmailTemplateDetails = ({
 	selectedTemplate,
 	alertType,
 	isAddTemplateMode,
-	addTemplateKey
+	hasCreated,
+	setHasCreated
 }: IEmailTemplateDetailsProps): ReactNode => {
 	const t = useTranslations('alert_templates');
 	const {
@@ -47,7 +48,7 @@ const EmailTemplateDetails = ({
 		onPreview,
 		onExitPreview,
 		onDateTimeSubmit
-	} = useEmailTemplateForm({selectedTemplate, alertType, t, isAddTemplateMode, addTemplateKey});
+	} = useEmailTemplateForm({selectedTemplate, alertType, t, isAddTemplateMode, hasCreated, setHasCreated});
 
 	if (isPreviewOpen) {
 		return (
