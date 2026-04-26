@@ -46,6 +46,17 @@ export interface IUseIntegrationSettingsReturn {
 	revokeMicrosoftAuth: () => Promise<void>;
 }
 
+export type MicrosoftAuthAction = 'LOGIN' | 'LOGOUT';
+
+export interface IMicrosoftWebsiteSettingsForOAuth {
+	microsoft_settings?: {
+		required_fields?: {
+			client_id?: string;
+			scope?: string;
+		};
+	};
+}
+
 export interface IMfaVerificationFormValues {
 	code: string;
 }
