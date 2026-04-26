@@ -63,7 +63,7 @@ export const getCurrencyExchangeFormSchema = ({t, isEdit, locale}: ICurrencyExch
 					return {
 						isValid: value >= CURRENCY_EXCHANGE.MIN_RATE,
 						message: t('value_should_be_min_or_more', {
-							value: CURRENCY_EXCHANGE.MIN_RATE
+							value: CURRENCY_EXCHANGE.MIN_RATE.toFixed(8)
 						})
 					};
 				}
