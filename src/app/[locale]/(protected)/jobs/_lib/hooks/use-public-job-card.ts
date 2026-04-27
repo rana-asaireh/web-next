@@ -11,7 +11,7 @@ import {
 	getJobLocationText,
 	getJobDates,
 	getPublicJobLogoUrl
-} from '../utils/public-job-card';
+} from '../utils/public-job/public-job-card';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {decodeHtmlEntities} from '@core-adapter/_lib/utils/general';
 

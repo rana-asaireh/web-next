@@ -2,7 +2,6 @@ import {
 	DEFAULT_ROUTES,
 	PROTECTED_ROUTES,
 	PUBLIC_RESTRICTED_MODULE_ROUTES,
-	PUBLIC_MODULE_ROUTES,
 	ROUTES
 } from '@auth/_lib/constants/routes.constants';
 import {UserType} from '@users/_lib/models/user.type';
@@ -212,12 +211,7 @@ export const redirectToDefaultPage = ({
  * @returns Returns true if the route is public and accessible without authentication, false otherwise.
  */
 export const isPublicRoute = ({pathname}: {pathname: string}): boolean => {
-	return (
-		pathname === ROUTES.NOT_FOUND ||
-		pathname.startsWith('/public') ||
-		pathname === '/' ||
-		PUBLIC_MODULE_ROUTES.some((route) => pathname.startsWith(route))
-	);
+	return pathname === ROUTES.NOT_FOUND || pathname.startsWith('/public') || pathname === '/';
 };
 
 /**

@@ -4,7 +4,7 @@ import React, {use} from 'react';
 import {Grid, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbPrimaryFilterCardWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-primary-filter-card-wrapper';
-import {publicJobsListPrimaryFilterSchema} from '@jobs/_lib/utils/public-jobs-list-primary-filter-schema';
+import {publicJobsListPrimaryFilterSchema} from '@jobs/_lib/utils/public-job/public-jobs-list-primary-filter-schema';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import PublicJobsList from '@jobs/_lib/components/public-jobs-list/public-jobs-list';
 import JobsListWrapper from '@jobs/_lib/components/jobs-list/jobs-list-wrapper';

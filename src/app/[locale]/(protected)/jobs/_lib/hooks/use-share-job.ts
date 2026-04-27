@@ -5,9 +5,9 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {IUsePublicJobShareModalResult} from '@jobs/_lib/models/public-job-search.interface';
-import {getSocialOptions} from '@jobs/_lib/utils/public-job-card';
+import {getSocialOptions} from '@jobs/_lib/utils/jobs';
 
-export const usePublicJobShareModal = ({
+export const useShareJob = ({
 	jobId,
 	url,
 	onClose

@@ -38,7 +38,7 @@ const PublicJobCard = ({
 	} = usePublicJobCard({job});
 
 	const commonActionProps = {
-		jobId: jobId,
+		jobId,
 		isApplied: !!isApplied,
 		isGuest: !isAuthenticated,
 		showShare: !isAllShareOptionsOff,

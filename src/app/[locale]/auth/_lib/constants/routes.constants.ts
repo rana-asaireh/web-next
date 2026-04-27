@@ -12,7 +12,6 @@ import {AGENCY_GUARDS} from '@agency/_lib/route-guards';
 import {SYSTEM_ADMIN_GUARDS} from '@system-admin/_lib/route-guards';
 import {GRADUATES_GUARDS} from '@graduates/_lib/route-guards';
 import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
-import {PUBLIC_ROUTES} from '@public-module/_lib/constants/routes.constants';
 
 export const ROUTES = {
 	LANDING_PAGE: '/',
@@ -68,8 +67,6 @@ export const PUBLIC_RESTRICTED_ROUTES: IGuards = {
 	...FILES_GUARDS
 };
 export const PUBLIC_RESTRICTED_MODULE_ROUTES = ['/files'];
-
-export const PUBLIC_MODULE_ROUTES = [PUBLIC_ROUTES.JOBS];
 
 export const PROTECTED_MODULE_ROUTES = [
 	'/admin',

@@ -27,8 +27,9 @@ const PublicJobsList = ({
 	const {data, isLoading, error} = useKbFetch<IPublicJobSearchResponse>({
 		url: `${JOBS_API_LINKS.PUBLIC_JOBS_LIST}${queryString.startsWith('?') ? queryString.replace('?', '&') : queryString}`
 	});
-	const jobs = data?.hits?.hits || [];
-	const totalItems = data?.hits?.total?.value || 0;
+	const dataHits = data?.hits;
+	const jobs = dataHits?.hits || [];
+	const totalItems = dataHits?.total?.value || 0;
 	const itemsPerPage = Number(searchParams?.limit) || 10;
 	const totalPages = Math.ceil(totalItems / itemsPerPage);
 	const currentPage = Number(searchParams?.page) || 1;

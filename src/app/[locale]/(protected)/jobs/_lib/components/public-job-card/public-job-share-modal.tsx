@@ -4,9 +4,9 @@ import React from 'react';
 import {Stack, Text, UnstyledButton, SimpleGrid, TextInput, Box, Flex, Divider, InputLabel} from '@mantine/core';
 import {IKbModalSchema, KbButton, KbCopy} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {usePublicJobShareModal} from '@jobs/_lib/hooks/use-public-job-share-modal';
+import {useShareJob} from '@jobs/_lib/hooks/use-share-job';
 import {IPublicJobShareModalProps} from '@jobs/_lib/models/public-job-search.interface';
-import {SOCIAL_ICONS_MAP} from '@jobs/_lib/constants/public-jobs.constants';
+import {SOCIAL_ICONS_MAP} from '@jobs/_lib/constants/constants';
 
 const PublicJobShareModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url, onClose}): React.ReactNode => {
 	const {
@@ -20,7 +20,7 @@ const PublicJobShareModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId
 		setEmail,
 		handleSocialShare,
 		handleEmailShare
-	} = usePublicJobShareModal({jobId, url, onClose});
+	} = useShareJob({jobId, url, onClose});
 
 	const modalSchema: IKbModalSchema = {
 		title: t('share_on_social_media'),
