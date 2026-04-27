@@ -1,0 +1,82 @@
+---
+description: Module structure, route groups, import rules, and App Router patterns for this codebase
+globs: **/*.{ts,tsx}
+alwaysApply: true
+---
+
+# Architecture Rules
+
+## App Router — Next.js 16
+
+- App Router only. No Pages Router. No `pages/` directory.
+- All routes are under `src/app/[locale]/`. The `[locale]` segment is always present.
+- `params` and `searchParams` are **async** — always `await props.params` before destructuring.
+- Middleware is `src/proxy.ts`, not `middleware.ts`.
+- Do not add `"use cache"` directives — caching is managed via SWR `keepPreviousData` and `staleTimes` in `next.config.mjs`.
+- React Compiler is enabled. Do not add `useMemo`, `useCallback`, or `React.memo` unless profiling proves necessity.
+
+## Route Groups
+
+Route group folders wrapped in `()` do not appear in the URL path:
+
+| Group | Purpose |
+|---|---|
+| `(core-adapter)` | Cross-module shared layer. Import from `@core-adapter/*`. |
+| `(protected)` | All authenticated modules. Has a layout with auth + main layout. |
+| `(users)` | User-type routing wrapper (admin + jobseeker). Does not appear in URL. |
+| `(theme)` | Mantine theme, main layout, side nav, header, footer. Import from `@theme/*`. |
+| `(errors)` | Error/404 pages. Import from `@errors/*`. |
+| `(notifications)` | Notification menu. Import from `@notifications/*`. |
+
+## Standard Module `_lib/` Structure
+
+Every feature module must follow this layout exactly. These folder names are the standard — use plural forms:
+
+```
+_lib/
+├── components/      ← React components (each in its own kebab-case subfolder)
+├── constants/       ← apis.ts, routes.constants.ts, other constants
+├── hooks/           ← Custom hooks (sub-grouped by feature if the module is large)
+├── models/          ← .interface.ts, .type.ts, .enum.ts files
+├── permissions/     ← Permission factory functions
+├── translations/    ← en.json, ar.json
+├── utils/           ← Pure functions, Zod schemas
+└── route-guards.ts  ← Aggregated IGuards for this module
+```
+
+Do not create `model/` (singular), `constant/` (singular), or `permessions/` (typo). Those exist in `(core-adapter)` and `(theme)` as known technical debt and must not be replicated.
+
+## Import Rules
+
+- **Always use path aliases.** Never use relative imports (`../../`) across module boundaries.
+- Use the alias that matches the target module (e.g., `@jobs/*`, `@settings/*`, `@core-adapter/*`).
+- Within the same module's `_lib/`, relative imports are acceptable.
+- Do not import from another module's internals — only from its public-facing entry via its alias.
+
+## Page Structure
+
+A typical page is thin — it renders exactly one component from `_lib/components/`:
+
+```tsx
+// app/[locale]/(protected)/agency/list/page.tsx
+import {ReactNode} from 'react';
+import AgencyList from '@agency/_lib/components/agency-list';
+
+const AgencyListPage = (): ReactNode => {
+	return <AgencyList />;
+};
+
+export default AgencyListPage;
+```
+
+All logic, data fetching, and composition live in `_lib/`, not in `page.tsx`.
+
+## Adding a New Protected Page
+
+Every new protected page requires all five of:
+
+1. Route constant in `_lib/constants/routes.constants.ts`
+2. Permission key in the relevant `user-permissions.constant.ts`
+3. Permission function in `_lib/permissions/` returning `IKbProtectedItem`
+4. Page guard in `[page-folder]/_guards/guard.ts` returning `boolean`
+5. Registration in `_lib/route-guards.ts` inside the module's `IGuards` object
