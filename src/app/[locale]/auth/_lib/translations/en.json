@@ -43,6 +43,27 @@
 		"instructions": "with instructions for resetting your",
 		"go_home": "Go Home",
 		"resetMFA_success": "Multi Factor Code",
-		"resetPassword_success": "Password"
+		"resetPassword_success": "Password",
+		"confirm_password": "Confirm Password",
+		"enter_confirm_password": "Enter password confirmation",
+		"create_password_line": "Create a new <highlight>Password!</highlight>",
+		"create_mfa_line": "Create a new <highlight>Multi Factor Code!</highlight>",
+		"reset_password_note": "Your password must be different from previously used passwords.",
+		"reset_password": "Reset Password",
+		"password_updated_successfully": "Your password has been updated successfully.",
+		"multi_factor_code": "multi-factor code",
+		"mfa_code_note": "Your code must be different from previous used codes.",
+		"mfa_qr_code": "MFA QR Code",
+		"new_code": "New Code",
+		"enter_6_digit_code": "Enter 6-digit code",
+		"confirm_code": "Confirm Code",
+		"confirm_6_digit_code": "Confirm 6-digit code",
+		"confirm_password_should_match": "Should be matched with password",
+		"reset_mfa_cta": "Reset Multi-factor Code",
+		"reset_mfa_success": "Your multi-factor authentication has been reset successfully.",
+		"at_least_8_length": "Password should be at least 8 characters",
+		"password_strength_validation_new": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character",
+		"link_invalid_title": "Invalid or expired link",
+		"link_invalid_desc": "The reset link is expired, already used, or invalid. Please try again."
 	}
 }

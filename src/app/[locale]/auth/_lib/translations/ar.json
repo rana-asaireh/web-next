@@ -41,6 +41,27 @@
 		"instructions": "مع تعليمات لإعادة تعيين",
 		"go_home": "الذهاب للرئيسية",
 		"resetMFA_success": "رمز المصادقة المتعددة",
-		"resetPassword_success": "كلمة المرور"
+		"resetPassword_success": "كلمة المرور",
+		"confirm_password": "تأكيد كلمة المرور",
+		"enter_confirm_password": "أدخل تأكيد كلمة المرور",
+		"create_password_line": "أنشئ <highlight>كلمة المرور!</highlight>",
+		"reset_password_note": "كلمة المرور يجب أن تختلف عن كلمات المرور المستخدمة سابقاً.",
+		"reset_password": "إعادة تعيين كلمة المرور",
+		"password_updated_successfully": "تم تحديث كلمة المرور بنجاح.",
+		"multi_factor_code": "رمز المصادقة المتعددة",
+		"create_mfa_line": "أنشئ <highlight>رمز المصادقة المتعددة!</highlight>",
+		"mfa_code_note": "يجب أن يكون الرمز مختلفاً عن الرموز المستخدمة سابقاً.",
+		"mfa_qr_code": "رمز QR للمصادقة",
+		"new_code": "رمز جديد",
+		"enter_6_digit_code": "أدخل رمزاً من 6 أرقام",
+		"confirm_code": "تأكيد الرمز",
+		"confirm_6_digit_code": "أكد رمز 6 أرقام",
+		"confirm_password_should_match": "يجب أن يتطابق مع كلمة المرور",
+		"reset_mfa_cta": "إعادة تعيين رمز المصادقة المتعددة",
+		"reset_mfa_success": "تمت إعادة تعيين المصادقة المتعددة بنجاح.",
+		"at_least_8_length": "كلمة المرور يجب أن تكون على الأقل 8 أحرف",
+		"password_strength_validation_new": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد و حرف كبير واحد و رقم واحد و حرف خاص واحد",
+		"link_invalid_title": "الرابط غير صالح أو منتهي الصلاحية.",
+		"link_invalid_desc": "رابط إعادة تعيين كلمة المرور منتهي الصلاحية أو تم استخدامه مسبقًا أو غير صحيح. يرجى المحاولة مرة أخرى."
 	}
 }

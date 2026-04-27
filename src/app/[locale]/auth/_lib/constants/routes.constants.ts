@@ -22,10 +22,11 @@ export const ROUTES = {
 	FORGET_PASSWORD_MFA: '/auth/forget-password/mfa',
 	TERMS_AND_CONDITIONS: '/terms-and-conditions',
 	PRIVACY: '/privacy',
-	RESET_PASSWORD: '/reset-password',
+	RESET_PASSWORD: '/auth/reset-password',
 	JOBSEEKER_REGISTER: '/jobseeker-signup',
 	JOBSEEKER_SIGNUP_COMPLETED_CHECKPOINT: '/email-checkpoint/jobseeker-signup',
-	NOT_FOUND: '/404'
+	NOT_FOUND: '/404',
+	RESET_MFA: '/auth/reset-mfa'
 };
 
 // those are routes that can be accessed without authentication
@@ -36,7 +37,8 @@ export const AUTH_ROUTES = [
 	ROUTES.FORGET_PASSWORD,
 	ROUTES.FORGET_PASSWORD_MFA,
 	ROUTES.JOBSEEKER_REGISTER,
-	ROUTES.RESET_PASSWORD
+	ROUTES.RESET_PASSWORD,
+	ROUTES.RESET_MFA
 ];
 
 export const PROTECTED_ROUTES: IGuards = {
