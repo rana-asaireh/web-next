@@ -8,7 +8,7 @@ import {useTranslations} from 'next-intl';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
 import {useEmailLogExport} from '@system-admin/_lib/hooks/email-log/use-email-log-export';
-import {getEmailLogExportToExcelButtonSchema} from '@system-admin/_lib/utils/email-log-schema';
+import {getEmailLogExportToExcelButtonSchema} from '@system-admin/_lib/utils/email-log';
 
 export const EmailLogHeaderButtons = ({isExportEnabled}: {isExportEnabled: boolean}): React.ReactNode => {
 	const t = useTranslations('email_log');

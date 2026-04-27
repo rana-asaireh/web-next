@@ -181,7 +181,7 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			label: t('email_log'),
 			icon: IconMail,
 			route: getRouteWithLocale({route: SYSTEM_ADMIN_ROUTES.EMAIL_LOG}),
-			...SYSTEM_ADMIN_PERMISSIONS.canViewEmailLogTab({user}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewEmailLogPage({user}),
 			routesToActivate: [SYSTEM_ADMIN_ROUTES.EMAIL_LOG]
 		},
 		{

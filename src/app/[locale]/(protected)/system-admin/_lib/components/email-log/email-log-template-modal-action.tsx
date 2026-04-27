@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {ActionIcon} from '@mantine/core';
 import {useDisclosure} from '@mantine/hooks';

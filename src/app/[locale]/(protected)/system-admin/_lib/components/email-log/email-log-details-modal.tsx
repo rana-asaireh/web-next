@@ -5,7 +5,6 @@ import {useTranslations} from 'next-intl';
 import {KbSafeHtml, MODAL_TYPE, TypeModal} from '@bloovo/web-core/ui';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
-import {KbModalFooter} from '@core-adapter/_lib/components/kb-modal/kb-modal-footer';
 import {IEmailLogDetailsModalProps} from '@system-admin/_lib/models/email-log.interface';
 
 export const EmailLogDetailsModal = ({
@@ -23,8 +22,7 @@ export const EmailLogDetailsModal = ({
 				closeIcon: true,
 				type: MODAL_TYPE.INFO as TypeModal,
 				size: 'lg',
-				closeLabel: t('close'),
-				footer: () => <KbModalFooter onCloseModal={onClose} />
+				closeLabel: t('close')
 			}}
 			onCloseModal={onClose}
 			opened={opened}

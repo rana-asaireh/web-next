@@ -2,14 +2,15 @@
 
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {IKbTableBodyRow, IKbTableHead, KbTableLoading} from '@bloovo/web-core/ui';
-import {Stack, Text} from '@mantine/core';
+import {Stack} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
-import {getEmailLogFilterSchema, getEmailLogTableHeaderSchema} from '@system-admin/_lib/utils/email-log-schema';
+import {getEmailLogFilterSchema, getEmailLogTableHeaderSchema} from '@system-admin/_lib/utils/email-log';
 import {EMAIL_LOG_APIS} from '@system-admin/_lib/constants/apis';
 import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
-import {getEmailLogTableRowSchema} from '@system-admin/_lib/utils/email-log-table-row-schema';
+import {getEmailLogTableRowSchema} from '@system-admin/_lib/utils/email-log';
 import {useEmailLogs} from '@system-admin/_lib/hooks/email-log/use-email-logs';
 import {EmailLogHeaderButtons} from '@system-admin/_lib/components/email-log/email-log-header-buttons';
+import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
 
 const EmailLogPage = (): React.ReactNode => {
 	const t = useTranslations('email_log');
@@ -26,9 +27,7 @@ const EmailLogPage = (): React.ReactNode => {
 
 	return (
 		<Stack>
-			<Text size="lg" fw={500}>
-				{t('title')}
-			</Text>
+			<KbBackWithTitle title={t('title')} />
 			<KbPrimaryListLayout
 				headerSecondaryChildren={<EmailLogHeaderButtons isExportEnabled={hasDocs && !isLoadingEmailLogs} />}
 				isLoading={isLoadingEmailLogs}

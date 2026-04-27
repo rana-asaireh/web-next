@@ -3,7 +3,7 @@ import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-ad
 
 export const isAllowedToAccessEmailLogPage = ({user}: {user: IUserFullData}): boolean => {
 	if (!user) return false;
-	const {isVisible = false} = SYSTEM_ADMIN_PERMISSIONS.canViewEmailLogTab({user});
+	const {isVisible = false} = SYSTEM_ADMIN_PERMISSIONS.canViewEmailLogPage({user});
 
 	return isVisible;
 };
