@@ -391,6 +391,8 @@
 		"canceled_jobs_v1": "Canceled Jobs",
 		"transfer_jobs": "Transfer Jobs",
 		"sourcing_jobs": "Sourcing Jobs",
-		"open_vacancies": "Open Vacancies"
+		"open_vacancies": "Open Vacancies",
+		"country_mismatch": "the current country of this candidate does not match the job country, ",
+		"city_mismatch": "the current city of this candidate does not match the job city, "
 	}
 }

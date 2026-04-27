@@ -5,6 +5,7 @@ import {useForm, UseFormReturn} from 'react-hook-form';
 import {IDashboardActivities} from '@dashboard/_lib/models/dashboard-activities.interface';
 import {useState} from 'react';
 import {excludeKeysFormSearchParams} from '@bloovo/web-core/utils';
+import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
 
 export const useDashboardActivities = (): {
 	dashboardActivitiesData?: IDashboardActivities;
@@ -27,11 +28,13 @@ export const useDashboardActivities = (): {
 		searchParams,
 		excludedKeys: ['timeFrame', 'dateFrom', 'dateTo', 'yearly', 'page', 'activity_days_limit']
 	});
-	const queryString = new URLSearchParams({
-		...searchParamsExcluded,
-		activity_days_limit: methods.watch('activity_days_limit'),
-		page: currentPage.toString()
-	}).toString();
+	const queryString = formatDashboardDateParams(
+		new URLSearchParams({
+			...searchParamsExcluded,
+			activity_days_limit: methods.watch('activity_days_limit'),
+			page: currentPage.toString()
+		})
+	).toString();
 
 	const {data: dashboardActivitiesData, isLoading} = useKbFetch<IDashboardActivities>({
 		url: `${API_LINKS.DASHBOARD_ACTIVITIES}?${queryString}`,

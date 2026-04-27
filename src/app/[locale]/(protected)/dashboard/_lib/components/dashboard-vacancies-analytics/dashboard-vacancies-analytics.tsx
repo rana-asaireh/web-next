@@ -3,7 +3,6 @@ import {Box, Divider, Group, ScrollArea, SimpleGrid, Stack, Text, useDirection} 
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
-import {DIRECTIONS} from '@bloovo/web-core/constants';
 import {KbButton, KbInputsRenderer, KbBarChart, KbLegend, KbNoResultWrapper} from '@bloovo/web-core/ui';
 import useDashboardVacanciesAnalytics from '@dashboard/_lib/hooks/use-dashboard-vacancies-analytics';
 
@@ -52,7 +51,7 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 										width: 220
 									}
 								}}
-								data={direction === DIRECTIONS.LTR ? chartData : chartData.reverse()}
+								data={chartData}
 								barProps={{radius: [4, 4, 0, 0], barSize: 30}}
 								w={chartData?.length * 100 + 20}
 								series={[

@@ -1,7 +1,7 @@
 import {IDashboardComponent, IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
 import {arrayMove} from '@dnd-kit/sortable';
 
-export const areAllSectionComponentsPermissionBlocked = ({
+export const hasAccessibleSectionComponent = ({
 	components,
 	hasPermission
 }: {
@@ -11,6 +11,19 @@ export const areAllSectionComponentsPermissionBlocked = ({
 	return !components.some(
 		({required_permissions}) => !required_permissions || hasPermission({requiredPermissions: required_permissions})
 	);
+};
+
+export const getDashboardSectionStretching = ({
+	components,
+	isEditMode
+}: {
+	components: IDashboardComponent[];
+	isEditMode: boolean;
+}): number | null => {
+	const componentsLength = components.length;
+	const visibleCount = isEditMode ? componentsLength : components.filter((component) => !component.is_hidden).length;
+
+	return componentsLength <= 3 && visibleCount < componentsLength ? Math.floor(12 / visibleCount) : null;
 };
 
 export const reorderDashboardSections = ({

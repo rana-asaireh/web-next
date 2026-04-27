@@ -6,11 +6,14 @@ import {
 	IUseDashboardApplicantsAnalysis
 } from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
 
 export const useDashboardApplicantsAnalysis = (): IUseDashboardApplicantsAnalysis => {
 	const searchParams = useSearchParams();
 	const queryString = convertSearchParamsToQueryString({
-		searchParams: Object.fromEntries(searchParams?.entries() || [])
+		searchParams: Object.fromEntries(
+			formatDashboardDateParams(new URLSearchParams(Array.from(searchParams?.entries() || []))).entries()
+		)
 	});
 
 	const {data: applicantsAnalysisData, isLoading} = useKbFetch<IDashboardApplicantsAnalysis>({
