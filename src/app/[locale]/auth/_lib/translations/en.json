@@ -38,8 +38,6 @@
 		"email_sent_msg": "Check your email for a link to reset your password.",
 		"go_to_login": "Go To Log In",
 		"submit": "Submit",
-		"check_your_email": "Check your email for resetting your",
-		"sent_email": "An email has been sent to",
 		"instructions": "with instructions for resetting your",
 		"go_home": "Go Home",
 		"resetMFA_success": "Multi Factor Code",
