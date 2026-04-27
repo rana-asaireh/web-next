@@ -1,0 +1,78 @@
+---
+description: ESLint and Prettier rules enforced as errors in this codebase
+globs: **/*.{ts,tsx,js,jsx}
+alwaysApply: true
+---
+
+# Code Style Rules
+
+All of these are **ESLint errors** — violations block commits via lint-staged.
+
+## TypeScript
+
+- No `any`. Use proper types or generics. `@typescript-eslint/no-explicit-any: error`
+- Every exported function must have an explicit return type. `explicit-module-boundary-types: error`
+- No unused variables. Prefix intentionally unused params with `_` to suppress: `_unused`. `@typescript-eslint/no-unused-vars: error`
+- TypeScript strict mode is on — `noImplicitAny`, `strictNullChecks`, etc. all apply.
+
+## Variables and Control Flow
+
+- No `var`. Use `const` or `let`.
+- No `console.log` — it is an error, not a warning.
+- No `debugger`.
+- No empty functions (use `_` prefixed param if intentionally no-op body needed).
+
+## Imports
+
+- `import/no-unused-modules: error` — every exported symbol must be used somewhere. Do not add dead exports.
+- `import/export: error` — no duplicate exports.
+
+## Formatting (Prettier enforced as ESLint error)
+
+| Rule | Value |
+|---|---|
+| Indentation | Tabs (width 4) |
+| Quotes | Single quotes |
+| Semicolons | Required |
+| Trailing commas | None |
+| Print width | 120 characters |
+| Bracket spacing | `false` — write `{foo}` not `{ foo }` |
+| Bracket same line | `false` — JSX closing `>` on its own line |
+| End of line | auto |
+
+## Blank Lines (padding-line-between-statements — all errors)
+
+These are required blank lines — do not omit them:
+
+```ts
+// blank line required before every return
+const x = 1;
+
+return x;
+
+// blank line required before every function declaration
+const a = 1;
+
+function doSomething() { ... }
+
+// blank line required after the last import before first code
+import {foo} from 'bar';
+
+const x = foo();
+
+// blank line required after directives ('use client', etc.)
+'use client';
+
+import {foo} from 'bar';
+```
+
+## File Length
+
+Maximum 500 lines per file (comments excluded). Split into sub-components or sub-hooks if approaching the limit.
+
+## React
+
+- `react-hooks/rules-of-hooks: error` — hooks must follow the Rules of Hooks.
+- `react-hooks/exhaustive-deps: warn` — keep dependency arrays complete.
+- No `<img>` elements — use Next.js `<Image />` from `next/image`.
+- No `<a>` tags for internal navigation — use Next.js `<Link />`.
