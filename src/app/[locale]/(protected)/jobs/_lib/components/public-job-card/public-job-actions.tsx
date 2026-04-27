@@ -10,7 +10,7 @@ import {isClient} from '@bloovo/web-core/utils';
 import {PUBLIC_JOBS_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {IPublicJobActionsProps} from '@jobs/_lib/models/public-job-search.interface';
 import {stopEventDefaultPropagation} from '@core-adapter/_lib/utils/html-renderer';
-import PublicJobShareModal from './public-job-share-modal';
+import ShareJobModal from '../share-job-modal/share-job-modal';
 
 const PublicJobActions = ({jobId, isApplied, isGuest, showShare, labels}: IPublicJobActionsProps): React.ReactNode => {
 	const [opened, {open, close}] = useDisclosure(false);
@@ -49,7 +49,7 @@ const PublicJobActions = ({jobId, isApplied, isGuest, showShare, labels}: IPubli
 			</Flex>
 
 			<Box onClick={stopEventDefaultPropagation}>
-				<PublicJobShareModal opened={opened} onClose={close} jobId={jobId} url={shareUrl} />
+				<ShareJobModal opened={opened} onClose={close} jobId={jobId} url={shareUrl} />
 			</Box>
 		</>
 	);

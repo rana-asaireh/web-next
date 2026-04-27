@@ -8,7 +8,7 @@ import {useShareJob} from '@jobs/_lib/hooks/use-share-job';
 import {IPublicJobShareModalProps} from '@jobs/_lib/models/public-job-search.interface';
 import {SOCIAL_ICONS_MAP} from '@jobs/_lib/constants/constants';
 
-const PublicJobShareModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url, onClose}): React.ReactNode => {
+const ShareJobModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url, onClose}): React.ReactNode => {
 	const {
 		t,
 		socialOptions,
@@ -112,4 +112,4 @@ const PublicJobShareModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId
 	);
 };
 
-export default PublicJobShareModal;
+export default ShareJobModal;
