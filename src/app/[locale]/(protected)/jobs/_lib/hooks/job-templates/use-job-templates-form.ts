@@ -73,8 +73,8 @@ export const useJobTemplatesForm = ({
 			business_partners: mapAdminsByLevel(data.business_partners, data.org_structure_units),
 			approvers: mapAdminsByLevel(data.approvers, data.org_structure_units),
 			// if years_of_experience_[from/to] is empty set it to null so that BE can detect it as null
-			years_of_experience_from: data.years_of_experience_from || null,
-			years_of_experience_to: data.years_of_experience_to || null,
+			years_of_experience_from: data.years_of_experience_from ?? null,
+			years_of_experience_to: data.years_of_experience_to ?? null,
 			...(templateData ? {_id: templateData._id} : {})
 		};
 		await onFormSubmit({formValue: payload, actionType: templateData ? 'update' : 'create'});
