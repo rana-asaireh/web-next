@@ -6,9 +6,9 @@ import {FormProvider} from 'react-hook-form';
 import {KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import {useResetPassword} from '@auth/_lib/hooks/use-reset-password';
-import ResetPasswordSuccess from './reset-password-success';
+import ResetPasswordSuccess from '../auth-checkpoint/reset-password-success';
 import ResetPasswordInfo from './reset-password-info';
-import ResetAuthInvalidLink from '@auth/_lib/components/reset-password-checkpoint/reset-auth-invalid-link';
+import ResetAuthInvalidLink from '@auth/_lib/components/auth-checkpoint/reset-auth-invalid-link';
 
 const ResetPasswordForm: React.FC<{id: string; token: string; withLogout?: boolean}> = ({id, token, withLogout}) => {
 	const t = useTranslations('auth');
@@ -42,7 +42,7 @@ const ResetPasswordForm: React.FC<{id: string; token: string; withLogout?: boole
 									<KbButton
 										schema={{
 											type: 'submit',
-											label: t('reset_password_cta'),
+											label: t('reset_password'),
 											loading,
 											disabled: loading || !methods.formState.isValid
 										}}

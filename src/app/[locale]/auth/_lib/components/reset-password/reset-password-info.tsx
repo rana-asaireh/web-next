@@ -12,10 +12,13 @@ const ResetPasswordInfo: React.FC = () => {
 		<AuthInfoSection>
 			<Stack ta={{base: 'center', sm: 'start'}} gap={0} py="xl">
 				<Title fz={48} c="black">
-					{t('create_a_new')}{' '}
-					<Text component="span" c="primary.5" fw="normal" inherit>
-						{t('password')}!
-					</Text>
+					{t.rich('create_password_line', {
+						highlight: (chunks) => (
+							<Text component="span" c="primary.5" fw="normal" inherit>
+								{chunks}
+							</Text>
+						)
+					})}
 				</Title>
 				<Text mt="md" fz={18}>
 					{t('reset_password_note')}

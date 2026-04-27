@@ -6,9 +6,9 @@ import {FormProvider} from 'react-hook-form';
 import {KbButton, KbImage} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import {useResetMfa} from '@auth/_lib/hooks/use-reset-mfa';
-import ResetMfaSuccess from './reset-mfa-success';
+import ResetMfaSuccess from '../auth-checkpoint/reset-mfa-success';
 import ResetMfaInfo from './reset-mfa-info';
-import ResetAuthInvalidLink from '@auth/_lib/components/reset-password-checkpoint/reset-auth-invalid-link';
+import ResetAuthInvalidLink from '@auth/_lib/components/auth-checkpoint/reset-auth-invalid-link';
 
 const ResetMfaForm: React.FC<{id: string; token: string}> = ({id, token}) => {
 	const t = useTranslations('auth');

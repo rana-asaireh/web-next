@@ -35,7 +35,7 @@ const ResetAuthInvalidLink = ({errorMessage}: {errorMessage?: string}): React.JS
 					<KbButton
 						schema={{
 							fullWidth: false,
-							label: t('go_to_login'),
+							label: t('go_home'),
 							size: 'lg'
 						}}
 						onClick={() =>
