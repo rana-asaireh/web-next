@@ -39,6 +39,13 @@ export interface IDashboardFormData {
 	job_post?: string;
 	budgeted_year?: string;
 	requested_year?: string;
+	candidate_year?: string;
+	recent_reg_education?: string;
+	recent_reg_date_from?: string | Date;
+	recent_reg_date_to?: string | Date;
+	recent_reg_nationality?: string;
+	recent_reg_country?: string;
+	recent_reg_city?: string;
 }
 
 export interface DashboardDraggableWrapperProps {
@@ -165,6 +172,6 @@ export interface IDashboardJobRequisitionCalculation {
 }
 
 export interface IDashboardYearSelectProps {
-	paramName: keyof Pick<IDashboardFormData, 'budgeted_year' | 'requested_year'>;
+	paramName: keyof Pick<IDashboardFormData, 'budgeted_year' | 'requested_year' | 'candidate_year'>;
 	years?: (string | number)[];
 }

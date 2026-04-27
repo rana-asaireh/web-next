@@ -20,7 +20,8 @@ const DashboardYearSelect = ({paramName, years}: IDashboardYearSelectProps): Rea
 					SWRConfig,
 					options: () => mapYearsToOptions({years}),
 					searchable: false,
-					clearable: true
+					clearable: true,
+					size: 'md'
 				}}
 			/>
 		</Box>

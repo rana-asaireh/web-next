@@ -1,7 +1,7 @@
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {UserType} from '@users/_lib/models/user.type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {isAllowedToAccessDashboardCandidateAnalytics} from '@users/admin/dashboard/candidate-analytics/_guards/guard';
+import {isAllowedToAccessDashboardCandidateAnalytics} from '@dashboard/candidate-analytics/_guards/guard';
 import {isAllowedToAccessDashboardJobAnalytics} from '@dashboard/job-analytics/_guards/guards';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
@@ -9,7 +9,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD: '/admin/dashboard',
 	ADMIN_DASHBOARD_JOB_ANALYTICS: '/dashboard/job-analytics',
-	ADMIN_DASHBOARD_CANDIDATE_ANALYTICS: '/admin/dashboard/candidate-analytics',
+	ADMIN_DASHBOARD_CANDIDATE_ANALYTICS: '/dashboard/candidate-analytics',
 	ADMIN_DASHBOARD_JOB_REQUISITIONS: '/dashboard/job-requisitions',
 	ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH: '/dashboard/job-analytics/top-keywords-searched',
 	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS: '/dashboard/job-analytics/vacancy-details',

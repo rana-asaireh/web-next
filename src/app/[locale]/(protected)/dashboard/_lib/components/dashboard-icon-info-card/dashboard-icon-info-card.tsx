@@ -16,7 +16,7 @@ const DashboardIconInfoCard = ({
 }: IDashboardIconInfoCard): React.ReactNode => {
 	return (
 		<Group wrap="nowrap" align="center" gap="md">
-			{!isLoading && (
+			{!isLoading && Icon && (
 				<ThemeIcon
 					bg={bgIcon || infoColorsArray[1]}
 					c={colorIcon || infoColorsArray[6]}

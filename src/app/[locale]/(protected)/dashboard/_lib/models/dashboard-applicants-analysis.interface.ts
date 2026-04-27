@@ -1,3 +1,4 @@
+import {ComponentType} from 'react';
 import {IAggregationBucket} from '@bloovo/web-core/ui';
 import {ApplicantsAnalysisType} from '@dashboard/_lib/models/dashboard-applicants-analysis.type';
 
@@ -20,7 +21,7 @@ export interface IGenderEntry {
 export interface IGenderAggregation {
 	male: IGenderEntry;
 	female: IGenderEntry;
-	not_specified: IGenderEntry;
+	not_specified?: IGenderEntry;
 }
 
 export interface IDashboardApplicantsAnalysis {
@@ -56,6 +57,17 @@ export interface DashboardApplicantsAnalysisGenderProps {
 	isLoading?: boolean;
 }
 
+export interface IDashboardCandidateRegistrationGenderProps {
+	malePercentage: number;
+	femalePercentage: number;
+	notSpecifiedPercentage: number;
+	jobseekerGender?: IGenderAggregation;
+	applicationGender?: IGenderAggregation;
+	onExport?: () => void;
+	exportLoading?: boolean;
+	isLoading?: boolean;
+}
+
 export interface IUseDashboardApplicantsAnalysis {
 	applicantsAnalysisData: IDashboardApplicantsAnalysis | undefined;
 	isLoading: boolean;
@@ -65,4 +77,19 @@ export interface IGenderPercentages {
 	malePercentage: number;
 	femalePercentage: number;
 	notSpecifiedPercentage: number;
+}
+
+export interface IGenderCardProps {
+	label: string;
+	value: string;
+	icon: ComponentType<{size?: number; color?: string}>;
+	color: string;
+	bgColor: string;
+}
+
+export interface ICustomProgressBarProps {
+	label: string;
+	maleValue: number;
+	femaleValue: number;
+	total: number;
 }

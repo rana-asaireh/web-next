@@ -108,5 +108,37 @@ export const API_LINKS = {
 	JOB_REQUISITIONS_BREAKDOWN: `${BASE}/job-post-data`,
 
 	/** Used by: useDashboardJobRequisitionsLayout – GET/PUT persisted job requisitions layout */
-	JOB_REQUISITIONS_LAYOUT: `/layout/dashboard-job-requisitions`
+	JOB_REQUISITIONS_LAYOUT: `/layout/dashboard-job-requisitions`,
+
+	// ── Candidate Analytics ──────────────────────────────────────────────────
+
+	/** Used by: useDashboardCandidateAnalyticsJobseeker */
+	CANDIDATE_ANALYTICS_JOBSEEKER_DATA: `${BASE}/job-seeker-data`,
+
+	/** Used by: useDashboardCandidateAnalyticsApplications */
+	CANDIDATE_ANALYTICS_APPLICATION_DATA: `${BASE}/job-seeker-application-data`,
+
+	/** Used by: useDashboardCandidateAnalyticsPerJobseeker */
+	CANDIDATE_ANALYTICS_PER_JOBSEEKER_DATA: `${BASE}/job-application-per-job-seeker`,
+
+	/** Used by: useDashboardCandidateAnalyticsAnalysis */
+	CANDIDATE_ANALYTICS_JOBSEEKER_ANALYSIS: `${BASE}/job-seeker-analysis`,
+
+	/** Used by: useDashboardCandidateAnalyticsRecentRegistrations */
+	CANDIDATE_ANALYTICS_RECENT_REGISTRATIONS: `${BASE}/job-seeker-recent-registrations`,
+
+	/** Used by: useDashboardCandidateAnalyticsLayout – GET/PUT persisted candidate analytics layout */
+	CANDIDATE_ANALYTICS_LAYOUT: `/layout/dashboard-candidate-analytics`,
+
+	/** Used by: candidate analytics export – jobseeker analysis bar chart */
+	EXPORT_CANDIDATE_JOBSEEKER_ANALYSIS: `${BASE}/export-job-seeker-analysis`,
+
+	/** Used by: candidate analytics export – recent registrations */
+	EXPORT_CANDIDATE_RECENT_REGISTRATIONS: `${BASE}/export-recent-registrations`,
+
+	/** Used by: candidate analytics export – registration sources */
+	EXPORT_CANDIDATE_REGISTRATION_SOURCES: `${BASE}/export-jobseeker-registrations-sources`,
+
+	/** Used by: candidate analytics export – registration gender */
+	EXPORT_CANDIDATE_REGISTRATION_GENDER: `${BASE}/export-jobseeker-registrations-gender`
 };

@@ -3,7 +3,7 @@ import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessDashboardJobAnalytics} from '@dashboard/job-analytics/_guards/guards';
 import {isAllowedToAccessTopKeywordsSearch} from '@dashboard/job-analytics/top-keywords-searched/_guards/guard';
 import {isAllowedToAccessRecruiterConversions} from '@dashboard/job-analytics/recruiter-conversions/_guards/guard';
-import {isAllowedToAccessDashboardCandidateAnalytics} from '@users/admin/dashboard/candidate-analytics/_guards/guard';
+import {isAllowedToAccessDashboardCandidateAnalytics} from '@dashboard/candidate-analytics/_guards/guard';
 import {isAllowedToAccessDashboardJobRequisitions} from '@users/admin/dashboard/job-requisitions/_guards/guard';
 import {ADMIN_DASHBOARD_ROUTES} from './constants/routes.constants';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
