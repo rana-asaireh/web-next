@@ -1927,7 +1927,7 @@
 		"update_template": "Update Template",
 		"edit_template_details": "Edit Template Details",
 		"template_updated_msg": "Template {name} updated successfully",
-		"stages_builder_title": "Stages builder",
+		"stages_builder_title": "Stages Builder",
 		"template_name_in_language": "Template name in {language}"
 	},
 	"benefits_and_deductions": {
