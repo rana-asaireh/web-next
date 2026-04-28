@@ -47,9 +47,9 @@ export const getSystemCustomizationSideMenuLinks = ({
 }): INavItem[] => [
 	{
 		label: t('filter_customization'),
-		route: SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ALL_JOBS,
+		route: SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ALL_JOB,
 		routesToActivate: [],
-		...SYSTEM_ADMIN_PERMISSIONS.canViewFilterCustomizationPage({user})
+		...SYSTEM_ADMIN_PERMISSIONS.canViewFilterCustomizationAllJobPage({user})
 	},
 	{
 		label: t('job_customization'),

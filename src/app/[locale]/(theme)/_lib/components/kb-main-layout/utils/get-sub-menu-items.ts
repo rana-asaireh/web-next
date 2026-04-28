@@ -29,7 +29,7 @@ export const getSubMenuLinksByRoute = ({
 		'/settings': getSettingsSideMenuLinks({t, user, websiteSettings}),
 		'/jobseeker/courses': getJobseekerCoursesSideMenuLinks({t, user, websiteSettings}),
 		'/jobs': getAdminJobsSideMenuLinks({t, user, websiteSettings}),
-		'/system-admin/filter-customization': getSystemCustomizationSideMenuLinks({t, user}),
+		'/system-admin/filter-customization/all-job': getSystemCustomizationSideMenuLinks({t, user}),
 		'/system-admin/job-customization': getSystemCustomizationSideMenuLinks({t, user}),
 		'/system-admin/cv-customization': getSystemCustomizationSideMenuLinks({t, user}),
 		'/system-admin/form-builder': getSystemFormBuilderSideMenuLinks({t, user, websiteSettings})

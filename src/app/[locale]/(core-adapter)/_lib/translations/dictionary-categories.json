@@ -1055,6 +1055,17 @@
             "name": "Alert Templates"
           }
         }
-	  }
+	  },
+		{
+			"key": "customization",
+			"translations": {
+				"AR": {
+					"name": "المخصص"
+				},
+				"EN": {
+					"name": "Customization"
+				}
+			}
+		}
 	]
 }

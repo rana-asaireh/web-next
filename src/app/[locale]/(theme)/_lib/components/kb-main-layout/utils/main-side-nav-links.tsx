@@ -196,10 +196,13 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('customization'),
 			icon: IconSettings2,
-			route: SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ALL_JOBS,
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ALL_JOB
+			}),
 			...SYSTEM_ADMIN_PERMISSIONS.canViewCustomizationTab({user}),
 			routesToActivate: [
-				SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ALL_JOBS,
+				SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ALL_JOB,
+				SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.MY_JOB,
 				SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ADD_JOB,
 				SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.CV_CUSTOMIZATION
 			]

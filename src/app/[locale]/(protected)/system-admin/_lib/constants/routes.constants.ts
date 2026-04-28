@@ -13,7 +13,8 @@ export const SYSTEM_ADMIN_ROUTES = {
 };
 
 export const SYSTEM_ADMIN_CUSTOMIZATION_ROUTES = {
-	ALL_JOBS: '/system-admin/filter-customization/all-job',
+	ALL_JOB: '/system-admin/filter-customization/all-job',
+	MY_JOB: '/system-admin/filter-customization/my-job',
 	ADD_JOB: '/system-admin/job-customization/add-job',
 	CV_CUSTOMIZATION: '/system-admin/cv-customization',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility'

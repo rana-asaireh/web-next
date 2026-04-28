@@ -34,7 +34,16 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewCustomizationTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		isVisible: isSystemAdmin({userType: user.type})
 	}),
-	canViewFilterCustomizationPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+	canViewFilterCustomizationAllJobPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canViewFilterCustomizationMyJobPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canUpdateFilterCustomizationAllJobPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canUpdateFilterCustomizationMyJobPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewJobCustomizationPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
