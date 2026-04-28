@@ -15,7 +15,7 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	const t = useTranslations('dashboard');
 	const {userLightData} = useCurrentUserContext();
 	const dashboardPage = getRouteWithLocale({route: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS});
-	const vacanciesAnalyticsDetailsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
+	const vacanciesAnalyticsDetailsPageRoute = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
 
 	return (
 		<Stack gap="xl">
@@ -35,7 +35,7 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 				<KbTopSearchPrimaryInput
 					resetConfig={{
 						resetAdvanceFilter: true,
-						redirectionPath: vacanciesAnalyticsDetailsPage,
+						redirectionPath: vacanciesAnalyticsDetailsPageRoute,
 						keepQueryParams: ['vacancy_analysis_type', 'vacancy_analysis_year'],
 						keysToRevalidate: [API_LINKS.VACANCIES_ANALYSIS]
 					}}

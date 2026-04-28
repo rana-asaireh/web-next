@@ -23,21 +23,18 @@ const useDashboardRecruiterConversionsWrapper = ({
 	const recruitmentConversionsParams = new URLSearchParams(queryParams);
 	const {data: recruitmentConversionsData, isLoading: isLoadingRecruitmentConversions} =
 		useKbFetch<IDashboardRecruitmentConversions>({
-			url: `${API_LINKS.RECRUITMENT_CONVERSIONS}?${recruitmentConversionsParams.toString()}`,
-			swrOptions: {
-				revalidateOnMount: true
-			}
+			url: `${API_LINKS.RECRUITMENT_CONVERSIONS}?${recruitmentConversionsParams.toString()}`
 		});
 
-	const pages = recruitmentConversionsData?.records?.totalPages || 0;
 	const {userLightData, userFullData} = useCurrentUserContext();
 	const dashboardPage = getRouteWithLocale({route: DASHBOARD_ROUTES.DASHBOARD(userFullData)});
-	const recruiterConversionsPage = DASHBOARD_ROUTES.RECRUITER_CONVERSIONS(userLightData?.type);
+	const recruiterConversionsPage = getRouteWithLocale({
+		route: DASHBOARD_ROUTES.RECRUITER_CONVERSIONS(userLightData?.type)
+	});
 
 	return {
 		recruitmentConversionsData,
 		isLoadingRecruitmentConversions,
-		pages,
 		page,
 		dashboardPage,
 		recruiterConversionsPage,

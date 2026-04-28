@@ -28,17 +28,17 @@ export const DASHBOARD_ROUTES = {
 	TOP_KEYWORDS_SEARCH: (userType?: UserType | undefined): string => {
 		switch (userType) {
 			case USER_TYPE.ADMIN:
-				return getRouteWithLocale({route: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH});
+				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH;
 			default:
-				return getRouteWithLocale({route: '/dashboard/job-analytics/top-keywords-searched'});
+				return '/dashboard/job-analytics/top-keywords-searched';
 		}
 	},
 	VACANCIES_ANALYTICS_DETAILS: (userType?: UserType | undefined): string => {
 		switch (userType) {
 			case USER_TYPE.ADMIN:
-				return getRouteWithLocale({route: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS});
+				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS;
 			default:
-				return getRouteWithLocale({route: '/dashboard/job-analytics/vacancy-details'});
+				return '/dashboard/job-analytics/vacancy-details';
 		}
 	},
 	RECRUITER_CONVERSIONS: (userType?: UserType | undefined): string => {

@@ -89,10 +89,9 @@ export const DASHBOARD_PERMISSIONS = {
 				screenVisibility: websiteSettings?.screen_visibility,
 				key: SCREEN_KEYS.DASHBOARD
 			}) &&
-			(isSuperAdmin({userPermissions: user.permissions}) ||
-				isSiteManager({
-					user
-				}) ||
+			(isSiteManager({
+				user
+			}) ||
 				isSiteEmployer({
 					user
 				}) ||
@@ -142,8 +141,7 @@ export const DASHBOARD_PERMISSIONS = {
 				screenVisibility: websiteSettings?.screen_visibility,
 				key: SCREEN_KEYS.DASHBOARD
 			}) &&
-			(isSuperAdmin({userPermissions: user.permissions}) ||
-				isSiteManager({user}) ||
+			(isSiteManager({user}) ||
 				isSiteEmployer({user}) ||
 				hasPermissions({
 					userPermissions: user.permissions ?? [],
@@ -169,8 +167,7 @@ export const DASHBOARD_PERMISSIONS = {
 				screenVisibility: websiteSettings?.screen_visibility,
 				key: SCREEN_KEYS.DASHBOARD
 			}) &&
-			(isSuperAdmin({userPermissions: user.permissions}) ||
-				isSiteManager({user}) ||
+			(isSiteManager({user}) ||
 				isSiteEmployer({user}) ||
 				hasPermissions({
 					userPermissions: user.permissions ?? [],
@@ -196,8 +193,7 @@ export const DASHBOARD_PERMISSIONS = {
 				screenVisibility: websiteSettings?.screen_visibility,
 				key: SCREEN_KEYS.DASHBOARD
 			}) &&
-			(isSuperAdmin({userPermissions: user.permissions}) ||
-				isSiteManager({user}) ||
+			(isSiteManager({user}) ||
 				isSiteEmployer({user}) ||
 				hasPermissions({
 					userPermissions: user.permissions ?? [],
