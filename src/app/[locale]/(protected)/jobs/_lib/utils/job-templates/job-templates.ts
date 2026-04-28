@@ -82,8 +82,8 @@ export const formatJobTemplateData = ({
 				functional_area: jobTemplateData?.functional_area?._id,
 				minimum_education: jobTemplateData?.minimum_education?._id,
 				skills: jobTemplateData?.skills?.map(({_id}) => _id) || [],
-				years_of_experience_from: jobTemplateData?.years_of_experience_from || null,
-				years_of_experience_to: jobTemplateData?.years_of_experience_to || null,
+				years_of_experience_from: jobTemplateData?.years_of_experience_from ?? null,
+				years_of_experience_to: jobTemplateData?.years_of_experience_to ?? null,
 				translations: jobTemplateData?.translations || {},
 				languages:
 					jobTemplateData?.languages?.map(({_id, level}) => ({
