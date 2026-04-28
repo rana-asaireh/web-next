@@ -1,0 +1,116 @@
+---
+description: Component patterns, Mantine v8 usage, skeletons, and layout components
+globs: **/*.tsx
+alwaysApply: true
+---
+
+# Component Patterns
+
+## General Shape
+
+Components are functional, exported as named or default exports, with an explicit return type:
+
+```tsx
+'use client'; // only when the component uses hooks, events, or browser APIs
+
+import {ReactNode} from 'react';
+
+export const KbBadge = ({label}: {label: string}): ReactNode => {
+	return <span>{label}</span>;
+};
+```
+
+Server components (no `'use client'`) are the default in App Router. Only add `'use client'` when necessary.
+
+## Mantine v8
+
+This project uses Mantine `8.3.15`. Do not reference Mantine v9 APIs or docs.
+
+- Import components from `@mantine/core`: `Box`, `Stack`, `Group`, `Text`, `Button`, `Modal`, etc.
+- Import hooks from `@mantine/hooks`.
+- Styles are imported at the layout level — do not import Mantine CSS in individual components.
+- Use `@tabler/icons-react` for all icons — do not use other icon libraries.
+- Do not use inline `style={{}}` for layout — use Mantine's `style props` (`p`, `m`, `w`, `h`, `gap`, etc.) or `className` with CSS modules.
+
+## Skeleton Loaders
+
+Every component that fetches data must have a corresponding skeleton loader. The skeleton renders while `isLoading` is true.
+
+Naming: `[feature]-skeleton.tsx` alongside the main component file.
+
+```tsx
+// admin-users-list/admin-user-list-skeleton.tsx
+export const AdminUserListSkeleton = (): ReactNode => {
+	return <Skeleton height={80} radius="md" />;
+};
+
+// admin-users-list/admin-users-list-wrapper.tsx
+const AdminUsersListWrapper = (): ReactNode => {
+	const {data, isLoading} = useKbFetch<User[]>({url: '/be-api/users'});
+
+	if (isLoading) {
+		return <AdminUserListSkeleton />;
+	}
+
+	return <AdminUsersList data={data} />;
+};
+```
+
+## Shared Cross-Module Components
+
+These live in `(core-adapter)/_lib/components/` and are available via `@core-adapter/*`:
+
+| Component | Purpose |
+|---|---|
+| `KbProtected` | Conditionally renders children based on permissions/roles/user type |
+| `KbPagination` | Standard pagination control |
+| `KbTable` | Standard data table |
+| `KbTabs` | Standard tabs |
+| `KbModal` / `KbModalFooter` | Standard modal pattern |
+| `KbBadge` | Status/label badge |
+| `KbBack` / `KbBackWithTitle` | Back navigation |
+| `KbNoResultWrapper` / `KbNoRecordFound` | Empty state display |
+| `KbHtmlRenderer` | Renders sanitized HTML strings |
+| `KbNumberOfListItems` | Shows record count |
+| `KbPrimaryFilterWrapper` / `KbDrawerFilterWrapper` | Filter panel patterns |
+
+## Layout Components (from `@theme/_lib/`)
+
+- `KbProtectedMainLayout` — authenticated page shell (header, side nav, footer)
+- Side navigation is configured per-module via `getSubMenuLinksByRoute`
+- Route groups `(main-layout-with-side-navigation)` and `(base-layout)` control which shell variant a page uses
+
+## Translation in Components
+
+```tsx
+'use client';
+
+import {useTranslations} from 'next-intl';
+
+const MyComponent = (): ReactNode => {
+	const t = useTranslations('jobs'); // namespace matches the translation file key
+
+	return <Text>{t('title')}</Text>;
+};
+```
+
+Translation files (`en.json`, `ar.json`) live in the module's `_lib/translations/`.
+
+## KbProtected Usage
+
+```tsx
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+
+// Simple permission check
+<KbProtected requiredPermissions={['view_jobs']}>
+	<JobsButton />
+</KbProtected>
+
+// Complex condition (permissions + settings + user type combined)
+<KbProtected isVisible={JOBS_PERMISSIONS.canViewJobsPage({user, websiteSettings}).isVisible}>
+	<JobsButton />
+</KbProtected>
+```
+
+Use `isVisible` when the visibility logic is more than a single permission check.
+Use `requiredPermissions` / `requiredRoles` for straightforward checks.
