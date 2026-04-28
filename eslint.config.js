@@ -19,7 +19,6 @@ export default [
 			'**/coverage/**',
 			'next-env.d.ts',
 			'**/test/**',
-			'src/core/ui/components/kb-inputs/kb-editor/languages/**',
 			'**/*.stories.tsx'
 		]
 	},
