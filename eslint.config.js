@@ -7,18 +7,24 @@ import prettierPlugin from 'eslint-plugin-prettier';
 import importPlugin from 'eslint-plugin-import';
 
 export default [
+	// Global ignores: must be a separate object (only `ignores`), otherwise
+	// `eslint .` can still lint generated files under `.next/` etc.
+	{
+		ignores: [
+			'**/.next/**',
+			'**/node_modules/**',
+			'**/public/**',
+			'**/dist/**',
+			'**/build/**',
+			'**/coverage/**',
+			'next-env.d.ts',
+			'**/test/**',
+			'src/core/ui/components/kb-inputs/kb-editor/languages/**',
+			'**/*.stories.tsx'
+		]
+	},
 	{
 		files: ['**/*.{js,jsx,ts,tsx}'],
-
-		ignores: [
-			'node_modules/',
-			'.next/',
-			'public/',
-			'next-env.d.ts',
-			'test/',
-			'src/core/ui/components/kb-inputs/kb-editor/languages/',
-			'*.stories.tsx'
-		],
 
 		languageOptions: {
 			parser: tsParser,
