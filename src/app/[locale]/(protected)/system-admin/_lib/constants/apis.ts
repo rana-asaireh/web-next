@@ -38,3 +38,8 @@ export const SMS_SETTINGS_APIS = {
 	GET_ACTIVE_SMS_SERVICE: '/service-providers/sms_services/active',
 	UPDATE_SMS_SETTINGS: '/technical-settings/sms'
 };
+
+export const EMAIL_LOG_APIS = {
+	GET_EMAIL_LOGS: '/email-logs',
+	EXPORT_EMAIL_LOGS_EXCEL: '/email-logs/export'
+};

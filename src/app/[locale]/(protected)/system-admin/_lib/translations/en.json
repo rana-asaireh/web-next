@@ -47,6 +47,24 @@
 		"name": "Name",
 		"enter": "Enter"
 	},
+	"email_log": {
+		"subject": "Subject",
+		"title": "Email Log",
+		"receiver_name": "Receiver name",
+		"email": "Email",
+		"status": "Status",
+		"sent_at": "Sent at",
+		"actions": "Actions",
+		"select": "Select",
+		"export_to_excel": "Export to Excel",
+		"export_to_excel_success_message": "Email log exported successfully",
+		"export_to_excel_failed_message": "Email log export failed",
+		"pending": "Pending",
+		"failed": "Failed",
+		"delivered": "Delivered",
+		"cancelled": "Cancelled",
+		"close": "Close"
+	},
 	"technical_support": {
 		"technical_support_settings": "Technical Support Settings",
 		"change_email": "Change Email",

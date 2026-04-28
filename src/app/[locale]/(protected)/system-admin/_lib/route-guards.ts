@@ -7,6 +7,7 @@ import {isAllowedToAccessScreenVisibilityPage} from '@system-admin/screen-visibi
 import {isAllowedToAccessSubscriptionExpirySettings} from '@system-admin/subscription-expiry/_guards/guard';
 import {isAllowedToAccessSystemLanguagesPage} from '@system-admin/languages/_guards/guard';
 import {isAllowedToAccessSmsSettingsPage} from '@locale/(protected)/system-admin/sms-settings/_guard/guard';
+import {isAllowedToAccessEmailLogPage} from '@system-admin/email-log/_guard/guard';
 
 export const SYSTEM_ADMIN_GUARDS: IGuards = {
 	[SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT]: (user: IUserFullData) => isAllowedToAccessTechnicalSupportPage({user}),
@@ -15,5 +16,6 @@ export const SYSTEM_ADMIN_GUARDS: IGuards = {
 	[SYSTEM_ADMIN_ROUTES.CURRENCY_RATES]: (user: IUserFullData) => isAllowedToAccessCurrencyExchangePage({user}),
 	[SYSTEM_ADMIN_ROUTES.SUBSCRIPTION_EXPIRY]: (user: IUserFullData) =>
 		isAllowedToAccessSubscriptionExpirySettings({user}),
+	[SYSTEM_ADMIN_ROUTES.EMAIL_LOG]: (user: IUserFullData) => isAllowedToAccessEmailLogPage({user}),
 	[SYSTEM_ADMIN_ROUTES.SMS_SETTINGS]: (user: IUserFullData) => isAllowedToAccessSmsSettingsPage({user})
 };

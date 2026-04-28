@@ -50,8 +50,11 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewCvCustomizationPage: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),
-	canViewEmailLogTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewEmailLogPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canExportEmailLogToExcel: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewScreenVisibilityTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		isVisible: isSystemAdmin({userType: user.type})

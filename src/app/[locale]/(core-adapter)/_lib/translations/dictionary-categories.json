@@ -892,6 +892,17 @@
 			}
 		},
 		{
+			"key": "graduates_search",
+			"translations": {
+				"AR": {
+					"name": "البحث عن الخريجين"
+				},
+				"EN": {
+					"name": "Graduates Search"
+				}
+			}
+		},
+		{
 			"key": "granted_users",
 			"translations": {
 				"AR": {
@@ -1097,6 +1108,17 @@
 				},
 				"EN": {
 					"name": "SMS Settings"
+				}
+			}
+		},
+		{
+			"key": "email_log",
+			"translations": {
+				"AR": {
+					"name": "سجل البريد الإلكتروني"
+				},
+				"EN": {
+					"name": "Email Log"
 				}
 			}
 		}

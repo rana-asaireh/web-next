@@ -109,5 +109,23 @@
 		"auth_token": "رمز المصادقة",
 		"from_number": "الرقم المرسل منه",
 		"select": "اختر"
+	},
+	"email_log": {
+		"subject": "الموضوع",
+		"title": "سجل البريد الإلكتروني",
+		"receiver_name": "اسم المستلم",
+		"email": "البريد الإلكتروني",
+		"status": "الحالة",
+		"sent_at": "تاريخ الإرسال",
+		"actions": "الإجراءات",
+		"select": "اختر",
+		"export_to_excel": "تصدير إلى اكسل",
+		"export_to_excel_success_message": "تم تصدير سجل البريد الإلكتروني بنجاح",
+		"export_to_excel_failed_message": "فشل تصدير سجل البريد الإلكتروني",
+		"pending": "قيد الانتظار",
+		"failed": "فشل",
+		"delivered": "تم الإرسال",
+		"cancelled": "تم الإلغاء",
+		"close": "إغلاق"
 	}
 }

@@ -14,3 +14,9 @@ export const SMS_PROVIDER_FIELDS: Record<SmsServiceProviderName, string[]> = {
 	[SMS_SERVICE_PROVIDER.TWILIO]: ['account_sid', 'auth_token', 'from_number'],
 	[SMS_SERVICE_PROVIDER.UNIFONIC]: ['api_sid', 'api_link']
 };
+export const EMAIL_LOG_STATUS = {
+	PENDING: 'pending',
+	FAILED: 'failed',
+	DELIVERED: 'delivered',
+	CANCELLED: 'cancelled'
+};
