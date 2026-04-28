@@ -58,7 +58,8 @@ Reference: **AGENTS.md** for architecture, naming, and convention details.
 
 - [ ] Client-side data fetching uses `useKbFetch` — not raw `fetch()` or `axios`.
 - [ ] Server-side data fetching uses `fetchServerApi` — and is not called from a client component.
-- [ ] Every component that calls `useKbFetch` has a corresponding skeleton loader rendered on `isLoading`.
+- [ ] `useKbFetch` used directly in a component is only acceptable when the result is consumed as-is (`data`, `isLoading`) with no additional logic, calculations, or shaping. If any logic follows the call, it must be extracted to a hook in `_lib/hooks/`.
+- [ ] Every data-fetching hook has a corresponding skeleton component rendered by the consumer component on `isLoading`.
 
 ## 7. Forms
 
@@ -78,6 +79,19 @@ Reference: **AGENTS.md** for architecture, naming, and convention details.
 - [ ] All user-visible strings come from `useTranslations()` — no hardcoded English strings in JSX.
 - [ ] New translation keys are added to both `en.json` and `ar.json`.
 - [ ] Translation namespace matches the module's `_lib/translations/` file.
+
+## 11. Logic Separation — Critical
+
+This section is the strictest in the review. Every item below is a hard rejection.
+
+- [ ] No function is defined inside a component body that performs business logic, data transformation, calculations, or formatting — it must be in `_lib/utils/`.
+- [ ] No `useKbFetch` or `fetchServerApi` call inside a component — data fetching must be in a dedicated hook in `_lib/hooks/`.
+- [ ] No `useState` inside a component for anything beyond trivial local UI state (modal open flag, active tab). Any state tied to data, user actions, or business logic belongs in a hook.
+- [ ] No `useEffect` of any kind inside a component — all effects live in hooks.
+- [ ] No inline data mapping or transformation inside JSX (e.g., `data.map(item => ({...item, label: ...}))`) — extract to a util function.
+- [ ] No event handler defined inline in a component that contains business logic — the logic must be in a hook, the component only passes the callback.
+- [ ] Hooks do not contain unmanaged side effects or business logic that has no dependency on React state or lifecycle — that belongs in `_lib/utils/`. Hooks may return JSX or React nodes when the pattern requires it.
+- [ ] Utils contain no React hook calls and no side effects — they are pure functions only.
 
 ## 10. Imports
 

@@ -46,6 +46,76 @@ _lib/
 
 Do not create `model/` (singular), `constant/` (singular), or `permessions/` (typo). Those exist in `(core-adapter)` and `(theme)` as known technical debt and must not be replicated.
 
+## Logic Separation — Strictly Enforced
+
+This is critical structural rule. Any violation is an immediate PR rejection — no exceptions.
+
+### The rule
+
+| What the code does | Where it must live |
+|---|---|
+| Stateless logic — pure functions, no hooks, no side effects | `_lib/utils/` |
+| Stateful logic — `useState`, `useEffect`, `useRef`, data fetching with complex logic, event handlers that mutate state | `_lib/hooks/` |
+| JSX structure — rendering, layout, prop passing | `_lib/components/` |
+
+### What components MUST NOT contain
+
+- Any function defined inside the component body that performs business logic, data transformation, calculations, or formatting — move to `_lib/utils/`
+- `useKbFetch` or `fetchServerApi` calls that are followed by complex logic, calculations, or data shaping — extract the whole thing to a hook in `_lib/hooks/`. Simple direct usage with no extra logic is acceptable in the component.
+- `useState` or `useEffect` for anything beyond trivial local UI state (e.g., a modal open/closed boolean)
+- Inline data mapping or transformation inside JSX (e.g., `.map(item => ({...item, label: item.name + ' (' + item.code + ')'}))`)
+- API response shaping or filtering logic
+
+### What hooks MUST NOT contain
+
+- Any complex and not simple and short side effects that are not managed via `useEffect` or a recognised React pattern
+- Business logic that has no dependency on React state or lifecycle — move to `_lib/utils/`
+
+Note: hooks may return JSX or React nodes when the pattern requires it (e.g., a hook that returns a rendered element as part of its API).
+
+### What utils MUST NOT contain
+
+- Any React hook call (`useState`, `useEffect`, `useRef`, `useContext`, etc.)
+- Any side effect (API calls, localStorage writes, timers)
+
+### Wrong vs correct
+
+```tsx
+// WRONG — fetching, state, and logic all inside the component
+const JobsList = (): ReactNode => {
+	const [jobs, setJobs] = useState([]);
+	const [loading, setLoading] = useState(true);
+
+	useEffect(() => {
+		fetch('/be-api/jobs').then(r => r.json()).then(data => {
+			setJobs(data.map(j => ({...j, label: j.title + ' - ' + j.company})));
+			setLoading(false);
+		});
+	}, []);
+
+	const handleDelete = (id: string): void => {
+		fetch(`/be-api/jobs/${id}`, {method: 'DELETE'});
+	};
+
+	if (loading) return <Skeleton />;
+
+	return <>{jobs.map(j => <JobCard key={j.id} job={j} onDelete={handleDelete} />)}</>;
+};
+
+// CORRECT — component only wires and renders
+// _lib/utils/jobs.ts        → mapJobToCard(job)
+// _lib/hooks/use-jobs-list.ts → useJobsList()
+const JobsList = (): ReactNode => {
+	const {jobs, isLoading, handleDelete} = useJobsList();
+
+	if (isLoading) {
+		return <JobsListSkeleton />;
+	}
+
+	return <>{jobs.map(j => <JobCard key={j.id} job={j} onDelete={handleDelete} />)}</>;
+};
+```
+
 ## Import Rules
 
 - **Always use path aliases.** Never use relative imports (`../../`) across module boundaries.

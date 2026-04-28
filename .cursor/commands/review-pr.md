@@ -30,6 +30,9 @@ If there are no violations, write: `No violations found.`
 ### Warnings (should fix, not blocking)
 Same format as violations. Use this section for `warn`-level ESLint rules only (e.g., `react-hooks/exhaustive-deps`).
 
+### Report
+Generate Clear, readable md file report for the violation and why violate and how to fix  
+
 ### Summary
 One sentence: approved or rejected, and why.
 
