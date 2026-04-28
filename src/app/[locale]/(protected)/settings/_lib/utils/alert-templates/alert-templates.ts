@@ -264,7 +264,6 @@ const buildCreatePayload = ({
 		schedule_email_enabled
 	} = formData;
 	const {when, reference_point, days, hours} = formData.schedule_email_config;
-
 	const translations: Record<string, Partial<IAlertTemplatesTranslation>> = {};
 	const sms_translations: Record<string, Partial<IAlertTemplatesTranslation>> = {};
 	const notification_translations: Record<string, Partial<IAlertTemplatesTranslation>> = {};
@@ -276,20 +275,17 @@ const buildCreatePayload = ({
 		const langData = formData[langKey];
 		if (langData) {
 			const {subject, content, sms_content, notification_title, notification_content} = langData ?? {};
-			// Only add email translations if both subject and content are non-empty
 			if (subject && content) {
 				translations[langKey] = {
 					subject: subject,
 					content: content
 				};
 			}
-			// Only add SMS translations if sms_content is non-empty
 			if (sms_content) {
 				sms_translations[langKey] = {
 					sms_content: sms_content
 				};
 			}
-			// Only add notification translations if both title and content are non-empty
 			if (notification_title && notification_content) {
 				notification_translations[langKey] = {
 					notification_title: notification_title,
@@ -298,7 +294,6 @@ const buildCreatePayload = ({
 			}
 		}
 	});
-
 	const payload: Partial<IEmailTemplate> = {
 		name,
 		action,
@@ -320,7 +315,6 @@ const buildCreatePayload = ({
 		delay: delay_enabled ? Number(delay) : null,
 		schedule_email_enabled
 	};
-
 	payload.schedule_email_config = schedule_email_enabled ? {when, reference_point, days, hours} : null;
 
 	return payload;
@@ -377,15 +371,17 @@ const updateCustomTemplateFields = (
 const buildEmailUpdatePayload = ({
 	formData,
 	selectedTemplate,
-	languageTabs
+	languageTabs,
+	defaultLanguage
 }: {
 	formData: IEmailTemplateFormData;
 	selectedTemplate: IEmailTemplate;
 	languageTabs: IKbTab[];
+	defaultLanguage: LANGUAGES_ABBREVIATION;
 }): Partial<IEmailTemplate> => {
 	const {email_enabled, delay_enabled, delay, schedule_email_enabled, name, action} = formData;
 	const {when, reference_point, days, hours} = formData.schedule_email_config;
-
+	const defaultLangData: Partial<IEmailTemplateFields> = formData[defaultLanguage] || formData.EN || {};
 	const translations = buildTranslations(
 		formData,
 		languageTabs,
@@ -393,16 +389,16 @@ const buildEmailUpdatePayload = ({
 		(langData: IEmailTemplateFields) =>
 			langData?.subject && langData?.content ? {subject: langData.subject, content: langData.content} : null
 	);
-
 	const payload: Partial<IEmailTemplate> = {
 		...selectedTemplate,
 		email_enabled,
+		subject: defaultLangData.subject || selectedTemplate.subject,
+		content: defaultLangData.content || selectedTemplate.content,
 		translations: translations as IAlertTemplatesTranslations,
 		delay: calculateDelay(selectedTemplate, delay_enabled, delay),
 		schedule_email_enabled
 	};
 	updateCustomTemplateFields(payload, selectedTemplate, name, action);
-
 	payload.schedule_email_config = schedule_email_enabled ? {when, reference_point, days, hours} : null;
 
 	return payload;
@@ -411,24 +407,26 @@ const buildEmailUpdatePayload = ({
 const buildSmsUpdatePayload = ({
 	formData,
 	selectedTemplate,
-	languageTabs
+	languageTabs,
+	defaultLanguage
 }: {
 	formData: IEmailTemplateFormData;
 	selectedTemplate: IEmailTemplate;
 	languageTabs: IKbTab[];
+	defaultLanguage: LANGUAGES_ABBREVIATION;
 }): Partial<IEmailTemplate> => {
 	const {sms_enabled, delay_enabled, delay, name, action} = formData;
-
+	const defaultLangData: Partial<IEmailTemplateFields> = formData[defaultLanguage] || formData.EN || {};
 	const sms_translations = buildTranslations(
 		formData,
 		languageTabs,
 		(selectedTemplate.sms_translations as Record<string, Partial<IAlertTemplatesTranslation>>) || {},
 		(langData: IEmailTemplateFields) => (langData?.sms_content ? {sms_content: langData.sms_content} : null)
 	);
-
 	const payload: Partial<IEmailTemplate> = {
 		...selectedTemplate,
 		sms_enabled,
+		sms_content: defaultLangData.sms_content || selectedTemplate.sms_content,
 		sms_translations: sms_translations as IAlertTemplatesTranslations,
 		delay: calculateDelay(selectedTemplate, delay_enabled, delay)
 	};
@@ -441,14 +439,16 @@ const buildSmsUpdatePayload = ({
 const buildNotificationUpdatePayload = ({
 	formData,
 	selectedTemplate,
-	languageTabs
+	languageTabs,
+	defaultLanguage
 }: {
 	formData: IEmailTemplateFormData;
 	selectedTemplate: IEmailTemplate;
 	languageTabs: IKbTab[];
+	defaultLanguage: LANGUAGES_ABBREVIATION;
 }): Partial<IEmailTemplate> => {
 	const {notification_enabled, delay_enabled, delay, name, action} = formData;
-
+	const defaultLangData: Partial<IEmailTemplateFields> = formData[defaultLanguage] || formData.EN || {};
 	const notification_translations = buildTranslations(
 		formData,
 		languageTabs,
@@ -458,10 +458,11 @@ const buildNotificationUpdatePayload = ({
 				? {notification_title: langData.notification_title, notification_content: langData.notification_content}
 				: null
 	);
-
 	const payload: Partial<IEmailTemplate> = {
 		...selectedTemplate,
 		notification_enabled,
+		notification_title: defaultLangData.notification_title || selectedTemplate.notification_title,
+		notification_content: defaultLangData.notification_content || selectedTemplate.notification_content,
 		notification_translations: notification_translations as IAlertTemplatesTranslations,
 		delay: calculateDelay(selectedTemplate, delay_enabled, delay)
 	};
@@ -491,18 +492,15 @@ export const buildEmailTemplatePayload = ({
 	if (isAddTemplateMode) {
 		return buildCreatePayload({formData, languageTabs, defaultLanguage, checklistVariables});
 	}
-
 	if (!selectedTemplate) {
 		return {};
 	}
-	// Route to correct payload builder based on alert type
 	if (alertType === 'sms-templates') {
-		return buildSmsUpdatePayload({formData, selectedTemplate, languageTabs});
+		return buildSmsUpdatePayload({formData, selectedTemplate, languageTabs, defaultLanguage});
 	}
-
 	if (alertType === 'notifications-templates') {
-		return buildNotificationUpdatePayload({formData, selectedTemplate, languageTabs});
+		return buildNotificationUpdatePayload({formData, selectedTemplate, languageTabs, defaultLanguage});
 	}
 
-	return buildEmailUpdatePayload({formData, selectedTemplate, languageTabs});
+	return buildEmailUpdatePayload({formData, selectedTemplate, languageTabs, defaultLanguage});
 };
