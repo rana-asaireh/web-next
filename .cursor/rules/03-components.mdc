@@ -22,6 +22,60 @@ export const KbBadge = ({label}: {label: string}): ReactNode => {
 
 Server components (no `'use client'`) are the default in App Router. Only add `'use client'` when necessary.
 
+## What a Component Must and Must Not Do
+
+A component's only job is to **render JSX** and **wire props** between hooks and utils. Nothing else.
+
+### Components MUST NOT contain
+
+- Functions defined in the component body that perform logic, transforms, calculations, or formatting — move to `_lib/utils/`
+- `useKbFetch` or `fetchServerApi` calls followed by complex logic, calculations, or data shaping — extract to a hook in `_lib/hooks/`. A simple direct call with no extra logic is acceptable in the component.
+- `useState` for anything beyond trivial local UI state (modal open flag, active tab index)
+- `useEffect` of any kind — move to a hook in `_lib/hooks/`
+- Inline data mapping or transformation inside JSX expressions
+- Event handler functions defined inline that contain business logic — move the logic to a hook, pass the handler as a prop or callback
+
+### Components MUST only
+
+- Call hooks that live in `_lib/hooks/` and destructure their return values
+- Call pure functions that live in `_lib/utils/` for display formatting
+- Use `useKbFetch` directly only when there is no additional logic — just consuming `data` and `isLoading` as-is
+- Pass data and callbacks to child components as props
+- Render conditional UI based on `isLoading`, `error`, or data presence returned from hooks
+
+### Strict examples
+
+```tsx
+// WRONG — logic, fetching, and state all inside the component
+const AgencyList = (): ReactNode => {
+	const [agencies, setAgencies] = useState([]);
+
+	useEffect(() => {
+		fetch('/be-api/agencies').then(r => r.json()).then(setAgencies);
+	}, []);
+
+	const formatted = agencies.map(a => ({
+		...a,
+		displayName: a.name.toUpperCase() + ' (' + a.code + ')'
+	}));
+
+	return <>{formatted.map(a => <div key={a.id}>{a.displayName}</div>)}</>;
+};
+
+// CORRECT
+// formatAgencyDisplayName(agency) lives in _lib/utils/agency.ts
+// useAgencyList() lives in _lib/hooks/use-agency-list.ts
+const AgencyList = (): ReactNode => {
+	const {agencies, isLoading} = useAgencyList();
+
+	if (isLoading) {
+		return <AgencyListSkeleton />;
+	}
+
+	return <>{agencies.map(a => <AgencyCard key={a.id} agency={a} />)}</>;
+};
+```
+
 ## Mantine v8
 
 This project uses Mantine `8.3.15`. Do not reference Mantine v9 APIs or docs.
@@ -39,20 +93,27 @@ Every component that fetches data must have a corresponding skeleton loader. The
 Naming: `[feature]-skeleton.tsx` alongside the main component file.
 
 ```tsx
+// hooks/use-admin-users-list.ts  ← fetching lives in the hook, NOT the component
+const useAdminUsersList = (): {users: User[]; isLoading: boolean} => {
+	const {data, isLoading} = useKbFetch<User[]>({url: '/be-api/users'});
+
+	return {users: data ?? [], isLoading};
+};
+
 // admin-users-list/admin-user-list-skeleton.tsx
 export const AdminUserListSkeleton = (): ReactNode => {
 	return <Skeleton height={80} radius="md" />;
 };
 
-// admin-users-list/admin-users-list-wrapper.tsx
+// admin-users-list/admin-users-list-wrapper.tsx  ← component only wires and renders
 const AdminUsersListWrapper = (): ReactNode => {
-	const {data, isLoading} = useKbFetch<User[]>({url: '/be-api/users'});
+	const {users, isLoading} = useAdminUsersList();
 
 	if (isLoading) {
 		return <AdminUserListSkeleton />;
 	}
 
-	return <AdminUsersList data={data} />;
+	return <AdminUsersList users={users} />;
 };
 ```
 
