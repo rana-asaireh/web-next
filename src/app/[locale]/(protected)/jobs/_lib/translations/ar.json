@@ -28,9 +28,7 @@
 		"share_via_email_msg": "تمت مشاركة الوظيفة بنجاح عبر البريد الإلكتروني.",
 		"copied_v2": "تم النسخ",
 		"comma_v4": "، ",
-		"select": "اختر",
-		"email_required": "البريد الإلكتروني مطلوب",
-		"invalid_email": "البريد الإلكتروني غير صحيح"
+		"select": "اختر"
 	},
 	"hiring_process": {}
 }

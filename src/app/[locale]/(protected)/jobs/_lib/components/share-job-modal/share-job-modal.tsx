@@ -28,8 +28,8 @@ const ShareJobModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url,
 		isLoggedIn,
 		showEmailIcon,
 		isAllShareOptionsOff,
-		setEmail,
 		emailError,
+		setEmail,
 		handleSocialShare,
 		handleEmailShare
 	} = useShareJob({jobId, url, onClose});
@@ -41,7 +41,14 @@ const ShareJobModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url,
 	};
 
 	return (
-		<KbModal modalSchema={modalSchema} opened={opened} onCloseModal={onClose}>
+		<KbModal
+			modalSchema={modalSchema}
+			opened={opened}
+			onCloseModal={() => {
+				onClose();
+				setEmail('');
+			}}
+		>
 			<Stack gap="lg" p="md">
 				{socialOptions.length > 0 && (
 					<Box bg="gray.0" p="xl" style={{borderRadius: '16px'}}>
@@ -98,6 +105,8 @@ const ShareJobModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url,
 						>
 							<Flex align="stretch">
 								<TextInput
+									id="email"
+									name="email"
 									placeholder={t('email')}
 									value={email}
 									onChange={(e) => setEmail(e.currentTarget.value)}
@@ -105,7 +114,6 @@ const ShareJobModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url,
 									px="md"
 									styles={{input: {height: '100%', minHeight: '2.7rem'}}}
 									style={{flex: 1}}
-									error={!!emailError}
 								/>
 								<Divider orientation="vertical" />
 								<Box w="30%">

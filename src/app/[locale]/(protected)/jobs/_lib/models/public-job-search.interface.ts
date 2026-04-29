@@ -120,7 +120,7 @@ export interface IUsePublicJobShareModalResult {
 	t: ITranslateFunction;
 	socialOptions: ISocialShareOption[];
 	email: string;
-	emailError: string | null;
+	emailError?: string;
 	isSubmitting: boolean;
 	isLoggedIn: boolean;
 	showEmailIcon: boolean;
