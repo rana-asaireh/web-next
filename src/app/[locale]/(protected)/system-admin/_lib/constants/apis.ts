@@ -9,4 +9,6 @@ export const SUBSCRIPTION_EXPIRY_APIS = {
 	UPDATE_SUBSCRIPTION_EXPIRY: '/technical-settings/subscription-expiry'
 };
 
-export const CUSTOMIZATION_APIS = {};
+export const CUSTOMIZATION_APIS = {
+	FIELD_CUSTOMIZATION: '/field-customization'
+};

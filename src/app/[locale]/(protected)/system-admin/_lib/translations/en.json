@@ -28,6 +28,13 @@
 		"enter": "Enter"
 	},
 	"customization": {
-		
+		"job_seeker_filter_configuration": "Job Seeker - Filter Configuration",
+		"all_jobs": "All Job",
+		"my_jobs": "My Job",
+		"included_fields": "Included Fields",
+		"excluded_fields": "Excluded Fields",
+		"update_changes": "Update Changes",
+		"updated_successfully_message": "Updated Successfully",
+		"failed_to_update_message": "Update Failed"
 	}
 }
