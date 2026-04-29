@@ -1,6 +1,6 @@
 'use client';
 
-import {Stack, ScrollArea} from '@mantine/core';
+import {Stack, ScrollArea, Box} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useDashboardAnalyticsModal} from '@dashboard/_lib/hooks/dashboard-analytics-modal/use-dashboard-analytics-modal';
 import {IDashboardAnalyticsModalProps} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
@@ -41,34 +41,36 @@ const DashboardAnalyticsModal = ({schema, params, opened, onClose}: IDashboardAn
 			opened={opened}
 			setOpened={onClose}
 		>
-			<ScrollArea styles={{content: {minWidth: '100%'}}}>
-				<Stack>
-					<AnalyticsModalToolbar
-						schema={schema}
-						params={params}
-						sortOrder={sortOrder}
-						filterValues={filterValues}
-						resolvedFilters={resolvedFilters}
-						exportUrl={exportUrl}
-						onSearch={handleSearch}
-						onSortChange={handleSortChange}
-						onFilterChange={handleFilterChange}
-						onReset={handleReset}
-					/>
+			<Box pos="sticky" top={0} bg="white" pb="md" style={{zIndex: 10}}>
+				<AnalyticsModalToolbar
+					schema={schema}
+					params={params}
+					sortOrder={sortOrder}
+					filterValues={filterValues}
+					resolvedFilters={resolvedFilters}
+					exportUrl={exportUrl}
+					onSearch={handleSearch}
+					onSortChange={handleSortChange}
+					onFilterChange={handleFilterChange}
+					onReset={handleReset}
+				/>
+			</Box>
 
+			<Stack>
+				<ScrollArea styles={{content: {minWidth: '100%'}}} type="auto" offsetScrollbars>
 					<AnalyticsModalTable isLoading={isLoading} tableHead={tableHead} tableRows={tableRows} />
+				</ScrollArea>
 
-					<AnalyticsModalPagination
-						page={page}
-						totalPages={totalPages}
-						isLoading={isLoading}
-						canGoNext={canGoNext}
-						canGoPrev={canGoPrev}
-						onNext={handleNextPage}
-						onPrev={handlePrevPage}
-					/>
-				</Stack>
-			</ScrollArea>
+				<AnalyticsModalPagination
+					page={page}
+					totalPages={totalPages}
+					isLoading={isLoading}
+					canGoNext={canGoNext}
+					canGoPrev={canGoPrev}
+					onNext={handleNextPage}
+					onPrev={handlePrevPage}
+				/>
+			</Stack>
 		</KbModal>
 	);
 };

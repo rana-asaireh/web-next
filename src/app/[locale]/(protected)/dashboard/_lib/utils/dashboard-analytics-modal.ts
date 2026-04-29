@@ -3,6 +3,7 @@ import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {IModalColumnDef} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import {DropdownApiData, DropdownItem} from '@dashboard/_lib/models/common.types';
+import {formatDate} from '@bloovo/web-core/utils';
 
 export const buildModalTableRows = ({
 	rows,
@@ -16,17 +17,21 @@ export const buildModalTableRows = ({
 	if (!rows.length) return undefined;
 
 	return rows.map((row) =>
-		resolvedColumns.map(({key, render}) => {
+		resolvedColumns.map(({key, render, isDate}) => {
 			if (render) {
 				return {key, value: render(row, locale)};
 			}
-			const text = String(row[key] ?? '');
+			let text = String(row[key] ?? '');
+
+			if (isDate && text) {
+				text = formatDate({dateString: text, locale: locale.toUpperCase()});
+			}
 
 			return {
 				key,
 				value: React.createElement(KbTruncatedText, {
 					tooltipText: text || '—',
-					textSchema: {size: 'md', c: 'misc.4', maw: 150},
+					textSchema: {size: 'md', c: 'misc.4', maw: 180},
 					children: text || '—'
 				})
 			};

@@ -15,7 +15,7 @@ import {
 	DASHBOARD_JOB_SECTIONS
 } from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
-import {formatDate, toRecord, toArray, getTranslation} from './dashboard-schemas-shared-methods';
+import {toRecord, toArray, getTranslation} from './dashboard-schemas-shared-methods';
 import {resolveDashboardTitle} from '@dashboard/_lib/utils/dashboard';
 
 const baseColumns: IModalColumnDef[] = [
@@ -25,8 +25,8 @@ const baseColumns: IModalColumnDef[] = [
 	{key: 'city', headerKey: 'city'},
 	{key: 'org_structure', headerKey: 'org_structure'},
 	{key: 'number_of_vacancies', headerKey: 'number_of_vacancies'},
-	{key: 'creation_date', headerKey: 'job_creation_date'},
-	{key: 'expiration_date', headerKey: 'job_expiration_date'},
+	{key: 'creation_date', headerKey: 'job_creation_date', isDate: true},
+	{key: 'expiration_date', headerKey: 'job_expiration_date', isDate: true},
 	{
 		key: 'job_details',
 		headerKey: 'job_details',
@@ -112,8 +112,8 @@ const mapJobDetailHit = ({
 							: ''
 				}
 			: {}),
-		creation_date: formatDate({dateStr: (src.created_at ?? src.creation_date) as string}),
-		expiration_date: formatDate({dateStr: (extraDetails.expiry_date ?? src.expiration_date) as string}),
+		creation_date: (src.created_at ?? src.creation_date) as string,
+		expiration_date: (extraDetails.expiry_date ?? src.expiration_date) as string,
 		...(isVacancyStats && jobStatus === DASHBOARD_JOB_STATUS.PUBLISHED
 			? {
 					status: (() => {

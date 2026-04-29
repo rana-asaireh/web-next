@@ -9,6 +9,7 @@ export interface IModalColumnDef {
 	key: string;
 	headerKey: string;
 	fitContent?: boolean;
+	isDate?: boolean;
 	render?: (row: Record<string, unknown>, locale: string) => React.ReactNode;
 }
 

@@ -13,6 +13,7 @@ import DashboardDraggableWrapper from '@dashboard/_lib/components/dashboard-drag
 import {DashboardJobDetailsProps} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
 import DashboardJobDetailsView from './dashboard-job-details-view';
 import {getStatConfigs} from '@dashboard/_lib/utils/dashboard-job-details';
+import {formatNumber} from '@bloovo/web-core/utils';
 
 const DashboardJobDetails = ({
 	isEditMode = false,
@@ -61,7 +62,7 @@ const DashboardJobDetails = ({
 							>
 								<KbStatisticCard
 									label={config.titleKey}
-									value={data ? config.getValue(data).toString() : '0'}
+									value={data ? formatNumber({value: config.getValue(data)}) : '0'}
 									RightIcon={config.icon}
 									iconSize="28"
 									cardThemeColor="var(--mantine-color-primary-4)"

@@ -37,7 +37,7 @@ const DashboardIconInfoCard = ({
 
 				{!isLoading && (
 					<Tooltip withArrow multiline maw={300} label={title} position="top" className="word-break-all">
-						<Text fz="14" c="dark.9" w="fit-content" maw="100%" truncate="end" lh={1.1}>
+						<Text fz="14" c="dark.9" w="fit-content" maw="100%" truncate="end">
 							{title}
 						</Text>
 					</Tooltip>

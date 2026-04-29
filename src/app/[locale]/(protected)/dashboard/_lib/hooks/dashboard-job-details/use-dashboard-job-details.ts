@@ -6,13 +6,10 @@ import {
 	IUseDashboardJobDetails
 } from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
 import {IDashboardApplicantsAnalysis} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
-import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
 
 export const useDashboardJobDetails = (): IUseDashboardJobDetails => {
 	const searchParams = useSearchParams();
-	const queryString = formatDashboardDateParams(
-		new URLSearchParams(Array.from(searchParams?.entries() || []))
-	).toString();
+	const queryString = new URLSearchParams(Array.from(searchParams?.entries() || [])).toString();
 
 	const {data: jobsBreakdownData, isLoading: isLoadingJobs} = useKbFetch<IDashboardJobBreakdown>({
 		url: `${API_LINKS.JOBS_BREAKDOWN}?${queryString}`,

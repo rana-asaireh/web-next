@@ -125,5 +125,8 @@ export const DASHBOARD_PERMISSIONS = {
 	}),
 	canExportDashboardReport: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW_EXPORT_TO_EXCEL]
+	}),
+	canFilterDashboard: (): IKbProtectedItem => ({
+		requiredPermissions: [USER_PERMISSIONS.DASHBOARD_FILTER_CONTROL]
 	})
 };

@@ -19,7 +19,7 @@ const useTopKeywordsSearchWrapper = ({
 		page: '1',
 		...searchParams
 	};
-	const topKeywordsParams = new URLSearchParams(queryParams);
+	const topKeywordsParams = new URLSearchParams(queryParams as Record<string, string>);
 	const {data: topKeywordsData, isLoading: isLoadingTopKeywords} = useKbFetch<IDashboardTopKeywordsSearch>({
 		url: `${API_LINKS.CANDIDATE_SEARCH}?${topKeywordsParams.toString()}`,
 		swrOptions: {

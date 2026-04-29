@@ -15,15 +15,27 @@ export const hasAccessibleSectionComponent = ({
 
 export const getDashboardSectionStretching = ({
 	components,
-	isEditMode
+	isEditMode,
+	hasPermission
 }: {
 	components: IDashboardComponent[];
 	isEditMode: boolean;
+	hasPermission: (args: {requiredPermissions: string[]}) => boolean;
 }): number | null => {
 	const componentsLength = components.length;
-	const visibleCount = isEditMode ? componentsLength : components.filter((component) => !component.is_hidden).length;
+	const visibleCount = isEditMode
+		? componentsLength
+		: components.filter((component) => {
+				const isAccessible =
+					!component.required_permissions ||
+					hasPermission({requiredPermissions: component.required_permissions});
 
-	return componentsLength <= 3 && visibleCount < componentsLength ? Math.floor(12 / visibleCount) : null;
+				return !component.is_hidden && isAccessible;
+			}).length;
+
+	return componentsLength <= 3 && visibleCount < componentsLength && visibleCount > 0
+		? Math.floor(12 / visibleCount)
+		: null;
 };
 
 export const reorderDashboardSections = ({

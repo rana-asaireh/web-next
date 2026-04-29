@@ -1,13 +1,5 @@
+import {formatDate as formatDateCore} from '@bloovo/web-core/utils';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
-
-export const formatDate = ({dateStr}: {dateStr?: string}): string => {
-	if (!dateStr) return '';
-	try {
-		return new Date(dateStr).toLocaleDateString('en-GB');
-	} catch {
-		return dateStr;
-	}
-};
 
 export const toRecord = (val: unknown): IRawApiData =>
 	val && typeof val === 'object' && !Array.isArray(val) ? (val as IRawApiData) : {};
@@ -25,12 +17,12 @@ export const getRemainingDays = ({joiningDateStr}: {joiningDateStr?: string}): s
 	return diffDays > 0 ? String(diffDays) : '';
 };
 
-export const getInductionDate = ({joiningDateStr}: {joiningDateStr?: string}): string => {
+export const getInductionDate = ({joiningDateStr, locale}: {joiningDateStr?: string; locale?: string}): string => {
 	if (!joiningDateStr) return '';
 	const joiningDate = new Date(joiningDateStr);
 	joiningDate.setDate(joiningDate.getDate() + 1);
 
-	return formatDate({dateStr: joiningDate.toISOString()});
+	return formatDateCore({dateString: joiningDate.toISOString(), locale: (locale || 'EN').toUpperCase()});
 };
 
 export const getTranslation = (translations: unknown, locale: string): IRawApiData =>

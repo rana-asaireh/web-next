@@ -104,6 +104,7 @@
 		"published_on": "تم النشر بتاريخ",
 		"stage": "في مرحلة",
 		"no_data_available": "لا توجد بيانات متاحة",
+		"no_permission_to_view": "لا تملك صلاحية لعرض هذا المكون",
 		"view_details": "عرض التفاصيل",
 		"link_has_expired": "انتهت صلاحية الرابط",
 		"your_email_confirmation_link_already_expired": "رابط تأكيد بريدك الإلكتروني قد تم استخدامه بالفعل وانتهت صلاحيته.",

@@ -12,6 +12,7 @@ import {
 	IconProps
 } from '@tabler/icons-react';
 import {ComponentType} from 'react';
+import {ISectionAndLabelColor} from '@dashboard/_lib/models/dashboard-progress-with-legend.interface';
 
 export const ANALYTICS_MODAL_DEFAULT_PAGE = 1;
 export const ANALYTICS_MODAL_DEFAULT_SORT = 'desc';
@@ -131,3 +132,22 @@ export const PROCESS_LOG_DOCUMENT_COMMENT_KEYS = new Set([
 ]);
 
 export const DASHBOARD_FILTER_DATE_PARAMS_TO_FORMAT = ['posted_from', 'posted_to'];
+
+export const DASHBOARD_PROGRESS_COLORS: ISectionAndLabelColor = {
+	0: {
+		sectionColor: 'color-mix(in srgb, var(--mantine-color-primary-filled), #0000 80%)',
+		labelColor: '#000'
+	},
+	1: {
+		sectionColor: 'color-mix(in srgb, var(--mantine-color-primary-filled), #0000 70%)',
+		labelColor: '#000'
+	},
+	2: {
+		sectionColor: 'color-mix(in srgb, var(--mantine-color-primary-filled), #0000 60%)',
+		labelColor: '#000'
+	},
+	3: {
+		sectionColor: 'color-mix(in srgb, var(--mantine-color-primary-filled), #0000 50%)',
+		labelColor: '#000'
+	}
+};

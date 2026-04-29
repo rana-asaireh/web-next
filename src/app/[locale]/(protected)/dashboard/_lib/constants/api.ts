@@ -47,7 +47,7 @@ export const API_LINKS = {
 	RECRUITMENT_PROCESS: `${BASE}/recruitment-process`,
 
 	/** Used by: useDashboardJobPostSearch */
-	JOB_POST_SEARCH: `${BASE}/job-post-search`,
+	JOB_POST_SEARCH: `${BASE}/job-post-search?limit=30`,
 
 	/** Used by: useDashboardOffers */
 	OFFERS: `${BASE}/offers`,

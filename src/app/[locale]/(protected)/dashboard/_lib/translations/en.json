@@ -104,6 +104,7 @@
 		"published_on": "published on",
 		"view_details": "View Details",
 		"no_data_available": "No Data Available",
+		"no_permission_to_view": "No permission to view this component",
 		"stage": "Stage",
 		"link_has_expired": "Link has expired",
 		"your_email_confirmation_link_already_expired": "Your email confirmation link has already been used and is expired.",

@@ -20,7 +20,9 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 	const t = useTranslations('dashboard');
 	const router = useRouter();
 	const pathname = usePathname();
-	const queryString = convertSearchParamsToQueryString({searchParams});
+	const queryString = convertSearchParamsToQueryString({
+		searchParams: searchParams as Record<string, string>
+	});
 	const page = Number(searchParams.page) || 1;
 
 	const {
