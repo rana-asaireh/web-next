@@ -42,6 +42,7 @@ export interface IUseLogoutReturn {
 
 export interface IUseIntegrationSettingsReturn {
 	loading: boolean;
+	microsoftAuth: {access_token?: string; refresh_token?: string; at: string} | undefined;
 	redirectToMicrosoftLogin: () => void;
 	revokeMicrosoftAuth: () => Promise<void>;
 }
