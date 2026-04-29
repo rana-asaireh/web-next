@@ -28,7 +28,6 @@
 		"enter": "Enter"
 	},
 	"customization": {
-		"cv_customization": "CV Customization",
 		"required_fields": "Required Fields",
 		"optional_fields": "Optional Fields",
 		"update_changes": "Update Changes",

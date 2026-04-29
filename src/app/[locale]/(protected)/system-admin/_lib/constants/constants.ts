@@ -1,1 +1,3 @@
-export const CV_CUSTOMIZATION_TYPE = 'upload_cv';
+export const FIELD_CUSTOMIZATION_TYPES = {
+	CV: 'upload_cv'
+};

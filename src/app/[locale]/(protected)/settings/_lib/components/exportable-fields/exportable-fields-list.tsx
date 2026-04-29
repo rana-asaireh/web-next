@@ -28,7 +28,7 @@ const ExportableFieldsList = ({
 	setFields?: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	onReorder?: (items: IExportableField[]) => void;
 }): ReactNode => {
-	const isStacked = useMediaQuery(`(max-width: ${SCREEN_BREAK_POINTS.sm})`);
+	const isSmallScreen = useMediaQuery(`(max-width: ${SCREEN_BREAK_POINTS.sm})`);
 
 	const renderedFieldsList = useMemo(() => {
 		if (withActions) {
@@ -72,7 +72,7 @@ const ExportableFieldsList = ({
 				</Title>
 			</Card>
 
-			{isStacked ? (
+			{isSmallScreen ? (
 				<ScrollArea.Autosize mah="40vh">{renderedFieldsList}</ScrollArea.Autosize>
 			) : (
 				<ScrollArea h="80vh">{renderedFieldsList}</ScrollArea>

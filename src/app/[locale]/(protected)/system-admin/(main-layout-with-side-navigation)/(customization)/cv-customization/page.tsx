@@ -10,12 +10,16 @@ import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected
 import ExportableFieldsList from '@settings/_lib/components/exportable-fields/exportable-fields-list';
 import ExportableFieldsListActions from '@settings/_lib/components/exportable-fields/exportable-fields-list-actions';
 import {useExportableFieldsListActions} from '@settings/_lib/hooks/exportable-fields/use-exportable-fields-list-actions';
-import {useCvCustomization} from '@system-admin/_lib/hooks/customization/use-cv-customization';
-import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {useCustomization} from '@system-admin/_lib/hooks/customization/use-customization';
+import {FIELD_CUSTOMIZATION_TYPES} from '@system-admin/_lib/constants/constants';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {SYSTEM_ADMIN_PERMISSIONS} from '@system-admin/_lib/permissions/system-admin.permissions';
+import {useCurrentUserContext} from '@providers/current-user-provider';
 
 const CvCustomizationWrapperPage = (): ReactNode => {
 	const t = useTranslations('customization');
 	const methods = useZodForm({inputSchema: []});
+	const {userFullData: user} = useCurrentUserContext();
 
 	const {
 		includedList,
@@ -24,8 +28,8 @@ const CvCustomizationWrapperPage = (): ReactNode => {
 		isSavingChanges,
 		setIncludedList,
 		setExcludedList,
-		updateCvCustomization
-	} = useCvCustomization({t});
+		updateCustomization
+	} = useCustomization({t, type: FIELD_CUSTOMIZATION_TYPES.CV});
 
 	const {excludeAll, excludeSelected, includeSelected, includeAll, hasSelectedIncluded, hasSelectedExcluded} =
 		useExportableFieldsListActions({
@@ -67,14 +71,14 @@ const CvCustomizationWrapperPage = (): ReactNode => {
 				</GridCol>
 			</Grid>
 			<Flex mt="lg" justify="flex-end">
-				<KbProtected allowedUserTypes={[USER_TYPE.SYSTEM]}>
+				<KbProtected {...SYSTEM_ADMIN_PERMISSIONS.canUpdateCvCustomizationPage({user: user as IUserFullData})}>
 					<KbButton
 						schema={{
 							fullWidth: false,
 							label: t('update_changes'),
 							loading: isSavingChanges
 						}}
-						onClick={updateCvCustomization}
+						onClick={updateCustomization}
 					/>
 				</KbProtected>
 			</Flex>

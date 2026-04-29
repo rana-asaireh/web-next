@@ -2,15 +2,15 @@ import {IExportableField} from '@settings/_lib/models/exportable-fields.interfac
 import React from 'react';
 import {Errors} from '@bloovo/web-core/models';
 
-export interface IFieldCustomizationField extends IExportableField {
+export interface IFieldCustomization extends IExportableField {
 	is_visible?: boolean;
 }
 
 export interface IFieldCustomizationResponse {
-	docs: IFieldCustomizationField[];
+	docs: IFieldCustomization[];
 }
 
-export interface IUseCvCustomizationReturn {
+export interface IUseCustomizationReturn {
 	includedList: IExportableField[];
 	excludedList: IExportableField[];
 	error: Errors | null;
@@ -18,5 +18,5 @@ export interface IUseCvCustomizationReturn {
 	isSavingChanges: boolean;
 	setIncludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	setExcludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
-	updateCvCustomization: () => Promise<void>;
+	updateCustomization: () => Promise<void>;
 }

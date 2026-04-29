@@ -6,13 +6,9 @@ import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {CUSTOMIZATION_APIS} from '@system-admin/_lib/constants/apis';
 import {IExportableField} from '@settings/_lib/models/exportable-fields.interface';
-import {
-	IFieldCustomizationResponse,
-	IUseCvCustomizationReturn
-} from '@system-admin/_lib/models/customization.interface';
-import {CV_CUSTOMIZATION_TYPE} from '@system-admin/_lib/constants/constants';
+import {IFieldCustomizationResponse, IUseCustomizationReturn} from '@system-admin/_lib/models/customization.interface';
 
-export const useCvCustomization = ({t}: {t: ITranslateFunction}): IUseCvCustomizationReturn => {
+export const useCustomization = ({t, type}: {t: ITranslateFunction; type: string}): IUseCustomizationReturn => {
 	const [includedList, setIncludedList] = useState<IExportableField[]>([]);
 	const [excludedList, setExcludedList] = useState<IExportableField[]>([]);
 	const [isSavingChanges, setIsSavingChanges] = useState(false);
@@ -21,8 +17,9 @@ export const useCvCustomization = ({t}: {t: ITranslateFunction}): IUseCvCustomiz
 		isLoading: isLoadingFields,
 		error
 	} = useKbFetch<IFieldCustomizationResponse>({
-		url: `${CUSTOMIZATION_APIS.FIELD_CUSTOMIZATION}?type=${CV_CUSTOMIZATION_TYPE}&status=active&limit=4000&sort=order:asc`
+		url: `${CUSTOMIZATION_APIS.FIELD_CUSTOMIZATION}?type=${type}&status=active&limit=4000&sort=order:asc`
 	});
+
 	const fetchedIncludedFields =
 		data?.docs?.filter((field) => !!field.is_visible).map((field) => ({...field, is_exportable: true})) || [];
 	const fetchedExcludedFields =
@@ -35,7 +32,7 @@ export const useCvCustomization = ({t}: {t: ITranslateFunction}): IUseCvCustomiz
 		}
 	}, [data]);
 
-	const updateCvCustomization = async (): Promise<void> => {
+	const updateCustomization = async (): Promise<void> => {
 		try {
 			setIsSavingChanges(true);
 			await kbFetch(CUSTOMIZATION_APIS.FIELD_CUSTOMIZATION, {
@@ -58,6 +55,6 @@ export const useCvCustomization = ({t}: {t: ITranslateFunction}): IUseCvCustomiz
 		isLoadingFields,
 		isSavingChanges,
 		error,
-		updateCvCustomization
+		updateCustomization
 	};
 };
