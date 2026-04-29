@@ -441,7 +441,7 @@ export const getSettingsSideMenuLinks = ({
 						EVALUATION_FORM_ROUTES.CREATE,
 						EVALUATION_FORM_ROUTES.UPDATE
 					],
-					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage()
+					...SETTINGS_EVALUATION_FORM_PERMISSIONS.canViewEvaluationFormList()
 				},
 				{
 					label: t('evaluation_forms_layouts'),
@@ -453,7 +453,7 @@ export const getSettingsSideMenuLinks = ({
 						EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 						EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE
 					],
-					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormLayoutsPage()
+					...SETTINGS_EVALUATION_FORM_PERMISSIONS.canViewEvaluationFormLayoutPage()
 				},
 				{
 					label: t('evaluation_forms_themes'),
