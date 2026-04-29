@@ -36,7 +36,7 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 					</Text>
 				</Stack>
 			</Card>
-			<Grid py="md" gutter="lg" breakpoints={{xs: '100px', sm: '200px', md: '300px', lg: '400px', xl: '500px'}}>
+			<Grid py="md" gap="lg" breakpoints={{xs: '100px', sm: '200px', md: '300px', lg: '400px', xl: '500px'}}>
 				<Grid.Col span={{lg: 6}}>
 					<DashboardIconInfoCard
 						title={t('active_jobs')}

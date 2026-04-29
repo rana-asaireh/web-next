@@ -22,7 +22,7 @@ const PublicJobsPage = (props: {searchParams: Promise<Record<string, string | st
 	const filterSchema = publicJobsListPrimaryFilterSchema({t: tFilter});
 
 	return (
-		<Grid gutter="md">
+		<Grid>
 			{canShowSidebarFilter && (
 				<Grid.Col span={{base: 12, md: 4}}>
 					<KbPrimaryFilterCardWrapper

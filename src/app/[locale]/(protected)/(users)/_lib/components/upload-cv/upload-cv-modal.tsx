@@ -65,7 +65,7 @@ export const UploadCvModal = ({
 			>
 				<FormProvider {...methods}>
 					<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
-						<Grid gutter="md" mt="md">
+						<Grid mt="md">
 							{inputSchema?.map((schema) => (
 								<Grid.Col key={schema.name} span={schema.columnsSpan}>
 									<KbInputsRenderer inputSchema={schema} />
@@ -74,7 +74,7 @@ export const UploadCvModal = ({
 						</Grid>
 						<Flex bg={miscColors[10]} my="md" p="md" direction="column" bdrs="md">
 							{!shouldShowCertificateSection && <Text>{t('summary')}</Text>}
-							<Grid gutter="md" mt="md">
+							<Grid mt="md">
 								{fileUploadFields?.map((schema) => (
 									<Grid.Col key={schema.name} span={schema.columnsSpan}>
 										<KbInputsRenderer

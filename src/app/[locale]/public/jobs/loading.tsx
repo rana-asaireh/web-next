@@ -12,7 +12,7 @@ const PublicJobsLoading = (): React.ReactNode => {
 	const layoutType = isAuthenticated ? 'vertical' : 'horizontal';
 
 	return (
-		<Grid gutter="md">
+		<Grid>
 			{!isAuthenticated && (
 				<Grid.Col span={{base: 12, md: 4}}>
 					<Skeleton height={400} radius="md" />

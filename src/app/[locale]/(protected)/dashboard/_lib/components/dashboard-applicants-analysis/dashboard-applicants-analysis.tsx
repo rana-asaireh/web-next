@@ -19,7 +19,7 @@ const DashboardApplicantsAnalysis = (): React.ReactNode => {
 
 	if (isLoading) {
 		return (
-			<Grid gutter="xl">
+			<Grid gap="xl">
 				{[...Array(6)].map((_, index) => (
 					<Grid.Col key={index} span={{base: 12, md: 4}}>
 						<Stack gap="xs">

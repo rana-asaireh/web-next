@@ -34,7 +34,7 @@ const SubmitEmployeeModal = ({opened, onClose, employee, agencyId}: IEmployeeFor
 		>
 			<FormProvider {...form}>
 				<form onSubmit={form.handleSubmit(handleSubmit, handleFormErrors)}>
-					<Grid gutter="md">
+					<Grid>
 						{inputSchema.map((schema) => (
 							<Grid.Col key={schema.name} span={{base: 12, md: 6}}>
 								<KbInputsRenderer inputSchema={schema} />

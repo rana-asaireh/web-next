@@ -55,7 +55,7 @@ export const SubmitCertificateModal = ({
 			>
 				<FormProvider {...addCertificateMethods}>
 					<form onSubmit={addCertificateMethods.handleSubmit(handleSubmitCertificate, handleFormErrors)}>
-						<Grid gutter="md" mt="md">
+						<Grid mt="md">
 							{inputSchema?.map((schema) => (
 								<Grid.Col key={schema.name} span={schema.columnsSpan}>
 									<KbInputsRenderer

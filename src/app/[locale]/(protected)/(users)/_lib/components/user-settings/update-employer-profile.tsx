@@ -39,7 +39,7 @@ export const UpdateEmployerProfile = (): React.ReactNode => {
 									</Title>
 								)}
 								<Grid
-									gutter={{base: 'md', lg: '2rem'}}
+									gap={{base: 'md', lg: '2rem'}}
 									{...(section.title == t('mother_company_location')
 										? {
 												p: 'lg',

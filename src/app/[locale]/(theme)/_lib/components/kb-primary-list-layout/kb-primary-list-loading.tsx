@@ -82,7 +82,7 @@ const KbPrimaryListPageLoading = ({
 			{/* Cards Skeleton */}
 			{contentLoading ? (
 				<Box>
-					<Grid gutter="md">
+					<Grid>
 						{Array.from({length: numberOfCards}).map((_, i) => (
 							<Grid.Col key={i} span={cardSpan}>
 								{contentLoading}

@@ -24,7 +24,7 @@ const DashboardFunnelMetricsSection = ({
 
 	return (
 		<ScrollArea.Autosize mah={380} offsetScrollbars scrollbarSize={6}>
-			<Grid gutter="sm">
+			<Grid gap="sm">
 				{funnelData.map((item, index) => {
 					const isLastOdd = isOdd && index === funnelData.length - 1;
 					const isUnsuccessful = item.order === STAGES_ORDER.UNSUCCESSFUL;
