@@ -3,6 +3,7 @@ import {useLocale} from 'next-intl';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {ICurrency} from '@settings/_lib/models/website-settings.interface';
+import {decodeHtmlEntities} from '@core-adapter/_lib/utils/general';
 
 export const useKbCurrencyDisplay = ({
 	currency,
@@ -23,12 +24,6 @@ export const useKbCurrencyDisplay = ({
 			: currencyData?.abbreviation || '';
 	const shouldDecode = currencySource?.includes('&#x') || currencySource?.includes('&');
 
-	const decodeHtmlEntities = ({str}: {str: string}) => {
-		const parser = new DOMParser();
-		const doc = parser.parseFromString(`<!doctype html><body>${str}`, 'text/html');
-
-		return doc.body.textContent || '';
-	};
 	const decodedCurrency = shouldDecode ? decodeHtmlEntities({str: currencySource || ''}) : currencySource || '';
 	/**
 	 * Checks if the decoded currency is a Private Use Area character

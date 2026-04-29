@@ -24,7 +24,12 @@ export const JOBS_API_LINKS = {
 	CLEAR_CHANGES: '',
 	JOB_POST_PUBLISHED: '',
 	UPLOAD_CV: '',
-	ADMIN_BREAKDOWN: ''
+	ADMIN_BREAKDOWN: '',
+	PUBLIC_JOBS_LIST: '/job-post/search?public_jobs=true',
+	REFER_CANDIDATE: '/job-post/refer-candidate',
+	SHARE_VIA_EMAIL: '/job-post/share-via-email',
+	REFERRAL_RELATIONSHIP: ({type = 'job_seeker'}: {type?: string} = {}): string =>
+		`/job-post/referral-relationship?type=${type}&limit=10&sort=job_seeker:Aasc`
 };
 
 export const HIRING_PROCESS_API_LINKS = {

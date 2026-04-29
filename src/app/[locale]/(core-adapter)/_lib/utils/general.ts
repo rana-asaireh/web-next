@@ -79,3 +79,14 @@ export const getRouteWithLocale = ({route}: {route: string}): string => {
 };
 
 export const isClient = typeof window !== 'undefined';
+
+/**
+ * Decodes HTML entities in a string.
+ */
+export const decodeHtmlEntities = ({str}: {str: string}): string => {
+	if (typeof window === 'undefined') return str; // Fallback for SSR
+	const parser = new DOMParser();
+	const doc = parser.parseFromString(`<!doctype html><body>${str}`, 'text/html');
+
+	return doc.body.textContent || '';
+};

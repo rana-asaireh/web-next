@@ -65,7 +65,8 @@ export const JOBSEEKER_JOB_ROUTES = {
 };
 
 export const PUBLIC_JOBS_ROUTES = {
-	ALL_PUBLIC_JOBS: '/all-jobs'
+	ALL_PUBLIC_JOBS: '/all-jobs',
+	PUBLIC_JOB_DETAILS: (jobId: string): string => `/jobs/details/${jobId}`
 };
 
 export const COURSES_ROUTES = {

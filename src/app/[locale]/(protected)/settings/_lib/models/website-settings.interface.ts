@@ -303,6 +303,7 @@ export interface IGeneralSettings {
 	enable_testing_mode: boolean;
 	career_fair_enabled: boolean;
 	currencyLabel: string;
+	is_all_share_options_off?: boolean;
 	enable_business_partner?: boolean;
 	enable_multi_level_approvals?: boolean;
 	disable_print_pdf_in_view_file?: boolean;

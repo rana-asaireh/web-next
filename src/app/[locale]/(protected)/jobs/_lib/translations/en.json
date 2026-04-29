@@ -1,10 +1,35 @@
 {
-  "jobs": {
-    "stage_template": "Stage Template",
-    "application_stages": "Application Stages",
-    "select_stage_to_use": "Select the stages you want to use",
-    "select": "Select"
-  },
+	"jobs": {
+		"stage_template": "Stage Template",
+		"application_stages": "Application Stages",
+		"select_stage_to_use": "Select the stages you want to use",
+		"select": "Select"
+	},
+	"public_jobs": {
+		"all_jobs": "All Jobs",
+		"apply_v2": "Apply",
+		"view_job_details": "View Job Details",
+		"view_and_apply_v2": "View & Apply",
+		"applied_v2": "Applied",
+		"month": "Month",
+		"today": "Today",
+		"days_ago": "{count, plural, one {# Day Ago} other {# Days Ago}}",
+		"hours_ago": "{count, plural, one {# Hour Ago} other {# Hours Ago}}",
+		"minutes_ago": "{count, plural, one {# Minute Ago} other {# Minutes Ago}}",
+		"hours_and_minutes_ago": "{hours, plural, one {# Hour} other {# Hours}} {minutes, plural, one {# Minute} other {# Minutes}} Ago",
+		"posted_on": "Posted On {date}",
+		"closes_on": "Closes On {date}",
+		"not_found": "N/A",
+		"share_on_social_media": "Share on social media",
+		"copy_link": "Copy Link",
+		"share_via_email": "Share Via Email",
+		"email": "Email",
+		"email_id": "Email ID",
+		"share_via_email_msg": "Job shared successfully via email.",
+		"copied_v2": "Copied",
+		"comma_v4": ", ",
+		"select": "Select"
+	},
 	"hiring_process": {},
 	"job_templates": {
 		"download_job_templates": "Download Job Templates",
