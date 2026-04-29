@@ -982,7 +982,9 @@
 		"courses_list": "Courses - List",
 		"courses_create": "Courses - Create",
 		"courses_update": "Courses - Update",
-		"courses_delete": "Courses - Delete"
+		"courses_delete": "Courses - Delete",
+		"courseApplications_bulk_link": "Course Applications - Bulk Link",
+		"course_applications": "Course Applications"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",

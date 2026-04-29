@@ -211,6 +211,7 @@ export interface IJobSeekerSettings {
 	hide_jobs_from_candidate_side: boolean;
 	show_job_suggestions: boolean;
 	hide_my_jobs_from_candidate_side: boolean;
+	show_unconfirmed_candidates: boolean;
 	show_referred_candidates_from_candidate_side: boolean;
 	enable_automatic_years_of_experience_calculation: boolean;
 	enable_interviewer_suggested_dates: boolean;
@@ -307,8 +308,7 @@ export interface IScreenVisibility {
 
 // Refactored IWebsiteSettings
 export interface IWebsiteSettings
-	extends
-		ICompanyBrandingSettings,
+	extends ICompanyBrandingSettings,
 		ILandingPageScriptsSettings,
 		ISeoSettings,
 		ICommunicationSettings,
