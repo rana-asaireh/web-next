@@ -18,6 +18,7 @@ export const ROUTES = {
 	LOGIN: '/auth', //TODO:: to add the new login page route after refactor login
 	SIGN_UP: '/auth/jobseeker/signup',
 	FORGET_PASSWORD: '/auth/forget-password',
+	FORGET_PASSWORD_MFA: '/auth/forget-password/mfa',
 	TERMS_AND_CONDITIONS: '/terms-and-conditions',
 	PRIVACY: '/privacy',
 	RESET_PASSWORD: '/auth/reset-password',
@@ -33,6 +34,7 @@ export const AUTH_ROUTES = [
 	ROUTES.LOGIN,
 	ROUTES.SIGN_UP,
 	ROUTES.FORGET_PASSWORD,
+	ROUTES.FORGET_PASSWORD_MFA,
 	ROUTES.JOBSEEKER_REGISTER,
 	ROUTES.RESET_PASSWORD,
 	ROUTES.RESET_MFA
