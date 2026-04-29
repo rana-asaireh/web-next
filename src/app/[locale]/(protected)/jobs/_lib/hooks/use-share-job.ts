@@ -20,6 +20,7 @@ export const useShareJob = ({
 	const {settings} = useWebsiteSettings();
 	const {userLightData} = useCurrentUserContext();
 	const [email, setEmail] = useState('');
+	const [emailError, setEmailError] = useState<string | null>(null);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const socialMediaSettings = settings?.social_media || {};
 	const isLoggedIn = !!userLightData?.accessToken;
@@ -29,8 +30,25 @@ export const useShareJob = ({
 		window.open(`${href}${encodedURL}`, '_blank');
 	};
 
+	const validateEmail = (val: string) => {
+		if (!val.trim()) {
+			setEmailError(t('email_required'));
+
+			return false;
+		}
+		const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+		if (!emailRegex.test(val)) {
+			setEmailError(t('invalid_email'));
+
+			return false;
+		}
+		setEmailError(null);
+
+		return true;
+	};
+
 	const handleEmailShare = async () => {
-		if (!email.trim() || isSubmitting) return;
+		if (isSubmitting || !validateEmail(email)) return;
 
 		setIsSubmitting(true);
 		try {
@@ -56,11 +74,15 @@ export const useShareJob = ({
 		t,
 		socialOptions,
 		email,
+		emailError,
 		isSubmitting,
 		isLoggedIn,
 		showEmailIcon: !!socialMediaSettings.show_email_icon,
 		isAllShareOptionsOff: !!isAllShareOptionsOff,
-		setEmail,
+		setEmail: (val: string) => {
+			setEmail(val);
+			if (emailError) setEmailError(null);
+		},
 		handleSocialShare,
 		handleEmailShare
 	};

@@ -28,7 +28,9 @@
 		"share_via_email_msg": "Job shared successfully via email.",
 		"copied_v2": "Copied",
 		"comma_v4": ", ",
-		"select": "Select"
+		"select": "Select",
+		"email_required": "Email is required",
+		"invalid_email": "Invalid email address"
 	},
 	"hiring_process": {}
 }
