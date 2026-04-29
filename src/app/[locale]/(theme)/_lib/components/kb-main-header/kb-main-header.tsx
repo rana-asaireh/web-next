@@ -14,7 +14,7 @@ import {useRouter} from 'next/navigation';
 import {INavItem} from '../kb-main-layout/models/kb-main-layout.interface';
 import SubscriptionExpiry from '@system-admin/_lib/components/subscription-expiry/subscription-expiry';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
-import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@/app/[locale]/system-admin/_lib/permissions/subscription-expiry.permission';
+import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@system-admin/_lib/permissions/subscription-expiry.permission';
 
 const KbMainHeader = ({
 	opened,
