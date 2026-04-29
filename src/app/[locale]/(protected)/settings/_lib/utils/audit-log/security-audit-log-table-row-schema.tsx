@@ -1,0 +1,154 @@
+import {ITranslateFunction, LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {IKbTableBodyRow, KbTruncatedText} from '@bloovo/web-core/ui';
+import {formatDateTime} from '@bloovo/web-core/utils';
+import {IAuditLog} from '@settings/_lib/models/audit-log.interface';
+import AuditLogDetailsModal from '../../components/audit-log/audit-log-details-modal';
+
+export const getSecurityAuditLogTableRowSchema = ({
+	auditLogs,
+	t,
+	locale
+}: {
+	auditLogs: IAuditLog[];
+	t: ITranslateFunction;
+	locale: string;
+	onViewChanges?: (auditLog: IAuditLog) => void;
+}): IKbTableBodyRow =>
+	auditLogs?.map((auditLog: IAuditLog) => {
+		const {user, ip, operation, summary, created_at} = auditLog;
+		const dateToShow = created_at
+			? formatDateTime({
+					locale: locale.toUpperCase() as LanguagesAbbreviations,
+					date: new Date(created_at)
+				})
+			: '';
+		const {email, login_count, last_login_date, multi_factor_authentication_enabled} = user ?? {};
+
+		const lastLoginFormatted = last_login_date
+			? (formatDateTime({
+					locale: locale.toUpperCase() as LanguagesAbbreviations,
+					date: new Date(last_login_date)
+				}) as string)
+			: '';
+
+		const mfaText = multi_factor_authentication_enabled ? t('enabled') : t('disabled');
+
+		return [
+			{
+				key: 'date_time',
+				value: (
+					<KbTruncatedText
+						tooltipText={dateToShow}
+						textSchema={{
+							size: 'md',
+							c: 'misc.4'
+						}}
+					>
+						{dateToShow}
+					</KbTruncatedText>
+				)
+			},
+			{
+				key: 'user_email',
+				value: (
+					<KbTruncatedText
+						tooltipText={email || ''}
+						textSchema={{
+							size: 'md',
+							c: 'misc.4'
+						}}
+					>
+						{email || ''}
+					</KbTruncatedText>
+				)
+			},
+			{
+				key: 'action_type',
+				value: (
+					<KbTruncatedText
+						tooltipText={t(operation)}
+						textSchema={{
+							size: 'md',
+							c: 'misc.4'
+						}}
+					>
+						{t(operation)}
+					</KbTruncatedText>
+				)
+			},
+			{
+				key: 'ip_address',
+				value: (
+					<KbTruncatedText
+						tooltipText={ip || ''}
+						textSchema={{
+							size: 'md',
+							c: 'misc.4'
+						}}
+					>
+						{ip || ''}
+					</KbTruncatedText>
+				)
+			},
+			{
+				key: 'login_count',
+				value: (
+					<KbTruncatedText
+						tooltipText={`${login_count ?? ''}`}
+						textSchema={{
+							size: 'md',
+							c: 'misc.4'
+						}}
+					>
+						{login_count ?? ''}
+					</KbTruncatedText>
+				)
+			},
+			{
+				key: 'last_login_date',
+				value: (
+					<KbTruncatedText
+						tooltipText={lastLoginFormatted}
+						textSchema={{
+							size: 'md',
+							c: 'misc.4'
+						}}
+					>
+						{lastLoginFormatted}
+					</KbTruncatedText>
+				)
+			},
+			{
+				key: 'mfa_status',
+				value: (
+					<KbTruncatedText
+						tooltipText={mfaText}
+						textSchema={{
+							size: 'md',
+							c: 'misc.4'
+						}}
+					>
+						{mfaText}
+					</KbTruncatedText>
+				)
+			},
+			{
+				key: 'changes_summary',
+				value: (
+					<KbTruncatedText
+						tooltipText={t(`${summary}`) || ''}
+						textSchema={{
+							size: 'md',
+							c: 'misc.4'
+						}}
+					>
+						{t(`${summary}`) || ''}
+					</KbTruncatedText>
+				)
+			},
+			{
+				key: 'changes',
+				value: <AuditLogDetailsModal auditLog={auditLog} />
+			}
+		];
+	}) || [];
