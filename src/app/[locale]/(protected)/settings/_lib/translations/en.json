@@ -1921,7 +1921,14 @@
 		"copy_template": "Copy Template",
 		"copied_successfully": "Template {name} copied successfully",
 		"created_on": "Created On",
-		"enter": "Enter"
+		"enter": "Enter",
+		"stage_deleted_successfully": "Stage {name} deleted successfully",
+		"stage_restored_successfully": "Stage {name} restored successfully",
+		"update_template": "Update Template",
+		"edit_template_details": "Edit Template Details",
+		"template_updated_msg": "Template {name} updated successfully",
+		"stages_builder_title": "Stages Builder",
+		"template_name_in_language": "Template name in {language}"
 	},
 	"benefits_and_deductions": {
 		"create_new": "Create New",

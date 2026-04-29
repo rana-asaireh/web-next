@@ -4,18 +4,18 @@ import React from 'react';
 import {useTranslations, useLocale} from 'next-intl';
 import {IconSitemap, IconCopy} from '@tabler/icons-react';
 import {KbListSecondaryCard} from '@core-adapter/_lib/components/kb-list-secondary-card/kb-list-secondary-card';
-import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
+import {SETTINGS_STAGE_TEMPLATES_PERMISSIONS} from '@settings/_lib/permissions/settings.stages.permissions';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@/providers/current-user-provider';
 import {formatDate} from '@bloovo/web-core/utils';
-import {IStageCardTemplateProps} from '@settings/_lib/models/stages-builder/stage.interface';
-import {useStageTemplateActions} from '@settings/_lib/hooks/stages-builder/stages-builder-template-list/use-stage-template-actions';
+import {IStageCardTemplateProps} from '@settings/_lib/models/stage.interface';
+import {useStagesTemplatesActions} from '@settings/_lib/hooks/stages/use-stages-templates-actions';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
-import {StageTemplateCopyModal} from '@settings/_lib/components/stages-builder/stages-builder-template-list/stage-template-copy-modal';
+import {StagesTemplatesNameFormModal} from '@settings/_lib/components/stages/templates/stages-templates-name-form-modal';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
-export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.ReactElement => {
+export const StagesTemplatesCard = ({template}: IStageCardTemplateProps): React.ReactElement => {
 	const t = useTranslations('stages_builder');
 	const tOthers = useTranslations('others');
 	const locale = useLocale();
@@ -29,7 +29,7 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 			})}`
 		: '';
 	const {handleEditClick, handleDeleteClick, openCopyModal, isOpenCopyModal, closeCopyModal} =
-		useStageTemplateActions();
+		useStagesTemplatesActions();
 
 	return (
 		<>
@@ -44,16 +44,13 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 				requiredPermissions={{
 					add: [],
 					edit: user
-						? SETTINGS_STAGE_BUILDER_PERMISSIONS.canUpdateStageBuilderTemplate({
+						? SETTINGS_STAGE_TEMPLATES_PERMISSIONS.canViewStageTemplateUpdatePage({
 								user: user as IUserFullData,
 								websiteSettings
 							}).requiredPermissions || []
 						: [],
 					deleteRestore: user
-						? SETTINGS_STAGE_BUILDER_PERMISSIONS.canDeleteStageBuilderTemplate({
-								user: user as IUserFullData,
-								websiteSettings
-							}).requiredPermissions || []
+						? SETTINGS_STAGE_TEMPLATES_PERMISSIONS.canDeleteStageTemplate().requiredPermissions || []
 						: []
 				}}
 				t={t}
@@ -72,8 +69,9 @@ export const StageTemplateCard = ({template}: IStageCardTemplateProps): React.Re
 					/>
 				}
 			/>
-			<StageTemplateCopyModal
-				isOpenTemplateModal={isOpenCopyModal}
+			<StagesTemplatesNameFormModal
+				actionType="copy"
+				opened={isOpenCopyModal}
 				onClose={closeCopyModal}
 				template={template}
 			/>
