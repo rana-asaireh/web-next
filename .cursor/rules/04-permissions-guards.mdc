@@ -1,0 +1,133 @@
+---
+description: Full permissions and route guards implementation pattern
+globs: **/*.{ts,tsx}
+alwaysApply: true
+---
+
+# Permissions & Guards System
+
+Every protected page requires all five pieces below. Missing any one breaks the access control chain.
+
+## 1. Route Constant
+
+Add the route to the module's `_lib/constants/routes.constants.ts`.
+
+Use a plain string for static routes, a function for routes that depend on user type or settings:
+
+```ts
+export const AGENCY_ROUTES = {
+	LIST: '/agency/list',
+	DETAIL: (id: string) => `/agency/${id}`
+};
+
+// Function-based when visibility depends on user/settings
+export const JOBS_ROUTES = {
+	JOBS: ({t, user, websiteSettings}: {...}): string | null => {
+		// returns null if the user should not see this route at all
+		if (!canAccess) return null;
+
+		return '/jobs/list';
+	}
+};
+```
+
+Never inline conditional routing logic in components — always put it in the route constant function.
+
+## 2. Permission Key
+
+Add a string key to the relevant `user-permissions.constant.ts`. Keys are the raw permission strings that come from the backend.
+
+## 3. Permission Function
+
+Add a function to `_lib/permissions/[module].permissions.ts` that returns `IKbProtectedItem`:
+
+```ts
+// jobs/_lib/permissions/jobs.permissions.ts
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
+
+export const JOBS_PERMISSIONS = {
+	canViewJobsPage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		return {
+			isVisible: isSiteEmployer(user) && hasPermissions(user, [USER_PERMISSIONS.VIEW_JOBS])
+		};
+	}
+};
+```
+
+`IKbProtectedItem` shape:
+
+```ts
+interface IKbProtectedItem {
+	isVisible: boolean;
+	requiredPermissions?: string[];
+	requiredRoles?: string[];
+	allowedUserTypes?: string[];
+}
+```
+
+## 4. Page Guard
+
+Create `_guards/guard.ts` inside the page folder. Returns `boolean`:
+
+```ts
+// agency/list/_guards/guard.ts
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+
+export const isAllowedToAccessAgencyList = ({user}: {user: IUserFullData}): boolean => {
+	return isSiteEmployer(user) && hasPermissions(user, [USER_PERMISSIONS.VIEW_AGENCY]);
+};
+```
+
+## 5. Registration in route-guards.ts
+
+Register the guard in `_lib/route-guards.ts` using the route constant as the key:
+
+```ts
+// agency/_lib/route-guards.ts
+import {IGuards} from '@auth/_lib/models/guard.interface';
+import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
+import {isAllowedToAccessAgencyList} from '@agency/list/_guards/guard';
+
+export const AGENCY_GUARDS: IGuards = {
+	[AGENCY_ROUTES.LIST]: (user) => isAllowedToAccessAgencyList({user})
+};
+```
+
+If the module uses `appendScreenVisibilityCheckToGuards`, wrap the guards object:
+
+```ts
+export const AGENCY_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
+	guards: {
+		[AGENCY_ROUTES.LIST]: (user, websiteSettings) => isAllowedToAccessAgencyList({user, websiteSettings})
+	},
+	screenKey: SCREEN_KEYS.AGENCY
+});
+```
+
+## Using Permissions in UI
+
+```tsx
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {useCurrentUserContext} from '@providers/current-user-provider';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
+import {JOBS_PERMISSIONS} from '@jobs/_lib/permissions/jobs.permissions';
+
+const MyComponent = (): ReactNode => {
+	const {userFullData: user} = useCurrentUserContext();
+	const {settings: websiteSettings} = useWebsiteSettings();
+
+	return (
+		<KbProtected isVisible={JOBS_PERMISSIONS.canViewJobsPage({user: user!, websiteSettings}).isVisible}>
+			<JobsList />
+		</KbProtected>
+	);
+};
+```

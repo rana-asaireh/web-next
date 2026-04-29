@@ -25,7 +25,7 @@
 		"account_manager": "Account Manager",
 		"start_date": "Start Date",
 		"email": "Email",
-		"value_days_remaining": "{value} Days Remaining"
+		"count_days_remaining": "{value} Days Remaining"
 	},
 	"settings_dictionary": {
 		"add_new_button": "Create New",
@@ -643,6 +643,7 @@
 		"jobApplication_bulk_cv_download": "Download Successful Candidates CVs",
 		"jobApplication_move_candidate_to_next_stage": "Job Applications - Move Candidate To Next Stage",
 		"jobApplication_move_shared_applicant_to_next_stage": "Shared Applicants - Move Candidate To Next Stage",
+		"jobApplication_move_shared_applicant_to_unsuccessful_stage": "Shared Applicants - Move Candidate To Unsuccessful Stage",
 		"jobApplication_upload_candidate_documents": "Upload Candidate Documents",
 		"jobOffer_update": "Job Offer - Update",
 		"jobOffer_list": "Job Offer - List",
@@ -981,7 +982,9 @@
 		"courses_list": "Courses - List",
 		"courses_create": "Courses - Create",
 		"courses_update": "Courses - Update",
-		"courses_delete": "Courses - Delete"
+		"courses_delete": "Courses - Delete",
+		"courseApplications_bulk_link": "Course Applications - Bulk Link",
+		"course_applications": "Course Applications"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",

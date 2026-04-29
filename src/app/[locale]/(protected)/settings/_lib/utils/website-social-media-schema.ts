@@ -4,7 +4,7 @@ import {FILE_INPUT_TYPE, FILE_UPLOAD_CATEGORY, INPUT_TYPE} from '@bloovo/web-cor
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {stringArrayToKbOptions} from '@bloovo/web-core/utils';
-import {IMAGE_MIME_TYPES} from '@core-adapter/_lib/constant/general';
+import {IMAGE_MIME_TYPES} from '@files/_lib/constants/constants';
 
 export const getWebsiteSocialMediaSchema = ({
 	t,

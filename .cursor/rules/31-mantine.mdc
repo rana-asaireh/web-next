@@ -1,0 +1,64 @@
+---
+description: Mantine v8 usage rules — correct imports, style props, forbidden patterns, icon library
+globs: src/**/*.tsx
+---
+
+# Mantine v8
+
+This project uses Mantine **8.3.15**. Do not reference v9 APIs or docs.
+
+## Imports
+
+```tsx
+import { Box, Stack, Group, Text, Button, Modal, Skeleton } from '@mantine/core';
+import { useDisclosure, useMediaQuery } from '@mantine/hooks';
+import { notifications } from '@mantine/notifications';
+import { DatePicker } from '@mantine/dates';
+```
+
+- Styles are imported at the layout level (`@mantine/core/styles.css`). Do not import Mantine CSS in individual components.
+
+## Layout and spacing
+
+Use Mantine's style props for spacing and sizing — not inline `style={{}}`:
+
+```tsx
+// CORRECT
+<Stack gap="md" p="lg" w="100%">
+
+// WRONG
+<div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: 24 }}>
+```
+
+Logical spacing props (RTL-safe):
+- `ms` / `me` → margin-inline-start / margin-inline-end
+- `ps` / `pe` → padding-inline-start / padding-inline-end
+
+## Colours and variants
+
+- Use `KbButton` from `@bloovo/web-core/ui` for standard CTA buttons — not Mantine `Button` directly.
+- Do not hardcode hex colours. Use Mantine theme tokens or `var(--mantine-color-*)`.
+- Do not use deprecated `variant="filled"` with custom colours — use theme colour keys.
+
+## Icons
+
+- Use `@tabler/icons-react` exclusively for all icons.
+- Do not use Heroicons, Lucide, or any other icon library.
+- Import individual icons — do not barrel-import the entire library.
+
+```tsx
+import { IconTrash, IconEdit } from '@tabler/icons-react';
+```
+
+## Modals
+
+- Use `KbModal` / `KbModalFooter` from `@core-adapter/_lib/components/` for standard modals.
+- Use `useDisclosure()` from `@mantine/hooks` to control open/closed state — not `useState(false)`.
+
+## Forbidden patterns
+
+- No `<Button>` from `@mantine/core` for primary actions — use `KbButton`.
+- No inline `style={{}}` for anything achievable with style props.
+- No `createStyles` from v6/v7 — it does not exist in v8.
+- No `useMantineTheme()` to read spacing values — use Mantine style props or CSS variables.
+- No `sx` prop — it was removed in v7. Use `className` with CSS Modules or style props.

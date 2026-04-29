@@ -49,7 +49,6 @@ export const USERS_SETTINGS_ROUTES = {
 
 export const ADMIN_SETTINGS_ROUTES = {
 	ACCESS_REQUESTS: '/settings/access-requests',
-	HIRING_PROGRAM: '/admin/hiring-program',
 	BANNED_CANDIDATES: '/settings/banned-candidates',
 	OFFER_SETTINGS: '/admin/offer-settings',
 	BASE_OFFER_SETTINGS: '/settings/offer-settings',
