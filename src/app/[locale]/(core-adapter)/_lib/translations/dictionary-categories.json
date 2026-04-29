@@ -1055,6 +1055,17 @@
             "name": "Alert Templates"
           }
         }
+	  },
+      {
+        "key": "public_jobs",
+        "translations": {
+          "AR": {
+            "name": "الوظائف العامة"
+          },
+          "EN": {
+            "name": "Public Jobs"
+          }
+        }
 	  }
 	]
 }
