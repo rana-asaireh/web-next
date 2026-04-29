@@ -4,6 +4,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {getDefaultSettingsPage} from '@settings/_lib/utils/settings';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -220,6 +221,7 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
+	JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE,
 	BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE,
 	EVALUATION_FORM_ROUTES.UPDATE,
 	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
