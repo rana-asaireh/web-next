@@ -112,7 +112,7 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			label: t('website_settings'),
 			icon: IconTool,
 			route: SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab(),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab({user}),
 			routesToActivate: []
 		},
 		{
@@ -283,9 +283,6 @@ export const mainSideNavLinkAdminUser = ({
 	websiteSettings?: IWebsiteSettings;
 	user: IUserFullData;
 }): INavItem[] => {
-	const defaultPageForJobs = JOBS_ROUTES.JOBS({t, user, websiteSettings});
-	const defaultPageFormSettings = USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({t, user, websiteSettings});
-
 	return [
 		{
 			label: t('dashboard'),
@@ -301,12 +298,12 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('jobs'),
 			icon: IconBriefcase,
-			route: defaultPageForJobs,
-			isVisible:
-				JOBS_PERMISSIONS.canViewJobsPage({
-					user,
-					websiteSettings
-				}).isVisible && !!defaultPageForJobs,
+			route: JOBS_ROUTES.JOBS({t, user, websiteSettings}),
+			isVisible: JOBS_PERMISSIONS.canViewJobsPage({
+				t,
+				user,
+				websiteSettings
+			}).isVisible,
 			routesToActivate: [
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
@@ -393,7 +390,7 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('settings'),
 			icon: IconSettings,
-			route: defaultPageFormSettings,
+			route: USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({t, user, websiteSettings}),
 			routesToActivate: [
 				SETTINGS_ROUTES.SECURITY,
 				SETTINGS_ROUTES.DICTIONARY_SETTINGS,
@@ -488,12 +485,11 @@ export const mainSideNavLinkAdminUser = ({
 				BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE,
 				BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE
 			],
-			isVisible:
-				ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
-					t,
-					websiteSettings,
-					user
-				}).isVisible && !!defaultPageFormSettings
+			isVisible: ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
+				t,
+				websiteSettings,
+				user
+			}).isVisible
 		}
 	];
 };

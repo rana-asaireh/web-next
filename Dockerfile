@@ -1,6 +1,7 @@
 FROM node:20.15.1 AS build
 
 WORKDIR /application
+ENV NODE_OPTIONS=--max-old-space-size=4096
 
 # Read NPM_TOKEN securely from Docker BuildKit secret file
 RUN --mount=type=secret,id=npm_token \

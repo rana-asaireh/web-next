@@ -106,7 +106,7 @@
     "company": "الشركة",
     "job_title": "المسمى الوظيفي:",
     "successfully_linked": "تم الربط بنجاح!",
-    "successfully_unlink": "تم الغاء الربط بنجاح!",
+    "successfully_unlinked": "تم الغاء الربط بنجاح!",
     "country": "الدولة",
     "city": "المدينة",
     "internal": "داخلي",
@@ -124,6 +124,19 @@
     "highest_education": "أعلى تعليم",
     "nationality": "الجنسية",
     "salary_expectations": "توقعات الراتب",
-    "years_of_experience": "سنوات الخبرة"
+    "years_of_experience": "سنوات الخبرة",
+		"not_linked_to_any_company": "غير مرتبط بأي شركة",
+		"linked_to_company": "مرتبط بشركة",
+		"profile_pic": "الصورة الشخصية",
+		"elevator_pitch": "الخطوة التالية",
+		"driving_license": "رخصة قيادة",
+		"blacklisted": "مدرج في قائمة الحجب",
+		"active_complete": "النشاط - تمّ",
+		"active_incomplete": "النشاط - لم يتمّ",
+		"inactive": "غير نشط",
+		"internal_database": "قاعدة البيانات الداخلية",
+		"internal_data_hub": "مركز البيانات الداخلي",
+		"link_selected_candidates": "ربط المرشحين المحددين",
+		"selected_candidates_count": "تم اختيار {count} مرشحاً"
   }
 }

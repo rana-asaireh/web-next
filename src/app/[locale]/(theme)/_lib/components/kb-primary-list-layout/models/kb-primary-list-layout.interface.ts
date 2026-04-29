@@ -23,6 +23,7 @@ export interface IKbPrimaryListLayoutProps {
 	customPageKey?: string;
 	numberOfLoadingActions?: number;
 	updateOnSubmit?: boolean;
+	additionalParams?: Record<string, string[]>;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
 	headerSecondaryChildren?: ReactNode;

@@ -1,0 +1,99 @@
+---
+description: File, folder, component, hook, and model naming conventions
+globs: **/*.{ts,tsx}
+alwaysApply: true
+---
+
+# Naming Conventions
+
+## Folders
+
+Always `kebab-case`. Each component lives in its own folder named after the component:
+
+```
+kb-badge/
+  kb-badge.tsx
+admin-users-list/
+  admin-users-list.tsx
+  admin-users-list-card.tsx
+  admin-user-list-skeleton.tsx
+```
+
+## Component Files
+
+- Filename: `kebab-case.tsx`
+- The main file in a folder matches the folder name exactly: `kb-badge/kb-badge.tsx`
+- Additional files in the same folder extend the base name: `kb-modal-footer.tsx` inside `kb-modal/`
+- Exported function name: **PascalCase** matching the filename
+
+```tsx
+// kb-badge/kb-badge.tsx
+export const KbBadge = (): ReactNode => { ... };
+```
+
+## Hook Files
+
+- Filename: `use-[feature-name].ts`
+- Extension is `.ts` unless the hook returns JSX, in which case `.tsx`
+- Exported function name: camelCase matching the filename
+
+```ts
+// use-admin-users-list.ts
+const useAdminUsersList = () => { ... };
+export default useAdminUsersList;
+```
+
+## Model Files (inside `models/`)
+
+| File type | Suffix | Example |
+|---|---|---|
+| TypeScript interface | `.interface.ts` | `user-data.interface.ts` |
+| Type alias | `.type.ts` | `form.type.ts` |
+| Enum | `.enum.ts` | `user.enum.ts` |
+
+## Schema Files (Zod, inside `utils/`)
+
+- Pure Zod schema with no JSX: `kebab-case.schema.ts`
+- Schema file that contains JSX (e.g., form field renderers): `kebab-case.schema.tsx`
+
+```ts
+// utils/agency.schema.ts
+// utils/hiring-process/schemas/interview-link-schema.tsx  ← contains JSX
+```
+
+## Constants Files (inside `constants/`)
+
+| File | Contents |
+|---|---|
+| `apis.ts` | API endpoint strings |
+| `routes.constants.ts` | Route path constants and functions |
+| `[feature].constants.ts` | All other named constants |
+
+## Permission Files (inside `permissions/`)
+
+Pattern: `[module].[sub-feature].permissions.ts`
+
+```
+jobs.permissions.ts
+jobs.interviews.permissions.ts
+jobs.offers.permissions.ts
+settings.assessment-builder.permissions.ts
+```
+
+## Translation Files (inside `translations/`)
+
+Always two files: `en.json` and `ar.json`. No `.ts` extension.
+
+## Guard Files
+
+Always at `[page-folder]/_guards/guard.ts` — the leading underscore keeps it out of the route tree.
+
+## `_lib/` Sub-folder Names
+
+Use plural forms exclusively:
+
+| Correct | Wrong |
+|---|---|
+| `models/` | `model/` |
+| `constants/` | `constant/` |
+| `permissions/` | `permessions/` (typo that exists in core-adapter — do not copy) |
