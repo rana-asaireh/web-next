@@ -20,16 +20,14 @@ export const useCustomization = ({t, type}: {t: ITranslateFunction; type: string
 		url: `${CUSTOMIZATION_APIS.FIELD_CUSTOMIZATION}?type=${type}&status=active&limit=4000&sort=order:asc`
 	});
 
-	const fetchedIncludedFields =
-		data?.docs?.filter((field) => !!field.is_visible).map((field) => ({...field, is_exportable: true})) || [];
-	const fetchedExcludedFields =
-		data?.docs?.filter((field) => !field.is_visible).map((field) => ({...field, is_exportable: false})) || [];
-
 	useEffect(() => {
-		if (data?.docs) {
-			setIncludedList(fetchedIncludedFields);
-			setExcludedList(fetchedExcludedFields);
-		}
+		if (!data?.docs) return;
+		const fetchedIncludedFields =
+			data?.docs?.filter((field) => !!field.is_visible).map((field) => ({...field, is_exportable: true})) || [];
+		const fetchedExcludedFields =
+			data?.docs?.filter((field) => !field.is_visible).map((field) => ({...field, is_exportable: false})) || [];
+		setIncludedList(fetchedIncludedFields);
+		setExcludedList(fetchedExcludedFields);
 	}, [data]);
 
 	const updateCustomization = async (): Promise<void> => {

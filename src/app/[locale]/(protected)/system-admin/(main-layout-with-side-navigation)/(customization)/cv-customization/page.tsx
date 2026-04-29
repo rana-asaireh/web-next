@@ -1,6 +1,6 @@
 'use client';
 
-import {Flex, Grid, GridCol} from '@mantine/core';
+import {Flex, Grid} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {ReactNode} from 'react';
 import {FormProvider} from 'react-hook-form';
@@ -44,14 +44,14 @@ const CvCustomizationWrapperPage = (): ReactNode => {
 	return (
 		<FormProvider {...methods}>
 			<Grid>
-				<GridCol span={{sm: 6}}>
+				<Grid.Col span={{sm: 6}}>
 					<ExportableFieldsList
 						title={t('required_fields')}
 						fields={includedList}
 						isLoadingFields={isLoadingFields}
 					/>
-				</GridCol>
-				<GridCol span={{sm: 1}} h={{sm: '80vh'}}>
+				</Grid.Col>
+				<Grid.Col span={{sm: 1}} h={{sm: '80vh'}}>
 					<ExportableFieldsListActions
 						onExcludeAll={excludeAll}
 						onExcludeSelected={excludeSelected}
@@ -61,14 +61,14 @@ const CvCustomizationWrapperPage = (): ReactNode => {
 						disabledExcludeSelected={!hasSelectedIncluded}
 						disabledIncludeSelected={!hasSelectedExcluded}
 					/>
-				</GridCol>
-				<GridCol span={{sm: 5}}>
+				</Grid.Col>
+				<Grid.Col span={{sm: 5}}>
 					<ExportableFieldsList
 						title={t('optional_fields')}
 						fields={excludedList}
 						isLoadingFields={isLoadingFields}
 					/>
-				</GridCol>
+				</Grid.Col>
 			</Grid>
 			<Flex mt="lg" justify="flex-end">
 				<KbProtected {...SYSTEM_ADMIN_PERMISSIONS.canUpdateCvCustomizationPage({user: user as IUserFullData})}>
