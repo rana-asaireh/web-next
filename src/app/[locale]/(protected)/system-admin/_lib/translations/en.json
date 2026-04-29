@@ -76,5 +76,25 @@
 		"confirmation": "Confirmation",
 		"submit": "Submit",
 		"close": "Close"
+	},
+	"currency_exchange": {
+		"create_new": "Create new",
+		"add_currency": "Add currency exchange",
+		"edit_currency": "Edit currency exchange",
+		"close": "Close",
+		"submit": "Submit",
+		"cancel": "Cancel",
+		"from_currency": "Currency From",
+		"to_currency": "Currency To",
+		"exchange_rate": "Exchange Rate",
+		"enter": "Enter",
+		"select": "Select",
+		"created_on": "Created on",
+		"created_successfully": "Currency exchange created successfully",
+		"updated_successfully": "Currency exchange updated successfully",
+		"value_should_be_min_or_more": "Minimum value should be {value} or more",
+		"value_should_be_max_or_less": "Maximum value should be {value} or less",
+		"restore_title": "",
+		"restore_content": ""
 	}
 }

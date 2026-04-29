@@ -1,3 +1,5 @@
+export const FORM_BUILDER_APIS = [];
+
 export const SCREEN_VISIBILITY_APIS = {
 	GET_ALL_SCREENS: '/screens',
 	UPDATE_SCREENS: '/screens'
@@ -12,7 +14,11 @@ export const SYSTEM_LANGUAGES_APIS = {
 		`/dictionary-languages/${id}?_restore=${restore}`
 };
 
-export const FORM_BUILDER_APIS = [];
+export const CURRENCY_EXCHANGE_APIS = {
+	GET_ALL_CURRENCY_EXCHANGE: '/currency-exchange',
+	CREATE_CURRENCY_EXCHANGE: '/currency-exchange',
+	UPDATE_CURRENCY_EXCHANGE: (id: string): string => `/currency-exchange/${id}`
+};
 
 export const TECHNICAL_SUPPORT_APIS = {
 	USERS_EMAILS: '/users/emails?include_deleted=false',

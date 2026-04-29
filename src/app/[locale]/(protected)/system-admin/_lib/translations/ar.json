@@ -75,6 +75,26 @@
 		"at_least_8_length": "كلمة المرور يجب أن تكون على الأقل 8 أحرف",
 		"confirmation": "تأكيد",
 		"submit": "إرسال",
-		"close": "إغلاق"
+		"close": "إغلاق",
+		"currency_exchange": {
+			"create_new": "إنشاء جديد",
+			"add_currency": "إضافة تحويل عملة",
+			"edit_currency": "تعديل تحويل عملة",
+			"close": "إغلاق",
+			"submit": "حفظ",
+			"cancel": "إلغاء",
+			"from_currency": "من عملة",
+			"to_currency": "إلى عملة",
+			"exchange_rate": "سعر الصرف",
+			"enter": "أدخل",
+			"select": "اختر",
+			"created_on": "تاريخ الإنشاء",
+			"created_successfully": "تم إنشاء تحويل العملة بنجاح",
+			"updated_successfully": "تم تحديث تحويل العملة بنجاح",
+			"value_should_be_min_or_more": "يجب أن تكون القيمة الدنيا {value} أو أكثر",
+			"value_should_be_max_or_less": "يجب أن تكون القيمة القصوى {value} او أقل ",
+			"restore_title": "",
+			"restore_content": ""
+		}
 	}
 }

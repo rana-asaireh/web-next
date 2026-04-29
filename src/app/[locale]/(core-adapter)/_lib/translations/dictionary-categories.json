@@ -892,6 +892,17 @@
 			}
 		},
 		{
+			"key": "graduates_search",
+			"translations": {
+				"AR": {
+					"name": "البحث عن الخريجين"
+				},
+				"EN": {
+					"name": "Graduates Search"
+				}
+			}
+		},
+		{
 			"key": "granted_users",
 			"translations": {
 				"AR": {
@@ -1068,13 +1079,13 @@
 			}
 		},
 		{
-			"key": "languages",
+			"key": "currency_exchange",
 			"translations": {
 				"AR": {
-					"name": "اللغات"
+					"name": "صرف العملات"
 				},
 				"EN": {
-					"name": "Languages"
+					"name": "Currency Exchange"
 				}
 			}
 		}
