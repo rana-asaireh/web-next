@@ -1,0 +1,59 @@
+---
+description: Middleware (proxy.ts), API rewrite rules, locale routing, and Next.js route handlers
+globs: src/proxy.ts, src/app/**/route.ts
+---
+
+# Proxy and Routing
+
+## `src/proxy.ts` — the middleware
+
+This file IS the Next.js middleware (replaces `middleware.ts`). It runs at the edge
+on every request. Do not create a `middleware.ts` — it will conflict.
+
+What it does:
+1. Reads the `CURRENT_USER` cookie to check authentication.
+2. Resolves locale from the `lang` query param, cookie, or `Accept-Language`.
+3. Routes `/be-api/*` requests through `apiInterceptor` (injects `Authorization` header and `lang` query param).
+4. Redirects unauthenticated users on protected routes to `/auth`.
+5. Passes authenticated requests to `handleI18nRouting` (next-intl).
+
+**Do not add application logic to `proxy.ts`.** It must remain a thin edge router.
+
+## API rewrite rules
+
+All client-side API calls must use the `/be-api/` prefix:
+
+```ts
+// CORRECT — routes through proxy → backend
+useKbFetch({ url: '/be-api/jobs' })
+
+// WRONG — direct backend call from the browser
+useKbFetch({ url: 'https://api.example.com/jobs' })
+```
+
+The proxy rewrites `/be-api/*` → `NEXT_PUBLIC_INTERNAL_API_SERVER/*` and injects auth.
+
+## Locale routing
+
+- Every URL is prefixed with a locale: `/en/jobs`, `/ar/jobs`.
+- The `[locale]` segment is part of every route under `src/app/[locale]/`.
+- Use `getRouteWithLocale({ route })` from `@core-adapter` when navigating programmatically — never hardcode `/en/` in route strings.
+- The locale is also appended as a `lang` query param to all `/be-api/*` calls by the proxy.
+
+## Navigation
+
+```ts
+import { useRouter } from 'next/navigation';
+
+const router = useRouter();
+router.push(getRouteWithLocale({ route: ROUTES.JOBS_LIST }));
+```
+
+- Route constants live in `_lib/constants/routes.constants.ts` of each module.
+- Never navigate with hardcoded strings: `router.push('/en/jobs/list')` — WRONG.
+
+## Cookie handling
+
+- Auth tokens live in the `CURRENT_USER` cookie (httpOnly, secure).
+- Read/write cookies from the browser via `/next-api/cookie/` route (`src/app/next-api/cookie/`).
+- Do not read `CURRENT_USER` directly in client components — use `UserContext` from `UserProvider`.

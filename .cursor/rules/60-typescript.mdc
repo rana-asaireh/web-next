@@ -1,0 +1,100 @@
+---
+description: TypeScript strict rules — no any, explicit return types, model file conventions, forbidden patterns
+globs: **/*.{ts,tsx}
+---
+
+# TypeScript
+
+TypeScript **6.0.2** in strict mode. All rules below are non-negotiable.
+
+## Forbidden patterns
+
+```ts
+// No `any` — ever
+const data: any = response;          // WRONG
+const handler = (e: any) => {};      // WRONG
+
+// No @ts-ignore without explanation
+// @ts-ignore                         // WRONG
+// @ts-ignore — third-party type mismatch in library X version Y  ← acceptable
+
+// No non-null assertion without certainty
+const el = document.getElementById('root')!;  // only if you are certain it exists
+```
+
+## Return types — always explicit on exports
+
+```ts
+// WRONG — inferred return type
+export const formatDate = (date: string) => dayjs(date).format('DD MMM YYYY');
+
+// CORRECT
+export const formatDate = (date: string): string => dayjs(date).format('DD MMM YYYY');
+
+// WRONG — hook with inferred return
+export const useJobs = () => { ... };
+
+// CORRECT
+export const useJobs = (): IUseJobsReturn => { ... };
+```
+
+Return type inference is acceptable for private (non-exported) helpers.
+
+## Model file conventions
+
+| Content | File suffix | Example |
+|---|---|---|
+| Interface | `.interface.ts` | `job.interface.ts` |
+| Type alias | `.type.ts` | `job-status.type.ts` |
+| Enum | `.enum.ts` | `job-type.enum.ts` |
+
+All model files live in `_lib/models/`. Never define interfaces inline in hook or component files — extract them.
+
+## Generics
+
+- Name generic params descriptively: `T` for a single-type param is fine; for multiple, use `TData`, `TError`, etc.
+- Constrain generics when the type is known to be an object: `<T extends object>`.
+
+## Utility types
+
+Prefer TypeScript built-in utility types before writing custom ones:
+
+```ts
+Partial<T>        // all optional
+Required<T>       // all required
+Pick<T, K>        // select keys
+Omit<T, K>        // exclude keys
+Record<K, V>      // key-value map
+ReturnType<F>     // infer return type of a function
+```
+
+## Enums
+
+Prefer `const` objects over TypeScript `enum` for string-value enumerations
+(enums produce extra runtime code):
+
+```ts
+// PREFERRED
+export const JobStatus = {
+  ACTIVE: 'active',
+  DRAFT: 'draft',
+} as const;
+export type JobStatus = (typeof JobStatus)[keyof typeof JobStatus];
+
+// AVOID unless needed for reverse-mapping
+enum JobStatus { Active = 'active', Draft = 'draft' }
+```
+
+## Unused variables
+
+Unused variables must be prefixed with `_` to satisfy the `no-unused-vars` rule:
+
+```ts
+const [value, _setValue] = useState('');
+const handleEvent = (_event: MouseEvent): void => { ... };
+```
+
+## Imports
+
+- Import types separately when possible: `import type { Job } from '...'`.
+- This ensures type-only imports are erased at compile time and cannot cause circular dependency issues at runtime.

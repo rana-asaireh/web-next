@@ -1,0 +1,91 @@
+---
+description: Data fetching rules — useKbFetch for client, fetchServerApi for server, SWR patterns, mutation and cache invalidation
+globs: src/app/**/{page,layout}.tsx, **/*.action.ts
+---
+
+# Data Fetching
+
+## The two fetchers
+
+| Where | Hook / function | Routes through |
+|---|---|---|
+| Client Component | `useKbFetch` (local wrapper at `@core-adapter/_lib/hooks/use-kb-fetch.ts`) | `/be-api/*` proxy |
+| Server Component | `fetchServerApi` (at `@core-adapter/_lib/utils/fetch.ts`) | internal API server directly |
+
+Never mix them. Never call `fetchServerApi` in a `'use client'` file.
+
+## `useKbFetch` usage
+
+```ts
+// Always use the local wrapper — not the package hook directly
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+
+const { data, isLoading, error, mutate } = useKbFetch<Job[]>({
+  url: '/be-api/jobs',
+  shouldHitApi: !!id,      // skip when condition not met
+  swrOptions: {
+    keepPreviousData: true, // prevent flash on filter change
+  },
+});
+```
+
+- `shouldHitApi: false` skips the request — use when dependencies are not yet available.
+- `keepPreviousData: true` is set by default in the local wrapper.
+- Never call raw `fetch()` or `axios` for data fetching.
+
+## Placement rule
+
+- If the component consumes `data` and `isLoading` as-is with no extra logic → `useKbFetch` may stay in the component.
+- If any logic, transformation, or calculation follows the fetch call → extract the entire thing to a hook in `_lib/hooks/`.
+
+## Mutation and cache invalidation
+
+After a successful POST / PUT / DELETE, invalidate the relevant SWR keys:
+
+```ts
+import { revalidateByBaseApiKeys } from '@bloovo/web-core/utils';
+import { useSWRConfig } from 'swr';
+
+const { mutate } = useSWRConfig();
+
+await revalidateByBaseApiKeys({
+  keysToRevalidate: ['/be-api/jobs'],
+  mutate,
+});
+```
+
+- Use `revalidateByBaseApiKeys` for prefix-based invalidation (invalidates all keys that start with the given string).
+- Use `mutate` from the `useKbFetch` return value for targeted single-key revalidation.
+- Do not call `mutate(undefined)` (resets to undefined) — call with `revalidate: true` or let SWR refetch.
+
+## Infinite scroll / pagination
+
+Use the local wrapper of `useInfiniteScrollData` at `@core-adapter/_lib/hooks/use-infinite-scroll-data.ts`:
+
+```ts
+const {
+  paginatedData,
+  isLoadingPaginatedData,
+  isInitialLoading,
+  loadMoreData,
+  mutateCache,
+} = useInfiniteScrollData<Job>({ api: '/be-api/jobs' });
+```
+
+- `isInitialLoading` → show full-page skeleton.
+- `isLoadingPaginatedData` → show inline loader at the bottom.
+- `loadMoreData` → trigger on scroll to bottom (via `useScroll` from the package).
+
+## Skeleton requirement
+
+Every component that fetches data must have a skeleton. The hook consumer is responsible for rendering it:
+
+```tsx
+const JobsList = (): ReactNode => {
+  const { jobs, isLoading } = useJobsList();
+
+  if (isLoading) return <JobsListSkeleton />;
+
+  return <>{jobs.map(j => <JobCard key={j._id} job={j} />)}</>;
+};
+```

@@ -111,6 +111,8 @@ import {isAllowedToAccessBenefitsAndDeductionsCreatePage} from '@settings/(main-
 import {isAllowedToAccessBenefitsAndDeductionsUpdatePage} from '@settings/(main-layout-with-side-navigation)/offer-settings/salary-scale/benefits/update/[id]/_guards/guard';
 import {isAllowedToAccessAlertTemplates} from '@settings/(base-layout)/alert-templates/_guards/guard';
 import {ALERT_TEMPLATES_ROUTES} from './constants/alert-templates.constant';
+import {isAllowedToAccessJobTemplatePage} from '@settings/(main-layout-with-side-navigation)/job-templates/_guard/guard';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 	guards: {
@@ -259,6 +261,8 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 			isAllowedToAccessBenefitsAndDeductionsCreatePage({user}),
 		[BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE]: (user: IUserFullData) =>
 			isAllowedToAccessBenefitsAndDeductionsUpdatePage({user}),
+		[ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessAlertTemplates({user}),
+		[JOB_TEMPLATES_ROUTES.JOB_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessJobTemplatePage({user}),
 		[ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessAlertTemplates({user}),
 		[SETTINGS_STAGES_ROUTES.STAGES_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 			isAllowedToAccessStagesList({user, websiteSettings}),

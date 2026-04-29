@@ -1,0 +1,54 @@
+---
+description: Rules for consuming @bloovo/web-core — what it contains, search-first workflow, forbidden patterns
+alwaysApply: true
+---
+
+# Shared Package (`@bloovo/web-core`)
+
+Version in use: **7.8.1**. Requires `.npmrc` with a GitHub token — see README.
+
+Full API reference: `docs/shared-package-api.md`.
+
+## What lives in the package
+
+**Components** — import from `@bloovo/web-core/ui`
+- `KbButton` — primary action button
+- `KbPrimaryFilter` — standard filter panel
+- `KbProtected` — permission-gated rendering (wrapped locally at `@core-adapter/_lib/components/kb-protected/`)
+
+**Hooks** — import from `@bloovo/web-core/hooks`
+- `useKbFetch` — SWR-based data fetcher (wrapped locally at `@core-adapter/_lib/hooks/use-kb-fetch.ts`)
+- `useInfiniteScrollData` — paginated infinite scroll
+- `useError` — standardised error state handler
+
+**Utils** — import from `@bloovo/web-core/utils`
+- `kbFetch` — base fetch primitive (do not call directly in app code — use `useKbFetch` or `fetchServerApi`)
+- `prepareFormData(formData, locale, lookupType)` — internal form value processor; used by the form submission pipeline, not called directly in components
+- `revalidateByBaseApiKeys({ keysToRevalidate, mutate })` — SWR cache invalidation by key prefix; requires `mutate` from `useSWRConfig()`
+
+**Models** — import from `@bloovo/web-core/models`
+- Shared TypeScript interfaces and types used across hooks and utils
+
+## Search-first workflow
+
+Before writing any utility, hook, or component, check `@bloovo/web-core` first.
+
+1. Search the package's exports for the capability you need.
+2. Check `docs/shared-package-api.md` for usage details.
+3. Only build locally if the package does not cover the case.
+
+## When to extend the package vs. build locally
+
+| Situation | Decision |
+|---|---|
+| Package exports the exact primitive needed | Use it directly |
+| Package primitive needs minor local wiring (e.g., injecting `useSWR`) | Wrap it locally in `_lib/hooks/` or `_lib/components/` — as done with `useKbFetch` and `KbProtected` |
+| Behaviour needed is app-specific and not a candidate for sharing | Build locally in `_lib/` |
+| Behaviour would benefit multiple apps and is generic enough | Raise it for inclusion in the package — do not duplicate in the app |
+
+## Forbidden patterns
+
+- **Deep imports from `/dist`** — only import from the published sub-paths (`/ui`, `/hooks`, `/utils`, `/models`). Never reference `/dist/...` paths.
+- **Re-exporting under a different name** — do not re-export a package symbol with a renamed identifier. Wrap it in a local component/hook if adaptation is needed, make the wrapping obvious.
+- **Copying utils into the app** — do not copy `kbFetch`, `prepareFormData`, or any other package util into `_lib/utils/`. Use the package export or raise a change request.
+- **Importing from the package root** — `import {x} from '@bloovo/web-core'` is forbidden. Always use a sub-path.
