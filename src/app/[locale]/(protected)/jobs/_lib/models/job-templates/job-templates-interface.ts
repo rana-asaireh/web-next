@@ -1,10 +1,11 @@
-import {IElasticResponse, IKbListCardItem, IKbTab, ITranslations} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, IKbTab, ITranslations, InputSchema} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
 import {Errors} from '@bloovo/web-core/models';
 import {IDependentDropdownsItem} from '@settings/_lib/models/dynamic-levels-form/dependent-dropdowns-levels';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {IUserData} from '@users/_lib/models/user-data.interface';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 export interface IJobTemplatesInterfaceList extends IElasticResponse {
 	docs: IJobTemplates[];
@@ -85,12 +86,12 @@ export interface IJobTemplatesReturns {
 		edit: string[];
 	};
 	onClickEditButton: ({jobTemplateId}: {jobTemplateId: string}) => void;
-	handleCreateDoc: () => void;
-	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: 'delete' | 'restore'}) => Promise<void>;
+	onSubmit: ({formValue, actionType}: {formValue: FieldValues; actionType: ActionType}) => Promise<void>;
 	isSubmittingJobTemplates: boolean;
 }
 
 export interface IJobTemplatesActionsProps {
+	queryString?: string;
 	closeModal?: () => void;
 }
 export interface IJobTemplatesActionsReturns {
@@ -119,4 +120,57 @@ export interface IOrgItems {
 }
 export interface IDownloadJobTemplatesForm {
 	orgStructureId: string;
+}
+
+export interface IJobTemplatesDownloadModalReturns {
+	openDownloadModal: () => void;
+	methods: UseFormReturn<IDownloadJobTemplatesForm>;
+	inputSchema: InputSchema;
+	closeDownloadModal: () => void;
+	isDownloadModalOpened: boolean;
+	onSubmit: ({orgStructureId}: IDownloadJobTemplatesForm) => void;
+	error: Error | null;
+}
+export interface IJobTemplatesDownload {
+	import_file: File;
+}
+export interface IExcelOrgStructureAdminsUnit {
+	unit_id: string;
+	admins: string[];
+}
+
+export interface IBulkJobTemplateObject {
+	title?: string;
+	functional_area?: string;
+	sector?: string;
+	minimum_education?: string;
+	languages?: string[];
+	skills?: string[];
+	approvers?: IExcelOrgStructureAdminsUnit[];
+	hiring_managers?: IExcelOrgStructureAdminsUnit[];
+	business_partners?: IExcelOrgStructureAdminsUnit[];
+	years_of_experience_from?: string;
+	years_of_experience_to?: string;
+	org_structure?: string;
+	salary_scale_units?: string[];
+	org_structure_units?: string[];
+	job_requirements?: string;
+	job_description?: string;
+	job_code?: string;
+	job_title?: string;
+	translations?: Record<string, {job_description?: string; job_requirements?: string; job_title?: string}>;
+}
+
+export interface IJobTemplatesImportReturns {
+	onFileUpload: (values: IJobTemplatesDownload) => Promise<void>;
+	validationErrorsMessage: string[];
+	setValidationErrorsMessage: React.Dispatch<React.SetStateAction<string[]>>;
+	isUploading: boolean;
+	handleFileUploadStart: ({key}: {key: string}) => void;
+	onFileUploadEnd: ({key}: {key: string}) => void;
+	methods: ReturnType<typeof useZodForm<IJobTemplatesDownload>>;
+	inputSchema: InputSchema;
+}
+export interface IJobTemplatesError {
+	errors?: Array<{error: {message?: string; row?: number}}> | string[];
 }

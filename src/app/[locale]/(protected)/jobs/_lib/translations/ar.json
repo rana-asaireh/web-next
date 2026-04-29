@@ -7,6 +7,25 @@
 	},
 	"hiring_process": {},
 	"job_templates": {
+		"download_job_templates": "تحميل قوالب الوظيفة",
+		"import_job_templates": "تحميل استرداد القوالب",
+		"create_new": "إنشاء جديد",
+		"job_templates_download_title": "اختيار الهيكل التنظيمي",
+		"created_on": "أُنشى في {date}",
+		"delete_title": "حذف",
+		"delete_content": "هل أنت متأكد أنك تريد حذف {name}؟",
+		"restore_title": "استعادة",
+		"restore_content": "هل أنت متأكد أنك تريد استعادة {name}؟",
+		"submit": "إرسال",
+		"cancel": "إلغاء",
+		"job_template_deleted_successfully": "تم حذف {name} بنجاح",
+		"job_template_restored_successfully": "تمت استعادة {name} بنجاح",
+		"import_job_template": "استيراد قالب الوظيفة",
+		"job_template": "قالب الوظيفة",
+		"upload_job_template": "رفع قالب الوظيفة",
+		"job_template_imported_successfully": "اكتمل التحميل المجمع بنجاح تحقق من بريدك الإلكتروني للحصول على تقرير مفصل",
+		"job_template_imported_empty_file": "الملف المستورد فارغ",
+		"invalid_file": "الملف غير صالح. يرجى رفع ملف يتوافق مع التنسيق المطلوب والمحاولة مرة أخرى.",
 		"create_new_template": "انشاء قالب جديد",
 		"update_template": "تحرير القالب",
 		"template_title": "عنوان القالب",
@@ -48,4 +67,3 @@
 		"this_value_must_be_more_than": "يجب ان تكون هذه القيمة اكبر من {value}"
 	}
 }
-

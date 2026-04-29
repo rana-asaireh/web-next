@@ -83,7 +83,6 @@ export const JOBS_DYNAMIC_ROUTES = [
 	'/jobs/hiring-process/[jobApplicationId]',
 	COURSES_ROUTES.UPDATE()
 ];
-
 export const JOB_TEMPLATES_ROUTES = {
 	JOB_TEMPLATES: '/settings/job-templates',
 	JOB_TEMPLATES_CREATE: '/settings/job-templates/create',
