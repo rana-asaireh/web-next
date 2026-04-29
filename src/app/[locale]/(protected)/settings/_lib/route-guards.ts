@@ -113,6 +113,8 @@ import {isAllowedToAccessAlertTemplates} from '@settings/(base-layout)/alert-tem
 import {ALERT_TEMPLATES_ROUTES} from './constants/alert-templates.constant';
 import {isAllowedToAccessJobTemplatePage} from '@settings/(main-layout-with-side-navigation)/job-templates/_guard/guard';
 import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
+import {isAllowedToAccessJobTemplatesCreate} from '@settings/(main-layout-with-side-navigation)/job-templates/create/_guards/guard';
+import {isAllowedToAccessJobTemplatesUpdate} from '@settings/(main-layout-with-side-navigation)/job-templates/update/[id]/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 	guards: {
@@ -264,6 +266,10 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 		[ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessAlertTemplates({user}),
 		[JOB_TEMPLATES_ROUTES.JOB_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessJobTemplatePage({user}),
 		[ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES]: (user: IUserFullData) => isAllowedToAccessAlertTemplates({user}),
+		[JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE]: (user: IUserFullData) =>
+			isAllowedToAccessJobTemplatesCreate({user}),
+		[JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE]: (user: IUserFullData) =>
+			isAllowedToAccessJobTemplatesUpdate({user}),
 		[SETTINGS_STAGES_ROUTES.STAGES_LIST]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 			isAllowedToAccessStagesList({user, websiteSettings}),
 		[SETTINGS_STAGES_ROUTES.STAGE_TEMPLATE_UPDATE_ROUTE]: (

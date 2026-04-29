@@ -1,9 +1,9 @@
 {
-    "screen_visibility": {
-        "screen_visibility": "Screen Visibility",
-        "submit": "Submit",
-        "updated_successfully": "Screen visibility updated successfully"
-    },
+	"screen_visibility": {
+		"screen_visibility": "Screen Visibility",
+		"submit": "Submit",
+		"updated_successfully": "Screen visibility updated successfully"
+	},
 	"subscription_expiry": {
 		"subscription_expiry_date": "Subscription Expiry Date",
 		"display_the_notification": "Display the Notification",
@@ -26,5 +26,33 @@
 		"phone_number": "Phone Number",
 		"name": "Name",
 		"enter": "Enter"
+	},
+	"languages": {
+		"languages": "Languages",
+		"create_language": "Create language",
+		"update_language": "Update language",
+		"create": "Create",
+		"submit": "Submit",
+		"update": "Update",
+		"language_name": "Language name",
+		"language_native_name": "Language native name",
+		"language_abbreviation": "Language abbreviation",
+		"language_direction": "Language direction",
+		"ltr": "Left To Right (LTR)",
+		"rtl": "Right To Left (RTL)",
+		"is_default_language": "Is default language?",
+		"default": "default",
+		"create_new_language": "Create New",
+		"added_successfully": "Created successfully",
+		"updated_successfully": "Updated successfully",
+		"deleted_successfully": "Deleted successfully",
+		"restored_successfully": "Restored successfully",
+		"close": "Close",
+		"enter": "Enter",
+		"cancel": "Cancel",
+		"restore_title": "Restore",
+		"restore_content": "Are you sure you want to restore?",
+		"delete_content": "Are you sure you want to delete?",
+		"delete_title": "Delete"
 	}
 }
