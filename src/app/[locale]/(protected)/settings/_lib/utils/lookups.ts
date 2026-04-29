@@ -1,6 +1,11 @@
 import {IKbDropdown, IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {IKbOption, InputSchema, TranslationDetails} from '@bloovo/web-core/ui';
-import {getFieldTranslation, getStreamableFileUrl, isNullable} from '@bloovo/web-core/utils';
+import {
+	getFieldTranslation,
+	getStreamableFileUrl,
+	isNullable,
+	mergeQueryStringIntoParams
+} from '@bloovo/web-core/utils';
 import {FILE_API_CONFIG} from '@core-adapter/_lib/constant/inputs';
 import {revalidateByBaseApiKeys, SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {
@@ -12,7 +17,7 @@ import {
 	ILookupItemSharedProps
 } from '@settings/_lib/models/lookups.interface';
 import {LOOKUPS_VALUES_CONFIG, SHOW_ON_MAP_KEY} from '@settings/_lib/constants/lookups.constant';
-import {LookupsType, LookupsValues} from '@settings/_lib/models/lookups.type';
+import {LookupsType, LookupsValues} from '../models/lookups.type';
 import {BASE_LOOKUPS_API_LINK, SETTINGS_LOOKUPS_API_LINKS} from '../constants/api';
 import {COMMON_LOOKUPS_FIELDS} from '@settings/_lib/constants/lookups.routes.contstants';
 
@@ -273,12 +278,9 @@ export const buildLookupUrl = ({
 	params.set('page', '1');
 
 	// Merge queryString overrides (page=2, filters, etc.)
-	if (queryString) {
-		const query = new URLSearchParams(queryString.startsWith('?') ? queryString.slice(1) : queryString);
-		query.forEach((value, key) => params.set(key, value));
-	}
+	mergeQueryStringIntoParams({params, queryString});
 
-	return decodeURIComponent(`${basePath}?${params.toString()}`);
+	return `${basePath}?${params.toString()}`;
 };
 
 /**
