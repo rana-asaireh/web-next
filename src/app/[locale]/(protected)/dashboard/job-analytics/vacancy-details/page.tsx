@@ -3,9 +3,7 @@ import DashboardVacancyAnalyticsDetailsWrapper from '@dashboard/_lib/components/
 import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
 import {Stack} from '@mantine/core';
 
-const DashboardVacancyAnalyticsPage = (props: {
-	searchParams: Promise<Record<string, string | string[]>>;
-}): ReactNode => {
+const AdminVacancyAnalyticsPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): ReactNode => {
 	const searchParams = use(props.searchParams);
 
 	return (
@@ -16,4 +14,4 @@ const DashboardVacancyAnalyticsPage = (props: {
 	);
 };
 
-export default DashboardVacancyAnalyticsPage;
+export default AdminVacancyAnalyticsPage;

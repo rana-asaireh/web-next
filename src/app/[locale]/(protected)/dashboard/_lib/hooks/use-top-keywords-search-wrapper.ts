@@ -6,15 +6,15 @@ import {
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const useTopKeywordsSearchWrapper = ({
 	searchParams
 }: {
 	searchParams: Record<string, string | string[]>;
 }): IUseTopKeywordsSearchWrapperResponse => {
-	const page = Number(searchParams?.page);
+	const page = Number(searchParams?.page) || 1;
 	const queryParams = {
-		category: 'candidate-search',
 		limit: '12',
 		page: '1',
 		...searchParams
@@ -26,10 +26,10 @@ const useTopKeywordsSearchWrapper = ({
 			revalidateOnMount: true
 		}
 	});
-	const pages = Math.ceil((topKeywordsData?.search?.common_keywords?.docs?.length || 0) / 12);
+	const pages = topKeywordsData?.search?.common_keywords?.totalPages || 0;
 	const {userLightData, userFullData} = useCurrentUserContext();
-	const dashboardPage = DASHBOARD_ROUTES.DASHBOARD(userFullData);
-	const topKeywordsPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(userLightData?.type);
+	const dashboardPage = getRouteWithLocale({route: DASHBOARD_ROUTES.DASHBOARD(userFullData)});
+	const topKeywordsPage = getRouteWithLocale({route: DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(userLightData?.type)});
 
 	return {
 		topKeywordsData,

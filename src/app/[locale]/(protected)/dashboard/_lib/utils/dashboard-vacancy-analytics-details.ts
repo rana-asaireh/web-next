@@ -4,13 +4,13 @@ import {IKbSegmentedControl, InputSchema, IKbTableHead, IKbTableRow, IKbTableBod
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {
 	AllCitiesOrCountries,
+	IDashboardVacanciesAnalysis,
 	IDashboardVacanciesAnalysisBucket,
 	IDashboardChartLegend,
 	IFormatVacancyChartData,
 	Vacancies
 } from '@dashboard/_lib/models/dashboard-vacancies-analytics-wrapper.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {FieldValues} from 'react-hook-form';
 
 export const getSegmentedCountryCitySchema = ({t}: {t: ITranslateFunction}): IKbSegmentedControl => {
 	return {
@@ -78,8 +78,8 @@ export const getVacancyAnalyticsTableDetailsHead = ({
 			key: 'name',
 			value: isSegmentedControlValueEqualCountry ? t('country_name') : t('city_name')
 		},
-		{key: 'filledVacancies', value: t('filled_vacancies')},
-		{key: 'unfilledVacancies', value: t('un_filled_vacancies')}
+		{key: 'filledVacancies', value: `${t('filled_vacancies')}`},
+		{key: 'unfilledVacancies', value: `${t('un_filled_vacancies')}`}
 	];
 };
 
@@ -150,10 +150,36 @@ export const getVacancyAnalyticsDetailsBody = ({
 
 		return [
 			{key: 'name', value: label || ''},
-			{key: 'filledVacancies', value: (item.filledVacancies as Vacancies)?.value ?? 0},
-			{key: 'unfilledVacancies', value: (item.unfilledVacancies as Vacancies)?.value ?? 0}
+			{
+				key: 'filledVacancies',
+				value: (item.filledVacancies as Vacancies)?.value ?? item.filled_vacancies ?? item.closed_vacancies ?? 0
+			},
+			{
+				key: 'unfilledVacancies',
+				value:
+					(item.unfilledVacancies as Vacancies)?.value ?? item.unfilled_vacancies ?? item.open_vacancies ?? 0
+			}
 		];
 	});
+};
+
+export const getVacancyAnalyticsTotalAndPages = ({
+	data,
+	pageLimit
+}: {
+	data: IDashboardVacanciesAnalysis | undefined;
+	pageLimit: number;
+}): {totalDocs: number | undefined; pages: number} => {
+	const totalDocs =
+		(typeof data?.allCitiesOrCountries?.total === 'object'
+			? data?.allCitiesOrCountries?.total?.value
+			: data?.allCitiesOrCountries?.total) ||
+		data?.totalDocs ||
+		data?.total;
+
+	const pages = data?.pages ?? Math.ceil((totalDocs ?? (Array.isArray(data) ? data.length : 0)) / pageLimit);
+
+	return {totalDocs, pages};
 };
 
 export const getFormattedAllCountriesOrCities = (
@@ -171,32 +197,3 @@ export const getFormattedAllCountriesOrCities = (
 		}
 	};
 };
-
-export const resolveVacancyAnalyticsPageNumber = ({
-	searchParams_vacancy_analysis_type,
-	watchedFields_vacancy_analysis_type,
-	searchParamsPage
-}: {
-	searchParams_vacancy_analysis_type: string;
-	watchedFields_vacancy_analysis_type: string;
-	searchParamsPage: number;
-}): string => {
-	// When Segmented Value is changed from country to city or vice versa page should be reset to 1.
-	const isSegmentedValueChanged = searchParams_vacancy_analysis_type !== watchedFields_vacancy_analysis_type;
-
-	return isSegmentedValueChanged ? `1` : `${searchParamsPage}` || '1';
-};
-
-export const checkIfFormValuesAreDifferentFromQueryParams = ({
-	vacancy_analysis_type,
-	vacancy_analysis_year,
-	watchedFields
-}: {
-	vacancy_analysis_type: string;
-	vacancy_analysis_year: string;
-	watchedFields: FieldValues;
-}): boolean =>
-	!!vacancy_analysis_type &&
-	!!vacancy_analysis_year &&
-	(vacancy_analysis_type !== watchedFields.vacancy_analysis_type ||
-		vacancy_analysis_year !== watchedFields.vacancy_analysis_year);

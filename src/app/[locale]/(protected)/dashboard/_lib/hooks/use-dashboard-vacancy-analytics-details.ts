@@ -8,9 +8,7 @@ import {
 	getVacancyAnalyticsTableDetailsHead,
 	getAllCountriesOrCitiesInfo,
 	getVacancyAnalyticsDetailsBody,
-	getFormattedAllCountriesOrCities,
-	resolveVacancyAnalyticsPageNumber,
-	checkIfFormValuesAreDifferentFromQueryParams
+	getFormattedAllCountriesOrCities
 } from '@dashboard/_lib/utils/dashboard-vacancy-analytics-details';
 import {useSearchParams} from 'next/navigation';
 import {excludeKeysFormSearchParams} from '@bloovo/web-core/utils';
@@ -65,19 +63,7 @@ const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 			getVacancyAnalyticsTableDetailsHead({...args, vacancy_analysis_type}),
 		getAllCountriesOrCitiesInfo: (args) => getAllCountriesOrCitiesInfo({...args, vacancy_analysis_type}),
 		getVacancyAnalyticsDetailsBody: (args) => getVacancyAnalyticsDetailsBody({...args, locale}),
-		getFormattedAllCountriesOrCities,
-		resolveVacancyAnalyticsPageNumber: (args) =>
-			resolveVacancyAnalyticsPageNumber({
-				...args,
-				searchParams_vacancy_analysis_type: searchParams?.get('vacancy_analysis_type') || '',
-				watchedFields_vacancy_analysis_type: vacancy_analysis_type
-			}),
-		checkIfFormValuesAreDifferentFromQueryParams: (args) =>
-			checkIfFormValuesAreDifferentFromQueryParams({
-				...args,
-				vacancy_analysis_type: searchParams?.get('vacancy_analysis_type') || '',
-				vacancy_analysis_year: searchParams?.get('vacancy_analysis_year') || ''
-			})
+		getFormattedAllCountriesOrCities
 	};
 };
 

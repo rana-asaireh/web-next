@@ -3,82 +3,68 @@
 import {ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import DashboardIconInfoCard from '@dashboard/_lib/components/dashboard-icon-info-card/dashboard-icon-info-card';
-import {IconSearch} from '@tabler/icons-react';
-import {Card, Flex, Grid, Skeleton} from '@mantine/core';
-import {getTopSearchPrimaryInputSchema} from '@dashboard/_lib/utils/top-keywords-search-schema';
+import {IconChevronRight, IconSearch} from '@tabler/icons-react';
+import {SimpleGrid, Breadcrumbs, Anchor, Text, Stack} from '@mantine/core';
+import Link from 'next/link';
 import useTopKeywordsSearchWrapper from '@dashboard/_lib/hooks/use-top-keywords-search-wrapper';
-import {KbTopSearchPrimaryInput} from '@core-adapter/_lib/components/kb-top-search-primary-input/kb-top-search-primary-input';
-import {TopSearchWrapper, KbNoResultWrapper} from '@bloovo/web-core/ui';
-import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
-import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
+import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
+import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 
 const TopKeywordsSearchWrapper = ({searchParams}: {searchParams: Record<string, string | string[]>}): ReactNode => {
 	const t = useTranslations('dashboard');
-	const {topKeywordsData, isLoadingTopKeywords, topKeywordsParams, pages, page, dashboardPage, topKeywordsPage} =
+	const {topKeywordsData, isLoadingTopKeywords, page, topKeywordsPage, dashboardPage, pages} =
 		useTopKeywordsSearchWrapper({
 			searchParams
 		});
-	const topKeywordsSearchBuckets = topKeywordsData?.topKeyword?.buckets || [];
+
+	const commonKeywords = topKeywordsData?.search?.common_keywords;
+	const topKeywordsSearchBuckets = commonKeywords?.docs || [];
 
 	return (
-		<>
-			<TopSearchWrapper>
-				<Grid justify="space-between" align="center">
-					<Grid.Col span={{sm: 6, lg: 3}}>
-						<KbBack route={dashboardPage} />
-					</Grid.Col>
+		<Stack>
+			<Breadcrumbs
+				separator={<IconChevronRight fontSize={24} color="var(--mantine-color-secondary-text)" />}
+				separatorMargin="0"
+			>
+				<Anchor component={Link} href={dashboardPage} c="secondary" tt="uppercase">
+					{t('dashboard')}
+				</Anchor>
+				<Anchor component={Link} href={dashboardPage} c="secondary" tt="uppercase">
+					{t('applicants_analysis')}
+				</Anchor>
+				<Text c="primary" tt="uppercase">
+					{t('top_keywords_searched')}
+				</Text>
+			</Breadcrumbs>
 
-					<Grid.Col span={{sm: 6, lg: 9}}>
-						<Flex justify="flex-end" gap="sm">
-							<KbTopSearchPrimaryInput
-								resetConfig={{
-									canReset: false,
-									redirectionPath: topKeywordsPage
-								}}
-								schema={getTopSearchPrimaryInputSchema({t})}
+			<KbPrimaryListLayout
+				headerSecondaryChildren={null}
+				page={page}
+				pages={pages}
+				isLoading={isLoadingTopKeywords}
+				totalDocs={commonKeywords?.totalDocs || 0}
+				span={{md: 6, lg: 4, xl: 3}}
+				numberOfCards={12}
+				searchResetConfig={{
+					canReset: true,
+					redirectionPath: topKeywordsPage
+				}}
+			>
+				<SimpleGrid cols={{base: 1, sm: 2, lg: 3}}>
+					{topKeywordsSearchBuckets?.map(({_id, count}, index) => (
+						<KbListPrimaryCard key={index}>
+							<DashboardIconInfoCard
+								Icon={IconSearch}
+								value={count.toString()}
+								title={_id}
+								iconSize="md"
 							/>
-						</Flex>
-					</Grid.Col>
-				</Grid>
-			</TopSearchWrapper>
-			<Grid>
-				{!isLoadingTopKeywords &&
-					topKeywordsSearchBuckets?.map(({key, doc_count}, index) => (
-						<Grid.Col span={{md: 6, lg: 4, xl: 3}} key={`${key}${index}`}>
-							<Card>
-								<DashboardIconInfoCard
-									key={`${key}${index}`}
-									Icon={IconSearch}
-									value={doc_count.toString()}
-									title={key}
-									iconSize="md"
-									themeIconSize="xl"
-								></DashboardIconInfoCard>
-							</Card>
-						</Grid.Col>
+						</KbListPrimaryCard>
 					))}
-
-				{isLoadingTopKeywords &&
-					[...Array(12)].map((skeleton, index) => {
-						return (
-							<Grid.Col span={{md: 6, lg: 4, xl: 3}} key={`${skeleton}-${index}`}>
-								<Skeleton w="100%" h={80} />
-							</Grid.Col>
-						);
-					})}
-
-				{!isLoadingTopKeywords && !topKeywordsSearchBuckets?.length && (
-					<Grid.Col h="70vh">
-						<KbNoResultWrapper />
-					</Grid.Col>
-				)}
-			</Grid>
-			{!!pages && (
-				<Flex justify="flex-end" mt="lg">
-					<KbPagination page={page} pages={pages} queryString={topKeywordsParams.toString()} />
-				</Flex>
-			)}
-		</>
+				</SimpleGrid>
+			</KbPrimaryListLayout>
+		</Stack>
 	);
 };
+
 export default TopKeywordsSearchWrapper;

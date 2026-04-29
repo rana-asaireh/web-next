@@ -1,4 +1,4 @@
-import {ITranslations} from '@bloovo/web-core/ui';
+import {IElasticResponse, ITranslations} from '@bloovo/web-core/ui';
 
 export interface IFunnelAnalysisStage extends Record<string, unknown> {
 	name: string;
@@ -20,13 +20,12 @@ export interface IRecruiterConversion {
 	funnel_analysis: IFunnelAnalysisItem[];
 }
 
+export interface IDashboardRecruitmentConversionsRecords extends IElasticResponse {
+	docs: IRecruiterConversion[];
+}
+
 export interface IDashboardRecruitmentConversions {
-	records: {
-		docs: IRecruiterConversion[];
-		totalDocs: number;
-		limit: number;
-		totalPages: number;
-	};
+	records: IDashboardRecruitmentConversionsRecords;
 	min?: {full_name: string}; // Fastest recruiter
 	max?: {full_name: string}; // Slowest recruiter
 }
@@ -65,4 +64,12 @@ export interface IDashboardRecruitmentConversionsHookResult {
 	locale: string;
 	handleCompare: () => void;
 	morePageUrl: string;
+}
+export interface IUseDashboardRecruiterConversionsWrapperResponse {
+	recruitmentConversionsData: IDashboardRecruitmentConversions | undefined;
+	isLoadingRecruitmentConversions: boolean;
+	page: number;
+	dashboardPage: string;
+	recruiterConversionsPage: string;
+	recruitmentConversionsParams: URLSearchParams;
 }

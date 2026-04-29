@@ -1,25 +1,17 @@
-export interface IDashboardTopKeywordBucket {
-	key: string;
-	doc_count: number;
+import {IElasticResponse} from '@bloovo/web-core/ui';
+
+export interface IDashboardTopKeywordsSearchCommonKeywords extends IElasticResponse {
+	docs: {
+		_id: string;
+		count: number;
+	}[];
 }
 
 export interface IDashboardTopKeywordsSearch {
 	search?: {
 		total_searches: number;
-		common_keywords: {
-			docs: {
-				_id: string;
-				count: number;
-			}[];
-		};
+		common_keywords: IDashboardTopKeywordsSearchCommonKeywords;
 	};
-	topKeyword?: {
-		buckets: IDashboardTopKeywordBucket[];
-	};
-	totalDocs?: {
-		value?: number;
-	};
-	total_searches?: number;
 }
 
 export interface IUseDashboardTopKeywordsSearch {
