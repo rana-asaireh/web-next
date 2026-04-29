@@ -3,7 +3,7 @@ import {useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
 import {Errors} from '@bloovo/web-core/models';
-import {SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
+import {OFFER_API_LINKS, SALARY_SCALE_API_LINKS} from '@settings/_lib/constants/api';
 import {
 	ISalaryScaleUnit,
 	ISalaryScaleUnitFormValues,
@@ -38,7 +38,8 @@ export const useSalaryScaleUnitsActions = ({
 	queryString.replace('searchName', 'name');
 	const revalidateDataURL = [
 		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`,
-		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}`
+		`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS}`,
+		`${OFFER_API_LINKS.GET_SALARY_RANGES_LIST}`
 	];
 	const {salaryScaleLevels, isLoading: isLoadingLevels} = useSalaryScaleStructure();
 	const [isSubmitting, setIsSubmitting] = useTransition();
@@ -66,10 +67,8 @@ export const useSalaryScaleUnitsActions = ({
 					payload
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [
-						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`,
-						SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS
-					]
+					keysToRevalidate: revalidateDataURL,
+					revalidate: true
 				});
 			},
 			update: async ({formValue, unitId}: {formValue: ISalaryScaleUnitFormValues; unitId: string}) => {
@@ -79,10 +78,8 @@ export const useSalaryScaleUnitsActions = ({
 					payload
 				});
 				await revalidateByBaseApiKeys({
-					keysToRevalidate: [
-						`${SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_UNITS_BY_LEVEL({levelId: selectedLevel})}?${queryString}`,
-						SALARY_SCALE_API_LINKS.GET_SALARY_SCALE_LEVELS
-					]
+					keysToRevalidate: revalidateDataURL,
+					revalidate: true
 				});
 			},
 			delete: async ({item}: {item: ISalaryScaleUnit}) => {
