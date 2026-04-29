@@ -7,6 +7,7 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {CUSTOMIZATION_APIS} from '@system-admin/_lib/constants/apis';
 import {IExportableField} from '@settings/_lib/models/exportable-fields.interface';
 import {IFieldCustomizationResponse, IUseCustomizationReturn} from '@system-admin/_lib/models/customization.interface';
+import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 
 export const useCustomization = ({t, type}: {t: ITranslateFunction; type: string}): IUseCustomizationReturn => {
 	const [includedList, setIncludedList] = useState<IExportableField[]>([]);
@@ -35,7 +36,10 @@ export const useCustomization = ({t, type}: {t: ITranslateFunction; type: string
 			setIsSavingChanges(true);
 			await kbFetch(CUSTOMIZATION_APIS.FIELD_CUSTOMIZATION, {
 				method: 'PUT',
-				payload: {includedList, excludedList}
+				payload: {type, includedList, excludedList}
+			});
+			await revalidateByBaseApiKeys({
+				keysToRevalidate: [CUSTOMIZATION_APIS.FIELD_CUSTOMIZATION]
 			});
 			showSuccessToast({message: t('updated_successfully_message')});
 		} catch {
