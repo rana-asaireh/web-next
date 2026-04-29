@@ -1,0 +1,177 @@
+---
+description: Component patterns, Mantine v8 usage, skeletons, and layout components
+globs: **/*.tsx
+alwaysApply: true
+---
+
+# Component Patterns
+
+## General Shape
+
+Components are functional, exported as named or default exports, with an explicit return type:
+
+```tsx
+'use client'; // only when the component uses hooks, events, or browser APIs
+
+import {ReactNode} from 'react';
+
+export const KbBadge = ({label}: {label: string}): ReactNode => {
+	return <span>{label}</span>;
+};
+```
+
+Server components (no `'use client'`) are the default in App Router. Only add `'use client'` when necessary.
+
+## What a Component Must and Must Not Do
+
+A component's only job is to **render JSX** and **wire props** between hooks and utils. Nothing else.
+
+### Components MUST NOT contain
+
+- Functions defined in the component body that perform logic, transforms, calculations, or formatting — move to `_lib/utils/`
+- `useKbFetch` or `fetchServerApi` calls followed by complex logic, calculations, or data shaping — extract to a hook in `_lib/hooks/`. A simple direct call with no extra logic is acceptable in the component.
+- `useState` for anything beyond trivial local UI state (modal open flag, active tab index)
+- `useEffect` of any kind — move to a hook in `_lib/hooks/`
+- Inline data mapping or transformation inside JSX expressions
+- Event handler functions defined inline that contain business logic — move the logic to a hook, pass the handler as a prop or callback
+
+### Components MUST only
+
+- Call hooks that live in `_lib/hooks/` and destructure their return values
+- Call pure functions that live in `_lib/utils/` for display formatting
+- Use `useKbFetch` directly only when there is no additional logic — just consuming `data` and `isLoading` as-is
+- Pass data and callbacks to child components as props
+- Render conditional UI based on `isLoading`, `error`, or data presence returned from hooks
+
+### Strict examples
+
+```tsx
+// WRONG — logic, fetching, and state all inside the component
+const AgencyList = (): ReactNode => {
+	const [agencies, setAgencies] = useState([]);
+
+	useEffect(() => {
+		fetch('/be-api/agencies').then(r => r.json()).then(setAgencies);
+	}, []);
+
+	const formatted = agencies.map(a => ({
+		...a,
+		displayName: a.name.toUpperCase() + ' (' + a.code + ')'
+	}));
+
+	return <>{formatted.map(a => <div key={a.id}>{a.displayName}</div>)}</>;
+};
+
+// CORRECT
+// formatAgencyDisplayName(agency) lives in _lib/utils/agency.ts
+// useAgencyList() lives in _lib/hooks/use-agency-list.ts
+const AgencyList = (): ReactNode => {
+	const {agencies, isLoading} = useAgencyList();
+
+	if (isLoading) {
+		return <AgencyListSkeleton />;
+	}
+
+	return <>{agencies.map(a => <AgencyCard key={a.id} agency={a} />)}</>;
+};
+```
+
+## Mantine v8
+
+This project uses Mantine `8.3.15`. Do not reference Mantine v9 APIs or docs.
+
+- Import components from `@mantine/core`: `Box`, `Stack`, `Group`, `Text`, `Button`, `Modal`, etc.
+- Import hooks from `@mantine/hooks`.
+- Styles are imported at the layout level — do not import Mantine CSS in individual components.
+- Use `@tabler/icons-react` for all icons — do not use other icon libraries.
+- Do not use inline `style={{}}` for layout — use Mantine's `style props` (`p`, `m`, `w`, `h`, `gap`, etc.) or `className` with CSS modules.
+
+## Skeleton Loaders
+
+Every component that fetches data must have a corresponding skeleton loader. The skeleton renders while `isLoading` is true.
+
+Naming: `[feature]-skeleton.tsx` alongside the main component file.
+
+```tsx
+// hooks/use-admin-users-list.ts  ← fetching lives in the hook, NOT the component
+const useAdminUsersList = (): {users: User[]; isLoading: boolean} => {
+	const {data, isLoading} = useKbFetch<User[]>({url: '/be-api/users'});
+
+	return {users: data ?? [], isLoading};
+};
+
+// admin-users-list/admin-user-list-skeleton.tsx
+export const AdminUserListSkeleton = (): ReactNode => {
+	return <Skeleton height={80} radius="md" />;
+};
+
+// admin-users-list/admin-users-list-wrapper.tsx  ← component only wires and renders
+const AdminUsersListWrapper = (): ReactNode => {
+	const {users, isLoading} = useAdminUsersList();
+
+	if (isLoading) {
+		return <AdminUserListSkeleton />;
+	}
+
+	return <AdminUsersList users={users} />;
+};
+```
+
+## Shared Cross-Module Components
+
+These live in `(core-adapter)/_lib/components/` and are available via `@core-adapter/*`:
+
+| Component | Purpose |
+|---|---|
+| `KbProtected` | Conditionally renders children based on permissions/roles/user type |
+| `KbPagination` | Standard pagination control |
+| `KbTable` | Standard data table |
+| `KbTabs` | Standard tabs |
+| `KbModal` / `KbModalFooter` | Standard modal pattern |
+| `KbBadge` | Status/label badge |
+| `KbBack` / `KbBackWithTitle` | Back navigation |
+| `KbNoResultWrapper` / `KbNoRecordFound` | Empty state display |
+| `KbHtmlRenderer` | Renders sanitized HTML strings |
+| `KbNumberOfListItems` | Shows record count |
+| `KbPrimaryFilterWrapper` / `KbDrawerFilterWrapper` | Filter panel patterns |
+
+## Layout Components (from `@theme/_lib/`)
+
+- `KbProtectedMainLayout` — authenticated page shell (header, side nav, footer)
+- Side navigation is configured per-module via `getSubMenuLinksByRoute`
+- Route groups `(main-layout-with-side-navigation)` and `(base-layout)` control which shell variant a page uses
+
+## Translation in Components
+
+```tsx
+'use client';
+
+import {useTranslations} from 'next-intl';
+
+const MyComponent = (): ReactNode => {
+	const t = useTranslations('jobs'); // namespace matches the translation file key
+
+	return <Text>{t('title')}</Text>;
+};
+```
+
+Translation files (`en.json`, `ar.json`) live in the module's `_lib/translations/`.
+
+## KbProtected Usage
+
+```tsx
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+
+// Simple permission check
+<KbProtected requiredPermissions={['view_jobs']}>
+	<JobsButton />
+</KbProtected>
+
+// Complex condition (permissions + settings + user type combined)
+<KbProtected isVisible={JOBS_PERMISSIONS.canViewJobsPage({user, websiteSettings}).isVisible}>
+	<JobsButton />
+</KbProtected>
+```
+
+Use `isVisible` when the visibility logic is more than a single permission check.
+Use `requiredPermissions` / `requiredRoles` for straightforward checks.

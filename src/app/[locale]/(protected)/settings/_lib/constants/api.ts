@@ -261,7 +261,6 @@ export const SALARY_SCALE_API_LINKS = {
 	CREATE_SALARY_SCALE_UNITS: '/salary-scale-units',
 	UPDATE_SALARY_SCALE_UNITS: (unitId: string): string => `/salary-scale-units/${unitId}`,
 	BULK_SALARY_SCALE_TEMPLATE: '/salary-scale-units/bulk-salary-scale-template',
-	BULK_SALARY_SCALE_TEMPLATE_FILE: ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`,
 	IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE: '/salary-scale-units/bulk-salary-scale-import'
 };
 export const OFFER_API_LINKS = {

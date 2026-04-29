@@ -49,12 +49,11 @@ export const USERS_SETTINGS_ROUTES = {
 
 export const ADMIN_SETTINGS_ROUTES = {
 	ACCESS_REQUESTS: '/settings/access-requests',
-	HIRING_PROGRAM: '/admin/hiring-program',
 	BANNED_CANDIDATES: '/settings/banned-candidates',
 	OFFER_SETTINGS: '/admin/offer-settings',
 	BASE_OFFER_SETTINGS: '/settings/offer-settings',
+	JOB_TEMPLATES: '/settings/job-templates',
 	ALERT_TEMPLATES: '/settings/alert-templates',
-	JOB_TEMPLATES: '/admin/job-templates',
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
 	DYNAMIC_DOCUMENTS_UPDATE: '/settings/dynamic-documents/update/[dynamicDocumentId]',
 	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
