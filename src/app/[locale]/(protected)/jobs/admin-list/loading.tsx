@@ -3,7 +3,7 @@ import {Grid, Skeleton, Container, Paper, Group, GridCol} from '@mantine/core';
 const JobsListLoading = (): React.ReactNode => {
 	return (
 		<Container fluid p={0} w="100%">
-			<Grid gutter="md">
+			<Grid>
 				<GridCol>
 					<Group mb="md">
 						<Skeleton height={40} width="30%" />

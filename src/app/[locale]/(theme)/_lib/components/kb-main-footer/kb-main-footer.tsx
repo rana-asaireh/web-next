@@ -11,7 +11,7 @@ const KbMainFooter = (): ReactNode => {
 	const t = useTranslations('auth');
 
 	return (
-		<Grid py={{base: 'xs', sm: 'sm', md: 'md'}} gutter="none">
+		<Grid py={{base: 'xs', sm: 'sm', md: 'md'}} gap="none">
 			<GridCol span={{base: 12, sm: 7}}>
 				<KbCopyRight schema={{fz: {base: 'sm', sm: 'md'}}} />
 			</GridCol>

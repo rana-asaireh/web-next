@@ -3,7 +3,7 @@ import {Container, Skeleton, Paper, Group, Grid, GridCol} from '@mantine/core';
 const ApplicationHiringProcessLoading = (): React.ReactNode => {
 	return (
 		<Container fluid p={0}>
-			<Grid gutter="md">
+			<Grid>
 				{/* Profile Section */}
 				<GridCol span={{md: 3}} pe={0}>
 					<Paper withBorder p="md" mih="140vh">

@@ -3,7 +3,7 @@ import {Grid, Skeleton, Container, Paper, Group, GridCol} from '@mantine/core';
 const SuggestedCandidatesLoading = (): React.ReactNode => {
 	return (
 		<Container fluid p={0} w="100%">
-			<Grid gutter="md">
+			<Grid>
 				<GridCol>
 					<Paper withBorder p="md" mb="sm">
 						<Skeleton height={30} width="80%" mb="sm" />

@@ -10,7 +10,7 @@ const GrantedUsersEditForm = ({methods, grantedUsersSchema}: IGrantedUsersEditFo
 
 	return (
 		<FormProvider {...methods}>
-			<Grid gutter="sm">
+			<Grid gap="sm">
 				{grantedUsersSchema.map((field) => (
 					<Grid.Col key={field.name} span={field.columnsSpan}>
 						{field.inputType === INPUT_TYPE.TEXT ? (

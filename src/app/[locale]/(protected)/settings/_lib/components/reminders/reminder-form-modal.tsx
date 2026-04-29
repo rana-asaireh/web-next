@@ -57,7 +57,7 @@ export const ReminderFormModal = ({
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={methods.handleSubmit(onSubmit)}>
-					<Grid gutter="md" p={0}>
+					<Grid p={0}>
 						{actionSchema?.map(({component: Component, columnsSpan, ...schema}) => (
 							<GridCol key={schema.name} span={columnsSpan}>
 								{Component ? (
