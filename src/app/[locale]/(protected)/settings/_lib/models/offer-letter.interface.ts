@@ -70,3 +70,11 @@ export interface IOfferLetterPayload {
 	content: string;
 	salary_scale_units?: string[];
 }
+export interface IOfferLetter {
+	_id: string;
+	content: string;
+	createdAt: string;
+	name: string;
+	deleted: boolean;
+	fixed?: boolean;
+}

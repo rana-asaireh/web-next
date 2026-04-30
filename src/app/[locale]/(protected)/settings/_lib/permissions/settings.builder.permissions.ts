@@ -8,7 +8,11 @@ export const SETTINGS_BUILDER_PERMISSIONS = {
 		requiredPermissions: [USER_PERMISSIONS.QUESTIONNAIRE_LIST]
 	}),
 	canViewEvaluationFormsPage: (): IKbProtectedItem => ({
-		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LIST]
+		requiredPermissions: [
+			USER_PERMISSIONS.EVALUATION_FORM_LIST,
+			USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_LIST,
+			USER_PERMISSIONS.EVALUATION_FORM_THEME_LIST
+		]
 	}),
 	canViewEvaluationFormLayoutsPage: (): IKbProtectedItem => ({
 		requiredPermissions: [USER_PERMISSIONS.EVALUATION_FORM_LAYOUTS_LIST]

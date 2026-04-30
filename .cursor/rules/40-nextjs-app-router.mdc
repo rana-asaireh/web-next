@@ -1,0 +1,86 @@
+---
+description: Next.js 16 App Router rules — async params, caching, React Compiler, turbopack vs webpack, no Pages Router
+globs: src/app/**/*.{ts,tsx}
+---
+
+# Next.js App Router
+
+## Version and build
+
+- Next.js **16.2.3**. App Router only. No Pages Router. No `pages/` directory.
+- Dev: `next dev --turbopack`. Production: `next build` (webpack, not Turbopack).
+- Middleware: `src/proxy.ts` — not `middleware.ts`. Do not create a `middleware.ts`.
+
+## Async params (critical — Next.js 16 breaking change)
+
+`params` and `searchParams` are Promises in Next.js 16. Always await before destructuring:
+
+```tsx
+// page.tsx
+const JobDetailPage = async (props: {params: Promise<{id: string}>}): Promise<ReactNode> => {
+  const {id} = await props.params;
+  const {tab} = await props.searchParams;
+  // ...
+};
+```
+
+Never destructure params directly from props without awaiting.
+
+## Caching
+
+- Do not use `"use cache"` directive — not adopted in this codebase.
+- Page-level caching uses `staleTimes` in `next.config.mjs`.
+- Data cache uses SWR `keepPreviousData` and `revalidateByBaseApiKeys` on mutation.
+
+## React Compiler
+
+`reactCompiler: true` is set in `next.config.mjs`. Do not add:
+- `useMemo` / `useCallback` / `React.memo`
+
+The compiler handles memoization automatically.
+
+## Route file conventions
+
+| File | Purpose |
+|---|---|
+| `page.tsx` | Route page — thin, one component import, no logic |
+| `layout.tsx` | Shared shell — providers, layout components |
+| `loading.tsx` | Streaming loading UI |
+| `error.tsx` | Error boundary |
+| `not-found.tsx` | 404 for this segment |
+
+`page.tsx` must be thin — it renders one component from `_lib/components/` and contains no business logic.
+
+## Metadata
+
+```tsx
+// In a Server Component page or layout:
+export const metadata: Metadata = {
+  title: 'Page Title',
+};
+
+// Dynamic metadata:
+export async function generateMetadata(props): Promise<Metadata> {
+  const {id} = await props.params;
+  return { title: `Job ${id}` };
+}
+```
+
+Do not set `<title>` or `<meta>` tags directly via JSX — use the `metadata` export.
+
+## Navigation
+
+```tsx
+// Reading locale-aware route
+import { getRouteWithLocale } from '@core-adapter/_lib/utils/...';
+router.push(getRouteWithLocale({ route: ROUTES.JOBS_LIST }));
+
+// Never hardcode locale in routes
+router.push('/en/jobs');  // WRONG
+```
+
+## Image optimisation
+
+- Always use `<Image />` from `next/image`.
+- Provide explicit `width` and `height` or use `fill` with a sized parent.
+- Set `priority` only on above-the-fold images.

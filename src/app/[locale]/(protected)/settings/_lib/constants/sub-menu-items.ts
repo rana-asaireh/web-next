@@ -22,7 +22,7 @@ import {
 	INVIEWS_SETTINGS_ROUTES,
 	BENEFITS_AND_DEDUCTIONS_ROUTES
 } from '@settings/_lib/constants/routes.constants';
-import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {SETTINGS_STAGES_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {INavItem} from '@theme/_lib/components/kb-main-layout/models/kb-main-layout.interface';
@@ -32,7 +32,7 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '../permissions/settings.permissions';
 import {SETTINGS_USERS_PERMISSIONS} from '../permissions/settings.users.permissions';
 import {SETTINGS_INTERVIEWS_PERMISSIONS} from '../permissions/settings.interivews.permissions';
 import {SETTINGS_OFFERS_PERMISSIONS} from '../permissions/settings.offers.permissions';
-import {SETTINGS_STAGE_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.stages-builder.permissions';
+import {SETTINGS_STAGES_PERMISSIONS} from '@settings/_lib/permissions/settings.stages.permissions';
 import {SETTINGS_NOTIFICATIONS_PERMISSIONS} from '../permissions/settings.notifications.permissions';
 import {SETTINGS_HIRING_PROGRAM_PERMISSIONS} from '../permissions/settings.hiring-program.permissions';
 import {SETTINGS_LOOKUPS_PERMISSIONS} from '../permissions/settings.lookups.permissions';
@@ -55,12 +55,14 @@ import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
 import {JOB_POST_EXTRA_FIELDS_PERMISSIONS} from '@settings/_lib/permissions/settings.job-post-extra-fields.permissions';
-import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
 import {SETTINGS_DYNAMIC_DOCUMENTS_PERMISSIONS} from '@settings/_lib/permissions/settings.dynamic-documents.permissions';
 import {SETTINGS_EVALUATION_FORM_PERMISSIONS} from '@settings/_lib/permissions/settings.evaluation-form.permissions';
 import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
 import {COMPANIES_PERMISSIONS} from '@company/_lib/permissions/company.permissions';
 import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
+import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
+import {ALERT_TEMPLATES_ROUTES} from './alert-templates.constant';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -362,18 +364,20 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('alert_templates'),
-			route: getRouteWithLocale({
-				route: ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES
-			}),
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.ALERT_TEMPLATES],
+			route: getRouteWithLocale({route: ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES}),
+			routesToActivate: [ALERT_TEMPLATES_ROUTES.ALERT_TEMPLATES],
 			...SETTINGS_NOTIFICATIONS_PERMISSIONS.canViewAlertTemplatesSettingsPage({
 				user
 			})
 		},
 		{
 			label: t('job_templates'),
-			route: ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES,
-			routesToActivate: [ADMIN_SETTINGS_ROUTES.JOB_TEMPLATES],
+			route: getRouteWithLocale({route: JOB_TEMPLATES_ROUTES.JOB_TEMPLATES}),
+			routesToActivate: [
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE
+			],
 			...USER_JOB_TEMPLATE_PERMISSIONS.canViewJobTemplatesPage({
 				user
 			})
@@ -392,12 +396,13 @@ export const getSettingsSideMenuLinks = ({
 		},
 		{
 			label: t('stages_builder'),
-			route: STAGES_BUILDER_ROUTES.STAGES_BUILDER(websiteSettings),
+			route: getRouteWithLocale({route: SETTINGS_STAGES_ROUTES.STAGES_SETTINGS_ENTRY(websiteSettings)}),
 			routesToActivate: [
-				STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST,
-				STAGES_BUILDER_ROUTES.STAGES_BUILDER_LIST
+				SETTINGS_STAGES_ROUTES.STAGE_TEMPLATES_LIST,
+				SETTINGS_STAGES_ROUTES.STAGES_LIST,
+				SETTINGS_STAGES_ROUTES.STAGE_TEMPLATE_UPDATE_ROUTE
 			],
-			...SETTINGS_STAGE_BUILDER_PERMISSIONS.canViewStagesBuilderSettingsList({
+			...SETTINGS_STAGES_PERMISSIONS.canViewStagesSettingsMenu({
 				user
 			})
 		},
@@ -442,7 +447,7 @@ export const getSettingsSideMenuLinks = ({
 						EVALUATION_FORM_ROUTES.CREATE,
 						EVALUATION_FORM_ROUTES.UPDATE
 					],
-					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage()
+					...SETTINGS_EVALUATION_FORM_PERMISSIONS.canViewEvaluationFormList()
 				},
 				{
 					label: t('evaluation_forms_layouts'),
@@ -454,7 +459,7 @@ export const getSettingsSideMenuLinks = ({
 						EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 						EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE
 					],
-					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormLayoutsPage()
+					...SETTINGS_EVALUATION_FORM_PERMISSIONS.canViewEvaluationFormLayoutPage()
 				},
 				{
 					label: t('evaluation_forms_themes'),

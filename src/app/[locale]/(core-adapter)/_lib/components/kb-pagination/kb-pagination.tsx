@@ -22,12 +22,14 @@ export const KbPagination = ({
 	pages,
 	queryString,
 	customPageKey,
+	keysToRevalidate,
 	onPageChange
 }: {
 	page: number;
 	pages: number;
 	queryString?: string;
 	customPageKey?: string;
+	keysToRevalidate?: string[];
 	onPageChange?: (page: number) => void;
 }): React.ReactElement => {
 	const currentSearchParams = useSearchParams();
@@ -41,6 +43,7 @@ export const KbPagination = ({
 			customPageKey={customPageKey}
 			searchParams={onPageChange ? getKbPaginationMockSearchParams() : currentSearchParams}
 			router={onPageChange ? getKbPaginationMockRouter({onPageChange, customPageKey}) : currentRouter}
+			keysToRevalidate={keysToRevalidate}
 		/>
 	);
 };

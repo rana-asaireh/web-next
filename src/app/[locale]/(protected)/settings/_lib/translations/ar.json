@@ -23,7 +23,7 @@
 		"account_manager": "مدير الحساب",
 		"start_date": "وقت البدء",
 		"email": "البريد الإلكتروني",
-		"value_days_remaining": "متبقي {value} يوم"
+		"count_days_remaining": "متبقي {value} يوم"
 	},
 	"settings_dictionary": {
 		"title": "القاموس",
@@ -498,7 +498,8 @@
 		"jobApplication_view_documents": "عرض وثائق طلب التوظيف",
 		"jobApplication_view_my_documents": "عرض وثائق طلب التوظيف الخاصة بي",
 		"jobApplication_move_candidate_to_next_stage": "نقل المرشح إلى المرحلة التالية لطلب التوظيف",
-		"jobApplication_move_shared_applicant_to_next_stage": "سم نقل المرشح إلى المرحلة التالية لطلب التوظيف في صفحة مشاركة المتقدمين",
+	"jobApplication_move_shared_applicant_to_next_stage": "نقل المرشح إلى المرحلة التالية لطلب التوظيف في صفحة مشاركة المتقدمين",
+		"jobApplication_move_shared_applicant_to_unsuccessful_stage": "نقل المرشح إلى المرحلة غير الناجحة لطلب التوظيف في صفحة مشاركة المتقدمين",		
 		"jobApplication_upload_candidate_documents": "رفع وثائق المرشح",
 		"jobOffer_update": "تحديث عرض العمل",
 		"jobOffer_list": "قائمة عرض العمل",
@@ -821,7 +822,9 @@
 		"courses_list": "الدورات - قائمة",
 		"courses_create": "الدورات - إنشاء",
 		"courses_update": "الدورات - تحديث",
-		"courses_delete": "الدورات - حذف"
+		"courses_delete": "الدورات - حذف",
+		"courseApplications_bulk_link": "طلبات الدورات - ربط جماعي",
+		"course_applications": "طلبات الدورات"
 	},
 	"dynamic_document": {
 		"delete_title": "حذف",
@@ -1450,6 +1453,10 @@
 		"approval_flow": "مسار الموافقة",
 		"approvers_first": "المعتمدين أولاً",
 		"candidate_first": "المرشح أولاً",
+		"confirm_changes_title": "تأكيد التغييرات",
+		"confirm_changes_message": "هل أنت متأكد من تطبيق هذه التغييرات؟",
+		"confirm": "تأكيد",
+		"cancel": "إلغاء",
 		"in_range_offer_requisition": "طلب العرض وفق النطاق",
 		"above_range_offer_requisition": "طلب العرض فوق النطاق",
 		"org_structure_based": "الهيكل التنظيمي",
@@ -1938,7 +1945,14 @@
 		"en_name": "الاسم باللغة الإنجليزية",
 		"copy_template": "نسخ القالب",
 		"copied_successfully": "تم نسخ القالب {name} بنجاح",
-		"enter": "أدخل"
+		"enter": "أدخل",
+		"stage_deleted_successfully": "تم حذف المرحلة {name} بنجاح",
+		"stage_restored_successfully": "تم استعادة المرحلة {name} بنجاح",
+		"update_template": "تحديث القالب",
+		"edit_template_details": "تعديل تفاصيل القالب",
+		"template_updated_msg": "تم تحديث القالب {name} بنجاح",
+		"stages_builder_title": "منشئ المراحل",
+		"template_name_in_language": "اسم القالب باللغة {language}"
 	},
 	"benefits_and_deductions": {
 		"create_new": "إنشاء جديد",

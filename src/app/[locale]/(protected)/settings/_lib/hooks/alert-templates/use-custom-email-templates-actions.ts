@@ -95,7 +95,7 @@ export const useCustomEmailTemplatesActions = (): IUseCustomEmailTemplatesAction
 		showSuccessToast({message: successMessages[actionType]});
 
 		await revalidateByBaseApiKeys({
-			keysToRevalidate: [ALERT_TEMPLATES_API_LINKS.CUSTOM_TEMPLATES]
+			keysToRevalidate: [ALERT_TEMPLATES_API_LINKS.CUSTOM_TEMPLATES, ALERT_TEMPLATES_API_LINKS.EMAIL_TEMPLATES]
 		});
 	};
 
