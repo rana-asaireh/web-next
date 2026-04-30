@@ -4,6 +4,7 @@ import {Container} from '@mantine/core';
 import classes from '@files/_lib/components/view/styles/view-file-preview.module.css';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import dynamic from 'next/dynamic';
+import {useLocale} from 'next-intl';
 
 const PDFViewer = dynamic(() => import('@embedpdf/react-pdf-viewer').then((m) => m.PDFViewer), {ssr: false});
 
@@ -16,6 +17,7 @@ export const ViewFilePreview = ({
 	fileName: string;
 	fileType: string;
 }): React.ReactElement => {
+	const locale = useLocale();
 	const isPdf = fileType === 'application/pdf';
 	const {settings} = useWebsiteSettings();
 	const disabledCategories = [
@@ -51,7 +53,12 @@ export const ViewFilePreview = ({
 					src: viewingFileUrl,
 					theme: {preference: 'light'},
 					disabledCategories,
-					worker: false
+					worker: false,
+					wasmUrl: `/${locale}/pdfium.wasm`,
+					stamp: {
+						defaultLibrary: false,
+						manifests: []
+					}
 				}}
 				style={{width: '100%', height: 'calc(100vh - 30px)'}}
 			/>
