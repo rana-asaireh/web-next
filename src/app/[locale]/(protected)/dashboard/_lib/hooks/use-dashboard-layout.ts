@@ -29,8 +29,7 @@ export const useDashboardLayout = (): IUseDashboardLayout => {
 		if (data) {
 			setLayout({
 				sections: sections,
-				job_detail_stats:
-					job_detail_stats && !!job_detail_stats.length ? job_detail_stats : DEFAULT_JOB_DETAILS_STATS
+				job_detail_stats: !!job_detail_stats.length ? job_detail_stats : DEFAULT_JOB_DETAILS_STATS
 			});
 		}
 	}, [data]);

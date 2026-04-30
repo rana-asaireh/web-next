@@ -23,7 +23,7 @@ const DashboardJobDetailsView = ({
 		<>
 			<Grid>
 				{stats
-					.filter((stat) => !stat.isHidden)
+					.filter((stat) => !stat.is_hidden)
 					.map(({key}, index, arr) => {
 						const config = statConfigs[key];
 						if (!config) return null;

@@ -8,7 +8,7 @@ import {getDashboardFunnelAnalyticsTemplateSchema} from '@dashboard/_lib/utils/d
 const DashboardFunnelSectionTitle = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const locale = useLocale();
-	const templateSchema = getDashboardFunnelAnalyticsTemplateSchema({placeholder: t('stage_template'), locale});
+	const templateSchema = getDashboardFunnelAnalyticsTemplateSchema({placeholder: t('select'), locale});
 
 	return (
 		<Box w={200}>

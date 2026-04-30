@@ -1,4 +1,4 @@
-import {formatDate as formatDateCore} from '@bloovo/web-core/utils';
+import {formatDate as formatDateCore, isNullable} from '@bloovo/web-core/utils';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
 
 export const toRecord = (val: unknown): IRawApiData =>
@@ -27,3 +27,9 @@ export const getInductionDate = ({joiningDateStr, locale}: {joiningDateStr?: str
 
 export const getTranslation = (translations: unknown, locale: string): IRawApiData =>
 	toRecord(toRecord(translations)[locale]);
+
+export const formatDashboardValue = (val: number | string | undefined | null): string => {
+	if (isNullable({value: val}) || val === 0 || val === '0') return '-';
+
+	return String(val);
+};

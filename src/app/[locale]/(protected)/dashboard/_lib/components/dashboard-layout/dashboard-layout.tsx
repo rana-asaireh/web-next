@@ -1,6 +1,6 @@
 'use client';
 
-import {ReactNode} from 'react';
+import React, {ReactNode} from 'react';
 import {Alert, Flex, Grid, Stack, Text, Title} from '@mantine/core';
 import DashboardDraggableWrapper from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-draggable-wrapper';
 import DashboardSortableList from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-sortable-list';
@@ -87,7 +87,8 @@ const DashboardLayout = ({
 															key: componentKey,
 															is_hidden,
 															grid_col_props,
-															required_permissions
+															required_permissions,
+															components: subComponents
 														}) => {
 															const isAccessible =
 																!required_permissions ||
@@ -124,6 +125,7 @@ const DashboardLayout = ({
 																			isEditMode && !isSingleComponentSection
 																		}
 																		isParentSectionHidden={sectionIsHidden}
+																		disableOverlay={!!subComponents?.length}
 																	>
 																		{isAccessible ? (
 																			<KbProtected
@@ -131,7 +133,21 @@ const DashboardLayout = ({
 																					required_permissions
 																				}
 																			>
-																				{componentMap[componentKey]}
+																				{React.isValidElement(
+																					componentMap[componentKey]
+																				)
+																					? React.cloneElement(
+																							componentMap[
+																								componentKey
+																							] as React.ReactElement<{
+																								components?: typeof subComponents;
+																							}>,
+																							{
+																								components:
+																									subComponents
+																							}
+																						)
+																					: componentMap[componentKey]}
 																			</KbProtected>
 																		) : (
 																			<Flex

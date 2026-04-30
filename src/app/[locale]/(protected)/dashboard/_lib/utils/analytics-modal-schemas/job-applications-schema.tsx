@@ -20,7 +20,8 @@ import {
 	toArray,
 	getRemainingDays,
 	getInductionDate,
-	getTranslation
+	getTranslation,
+	formatDashboardValue
 } from './dashboard-schemas-shared-methods';
 import {resolveDashboardTitle} from '@dashboard/_lib/utils/dashboard';
 
@@ -181,11 +182,11 @@ const mapJobApplicationHit = ({
 		grade,
 		company_name: (src.company_name as string) ?? '',
 		direct_manager: hiringManager,
-		years_of_experience: (jobseeker.years_of_experience as string) ?? '',
+		years_of_experience: formatDashboardValue(jobseeker.years_of_experience as string),
 		nationality:
 			(getTranslation(nationality.translations, locale).job_post as string) ?? (nationality.name as string) ?? '',
 		gender: (getTranslation(gender.translations, locale).job_post as string) ?? (jobseeker.gender as string) ?? '',
-		age: dateOfBirth ? String(new Date().getFullYear() - new Date(dateOfBirth).getFullYear()) : '',
+		age: dateOfBirth ? formatDashboardValue(new Date().getFullYear() - new Date(dateOfBirth).getFullYear()) : '-',
 		mobile_number: (jobseeker.mobile_number as string) ?? '',
 		highest_education:
 			(getTranslation(highestEducation.translations, locale).job_post as string) ??
@@ -242,6 +243,7 @@ export const jobApplicationsSchema: IDashboardAnalyticsModalSchema = {
 	): Record<string, string | number | boolean> => {
 		const qp: Record<string, string | number | boolean> = {page: state.page, order: state.sortOrder};
 		if (params.stageKey) qp.stage = params.stageKey;
+		if (params.hiring_status_stage_template) qp.hiring_status_stage_template = params.hiring_status_stage_template;
 		if (params.isInternal) qp.internal = true;
 		if (state.search) qp.term = state.search;
 

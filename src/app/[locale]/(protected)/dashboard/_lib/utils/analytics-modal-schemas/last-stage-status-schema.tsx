@@ -12,7 +12,7 @@ import {
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
 
-import {toRecord, getTranslation} from './dashboard-schemas-shared-methods';
+import {toRecord, getTranslation, formatDashboardValue} from './dashboard-schemas-shared-methods';
 import {resolveDashboardTitle} from '@dashboard/_lib/utils/dashboard';
 
 export const lastStageStatusSchema: IDashboardAnalyticsModalSchema = {
@@ -59,8 +59,9 @@ export const lastStageStatusSchema: IDashboardAnalyticsModalSchema = {
 		params: IDashboardAnalyticsModalParams,
 		state: IDashboardAnalyticsModalState
 	): Record<string, string | number | boolean> => {
-		const qp: Record<string, string | number | boolean> = {page: state.page};
+		const qp: Record<string, string | number | boolean> = {page: state.page, order: 'desc'};
 		if (params.lastStageKey) qp.last_stage = params.lastStageKey;
+		if (params.last_stage_status_template) qp.last_stage_status_template = params.last_stage_status_template;
 		if (state.search) qp.term = state.search;
 
 		return qp;
@@ -85,7 +86,9 @@ export const lastStageStatusSchema: IDashboardAnalyticsModalSchema = {
 						(toRecord(doc.basic_details).title as string) ??
 						(doc.job_title as string) ??
 						'',
-					job_total_candidates: ((doc.jobseeker_count ?? doc.job_total_candidates) as number) ?? 0,
+					job_total_candidates: formatDashboardValue(
+						(doc.jobseeker_count ?? doc.job_total_candidates) as number
+					),
 					_id: doc._id
 				};
 			}),

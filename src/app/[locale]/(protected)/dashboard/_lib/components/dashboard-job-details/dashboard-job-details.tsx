@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {Grid} from '@mantine/core';
+import {Grid, Stack, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {rectSortingStrategy} from '@dnd-kit/sortable';
 import {KbNoResult} from '@bloovo/web-core/ui';
@@ -10,7 +10,7 @@ import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-detail
 import {useDashboardJobDetailsModal} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details-modal';
 import DashboardSortableList from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-sortable-list';
 import DashboardDraggableWrapper from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-draggable-wrapper';
-import {DashboardJobDetailsProps} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
+import {DashboardJobDetailsProps, IJobDetailStat} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
 import DashboardJobDetailsView from './dashboard-job-details-view';
 import {getStatConfigs} from '@dashboard/_lib/utils/dashboard-job-details';
 import {formatNumber} from '@bloovo/web-core/utils';
@@ -18,6 +18,7 @@ import {formatNumber} from '@bloovo/web-core/utils';
 const DashboardJobDetails = ({
 	isEditMode = false,
 	stats,
+	components,
 	reorderStats,
 	toggleStatVisibility
 }: DashboardJobDetailsProps): React.ReactNode => {
@@ -25,38 +26,42 @@ const DashboardJobDetails = ({
 	const {data, isLoading} = useDashboardJobDetails();
 	const {modalState, closeModal, handleStatClick} = useDashboardJobDetailsModal();
 	const statConfigs = getStatConfigs({t});
+	const jobDetailsStats: IJobDetailStat[] = (components || stats) as IJobDetailStat[];
 
 	if (!isLoading && !data) {
-		return <KbNoResult label={t('no_available_data')} />;
-	}
-
-	if (!isEditMode) {
 		return (
-			<DashboardJobDetailsView
-				stats={stats}
-				statConfigs={statConfigs}
-				data={data}
-				isLoading={isLoading}
-				modalState={modalState}
-				closeModal={closeModal}
-				handleStatClick={handleStatClick}
-			/>
+			<Stack gap="xs">
+				<Title order={5} tt="uppercase" fw="500" c="primary">
+					{t('job_details')}
+				</Title>
+				<KbNoResult label={t('no_available_data')} />
+			</Stack>
 		);
 	}
 
-	return (
-		<DashboardSortableList items={stats} onReorder={reorderStats} strategy={rectSortingStrategy}>
+	const content = !isEditMode ? (
+		<DashboardJobDetailsView
+			stats={jobDetailsStats}
+			statConfigs={statConfigs}
+			data={data}
+			isLoading={isLoading}
+			modalState={modalState}
+			closeModal={closeModal}
+			handleStatClick={handleStatClick}
+		/>
+	) : (
+		<DashboardSortableList items={jobDetailsStats} onReorder={reorderStats} strategy={rectSortingStrategy}>
 			<Grid>
-				{stats.map(({key, isHidden}, index) => {
+				{jobDetailsStats.map(({key, is_hidden}, index) => {
 					const config = statConfigs[key];
 					if (!config) return null;
-					const isFullWidth = index === stats.length - 1;
+					const isFullWidth = index === jobDetailsStats.length - 1;
 
 					return (
 						<Grid.Col key={key} span={isFullWidth ? 12 : {base: 12, sm: 6, md: 4}}>
 							<DashboardDraggableWrapper
 								id={key}
-								isHidden={isHidden}
+								isHidden={is_hidden}
 								isEditMode={isEditMode}
 								onToggleVisibility={() => toggleStatVisibility(key)}
 							>
@@ -75,6 +80,15 @@ const DashboardJobDetails = ({
 				})}
 			</Grid>
 		</DashboardSortableList>
+	);
+
+	return (
+		<Stack gap="xs">
+			<Title order={5} tt="uppercase" fw="500" c="primary">
+				{t('job_details')}
+			</Title>
+			{content}
+		</Stack>
 	);
 };
 

@@ -32,6 +32,8 @@ export interface IDashboardAnalyticsModalParams {
 	jobSection?: string;
 	isRejectedOffer?: boolean;
 	lastStageKey?: string;
+	hiring_status_stage_template?: string;
+	last_stage_status_template?: string;
 	dashboardQueryString?: string;
 }
 
@@ -105,14 +107,10 @@ export interface IUseDashboardAnalyticsModal {
 	sortOrder: SortOrder;
 	filterValues: FilterValues;
 	page: number;
-	canGoNext: boolean;
-	canGoPrev: boolean;
-	handleSearch: (value: string) => void;
+	handleApplyFilters: (search: string, filters: FilterValues) => void;
 	handleSortChange: (order: SortOrder) => void;
-	handleFilterChange: (key: string, value: string | number | boolean | null) => void;
 	handleReset: () => void;
-	handleNextPage: () => void;
-	handlePrevPage: () => void;
+	handlePageChange: (page: number) => void;
 }
 
 export interface IDashboardAnalyticsModalProps {
@@ -127,8 +125,7 @@ export interface IUseAnalyticsModalToolbarArgs {
 	params: IDashboardAnalyticsModalParams;
 	resolvedFilters: IModalInlineFilter[];
 	filterValues: FilterValues;
-	onSearch: (value: string) => void;
-	onFilterChange: (key: string, value: string | number | boolean | null) => void;
+	onApplyFilters: (search: string, filters: FilterValues) => void;
 	onReset: () => void;
 }
 
@@ -149,9 +146,8 @@ export interface IAnalyticsModalToolbarProps {
 	filterValues: FilterValues;
 	resolvedFilters: IModalInlineFilter[];
 	exportUrl: string | null;
-	onSearch: (value: string) => void;
+	onApplyFilters: (search: string, filters: FilterValues) => void;
 	onSortChange: (order: SortOrder) => void;
-	onFilterChange: (key: string, value: string | number | boolean | null) => void;
 	onReset: () => void;
 }
 
@@ -165,10 +161,7 @@ export interface IAnalyticsModalPaginationProps {
 	page: number;
 	totalPages: number;
 	isLoading: boolean;
-	canGoNext: boolean;
-	canGoPrev: boolean;
-	onNext: () => void;
-	onPrev: () => void;
+	onPageChange: (page: number) => void;
 }
 
 export interface IAnalyticsModalExportProps {

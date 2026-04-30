@@ -84,7 +84,7 @@ export const API_LINKS = {
 	EXPORT_REFERRED_CANDIDATES: `${BASE}/export-referred-candidates`,
 
 	/** Used by: useDashboardLayout – GET/PUT persisted dashboard layout */
-	DASHBOARD_LAYOUT: `/layout/dashboard`,
+	DASHBOARD_LAYOUT: `/layout/dashboard-job-analytics`,
 
 	// ── Activities – process logs ────────────────────────────────────────────
 

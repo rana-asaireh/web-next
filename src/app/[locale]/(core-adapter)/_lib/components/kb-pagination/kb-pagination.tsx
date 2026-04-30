@@ -1,6 +1,7 @@
 import React from 'react';
 import {KbPagination as KbPaginationCore} from '@bloovo/web-core/ui';
 import {useSearchParams, useRouter} from 'next/navigation';
+import {getKbPaginationMockSearchParams, getKbPaginationMockRouter} from '@core-adapter/_lib/utils/kb-pagination';
 
 /**
  * Renders a pagination component.
@@ -20,21 +21,26 @@ export const KbPagination = ({
 	page,
 	pages,
 	queryString,
-	customPageKey
+	customPageKey,
+	onPageChange
 }: {
 	page: number;
 	pages: number;
-	queryString: string;
+	queryString?: string;
 	customPageKey?: string;
+	onPageChange?: (page: number) => void;
 }): React.ReactElement => {
+	const currentSearchParams = useSearchParams();
+	const currentRouter = useRouter();
+
 	return (
 		<KbPaginationCore
 			page={page}
 			pages={pages}
-			queryString={queryString}
+			queryString={queryString ?? ''}
 			customPageKey={customPageKey}
-			searchParams={useSearchParams()}
-			router={useRouter()}
+			searchParams={onPageChange ? getKbPaginationMockSearchParams() : currentSearchParams}
+			router={onPageChange ? getKbPaginationMockRouter({onPageChange, customPageKey}) : currentRouter}
 		/>
 	);
 };

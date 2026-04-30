@@ -7,6 +7,7 @@ export interface IDashboardComponent {
 	is_hidden: boolean;
 	grid_col_props?: GridColProps;
 	required_permissions?: string[];
+	components?: IDashboardComponent[];
 }
 
 export interface IDashboardSection {

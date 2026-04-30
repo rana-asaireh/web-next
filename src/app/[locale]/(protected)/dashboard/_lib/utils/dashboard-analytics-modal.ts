@@ -41,20 +41,39 @@ export const buildModalTableRows = ({
 
 export const mapDropdownOptions = ({
 	data,
-	locale
+	locale,
+	useLabelAsValue = false,
+	translateLabel = false,
+	t
 }: {
 	data: unknown;
 	locale: string;
+	useLabelAsValue?: boolean;
+	translateLabel?: boolean;
+	t?: (key: string) => string;
 }): {id: string; value: string; label: string}[] => {
 	const rawData = data as DropdownApiData | undefined;
 	const list: DropdownItem[] = Array.isArray(rawData) ? rawData : (rawData as {docs?: DropdownItem[]})?.docs || [];
 
 	return list.map((item, index) => {
 		const itemRecord = item && typeof item === 'object' ? (item as Record<string, unknown>) : null;
-		const {_id, basic_details, job_title, title, name, label: itemLabel} = itemRecord ?? {};
-		const id = (_id as string) ?? (typeof item === 'string' ? item : `opt-${index}`);
+		const {
+			_id,
+			id: itemId,
+			value: itemValue,
+			basic_details,
+			job_title,
+			title,
+			name,
+			label: itemLabel
+		} = itemRecord ?? {};
+		const id =
+			(_id as string) ??
+			(itemId as string) ??
+			(itemValue as string) ??
+			(typeof item === 'string' ? item : `opt-${index}`);
 
-		const label =
+		const labelValue =
 			typeof item === 'string'
 				? item
 				: getFieldTranslation({
@@ -69,9 +88,11 @@ export const mapDropdownOptions = ({
 					(itemLabel as string) ||
 					String(id);
 
+		const label = translateLabel && t ? t(labelValue) : labelValue;
+
 		return {
 			id,
-			value: typeof item === 'string' ? item : id,
+			value: useLabelAsValue ? label : ((itemValue as string) ?? (typeof item === 'string' ? item : id)),
 			label
 		};
 	});

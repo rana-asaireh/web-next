@@ -17,6 +17,7 @@ const DashboardDraggableWrapper = ({
 	isEditMode,
 	isSection,
 	isParentSectionHidden,
+	disableOverlay,
 	onToggleVisibility
 }: DashboardDraggableWrapperProps): ReactNode => {
 	const {attributes, listeners, setNodeRef, transform, transition, isDragging} = useSortable({id});
@@ -109,7 +110,7 @@ const DashboardDraggableWrapper = ({
 							)}
 						</Flex>
 						<Box opacity={isHidden ? 0.4 : 1} flex={1} mih={0} pos="relative" p={isSection ? 'md' : 0}>
-							{isEditMode && !isSection && (
+							{isEditMode && !isSection && !disableOverlay && (
 								<Box pos="absolute" inset={0} style={{zIndex: 10, cursor: 'default'}} />
 							)}
 							{children}

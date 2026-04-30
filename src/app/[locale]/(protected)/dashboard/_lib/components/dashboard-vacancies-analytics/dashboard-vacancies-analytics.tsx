@@ -68,8 +68,9 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 								]}
 								dataKey={'countryName'}
 								h={160}
-								withYAxis={false}
-								gridAxis="none"
+								withYAxis
+								withXAxis
+								gridAxis="xy"
 								xAxisProps={{
 									tick: {
 										fill: LAYOUT_COLORS.HEADING,

@@ -12,7 +12,7 @@ import {
 	IModalInlineFilter
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
-import {toRecord, getTranslation} from './dashboard-schemas-shared-methods';
+import {toRecord, getTranslation, formatDashboardValue} from './dashboard-schemas-shared-methods';
 
 const commonColumns: IModalColumnDef[] = [
 	{key: 'job_number', headerKey: 'job_id'},
@@ -71,8 +71,8 @@ const rejectedFilters: IModalInlineFilter[] = [
 		labelKey: 'user_type',
 		config: {
 			options: [
-				{id: 'admin', value: 'admin', label: 'Admin'},
-				{id: 'candidate', value: 'candidate', label: 'Candidate'}
+				{id: 'admin', value: 'Admin', label: 'admin'},
+				{id: 'candidate', value: 'Jobseeker', label: 'candidate'}
 			]
 		}
 	},
@@ -88,8 +88,8 @@ const acceptedFilters: IModalInlineFilter[] = [
 		labelKey: 'user_type',
 		config: {
 			options: [
-				{id: 'admin', value: 'admin', label: 'Admin'},
-				{id: 'candidate', value: 'candidate', label: 'Candidate'}
+				{id: 'admin', value: 'Admin', label: 'admin'},
+				{id: 'candidate', value: 'Jobseeker', label: 'candidate'}
 			]
 		}
 	},
@@ -165,6 +165,8 @@ const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: 
 	const countryRecord = toRecord(country);
 	const candidateNationalityRecord = toRecord(candidate_nationality);
 
+	const userType = t(candidateAdminType);
+
 	const cityStr = Array.isArray(city)
 		? (city as IRawApiData[])
 				.map(
@@ -196,11 +198,11 @@ const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: 
 		candidate_email: (candidate_email as string) ?? '',
 		shared_offer: offer_file ? '📄' : '—',
 		offer_file: offer_file as string,
-		user_type: candidateAdminType,
+		user_type: userType,
 		[isRejected ? 'rejected_by' : 'accepted_by']: byName,
 		[isRejected ? 'rejection_date' : 'acceptance_date']: rejectionOrAcceptanceDate as string,
 		[isRejected ? 'rejection_reason' : 'acceptance_reason']: (rejOrAccReason as string) ?? '',
-		total_salary: salary_to_be_offered != null ? String(salary_to_be_offered) : '—',
+		total_salary: formatDashboardValue(salary_to_be_offered as number),
 		joining_date: joiningDate as string,
 		job_post_units: (job_units as string) ?? ''
 	};

@@ -15,7 +15,7 @@ import {
 	DASHBOARD_JOB_SECTIONS
 } from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
-import {toRecord, toArray, getTranslation} from './dashboard-schemas-shared-methods';
+import {toRecord, toArray, getTranslation, formatDashboardValue} from './dashboard-schemas-shared-methods';
 import {resolveDashboardTitle} from '@dashboard/_lib/utils/dashboard';
 
 const baseColumns: IModalColumnDef[] = [
@@ -95,21 +95,21 @@ const mapJobDetailHit = ({
 			'',
 		city: cities,
 		org_structure: orgStructureName,
-		number_of_vacancies: numberOfVacancies,
+		number_of_vacancies: formatDashboardValue(numberOfVacancies),
 		...(isVacancyStats &&
 		(jobStatus === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE || jobStatus === DASHBOARD_JOB_STATUS.EXPIRED)
 			? {
-					filled_Vacancies: closedVacancies,
-					unfilled_Vacancies: unfilledVacancies
+					filled_Vacancies: formatDashboardValue(closedVacancies),
+					unfilled_Vacancies: formatDashboardValue(unfilledVacancies)
 				}
 			: {}),
 		...(!isVacancyStats
 			? {
-					number_of_open_vacancies: unfilledVacancies,
+					number_of_open_vacancies: formatDashboardValue(unfilledVacancies),
 					salary_range:
 						extraDetails.expected_monthly_salary_from != null
 							? `${extraDetails.expected_monthly_salary_from} - ${extraDetails.expected_monthly_salary_to}`
-							: ''
+							: '-'
 				}
 			: {}),
 		creation_date: (src.created_at ?? src.creation_date) as string,
@@ -154,7 +154,7 @@ export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 			(jobStatus === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE || jobStatus === DASHBOARD_JOB_STATUS.EXPIRED)
 		) {
 			cols.splice(
-				5,
+				6,
 				0,
 				{key: 'filled_Vacancies', headerKey: 'filled_vacancies_v1'},
 				{key: 'unfilled_Vacancies', headerKey: 'unfilled_vacancies'}
@@ -162,9 +162,9 @@ export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 		}
 
 		if (!isVacancyStats) {
-			cols.splice(5, 0, {key: 'salary_range', headerKey: 'salary_range'});
+			cols.splice(6, 0, {key: 'salary_range', headerKey: 'salary_range'});
 			if (jobStatus === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE) {
-				cols.splice(5, 0, {key: 'number_of_open_vacancies', headerKey: 'number_of_open_vacancies'});
+				cols.splice(6, 0, {key: 'number_of_open_vacancies', headerKey: 'number_of_open_vacancies'});
 			}
 		}
 

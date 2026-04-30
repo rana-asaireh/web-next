@@ -61,16 +61,16 @@ export const PROCESS_STAGES_ORDER = [
 ];
 
 export const DEFAULT_JOB_DETAILS_STATS: IJobDetailStat[] = [
-	{key: 'total-requested', isHidden: false},
-	{key: 'total-successful', isHidden: false},
-	{key: 'total-published', isHidden: false},
-	{key: 'total-on-balance', isHidden: false},
-	{key: 'total-on-hold', isHidden: false},
-	{key: 'total-cancelled', isHidden: false},
-	{key: 'total-transfer', isHidden: false},
-	{key: 'total-sourcing', isHidden: false},
-	{key: 'total-open-vacancies', isHidden: false},
-	{key: 'total-referred', isHidden: false}
+	{key: 'total-requested', is_hidden: false},
+	{key: 'total-successful', is_hidden: false},
+	{key: 'total-published', is_hidden: false},
+	{key: 'total-on-balance', is_hidden: false},
+	{key: 'total-on-hold', is_hidden: false},
+	{key: 'total-cancelled', is_hidden: false},
+	{key: 'total-transfer', is_hidden: false},
+	{key: 'total-sourcing', is_hidden: false},
+	{key: 'total-open-vacancies', is_hidden: false},
+	{key: 'total-referred', is_hidden: false}
 ];
 
 export const JOB_LIST_CARD_THEME: Record<

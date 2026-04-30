@@ -73,18 +73,14 @@ export const useDashboardAnalyticsModal = ({
 
 	const tableRows = buildModalTableRows({rows: mapped.rows, resolvedColumns, locale});
 
-	const handleSearch = (value: string): void => {
-		setSearch(value);
+	const handleApplyFilters = (searchVal: string, filters: FilterValues): void => {
+		setSearch(searchVal);
+		setFilterValues(filters);
 		setPage(ANALYTICS_MODAL_DEFAULT_PAGE);
 	};
 
 	const handleSortChange = (order: SortOrder): void => {
 		setSortOrder(order);
-		setPage(ANALYTICS_MODAL_DEFAULT_PAGE);
-	};
-
-	const handleFilterChange = (key: string, value: string | number | boolean | null): void => {
-		setFilterValues((prev) => ({...prev, [key]: value}));
 		setPage(ANALYTICS_MODAL_DEFAULT_PAGE);
 	};
 
@@ -95,8 +91,7 @@ export const useDashboardAnalyticsModal = ({
 		setPage(ANALYTICS_MODAL_DEFAULT_PAGE);
 	};
 
-	const handleNextPage = (): void => setPage((prev) => prev + 1);
-	const handlePrevPage = (): void => setPage((prev) => prev - 1);
+	const handlePageChange = (newPage: number): void => setPage(newPage);
 
 	return {
 		title,
@@ -111,14 +106,10 @@ export const useDashboardAnalyticsModal = ({
 		sortOrder,
 		filterValues,
 		page,
-		canGoNext: page < totalPages,
-		canGoPrev: page > 1,
-		handleSearch,
+		handleApplyFilters,
 		handleSortChange,
-		handleFilterChange,
 		handleReset,
-		handleNextPage,
-		handlePrevPage
+		handlePageChange
 	};
 };
 

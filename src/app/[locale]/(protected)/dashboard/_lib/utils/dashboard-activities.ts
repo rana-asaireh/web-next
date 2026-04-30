@@ -39,11 +39,11 @@ export const resolveActivityCommentText = ({
 }): string =>
 	commentParts
 		.map((part) => {
-			const cleanPart = part.replace('talent_acquisition.', '');
+			const cleanPart = part.replace('talent_acquisition.', '').replace('inviews.', '');
 			const isKey =
-				(part.startsWith('talent_acquisition.') && !cleanPart.includes(' ')) ||
+				((part.startsWith('talent_acquisition.') || part.startsWith('inviews.')) && !cleanPart.includes(' ')) ||
 				ACTIVITY_TRANSLATION_KEYS.includes(cleanPart.toLowerCase());
 
-			return isKey ? getTranslatedComment(part) : cleanPart;
+			return isKey ? getTranslatedComment(cleanPart) : cleanPart;
 		})
 		.join(' ');

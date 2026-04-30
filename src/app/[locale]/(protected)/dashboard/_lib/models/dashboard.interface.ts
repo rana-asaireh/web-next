@@ -44,6 +44,7 @@ export interface DashboardDraggableWrapperProps {
 	isEditMode: boolean;
 	isSection?: boolean;
 	isParentSectionHidden?: boolean;
+	disableOverlay?: boolean;
 	onToggleVisibility: () => void;
 }
 

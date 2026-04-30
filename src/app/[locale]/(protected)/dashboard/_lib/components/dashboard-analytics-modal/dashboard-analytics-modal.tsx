@@ -1,6 +1,6 @@
 'use client';
 
-import {Stack, ScrollArea, Box} from '@mantine/core';
+import {Stack, Box} from '@mantine/core';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useDashboardAnalyticsModal} from '@dashboard/_lib/hooks/dashboard-analytics-modal/use-dashboard-analytics-modal';
 import {IDashboardAnalyticsModalProps} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
@@ -20,14 +20,10 @@ const DashboardAnalyticsModal = ({schema, params, opened, onClose}: IDashboardAn
 		sortOrder,
 		filterValues,
 		page,
-		canGoNext,
-		canGoPrev,
-		handleSearch,
+		handleApplyFilters,
 		handleSortChange,
-		handleFilterChange,
 		handleReset,
-		handleNextPage,
-		handlePrevPage
+		handlePageChange
 	} = useDashboardAnalyticsModal({schema, params, opened});
 
 	return (
@@ -49,26 +45,19 @@ const DashboardAnalyticsModal = ({schema, params, opened, onClose}: IDashboardAn
 					filterValues={filterValues}
 					resolvedFilters={resolvedFilters}
 					exportUrl={exportUrl}
-					onSearch={handleSearch}
+					onApplyFilters={handleApplyFilters}
 					onSortChange={handleSortChange}
-					onFilterChange={handleFilterChange}
 					onReset={handleReset}
 				/>
 			</Box>
 
 			<Stack>
-				<ScrollArea styles={{content: {minWidth: '100%'}}} type="auto" offsetScrollbars>
-					<AnalyticsModalTable isLoading={isLoading} tableHead={tableHead} tableRows={tableRows} />
-				</ScrollArea>
-
+				<AnalyticsModalTable isLoading={isLoading} tableHead={tableHead} tableRows={tableRows} />
 				<AnalyticsModalPagination
 					page={page}
 					totalPages={totalPages}
 					isLoading={isLoading}
-					canGoNext={canGoNext}
-					canGoPrev={canGoPrev}
-					onNext={handleNextPage}
-					onPrev={handlePrevPage}
+					onPageChange={handlePageChange}
 				/>
 			</Stack>
 		</KbModal>
