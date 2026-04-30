@@ -85,7 +85,7 @@ Reference: **AGENTS.md** for architecture, naming, and convention details.
 This section is the strictest in the review. Every item below is a hard rejection.
 
 - [ ] No function is defined inside a component body that performs business logic, data transformation, calculations, or formatting — it must be in `_lib/utils/`.
-- [ ] No `useKbFetch` or `fetchServerApi` call inside a component — data fetching must be in a dedicated hook in `_lib/hooks/`.
+- [ ] `useKbFetch` inside a component is only acceptable when the result is consumed as-is (`data`, `isLoading`) with no additional logic — if any logic, calculation, or shaping follows the call, it must be extracted to a hook in `_lib/hooks/`. `fetchServerApi` must never be called from a client component.
 - [ ] No `useState` inside a component for anything beyond trivial local UI state (modal open flag, active tab). Any state tied to data, user actions, or business logic belongs in a hook.
 - [ ] No `useEffect` of any kind inside a component — all effects live in hooks.
 - [ ] No inline data mapping or transformation inside JSX (e.g., `data.map(item => ({...item, label: ...}))`) — extract to a util function.

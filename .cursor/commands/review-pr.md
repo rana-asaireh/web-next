@@ -32,6 +32,7 @@ Same format as violations. Use this section for `warn`-level ESLint rules only (
 
 ### Report
 Generate Clear, readable md file report for the violation and why violate and how to fix  
+After outputting the review, always create Clear a markdown report for the violation and why violate and how to fix at .cursor/reports/review-result-{add-brnach-name-instead}-.md with the same content
 
 ### Summary
 One sentence: approved or rejected, and why.
