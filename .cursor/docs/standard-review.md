@@ -78,6 +78,8 @@ Reference: **AGENTS.md** for architecture, naming, and convention details.
 - [ ] All user-visible strings come from `useTranslations()` — no hardcoded English strings in JSX.
 - [ ] New translation keys are added to both `en.json` and `ar.json`.
 - [ ] Translation namespace matches the module's `_lib/translations/` file.
+- [ ] Ensure if new translation object key added to the translation ar.json, en.json files is defined inside (core-adapter)/dictionary-categories.json as key
+
 
 ## 10. Logic Separation — Critical
 
