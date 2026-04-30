@@ -45,7 +45,7 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	OFFER_SETTINGS_ROUTES,
-	STAGES_BUILDER_ROUTES,
+	SETTINGS_STAGES_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	USERS_SETTINGS_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES,
@@ -68,7 +68,8 @@ import {
 	JOBS_ROUTES,
 	JOBSEEKER_JOB_ROUTES,
 	ADMIN_JOBS_ROUTES,
-	COURSES_ROUTES
+	COURSES_ROUTES,
+	JOB_TEMPLATES_ROUTES
 } from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
@@ -118,9 +119,9 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('technical_support'),
 			icon: IconHexagonMinus2,
-			route: SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewTechnicalSupportTab(),
-			routesToActivate: []
+			route: getRouteWithLocale({route: SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewTechnicalSupportTab({user}),
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT]
 		},
 		{
 			label: t('screen_visibility'),
@@ -134,9 +135,9 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('currency_exchange'),
 			icon: IconArrowsExchange,
-			route: SYSTEM_ADMIN_ROUTES.CURRENCY_RATE,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewCurrencyRateTab(),
-			routesToActivate: []
+			route: getRouteWithLocale({route: SYSTEM_ADMIN_ROUTES.CURRENCY_RATES}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewCurrencyRateTab({user}),
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.CURRENCY_RATES]
 		},
 		{
 			label: t('edit_landing_page'),
@@ -173,9 +174,11 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('languages'),
 			icon: IconWorld,
-			route: SYSTEM_ADMIN_ROUTES.LANGUAGES,
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_ROUTES.LANGUAGES
+			}),
 			...SYSTEM_ADMIN_PERMISSIONS.canViewLanguagesTab(),
-			routesToActivate: []
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.LANGUAGES]
 		},
 		{
 			label: t('email_log'),
@@ -268,7 +271,7 @@ export const mainSideNavLinkJobSeekerUser = ({
 				JOBSEEKER_SETTINGS_ROUTES.CHANGE_INTEGRATION_SETTINGS,
 				JOBSEEKER_SETTINGS_ROUTES.UPDATE_EMPLOYER_PROFILE,
 				JOBSEEKER_SETTINGS_ROUTES.LOGIN_ACTIVITY,
-				STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST
+				SETTINGS_STAGES_ROUTES.STAGE_TEMPLATES_LIST
 			]
 		}
 	];
@@ -422,7 +425,7 @@ export const mainSideNavLinkAdminUser = ({
 				SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
-				STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST,
+				SETTINGS_STAGES_ROUTES.STAGE_TEMPLATES_LIST,
 				USERS_SETTINGS_ROUTES.GRANTED_USERS,
 				SETTINGS_ROUTES.USER_ROLES_CREATE,
 				SETTINGS_ROUTES.USER_ROLES_UPDATE,
@@ -483,7 +486,12 @@ export const mainSideNavLinkAdminUser = ({
 				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE,
 				BENEFITS_AND_DEDUCTIONS_ROUTES.LIST,
 				BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE,
-				BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE
+				BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE,
+				SETTINGS_STAGES_ROUTES.STAGES_LIST,
+				SETTINGS_STAGES_ROUTES.STAGE_TEMPLATE_UPDATE_ROUTE,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE
 			],
 			isVisible: ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
 				t,

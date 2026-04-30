@@ -4,6 +4,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {getDefaultSettingsPage} from '@settings/_lib/utils/settings';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 export const SETTINGS_ROUTES = {
 	SECURITY: '/settings/security',
@@ -52,7 +53,8 @@ export const ADMIN_SETTINGS_ROUTES = {
 	BANNED_CANDIDATES: '/settings/banned-candidates',
 	OFFER_SETTINGS: '/admin/offer-settings',
 	BASE_OFFER_SETTINGS: '/settings/offer-settings',
-	JOB_TEMPLATES: '/admin/job-templates',
+	JOB_TEMPLATES: '/settings/job-templates',
+	ALERT_TEMPLATES: '/settings/alert-templates',
 	DYNAMIC_DOCUMENTS_LIST: '/settings/dynamic-documents/list',
 	DYNAMIC_DOCUMENTS_UPDATE: '/settings/dynamic-documents/update/[dynamicDocumentId]',
 	DYNAMIC_DOCUMENTS_CREATE: '/settings/dynamic-documents/create',
@@ -197,6 +199,34 @@ export const BENEFITS_AND_DEDUCTIONS_ROUTES = {
 	UPDATE: '/settings/offer-settings/salary-scale/benefits/update/[id]'
 };
 
+const STAGE_TEMPLATES_LIST = '/settings/stages/templates';
+const STAGES_LIST = '/settings/stages';
+
+export const SETTINGS_STAGES_ROUTES = {
+	STAGES_SETTINGS_ENTRY: (websiteSettings?: IWebsiteSettings): string => {
+		if (websiteSettings?.stage_templates_enabled) {
+			return STAGE_TEMPLATES_LIST;
+		}
+
+		return STAGES_LIST;
+	},
+	STAGE_TEMPLATES_LIST,
+	STAGES_LIST,
+	STAGE_TEMPLATE_UPDATE_ROUTE: '/settings/stages/templates/update/[id]',
+	STAGE_TEMPLATE_UPDATE: (templateId: string): string =>
+		getRouteWithLocale({route: `/settings/stages/templates/update/${templateId}`}),
+	STAGE_BUILDER_UPDATE: ({templateId, stageId}: {templateId?: string; stageId: string}): string => {
+		if (templateId) {
+			return `/admin/stages-builder/templates/update/${stageId}/update/${templateId}`;
+		}
+
+		return `/admin/stages-builder/update/${stageId}`;
+	},
+	STAGE_BUILDER_CREATE: '/admin/stages-builder/create',
+	STAGE_BUILDER_TEMPLATE_STAGE_CREATE: (templateId: string): string =>
+		`/admin/stages-builder/templates/update/${templateId}/create`
+};
+
 export const SETTINGS_DYNAMIC_ROUTES = [
 	'/settings/job-templates/edit-job-template/[jobTemplateId]',
 	'/settings/offer-letters/edit-offer-letter/[offerLetterId]',
@@ -219,25 +249,10 @@ export const SETTINGS_DYNAMIC_ROUTES = [
 	EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 	OFFER_SETTINGS_ROUTES.ROUTING_DOCS_UPDATE,
 	OFFER_SETTINGS_ROUTES.OFFER_LETTERS_UPDATE,
+	JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE,
 	BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE,
 	EVALUATION_FORM_ROUTES.UPDATE,
 	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UNITS_UPDATE,
-	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE
+	ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE,
+	SETTINGS_STAGES_ROUTES.STAGE_TEMPLATE_UPDATE_ROUTE
 ];
-
-const STAGES_BUILDER_TEMPLATE_LIST = '/settings/stages-builder';
-const STAGES_BUILDER_LIST = '/admin/stages-builder';
-
-export const STAGES_BUILDER_ROUTES = {
-	STAGES_BUILDER: (websiteSettings?: IWebsiteSettings): string => {
-		if (websiteSettings?.stage_templates_enabled) {
-			return getRouteWithLocale({route: STAGES_BUILDER_TEMPLATE_LIST});
-		}
-
-		return STAGES_BUILDER_LIST;
-	},
-	STAGES_BUILDER_TEMPLATE_LIST,
-	STAGES_BUILDER_LIST,
-	STAGES_BUILDER_TEMPLATE_UPDATE: (templateId: string): string =>
-		`/admin/stages-builder/templates/update/${templateId}`
-};

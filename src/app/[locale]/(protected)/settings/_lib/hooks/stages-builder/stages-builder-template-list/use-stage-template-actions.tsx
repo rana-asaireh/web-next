@@ -9,17 +9,17 @@ import {Errors} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
-import {STAGES_TEMPLATE_APIS} from '@settings/_lib/constants/api';
-import {STAGES_BUILDER_ROUTES} from '@settings/_lib/constants/routes.constants';
+import {STAGES_APIS} from '@settings/_lib/constants/api';
+import {SETTINGS_STAGES_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {
 	IStageTemplate,
 	ISubmitStageTemplateArgs,
 	IUseStageTemplateActionsReturn
-} from '@settings/_lib/models/stages-builder/stage.interface';
+} from '@settings/_lib/models/stage.interface';
 import {IKbListCardItem} from '@bloovo/web-core/ui';
 import {useDisclosure} from '@mantine/hooks';
 
-export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
+export const useStagesTemplatesActions = (): IUseStageTemplateActionsReturn => {
 	const t = useTranslations('stages_builder');
 	const locale = useLocale();
 	const {setErrors, resetErrors} = useError();
@@ -30,6 +30,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 
 	const successMessageMap: Partial<Record<ISubmitStageTemplateArgs['actionType'], (name: string) => string>> = {
 		create: (name) => t('template_created_msg', {name}),
+		update: (name) => t('template_updated_msg', {name}),
 		delete: (name) => t('template_delete_successfully', {name}),
 		restore: (name) => t('template_restore_successfully', {name}),
 		copy: (name) => t('copied_successfully', {name})
@@ -43,31 +44,31 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		copy: (payload: FieldValues) => Promise<void>;
 	} => ({
 		create: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.CREATE_TEMPLATE, {
+			await kbFetch(STAGES_APIS.CREATE_TEMPLATE, {
 				method: 'POST',
 				payload
 			});
 		},
 		update: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.UPDATE_TEMPLATE(id!), {
+			await kbFetch(STAGES_APIS.UPDATE_TEMPLATE(id!), {
 				method: 'PUT',
 				payload
 			});
 		},
 		delete: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_TEMPLATE(id!, false), {
+			await kbFetch(STAGES_APIS.DELETE_TEMPLATE(id!, false), {
 				method: 'DELETE',
 				payload
 			});
 		},
 		restore: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.DELETE_TEMPLATE(id!, true), {
+			await kbFetch(STAGES_APIS.DELETE_TEMPLATE(id!, true), {
 				method: 'DELETE',
 				payload
 			});
 		},
 		copy: async (payload: FieldValues) => {
-			await kbFetch(STAGES_TEMPLATE_APIS.COPY_TEMPLATE, {
+			await kbFetch(STAGES_APIS.COPY_TEMPLATE, {
 				method: 'POST',
 				payload
 			});
@@ -92,7 +93,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 				});
 			}
 			await revalidateByBaseApiKeys({
-				keysToRevalidate: [STAGES_TEMPLATE_APIS.GET_ALL_TEMPLATES]
+				keysToRevalidate: [STAGES_APIS.GET_ALL_TEMPLATES]
 			});
 			resetForm?.();
 			closeModal?.();
@@ -103,7 +104,7 @@ export const useStageTemplateActions = (): IUseStageTemplateActionsReturn => {
 		}
 	};
 	const handleEditClick = (stage: IStageTemplate): void => {
-		router.push(STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_UPDATE(stage._id));
+		router.push(SETTINGS_STAGES_ROUTES.STAGE_TEMPLATE_UPDATE(stage._id));
 	};
 	const handleDeleteClick = async (params: {actionType: string; item: IKbListCardItem}): Promise<void> => {
 		const {actionType, item: stageItem} = params;
