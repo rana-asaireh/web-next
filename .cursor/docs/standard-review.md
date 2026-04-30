@@ -48,7 +48,6 @@ Reference: **AGENTS.md** for architecture, naming, and convention details.
 
 ## 5. React & Next.js
 
-- [ ] No manual `useMemo`, `useCallback`, or `React.memo` — React Compiler handles this.
 - [ ] `'use client'` is only added when the component actually uses hooks, events, or browser APIs.
 - [ ] `params` and `searchParams` are awaited (`await props.params`) in page/layout components.
 - [ ] No `"use cache"` directive — not used in this codebase.
@@ -64,7 +63,7 @@ Reference: **AGENTS.md** for architecture, naming, and convention details.
 ## 7. Forms
 
 - [ ] Forms use `react-hook-form` + `zod` v4.
-- [ ] Zod schemas live in `_lib/utils/` as `*.schema.ts` (or `*.schema.tsx` if JSX is present).
+- [ ] Zod schemas live in `_lib/utils/` as `*-schema.ts` (or `*-schema.tsx` if JSX is present).
 - [ ] The `@hookform/resolvers` zodResolver is used — not manual validation.
 
 ## 8. Permissions
@@ -80,20 +79,18 @@ Reference: **AGENTS.md** for architecture, naming, and convention details.
 - [ ] New translation keys are added to both `en.json` and `ar.json`.
 - [ ] Translation namespace matches the module's `_lib/translations/` file.
 
-## 11. Logic Separation — Critical
+## 10. Logic Separation — Critical
 
 This section is the strictest in the review. Every item below is a hard rejection.
 
 - [ ] No function is defined inside a component body that performs business logic, data transformation, calculations, or formatting — it must be in `_lib/utils/`.
 - [ ] `useKbFetch` inside a component is only acceptable when the result is consumed as-is (`data`, `isLoading`) with no additional logic — if any logic, calculation, or shaping follows the call, it must be extracted to a hook in `_lib/hooks/`. `fetchServerApi` must never be called from a client component.
-- [ ] No `useState` inside a component for anything beyond trivial local UI state (modal open flag, active tab). Any state tied to data, user actions, or business logic belongs in a hook.
-- [ ] No `useEffect` of any kind inside a component — all effects live in hooks.
 - [ ] No inline data mapping or transformation inside JSX (e.g., `data.map(item => ({...item, label: ...}))`) — extract to a util function.
 - [ ] No event handler defined inline in a component that contains business logic — the logic must be in a hook, the component only passes the callback.
 - [ ] Hooks do not contain unmanaged side effects or business logic that has no dependency on React state or lifecycle — that belongs in `_lib/utils/`. Hooks may return JSX or React nodes when the pattern requires it.
 - [ ] Utils contain no React hook calls and no side effects — they are pure functions only.
 
-## 10. Imports
+## 11. Imports
 
 - [ ] No dead exports (`import/no-unused-modules` — every export must be consumed).
 - [ ] No duplicate exports.
