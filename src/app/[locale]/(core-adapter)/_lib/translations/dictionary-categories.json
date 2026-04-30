@@ -892,17 +892,6 @@
 			}
 		},
 		{
-			"key": "graduates_search",
-			"translations": {
-				"AR": {
-					"name": "البحث عن الخريجين"
-				},
-				"EN": {
-					"name": "Graduates Search"
-				}
-			}
-		},
-		{
 			"key": "granted_users",
 			"translations": {
 				"AR": {
@@ -921,17 +910,6 @@
 				},
 				"EN": {
 					"name": "Org Structure Settings"
-				}
-			}
-		},
-		{
-			"key": "validation",
-			"translations": {
-				"AR": {
-					"name": "المصادقة"
-				},
-				"EN": {
-					"name": "Validation"
 				}
 			}
 		},
@@ -1090,35 +1068,13 @@
 			}
 		},
 		{
-			"key": "languages",
+			"key": "public_jobs",
 			"translations": {
 				"AR": {
-					"name": "اللغات"
+					"name": "الوظائف العامة"
 				},
 				"EN": {
-					"name": "Languages"
-				}
-			}
-		},
-		{
-			"key": "sms_settings",
-			"translations": {
-				"AR": {
-					"name": "إعدادات الرسائل"
-				},
-				"EN": {
-					"name": "SMS Settings"
-				}
-			}
-		},
-		{
-			"key": "email_log",
-			"translations": {
-				"AR": {
-					"name": "سجل البريد الإلكتروني"
-				},
-				"EN": {
-					"name": "Email Log"
+					"name": "Public Jobs"
 				}
 			}
 		}

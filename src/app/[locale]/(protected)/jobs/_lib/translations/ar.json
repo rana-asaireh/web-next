@@ -18,7 +18,7 @@
 		"minutes_ago": "{count, plural, one {منذ # دقيقة} two {منذ دقيقتين} few {منذ # دقائق} many {منذ # دقيقةً} other {منذ # دقيقة}}",
 		"hours_and_minutes_ago": "منذ {hours, plural, one {# ساعة} two {ساعتين} few {# ساعات} other {# ساعة}} و{minutes, plural, one {# دقيقة} two {دقيقتين} few {# دقائق} other {# دقيقة}}",
 		"posted_on": "نشرت في {date}",
-		"closes_on": "يغلق في {date}",
+		"closes_on": "تغلق في {date}",
 		"not_found": "غير متاح",
 		"share_on_social_media": "مشاركة عبر مواقع التواصل الاجتماعي",
 		"copy_link": "نسخ الرابط",

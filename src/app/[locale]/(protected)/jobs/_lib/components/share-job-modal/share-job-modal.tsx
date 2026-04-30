@@ -1,7 +1,18 @@
 'use client';
 
 import React from 'react';
-import {Stack, Text, UnstyledButton, SimpleGrid, TextInput, Box, Flex, Divider, InputLabel} from '@mantine/core';
+import {
+	Stack,
+	Text,
+	UnstyledButton,
+	SimpleGrid,
+	TextInput,
+	Box,
+	Flex,
+	Divider,
+	InputLabel,
+	InputError
+} from '@mantine/core';
 import {IKbModalSchema, KbButton, KbCopy} from '@bloovo/web-core/ui';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
 import {useShareJob} from '@jobs/_lib/hooks/use-share-job';
@@ -17,6 +28,7 @@ const ShareJobModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url,
 		isLoggedIn,
 		showEmailIcon,
 		isAllShareOptionsOff,
+		emailError,
 		setEmail,
 		handleSocialShare,
 		handleEmailShare
@@ -29,7 +41,14 @@ const ShareJobModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url,
 	};
 
 	return (
-		<KbModal modalSchema={modalSchema} opened={opened} onCloseModal={onClose}>
+		<KbModal
+			modalSchema={modalSchema}
+			opened={opened}
+			onCloseModal={() => {
+				onClose();
+				setEmail('');
+			}}
+		>
 			<Stack gap="lg" p="md">
 				{socialOptions.length > 0 && (
 					<Box bg="gray.0" p="xl" style={{borderRadius: '16px'}}>
@@ -79,9 +98,15 @@ const ShareJobModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url,
 				{showEmailIcon && isLoggedIn && (
 					<Stack gap="xs">
 						<InputLabel>{t('email_id')}</InputLabel>
-						<Box bd="1px solid var(--mantine-color-gray-3)" bdrs="md" style={{overflow: 'hidden'}}>
+						<Box
+							bd={`1px solid ${emailError ? 'var(--mantine-color-error)' : 'var(--mantine-color-gray-3)'}`}
+							bdrs="md"
+							style={{overflow: 'hidden'}}
+						>
 							<Flex align="stretch">
 								<TextInput
+									id="email"
+									name="email"
 									placeholder={t('email')}
 									value={email}
 									onChange={(e) => setEmail(e.currentTarget.value)}
@@ -97,7 +122,7 @@ const ShareJobModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url,
 											label: t('share_via_email'),
 											variant: 'light',
 											radius: '0',
-											disabled: isSubmitting || !email.trim(),
+											disabled: isSubmitting || (!email.trim() && !emailError),
 											size: 'lg'
 										}}
 										onClick={handleEmailShare}
@@ -105,6 +130,7 @@ const ShareJobModal: React.FC<IPublicJobShareModalProps> = ({opened, jobId, url,
 								</Box>
 							</Flex>
 						</Box>
+						{emailError && <InputError>{emailError}</InputError>}
 					</Stack>
 				)}
 			</Stack>
