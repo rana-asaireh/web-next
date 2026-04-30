@@ -97,6 +97,7 @@
 		"no_of_jobs_by_countries": "No. of Jobs By Countries",
 		"no_of_jobs_by_cities": "No. of Jobs by Cities",
 		"activities": "Activities",
+		"by": "by",
 		"status": "Status",
 		"last_24hr": "Last 24hr",
 		"last_week": "Last Week",
@@ -395,6 +396,14 @@
 		"open_vacancies": "Open Vacancies",
 		"country_mismatch": "the current country of this candidate does not match the job country, ",
 		"city_mismatch": "the current city of this candidate does not match the job city, ",
-		"incomplete_inviews": "Incomplete inviews interview"
+		"incomplete_inviews": "Incomplete inviews interview",
+		"invited_inviews" : "Candidate had been invited to inviews interview",
+        "withdrawed_inviews":"Inviews interview withdrawed",
+        "accepted_inviews" : "The inviews interview has been accepted by the candidate",
+        "rejected_inviews" : "The inviews interview has been rejected by the candidate",
+        "re_invited_inviews" : "Inviews interview re-invited",
+        "in_progress_inviews" : "inviews interview in progress",
+        "click_here_to_download" :"Click here to download report",
+        "submitted_inviews": "The inviews interview has been submitted by the candidate"
 	}
 }

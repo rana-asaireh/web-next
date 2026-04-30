@@ -52,6 +52,7 @@ export interface IDashboardProcessLogComment {
 	comment: string[];
 	reason?: string;
 	type?: string;
+	suggested_dates?: Array<{start?: string; end?: string; date?: string; timezone?: string}>;
 }
 
 export interface IDashboardProcessLogEntry {

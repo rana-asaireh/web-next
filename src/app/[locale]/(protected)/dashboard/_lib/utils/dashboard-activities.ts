@@ -30,6 +30,24 @@ export const buildActivityTranslationValues = ({
 	};
 };
 
+export const buildActivityDisplayText = ({
+	actionText,
+	commentText,
+	actorName,
+	byLabel
+}: {
+	actionText: string | undefined;
+	commentText: string;
+	actorName: string | undefined;
+	byLabel: string;
+}): string => {
+	const baseText = actionText || commentText;
+
+	if (!actorName || !baseText) return baseText;
+
+	return baseText.toLowerCase().includes(actorName.toLowerCase()) ? baseText : `${baseText} ${byLabel} ${actorName}`;
+};
+
 export const resolveActivityCommentText = ({
 	commentParts,
 	getTranslatedComment
