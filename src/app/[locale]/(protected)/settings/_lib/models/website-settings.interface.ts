@@ -285,6 +285,7 @@ export interface IGeneralSettings {
 	screen_visibility: Record<string, boolean>;
 	enable_internal_data_hub: boolean;
 	hiring_program_enabled: boolean;
+	enable_paid_job_applications?: boolean;
 	is_custom_dropdown_enabled?: boolean;
 	enable_multi_period_joining_date_calendar: boolean;
 	enable_salary_position: boolean;

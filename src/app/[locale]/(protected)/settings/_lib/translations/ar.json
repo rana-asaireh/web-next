@@ -2109,5 +2109,14 @@
 		"days": "أيام",
 		"hours": "ساعات",
 		"select": "اختر"
+	},
+	"payment_gateway": {
+		"payment_gateway_moyasar": "إعدادات الدفع - Moyasar",
+		"publishable_key": "مفتاح النشر",
+		"secret_key": "المفتاح السري",
+		"secret_token": "رمز التحقق",
+		"submit": "إرسال",
+		"moyasar_settings_updated_successfully": "تم تحديث إعدادات Moyasar بنجاح",
+		"enter": "أدخل"
 	}
 }

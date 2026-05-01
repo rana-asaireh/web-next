@@ -1088,6 +1088,17 @@
 					"name": "Currency Exchange"
 				}
 			}
+		},
+		{
+			"key": "payment_gateway",
+			"translations": {
+				"AR": {
+					"name": "إعدادات الدفع"
+				},
+				"EN": {
+					"name": "Payment Gateway"
+				}
+			}
 		}
 	]
 }

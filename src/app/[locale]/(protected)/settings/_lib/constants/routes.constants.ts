@@ -182,6 +182,10 @@ export const HIRING_PROGRAM_ROUTES = {
 	UPDATE: '/settings/hiring-program/update/[id]'
 };
 
+export const PAYMENT_GATEWAY_ROUTES = {
+	MOYASAR: '/settings/payment-gateway/moyasar'
+};
+
 export const SETTINGS_EVALUATION_FORM_ROUTES = {
 	LIST_THEMES: '/settings/evaluation-form/theme'
 };

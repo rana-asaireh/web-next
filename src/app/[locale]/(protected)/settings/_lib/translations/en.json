@@ -2085,5 +2085,14 @@
 		"days": "Days",
 		"hours": "Hours",
 		"select": "Select"
+	},
+	"payment_gateway": {
+		"payment_gateway_moyasar": "Payment Gateway - Moyasar",
+		"publishable_key": "Publishable Key",
+		"secret_key": "Secret Key",
+		"secret_token": "Secret Token",
+		"submit": "Submit",
+		"moyasar_settings_updated_successfully": "Moyasar settings updated successfully",
+		"enter": "Enter"
 	}
 }

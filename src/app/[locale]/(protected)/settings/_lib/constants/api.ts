@@ -395,3 +395,8 @@ export const ALERT_TEMPLATES_API_LINKS = {
 	CHECKLIST_VARIABLES: '/application-stages/checklist/variables',
 	EMAIL_TEMPLATE_VARIABLES: '/email-templates/variables'
 };
+
+export const PAYMENT_GATEWAY_API_LINKS = {
+	GET_MOYASAR_SETTINGS: '/integrations/moyasar/settings',
+	UPDATE_MOYASAR_SETTINGS: '/integrations/moyasar/settings'
+};

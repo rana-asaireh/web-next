@@ -20,7 +20,8 @@ import {
 	HIRING_PROGRAM_ROUTES,
 	SETTINGS_EVALUATION_FORM_ROUTES,
 	INVIEWS_SETTINGS_ROUTES,
-	BENEFITS_AND_DEDUCTIONS_ROUTES
+	BENEFITS_AND_DEDUCTIONS_ROUTES,
+	PAYMENT_GATEWAY_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {SETTINGS_STAGES_ROUTES} from '@settings/_lib/constants/routes.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
@@ -51,6 +52,7 @@ import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {USERS_GROUP_PERMISSIONS} from '../permissions/settings.users-group.permissions';
 import {INTERVIEW_SETTINGS_FACE_TO_FACE_INTERVIEW_PERMISSIONS} from '../permissions/settings.face-to-face-interview.permissions';
 import {INTERVIEW_SETTINGS_CUSTOMIZING_FIELDS_PERMISSIONS} from '../permissions/settings.interview-extra-fields.permissions';
+import {SETTINGS_PAYMENT_GATEWAY_PERMISSIONS} from '@settings/_lib/permissions/settings.payment-gateway.permissions';
 import {SETTINGS_SORTING_CRITERIA_PERMISSIONS} from '@settings/_lib/permissions/settings.sorting-criteria.permissions';
 import {SETTINGS_ASSESSMENT_BUILDER_PERMISSIONS} from '../permissions/settings.assessment-builder.permissions';
 import {QUESTIONS_BUILDER_PERMISSIONS} from '@settings/_lib/permissions/settings.questions-builder.permssions';
@@ -157,6 +159,12 @@ export const getSettingsSideMenuLinks = ({
 				user,
 				websiteSettings
 			}).isVisible!
+		},
+		{
+			label: t('payment_gateway'),
+			route: getRouteWithLocale({route: PAYMENT_GATEWAY_ROUTES.MOYASAR}),
+			routesToActivate: [PAYMENT_GATEWAY_ROUTES.MOYASAR],
+			...SETTINGS_PAYMENT_GATEWAY_PERMISSIONS.canViewPaymentGatewayMoyasarPage({user, websiteSettings})
 		},
 		{
 			label: t('organization_settings'),
