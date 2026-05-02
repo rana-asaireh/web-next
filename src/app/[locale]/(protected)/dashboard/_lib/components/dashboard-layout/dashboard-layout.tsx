@@ -19,7 +19,8 @@ const DashboardLayout = ({
 	reorderComponents,
 	toggleSectionVisibility,
 	toggleComponentVisibility,
-	sectionTitleActions
+	sectionTitleActions,
+	sectionSubHeaders
 }: IDashboardLayoutProps): ReactNode => {
 	const t = useTranslations('dashboard');
 	const {hasPermission} = useLoggedInUserPermissions();
@@ -73,6 +74,7 @@ const DashboardLayout = ({
 											{sectionTitleActions?.[sectionKey]}
 										</Flex>
 									)}
+									{sectionSubHeaders?.[sectionKey]}
 									{!sectionIsHidden || isEditMode ? (
 										<DashboardSortableList
 											items={components}

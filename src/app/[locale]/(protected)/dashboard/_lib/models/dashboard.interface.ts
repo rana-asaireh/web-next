@@ -75,6 +75,7 @@ export interface IUseDashboardFilterApplication {
 export interface IDashboardLayoutProps extends IBaseDashboardLayout, IDashboardActions {
 	componentMap: Record<string, React.ReactNode>;
 	sectionTitleActions?: Record<string, React.ReactNode>;
+	sectionSubHeaders?: Record<string, React.ReactNode>;
 }
 
 export interface IDashboardHookBase extends IBaseDashboardLayout, IDashboardActions {
