@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import {SimpleGrid} from '@mantine/core';
 import {useTranslations} from 'next-intl';

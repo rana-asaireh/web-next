@@ -9,7 +9,7 @@ import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs';
 import DashboardRequisitionHeaderFilter from '@dashboard/_lib/components/dashboard-job-requisitions/dashboard-requisition-header-filter';
 import DashboardLayout from '@dashboard/_lib/components/dashboard-layout';
 import {useDashboardJobRequisitionsLayout} from '@dashboard/_lib/hooks/use-dashboard-job-requisitions-layout';
-import {getDashboardJobRequisitionsComponentMap} from '@dashboard/_lib/utils/dashboard-job-requisitions-component-map';
+import {getDashboardJobRequisitionsComponentMap} from '@dashboard/_lib/utils/dashboard-job-requisitions';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconDeviceFloppy, IconEdit, IconRefresh} from '@tabler/icons-react';
 

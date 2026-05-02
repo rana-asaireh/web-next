@@ -1,3 +1,4 @@
+import {isNullable} from '@bloovo/web-core/utils';
 import {
 	IElasticAggregation,
 	IElasticAggregationBucket,
@@ -80,8 +81,8 @@ export const getApplicantsAnalysisDataByType = ({
  */
 export const getAnalysisPercentage = ({bucket, total}: {bucket: IElasticAggregationBucket; total: number}): number => {
 	const {percentage, doc_count} = bucket;
-	if (percentage !== undefined && percentage !== null) {
-		return percentage;
+	if (!isNullable({value: percentage})) {
+		return percentage as number;
 	}
 
 	if (!total || total === 0) {

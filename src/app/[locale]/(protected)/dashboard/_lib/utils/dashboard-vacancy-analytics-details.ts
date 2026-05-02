@@ -169,18 +169,18 @@ export const getVacancyAnalyticsTotalAndPages = ({
 }: {
 	data: IDashboardVacanciesAnalysis | undefined;
 	pageLimit: number;
-}): {apiTotal: number | undefined; pages: number} => {
+}): {totalDocs: number | undefined; pages: number} => {
 	const allCitiesOrCountriesTotal = data?.allCitiesOrCountries?.total;
-	const apiTotal =
+	const totalDocs =
 		(typeof allCitiesOrCountriesTotal === 'object'
 			? allCitiesOrCountriesTotal?.value
 			: allCitiesOrCountriesTotal) ||
 		data?.totalDocs ||
 		data?.total;
 
-	const pages = data?.pages ?? Math.ceil((apiTotal ?? (Array.isArray(data) ? data.length : 0)) / pageLimit);
+	const pages = data?.pages ?? Math.ceil((totalDocs ?? (Array.isArray(data) ? data.length : 0)) / pageLimit);
 
-	return {apiTotal, pages};
+	return {totalDocs, pages};
 };
 
 export const getFormattedAllCountriesOrCities = (

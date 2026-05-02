@@ -95,3 +95,7 @@ export const toTitleCase = ({text}: {text?: string}): string => {
 		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
 		.join(' ');
 };
+
+export const cloneSearchParams = ({searchParams}: {searchParams?: URLSearchParams | null}): URLSearchParams => {
+	return new URLSearchParams(Array.from(searchParams?.entries() || []));
+};

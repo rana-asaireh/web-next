@@ -14,8 +14,7 @@ export const useDashboardCandidateAnalyticsJobseeker = (): IUseDashboardCandidat
 	});
 
 	const {data: jobseekerData, isLoading} = useKbFetch<ICandidateAnalyticsJobseekerDataResponse>({
-		url: `${API_LINKS.CANDIDATE_ANALYTICS_JOBSEEKER_DATA}?${queryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.CANDIDATE_ANALYTICS_JOBSEEKER_DATA}?${queryString}`
 	});
 
 	return {jobseekerData, isLoading};

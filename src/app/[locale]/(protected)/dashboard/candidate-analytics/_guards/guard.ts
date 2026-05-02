@@ -8,7 +8,7 @@ import {hasPermissions} from '@users/_lib/utils/user-permissions';
  * @returns {boolean} - Returns true if the user is allowed access.
  */
 
-export const isAllowedToAccessDashboardCandidateAnalytics = ({user}: {user?: IUserFullData}): boolean => {
+export const isAllowedToAccessDashboardCandidateAnalyticsPage = ({user}: {user?: IUserFullData}): boolean => {
 	if (user) {
 		const {permissions} = user;
 		const {requiredPermissions, isVisible} =

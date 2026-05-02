@@ -1,10 +1,7 @@
 'use client';
 
 import {useInfiniteScrollData as useInfiniteScrollDataCore} from '@bloovo/web-core/hooks';
-import {
-	IUseInfiniteScrollDataPayload,
-	IUseInfiniteScrollDataResponse
-} from '@bloovo/web-core/models';
+import {IUseInfiniteScrollDataPayload, IUseInfiniteScrollDataResponse} from '@bloovo/web-core/models';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 /**
  * Custom hook for handling infinite scroll with lazy loading using SWR.
@@ -35,17 +32,16 @@ const useInfiniteScrollData = <T>({
 	isPageCollection = false,
 	httpOptions = {},
 	swrOptions = {},
-	shouldHitApi = true
-}: Omit<
-	IUseInfiniteScrollDataPayload,
-	'SWRConfig'
->): IUseInfiniteScrollDataResponse<T> => {
+	shouldHitApi = true,
+	pageLimit = 10
+}: Omit<IUseInfiniteScrollDataPayload, 'SWRConfig'>): IUseInfiniteScrollDataResponse<T> => {
 	return useInfiniteScrollDataCore<T>({
 		api,
 		isPageCollection,
 		httpOptions,
 		swrOptions,
 		shouldHitApi,
+		pageLimit,
 		SWRConfig
 	});
 };

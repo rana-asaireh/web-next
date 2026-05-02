@@ -1,14 +1,10 @@
-import {IDashboardLayout} from './dashboard-layout.interface';
+import {IDashboardHookBase} from './dashboard.interface';
 import {IGenderAggregation} from './dashboard-applicants-analysis.interface';
 import {ComponentType} from 'react';
 import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
+import {IAggregationBucket, ITranslations} from '@bloovo/web-core/ui';
 
-export interface ICandidateJobSeekerAnalysisItem {
-	key: string;
-	doc_count: number;
-	buckets?: {key: string; doc_count: number}[];
-	value?: {buckets: {key: string; doc_count?: number}[]};
-}
+export interface ICandidateJobSeekerAnalysisItem extends IAggregationBucket {}
 
 export interface ICandidateAnalyticsJobseekerDataResponse {
 	total_candidate: number;
@@ -57,13 +53,11 @@ export interface ICandidateAnalyticsAnalysisResponse {
 
 export interface ICandidateRecentRegistrationHit {
 	_id: string | number;
-	_source: {
-		full_name: string;
-		profile_picture?: string;
-		work_experiences?: string;
-		current_country_of_residence?: {
-			translations?: Record<string, {job_seeker?: string}>;
-		};
+	full_name: string;
+	profile_picture?: string;
+	work_experiences?: string;
+	current_country_of_residence?: {
+		translations?: ITranslations;
 	};
 }
 
@@ -99,22 +93,12 @@ export interface IUseDashboardCandidateAnalyticsAnalysis {
 export interface IUseDashboardCandidateAnalyticsRecentRegistrations {
 	users: ICandidateRecentRegistrationHit[];
 	isLoading: boolean;
+	isLoadingPaginatedData: boolean;
 	hasNextPage: boolean;
 	loadNextPage: () => void;
 }
 
-export interface IUseDashboardCandidateAnalyticsLayout {
-	layout: IDashboardLayout;
-	isEditMode: boolean;
-	isLoading: boolean;
-	isSaving: boolean;
-	toggleEditMode: () => Promise<void>;
-	reorderSections: (args: {activeId: string; overId: string}) => void;
-	reorderComponents: (args: {sectionId: string; activeId: string; overId: string}) => void;
-	toggleSectionVisibility: (args: {sectionId: string}) => void;
-	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
-	resetLayout: () => Promise<void>;
-}
+export interface IUseDashboardCandidateAnalyticsLayout extends IDashboardHookBase {}
 
 export type CandidateAnalysisType = 'by_country' | 'by_city' | 'by_nationality' | 'by_age_group' | 'by_education';
 

@@ -1,21 +1,16 @@
+import {IElasticResponse} from '@bloovo/web-core/ui';
+
+export interface IDashboardTopKeywordsSearchRecords extends IElasticResponse {
+	docs: {
+		_id: string;
+		count: number;
+	}[];
+}
+
 export interface IDashboardTopKeywordsSearch {
 	search?: {
 		total_searches: number;
-		common_keywords: {
-			docs: {
-				_id: string;
-				count: number;
-			}[];
-			totalDocs?: number;
-			limit?: number;
-			page?: number;
-			totalPages?: number;
-			pagingCounter?: number;
-			hasPrevPage?: boolean;
-			hasNextPage?: boolean;
-			prevPage?: number | null;
-			nextPage?: number | null;
-		};
+		common_keywords: IDashboardTopKeywordsSearchRecords;
 	};
 }
 

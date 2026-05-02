@@ -1,7 +1,8 @@
-import React from 'react';
+import React, {useRef} from 'react';
 import {Box, Grid, Group, ScrollArea, Skeleton, Stack, Text, Loader} from '@mantine/core';
 import {useTranslations, useLocale} from 'next-intl';
 import {KbButton, KbInputsRenderer, KbNoResult} from '@bloovo/web-core/ui';
+import {useScroll} from '@bloovo/web-core/hooks';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
 import {useDashboardCandidateAnalyticsRecentRegistrations} from '@dashboard/_lib/hooks/use-dashboard-candidate-analytics-recent-registrations';
 import {useDashboardCandidateExport} from '@dashboard/_lib/hooks/use-dashboard-candidate-export';
@@ -15,8 +16,15 @@ import {LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 const DashboardCandidateRecentRegistrations = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const locale = useLocale().toUpperCase() as LANGUAGES_ABBREVIATION;
-	const {users, isLoading, hasNextPage, loadNextPage} = useDashboardCandidateAnalyticsRecentRegistrations();
+	const viewportRef = useRef<HTMLDivElement>(null);
+	const {users, isLoading, isLoadingPaginatedData, hasNextPage, loadNextPage} =
+		useDashboardCandidateAnalyticsRecentRegistrations();
 	const {exportCandidateData, loading: exportLoading} = useDashboardCandidateExport();
+	const {onBottomScroll} = useScroll({
+		ref: viewportRef,
+		callback: loadNextPage,
+		isLoading: isLoadingPaginatedData
+	});
 
 	return (
 		<DashboardPrimarySectionCardWrapper
@@ -60,7 +68,13 @@ const DashboardCandidateRecentRegistrations = (): React.ReactNode => {
 				) : users.length === 0 ? (
 					<KbNoResult label={t('no_available_data')} />
 				) : (
-					<ScrollArea h={400} offsetScrollbars scrollbarSize={6}>
+					<ScrollArea
+						h={400}
+						offsetScrollbars
+						scrollbarSize={6}
+						viewportRef={viewportRef}
+						onScrollPositionChange={onBottomScroll}
+					>
 						<Grid gutter="sm">
 							{users.map((user, index) => (
 								<Grid.Col
@@ -74,22 +88,8 @@ const DashboardCandidateRecentRegistrations = (): React.ReactNode => {
 							))}
 						</Grid>
 
-						{hasNextPage && (
-							<Group justify="center" mt="lg">
-								<KbButton
-									onClick={loadNextPage}
-									schema={{
-										label: t('more'),
-										variant: 'subtle',
-										size: 'sm',
-										loading: isLoading,
-										fullWidth: false
-									}}
-								/>
-							</Group>
-						)}
-						{isLoading && users.length > 0 && (
-							<Group justify="center" mt="md">
+						{(isLoadingPaginatedData || (hasNextPage && isLoading)) && (
+							<Group justify="center" mt="md" py="sm">
 								<Loader size="sm" />
 							</Group>
 						)}

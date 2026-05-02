@@ -1,4 +1,3 @@
-import {ComponentType} from 'react';
 import {IAggregationBucket} from '@bloovo/web-core/ui';
 import {ApplicantsAnalysisType} from '@dashboard/_lib/models/dashboard-applicants-analysis.type';
 
@@ -77,19 +76,4 @@ export interface IGenderPercentages {
 	malePercentage: number;
 	femalePercentage: number;
 	notSpecifiedPercentage: number;
-}
-
-export interface IGenderCardProps {
-	label: string;
-	value: string;
-	icon: ComponentType<{size?: number; color?: string}>;
-	color: string;
-	bgColor: string;
-}
-
-export interface ICustomProgressBarProps {
-	label: string;
-	maleValue: number;
-	femaleValue: number;
-	total: number;
 }

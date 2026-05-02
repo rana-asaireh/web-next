@@ -1,29 +1,27 @@
-import {useFormContext, useWatch} from 'react-hook-form';
+import {useWatch} from 'react-hook-form';
 import {useSearchParams} from 'next/navigation';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {
 	ICandidateAnalyticsAnalysisResponse,
 	IUseDashboardCandidateAnalyticsAnalysis
 } from '@dashboard/_lib/models/dashboard-candidate-analytics.interface';
+import {resolveCandidateAnalyticsParams} from '@dashboard/_lib/utils/dashboard-candidate-analytics';
 
 export const useDashboardCandidateAnalyticsAnalysis = (): IUseDashboardCandidateAnalyticsAnalysis => {
 	const searchParams = useSearchParams();
-	const {control} = useFormContext<IDashboardFormData>();
-	const candidate_year = useWatch({control, name: 'candidate_year'}) as string | undefined;
+	const candidate_year = useWatch({name: 'candidate_year'}) as string | undefined;
 
 	const queryString = convertSearchParamsToQueryString({
-		searchParams: {
-			...Object.fromEntries(searchParams?.entries() || []),
-			...(candidate_year && {year: candidate_year})
-		}
+		searchParams: resolveCandidateAnalyticsParams({
+			searchParams: searchParams ? new URLSearchParams(searchParams.toString()) : null,
+			candidate_year: candidate_year as string
+		})
 	});
 
 	const {data: analysisData, isLoading} = useKbFetch<ICandidateAnalyticsAnalysisResponse>({
-		url: `${API_LINKS.CANDIDATE_ANALYTICS_JOBSEEKER_ANALYSIS}?${queryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.CANDIDATE_ANALYTICS_JOBSEEKER_ANALYSIS}?${queryString}`
 	});
 
 	return {analysisData, isLoading};

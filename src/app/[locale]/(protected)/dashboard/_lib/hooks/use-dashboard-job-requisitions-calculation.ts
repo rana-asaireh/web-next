@@ -5,6 +5,7 @@ import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {IDashboardFormData, IDashboardJobRequisitionCalculation} from '@dashboard/_lib/models/dashboard.interface';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {JOB_REQUISITION_TIME_TYPES} from '@dashboard/_lib/constants/constants';
+import {resolveJobRequisitionCalculationParams} from '@dashboard/_lib/utils/dashboard-job-requisitions';
 
 export const useDashboardJobRequisitionsCalculation = (): {
 	calculationData: IDashboardJobRequisitionCalculation | undefined;
@@ -15,11 +16,7 @@ export const useDashboardJobRequisitionsCalculation = (): {
 	const [rawSelectedJobsType, rawJobPost] = useWatch({control, name: ['selectedJobsType', 'job_post']});
 	const selectedJobsType = (rawSelectedJobsType as string) || JOB_REQUISITION_TIME_TYPES.ALL_JOBS;
 	const jobPost = (rawJobPost as string) || '';
-
-	const baseParams = Object.fromEntries(
-		Array.from(searchParams?.entries() || []).filter(([key]) => key !== 'selectedJobsType' && key !== 'job_post')
-	);
-
+	const baseParams = resolveJobRequisitionCalculationParams({searchParams});
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: {
 			...baseParams,

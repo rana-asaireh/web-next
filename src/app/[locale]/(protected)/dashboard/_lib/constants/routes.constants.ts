@@ -1,7 +1,7 @@
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 import {UserType} from '@users/_lib/models/user.type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
-import {isAllowedToAccessDashboardCandidateAnalytics} from '@dashboard/candidate-analytics/_guards/guard';
+import {isAllowedToAccessDashboardCandidateAnalyticsPage} from '@dashboard/candidate-analytics/_guards/guard';
 import {isAllowedToAccessDashboardJobAnalytics} from '@dashboard/job-analytics/_guards/guards';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
@@ -19,7 +19,7 @@ export const DASHBOARD_ROUTES = {
 	DASHBOARD: (user?: IUserFullData, websiteSettings?: IWebsiteSettings): string => {
 		if (isAllowedToAccessDashboardJobAnalytics({user, websiteSettings})) {
 			return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_ANALYTICS;
-		} else if (isAllowedToAccessDashboardCandidateAnalytics({user})) {
+		} else if (isAllowedToAccessDashboardCandidateAnalyticsPage({user})) {
 			return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS;
 		}
 

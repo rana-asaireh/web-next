@@ -14,8 +14,7 @@ export const useDashboardCandidateAnalyticsApplications = (): IUseDashboardCandi
 	});
 
 	const {data: applicationsData, isLoading} = useKbFetch<ICandidateAnalyticsApplicationDataResponse>({
-		url: `${API_LINKS.CANDIDATE_ANALYTICS_APPLICATION_DATA}?${queryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.CANDIDATE_ANALYTICS_APPLICATION_DATA}?${queryString}`
 	});
 
 	return {applicationsData, isLoading};

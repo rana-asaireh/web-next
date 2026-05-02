@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {IconListDetails} from '@tabler/icons-react';
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
 import {useDashboardCandidateAnalyticsPerJobseeker} from '@dashboard/_lib/hooks/use-dashboard-candidate-analytics-per-jobseeker';
-import {CANDIDATE_APPLICANTS_BREAKDOWN_RANGES} from '@dashboard/_lib/constants/dashboard-candidate-analytics.constants';
+import {CANDIDATE_APPLICANTS_BREAKDOWN_RANGES} from '@dashboard/_lib/constants/constants';
 
 const DashboardCandidateApplicantsBreakdown = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -41,7 +41,7 @@ const DashboardCandidateApplicantsBreakdown = (): React.ReactNode => {
 						isLoading ? (
 							<Skeleton key={range} h={40} radius="md" />
 						) : (
-							<Group key={range} justify="space-between" p="md" bg="body" bdrs="lg" style={{flex: 1}}>
+							<Group key={range} justify="space-between" p="md" bg="body" flex={1}>
 								<Text size="sm">{t('no_of_applications', {noOfApplications: range})}</Text>
 								<Text size="sm" fw={500} c="primary">
 									{(breakdownValues[index] ?? 0).toLocaleString()}

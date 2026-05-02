@@ -11,7 +11,7 @@ import {
 	calculatePercentage,
 	formatPercentage
 } from '@dashboard/_lib/utils/dashboard-candidate-analytics';
-import {SOURCE_CONFIG} from '@dashboard/_lib/constants/dashboard-candidate-analytics.constants';
+import {SOURCE_CONFIG} from '@dashboard/_lib/constants/constants';
 
 const DashboardCandidateRegistrationSources = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -73,7 +73,7 @@ const DashboardCandidateRegistrationSources = (): React.ReactNode => {
 								</Stack>
 							}
 						/>
-						<Stack gap="sm">
+						<Stack gap="sm" pt="md">
 							{job_seeker_registration_sources.map(({key, count}) => {
 								const config = SOURCE_CONFIG[key];
 								const {labelKey, color} = config ?? {};

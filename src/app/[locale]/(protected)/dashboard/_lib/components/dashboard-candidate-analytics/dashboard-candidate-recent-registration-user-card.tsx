@@ -10,8 +10,7 @@ const DashboardCandidateRecentRegistrationUserCard = ({
 	user,
 	langKey
 }: DashboardCandidateRecentRegistrationUserCardProps): React.ReactNode => {
-	const {_source} = user;
-	const {profile_picture, full_name, current_country_of_residence, work_experiences} = _source;
+	const {profile_picture, full_name, current_country_of_residence, work_experiences} = user;
 	const country = getFieldTranslation({
 		field: current_country_of_residence,
 		locale: langKey,

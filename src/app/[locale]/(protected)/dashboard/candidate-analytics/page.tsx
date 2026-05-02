@@ -8,7 +8,7 @@ import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs';
 import DashboardLayout from '@dashboard/_lib/components/dashboard-layout';
 import {useDashboardCandidateAnalyticsLayout} from '@dashboard/_lib/hooks/use-dashboard-candidate-analytics-layout';
-import {getDashboardCandidateAnalyticsComponentMap} from '@dashboard/_lib/utils/dashboard-candidate-analytics-component-map';
+import {getDashboardCandidateAnalyticsComponentMap} from '@dashboard/_lib/utils/dashboard-candidate-analytics';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconDeviceFloppy, IconEdit, IconRefresh} from '@tabler/icons-react';
 

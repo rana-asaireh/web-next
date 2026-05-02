@@ -10,9 +10,9 @@ const DashboardRequisitionApproverStats = ({
 }: IRequisitionApproverStatsProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const {approver, took: fastestTook} = fastestApprover ?? {};
-	const {approver: slowset, took: slowestTook} = slowestApprover ?? {};
+	const {approver: slowest, took: slowestTook} = slowestApprover ?? {};
 	const fastestName = approver?.full_name;
-	const slowestName = slowset?.full_name;
+	const slowestName = slowest?.full_name;
 
 	return (
 		<SimpleGrid cols={{base: 1, md: 2}}>

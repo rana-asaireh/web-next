@@ -3,7 +3,7 @@ import {SortingStrategy} from '@dnd-kit/sortable';
 import {IBaseDashboardLayout, IDashboardActions, IDashboardStatsActions} from './dashboard-layout.interface';
 import {ReadonlyURLSearchParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {IElasticResponse, InputSchema} from '@bloovo/web-core/ui';
 
 export interface IDashboardFormData {
 	timeFrameApplication?: string;
@@ -103,12 +103,6 @@ export interface IDashboardTab {
 	path: string;
 }
 
-export interface IDashboardReportModalProps {
-	opened: boolean;
-	onClose: () => void;
-	onConfirm: (data: {stageTemplate: string}) => void;
-}
-
 export interface IRequisitionApprover {
 	approver: {
 		full_name: string;
@@ -152,14 +146,12 @@ export interface IDashboardRequestedVacanciesStats {
 	years_dropdown?: string[];
 }
 
+export interface IDashboardJobRequisitionCalculationData extends IElasticResponse {
+	docs: IRequisitionCalculationDoc[];
+}
+
 export interface IDashboardJobRequisitionCalculation {
-	data: {
-		docs: IRequisitionCalculationDoc[];
-		totalDocs: number;
-		limit: number;
-		page: number;
-		totalPages: number;
-	};
+	data: IDashboardJobRequisitionCalculationData;
 	average_days_to_approve?: number;
 	fastest_approver?: IRequisitionApprover;
 	slowest_approver?: IRequisitionApprover;
