@@ -6,7 +6,8 @@
 	);
 	font-size: var(--mantine-font-size-md);
 	font-weight: var(--mantine-font-weight-bold);
-	padding: 15px;
+	padding-top: 15px;
+	padding-bottom: 15px;
 	color: black;
 }
 

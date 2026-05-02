@@ -47,7 +47,7 @@ export const API_LINKS = {
 	RECRUITMENT_PROCESS: `${BASE}/recruitment-process`,
 
 	/** Used by: useDashboardJobPostSearch */
-	JOB_POST_SEARCH: `${BASE}/job-post-search`,
+	JOB_POST_SEARCH: `${BASE}/job-post-search?limit=30`,
 
 	/** Used by: useDashboardOffers */
 	OFFERS: `${BASE}/offers`,
@@ -84,7 +84,7 @@ export const API_LINKS = {
 	EXPORT_REFERRED_CANDIDATES: `${BASE}/export-referred-candidates`,
 
 	/** Used by: useDashboardLayout – GET/PUT persisted dashboard layout */
-	DASHBOARD_LAYOUT: `/layout/dashboard`,
+	DASHBOARD_LAYOUT: `/layout/dashboard-job-analytics`,
 
 	// ── Job Requisitions ────────────────────────────────────────────────────
 
@@ -109,6 +109,8 @@ export const API_LINKS = {
 
 	/** Used by: useDashboardJobRequisitionsLayout – GET/PUT persisted job requisitions layout */
 	JOB_REQUISITIONS_LAYOUT: `/layout/dashboard-job-requisitions`,
+
+	JOB_REQUISITIONS_JOBS_TITLES: `${BASE}/jobs-titles?requested_approved=true&limit=200`,
 
 	// ── Candidate Analytics ──────────────────────────────────────────────────
 

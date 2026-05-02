@@ -1,6 +1,6 @@
 import React from 'react';
 import {SortingStrategy} from '@dnd-kit/sortable';
-import {IDashboardLayout} from './dashboard-layout.interface';
+import {IBaseDashboardLayout, IDashboardActions, IDashboardStatsActions} from './dashboard-layout.interface';
 import {ReadonlyURLSearchParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
 import {InputSchema} from '@bloovo/web-core/ui';
@@ -54,6 +54,8 @@ export interface DashboardDraggableWrapperProps {
 	children: React.ReactNode;
 	isEditMode: boolean;
 	isSection?: boolean;
+	isParentSectionHidden?: boolean;
+	disableOverlay?: boolean;
 	onToggleVisibility: () => void;
 }
 
@@ -62,6 +64,7 @@ export interface DashboardSortableListProps {
 	children: React.ReactNode;
 	strategy?: SortingStrategy;
 	onReorder: (activeId: string, overId: string) => void;
+	restrictToParent?: boolean;
 }
 
 export interface IUseDashboardFilterApplication {
@@ -76,31 +79,22 @@ export interface IUseDashboardFilterApplication {
 	dashboardSelectedSegmentInputSchema: InputSchema[];
 }
 
-export interface IDashboardLayoutProps {
+export interface IDashboardLayoutProps extends IBaseDashboardLayout, IDashboardActions {
 	componentMap: Record<string, React.ReactNode>;
-	layout: IDashboardLayout;
-	isEditMode: boolean;
-	reorderSections: (args: {activeId: string; overId: string}) => void;
-	reorderComponents: (args: {sectionId: string; activeId: string; overId: string}) => void;
-	toggleSectionVisibility: (args: {sectionId: string}) => void;
-	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
 	sectionTitleActions?: Record<string, React.ReactNode>;
 	sectionSubHeaders?: Record<string, React.ReactNode>;
 }
 
-export interface IUseDashboardLayout {
-	layout: IDashboardLayout;
-	isEditMode: boolean;
+export interface IDashboardHookBase extends IBaseDashboardLayout, IDashboardActions {
 	isLoading: boolean;
 	isSaving: boolean;
 	toggleEditMode: () => Promise<void>;
-	reorderSections: (args: {activeId: string; overId: string}) => void;
-	reorderComponents: (args: {sectionId: string; activeId: string; overId: string}) => void;
-	toggleSectionVisibility: (args: {sectionId: string}) => void;
-	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
+	resetLayout: () => Promise<void>;
+}
+
+export interface IUseDashboardLayout extends IDashboardHookBase, IDashboardStatsActions {
 	reorderStats: (activeId: string, overId: string) => void;
 	toggleStatVisibility: (key: string) => void;
-	resetLayout: () => Promise<void>;
 }
 
 export interface IDashboardTab {

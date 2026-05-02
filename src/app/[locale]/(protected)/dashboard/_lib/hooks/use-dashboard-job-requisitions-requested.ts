@@ -16,15 +16,12 @@ export const useDashboardJobRequisitionsRequested = (): {
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: {
 			...Object.fromEntries(searchParams?.entries() || []),
-			...(requested_year && {requested_year})
+			...(requested_year && {year: requested_year})
 		}
 	});
 
 	const {data: requestedStatsData, isLoading} = useKbFetch<IDashboardRequestedVacanciesStats>({
-		url: `${API_LINKS.JOB_REQUISITIONS_REQUESTED_STATS}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.JOB_REQUISITIONS_REQUESTED_STATS}${queryString}`
 	});
 
 	return {

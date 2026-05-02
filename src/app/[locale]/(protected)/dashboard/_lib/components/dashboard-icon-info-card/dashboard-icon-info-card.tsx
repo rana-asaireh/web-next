@@ -27,7 +27,7 @@ const DashboardIconInfoCard = ({
 				</ThemeIcon>
 			)}
 			{isLoading && <Skeleton w={40} h={40} />}
-			<Stack gap="xs" flex={1}>
+			<Stack gap="0" flex={1}>
 				{!isLoading && (
 					<Text size="xl" fw="500" c="dark.9" lh={1.1}>
 						{formatNumber({value})}
@@ -37,7 +37,7 @@ const DashboardIconInfoCard = ({
 
 				{!isLoading && (
 					<Tooltip withArrow multiline maw={300} label={title} position="top" className="word-break-all">
-						<Text fz="14" c="dark.9" w="fit-content" maw="100%" truncate="end" lh={1.1}>
+						<Text fz="14" c="dark.9" w="fit-content" maw="100%" truncate="end">
 							{title}
 						</Text>
 					</Tooltip>

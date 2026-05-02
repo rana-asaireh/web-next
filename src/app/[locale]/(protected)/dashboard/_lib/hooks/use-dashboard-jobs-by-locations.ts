@@ -39,10 +39,7 @@ export const useDashboardJobsByLocations = (): IUseDashboardJobsByLocationsRespo
 	});
 
 	const {data: jobsByLocationData, isLoading} = useKbFetch<IDashboardByLocations>({
-		url: `${API_LINKS.DASHBOARD_BY_LOCATION}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.DASHBOARD_BY_LOCATION}?${queryString}`
 	});
 	const {years_dropdown, min_date} = jobsByLocationData ?? {};
 	const {yearsDropdown: jobPostYearsDropdown} = useDashboardJobDetails();

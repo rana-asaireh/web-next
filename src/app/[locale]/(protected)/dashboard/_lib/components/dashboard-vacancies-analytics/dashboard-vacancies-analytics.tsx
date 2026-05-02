@@ -3,7 +3,6 @@ import {Box, Divider, Group, ScrollArea, SimpleGrid, Stack, Text, useDirection} 
 import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import DashboardBarChartSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-bar-chart-skeleton';
-import {DIRECTIONS} from '@bloovo/web-core/constants';
 import {KbButton, KbInputsRenderer, KbBarChart, KbLegend, KbNoResultWrapper} from '@bloovo/web-core/ui';
 import useDashboardVacanciesAnalytics from '@dashboard/_lib/hooks/use-dashboard-vacancies-analytics';
 
@@ -20,10 +19,10 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 					{t('vacancy_analysis')}
 				</Text>
 				<Group gap="sm" wrap="nowrap">
-					<Box w={160}>
+					<Box flex={1}>
 						<KbInputsRenderer inputSchema={segmentedSchema}></KbInputsRenderer>
 					</Box>
-					<Box w={130}>
+					<Box flex={1}>
 						<KbInputsRenderer inputSchema={vacancyYearSchema}></KbInputsRenderer>
 					</Box>
 					{!!chartData?.length && !isLoading && (
@@ -52,7 +51,7 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 										width: 220
 									}
 								}}
-								data={direction === DIRECTIONS.LTR ? chartData : chartData.reverse()}
+								data={chartData}
 								barProps={{radius: [4, 4, 0, 0], barSize: 30}}
 								w={chartData?.length * 100 + 20}
 								series={[
@@ -69,8 +68,9 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 								]}
 								dataKey={'countryName'}
 								h={160}
-								withYAxis={false}
-								gridAxis="none"
+								withYAxis
+								withXAxis
+								gridAxis="xy"
 								xAxisProps={{
 									tick: {
 										fill: LAYOUT_COLORS.HEADING,

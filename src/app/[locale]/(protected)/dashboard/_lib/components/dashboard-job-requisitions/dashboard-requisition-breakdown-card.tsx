@@ -6,8 +6,8 @@ import DashboardApplicantsAnalysisCard from '@dashboard/_lib/components/dashboar
 import {useDashboardJobRequisitionBreakdown} from '@dashboard/_lib/hooks/use-dashboard-job-requisition-breakdown';
 import {IElasticAggregation} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
 import {TBreakdownType} from '@dashboard/_lib/models/dashboard-job-requisitions.interface';
-import {mergeNestedAggregationBuckets} from '@dashboard/_lib/utils/dashboard-job-requisitions.utils';
-import {BREAKDOWN_TITLE_KEY_MAP} from '@dashboard/_lib/constants/dashboard-job-requisitions.constants';
+import {mergeNestedAggregationBuckets} from '@dashboard/_lib/utils/dashboard-job-requisitions';
+import {BREAKDOWN_TITLE_KEY_MAP} from '@dashboard/_lib/constants/constants';
 
 const DashboardRequisitionBreakdownCard = ({type}: {type: TBreakdownType}): React.ReactNode => {
 	const t = useTranslations('dashboard');

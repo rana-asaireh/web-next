@@ -16,7 +16,8 @@ export const getRecruitmentConversionsRecruiterSchema = ({t}: {t: ITranslateFunc
 	searchable: true,
 	clearable: true,
 	dropdownConfig: {
-		api: '/admins?role_key=recruiter&status=active&limit=200'
+		api: '/admins?role_key=recruiter&status=all',
+		searchTermKey: 'name'
 	},
 	options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
 		const recruiters = (data as IRecruiterOption[]) || [];
@@ -45,7 +46,7 @@ export const getRecruitmentConversionsJobSchema = ({
 	searchable: true,
 	clearable: true,
 	dropdownConfig: {
-		api: '/dashboard/jobs-titles?has_closed_vacancies=true&has_recruiters=true&limit=200'
+		api: '/dashboard/jobs-titles?has_closed_vacancies=true&has_recruiters=true'
 	},
 	options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
 		const jobs = (data as IJobRecord[]) || [];

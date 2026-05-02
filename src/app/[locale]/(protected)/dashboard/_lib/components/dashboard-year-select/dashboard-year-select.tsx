@@ -5,7 +5,7 @@ import {KbInputsRenderer} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IDashboardYearSelectProps} from '@dashboard/_lib/models/dashboard.interface';
-import {mapYearsToOptions} from '@dashboard/_lib/utils/dashboard-job-requisitions.utils';
+import {mapYearsToOptions} from '@dashboard/_lib/utils/dashboard-job-requisitions';
 
 const DashboardYearSelect = ({paramName, years}: IDashboardYearSelectProps): React.ReactNode => {
 	const t = useTranslations('dashboard');

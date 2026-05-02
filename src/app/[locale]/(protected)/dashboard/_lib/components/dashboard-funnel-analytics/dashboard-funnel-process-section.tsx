@@ -37,7 +37,7 @@ const DashboardFunnelProcessSection = ({
 							<Text c="primary">
 								{item.avg_days} {t('days')}
 							</Text>
-							<Text c="primary">{item.label}</Text>
+							<Text>{item.label}</Text>
 						</Stack>
 					</Group>
 				))}

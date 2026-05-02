@@ -15,7 +15,7 @@ const DashboardJobsByLocationsChart = ({
 	const data = direction === DIRECTIONS.LTR ? chartData : chartData?.toReversed();
 
 	return (
-		<ScrollArea h={240} type="auto" my="md" offsetScrollbars scrollbarSize={6}>
+		<ScrollArea h={300} type="auto" my="md" offsetScrollbars scrollbarSize={6}>
 			{chartData && (
 				<Box miw={(chartData?.length || 0) * 100 + 20}>
 					<KbBarChart
@@ -41,9 +41,10 @@ const DashboardJobsByLocationsChart = ({
 							}
 						]}
 						dataKey={'key_as_string'}
-						h={220}
-						withYAxis={false}
-						gridAxis="none"
+						h={280}
+						withYAxis
+						withXAxis
+						gridAxis="xy"
 						xAxisProps={{
 							tick: {
 								fill: LAYOUT_COLORS.HEADING,

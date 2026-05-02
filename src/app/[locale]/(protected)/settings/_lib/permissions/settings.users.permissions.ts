@@ -18,7 +18,11 @@ export const SETTINGS_USERS_PERMISSIONS = {
 		const {delegation_feature} = websiteSettings || {};
 
 		return {
-			requiredPermissions: [USER_PERMISSIONS.ADMINS_LIST, USER_PERMISSIONS.ROLES_LIST],
+			requiredPermissions: [
+				USER_PERMISSIONS.USERS_GROUP_LIST,
+				USER_PERMISSIONS.ADMINS_LIST,
+				USER_PERMISSIONS.ROLES_LIST
+			],
 			isVisible:
 				delegation_feature ||
 				hasPermissions({

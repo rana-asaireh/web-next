@@ -23,10 +23,7 @@ const useDashboardRecruiterConversionsWrapper = ({
 	const recruitmentConversionsParams = new URLSearchParams(queryParams);
 	const {data: recruitmentConversionsData, isLoading: isLoadingRecruitmentConversions} =
 		useKbFetch<IDashboardRecruitmentConversions>({
-			url: `${API_LINKS.RECRUITMENT_CONVERSIONS}?${recruitmentConversionsParams.toString()}`,
-			swrOptions: {
-				revalidateOnMount: true
-			}
+			url: `${API_LINKS.RECRUITMENT_CONVERSIONS}?${recruitmentConversionsParams.toString()}`
 		});
 
 	const pages = recruitmentConversionsData?.records?.totalPages || 0;

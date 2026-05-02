@@ -55,7 +55,7 @@ export interface IFunnelItem {
 
 export interface IProcessItem {
 	label: string;
-	avg_days: number;
+	avg_days: string;
 }
 
 export interface IUseDashboardFunnelAnalytics {

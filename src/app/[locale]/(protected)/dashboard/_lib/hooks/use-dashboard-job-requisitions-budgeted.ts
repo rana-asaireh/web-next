@@ -16,15 +16,12 @@ export const useDashboardJobRequisitionsBudgeted = (): {
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: {
 			...Object.fromEntries(searchParams?.entries() || []),
-			...(budgeted_year && {budgeted_year})
+			...(budgeted_year && {year: budgeted_year})
 		}
 	});
 
 	const {data: budgetedData, isLoading} = useKbFetch<IDashboardBudgetedVacancies>({
-		url: `${API_LINKS.JOB_REQUISITIONS_BUDGETED}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.JOB_REQUISITIONS_BUDGETED}${queryString}`
 	});
 
 	return {

@@ -20,7 +20,8 @@ export const resolveProcessLogComment = ({
 	stageName,
 	fullName,
 	jobTitle,
-	t
+	t,
+	type
 }: {
 	by?: {full_name?: string; first_name?: string};
 	delegatee?: {full_name?: string};
@@ -30,23 +31,43 @@ export const resolveProcessLogComment = ({
 	fullName?: string;
 	jobTitle?: string;
 	t: ITranslateFunction;
-}): {commentBy: string | undefined; commentText: string; hasDocument: boolean; isRejectionReason: boolean} => {
+	type?: string;
+}): {
+	commentBy: string | undefined;
+	commentText: string;
+	hasDocument: boolean;
+	isRejectionReason: boolean;
+	isAcceptReason: boolean;
+} => {
 	const commentBy = by?.full_name ?? delegatee?.full_name ?? by?.first_name;
-	const commentText = commentWords
+	const translationValues = {stageName, candidate_name: fullName ?? '', job_title: jobTitle ?? ''};
+	let commentText = commentWords
 		.map((word) => {
 			if (word.startsWith('talent_acquisition.') && !word.includes(' ')) {
 				const key = word.slice('talent_acquisition.'.length);
 
-				return t(key, {stageName, candidate_name: fullName ?? '', job_title: jobTitle ?? ''});
+				return t(key, translationValues);
+			}
+
+			if (word.startsWith('inviews.') && !word.includes(' ')) {
+				const key = word.slice('inviews.'.length);
+
+				return t(key, {...translationValues, defaultValue: key});
 			}
 
 			return word;
 		})
 		.join(' ');
+
+	if (type === 'team_feeds') {
+		commentText = `${t('team_feeds')}: ${commentText}`;
+	}
+
 	const hasDocument = isProcessLogDocumentComment({commentWords}) && !!reason;
 	const isRejectionReason = !hasDocument && !!reason;
+	const isAcceptReason = isRejectionReason && type === 'accept_offer';
 
-	return {commentBy, commentText, hasDocument, isRejectionReason};
+	return {commentBy, commentText, hasDocument, isRejectionReason, isAcceptReason};
 };
 
 export const buildProcessLogPayload = ({

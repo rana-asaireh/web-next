@@ -10,6 +10,9 @@ import {useCurrentUserContext} from '@providers/current-user-provider';
 import {isAdmin} from '@users/_lib/utils/user-type';
 import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
+import {Flex} from '@mantine/core';
+import {KbInputsRenderer} from '@bloovo/web-core/ui';
+import {getCandidateCheckboxSchema} from '@search/_lib/components/utils/candidate-list-card';
 
 const GraduateCardItem = ({graduateCandidate}: {graduateCandidate: IGraduateCandidate}): ReactNode => {
 	const {userFullData} = useCurrentUserContext();
@@ -19,7 +22,25 @@ const GraduateCardItem = ({graduateCandidate}: {graduateCandidate: IGraduateCand
 
 	return (
 		<KbListPrimaryCard
-			headerChildren={canAdminPerformAction && <GraduateCardActions graduateCandidate={graduateCandidate} />}
+			headerChildren={
+				canAdminPerformAction && (
+					<Flex
+						align="center"
+						justify={!graduateCandidate.linked_company ? 'space-between' : 'flex-end'}
+						w="100%"
+						gap="sm"
+					>
+						{!graduateCandidate.linked_company && (
+							<KbInputsRenderer
+								inputSchema={getCandidateCheckboxSchema({
+									candidateId: graduateCandidate._id
+								})}
+							/>
+						)}
+						<GraduateCardActions graduateCandidate={graduateCandidate} />
+					</Flex>
+				)
+			}
 		>
 			<KbLink href={JOBSEEKER_ROUTES.JOBSEEKER_PROFILE.replace('[jobseekerId]', jobseeker._id)} target="_blank">
 				<CandidateItemCardBody candidate={jobseeker} t={t} />

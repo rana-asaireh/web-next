@@ -1,6 +1,7 @@
 import {Grid, ScrollArea, Skeleton, SimpleGrid} from '@mantine/core';
 import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
 import {DashboardFunnelMetricsSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
+import {toTitleCase} from '@core-adapter/_lib/utils/general';
 import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
 
 const DashboardFunnelMetricsSection = ({
@@ -32,7 +33,7 @@ const DashboardFunnelMetricsSection = ({
 					return (
 						<Grid.Col key={index} span={isLastOdd ? 12 : 6}>
 							<KbStatisticCard
-								label={item.label}
+								label={toTitleCase({text: item.label})}
 								value={`${item.percentage.toFixed(0)}%`}
 								valueColor={isUnsuccessful ? 'red.6' : undefined}
 								bgInfoCard={isUnsuccessful ? 'red.0' : 'primary.0'}

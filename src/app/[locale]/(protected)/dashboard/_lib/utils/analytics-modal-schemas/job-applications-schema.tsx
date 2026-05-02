@@ -1,4 +1,3 @@
-import React from 'react';
 import {IconEye} from '@tabler/icons-react';
 import {Center} from '@mantine/core';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
@@ -11,20 +10,18 @@ import {
 	IDashboardModalResponse,
 	IModalColumnDef
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
-
 import {
 	STAGE_ORDER_SUCCESSFUL,
 	STAGE_ORDER_UNSUCCESSFUL
 } from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
-
 import {
-	formatDate,
 	toRecord,
 	toArray,
 	getRemainingDays,
 	getInductionDate,
-	getTranslation
+	getTranslation,
+	formatDashboardValue
 } from './dashboard-schemas-shared-methods';
 import {resolveDashboardTitle} from '@dashboard/_lib/utils/dashboard';
 
@@ -33,7 +30,7 @@ const baseColumns: IModalColumnDef[] = [
 	{key: 'candidate_name', headerKey: 'candidate_name'},
 	{key: 'candidate_email', headerKey: 'candidate_email'},
 	{key: 'personal_email', headerKey: 'personal_email'},
-	{key: 'joining_date', headerKey: 'joining_date'},
+	{key: 'joining_date', headerKey: 'joining_date', isDate: true},
 	{key: 'remaining_days', headerKey: 'remaining_days'},
 	{key: 'induction', headerKey: 'induction'},
 	{key: 'unit', headerKey: 'unit'},
@@ -46,8 +43,8 @@ const baseColumns: IModalColumnDef[] = [
 	{key: 'age', headerKey: 'age'},
 	{key: 'mobile_number', headerKey: 'mobile_number'},
 	{key: 'highest_education', headerKey: 'highest_education'},
-	{key: 'creation_date', headerKey: 'creation_date'},
-	{key: 'expiration_date', headerKey: 'expiration_date'},
+	{key: 'creation_date', headerKey: 'creation_date', isDate: true},
+	{key: 'expiration_date', headerKey: 'expiration_date', isDate: true},
 	{key: 'job_number', headerKey: 'job_id'},
 	{key: 'job_title', headerKey: 'job_title'},
 	{
@@ -99,8 +96,8 @@ const unsuccessfulColumns: IModalColumnDef[] = [
 ];
 
 const successfulColumns: IModalColumnDef[] = [
-	{key: 'sign_offer_date', headerKey: 'sign_offer_date'},
-	{key: 'interview_date', headerKey: 'interview_date'},
+	{key: 'sign_offer_date', headerKey: 'sign_offer_date', isDate: true},
+	{key: 'interview_date', headerKey: 'interview_date', isDate: true},
 	{key: 'job_code', headerKey: 'job_code'}
 ];
 
@@ -125,7 +122,7 @@ const mapJobApplicationHit = ({
 	const isUnsuccessful = stageOrder === STAGE_ORDER_UNSUCCESSFUL;
 	const isSuccessful = stageOrder === STAGE_ORDER_SUCCESSFUL;
 	const joiningDateRaw = (src.joining_date as string) ?? '';
-	const joiningDate = formatDate({dateStr: joiningDateRaw});
+	const joiningDate = joiningDateRaw;
 	const unsuccessfulStages = toArray(src.stages).filter((stage) => {
 		const stageRecord = toRecord(stage.stage);
 
@@ -180,23 +177,23 @@ const mapJobApplicationHit = ({
 		personal_email: (internalDbFields.employee_email as string) ?? (jobseeker.email as string) ?? '',
 		joining_date: joiningDate,
 		remaining_days: getRemainingDays({joiningDateStr: joiningDateRaw}),
-		induction: getInductionDate({joiningDateStr: joiningDateRaw}),
+		induction: getInductionDate({joiningDateStr: joiningDateRaw, locale}),
 		unit,
 		grade,
 		company_name: (src.company_name as string) ?? '',
 		direct_manager: hiringManager,
-		years_of_experience: (jobseeker.years_of_experience as string) ?? '',
+		years_of_experience: formatDashboardValue(jobseeker.years_of_experience as string),
 		nationality:
 			(getTranslation(nationality.translations, locale).job_post as string) ?? (nationality.name as string) ?? '',
 		gender: (getTranslation(gender.translations, locale).job_post as string) ?? (jobseeker.gender as string) ?? '',
-		age: dateOfBirth ? String(new Date().getFullYear() - new Date(dateOfBirth).getFullYear()) : '',
+		age: dateOfBirth ? formatDashboardValue(new Date().getFullYear() - new Date(dateOfBirth).getFullYear()) : '-',
 		mobile_number: (jobseeker.mobile_number as string) ?? '',
 		highest_education:
 			(getTranslation(highestEducation.translations, locale).job_post as string) ??
 			(highestEducation.name as string) ??
 			'',
-		creation_date: formatDate({dateStr: src.created_at as string}),
-		expiration_date: formatDate({dateStr: extraDetails.expiry_date as string}),
+		creation_date: src.created_at as string,
+		expiration_date: extraDetails.expiry_date as string,
 		joining_date_raw: joiningDateRaw,
 		job_number: (jobPost.job_post_number as string) ?? (src.job_number as string) ?? '',
 		job_title:
@@ -205,8 +202,8 @@ const mapJobApplicationHit = ({
 		referred_by: (toRecord(src.uploaded_by).name as string) ?? '',
 		referral_relationship: (getTranslation(referralRelationship.translations, locale).job_seeker as string) ?? '',
 		...(isSuccessful && {
-			sign_offer_date: formatDate({dateStr: lastSignedOfferDate}),
-			interview_date: formatDate({dateStr: toRecord(toRecord(src.interview).details).time as string}),
+			sign_offer_date: lastSignedOfferDate,
+			interview_date: toRecord(toRecord(src.interview).details).time as string,
 			job_code: (jobPost.job_code as string) ?? ''
 		}),
 		...(isUnsuccessful && {
@@ -246,6 +243,7 @@ export const jobApplicationsSchema: IDashboardAnalyticsModalSchema = {
 	): Record<string, string | number | boolean> => {
 		const qp: Record<string, string | number | boolean> = {page: state.page, order: state.sortOrder};
 		if (params.stageKey) qp.stage = params.stageKey;
+		if (params.hiring_status_stage_template) qp.hiring_status_stage_template = params.hiring_status_stage_template;
 		if (params.isInternal) qp.internal = true;
 		if (state.search) qp.term = state.search;
 

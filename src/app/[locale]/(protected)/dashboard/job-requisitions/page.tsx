@@ -72,7 +72,7 @@ const JobRequisitionsPage = (): React.ReactNode => {
 					toggleComponentVisibility={toggleComponentVisibility}
 					sectionSubHeaders={{
 						'job-requisition-time-calc': (
-							<Flex mb="sm">
+							<Flex mb="sm" w="100%">
 								<DashboardRequisitionHeaderFilter />
 							</Flex>
 						)

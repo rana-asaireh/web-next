@@ -14,10 +14,7 @@ export const useDashboardJobPostSearch = (): IUseDashboardJobPostSearch => {
 	});
 
 	const {data: jobPostSearchData, isLoading} = useKbFetch<IDashboardJobPostSearch>({
-		url: `${API_LINKS.JOB_POST_SEARCH}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.JOB_POST_SEARCH}${queryString.replace('?', '&')}`
 	});
 
 	return {

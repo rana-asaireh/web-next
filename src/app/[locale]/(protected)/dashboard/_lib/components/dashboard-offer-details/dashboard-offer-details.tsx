@@ -1,7 +1,7 @@
 'use client';
 
 import React, {useState} from 'react';
-import {Card, Stack, UnstyledButton, Box} from '@mantine/core';
+import {Card, Stack, UnstyledButton, Box, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useDashboardOffers} from '@dashboard/_lib/hooks/use-dashboard-offers';
 import {IconFileText} from '@tabler/icons-react';
@@ -22,7 +22,10 @@ const DashboardOfferDetails = (): React.ReactNode => {
 	const AcceptedIcon = withColor(IconFileText, 'var(--mantine-color-primary-6)');
 
 	return (
-		<>
+		<Stack gap="xs" h="100%">
+			<Title order={5} tt="uppercase" fw="500" c="primary">
+				{t('offer_details')}
+			</Title>
 			<Card h="100%">
 				<Card.Section withBorder inheritPadding py="md">
 					{isLoading && (
@@ -66,7 +69,7 @@ const DashboardOfferDetails = (): React.ReactNode => {
 				opened={!!modalParams}
 				onClose={closeModal}
 			/>
-		</>
+		</Stack>
 	);
 };
 

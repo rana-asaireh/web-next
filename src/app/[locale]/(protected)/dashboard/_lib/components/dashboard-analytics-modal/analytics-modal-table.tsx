@@ -23,7 +23,7 @@ const AnalyticsModalTable = ({isLoading, tableHead, tableRows}: IAnalyticsModalT
 		return <KbNoResult label={t('no_results_found')} />;
 	}
 
-	return <KbTable tableHead={tableHead} tableRows={tableRows} />;
+	return <KbTable tableHead={tableHead} tableRows={tableRows} horizontalSpacing="xl" />;
 };
 
 export default AnalyticsModalTable;
