@@ -1,3 +1,5 @@
+import {TBreakdownType} from '@dashboard/_lib/models/dashboard-job-requisitions.interface';
+
 export const ACTIVE_JOBS_AGEING = {
 	ZERO_TO_TEN: '0-10',
 	ELEVEN_TO_TWENTY: '11-20',
@@ -82,4 +84,10 @@ export const LOCATION_KEYS_MAP = {
 export const JOB_REQUISITION_TIME_TYPES = {
 	ALL_JOBS: 'all_jobs',
 	SINGLE_JOBS: 'single_jobs'
+};
+
+export const BREAKDOWN_TITLE_KEY_MAP: Record<TBreakdownType, string> = {
+	org_structure: 'by_org_structure',
+	country: 'by_country',
+	budgeted_salary: 'by_budgeted_salary'
 };

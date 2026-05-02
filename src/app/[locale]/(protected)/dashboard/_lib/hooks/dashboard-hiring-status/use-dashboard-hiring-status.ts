@@ -20,10 +20,7 @@ export const useDashboardHiringStatus = (): IUseDashboardHiringStatus => {
 	const queryString = baseParams.toString();
 
 	const {data: hiringStatusData, isLoading} = useKbFetch<IDashboardHiringStatus>({
-		url: `${API_LINKS.CURRENT_HIRING_STATUS}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.CURRENT_HIRING_STATUS}?${queryString}`
 	});
 
 	return {

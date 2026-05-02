@@ -14,10 +14,7 @@ export const useDashboardJobRequisitionBreakdown = (): {
 	});
 
 	const {data: breakdownData, isLoading} = useKbFetch<IDashboardJobRequisitionBreakdown>({
-		url: `${API_LINKS.JOB_REQUISITIONS_BREAKDOWN}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.JOB_REQUISITIONS_BREAKDOWN}${queryString}`
 	});
 
 	return {

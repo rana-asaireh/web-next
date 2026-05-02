@@ -5,7 +5,7 @@ import {SimpleGrid} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import DashboardApplicantsAnalysisCard from '@dashboard/_lib/components/dashboard-applicants-analysis/dashboard-applicants-analysis-card';
 import {useDashboardJobRequisitionBreakdown} from '@dashboard/_lib/hooks/use-dashboard-job-requisition-breakdown';
-import {mergeNestedAggregationBuckets} from '@dashboard/_lib/utils/dashboard-job-requisitions.utils';
+import {mergeNestedAggregationBuckets} from '@dashboard/_lib/utils/dashboard-job-requisitions';
 
 const DashboardRequisitionBreakdown = (): React.ReactNode => {
 	const t = useTranslations('dashboard');

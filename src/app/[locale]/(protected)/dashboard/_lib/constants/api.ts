@@ -108,5 +108,7 @@ export const API_LINKS = {
 	JOB_REQUISITIONS_BREAKDOWN: `${BASE}/job-post-data`,
 
 	/** Used by: useDashboardJobRequisitionsLayout – GET/PUT persisted job requisitions layout */
-	JOB_REQUISITIONS_LAYOUT: `/layout/dashboard-job-requisitions`
+	JOB_REQUISITIONS_LAYOUT: `/layout/dashboard-job-requisitions`,
+
+	JOB_REQUISITIONS_JOBS_TITLES: `${BASE}/jobs-titles?requested_approved=true&limit=200`
 };

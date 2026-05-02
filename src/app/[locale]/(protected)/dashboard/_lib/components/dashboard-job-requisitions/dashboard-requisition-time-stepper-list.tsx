@@ -7,6 +7,7 @@ import {useDashboardJobRequisitionsCalculation} from '@dashboard/_lib/hooks/use-
 import DashboardRequisitionListItem from './dashboard-requisition-list-item';
 import {ADMIN_DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {IRequisitionCalculationDoc} from '@dashboard/_lib/models/dashboard.interface';
+import DashboardRequisitionListItemSkeleton from './dashboard-requisition-list-item-skeleton';
 
 const DashboardRequisitionTimeStepperList = (): React.ReactNode => {
 	const {calculationData, isLoading} = useDashboardJobRequisitionsCalculation();
@@ -26,11 +27,12 @@ const DashboardRequisitionTimeStepperList = (): React.ReactNode => {
 				canReset: true,
 				redirectionPath: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_REQUISITIONS
 			}}
+			contentLoading={<DashboardRequisitionListItemSkeleton />}
 		>
 			<ScrollArea h={500} offsetScrollbars scrollbarSize={6}>
 				<Stack gap="sm">
-					{(docs as IRequisitionCalculationDoc[]).map((doc: IRequisitionCalculationDoc, index: number) => (
-						<DashboardRequisitionListItem key={doc._id || index} doc={doc} />
+					{(docs as IRequisitionCalculationDoc[]).map((doc: IRequisitionCalculationDoc) => (
+						<DashboardRequisitionListItem key={doc._id} doc={doc} />
 					))}
 				</Stack>
 			</ScrollArea>

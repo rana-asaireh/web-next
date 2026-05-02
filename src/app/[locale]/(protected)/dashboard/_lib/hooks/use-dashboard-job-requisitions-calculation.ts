@@ -29,10 +29,7 @@ export const useDashboardJobRequisitionsCalculation = (): {
 	});
 
 	const {data: calculationData, isLoading} = useKbFetch<IDashboardJobRequisitionCalculation>({
-		url: `${API_LINKS.JOB_REQUISITIONS_CALCULATION}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.JOB_REQUISITIONS_CALCULATION}${queryString}`
 	});
 
 	return {

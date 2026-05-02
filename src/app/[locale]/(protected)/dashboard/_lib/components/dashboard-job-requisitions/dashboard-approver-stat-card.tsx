@@ -1,6 +1,6 @@
 import React from 'react';
 import {Card, Flex, Group, Skeleton, Stack, Text} from '@mantine/core';
-import {formatDaysString} from '@dashboard/_lib/utils/dashboard-job-requisitions.utils';
+import {formatDaysString} from '@dashboard/_lib/utils/dashboard-job-requisitions';
 import {IDashboardApproverStatCardProps} from '@dashboard/_lib/models/dashboard-job-requisitions.interface';
 
 const DashboardApproverStatCard = ({

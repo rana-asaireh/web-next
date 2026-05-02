@@ -1,7 +1,6 @@
 import {IElasticAggregation, IElasticAggregationBucket} from './dashboard-applicants-analysis.interface';
 import {InputSchema} from '@bloovo/web-core/ui';
-import {IDashboardLayout} from './dashboard-layout.interface';
-import {IRequisitionApprover} from './dashboard.interface';
+import {IRequisitionApprover, IDashboardHookBase} from './dashboard.interface';
 
 export interface INestedAggregationItem {
 	key: string;
@@ -53,18 +52,7 @@ export interface IDashboardStatusMiniCardProps {
 
 export type TBreakdownType = 'org_structure' | 'country' | 'budgeted_salary';
 
-export interface IUseDashboardJobRequisitionsLayout {
-	layout: IDashboardLayout;
-	isEditMode: boolean;
-	isLoading: boolean;
-	isSaving: boolean;
-	toggleEditMode: () => Promise<void>;
-	reorderSections: (args: {activeId: string; overId: string}) => void;
-	reorderComponents: (args: {sectionId: string; activeId: string; overId: string}) => void;
-	toggleSectionVisibility: (args: {sectionId: string}) => void;
-	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
-	resetLayout: () => Promise<void>;
-}
+export interface IUseDashboardJobRequisitionsLayout extends IDashboardHookBase {}
 
 export interface IApproverStepperListProps {
 	approvers: IRequisitionApprover[];

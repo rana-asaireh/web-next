@@ -11,10 +11,7 @@ export const useDashboardJobSources = (): IUseDashboardJobSources => {
 	});
 
 	const {data: jobSourcesData, isLoading} = useKbFetch<IDashboardJobSources>({
-		url: `${API_LINKS.JOB_SOURCES}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.JOB_SOURCES}?${queryString}`
 	});
 
 	return {

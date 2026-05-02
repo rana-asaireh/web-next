@@ -6,6 +6,7 @@ import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {IJobRecord} from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
+import {API_LINKS} from '@dashboard/_lib/constants/api';
 
 export const getDashboardRequisitionFilterSchema = ({
 	t,
@@ -39,7 +40,7 @@ export const getDashboardRequisitionFilterSchema = ({
 			searchable: true,
 			clearable: true,
 			dropdownConfig: {
-				api: '/dashboard/jobs-titles?requested_approved=true&limit=200'
+				api: API_LINKS.JOB_REQUISITIONS_JOBS_TITLES
 			},
 			options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
 				const jobs = (data as IJobRecord[]) || [];

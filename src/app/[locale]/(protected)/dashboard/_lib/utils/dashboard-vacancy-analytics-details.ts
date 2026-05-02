@@ -170,10 +170,11 @@ export const getVacancyAnalyticsTotalAndPages = ({
 	data: IDashboardVacanciesAnalysis | undefined;
 	pageLimit: number;
 }): {apiTotal: number | undefined; pages: number} => {
+	const allCitiesOrCountriesTotal = data?.allCitiesOrCountries?.total;
 	const apiTotal =
-		(typeof data?.allCitiesOrCountries?.total === 'object'
-			? data?.allCitiesOrCountries?.total?.value
-			: data?.allCitiesOrCountries?.total) ||
+		(typeof allCitiesOrCountriesTotal === 'object'
+			? allCitiesOrCountriesTotal?.value
+			: allCitiesOrCountriesTotal) ||
 		data?.totalDocs ||
 		data?.total;
 
