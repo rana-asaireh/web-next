@@ -10,7 +10,7 @@ import {
 	IDashboardModalResponse
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
-import {formatDate, toRecord, getTranslation} from './dashboard-schemas-shared-methods';
+import {toRecord, getTranslation} from './dashboard-schemas-shared-methods';
 
 const mapReferredCandidateHit = ({hit, locale}: {hit: IRawApiData; locale: string}): IRawApiData => {
 	const src = toRecord(hit._source) ?? hit;
@@ -33,7 +33,7 @@ const mapReferredCandidateHit = ({hit, locale}: {hit: IRawApiData; locale: strin
 			(referralRelationship.name as string) ??
 			(src.referral_relationship as string) ??
 			'',
-		creation_date: formatDate({dateStr: (src.created_at ?? src.creation_date) as string}),
+		creation_date: (src.created_at ?? src.creation_date) as string,
 		job_title:
 			(jobPostTranslations.title as string) ??
 			(toRecord(jobPost.basic_details).title as string) ??
@@ -62,7 +62,7 @@ export const referredCandidatesSchema: IDashboardAnalyticsModalSchema = {
 		{key: 'candidate_name', headerKey: 'candidate_name_v2'},
 		{key: 'referred_by', headerKey: 'referred_by'},
 		{key: 'referral_relationship', headerKey: 'referral_relationship'},
-		{key: 'creation_date', headerKey: 'applied_date'},
+		{key: 'creation_date', headerKey: 'applied_date', isDate: true},
 		{key: 'job_title', headerKey: 'job_title'},
 		{key: 'current_status', headerKey: 'current_status'},
 		{

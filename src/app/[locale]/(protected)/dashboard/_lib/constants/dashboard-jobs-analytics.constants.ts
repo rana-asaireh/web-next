@@ -12,6 +12,7 @@ import {
 	IconProps
 } from '@tabler/icons-react';
 import {ComponentType} from 'react';
+import {ISectionAndLabelColor} from '@dashboard/_lib/models/dashboard-progress-with-legend.interface';
 
 export const ANALYTICS_MODAL_DEFAULT_PAGE = 1;
 export const ANALYTICS_MODAL_DEFAULT_SORT = 'desc';
@@ -60,16 +61,16 @@ export const PROCESS_STAGES_ORDER = [
 ];
 
 export const DEFAULT_JOB_DETAILS_STATS: IJobDetailStat[] = [
-	{key: 'total-requested', isHidden: false},
-	{key: 'total-successful', isHidden: false},
-	{key: 'total-published', isHidden: false},
-	{key: 'total-on-balance', isHidden: false},
-	{key: 'total-on-hold', isHidden: false},
-	{key: 'total-cancelled', isHidden: false},
-	{key: 'total-transfer', isHidden: false},
-	{key: 'total-sourcing', isHidden: false},
-	{key: 'total-open-vacancies', isHidden: false},
-	{key: 'total-referred', isHidden: false}
+	{key: 'total-requested', is_hidden: false},
+	{key: 'total-successful', is_hidden: false},
+	{key: 'total-published', is_hidden: false},
+	{key: 'total-on-balance', is_hidden: false},
+	{key: 'total-on-hold', is_hidden: false},
+	{key: 'total-cancelled', is_hidden: false},
+	{key: 'total-transfer', is_hidden: false},
+	{key: 'total-sourcing', is_hidden: false},
+	{key: 'total-open-vacancies', is_hidden: false},
+	{key: 'total-referred', is_hidden: false}
 ];
 
 export const JOB_LIST_CARD_THEME: Record<
@@ -131,3 +132,22 @@ export const PROCESS_LOG_DOCUMENT_COMMENT_KEYS = new Set([
 ]);
 
 export const DASHBOARD_FILTER_DATE_PARAMS_TO_FORMAT = ['posted_from', 'posted_to'];
+
+export const DASHBOARD_PROGRESS_COLORS: ISectionAndLabelColor = {
+	0: {
+		sectionColor: 'color-mix(in srgb, var(--mantine-color-primary-filled), #0000 80%)',
+		labelColor: '#000'
+	},
+	1: {
+		sectionColor: 'color-mix(in srgb, var(--mantine-color-primary-filled), #0000 70%)',
+		labelColor: '#000'
+	},
+	2: {
+		sectionColor: 'color-mix(in srgb, var(--mantine-color-primary-filled), #0000 60%)',
+		labelColor: '#000'
+	},
+	3: {
+		sectionColor: 'color-mix(in srgb, var(--mantine-color-primary-filled), #0000 50%)',
+		labelColor: '#000'
+	}
+};

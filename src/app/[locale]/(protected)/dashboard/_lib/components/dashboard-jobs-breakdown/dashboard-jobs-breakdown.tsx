@@ -62,8 +62,8 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 						title={t('jobs_on_hold_v1')}
 						value={total?.on_hold_count?.toString()}
 						Icon={IconBriefcase}
-						colorIcon="orange.9"
-						bgIcon="orange.1"
+						colorIcon="primary"
+						bgIcon="primary.1"
 						isLoading={isLoading}
 					/>
 				</Grid.Col>
@@ -72,8 +72,8 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 						title={t('jobs_on_cancelled')}
 						value={total?.cancelled_count?.toString()}
 						Icon={IconBriefcase}
-						colorIcon="orange.9"
-						bgIcon="orange.1"
+						colorIcon="primary"
+						bgIcon="primary.1"
 						isLoading={isLoading}
 					/>
 				</Grid.Col>

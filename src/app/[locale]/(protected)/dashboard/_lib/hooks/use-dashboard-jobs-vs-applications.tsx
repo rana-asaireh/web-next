@@ -14,7 +14,7 @@ import useDashboardFilterApplication from '@dashboard/_lib/hooks/use-dashboard-f
 import {ORIENTATION} from '@bloovo/web-core/models';
 import {SCREEN_BREAK_POINTS_NUMBERS} from '@bloovo/web-core/theme';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
+
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {getApplicationsStatsChartData} from '@dashboard/_lib/utils/dashboard-jobs-vs-applications';
 import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
@@ -42,9 +42,7 @@ export const useDashboardJobsVsApplications = (): {
 	});
 
 	const queryString = convertSearchParamsToQueryString({
-		searchParams: Object.fromEntries(
-			formatDashboardDateParams(new URLSearchParams(queryParams as Record<string, string>)).entries()
-		)
+		searchParams: queryParams as Record<string, string>
 	});
 
 	const {data: rawData, isLoading} = useKbFetch<IDashboardJobsVsApplications>({

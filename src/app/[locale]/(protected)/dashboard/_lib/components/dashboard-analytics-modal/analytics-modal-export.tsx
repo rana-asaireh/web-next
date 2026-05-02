@@ -1,6 +1,6 @@
 'use client';
 
-import {IconFileSpreadsheet} from '@tabler/icons-react';
+import {IconFileExcel} from '@tabler/icons-react';
 import {KbButton} from '@bloovo/web-core/ui';
 import {useTranslations} from 'next-intl';
 import {IAnalyticsModalExportProps} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
@@ -19,7 +19,7 @@ const AnalyticsModalExport = ({exportUrl}: IAnalyticsModalExportProps): React.Re
 				fullWidth: false,
 				size: 'lg',
 				loading: isExporting,
-				leftSection: <IconFileSpreadsheet size={18} />
+				leftSection: <IconFileExcel size={18} />
 			}}
 			onClick={handleExport}
 		/>

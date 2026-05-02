@@ -14,7 +14,7 @@ import DashboardProcessLogs from './dashboard-process-logs';
 import {useDashboardProcessLogs} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-process-logs';
 import {useDashboardProcessLogsDownload} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-process-logs-download';
 import {useDashboardActivitiesItem} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-activities-item';
-import {resolveActivityCommentText} from '@dashboard/_lib/utils/dashboard-activities';
+import {buildActivityDisplayText, resolveActivityCommentText} from '@dashboard/_lib/utils/dashboard-activities';
 
 const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -25,8 +25,15 @@ const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): Re
 	const {translations, basic_details} = jobPost ?? {};
 	const jobTitle = translations?.[locale]?.title || basic_details?.title;
 	const fullName = jobseeker?.fullName;
+	const orgStructure = getFieldTranslation({field: basic_details?.org_structure, locale});
+	const actorName = comments?.delegatee?.full_name ?? comments?.by?.full_name;
 	const {getActionText, getTranslatedComment} = useDashboardActivitiesItem({activity, t, locale});
-	const actionText = getActionText();
+	const displayedText = buildActivityDisplayText({
+		actionText: getActionText(),
+		commentText: resolveActivityCommentText({commentParts: comments?.comment ?? [], getTranslatedComment}),
+		actorName,
+		byLabel: t('by')
+	});
 	const {processLogs, isLoading} = useDashboardProcessLogs({applicationId: opened ? applicationId : undefined});
 	const {isDownloading, handleDownload} = useDashboardProcessLogsDownload();
 
@@ -43,6 +50,11 @@ const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): Re
 							onClick={openModal}
 						/>
 					</Flex>
+					{orgStructure && (
+						<Text fz="sm" fw="lighter">
+							{orgStructure}
+						</Text>
+					)}
 					<Group gap="xs">
 						<Text fw="lighter">{t('published_on')}</Text>
 						<Text fw="bold" c="dark.9">
@@ -58,16 +70,7 @@ const DashboardActivitiesItem = ({activity}: {activity: IDashboardActivity}): Re
 							stageName: getFieldTranslation({field: activity.stage, locale})
 						})}
 					</Text>
-					{actionText ? (
-						<Text c="dark.9">{actionText}</Text>
-					) : (
-						<Text c="dark.9">
-							{resolveActivityCommentText({
-								commentParts: comments?.comment ?? [],
-								getTranslatedComment
-							})}
-						</Text>
-					)}
+					{displayedText && <Text c="dark.9">{displayedText}</Text>}
 				</Stack>
 			</Card>
 

@@ -38,8 +38,8 @@ const DashboardActiveVacanciesBreakdown = (): React.JSX.Element => {
 					title={t('filled_vacancies_v1')}
 					value={closed_vacancies?.toString()}
 					Icon={IconUserFilled}
-					colorIcon="green.6"
-					bgIcon="green.1"
+					colorIcon="blue.6"
+					bgIcon="misc.0"
 					isLoading={isLoading}
 				/>
 				<DashboardIconInfoCard
@@ -47,7 +47,7 @@ const DashboardActiveVacanciesBreakdown = (): React.JSX.Element => {
 					value={open_vacancies?.toString()}
 					Icon={IconUser}
 					colorIcon="blue.6"
-					bgIcon="blue.1"
+					bgIcon="misc.0"
 					isLoading={isLoading}
 				/>
 			</Stack>

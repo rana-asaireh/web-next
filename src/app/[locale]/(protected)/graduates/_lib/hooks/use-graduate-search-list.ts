@@ -30,10 +30,15 @@ const useGraduateSearchList = (): IUseGraduateSearchList => {
 		url: `${GRADUATE_SEARCH_API_LINKS.GRADUATE_SEARCH_LIST}?${restQueryString}`
 	});
 
+	const {data: unlinkedData} = useKbFetch<IGraduateCandidates>({
+		url: `${GRADUATE_SEARCH_API_LINKS.GRADUATE_SEARCH_LIST}?${restQueryString}&company_association=false`
+	});
+
 	return {
 		graduateSearchListData,
 		errorGraduateSearchList,
-		isGraduateSearchListLoading
+		isGraduateSearchListLoading,
+		totalEligibleDocs: unlinkedData?.totalDocs ?? 0
 	};
 };
 

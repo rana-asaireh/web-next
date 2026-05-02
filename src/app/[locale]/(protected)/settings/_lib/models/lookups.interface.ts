@@ -164,8 +164,10 @@ export interface IUseLookupListWrapperReturn {
 	setItems: Dispatch<SetStateAction<ILookup[]>>;
 	buildLookupItemSchema: (args: {item: ILookup | IKbListCardItem}) => IKbListSecondaryCardActions;
 }
-export interface IUseCustomLookupListWrapperReturn
-	extends Omit<IUseLookupListWrapperReturn, 'items' | 'setItems' | 'isLoading' | 'lookupDocsList'> {
+export interface IUseCustomLookupListWrapperReturn extends Omit<
+	IUseLookupListWrapperReturn,
+	'items' | 'setItems' | 'isLoading' | 'lookupDocsList'
+> {
 	_?: unknown;
 }
 export interface IUseCountryDependentLookupsReturn {

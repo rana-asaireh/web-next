@@ -23,7 +23,7 @@ const DashboardExpiredVacanciesBreakdown = (): React.ReactNode => {
 
 	return (
 		<Stack h="100%">
-			<Card bg="red.0" p="md" bdrs="lg" style={{cursor: 'pointer'}} onClick={() => setModalOpen(true)}>
+			<Card bg="#fff0f0" p="md" bdrs="lg" style={{cursor: 'pointer'}} onClick={() => setModalOpen(true)}>
 				<Stack gap={0}>
 					<Title order={2} fw="normal" c="red.4">
 						{isLoading ? <Skeleton h={32} w="100%" mb="sm" /> : formatNumber({value: number_of_vacancies})}
@@ -46,8 +46,8 @@ const DashboardExpiredVacanciesBreakdown = (): React.ReactNode => {
 					title={t('vacancies_still_vacant')}
 					value={open_vacancies?.toString()}
 					Icon={IconUserPlus}
-					colorIcon="blue.6"
-					bgIcon="blue.1"
+					colorIcon="primary"
+					bgIcon="primary.1"
 					isLoading={isLoading}
 				/>
 			</Stack>

@@ -25,6 +25,8 @@ export interface IUseOfferRequisition {
 	isAboveRangeOrgStructure: boolean;
 	offerRequisitionData?: IOfferRequisition;
 	isLoading: boolean;
+	isApprovalFlowSubmitting: boolean;
+	isConfirmationModalOpened: boolean;
 	approversData: {
 		approversLevelsCounter: number;
 		approvers: {
@@ -48,6 +50,9 @@ export interface IUseOfferRequisition {
 		highlightFixed: boolean;
 		shouldHighlightBorder: boolean;
 	};
+	closeConfirmationModal: () => void;
+	onApprovalFlowSelectionClick: ({approversFirst}: {approversFirst: boolean}) => void;
+	onConfirmApprovalFlowChange: () => Promise<void>;
 	onApprovalFlowItemClick: ({approversFirst}: {approversFirst: boolean}) => Promise<void>;
 }
 

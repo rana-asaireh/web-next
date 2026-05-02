@@ -1,4 +1,3 @@
-import React from 'react';
 import {IconDownload} from '@tabler/icons-react';
 import {Center} from '@mantine/core';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
@@ -13,8 +12,7 @@ import {
 	IModalInlineFilter
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import {IRawApiData} from '@dashboard/_lib/models/common.types';
-
-import {formatDate, toRecord, getTranslation} from './dashboard-schemas-shared-methods';
+import {toRecord, getTranslation, formatDashboardValue} from './dashboard-schemas-shared-methods';
 
 const commonColumns: IModalColumnDef[] = [
 	{key: 'job_number', headerKey: 'job_id'},
@@ -50,17 +48,17 @@ const commonColumns: IModalColumnDef[] = [
 const rejectedColumns: IModalColumnDef[] = [
 	{key: 'rejected_by', headerKey: 'rejected_by', fitContent: true},
 	{key: 'user_type', headerKey: 'user_type'},
-	{key: 'rejection_date', headerKey: 'rejection_date'},
+	{key: 'rejection_date', headerKey: 'rejection_date', isDate: true},
 	{key: 'rejection_reason', headerKey: 'rejection_reason'}
 ];
 
 const acceptedColumns: IModalColumnDef[] = [
 	{key: 'accepted_by', headerKey: 'accepted_by', fitContent: true},
 	{key: 'user_type', headerKey: 'user_type'},
-	{key: 'acceptance_date', headerKey: 'acceptance_date'},
+	{key: 'acceptance_date', headerKey: 'acceptance_date', isDate: true},
 	{key: 'acceptance_reason', headerKey: 'acceptance_reason'},
 	{key: 'total_salary', headerKey: 'total_salary'},
-	{key: 'joining_date', headerKey: 'joining_date'},
+	{key: 'joining_date', headerKey: 'joining_date', isDate: true},
 	{key: 'job_post_units', headerKey: 'job_post_units'}
 ];
 
@@ -73,8 +71,8 @@ const rejectedFilters: IModalInlineFilter[] = [
 		labelKey: 'user_type',
 		config: {
 			options: [
-				{id: 'admin', value: 'admin', label: 'Admin'},
-				{id: 'candidate', value: 'candidate', label: 'Candidate'}
+				{id: 'admin', value: 'Admin', label: 'admin'},
+				{id: 'candidate', value: 'Jobseeker', label: 'candidate'}
 			]
 		}
 	},
@@ -90,8 +88,8 @@ const acceptedFilters: IModalInlineFilter[] = [
 		labelKey: 'user_type',
 		config: {
 			options: [
-				{id: 'admin', value: 'admin', label: 'Admin'},
-				{id: 'candidate', value: 'candidate', label: 'Candidate'}
+				{id: 'admin', value: 'Admin', label: 'admin'},
+				{id: 'candidate', value: 'Jobseeker', label: 'candidate'}
 			]
 		}
 	},
@@ -167,6 +165,8 @@ const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: 
 	const countryRecord = toRecord(country);
 	const candidateNationalityRecord = toRecord(candidate_nationality);
 
+	const userType = t(candidateAdminType);
+
 	const cityStr = Array.isArray(city)
 		? (city as IRawApiData[])
 				.map(
@@ -198,12 +198,12 @@ const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: 
 		candidate_email: (candidate_email as string) ?? '',
 		shared_offer: offer_file ? '📄' : '—',
 		offer_file: offer_file as string,
-		user_type: candidateAdminType,
+		user_type: userType,
 		[isRejected ? 'rejected_by' : 'accepted_by']: byName,
-		[isRejected ? 'rejection_date' : 'acceptance_date']: formatDate({dateStr: rejectionOrAcceptanceDate as string}),
+		[isRejected ? 'rejection_date' : 'acceptance_date']: rejectionOrAcceptanceDate as string,
 		[isRejected ? 'rejection_reason' : 'acceptance_reason']: (rejOrAccReason as string) ?? '',
-		total_salary: salary_to_be_offered != null ? String(salary_to_be_offered) : '—',
-		joining_date: formatDate({dateStr: joiningDate as string}),
+		total_salary: formatDashboardValue(salary_to_be_offered as number),
+		joining_date: joiningDate as string,
 		job_post_units: (job_units as string) ?? ''
 	};
 };

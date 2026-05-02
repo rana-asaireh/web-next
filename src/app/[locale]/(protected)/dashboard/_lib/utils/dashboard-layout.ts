@@ -15,15 +15,27 @@ export const hasAccessibleSectionComponent = ({
 
 export const getDashboardSectionStretching = ({
 	components,
-	isEditMode
+	isEditMode,
+	hasPermission
 }: {
 	components: IDashboardComponent[];
 	isEditMode: boolean;
+	hasPermission: (args: {requiredPermissions: string[]}) => boolean;
 }): number | null => {
 	const componentsLength = components.length;
-	const visibleCount = isEditMode ? componentsLength : components.filter((component) => !component.is_hidden).length;
+	const visibleCount = isEditMode
+		? componentsLength
+		: components.filter((component) => {
+				const isAccessible =
+					!component.required_permissions ||
+					hasPermission({requiredPermissions: component.required_permissions});
 
-	return componentsLength <= 3 && visibleCount < componentsLength ? Math.floor(12 / visibleCount) : null;
+				return !component.is_hidden && isAccessible;
+			}).length;
+
+	return componentsLength <= 3 && visibleCount < componentsLength && visibleCount > 0
+		? Math.floor(12 / visibleCount)
+		: null;
 };
 
 export const reorderDashboardSections = ({
@@ -116,6 +128,75 @@ export const toggleDashboardComponentVisibility = ({
 	};
 };
 
+const reorderRecursiveComponents = ({
+	components,
+	activeId,
+	overId
+}: {
+	components: IDashboardComponent[];
+	activeId: string;
+	overId: string;
+}): IDashboardComponent[] => {
+	return components.map((component) => {
+		if (component.components) {
+			const oldIndex = component.components.findIndex((subComponent) => subComponent.key === activeId);
+			if (oldIndex !== -1) {
+				const newIndex = component.components.findIndex((subComponent) => subComponent.key === overId);
+
+				return {
+					...component,
+					components: arrayMove(component.components, oldIndex, newIndex)
+				};
+			}
+
+			return {
+				...component,
+				components: reorderRecursiveComponents({
+					components: component.components,
+					activeId,
+					overId
+				})
+			};
+		}
+
+		return component;
+	});
+};
+
+const toggleRecursiveComponentVisibility = ({
+	components,
+	targetKey
+}: {
+	components: IDashboardComponent[];
+	targetKey: string;
+}): IDashboardComponent[] => {
+	return components.map((component) => {
+		if (component.components) {
+			const subIndex = component.components.findIndex((subComponent) => subComponent.key === targetKey);
+			if (subIndex !== -1) {
+				return {
+					...component,
+					components: component.components.map((subComponent) =>
+						subComponent.key === targetKey
+							? {...subComponent, is_hidden: !subComponent.is_hidden}
+							: subComponent
+					)
+				};
+			}
+
+			return {
+				...component,
+				components: toggleRecursiveComponentVisibility({
+					components: component.components,
+					targetKey
+				})
+			};
+		}
+
+		return component;
+	});
+};
+
 export const reorderDashboardStats = ({
 	layout,
 	activeId,
@@ -125,12 +206,39 @@ export const reorderDashboardStats = ({
 	activeId: string;
 	overId: string;
 }): IDashboardLayout => {
-	const oldIndex = layout.job_detail_stats.findIndex((stat) => stat.key === activeId);
-	const newIndex = layout.job_detail_stats.findIndex((stat) => stat.key === overId);
+	const newJobDetailStats = [...layout.job_detail_stats];
+	const oldIndex = newJobDetailStats.findIndex((stat) => stat.key === activeId);
+
+	if (oldIndex !== -1) {
+		const newIndex = newJobDetailStats.findIndex((stat) => stat.key === overId);
+		if (newIndex !== -1) {
+			const movedStats = arrayMove(newJobDetailStats, oldIndex, newIndex);
+
+			return {
+				...layout,
+				job_detail_stats: movedStats,
+				sections: layout.sections.map((section) => ({
+					...section,
+					components: reorderRecursiveComponents({
+						components: section.components,
+						activeId,
+						overId
+					})
+				}))
+			};
+		}
+	}
 
 	return {
 		...layout,
-		job_detail_stats: arrayMove(layout.job_detail_stats, oldIndex, newIndex)
+		sections: layout.sections.map((section) => ({
+			...section,
+			components: reorderRecursiveComponents({
+				components: section.components,
+				activeId,
+				overId
+			})
+		}))
 	};
 };
 
@@ -141,10 +249,19 @@ export const toggleDashboardStatVisibility = ({
 	layout: IDashboardLayout;
 	statKey: string;
 }): IDashboardLayout => {
-	return {
+	const updatedLayout = {
 		...layout,
 		job_detail_stats: layout.job_detail_stats.map((stat) =>
-			stat.key === statKey ? {...stat, isHidden: !stat.isHidden} : stat
-		)
+			stat.key === statKey ? {...stat, is_hidden: !stat.is_hidden} : stat
+		),
+		sections: layout.sections.map((section) => ({
+			...section,
+			components: toggleRecursiveComponentVisibility({
+				components: section.components,
+				targetKey: statKey
+			})
+		}))
 	};
+
+	return updatedLayout;
 };

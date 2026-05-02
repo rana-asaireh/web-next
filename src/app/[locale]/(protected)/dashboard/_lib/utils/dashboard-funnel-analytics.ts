@@ -76,12 +76,7 @@ export const getProcessData = ({
 
 			return days !== null && days !== undefined && PROCESS_STAGES_ORDER.includes(normalizedKey);
 		})
-		.sort(([keyA], [keyB]) => {
-			const indexA = PROCESS_STAGES_ORDER.indexOf(keyA.toLowerCase());
-			const indexB = PROCESS_STAGES_ORDER.indexOf(keyB.toLowerCase());
-
-			return indexA - indexB;
-		})
+		.sort(([, daysA], [, daysB]) => Number(daysB) - Number(daysA))
 		.map(([key, days]) => {
 			const normalizedKey = key.toLowerCase();
 			const label = messages.dashboard?.[normalizedKey]
@@ -90,7 +85,7 @@ export const getProcessData = ({
 
 			return {
 				label,
-				avg_days: parseFloat(Number(days).toFixed(1))
+				avg_days: Number(days).toFixed(1)
 			};
 		});
 };

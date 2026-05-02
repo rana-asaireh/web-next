@@ -17,7 +17,7 @@ const DashboardProgressWithLegend = ({
 	return (
 		<Stack>
 			{!isLoading && (
-				<Progress.Root size="1.75rem" radius="md">
+				<Progress.Root size="1.625rem" radius="md">
 					{(values?.length ? values : [0, 0, 0, 0])?.map((value, index) => {
 						const colors = sectionAndLabelColor[index];
 

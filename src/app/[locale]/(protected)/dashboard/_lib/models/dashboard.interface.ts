@@ -47,6 +47,8 @@ export interface DashboardDraggableWrapperProps {
 	children: React.ReactNode;
 	isEditMode: boolean;
 	isSection?: boolean;
+	isParentSectionHidden?: boolean;
+	disableOverlay?: boolean;
 	onToggleVisibility: () => void;
 }
 
@@ -55,6 +57,7 @@ export interface DashboardSortableListProps {
 	children: React.ReactNode;
 	strategy?: SortingStrategy;
 	onReorder: (activeId: string, overId: string) => void;
+	restrictToParent?: boolean;
 }
 
 export interface IUseDashboardFilterApplication {
@@ -78,7 +81,6 @@ export interface IDashboardLayoutProps {
 	toggleSectionVisibility: (args: {sectionId: string}) => void;
 	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
 	sectionTitleActions?: Record<string, React.ReactNode>;
-	sectionSubHeaders?: Record<string, React.ReactNode>;
 }
 
 export interface IUseDashboardLayout {

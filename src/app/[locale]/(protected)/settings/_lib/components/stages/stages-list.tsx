@@ -1,0 +1,35 @@
+import React from 'react';
+import {Stack} from '@mantine/core';
+import {KbDraggableList} from '@bloovo/web-core/ui';
+import {StagesListItem} from '@settings/_lib/components/stages/stages-list-item';
+import {IStagesListItem, IStagesListProps} from '@settings/_lib/models/stage.interface';
+
+export const StagesList = ({
+	orderedStages,
+	handleReorder,
+	handleDeleteStage,
+	templateId
+}: IStagesListProps): React.ReactElement => {
+	return (
+		<Stack gap="sm">
+			{!!orderedStages.length && (
+				<KbDraggableList<IStagesListItem>
+					items={orderedStages}
+					onReorder={handleReorder}
+					getId={(item) => item._id}
+					dragOnWholeItem
+					isItemDisabled={(stage) => stage.fixed}
+					renderItem={(stage, index, _handle, isDragging) => (
+						<StagesListItem
+							stage={stage}
+							stageOrder={index + 1}
+							isDragging={isDragging}
+							onDelete={handleDeleteStage}
+							templateId={templateId}
+						/>
+					)}
+				/>
+			)}
+		</Stack>
+	);
+};

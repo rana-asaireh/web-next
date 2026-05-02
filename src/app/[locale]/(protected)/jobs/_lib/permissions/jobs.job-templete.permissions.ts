@@ -25,10 +25,11 @@ export const USER_JOB_TEMPLATE_PERMISSIONS = {
 
 		return {
 			isVisible:
+				!isSiteMangerSystem({user}) &&
 				hasPermissions({
 					requiredPermissions: [USER_PERMISSIONS.JOB_TEMPLATES_LIST],
 					userPermissions
-				}) && !isSiteMangerSystem({user})
+				})
 		};
 	}
 };

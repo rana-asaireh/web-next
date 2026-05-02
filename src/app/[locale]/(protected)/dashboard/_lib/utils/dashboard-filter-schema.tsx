@@ -1,6 +1,6 @@
 import {IconDownload} from '@tabler/icons-react';
 import dayjs from 'dayjs';
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {INPUT_TYPE, PRIMARY_FILTER_ACTIONS} from '@bloovo/web-core/constants';
 import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {IKbButton, IKbOption, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
@@ -116,18 +116,36 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 			name: 'posted_from',
 			placeholder: t('select'),
 			inputType: INPUT_TYPE.DATE_PICKER,
+			isFilterInput: true,
+			outputDateFormatPattern: 'YYYY-MM-DD',
 			maxDate: todayDate,
 			filterConfig: {
-				accordianLabel: 'date_from'
+				accordianLabel: 'date_from',
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MAX_DATE,
+						params: {affectingField: 'posted_to'}
+					}
+				]
 			}
 		},
 		{
 			name: 'posted_to',
 			placeholder: t('select'),
 			inputType: INPUT_TYPE.DATE_PICKER,
+			isFilterInput: true,
+			outputDateFormatPattern: 'YYYY-MM-DD',
 			maxDate: todayDate,
 			filterConfig: {
-				accordianLabel: 'date_to'
+				accordianLabel: 'date_to',
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MIN_DATE,
+						params: {affectingField: 'posted_from'}
+					}
+				]
 			}
 		},
 		{

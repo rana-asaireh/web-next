@@ -32,7 +32,7 @@ const DashboardRecruiterGradientBar = ({
 						{jobTitle}
 					</Text>
 				</Stack>
-				<Stack gap={2} align="flex-end">
+				<Stack gap={2} align="flex-end" miw="fit-content">
 					<Text fw={700} size="sm" c="primary.6">
 						{Number(average_days_to_hire ?? 0).toFixed(2)} {t('days')}
 					</Text>

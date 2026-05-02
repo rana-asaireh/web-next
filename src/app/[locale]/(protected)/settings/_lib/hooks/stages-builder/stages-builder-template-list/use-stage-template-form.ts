@@ -4,13 +4,13 @@ import {
 	IStageTemplateFormValues,
 	IUseStageTemplateFormParams,
 	IStageTemplateFormProps
-} from '@settings/_lib/models/stages-builder/stage.interface';
-import {getStageBuilderTemplateInputSchema} from '@settings/_lib/utils/stages-builder/stages-builder-schema';
+} from '@settings/_lib/models/stage.interface';
+import {getStageTemplateFormInputSchema} from '@settings/_lib/utils/stages/stages-schemas';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {LANGUAGES} from '@bloovo/web-core/constants';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
+import {useLanguages} from '@settings/_lib/hooks/use-languages';
 
-export const useStageTemplateForm = ({
+export const useStagesTemplatesForm = ({
 	isOpenTemplateModal,
 	actionType,
 	submitStageTemplate,
@@ -18,30 +18,28 @@ export const useStageTemplateForm = ({
 	template
 }: IUseStageTemplateFormParams): IStageTemplateFormProps => {
 	const t = useTranslations('stages_builder');
-	const stageBuilderTemplateInputSchema = getStageBuilderTemplateInputSchema({t});
+	const locale = useLocale();
+	const {
+		languages,
+		defaultLanguage,
+		isLoading: isLoadingLanguages
+	} = useLanguages({shouldHitApi: isOpenTemplateModal});
+
+	const inputSchemas = getStageTemplateFormInputSchema({t, locale, languages});
+
 	const methods = useZodForm<IStageTemplateFormValues>({
-		inputSchema: stageBuilderTemplateInputSchema
+		inputSchema: inputSchemas
 	});
 	const {reset} = methods;
 
 	useEffect(() => {
 		if (!isOpenTemplateModal) return;
 
-		// Reset form to empty values for both create and copy modes
-		reset({
-			translations: {
-				AR: {
-					name: ''
-				},
-				EN: {
-					name: ''
-				}
-			}
-		});
-	}, [isOpenTemplateModal, reset]);
+		reset({translations: template ? template.translations : {}});
+	}, [isOpenTemplateModal, template]);
 
 	const onSubmit = async (values: IStageTemplateFormValues) => {
-		const name = getFieldTranslation({field: values, locale: LANGUAGES.en.abbreviation});
+		const name = getFieldTranslation({field: values, locale: defaultLanguage?.abbreviation || 'EN'});
 		await submitStageTemplate({
 			actionType,
 			payload: {
@@ -56,6 +54,8 @@ export const useStageTemplateForm = ({
 
 	return {
 		methods,
-		onSubmit
+		onSubmit,
+		inputSchemas,
+		isLoadingLanguages
 	};
 };

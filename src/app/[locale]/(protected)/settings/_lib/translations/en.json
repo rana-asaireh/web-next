@@ -25,7 +25,7 @@
 		"account_manager": "Account Manager",
 		"start_date": "Start Date",
 		"email": "Email",
-		"value_days_remaining": "{value} Days Remaining"
+		"count_days_remaining": "{value} Days Remaining"
 	},
 	"settings_dictionary": {
 		"add_new_button": "Create New",
@@ -643,6 +643,7 @@
 		"jobApplication_bulk_cv_download": "Download Successful Candidates CVs",
 		"jobApplication_move_candidate_to_next_stage": "Job Applications - Move Candidate To Next Stage",
 		"jobApplication_move_shared_applicant_to_next_stage": "Shared Applicants - Move Candidate To Next Stage",
+		"jobApplication_move_shared_applicant_to_unsuccessful_stage": "Shared Applicants - Move Candidate To Unsuccessful Stage",
 		"jobApplication_upload_candidate_documents": "Upload Candidate Documents",
 		"jobOffer_update": "Job Offer - Update",
 		"jobOffer_list": "Job Offer - List",
@@ -981,7 +982,9 @@
 		"courses_list": "Courses - List",
 		"courses_create": "Courses - Create",
 		"courses_update": "Courses - Update",
-		"courses_delete": "Courses - Delete"
+		"courses_delete": "Courses - Delete",
+		"courseApplications_bulk_link": "Course Applications - Bulk Link",
+		"course_applications": "Course Applications"
 	},
 	"dynamic_document": {
 		"delete_title": "Delete",
@@ -1433,6 +1436,10 @@
 		"approval_flow": "Approval Flow",
 		"approvers_first": "Approvers First",
 		"candidate_first": "Candidate First",
+		"confirm_changes_title": "Confirm Changes",
+		"confirm_changes_message": "Are you sure you want to apply these changes?",
+		"confirm": "Confirm",
+		"cancel": "Cancel",
 		"in_range_offer_requisition": "In Range Offer Requisition",
 		"above_range_offer_requisition": "Above Range Offer Requisition",
 		"org_structure_based": "Org-Structure Based",
@@ -1751,7 +1758,7 @@
 		"can_assign_recruiter": "Approver can assign recruiter",
 		"levels": "Levels"
 	},
-	"hiring_program": {
+ 	"hiring_program": {
 		"hiring_program": "Hiring Program",
 		"hiring_programs": "Hiring Programs",
 		"create_new_hiring_program": "Create New Hiring Program",
@@ -1914,7 +1921,14 @@
 		"copy_template": "Copy Template",
 		"copied_successfully": "Template {name} copied successfully",
 		"created_on": "Created On",
-		"enter": "Enter"
+		"enter": "Enter",
+		"stage_deleted_successfully": "Stage {name} deleted successfully",
+		"stage_restored_successfully": "Stage {name} restored successfully",
+		"update_template": "Update Template",
+		"edit_template_details": "Edit Template Details",
+		"template_updated_msg": "Template {name} updated successfully",
+		"stages_builder_title": "Stages Builder",
+		"template_name_in_language": "Template name in {language}"
 	},
 	"benefits_and_deductions": {
 		"create_new": "Create New",
