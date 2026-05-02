@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconGenderFemale, IconGenderMale, IconFileSpreadsheet} from '@tabler/icons-react';
 import {IDashboardCandidateRegistrationGenderProps} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
-import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
 import DashboardCandidateGenderStatCard from './dashboard-candidate-gender-stat-card';
 import DashboardCandidateRegistrationProgressBar from './dashboard-candidate-registration-progress-bar';
 import {formatPercentage, getGenderStats} from '@dashboard/_lib/utils/dashboard-candidate-analytics';

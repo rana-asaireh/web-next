@@ -6,7 +6,6 @@ import {kbFetch, showDangerToast, showSuccessToast} from '@bloovo/web-core/utils
 import dayjs from 'dayjs';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
-import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import {
 	IUseDashboardCandidateExport,
@@ -35,10 +34,6 @@ export const useDashboardCandidateExport = (): IUseDashboardCandidateExport => {
 		try {
 			setLoading(true);
 
-			const formattedParams = formatDashboardDateParams(
-				new URLSearchParams(Array.from(searchParams?.entries() || []))
-			);
-
 			const isRecentReg = type === 'recent_registrations';
 			const isRegSources = type === 'registration_sources';
 			const isRegGender = type === 'registration_gender';
@@ -52,7 +47,7 @@ export const useDashboardCandidateExport = (): IUseDashboardCandidateExport => {
 
 			const queryString = convertSearchParamsToQueryString({
 				searchParams: {
-					...Object.fromEntries(formattedParams.entries()),
+					...Object.fromEntries(searchParams?.entries() || []),
 					...(!isRecentReg && candidate_year && {year: candidate_year}),
 					...(isRecentReg && {
 						education: recent_reg_filters[0] as string,

@@ -2,7 +2,7 @@ import React from 'react';
 import {Box, Grid, Group, ScrollArea, Skeleton, Stack, Text, Loader} from '@mantine/core';
 import {useTranslations, useLocale} from 'next-intl';
 import {KbButton, KbInputsRenderer, KbNoResult} from '@bloovo/web-core/ui';
-import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
 import {useDashboardCandidateAnalyticsRecentRegistrations} from '@dashboard/_lib/hooks/use-dashboard-candidate-analytics-recent-registrations';
 import {useDashboardCandidateExport} from '@dashboard/_lib/hooks/use-dashboard-candidate-export';
 import {

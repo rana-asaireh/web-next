@@ -2,8 +2,8 @@ import React from 'react';
 import {Box, Flex, Group, Stack, Text} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbStatisticCard} from '@bloovo/web-core/ui';
-import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
-import DashboardYearSelect from '@dashboard/_lib/components/dashboard-year-select/dashboard-year-select';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
+import DashboardYearSelect from '@dashboard/_lib/components/dashboard-year-select';
 import {useDashboardJobRequisitionsBudgeted} from '@dashboard/_lib/hooks/use-dashboard-job-requisitions-budgeted';
 
 const DashboardJobRequisitionStats = (): React.ReactNode => {

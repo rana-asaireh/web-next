@@ -2,7 +2,7 @@ import React from 'react';
 import {Flex, Stack, Text, Skeleton} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IconBriefcase} from '@tabler/icons-react';
-import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
 import {useDashboardCandidateAnalyticsApplications} from '@dashboard/_lib/hooks/use-dashboard-candidate-analytics-applications';
 
 const DashboardCandidateApplicationsStats = (): React.ReactNode => {

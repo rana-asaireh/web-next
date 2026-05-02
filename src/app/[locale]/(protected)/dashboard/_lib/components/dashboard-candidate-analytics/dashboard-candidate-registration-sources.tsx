@@ -3,7 +3,7 @@ import {useTranslations} from 'next-intl';
 import {Box, Flex, Grid, Group, Skeleton, Stack, Text, RingProgress, SimpleGrid} from '@mantine/core';
 import {IconFileSpreadsheet} from '@tabler/icons-react';
 import {KbButton, KbNoResult} from '@bloovo/web-core/ui';
-import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
 import {useDashboardCandidateAnalyticsApplications} from '@dashboard/_lib/hooks/use-dashboard-candidate-analytics-applications';
 import {useDashboardCandidateExport} from '@dashboard/_lib/hooks/use-dashboard-candidate-export';
 import {

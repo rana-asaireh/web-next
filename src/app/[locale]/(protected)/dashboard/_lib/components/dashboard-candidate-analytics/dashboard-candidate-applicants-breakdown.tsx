@@ -2,7 +2,7 @@ import React from 'react';
 import {Stack, Group, Text, Skeleton, Flex} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {IconListDetails} from '@tabler/icons-react';
-import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
 import {useDashboardCandidateAnalyticsPerJobseeker} from '@dashboard/_lib/hooks/use-dashboard-candidate-analytics-per-jobseeker';
 import {CANDIDATE_APPLICANTS_BREAKDOWN_RANGES} from '@dashboard/_lib/constants/dashboard-candidate-analytics.constants';
 

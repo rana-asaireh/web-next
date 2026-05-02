@@ -40,13 +40,15 @@ export const getRecentRegistrationsFilterSchema = ({
 			name: 'recent_reg_date_from',
 			placeholder: t('from'),
 			inputType: INPUT_TYPE.DATE_PICKER,
-			size: 'md'
+			size: 'md',
+			outputDateFormatPattern: 'YYYY-MM-DD'
 		},
 		{
 			name: 'recent_reg_date_to',
 			placeholder: t('to'),
 			inputType: INPUT_TYPE.DATE_PICKER,
-			size: 'md'
+			size: 'md',
+			outputDateFormatPattern: 'YYYY-MM-DD'
 		},
 		{
 			name: 'recent_reg_nationality',

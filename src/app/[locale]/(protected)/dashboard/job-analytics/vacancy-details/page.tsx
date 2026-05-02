@@ -1,9 +1,9 @@
 'use client';
 
 import {ReactNode, use} from 'react';
-import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
+import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs';
 import {Stack} from '@mantine/core';
-import DashboardVacancyAnalyticsDetails from '@dashboard/_lib/components/dashboard-vacancy-analytics-details/dashboard-vacancy-analytics-details';
+import DashboardVacancyAnalyticsDetails from '@dashboard/_lib/components/dashboard-job-analytics/dashboard-vacancy-analytics-details/dashboard-vacancy-analytics-details';
 import {FormProvider, useForm} from 'react-hook-form';
 
 const AdminVacancyAnalyticsPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): ReactNode => {

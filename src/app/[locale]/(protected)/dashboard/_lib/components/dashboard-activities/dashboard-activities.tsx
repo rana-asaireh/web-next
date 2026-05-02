@@ -1,6 +1,6 @@
 'use client';
 
-import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
 import {Stack, Flex, ScrollArea, Text, Box, Card} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import DashboardActivitiesHeader from './dashboard-activities-header';

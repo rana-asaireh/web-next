@@ -4,7 +4,7 @@ import React from 'react';
 import {Divider, Flex, Group, Skeleton, Stack, Text, Box, ScrollArea, Card} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useRouter} from 'next/navigation';
-import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
 import {useDashboardRecruitmentConversions} from '@dashboard/_lib/hooks/use-dashboard-recruitment-conversions';
 import {KbButton, KbInputsRenderer, KbNoResult} from '@bloovo/web-core/ui';
 import DashboardRecruiterGradientBar from './dashboard-recruiter-gradient-bar';

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import DashboardApplicantsAnalysisCard from '@dashboard/_lib/components/dashboard-applicants-analysis/dashboard-applicants-analysis-card';
+import DashboardApplicantsAnalysisCard from '@dashboard/_lib/components/dashboard-job-analytics/dashboard-applicants-analysis/dashboard-applicants-analysis-card';
 import {useDashboardJobRequisitionBreakdown} from '@dashboard/_lib/hooks/use-dashboard-job-requisition-breakdown';
 import {IElasticAggregation} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
 import {TBreakdownType} from '@dashboard/_lib/models/dashboard-job-requisitions.interface';

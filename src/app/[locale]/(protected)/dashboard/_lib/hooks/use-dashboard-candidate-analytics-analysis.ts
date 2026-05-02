@@ -8,18 +8,15 @@ import {
 	ICandidateAnalyticsAnalysisResponse,
 	IUseDashboardCandidateAnalyticsAnalysis
 } from '@dashboard/_lib/models/dashboard-candidate-analytics.interface';
-import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
 
 export const useDashboardCandidateAnalyticsAnalysis = (): IUseDashboardCandidateAnalyticsAnalysis => {
 	const searchParams = useSearchParams();
 	const {control} = useFormContext<IDashboardFormData>();
 	const candidate_year = useWatch({control, name: 'candidate_year'}) as string | undefined;
 
-	const formattedParams = formatDashboardDateParams(new URLSearchParams(Array.from(searchParams?.entries() || [])));
-
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: {
-			...Object.fromEntries(formattedParams.entries()),
+			...Object.fromEntries(searchParams?.entries() || []),
 			...(candidate_year && {year: candidate_year})
 		}
 	});

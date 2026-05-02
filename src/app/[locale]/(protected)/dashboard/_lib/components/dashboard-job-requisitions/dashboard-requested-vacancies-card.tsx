@@ -3,8 +3,8 @@
 import React from 'react';
 import {Grid, Group, Text, useDirection} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
-import DashboardYearSelect from '@dashboard/_lib/components/dashboard-year-select/dashboard-year-select';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
+import DashboardYearSelect from '@dashboard/_lib/components/dashboard-year-select';
 import {useDashboardJobRequisitionsRequested} from '@dashboard/_lib/hooks/use-dashboard-job-requisitions-requested';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
 import RequisitionCountCard from './requisition-count-card';

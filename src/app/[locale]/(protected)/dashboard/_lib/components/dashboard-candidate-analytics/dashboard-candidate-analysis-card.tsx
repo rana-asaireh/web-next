@@ -1,6 +1,6 @@
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import DashboardApplicantsAnalysisCard from '@dashboard/_lib/components/dashboard-applicants-analysis/dashboard-applicants-analysis-card';
+import DashboardApplicantsAnalysisCard from '@dashboard/_lib/components/dashboard-job-analytics/dashboard-applicants-analysis/dashboard-applicants-analysis-card';
 import {useDashboardCandidateAnalyticsJobseeker} from '@dashboard/_lib/hooks/use-dashboard-candidate-analytics-jobseeker';
 import {CANDIDATE_ANALYSIS_TITLE_KEY_MAP} from '@dashboard/_lib/constants/dashboard-candidate-analytics.constants';
 import {IDashboardCandidateAnalysisCardProps} from '@dashboard/_lib/models/dashboard-candidate-analytics.interface';

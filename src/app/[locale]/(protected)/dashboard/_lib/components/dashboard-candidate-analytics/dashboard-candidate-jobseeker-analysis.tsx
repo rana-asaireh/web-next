@@ -4,8 +4,8 @@ import {useTranslations} from 'next-intl';
 import {IconDownload} from '@tabler/icons-react';
 import {KbBarChart, KbButton} from '@bloovo/web-core/ui';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
-import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper/dashboard-primary-section-card-wrapper';
-import DashboardYearSelect from '@dashboard/_lib/components/dashboard-year-select/dashboard-year-select';
+import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
+import DashboardYearSelect from '@dashboard/_lib/components/dashboard-year-select';
 import {useDashboardCandidateAnalyticsAnalysis} from '@dashboard/_lib/hooks/use-dashboard-candidate-analytics-analysis';
 import {useDashboardCandidateExport} from '@dashboard/_lib/hooks/use-dashboard-candidate-export';
 

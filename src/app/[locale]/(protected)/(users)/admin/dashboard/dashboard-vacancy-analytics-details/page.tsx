@@ -2,7 +2,7 @@
 
 import React, {ReactNode, use} from 'react';
 import {FormProvider, useForm} from 'react-hook-form';
-import DashboardVacancyAnalyticsDetails from '@dashboard/_lib/components/dashboard-vacancy-analytics-details/dashboard-vacancy-analytics-details';
+import DashboardVacancyAnalyticsDetails from '@dashboard/_lib/components/dashboard-job-analytics/dashboard-vacancy-analytics-details/dashboard-vacancy-analytics-details';
 
 const AdminDashboardVacancyAnalyticsPage = (props: {
 	searchParams: Promise<Record<string, string | string[]>>;

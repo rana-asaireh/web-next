@@ -5,7 +5,6 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
 import dayjs from 'dayjs';
-import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
 import {
 	ICandidateRecentRegistrationHit,
 	ICandidateRecentRegistrationsResponse,
@@ -40,9 +39,6 @@ export const useDashboardCandidateAnalyticsRecentRegistrations =
 			recent_reg_city
 		] = filters;
 
-		const formattedParams = formatDashboardDateParams(
-			new URLSearchParams(Array.from(searchParams?.entries() || []))
-		);
 		const searchParamsString = searchParams?.toString() || '';
 		const [prevDeps, setPrevDeps] = useState({filters, searchParamsString});
 		const filtersChanged =
@@ -58,7 +54,7 @@ export const useDashboardCandidateAnalyticsRecentRegistrations =
 		const activePage = filtersChanged ? 1 : page;
 		const queryString = convertSearchParamsToQueryString({
 			searchParams: {
-				...Object.fromEntries(formattedParams.entries()),
+				...Object.fromEntries(searchParams?.entries() || []),
 				page: String(activePage),
 				...(recent_reg_education && {education: recent_reg_education as string}),
 				...(recent_reg_date_from && {from: dayjs(recent_reg_date_from as string | Date).format('YYYY-MM-DD')}),
