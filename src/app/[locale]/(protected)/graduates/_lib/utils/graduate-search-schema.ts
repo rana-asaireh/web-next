@@ -76,6 +76,7 @@ export const getGraduateSearchListPrimaryFilterSchema = ({
 			searchable: true,
 			SWRConfig,
 			isFilterInput: true,
+			multiselect: true,
 			options: () => [],
 			filterConfig: {accordianLabel: 'linked_company_name'}
 		},
