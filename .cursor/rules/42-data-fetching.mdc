@@ -1,6 +1,7 @@
 ---
 description: Data fetching rules — useKbFetch for client, fetchServerApi for server, SWR patterns, mutation and cache invalidation
 globs: src/app/**/{page,layout}.tsx, **/*.action.ts
+alwaysApply: true
 ---
 
 # Data Fetching
@@ -31,7 +32,7 @@ const { data, isLoading, error, mutate } = useKbFetch<Job[]>({
 
 - `shouldHitApi: false` skips the request — use when dependencies are not yet available.
 - `keepPreviousData: true` is set by default in the local wrapper.
-- Never call raw `fetch()` or `axios` for data fetching.
+- Never call raw `fetch()` or `axios` for data fetching, be very strict with this.
 
 ## Placement rule
 

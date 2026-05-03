@@ -71,7 +71,7 @@ Use the shared `useZodForm` hook from `@core-adapter/_lib/hooks/use-zod-form` to
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {mySchema} from '@module/_lib/utils/my.schema';
 
-const form = useZodForm({schema: mySchema});
+const form = useZodForm({inputSchema, defaultValues: {}});
 ```
 
 Zod schemas use v4 APIs (imported from `zod` 4.3.6). Do not use v3 patterns.
@@ -91,12 +91,18 @@ const useMyFormSubmit = () => {
 
 ## Mutation (POST / PUT / DELETE)
 
-For mutations from client components, use `fetchServerApi` via a server action, or call `/be-api/` directly with the browser fetch if the mutation is in a client hook — but prefer server actions for writes when possible.
+For mutations from client components, use `fetchServerApi` via a server action (preferred for writes), or use `kbFetch` from `@bloovo/web-core/utils` inside a client hook. Never call the browser `fetch()` directly.
 
-Invalidate SWR cache after a successful mutation using `mutate` from SWR:
+Invalidate SWR cache after a successful mutation using `revalidateByBaseApiKeys`:
 
 ```ts
-import {mutate} from 'swr';
+import {revalidateByBaseApiKeys} from '@bloovo/web-core/utils';
+import {useSWRConfig} from 'swr';
 
-await mutate('/be-api/endpoint');
+const {mutate} = useSWRConfig();
+
+await revalidateByBaseApiKeys({
+  keysToRevalidate: ['/be-api/endpoint'],
+  mutate,
+});
 ```

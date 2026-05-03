@@ -31,7 +31,6 @@ A component's only job is to **render JSX** and **wire props** between hooks and
 - Functions defined in the component body that perform logic, transforms, calculations, or formatting — move to `_lib/utils/`
 - `useKbFetch` or `fetchServerApi` calls followed by complex logic, calculations, or data shaping — extract to a hook in `_lib/hooks/`. A simple direct call with no extra logic is acceptable in the component.
 - `useState` for anything beyond trivial local UI state (modal open flag, active tab index)
-- `useEffect` of any kind — move to a hook in `_lib/hooks/`
 - Inline data mapping or transformation inside JSX expressions
 - Event handler functions defined inline that contain business logic — move the logic to a hook, pass the handler as a prop or callback
 

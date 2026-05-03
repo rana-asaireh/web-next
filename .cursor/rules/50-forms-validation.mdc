@@ -15,9 +15,9 @@ Zod schemas live in `_lib/utils/` as `*.schema.ts` (or `*.schema.tsx` when the s
 
 ```
 _lib/utils/
-├── create-job.schema.ts
-├── filter-jobs.schema.ts
-└── job-with-preview.schema.tsx  ← .tsx only if JSX is inside the schema
+├── create-job-schema.ts
+├── filter-jobs-schema.ts
+└── job-with-preview-schema.tsx  ← .tsx only if JSX is inside the schema
 ```
 
 Do not put schemas inline in the form component file.

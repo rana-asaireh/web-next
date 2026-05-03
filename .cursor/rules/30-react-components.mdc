@@ -1,6 +1,7 @@
 ---
 description: React component rules — structure, logic separation, skeletons, naming, and what components must not contain
 globs: src/**/*.tsx, !src/**/*.test.tsx
+alwaysApply: true
 ---
 
 # React Components
