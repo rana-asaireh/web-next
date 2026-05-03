@@ -1,5 +1,5 @@
 import {KbListSecondaryCardLoading} from '@bloovo/web-core/ui';
-import {Group, Skeleton, Stack, Flex, GridColProps, Box, Grid} from '@mantine/core';
+import {Group, Skeleton, Stack, Flex, GridColProps} from '@mantine/core';
 import {ReactNode} from 'react';
 
 /**
@@ -80,17 +80,7 @@ const KbPrimaryListPageLoading = ({
 			</Flex>
 
 			{/* Cards Skeleton */}
-			{contentLoading ? (
-				<Box>
-					<Grid>
-						{Array.from({length: numberOfCards}).map((_, i) => (
-							<Grid.Col key={i} span={cardSpan}>
-								{contentLoading}
-							</Grid.Col>
-						))}
-					</Grid>
-				</Box>
-			) : (
+			{contentLoading || (
 				<KbListSecondaryCardLoading
 					span={cardSpan}
 					numberOfActions={numberOfActions}
