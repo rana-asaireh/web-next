@@ -61,8 +61,8 @@ import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
 import {COMPANIES_PERMISSIONS} from '@company/_lib/permissions/company.permissions';
 import {BENEFITS_AND_DEDUCTIONS_PERMISSIONS} from '@settings/_lib/permissions/settings.benefits-and-deductions.permissions';
 import {USER_JOB_TEMPLATE_PERMISSIONS} from '@jobs/_lib/permissions/jobs.job-templete.permissions';
-import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {ALERT_TEMPLATES_ROUTES} from './alert-templates.constant';
+import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 
 export const getSettingsSideMenuLinks = ({
 	t,
@@ -447,7 +447,7 @@ export const getSettingsSideMenuLinks = ({
 						EVALUATION_FORM_ROUTES.CREATE,
 						EVALUATION_FORM_ROUTES.UPDATE
 					],
-					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormsPage()
+					...SETTINGS_EVALUATION_FORM_PERMISSIONS.canViewEvaluationFormList()
 				},
 				{
 					label: t('evaluation_forms_layouts'),
@@ -459,7 +459,7 @@ export const getSettingsSideMenuLinks = ({
 						EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_UPDATE,
 						EVALUATION_FORM_ROUTES.EVALUATION_FORM_LAYOUTS_CREATE
 					],
-					...SETTINGS_BUILDER_PERMISSIONS.canViewEvaluationFormLayoutsPage()
+					...SETTINGS_EVALUATION_FORM_PERMISSIONS.canViewEvaluationFormLayoutPage()
 				},
 				{
 					label: t('evaluation_forms_themes'),

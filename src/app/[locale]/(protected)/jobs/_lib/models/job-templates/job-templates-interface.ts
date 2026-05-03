@@ -1,11 +1,11 @@
 import {Errors} from '@bloovo/web-core/models';
 import {IElasticResponse, IKbListCardItem, IKbTab, InputSchema, ITranslations} from '@bloovo/web-core/ui';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
-import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {ActionType} from '@core-adapter/_lib/model/form.type';
 import {IDependentDropdownsItem} from '@settings/_lib/models/dynamic-levels-form/dependent-dropdowns-levels';
 import {IBaseLookup} from '@settings/_lib/models/lookups.interface';
 import {IUserData} from '@users/_lib/models/user-data.interface';
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 
 export interface IJobTemplatesInterfaceList extends IElasticResponse {
 	docs: IJobTemplates[];

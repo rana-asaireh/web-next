@@ -5,12 +5,13 @@ export const SCREEN_VISIBILITY_APIS = {
 	UPDATE_SCREENS: '/screens'
 };
 
-export const TECHNICAL_SUPPORT_APIS = {
-	USERS_EMAILS: '/users/emails?include_deleted=false',
-	CHANGE_EMAIL: '/technical-support/change-email',
-	GET_MODELS: '/technical-support/models',
-	GET_MODEL_IDS: (id: string): string => `/technical-support/models/${id}`,
-	DELETE_IDS_FROM_MODEL: (id: string): string => `/technical-support/models/${id}`
+export const SYSTEM_LANGUAGES_APIS = {
+	RESOURCE: '/dictionary-languages',
+	LIST: '/dictionary-languages/filter',
+	CREATE: '/dictionary-languages',
+	UPDATE: (id: string): string => `/dictionary-languages/${id}`,
+	DELETE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
+		`/dictionary-languages/${id}?_restore=${restore}`
 };
 
 export const CURRENCY_EXCHANGE_APIS = {
@@ -19,13 +20,12 @@ export const CURRENCY_EXCHANGE_APIS = {
 	UPDATE_CURRENCY_EXCHANGE: (id: string): string => `/currency-exchange/${id}`
 };
 
-export const SYSTEM_LANGUAGES_APIS = {
-	RESOURCE: '/dictionary-languages',
-	LIST: '/dictionary-languages/filter',
-	CREATE: '/dictionary-languages',
-	UPDATE: (id: string): string => `/dictionary-languages/${id}`,
-	DELETE: ({id, restore = false}: {id: string; restore?: boolean}): string =>
-		`/dictionary-languages/${id}?_restore=${restore}`
+export const TECHNICAL_SUPPORT_APIS = {
+	USERS_EMAILS: '/users/emails?include_deleted=false',
+	CHANGE_EMAIL: '/technical-support/change-email',
+	GET_MODELS: '/technical-support/models',
+	GET_MODEL_IDS: (id: string): string => `/technical-support/models/${id}`,
+	DELETE_IDS_FROM_MODEL: (id: string): string => `/technical-support/models/${id}`
 };
 
 export const SUBSCRIPTION_EXPIRY_APIS = {

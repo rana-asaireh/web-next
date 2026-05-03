@@ -13,7 +13,7 @@ alwaysApply: true
 - `params` and `searchParams` are **async** — always `await props.params` before destructuring.
 - Middleware is `src/proxy.ts`, not `middleware.ts`.
 - Do not add `"use cache"` directives — caching is managed via SWR `keepPreviousData` and `staleTimes` in `next.config.mjs`.
-- React Compiler is enabled. Do not add `useMemo`, `useCallback`, or `React.memo` unless profiling proves necessity.
+- React Compiler is enabled (`reactCompiler: true` in `next.config.mjs`). ask if really need `useMemo`, `useCallback`, or `React.memo` — the compiler now handles memoization for most cases.
 
 ## Route Groups
 
@@ -62,7 +62,6 @@ This is critical structural rule. Any violation is an immediate PR rejection —
 
 - Any function defined inside the component body that performs business logic, data transformation, calculations, or formatting — move to `_lib/utils/`
 - `useKbFetch` or `fetchServerApi` calls that are followed by complex logic, calculations, or data shaping — extract the whole thing to a hook in `_lib/hooks/`. Simple direct usage with no extra logic is acceptable in the component.
-- `useState` or `useEffect` for anything beyond trivial local UI state (e.g., a modal open/closed boolean)
 - Inline data mapping or transformation inside JSX (e.g., `.map(item => ({...item, label: item.name + ' (' + item.code + ')'}))`)
 - API response shaping or filtering logic
 
@@ -125,7 +124,7 @@ const JobsList = (): ReactNode => {
 
 ## Page Structure
 
-A typical page is thin — it renders exactly one component from `_lib/components/`:
+A typical page is thin — it renders exactly one, two or three components from `_lib/components/`:
 
 ```tsx
 // app/[locale]/(protected)/agency/list/page.tsx
