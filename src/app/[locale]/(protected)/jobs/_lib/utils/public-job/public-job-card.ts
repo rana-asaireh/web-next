@@ -126,6 +126,16 @@ export const getPublicJobLogoUrl = ({
 };
 
 /**
+ * Validates if a salary value is a valid number.
+ */
+const isValidSalary = (val: number | string | undefined | null): boolean => {
+	if (val === undefined || val === null) return false;
+	const num = typeof val === 'string' ? parseFloat(val) : (val as number);
+
+	return !isNaN(num) && num !== 0;
+};
+
+/**
  * Gets the monthly salary range from the job source.
  */
 export const getMonthlySalaryRange = ({source}: {source: IPublicJobSource}): string => {
@@ -133,7 +143,7 @@ export const getMonthlySalaryRange = ({source}: {source: IPublicJobSource}): str
 	const from = extra?.expected_monthly_salary_from;
 	const to = extra?.expected_monthly_salary_to;
 
-	if (from && to) {
+	if (isValidSalary(from) && isValidSalary(to)) {
 		return `${from} - ${to}`;
 	}
 
@@ -148,7 +158,7 @@ export const getConvertedMonthlySalaryRange = ({source}: {source: IPublicJobSour
 	const from = extra?.converted_expected_monthly_salary_from;
 	const to = extra?.converted_expected_monthly_salary_to;
 
-	if (from && to) {
+	if (isValidSalary(from) && isValidSalary(to)) {
 		return `${from} - ${to}`;
 	}
 
