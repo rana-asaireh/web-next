@@ -1,6 +1,6 @@
 ---
-description: Data fetching rules — useKbFetch for client, fetchServerApi for server, SWR patterns, mutation and cache invalidation
-globs: src/app/**/{page,layout}.tsx, **/*.action.ts
+description: Data fetching rules — useKbFetch for client, fetchServerApi for server, SWR patterns, mutation, cache invalidation, and forms
+globs: **/*.{ts,tsx}
 alwaysApply: true
 ---
 
@@ -90,3 +90,32 @@ const JobsList = (): ReactNode => {
   return <>{jobs.map(j => <JobCard key={j._id} job={j} />)}</>;
 };
 ```
+
+## Forms: react-hook-form + Zod v4
+
+Use the shared `useZodForm` hook from `@core-adapter/_lib/hooks/use-zod-form` to wire up a form:
+
+```ts
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {mySchema} from '@module/_lib/utils/my.schema';
+
+const form = useZodForm({inputSchema, defaultValues: {}});
+```
+
+Zod schemas use v4 APIs (imported from `zod` 4.3.6). Do not use v3 patterns.
+
+Form submit handlers that call the API must live in a dedicated hook in `_lib/hooks/`:
+
+```ts
+// hooks/use-my-form-submit.ts
+const useMyFormSubmit = () => {
+	const onSubmit = async (values: MyFormValues): Promise<void> => {
+		await fetchServerApi({url: '/endpoint', options: {method: 'POST', body: JSON.stringify(values)}});
+		await revalidateByBaseApiKeys({keysToRevalidate: ['/be-api/endpoint'], mutate});
+	};
+
+	return {onSubmit};
+};
+```
+
+See `50-forms-validation.mdc` for the full forms ruleset.
