@@ -5,7 +5,7 @@ import {IKbOption, InputSchema} from '@bloovo/web-core/ui';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {COMPANY_APIS} from '@company/_lib/constants/apis';
 import {ICompany} from '@company/_lib/models/company.interface';
-import {getCandidateListFilterSchema} from '@search/_lib/components/utils/candidate-list-filter-schema';
+import {getCandidateListFilterSchema} from '@search/utils/candidate-list-filter-schema';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export const getGraduateSearchCardActionsSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => {

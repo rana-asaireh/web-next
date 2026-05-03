@@ -2,7 +2,7 @@ import {useDisclosure} from '@mantine/hooks';
 import {useEffect} from 'react';
 import {GRADUATE_SEARCH_API_LINKS} from '@graduates/_lib/constants/apis';
 import {useSearchParams} from 'next/navigation';
-import {clearParamsFromSearchParams} from '@search/_lib/components/utils/extended-search-params';
+import {clearParamsFromSearchParams} from '@search/utils/extended-search-params';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
 import {appendAdditionalParamsIntoUrlQuery, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
