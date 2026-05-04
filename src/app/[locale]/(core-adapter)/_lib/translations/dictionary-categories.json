@@ -892,6 +892,17 @@
 			}
 		},
 		{
+			"key": "graduates_search",
+			"translations": {
+				"AR": {
+					"name": "البحث عن الخريجين"
+				},
+				"EN": {
+					"name": "Graduates Search"
+				}
+			}
+		},
+		{
 			"key": "granted_users",
 			"translations": {
 				"AR": {
@@ -1002,6 +1013,17 @@
 			}
 		},
 		{
+			"key": "technical_support",
+			"translations": {
+				"AR": {
+					"name": "الدعم الفني"
+				},
+				"EN": {
+					"name": "Technical Support"
+				}
+			}
+		},
+		{
 			"key": "companies",
 			"translations": {
 				"AR": {
@@ -1064,6 +1086,17 @@
 				},
 				"EN": {
 					"name": "Customization"
+				}
+			}
+		},
+		{
+			"key": "currency_exchange",
+			"translations": {
+				"AR": {
+					"name": "صرف العملات"
+				},
+				"EN": {
+					"name": "Currency Exchange"
 				}
 			}
 		}

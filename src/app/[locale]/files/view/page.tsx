@@ -8,7 +8,7 @@ import {ViewFilePreview} from '@files/_lib/components/view/view-file-preview';
 import {useTranslations} from 'next-intl';
 
 const ViewFilePage = (): React.ReactNode => {
-	const {isLoadingFileView, fileViewError, viewingFileUrl} = useViewFile();
+	const {isLoadingFileView, fileViewError, viewingFileUrl, fileName, fileType} = useViewFile();
 	const t = useTranslations('files');
 
 	return (
@@ -18,7 +18,7 @@ const ViewFilePage = (): React.ReactNode => {
 			{fileViewError && <DownloadFilesAccessDenied message={t('access_denied_view_desc')} />}
 
 			{!isLoadingFileView && !fileViewError && viewingFileUrl && (
-				<ViewFilePreview viewingFileUrl={viewingFileUrl} />
+				<ViewFilePreview viewingFileUrl={viewingFileUrl} fileName={fileName} fileType={fileType ?? ''} />
 			)}
 		</>
 	);

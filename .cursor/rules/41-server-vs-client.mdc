@@ -1,0 +1,76 @@
+---
+description: Server vs client component rules — when to add 'use client', what must stay server-side, boundary patterns
+globs: src/app/**/*.tsx
+---
+
+# Server vs Client Components
+
+## Default: Server Component
+
+Every `.tsx` file in App Router is a Server Component by default. Do not add `'use client'` unless a file explicitly requires it.
+
+## When to add `'use client'`
+
+Add `'use client'` only when the file:
+
+| Condition | Example |
+|---|---|
+| Calls a React hook | `useState`, `useEffect`, `useRef`, `useContext`, `useTranslations` |
+| Registers browser event handlers | `onClick`, `onChange`, `onSubmit` |
+| Accesses browser APIs | `window`, `document`, `localStorage`, `navigator` |
+| Uses a third-party library that requires client | Mantine components that need `useEffect` internally |
+
+## When NOT to add `'use client'`
+
+- A component that only receives props and renders JSX — keep it a Server Component.
+- A layout or page that only arranges components — keep it a Server Component.
+- A component that only uses `async`/`await` for data — keep it a Server Component.
+
+## Data fetching boundary
+
+| Location | Use |
+|---|---|
+| Server Component | `fetchServerApi({ url })` — hits backend directly, no proxy |
+| Client Component | `useKbFetch({ url })` — routes through `/be-api/*` proxy |
+
+Never call `fetchServerApi` inside a `'use client'` file.
+Never call `useKbFetch` inside a Server Component.
+
+## Client boundary placement
+
+Push the `'use client'` boundary as low in the tree as possible — keep parent layouts and shells as Server Components:
+
+```tsx
+// CORRECT — only the interactive leaf is a Client Component
+// layout.tsx (Server Component)
+//   └── JobsListPage (Server Component)
+//         └── JobsFilterPanel (Client Component — 'use client')
+
+// WRONG — marking a page or layout as client just because a child needs it
+// 'use client'
+// const JobsListPage = ...  // now the whole subtree is client-rendered
+```
+
+## Passing data across the boundary
+
+Server Components can pass serialisable props to Client Components:
+
+```tsx
+// Server Component
+const Page = async (): Promise<ReactNode> => {
+  const data = await fetchServerApi<Job[]>({ url: '/jobs' });
+  return <JobsClient initialData={data} />;
+};
+
+// 'use client'
+const JobsClient = ({ initialData }: { initialData: Job[] }): ReactNode => {
+  const { data } = useKbFetch({ url: '/be-api/jobs', swrOptions: { fallbackData: initialData } });
+  // ...
+};
+```
+
+Do not pass functions, class instances, or non-serialisable objects across the boundary.
+
+## Provider placement
+
+All context providers (`SettingsProvider`, `UserProvider`, etc.) are Client Components but are placed high in the tree in `layout.tsx` so their children can be Server Components. This is intentional and correct — do not change the provider hierarchy.
