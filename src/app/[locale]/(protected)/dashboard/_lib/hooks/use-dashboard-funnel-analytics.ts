@@ -26,15 +26,13 @@ export const useDashboardFunnelAnalytics = (): IUseDashboardFunnelAnalytics => {
 	const queryString = baseParams.toString();
 
 	const {data: funnelRaw, isLoading: isFunnelLoading} = useKbFetch<IFunnelAnalyticsItem[]>({
-		url: `${API_LINKS.FUNNEL_ANALYTICS}?${queryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.FUNNEL_ANALYTICS}?${queryString}`
 	});
 
 	const funnelData = getFunnelData({funnelRaw, lang});
 
 	const {data: processRaw, isLoading: isProcessLoading} = useKbFetch<IRecruitmentProcessResponse>({
-		url: `${API_LINKS.RECRUITMENT_PROCESS}?${queryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.RECRUITMENT_PROCESS}?${queryString}`
 	});
 
 	const processData = getProcessData({processRaw, messages, t});

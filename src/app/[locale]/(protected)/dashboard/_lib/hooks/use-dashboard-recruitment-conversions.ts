@@ -35,8 +35,7 @@ export const useDashboardRecruitmentConversions = (): IDashboardRecruitmentConve
 	);
 
 	const {data, isLoading} = useKbFetch<IDashboardRecruitmentConversions>({
-		url: `${API_LINKS.RECRUITMENT_CONVERSIONS}?${queryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.RECRUITMENT_CONVERSIONS}?${queryString}`
 	});
 
 	const handleCompare = () => {

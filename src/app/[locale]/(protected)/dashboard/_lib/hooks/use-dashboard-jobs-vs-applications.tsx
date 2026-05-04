@@ -46,10 +46,7 @@ export const useDashboardJobsVsApplications = (): {
 	});
 
 	const {data: rawData, isLoading} = useKbFetch<IDashboardJobsVsApplications>({
-		url: `${API_LINKS.APPLICATION_STATS}${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.APPLICATION_STATS}${queryString}`
 	});
 
 	const {jobs_vs_applications, years_dropdown, min_date} = rawData ?? {};

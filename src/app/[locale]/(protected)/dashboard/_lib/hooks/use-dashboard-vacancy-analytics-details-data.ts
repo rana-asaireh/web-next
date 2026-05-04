@@ -80,8 +80,7 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 	const queryParams = new URLSearchParams(apiSearchParams as Record<string, string>).toString();
 
 	const {data, isLoading} = useKbFetch<IDashboardVacanciesAnalysis>({
-		url: `${API_LINKS.VACANCIES_ANALYSIS}?${queryParams}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.VACANCIES_ANALYSIS}?${queryParams}`
 	});
 
 	const {allCitiesOrCountries, buckets, docs} = data ?? {};

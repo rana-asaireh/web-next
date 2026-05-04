@@ -21,10 +21,7 @@ const useTopKeywordsSearchWrapper = ({
 	};
 	const topKeywordsParams = new URLSearchParams(queryParams as Record<string, string>);
 	const {data: topKeywordsData, isLoading: isLoadingTopKeywords} = useKbFetch<IDashboardTopKeywordsSearch>({
-		url: `${API_LINKS.CANDIDATE_SEARCH}?${topKeywordsParams.toString()}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.CANDIDATE_SEARCH}?${topKeywordsParams.toString()}`
 	});
 	const pages = Math.ceil((topKeywordsData?.search?.common_keywords?.docs?.length || 0) / 12);
 	const {userLightData, userFullData} = useCurrentUserContext();

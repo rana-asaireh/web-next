@@ -1,8 +1,8 @@
 import {Grid, ScrollArea, Skeleton, SimpleGrid} from '@mantine/core';
 import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
 import {IDashboardFunnelMetricsSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
-import {toTitleCase} from '@core-adapter/_lib/utils/general';
 import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
+import {toTitleCase} from '@dashboard/_lib/utils/dashboard-funnel-analytics';
 
 const DashboardFunnelMetricsSection = ({
 	funnelData,

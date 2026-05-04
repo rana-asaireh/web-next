@@ -20,10 +20,7 @@ const DashboardVacancyAnalyticsDetailsHeader = (): ReactNode => {
 	const t = useTranslations('dashboard');
 	const segmentedSchema = getSegmentedCountryCitySchema({t});
 	const {isLoading: isVacancyYearLoading} = useKbFetch<string[]>({
-		url: API_LINKS.VACANCIES_YEARS,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: API_LINKS.VACANCIES_YEARS
 	});
 	const vacancyYearSchema = getVacancyYearSchema();
 	const searchParams = Object.fromEntries(useSearchParams() ?? []);

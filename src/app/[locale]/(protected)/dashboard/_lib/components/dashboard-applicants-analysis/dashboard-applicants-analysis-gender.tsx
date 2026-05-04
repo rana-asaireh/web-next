@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
 import {IconGenderFemale, IconGenderMale} from '@tabler/icons-react';
 import {IDashboardApplicantsAnalysisGenderProps} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
-import {iconWithColor} from '@core-adapter/_lib/utils/icon';
+import {iconWithColor} from '@dashboard/_lib/utils/dashboard';
 
 const DashboardApplicantsAnalysisGender = ({
 	malePercentage,

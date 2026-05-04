@@ -14,10 +14,7 @@ export const useDashboardApplicantsAnalysis = (): IUseDashboardApplicantsAnalysi
 	});
 
 	const {data: applicantsAnalysisData, isLoading} = useKbFetch<IDashboardApplicantsAnalysis>({
-		url: `${API_LINKS.APPLICANTS_ANALYSIS}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.APPLICANTS_ANALYSIS}?${queryString}`
 	});
 
 	return {

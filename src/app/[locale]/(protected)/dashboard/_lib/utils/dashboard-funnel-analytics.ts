@@ -97,3 +97,19 @@ export const getFunnelBarsRejectedItems = ({funnelData}: {funnelData: IFunnelIte
 export const getFunnelBarWidth = ({percentage, isLast}: {percentage: number; isLast: boolean}): number => {
 	return isLast ? 100 : percentage > 0 ? percentage : 5;
 };
+
+/**
+ * Capitalizes the first letter of each word in a string.
+ *
+ * @param {string} text - The input string to format.
+ * @returns {string} The formatted string in Title Case.
+ */
+export const toTitleCase = ({text}: {text?: string}): string => {
+	if (!text) return '';
+
+	return text
+		.toLowerCase()
+		.split(' ')
+		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+		.join(' ');
+};

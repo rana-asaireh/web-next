@@ -62,8 +62,7 @@ export const useDashboardAnalyticsModal = ({
 
 	const {data: rawData, isLoading} = useKbFetch<IDashboardModalResponse>({
 		url: fetchUrl ?? '',
-		shouldHitApi: !!fetchUrl,
-		swrOptions: {revalidateOnMount: true, keepPreviousData: true}
+		shouldHitApi: !!fetchUrl
 	});
 
 	const mapped =

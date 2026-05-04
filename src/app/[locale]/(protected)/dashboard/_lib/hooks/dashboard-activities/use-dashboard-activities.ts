@@ -34,10 +34,7 @@ export const useDashboardActivities = (): {
 	}).toString();
 
 	const {data: dashboardActivitiesData, isLoading} = useKbFetch<IDashboardActivities>({
-		url: `${API_LINKS.DASHBOARD_ACTIVITIES}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.DASHBOARD_ACTIVITIES}?${queryString}`
 	});
 
 	const handlePageChange = ({page}: {page: number}) => {

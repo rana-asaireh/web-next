@@ -11,10 +11,7 @@ export const useDashboardOffers = (): IUseDashboardOffers => {
 	});
 
 	const {data, isLoading} = useKbFetch<IDashboardOffers>({
-		url: `${API_LINKS.APPLICANTS_ANALYSIS}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.APPLICANTS_ANALYSIS}?${queryString}`
 	});
 
 	return {

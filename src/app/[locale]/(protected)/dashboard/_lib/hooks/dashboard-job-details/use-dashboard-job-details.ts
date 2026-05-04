@@ -12,17 +12,11 @@ export const useDashboardJobDetails = (): IUseDashboardJobDetails => {
 	const queryString = new URLSearchParams(Array.from(searchParams?.entries() || [])).toString();
 
 	const {data: jobsBreakdownData, isLoading: isLoadingJobs} = useKbFetch<IDashboardJobBreakdown>({
-		url: `${API_LINKS.JOBS_BREAKDOWN}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.JOBS_BREAKDOWN}?${queryString}`
 	});
 
 	const {data: applicantsAnalysisData, isLoading: isLoadingApplicants} = useKbFetch<IDashboardApplicantsAnalysis>({
-		url: `${API_LINKS.APPLICANTS_ANALYSIS}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.APPLICANTS_ANALYSIS}?${queryString}`
 	});
 
 	const mergedData = jobsBreakdownData

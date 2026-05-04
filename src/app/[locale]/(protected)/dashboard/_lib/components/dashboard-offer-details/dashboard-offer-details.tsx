@@ -9,7 +9,7 @@ import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
 import DashboardAnalyticsModal from '@dashboard/_lib/components/dashboard-analytics-modal/dashboard-analytics-modal';
 import {offersSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-offers-modal';
 import {IDashboardAnalyticsModalParams} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
-import {iconWithColor} from '@core-adapter/_lib/utils/icon';
+import {iconWithColor} from '@dashboard/_lib/utils/dashboard';
 
 const DashboardOfferDetails = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
