@@ -11,7 +11,7 @@ const AnalyticsModalPagination = ({
 
 	return (
 		<Flex justify="flex-end">
-			<KbPagination page={page} pages={totalPages} onPageChange={onPageChange} />
+			<KbPagination page={page} pages={totalPages} onPageChange={onPageChange} withUpdateUrl={false} />
 		</Flex>
 	);
 };

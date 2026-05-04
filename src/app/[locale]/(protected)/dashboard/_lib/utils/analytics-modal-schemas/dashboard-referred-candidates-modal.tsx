@@ -2,6 +2,7 @@ import {IconEye} from '@tabler/icons-react';
 import {Center} from '@mantine/core';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
+import {TALENT_ACQUISITION_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {
 	IDashboardAnalyticsModalSchema,
 	IDashboardAnalyticsModalParams,
@@ -9,20 +10,20 @@ import {
 	IDashboardModalMapped,
 	IDashboardModalResponse
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
-import {IRawApiData} from '@dashboard/_lib/models/common.types';
-import {toRecord, getTranslation} from './dashboard-schemas-shared-methods';
+import {RawApiData} from '@dashboard/_lib/models/dashboard.type';
+import {ensureSafeObject, getTranslation} from './dashboard-modals-shared-methods';
 
-const mapReferredCandidateHit = ({hit, locale}: {hit: IRawApiData; locale: string}): IRawApiData => {
-	const src = toRecord(hit._source) ?? hit;
-	const id = (hit._id ?? toRecord(src)._id) as string | undefined;
-	const jobseeker = toRecord(src.jobseeker);
-	const jobPost = toRecord(src.job_post);
-	const currentStage = toRecord(toRecord(src.current_stage).stage);
+const mapReferredCandidateHit = ({hit, locale}: {hit: RawApiData; locale: string}): RawApiData => {
+	const src = ensureSafeObject(hit._source) ?? hit;
+	const id = (hit._id ?? ensureSafeObject(src)._id) as string | undefined;
+	const jobseeker = ensureSafeObject(src.jobseeker);
+	const jobPost = ensureSafeObject(src.job_post);
+	const currentStage = ensureSafeObject(ensureSafeObject(src.current_stage).stage);
 
 	const jobPostTranslations = getTranslation(jobPost.translations, locale);
 	const currentStageTranslations = getTranslation(currentStage.translations, locale);
-	const referralRelationship = toRecord(jobseeker.referral_relationship);
-	const uploadedBy = toRecord(src.uploaded_by);
+	const referralRelationship = ensureSafeObject(jobseeker.referral_relationship);
+	const uploadedBy = ensureSafeObject(src.uploaded_by);
 
 	return {
 		ref_number: ((jobseeker.jssi ?? src.ref_number) as string) ?? '',
@@ -36,7 +37,7 @@ const mapReferredCandidateHit = ({hit, locale}: {hit: IRawApiData; locale: strin
 		creation_date: (src.created_at ?? src.creation_date) as string,
 		job_title:
 			(jobPostTranslations.title as string) ??
-			(toRecord(jobPost.basic_details).title as string) ??
+			(ensureSafeObject(jobPost.basic_details).title as string) ??
 			(src.job_title as string) ??
 			'',
 		current_status:
@@ -76,10 +77,7 @@ export const referredCandidatesSchema: IDashboardAnalyticsModalSchema = {
 							icon={IconEye}
 							color="primary"
 							onClick={() =>
-								window.open(
-									`/admin/talent-acquisition/candidate-search/profile/${row._jobseeker_id}`,
-									'_blank'
-								)
+								window.open(TALENT_ACQUISITION_ROUTES.CANDIDATE_PROFILE(row._jobseeker_id), '_blank')
 							}
 						/>
 					</Center>
@@ -103,18 +101,20 @@ export const referredCandidatesSchema: IDashboardAnalyticsModalSchema = {
 		_params: IDashboardAnalyticsModalParams,
 		locale: string
 	): IDashboardModalMapped => {
-		if (raw?.hits?.hits) {
+		const {hits, docs, totalDocs, limit} = raw ?? {};
+		const {hits: innerHits, total} = hits ?? {};
+		if (innerHits) {
 			return {
-				rows: raw.hits.hits.map((hit) => mapReferredCandidateHit({hit: hit as IRawApiData, locale})),
-				totalDocs: typeof raw.hits.total === 'object' ? (raw.hits.total?.value ?? 0) : (raw.hits.total ?? 0),
+				rows: innerHits.map((hit) => mapReferredCandidateHit({hit: hit as RawApiData, locale})),
+				totalDocs: typeof total === 'object' ? (total?.value ?? 0) : (total ?? 0),
 				limit: 10
 			};
 		}
-		if (raw?.docs) {
+		if (docs) {
 			return {
-				rows: (raw.docs as IRawApiData[]).map((doc) => mapReferredCandidateHit({hit: doc, locale})),
-				totalDocs: raw.totalDocs ?? 0,
-				limit: raw.limit ?? 10
+				rows: (docs as RawApiData[]).map((doc) => mapReferredCandidateHit({hit: doc, locale})),
+				totalDocs: totalDocs ?? 0,
+				limit: limit ?? 10
 			};
 		}
 

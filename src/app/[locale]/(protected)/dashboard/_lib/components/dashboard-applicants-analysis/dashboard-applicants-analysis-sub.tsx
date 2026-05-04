@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {useTranslations} from 'next-intl';
-import {DashboardApplicantsAnalysisSubProps} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
+import {IDashboardApplicantsAnalysisSubProps} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
 import {useDashboardApplicantsAnalysis} from '@dashboard/_lib/hooks/use-dashboard-applicants-analysis';
 import {
 	calculateGenderPercentages,
@@ -12,7 +12,7 @@ import {
 import DashboardApplicantsAnalysisCard from './dashboard-applicants-analysis-card';
 import DashboardApplicantsAnalysisGender from './dashboard-applicants-analysis-gender';
 
-const DashboardApplicantsAnalysisSub = ({type}: DashboardApplicantsAnalysisSubProps): React.ReactNode => {
+const DashboardApplicantsAnalysisSub = ({type}: IDashboardApplicantsAnalysisSubProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const {applicantsAnalysisData, isLoading} = useDashboardApplicantsAnalysis();
 	const {total = 0, applications} = applicantsAnalysisData?.percentages ?? {};

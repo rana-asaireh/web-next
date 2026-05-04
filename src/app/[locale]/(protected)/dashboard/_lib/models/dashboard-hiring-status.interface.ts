@@ -27,7 +27,7 @@ export interface IDashboardLastStageStatus {
 	};
 }
 
-export interface DashboardHiringStatusItemProps {
+export interface IDashboardHiringStatusItemProps {
 	count: number;
 	label: string;
 	isLoading?: boolean;
@@ -37,7 +37,7 @@ export interface DashboardHiringStatusItemProps {
 	onClick?: () => void;
 }
 
-export interface DashboardHiringStatusSectionProps {
+export interface IDashboardHiringStatusSectionProps {
 	title: string;
 	fieldName: string;
 	buckets: IHiringStatusBucket[];

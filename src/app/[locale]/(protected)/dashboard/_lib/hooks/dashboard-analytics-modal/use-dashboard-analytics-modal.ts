@@ -5,7 +5,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	buildModalFetchUrl,
 	buildModalExportUrl
-} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-modal-export';
+} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-export-modal';
 import {buildModalTableRows} from '@dashboard/_lib/utils/dashboard-analytics-modal';
 import {
 	ANALYTICS_MODAL_DEFAULT_PAGE,
@@ -91,7 +91,7 @@ export const useDashboardAnalyticsModal = ({
 		setPage(ANALYTICS_MODAL_DEFAULT_PAGE);
 	};
 
-	const handlePageChange = (newPage: number): void => setPage(newPage);
+	const handlePageChange = ({page}: {page: number}): void => setPage(page);
 
 	return {
 		title,

@@ -3,7 +3,7 @@ import {Card, Text, Divider, Box, Grid} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
 import {IconGenderFemale, IconGenderMale} from '@tabler/icons-react';
-import {DashboardApplicantsAnalysisGenderProps} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
+import {IDashboardApplicantsAnalysisGenderProps} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
 import {withColor} from '@core-adapter/_lib/utils/icon';
 
 const DashboardApplicantsAnalysisGender = ({
@@ -11,7 +11,7 @@ const DashboardApplicantsAnalysisGender = ({
 	femalePercentage,
 	notSpecifiedPercentage,
 	isLoading
-}: DashboardApplicantsAnalysisGenderProps): React.ReactNode => {
+}: IDashboardApplicantsAnalysisGenderProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const hasData = malePercentage > 0 || femalePercentage > 0 || notSpecifiedPercentage > 0;
 	const MaleIcon = withColor(IconGenderMale, 'var(--mantine-color-indigo-6)');

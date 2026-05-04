@@ -110,7 +110,7 @@ export interface IUseDashboardAnalyticsModal {
 	handleApplyFilters: (search: string, filters: FilterValues) => void;
 	handleSortChange: (order: SortOrder) => void;
 	handleReset: () => void;
-	handlePageChange: (page: number) => void;
+	handlePageChange: ({page}: {page: number}) => void;
 }
 
 export interface IDashboardAnalyticsModalProps {
@@ -161,7 +161,7 @@ export interface IAnalyticsModalPaginationProps {
 	page: number;
 	totalPages: number;
 	isLoading: boolean;
-	onPageChange: (page: number) => void;
+	onPageChange: ({page}: {page: number}) => void;
 }
 
 export interface IAnalyticsModalExportProps {

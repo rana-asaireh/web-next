@@ -1,16 +1,10 @@
 import type {
 	IDashboardProcessLogEntry,
-	IProcessLogPayloadEntry
+	IProcessLogPayloadEntry,
+	IResolveProcessLogCommentProps,
+	IResolveProcessLogCommentResult
 } from '@dashboard/_lib/models/dashboard-activities.interface';
-import {ITranslateFunction} from '@bloovo/web-core/models';
-import {PROCESS_LOG_DOCUMENT_COMMENT_KEYS} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
-
-export const isProcessLogDocumentComment = ({commentWords}: {commentWords: string[]}): boolean =>
-	commentWords.some(
-		(word) =>
-			word.startsWith('talent_acquisition.') &&
-			PROCESS_LOG_DOCUMENT_COMMENT_KEYS.has(word.slice('talent_acquisition.'.length))
-	);
+import {isProcessLogDocumentComment} from '@dashboard/_lib/utils/dashboard-activities';
 
 export const resolveProcessLogComment = ({
 	by,
@@ -22,25 +16,9 @@ export const resolveProcessLogComment = ({
 	jobTitle,
 	t,
 	type
-}: {
-	by?: {full_name?: string; first_name?: string};
-	delegatee?: {full_name?: string};
-	commentWords: string[];
-	reason?: string;
-	stageName: string;
-	fullName?: string;
-	jobTitle?: string;
-	t: ITranslateFunction;
-	type?: string;
-}): {
-	commentBy: string | undefined;
-	commentText: string;
-	hasDocument: boolean;
-	isRejectionReason: boolean;
-	isAcceptReason: boolean;
-} => {
+}: IResolveProcessLogCommentProps): IResolveProcessLogCommentResult => {
 	const commentBy = by?.full_name ?? delegatee?.full_name ?? by?.first_name;
-	const translationValues = {stageName, candidate_name: fullName ?? '', job_title: jobTitle ?? ''};
+	const translationValues = {stageName, candidate_name: fullName, job_title: jobTitle ?? ''};
 	let commentText = commentWords
 		.map((word) => {
 			if (word.startsWith('talent_acquisition.') && !word.includes(' ')) {

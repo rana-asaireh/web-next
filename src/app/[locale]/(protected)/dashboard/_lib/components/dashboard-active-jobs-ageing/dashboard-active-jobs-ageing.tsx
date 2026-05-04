@@ -11,7 +11,6 @@ import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-detail
 const DashboardActiveJobsAgeing = (): ReactNode => {
 	const t = useTranslations('dashboard');
 	const {data, isLoading} = useDashboardJobDetails();
-
 	const activeJobsAgeing = data?.active_jobs_ageing;
 	const values = getDashboardActiveJobsAgeingValues({activeJobsAgeing});
 
@@ -28,7 +27,6 @@ const DashboardActiveJobsAgeing = (): ReactNode => {
 					valueColor="dark.9"
 				></KbStatisticCard>
 			</Box>
-
 			<Box py="md">
 				<DashboardProgressWithLegend
 					values={values}

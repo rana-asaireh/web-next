@@ -2,6 +2,7 @@ import {IconEye} from '@tabler/icons-react';
 import {Center} from '@mantine/core';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
+import {TALENT_ACQUISITION_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {
 	IDashboardAnalyticsModalSchema,
 	IDashboardAnalyticsModalParams,
@@ -14,15 +15,15 @@ import {
 	STAGE_ORDER_SUCCESSFUL,
 	STAGE_ORDER_UNSUCCESSFUL
 } from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
-import {IRawApiData} from '@dashboard/_lib/models/common.types';
+import {RawApiData} from '@dashboard/_lib/models/dashboard.type';
 import {
-	toRecord,
+	ensureSafeObject,
 	toArray,
 	getRemainingDays,
 	getInductionDate,
 	getTranslation,
 	formatDashboardValue
-} from './dashboard-schemas-shared-methods';
+} from './dashboard-modals-shared-methods';
 import {resolveDashboardTitle} from '@dashboard/_lib/utils/dashboard';
 
 const baseColumns: IModalColumnDef[] = [
@@ -58,10 +59,7 @@ const baseColumns: IModalColumnDef[] = [
 						icon={IconEye}
 						color="primary"
 						onClick={() =>
-							window.open(
-								`/admin/talent-acquisition/candidate-search/profile/${row._jobseeker_id}`,
-								'_blank'
-							)
+							window.open(TALENT_ACQUISITION_ROUTES.CANDIDATE_PROFILE(row._jobseeker_id), '_blank')
 						}
 					/>
 				</Center>
@@ -78,10 +76,7 @@ const baseColumns: IModalColumnDef[] = [
 						icon={IconEye}
 						color="primary"
 						onClick={() =>
-							window.open(
-								`/admin/talent-acquisition/application-details/${row._application_id}`,
-								'_blank'
-							)
+							window.open(TALENT_ACQUISITION_ROUTES.APPLICATION_DETAILS(row._application_id), '_blank')
 						}
 					/>
 				</Center>
@@ -106,17 +101,17 @@ const mapJobApplicationHit = ({
 	locale,
 	t
 }: {
-	hit: IRawApiData;
+	hit: RawApiData;
 	locale: string;
 	t: (key: string) => string;
-}): IRawApiData => {
-	const src = toRecord(hit._source) ?? hit;
-	const id = (hit._id ?? toRecord(src)._id) as string | undefined;
-	const jobseeker = toRecord(src.jobseeker);
-	const jobPost = toRecord(src.job_post);
-	const basicDetails = toRecord(jobPost.basic_details);
-	const extraDetails = toRecord(jobPost.extra_details);
-	const currentStage = toRecord(toRecord(src.current_stage).stage);
+}): RawApiData => {
+	const src = ensureSafeObject(hit._source) ?? hit;
+	const id = (hit._id ?? ensureSafeObject(src)._id) as string | undefined;
+	const jobseeker = ensureSafeObject(src.jobseeker);
+	const jobPost = ensureSafeObject(src.job_post);
+	const basicDetails = ensureSafeObject(jobPost.basic_details);
+	const extraDetails = ensureSafeObject(jobPost.extra_details);
+	const currentStage = ensureSafeObject(ensureSafeObject(src.current_stage).stage);
 	const currentStageTranslations = getTranslation(currentStage.translations, locale);
 	const stageOrder = (currentStage.order as number) ?? 0;
 	const isUnsuccessful = stageOrder === STAGE_ORDER_UNSUCCESSFUL;
@@ -124,51 +119,51 @@ const mapJobApplicationHit = ({
 	const joiningDateRaw = (src.joining_date as string) ?? '';
 	const joiningDate = joiningDateRaw;
 	const unsuccessfulStages = toArray(src.stages).filter((stage) => {
-		const stageRecord = toRecord(stage.stage);
+		const stageRecord = ensureSafeObject(stage.stage);
 
 		return (
 			stageRecord.name === 'Unsuccessful' ||
-			toRecord(toRecord(stageRecord.translations).EN).name === 'Unsuccessful'
+			ensureSafeObject(ensureSafeObject(stageRecord.translations).EN).name === 'Unsuccessful'
 		);
 	});
-	const lastUnsuccessful = toRecord(unsuccessfulStages.at(-1));
-	const rejectionComment = toRecord(
-		toArray(lastUnsuccessful.comments).find((comment) => (comment as IRawApiData).rejection_reason)
+	const lastUnsuccessful = ensureSafeObject(unsuccessfulStages.at(-1));
+	const rejectionComment = ensureSafeObject(
+		toArray(lastUnsuccessful.comments).find((comment) => (comment as RawApiData).rejection_reason)
 	);
 	const rawRejectionReason = rejectionComment.rejection_reason;
-	const rejectionReasonRecord = toRecord(rawRejectionReason);
+	const rejectionReasonRecord = ensureSafeObject(rawRejectionReason);
 	const rejectionReason =
 		(getTranslation(rawRejectionReason, locale).name as string) ??
 		(rejectionReasonRecord.name as string) ??
 		(rejectionComment.reason as string) ??
 		'';
-	const rejectionBy = toRecord(rejectionComment.by);
+	const rejectionBy = ensureSafeObject(rejectionComment.by);
 	const causedBy = (rejectionComment.caused_by as string) ?? (rejectionBy.full_name as string) ?? '';
 	const rejectedBy = (rejectionBy.full_name as string) ?? '';
 	const signedOffers = toArray(src.job_offers).filter(
-		(offer) => toRecord(toRecord(offer).approved_by_jobseeker).approved === 'accepted'
+		(offer) => ensureSafeObject(ensureSafeObject(offer).approved_by_jobseeker).approved === 'accepted'
 	);
-	const lastSignedOffer = toRecord(signedOffers.at(-1));
-	const lastSignedOfferDate = toRecord(lastSignedOffer.approved_by_jobseeker).action_at as string | undefined;
+	const lastSignedOffer = ensureSafeObject(signedOffers.at(-1));
+	const lastSignedOfferDate = ensureSafeObject(lastSignedOffer.approved_by_jobseeker).action_at as string | undefined;
 	const salaryScaleUnits = toArray(extraDetails.salary_scale_units);
-	const lastUnit = toRecord(salaryScaleUnits.at(-1));
+	const lastUnit = ensureSafeObject(salaryScaleUnits.at(-1));
 	const grade = (getTranslation(lastUnit.translations, locale).name as string) ?? (lastUnit.name as string) ?? '';
 	const hiringManagers = toArray(basicDetails.hiring_managers);
-	const lastHiringManager = toRecord(hiringManagers.at(-1));
+	const lastHiringManager = ensureSafeObject(hiringManagers.at(-1));
 	const hiringManager = toArray(lastHiringManager.admins)
-		.map((admin) => (admin as IRawApiData).full_name)
+		.map((admin) => (admin as RawApiData).full_name)
 		.join(t('comma') || ', ');
-	const lastLevel = toRecord(src.last_level);
-	const lastLevelUnit = toRecord(lastLevel.last_unit);
-	const lastUnitTranslation = toRecord(toRecord(lastLevelUnit.translation)[locale]);
+	const lastLevel = ensureSafeObject(src.last_level);
+	const lastLevelUnit = ensureSafeObject(lastLevel.last_unit);
+	const lastUnitTranslation = ensureSafeObject(ensureSafeObject(lastLevelUnit.translation)[locale]);
 	const unit = (lastUnitTranslation.name as string) ?? (lastLevelUnit.name as string) ?? '';
 	const dateOfBirth = jobseeker.date_of_birth as string | undefined;
 	const jobPostTranslations = getTranslation(jobPost.translations, locale);
-	const internalDbFields = toRecord(toRecord(jobseeker.internal_database_fields).additional_info);
-	const nationality = toRecord(jobseeker.nationality);
-	const gender = toRecord(jobseeker.gender);
-	const highestEducation = toRecord(jobseeker.highest_education);
-	const referralRelationship = toRecord(jobseeker.referral_relationship);
+	const internalDbFields = ensureSafeObject(ensureSafeObject(jobseeker.internal_database_fields).additional_info);
+	const nationality = ensureSafeObject(jobseeker.nationality);
+	const gender = ensureSafeObject(jobseeker.gender);
+	const highestEducation = ensureSafeObject(jobseeker.highest_education);
+	const referralRelationship = ensureSafeObject(jobseeker.referral_relationship);
 
 	return {
 		ref_number: (jobseeker.jssi as string) ?? (src.ref_number as string) ?? '',
@@ -199,11 +194,11 @@ const mapJobApplicationHit = ({
 		job_title:
 			(jobPostTranslations.title as string) ?? (basicDetails.title as string) ?? (src.job_title as string) ?? '',
 		current_status: (currentStageTranslations.name as string) ?? (currentStage.name as string) ?? '',
-		referred_by: (toRecord(src.uploaded_by).name as string) ?? '',
+		referred_by: (ensureSafeObject(src.uploaded_by).name as string) ?? '',
 		referral_relationship: (getTranslation(referralRelationship.translations, locale).job_seeker as string) ?? '',
 		...(isSuccessful && {
 			sign_offer_date: lastSignedOfferDate,
-			interview_date: toRecord(toRecord(src.interview).details).time as string,
+			interview_date: ensureSafeObject(ensureSafeObject(src.interview).details).time as string,
 			job_code: (jobPost.job_code as string) ?? ''
 		}),
 		...(isUnsuccessful && {
@@ -255,18 +250,20 @@ export const jobApplicationsSchema: IDashboardAnalyticsModalSchema = {
 		locale: string,
 		t: (key: string) => string
 	): IDashboardModalMapped => {
-		if (raw?.hits?.hits) {
+		const {hits, docs, totalDocs, limit} = raw ?? {};
+		const {hits: innerHits, total} = hits ?? {};
+		if (innerHits) {
 			return {
-				rows: raw.hits.hits.map((hit) => mapJobApplicationHit({hit: hit as IRawApiData, locale, t})),
-				totalDocs: typeof raw.hits.total === 'object' ? (raw.hits.total?.value ?? 0) : (raw.hits.total ?? 0),
+				rows: innerHits.map((hit) => mapJobApplicationHit({hit: hit as RawApiData, locale, t})),
+				totalDocs: typeof total === 'object' ? (total?.value ?? 0) : (total ?? 0),
 				limit: 10
 			};
 		}
-		if (raw?.docs) {
+		if (docs) {
 			return {
-				rows: raw.docs.map((doc) => mapJobApplicationHit({hit: doc as IRawApiData, locale, t})),
-				totalDocs: raw.totalDocs ?? 0,
-				limit: raw.limit ?? 10
+				rows: docs.map((doc) => mapJobApplicationHit({hit: doc as RawApiData, locale, t})),
+				totalDocs: totalDocs ?? 0,
+				limit: limit ?? 10
 			};
 		}
 

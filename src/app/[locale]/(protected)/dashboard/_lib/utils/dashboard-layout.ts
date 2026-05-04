@@ -25,12 +25,11 @@ export const getDashboardSectionStretching = ({
 	const componentsLength = components.length;
 	const visibleCount = isEditMode
 		? componentsLength
-		: components.filter((component) => {
+		: components.filter(({required_permissions, is_hidden}) => {
 				const isAccessible =
-					!component.required_permissions ||
-					hasPermission({requiredPermissions: component.required_permissions});
+					!required_permissions || hasPermission({requiredPermissions: required_permissions});
 
-				return !component.is_hidden && isAccessible;
+				return !is_hidden && isAccessible;
 			}).length;
 
 	return componentsLength <= 3 && visibleCount < componentsLength && visibleCount > 0
@@ -47,12 +46,13 @@ export const reorderDashboardSections = ({
 	activeId: string;
 	overId: string;
 }): IDashboardLayout => {
-	const oldIndex = layout.sections.findIndex((section) => section.key === activeId);
-	const newIndex = layout.sections.findIndex((section) => section.key === overId);
+	const {sections} = layout ?? {};
+	const oldIndex = sections.findIndex(({key}) => key === activeId);
+	const newIndex = sections.findIndex(({key}) => key === overId);
 
 	return {
 		...layout,
-		sections: arrayMove(layout.sections, oldIndex, newIndex)
+		sections: arrayMove(sections, oldIndex, newIndex)
 	};
 };
 
@@ -72,8 +72,8 @@ export const reorderDashboardComponents = ({
 		sections: layout.sections.map((section) => {
 			const {key, components} = section;
 			if (key === sectionId) {
-				const oldIndex = components.findIndex((component) => component.key === activeId);
-				const newIndex = components.findIndex((component) => component.key === overId);
+				const oldIndex = components.findIndex(({key}) => key === activeId);
+				const newIndex = components.findIndex(({key}) => key === overId);
 
 				return {
 					...section,

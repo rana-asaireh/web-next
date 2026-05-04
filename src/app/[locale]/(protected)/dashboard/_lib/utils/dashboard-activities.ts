@@ -1,4 +1,5 @@
 import {ACTIVITY_TRANSLATION_KEYS} from '@dashboard/_lib/constants/constants';
+import {PROCESS_LOG_DOCUMENT_COMMENT_KEYS} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IDashboardActivity} from '@dashboard/_lib/models/dashboard-activities.interface';
 
@@ -47,6 +48,13 @@ export const buildActivityDisplayText = ({
 
 	return baseText.toLowerCase().includes(actorName.toLowerCase()) ? baseText : `${baseText} ${byLabel} ${actorName}`;
 };
+
+export const isProcessLogDocumentComment = ({commentWords}: {commentWords: string[]}): boolean =>
+	commentWords.some(
+		(word) =>
+			word.startsWith('talent_acquisition.') &&
+			PROCESS_LOG_DOCUMENT_COMMENT_KEYS.has(word.slice('talent_acquisition.'.length))
+	);
 
 export const resolveActivityCommentText = ({
 	commentParts,

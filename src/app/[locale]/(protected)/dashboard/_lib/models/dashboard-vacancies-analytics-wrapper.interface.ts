@@ -1,8 +1,16 @@
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IKbSegmentedControl, InputSchema, IKbTableHead, IKbTableRow, IKbTableBodyRow} from '@bloovo/web-core/ui';
+import {
+	IKbSegmentedControl,
+	InputSchema,
+	IKbTableHead,
+	IKbTableRow,
+	IKbTableBodyRow,
+	ITranslations
+} from '@bloovo/web-core/ui';
 import {FieldValues} from 'react-hook-form';
+import {AllCitiesOrCountries} from './dashboard.type';
 
-export interface Vacancies {
+export interface IVacancies {
 	value: number;
 }
 
@@ -11,19 +19,16 @@ export interface IDashboardVacanciesAnalysisBucket {
 	key_as_string?: string;
 	doc_count?: number;
 	name: string;
-	total?: number | Vacancies;
-	filledVacancies?: Vacancies;
-	unfilledVacancies?: Vacancies;
-	totalVacancies?: Vacancies;
-	// Legacy keys
+	total?: number | IVacancies;
+	filledVacancies?: IVacancies;
+	unfilledVacancies?: IVacancies;
+	totalVacancies?: IVacancies;
 	filled_vacancies?: number;
 	unfilled_vacancies?: number;
 	closed_vacancies?: number;
 	open_vacancies?: number;
-	translations?: Record<string, {name: string}>;
+	translations?: ITranslations;
 }
-
-export type AllCitiesOrCountries = Omit<IDashboardVacanciesAnalysisBucket, 'name'> & {total: number | Vacancies};
 
 export interface IDashboardVacanciesAnalysis {
 	doc_count_error_upper_bound?: number;

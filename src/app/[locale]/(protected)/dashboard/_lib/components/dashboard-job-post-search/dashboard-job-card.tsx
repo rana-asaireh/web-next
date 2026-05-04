@@ -1,11 +1,11 @@
 import {Card, Text, Group, Badge, Stack} from '@mantine/core';
-import {DashboardJobCardProps} from '@dashboard/_lib/models/dashboard-job-post-search.interface';
+import {IDashboardJobCardProps} from '@dashboard/_lib/models/dashboard-job-post-search.interface';
 import {IconMapPin, IconCalendar} from '@tabler/icons-react';
 import {formatDate} from '@bloovo/web-core/utils';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
 import {useLocale} from 'next-intl';
 
-const DashboardJobCard = ({job, color, t}: DashboardJobCardProps): React.ReactNode => {
+const DashboardJobCard = ({job, color, t}: IDashboardJobCardProps): React.ReactNode => {
 	const locale = useLocale().toUpperCase() as LanguagesAbbreviations;
 	const {job_title, expiry_at, city, country, created_at} = job._source;
 	const cityName = city?.name_en ?? '';

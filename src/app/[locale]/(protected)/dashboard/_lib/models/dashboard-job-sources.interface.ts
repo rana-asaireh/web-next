@@ -15,10 +15,7 @@ export interface IDashboardJobSources {
 	docs: IJobSource[];
 }
 
-export interface DashboardSourceCardProps {
-	source: string;
-	count: number;
-	color?: string;
+export interface IDashboardSourceCardProps extends IJobSourceEnriched {
 	isLoading?: boolean;
 	Icon: ComponentType<IconProps>;
 }

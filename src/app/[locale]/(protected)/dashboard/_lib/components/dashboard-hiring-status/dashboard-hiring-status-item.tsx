@@ -1,6 +1,6 @@
 import React from 'react';
 import {Card, Group, Text, Box, Skeleton} from '@mantine/core';
-import {DashboardHiringStatusItemProps} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
+import {IDashboardHiringStatusItemProps} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
 
 const DashboardHiringStatusItem = ({
 	count,
@@ -8,7 +8,7 @@ const DashboardHiringStatusItem = ({
 	isLoading,
 	isUnsuccessful,
 	onClick
-}: DashboardHiringStatusItemProps): React.ReactNode => {
+}: IDashboardHiringStatusItemProps): React.ReactNode => {
 	if (isLoading) {
 		return (
 			<Card withBorder={false} radius="md" p="md" bg="gray.0">

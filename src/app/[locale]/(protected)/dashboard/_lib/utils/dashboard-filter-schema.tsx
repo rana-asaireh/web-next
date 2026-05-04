@@ -5,6 +5,7 @@ import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {IKbButton, IKbOption, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
+import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
@@ -298,7 +299,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 			searchable: true,
 			clearable: true,
 			dropdownConfig: {
-				api: '/job-post/statuses'
+				api: JOBS_API_LINKS.JOB_STATUS
 			},
 			options: ({data}): IKbOption[] => {
 				const statuses = (data as Array<ITranslatedEntity>) || [];

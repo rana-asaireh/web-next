@@ -47,13 +47,13 @@ export interface IRecruiterOption {
 	full_name: string;
 }
 
-export interface DashboardRecruiterGradientBarProps {
+export interface IDashboardRecruiterGradientBarProps {
 	item: IRecruiterConversion;
 	locale: string;
 	avgLabel: string;
 }
 
-export interface DashboardRecruiterHighlightCardProps {
+export interface IDashboardRecruiterHighlightCardProps {
 	name: string;
 	label: string;
 	bg: string;

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Card, Grid, Group, Box, Stack, Title} from '@mantine/core';
 import {KbInputsRenderer, KbNoResult} from '@bloovo/web-core/ui';
-import {DashboardHiringStatusSectionProps} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
+import {IDashboardHiringStatusSectionProps} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
 import {getDashboardHiringStatusTemplateSchema} from '@dashboard/_lib/utils/dashboard-hiring-status-schema';
 import DashboardHiringStatusItem from './dashboard-hiring-status-item';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
@@ -16,7 +16,7 @@ const DashboardHiringStatusSection = ({
 	noResultsLabel,
 	stageTemplatePlaceholder,
 	onBucketClick
-}: DashboardHiringStatusSectionProps): React.ReactNode => {
+}: IDashboardHiringStatusSectionProps): React.ReactNode => {
 	const templateSchema = getDashboardHiringStatusTemplateSchema({
 		fieldName,
 		placeholder: stageTemplatePlaceholder,

@@ -14,6 +14,7 @@ export const ADMIN_DASHBOARD_ROUTES = {
 	ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS: '/admin/dashboard/job-analytics/vacancy-details',
 	ADMIN_DASHBOARD_RECRUITER_CONVERSIONS: '/admin/dashboard/job-analytics/recruiter-conversions'
 };
+
 export const DASHBOARD_ROUTES = {
 	DASHBOARD: (user?: IUserFullData, websiteSettings?: IWebsiteSettings): string => {
 		if (isAllowedToAccessDashboardJobAnalytics({user, websiteSettings})) {
@@ -27,25 +28,32 @@ export const DASHBOARD_ROUTES = {
 	TOP_KEYWORDS_SEARCH: (userType?: UserType | undefined): string => {
 		switch (userType) {
 			case USER_TYPE.ADMIN:
-				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH;
 			default:
-				return '/admin/dashboard/job-analytics/top-key-words-searched';
+				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_TOP_KEYWORDS_SEARCH;
 		}
 	},
 	VACANCIES_ANALYTICS_DETAILS: (userType?: UserType | undefined): string => {
 		switch (userType) {
 			case USER_TYPE.ADMIN:
-				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS;
 			default:
-				return '/admin/dashboard/job-analytics/vacancy-details';
+				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_VACANCIES_ANALYTICS_DETAILS;
 		}
 	},
 	RECRUITER_CONVERSIONS: (userType?: UserType | undefined): string => {
 		switch (userType) {
 			case USER_TYPE.ADMIN:
-				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_RECRUITER_CONVERSIONS;
 			default:
-				return '/admin/dashboard/job-analytics/recruiter-conversions';
+				return ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_RECRUITER_CONVERSIONS;
 		}
 	}
+};
+
+export const TALENT_ACQUISITION_ROUTES = {
+	CANDIDATE_PROFILE: (id: string): string => `/admin/talent-acquisition/candidate-search/profile/${id}`,
+	APPLICATION_DETAILS: (id: string): string => `/admin/talent-acquisition/application-details/${id}`,
+	APPLICATION: (id: string): string => `/admin/talent-acquisition/application/${id}`
+};
+
+export const JOB_PUBLIC_ROUTES = {
+	JOB_DETAILS: (id: string): string => `/jobs/details/${id}`
 };

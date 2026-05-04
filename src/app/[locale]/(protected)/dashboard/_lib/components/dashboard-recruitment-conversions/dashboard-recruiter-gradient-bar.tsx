@@ -1,5 +1,5 @@
 import {Box, Flex, Stack, Text} from '@mantine/core';
-import {DashboardRecruiterGradientBarProps} from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
+import {IDashboardRecruiterGradientBarProps} from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
 import {
 	getRecruiterBarBgColor,
 	getRecruiterBarTextColor,
@@ -14,7 +14,7 @@ const DashboardRecruiterGradientBar = ({
 	item,
 	locale,
 	avgLabel
-}: DashboardRecruiterGradientBarProps): React.ReactNode => {
+}: IDashboardRecruiterGradientBarProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const {dir} = useDirection();
 	const isRTL = dir === 'rtl';

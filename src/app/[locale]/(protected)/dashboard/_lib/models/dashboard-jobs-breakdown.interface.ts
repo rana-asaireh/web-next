@@ -55,24 +55,18 @@ export interface IJobDetailStat {
 	is_hidden: boolean;
 }
 
-export interface StatConfig {
+export interface IStatConfig {
 	titleKey: string;
 	icon: TablerIcon;
 	getValue: (data: IDashboardJobBreakdown) => number;
 }
 
-export interface DashboardJobDetailsProps {
+export interface IDashboardJobDetailsProps {
 	isEditMode?: boolean;
 	stats: IJobDetailStat[];
 	components?: IDashboardComponent[];
 	reorderStats: (activeId: string, overId: string) => void;
 	toggleStatVisibility: (key: string) => void;
-}
-
-export interface DashboardJobDetailStatProps {
-	label: string;
-	icon: TablerIcon;
-	getValue: (data: IDashboardJobBreakdown) => number;
 }
 
 export interface IUseDashboardJobDetailsLayout {
@@ -95,7 +89,7 @@ export interface IUseDashboardJobDetailsModal {
 
 export interface IDashboardJobDetailsViewProps {
 	stats: IJobDetailStat[];
-	statConfigs: Record<string, StatConfig>;
+	statConfigs: Record<string, IStatConfig>;
 	data: IDashboardJobBreakdown | undefined;
 	isLoading: boolean;
 	modalState: IModalActiveState | null;

@@ -7,7 +7,7 @@ import {useDashboardOffers} from '@dashboard/_lib/hooks/use-dashboard-offers';
 import {IconFileText} from '@tabler/icons-react';
 import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
 import DashboardAnalyticsModal from '@dashboard/_lib/components/dashboard-analytics-modal/dashboard-analytics-modal';
-import {offersSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/offers-schema';
+import {offersSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-offers-modal';
 import {IDashboardAnalyticsModalParams} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import {withColor} from '@core-adapter/_lib/utils/icon';
 

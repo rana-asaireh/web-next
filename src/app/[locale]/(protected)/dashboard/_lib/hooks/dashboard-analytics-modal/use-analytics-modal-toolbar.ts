@@ -5,6 +5,7 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {mapDropdownOptions} from '@dashboard/_lib/utils/dashboard-analytics-modal';
 import {MODAL_SEARCH_FIELD} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
+import {DASHBOARD_API} from '@dashboard/_lib/constants/dashboard-api.constants';
 import {
 	IUseAnalyticsModalToolbarArgs,
 	IUseAnalyticsModalToolbar,
@@ -44,9 +45,7 @@ export const useAnalyticsModalToolbar = ({
 
 		if (isDropdown) {
 			const api =
-				typeof search.api === 'function'
-					? search.api(params)
-					: search.api || '/dashboard/jobs-titles?limit=200';
+				typeof search.api === 'function' ? search.api(params) : search.api || DASHBOARD_API.JOBS_TITLES_DEFAULT;
 
 			return {
 				name: MODAL_SEARCH_FIELD,

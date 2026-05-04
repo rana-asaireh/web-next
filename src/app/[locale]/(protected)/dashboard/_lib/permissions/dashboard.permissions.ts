@@ -91,11 +91,8 @@ export const DASHBOARD_PERMISSIONS = {
 				}) ||
 				hasPermissions({
 					userPermissions: user.permissions ?? [],
-					requiredPermissions: [USER_PERMISSIONS.DASHBOARD_VIEW]
-				}) ||
-				hasPermissions({
-					userPermissions: user.permissions ?? [],
 					requiredPermissions: [
+						USER_PERMISSIONS.DASHBOARD_VIEW,
 						USER_PERMISSIONS.DASHBOARD_SHOW_MY_JOBS,
 						...ADMIN_DASHBOARD_JOB_ANALYTICS_PERMISSIONS_PAGE
 					]

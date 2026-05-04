@@ -3,6 +3,7 @@ import {IconEye} from '@tabler/icons-react';
 import {Center} from '@mantine/core';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
+import {TALENT_ACQUISITION_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {
 	IDashboardAnalyticsModalSchema,
 	IDashboardAnalyticsModalParams,
@@ -10,9 +11,9 @@ import {
 	IDashboardModalMapped,
 	IDashboardModalResponse
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
-import {IRawApiData} from '@dashboard/_lib/models/common.types';
+import {RawApiData} from '@dashboard/_lib/models/dashboard.type';
 
-import {toRecord, getTranslation, formatDashboardValue} from './dashboard-schemas-shared-methods';
+import {ensureSafeObject, getTranslation, formatDashboardValue} from './dashboard-modals-shared-methods';
 import {resolveDashboardTitle} from '@dashboard/_lib/utils/dashboard';
 
 export const lastStageStatusSchema: IDashboardAnalyticsModalSchema = {
@@ -44,7 +45,9 @@ export const lastStageStatusSchema: IDashboardAnalyticsModalSchema = {
 						<KbCardActionButton
 							icon={IconEye}
 							color="primary"
-							onClick={() => window.open(`/admin/talent-acquisition/application/${row._id}`, '_blank')}
+							onClick={() =>
+								window.open(TALENT_ACQUISITION_ROUTES.APPLICATION(row._id as string), '_blank')
+							}
 						/>
 					</Center>
 				) : (
@@ -73,7 +76,7 @@ export const lastStageStatusSchema: IDashboardAnalyticsModalSchema = {
 		locale: string,
 		_t: (key: string) => string
 	): IDashboardModalMapped => {
-		const docs = (raw?.docs ?? []) as IRawApiData[];
+		const docs = (raw?.docs ?? []) as RawApiData[];
 
 		return {
 			rows: docs.map((doc) => {
@@ -83,7 +86,7 @@ export const lastStageStatusSchema: IDashboardAnalyticsModalSchema = {
 					job_number: ((doc.job_post_number ?? doc.job_number) as string) ?? '',
 					job_title:
 						(translations.title as string) ??
-						(toRecord(doc.basic_details).title as string) ??
+						(ensureSafeObject(doc.basic_details).title as string) ??
 						(doc.job_title as string) ??
 						'',
 					job_total_candidates: formatDashboardValue(
