@@ -27,8 +27,8 @@ const PublicJobsPage = (props: {searchParams: Promise<Record<string, string | st
 				<Grid.Col span={{base: 12, md: 4}}>
 					<KbPrimaryFilterCardWrapper
 						filterSchema={filterSchema}
-						apiLink={JOBS_API_LINKS.PUBLIC_JOBS_LIST}
-						searchParamsUrl={searchParams}
+						apiLink={JOBS_API_LINKS.PUBLIC_JOBS_LIST_BASE}
+						searchParamsUrl={{...searchParams, public_jobs: 'true'}}
 					/>
 				</Grid.Col>
 			)}

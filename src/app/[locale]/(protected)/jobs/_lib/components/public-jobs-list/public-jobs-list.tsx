@@ -23,9 +23,9 @@ const PublicJobsList = ({
 }): React.ReactNode => {
 	const {userLightData} = useCurrentUserContext();
 	const isAuthenticated = !!userLightData?.accessToken;
-	const queryString = convertSearchParamsToQueryString({searchParams});
+	const extraParams = convertSearchParamsToQueryString({searchParams}).replace('?', '&');
 	const {data, isLoading, error} = useKbFetch<IPublicJobSearchResponse>({
-		url: `${JOBS_API_LINKS.PUBLIC_JOBS_LIST}${queryString.startsWith('?') ? queryString.replace('?', '&') : queryString}`
+		url: `${JOBS_API_LINKS.PUBLIC_JOBS_LIST}${extraParams}`
 	});
 	const dataHits = data?.hits;
 	const jobs = dataHits?.hits || [];
