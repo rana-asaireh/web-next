@@ -59,7 +59,10 @@ const baseColumns: IModalColumnDef[] = [
 						icon={IconEye}
 						color="primary"
 						onClick={() =>
-							window.open(TALENT_ACQUISITION_ROUTES.CANDIDATE_PROFILE(row._jobseeker_id), '_blank')
+							window.open(
+								TALENT_ACQUISITION_ROUTES.CANDIDATE_PROFILE(row._jobseeker_id as string),
+								'_blank'
+							)
 						}
 					/>
 				</Center>
@@ -76,7 +79,10 @@ const baseColumns: IModalColumnDef[] = [
 						icon={IconEye}
 						color="primary"
 						onClick={() =>
-							window.open(TALENT_ACQUISITION_ROUTES.APPLICATION_DETAILS(row._application_id), '_blank')
+							window.open(
+								TALENT_ACQUISITION_ROUTES.APPLICATION_DETAILS(row._application_id as string),
+								'_blank'
+							)
 						}
 					/>
 				</Center>
