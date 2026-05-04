@@ -15,10 +15,6 @@ export interface IEmailTemplateVariable {
 	_id: string;
 	name: string;
 	description: string;
-	deleted: boolean;
-	__v: number;
-	created_at: string;
-	updated_at: string;
 }
 export interface ICommonEmailStatuses {
 	email_enabled: boolean;
@@ -151,6 +147,7 @@ export interface IUseSelectedTemplate {
 	isAddTemplateMode: boolean;
 	setSelectedTemplate: (template: IEmailTemplate | null) => void;
 	handleTemplateSelect: (template: IEmailTemplate) => void;
+	syncSelectedTemplate: (templates: IEmailTemplate[]) => void;
 	clearSelectedTemplate: () => void;
 	handleAddTemplate: () => void;
 	stopCreating: () => void;

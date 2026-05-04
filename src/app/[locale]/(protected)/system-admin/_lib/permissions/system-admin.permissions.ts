@@ -4,14 +4,21 @@ import {isSystemAdmin} from '@users/_lib/utils/user-type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const SYSTEM_ADMIN_PERMISSIONS = {
-	canViewWebsiteSettingsTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewWebsiteSettingsTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM],
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
-	canViewTechnicalSupportTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewTechnicalSupportTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
-	canViewCurrencyRateTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewCurrencyRateTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canCreateCurrencyExchange: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canUpdateCurrencyExchange: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewEditLandingPageTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]

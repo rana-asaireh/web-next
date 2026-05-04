@@ -30,6 +30,7 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  * @param page - Current page number for pagination
  * @param pages - Total number of pages available
  * @param isLoading - Loading state indicator
+ * @param additionalParams - additional parameters as a record of string arrays to be added to the query URL.
  * @param totalDocs - Number of documents/items in the current result set
  * @param contentLoading - Custom loading component for the content area
  * @param numberOfCards - Number of loading cards to display during loading state
@@ -52,6 +53,10 @@ import KbPrimaryListPageLoading from '@theme/_lib/components/kb-primary-list-lay
  *  isLoading={loading}
  *  totalDocs={docs.length}
  *  searchCustomConfigs={{ customSearchKey: 'query' }}
+ *  additionalParams={{
+ * 		type: ['CourseApplication'],
+ * 		is_graduate: ['true']
+ * }}
  * >
  *  <ItemList items={items} />
  * </KbPrimaryListLayout>
@@ -76,11 +81,12 @@ const KbPrimaryListLayout = ({
 	searchCustomConfigs,
 	customPageKey = 'page',
 	numberOfLoadingActions,
-	updateOnSubmit
+	updateOnSubmit,
+	additionalParams
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 
-	const searchParamsUrl: Record<string, string[]> = {};
+	let searchParamsUrl: Record<string, string[]> = {};
 
 	if (searchParams) {
 		for (const [key, value] of searchParams.entries()) {
@@ -91,7 +97,10 @@ const KbPrimaryListLayout = ({
 			}
 		}
 	}
-
+	searchParamsUrl = {
+		...searchParamsUrl,
+		...additionalParams
+	};
 	const queryString = convertSearchParamsToQueryString({
 		searchParams: searchParamsUrl
 	});
@@ -137,7 +146,13 @@ const KbPrimaryListLayout = ({
 			)}
 			{!!pages && !!page && (
 				<Flex justify="flex-end" mt="auto" pt="md">
-					<KbPagination page={page} pages={pages} queryString={queryString} customPageKey={customPageKey} />
+					<KbPagination
+						page={page}
+						pages={pages}
+						queryString={queryString}
+						customPageKey={customPageKey}
+						keysToRevalidate={searchResetConfig?.keysToRevalidate}
+					/>
 				</Flex>
 			)}
 			{error?.message && (

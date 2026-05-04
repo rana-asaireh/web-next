@@ -9,6 +9,7 @@ import {buildRowData, extractHeaders} from '@settings/_lib/utils/offer-settings/
 import {HEADER_ARABIC_MAPPING, HEADER_MAPPING} from '@settings/_lib/constants/offer-settings.constant';
 import {ISalaryScaleDownloadImportReturn} from '@settings/_lib/models/offer-settings/salary-scale.interface';
 import {useDisclosure} from '@mantine/hooks';
+import {GET_FILE_URL} from '@files/_lib/constants/apis';
 
 export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn => {
 	const {setErrors, error, resetErrors} = useError();
@@ -23,7 +24,7 @@ export const useSalaryScaleDownloadImport = (): ISalaryScaleDownloadImportReturn
 
 		try {
 			const {file_key} = (await kbFetch(SALARY_SCALE_API_LINKS.BULK_SALARY_SCALE_TEMPLATE)) as {file_key: string};
-			const fileBlob = await kbFetch<Blob>(SALARY_SCALE_API_LINKS.BULK_SALARY_SCALE_TEMPLATE_FILE({file_key}));
+			const fileBlob = await kbFetch<Blob>(GET_FILE_URL({file_key}));
 			downloadBlob({blob: fileBlob, name: 'Salary_Scale_Structure_Template'});
 		} catch (error) {
 			setErrors(error as Error);

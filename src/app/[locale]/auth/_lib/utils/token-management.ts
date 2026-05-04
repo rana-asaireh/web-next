@@ -1,12 +1,9 @@
 import {setUserDataStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
-import {
-	IUserFullData,
-	IUserLightData
-} from '@users/_lib/models/user-data.interface';
+import {IUserFullData, IUserLightData} from '@users/_lib/models/user-data.interface';
 import {handleRefreshToken} from '@auth/_lib/utils/refresh-token';
 import {setCurrentUser} from '@users/_lib/utils/users-management';
-import {getLocalStorage} from '@bloovo/web-core/utils';
+import {getLocalStorage, getSessionStorage} from '@bloovo/web-core/utils';
 
 /**
  * Re-sends the fetch request after refreshing the access token.
@@ -17,7 +14,7 @@ import {getLocalStorage} from '@bloovo/web-core/utils';
  * @returns {Promise<Response>} - A Promise that resolves to the fetch response.
  */
 let refreshTokenInProgress = false;
-let refreshTokenPromise: Promise<IUserLightData | undefined>;
+let refreshTokenPromise: Promise<(IUserLightData | undefined) | Error>;
 export const refreshTokenSendFetchRequest = async ({
 	fetchUrl,
 	fetchOptions,
@@ -30,7 +27,11 @@ export const refreshTokenSendFetchRequest = async ({
 	if (!refreshTokenInProgress) {
 		refreshTokenInProgress = true;
 		refreshTokenPromise = handleRefreshToken();
-		currentUser = await refreshTokenPromise;
+		const refreshTokenApiResponse = await refreshTokenPromise;
+		if (refreshTokenApiResponse?.hasOwnProperty('message')) {
+			throw refreshTokenApiResponse;
+		}
+		currentUser = refreshTokenApiResponse as IUserLightData | undefined;
 		if (currentUser?.accessToken) {
 			await setNewTokenCookieAndLocalStorage({
 				userData: currentUser
@@ -45,7 +46,11 @@ export const refreshTokenSendFetchRequest = async ({
 		}
 	} else {
 		// if token is being refreshed wait for it to finish then use the new token and return a new fetch request
-		const currentUser = await refreshTokenPromise;
+		const refreshTokenApiResponse = await refreshTokenPromise;
+		if (refreshTokenApiResponse?.hasOwnProperty('message')) {
+			throw refreshTokenApiResponse;
+		}
+		const currentUser = refreshTokenApiResponse as IUserLightData | undefined;
 
 		return updateFetchHeadersAndResendRequest({
 			fetchOptions,
@@ -80,17 +85,13 @@ const updateFetchHeadersAndResendRequest = ({
 };
 
 // Sets the user data with new tokens in both cookies and local storage.
-const setNewTokenCookieAndLocalStorage = async ({
-	userData
-}: {
-	userData: IUserLightData;
-}): Promise<void> => {
+const setNewTokenCookieAndLocalStorage = async ({userData}: {userData: IUserLightData}): Promise<void> => {
 	await setCurrentUser({
 		userData,
-		remember: !!userData
+		remember: !!userData?.rememberMe
 	});
 	// Update local storage to sync with angular project
-	const currentUserStorage = getLocalStorage({name: 'user'}) as {
+	const currentUserStorage = (getLocalStorage({name: 'user'}) || getSessionStorage({name: 'user'})) as {
 		user: IUserFullData;
 	};
 

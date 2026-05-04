@@ -20,10 +20,7 @@ export const IMAGE_MIME_TYPES = [
 	'image/jfif',
 	'image/pjpeg',
 	'image/pjp',
-	'image/bmp',
-	'image/cur',
-	'image/tif',
-	'image/tiff'
+	'image/bmp'
 ];
 
 export const STANDARD_DATE_FORMAT = 'YYYY-MM-DD';

@@ -10,7 +10,6 @@ import {redirectToDefaultPage} from '@auth/_lib/utils/routes-management';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
-import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 import {USER_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 
 /**
@@ -99,7 +98,7 @@ export const getMainHeaderUserMenuItems = ({
 	// 3. Delegation feature is enabled
 	// Note: If user is delegated, menu shows "back to my account" option even with no other delegations
 	const showDelegationMenu = !isJobseeker && (!!delegationUsers?.length || isDelegated) && isDelegationFeatureEnabled;
-	const showGoToSystem = isAdminUser && isPublicPage;
+	const showGoToSystem = !isJobseeker && isPublicPage;
 	const showSettings = (isJobseeker && isProfileCompleted) || isAdminUser;
 
 	return [
@@ -110,7 +109,6 @@ export const getMainHeaderUserMenuItems = ({
 						label: isJobseeker ? t('switch_to_admin') : t('switch_to_jobseeker'),
 						icon: <IconEyeFilled {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
 						onClick: () => {
-							broadcast('user-type-change');
 							switchUser();
 						}
 					}
@@ -129,7 +127,6 @@ export const getMainHeaderUserMenuItems = ({
 											key: 'mainAccount',
 											label: t('back_to_my_account'),
 											onClick: () => {
-												broadcast('delegation-change', {userId});
 												delegateUser({});
 											},
 											highlighted: true

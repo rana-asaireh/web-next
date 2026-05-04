@@ -13,10 +13,12 @@ import {CANDIDATE_ROUTES} from '@search/_lib/constants/routes.constants';
 import {KbNoResultWrapper} from '@bloovo/web-core/ui';
 import {KbBack} from '@core-adapter/_lib/components/kb-back/kb-back';
 import {updateSearchParamsWithValidLimit, convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 const CandidateSearchList = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const t = useTranslations('search');
-	const candidateListFilterSchema = getCandidateListFilterSchema({t});
+	const {settings} = useWebsiteSettings();
+	const candidateListFilterSchema = getCandidateListFilterSchema({t, settings: settings!});
 	const searchParams = updateSearchParamsWithValidLimit({
 		searchParams: use(props.searchParams)
 	});

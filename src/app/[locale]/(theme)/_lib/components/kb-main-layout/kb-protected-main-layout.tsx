@@ -14,6 +14,7 @@ import KbTestingModeBanner from '@theme/_lib/components/kb-main-layout/kb-testin
 import KbMainHeader from '@theme/_lib/components/kb-main-header/kb-main-header';
 import KbMainFooter from '@theme/_lib/components/kb-main-footer/kb-main-footer';
 import KbMainSideNavigationLinks from '@theme/_lib/components/kb-main-layout/kb-main-side-navigation-links/kb-main-side-navigation-links';
+import {SocketProvider} from '@providers/socket-provider';
 
 /** * KbProtectedMainLayout is a layout component that wraps protected pages
  * with a common layout structure including header, footer, and side navigation.
@@ -43,46 +44,48 @@ const KbProtectedMainLayout: React.FC<IKbMainLayoutProps> = ({children, subItems
 	const {ref: headerRef, height: headerHeight} = useElementSize();
 
 	return (
-		<AppShell
-			bg={LAYOUT_COLORS.BODY_BG}
-			header={{height: bannersHeight + headerHeight}}
-			navbar={navbarConfiguration}
-			transitionDuration={500}
-			transitionTimingFunction="ease-in-out"
-		>
-			<AppShell.Header>
-				<Box ref={bannersRef}>
-					<KbMaintenanceBanner />
-					{<KbTestingModeBanner />}
-				</Box>
-				<Container fluid ref={headerRef}>
-					<KbMainHeader sideNavList={sideNavList} opened={isNavbarOpened} toggle={toggle} />
-				</Container>
-			</AppShell.Header>
-			{!!sideNavList?.length && (
-				<AppShell.Navbar w="84" zIndex={1}>
-					<KbMainSideNavigationLinks
-						isNavbarOpened={isNavbarOpened}
-						navList={sideNavList}
-						subItems={subItems}
-					/>
-				</AppShell.Navbar>
-			)}
-			<AppShell.Main bg="body">
-				<Container fluid m="0" p="md">
-					{children}
-				</Container>
-			</AppShell.Main>
-			<AppShell.Footer
-				py={{base: 'xs', md: 'md', lg: 'lg'}}
-				px={{base: 'xs', md: 'md'}}
-				zIndex={2}
-				bd="none"
-				pos="relative"
+		<SocketProvider>
+			<AppShell
+				bg={LAYOUT_COLORS.BODY_BG}
+				header={{height: bannersHeight + headerHeight}}
+				navbar={navbarConfiguration}
+				transitionDuration={500}
+				transitionTimingFunction="ease-in-out"
 			>
-				<KbMainFooter />
-			</AppShell.Footer>
-		</AppShell>
+				<AppShell.Header>
+					<Box ref={bannersRef}>
+						<KbMaintenanceBanner />
+						{<KbTestingModeBanner />}
+					</Box>
+					<Container fluid ref={headerRef}>
+						<KbMainHeader sideNavList={sideNavList} opened={isNavbarOpened} toggle={toggle} />
+					</Container>
+				</AppShell.Header>
+				{!!sideNavList?.length && (
+					<AppShell.Navbar w="84" zIndex={1}>
+						<KbMainSideNavigationLinks
+							isNavbarOpened={isNavbarOpened}
+							navList={sideNavList}
+							subItems={subItems}
+						/>
+					</AppShell.Navbar>
+				)}
+				<AppShell.Main bg="body">
+					<Container fluid m="0" p="md">
+						{children}
+					</Container>
+				</AppShell.Main>
+				<AppShell.Footer
+					py={{base: 'xs', md: 'md', lg: 'lg'}}
+					px={{base: 'xs', md: 'md'}}
+					zIndex={2}
+					bd="none"
+					pos="relative"
+				>
+					<KbMainFooter />
+				</AppShell.Footer>
+			</AppShell>
+		</SocketProvider>
 	);
 };
 

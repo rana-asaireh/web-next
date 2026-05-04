@@ -8,6 +8,7 @@ import {useOfferRequisitionClick} from '@settings/_lib/hooks/offer-requisition/u
 import {OfferRequisitionApprovers} from '@settings/_lib/models/offer-requisition.type';
 import useOfferRequisition from '@settings/_lib/hooks/offer-requisition/use-offer-requisition';
 import {FieldValues, UseFormReturn} from 'react-hook-form';
+import {KbButton} from '@bloovo/web-core/ui';
 
 const OfferRequisitionCards = ({
 	type,
@@ -49,6 +50,16 @@ const OfferRequisitionCards = ({
 				opened={opened}
 				modalSchema={offerRequisitionModalSchema}
 				isModalFooterDisabled={loading}
+				additionalFooterChildren={
+					<KbButton
+						schema={{
+							label: t('cancel'),
+							variant: 'light',
+							fullWidth: false
+						}}
+						onClick={close}
+					/>
+				}
 				setOpened={close}
 				onSubmitClick={handleConfirm}
 				onCloseModal={handleCancel}

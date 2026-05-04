@@ -3,7 +3,7 @@ import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
 import {IUserApiResponse} from '@users/_lib/models/user.interface';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {handleUserStateUpdate} from '@users/_lib/utils/user-switch';
-import {useRouter} from 'next/navigation';
+import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 
 /**
  * Custom hook for handling user delegation functionality.
@@ -19,7 +19,7 @@ export const useUserDelegation = (): {
 	delegateUser: ({userId}: {userId?: string}) => Promise<void>;
 } => {
 	const {userLightData} = useCurrentUserContext();
-	const router = useRouter();
+	const {settings} = useWebsiteSettings();
 	/**
 	 * Switches to a delegated user account or returns to main account.
 	 * - If userId is provided: delegates to that specific user account
@@ -39,7 +39,7 @@ export const useUserDelegation = (): {
 		await handleUserStateUpdate({
 			userSwitchResponse: apiResponse,
 			currentUserData: userLightData,
-			router
+			websiteSettings: settings!
 		});
 	};
 

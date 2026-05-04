@@ -880,17 +880,28 @@
 				}
 			}
 		},
-      {
-        "key": "graduates_search",
-        "translations": {
-          "AR": {
-            "name": "البحث عن الخريجين"
-          },
-          "EN": {
-            "name": "Graduates Search"
-          }
-        }
-      },
+		{
+			"key": "graduates_search",
+			"translations": {
+				"AR": {
+					"name": "البحث عن الخريجين"
+				},
+				"EN": {
+					"name": "Graduates Search"
+				}
+			}
+		},
+		{
+			"key": "graduates_search",
+			"translations": {
+				"AR": {
+					"name": "البحث عن الخريجين"
+				},
+				"EN": {
+					"name": "Graduates Search"
+				}
+			}
+		},
 		{
 			"key": "granted_users",
 			"translations": {
@@ -1013,6 +1024,17 @@
 			}
 		},
 		{
+			"key": "technical_support",
+			"translations": {
+				"AR": {
+					"name": "الدعم الفني"
+				},
+				"EN": {
+					"name": "Technical Support"
+				}
+			}
+		},
+		{
 			"key": "companies",
 			"translations": {
 				"AR": {
@@ -1044,28 +1066,39 @@
 					"name": "Courses"
 				}
 			}
-      },
-	  {
-		"key": "benefits_and_deductions",
-		"translations": {
-		  "AR": {
-			"name": "المزايا والخصومات"
-		  },
-		  "EN": {
-			"name": "Benefits and Deductions"
-		  }
+		},
+		{
+			"key": "benefits_and_deductions",
+			"translations": {
+				"AR": {
+					"name": "المزايا والخصومات"
+				},
+				"EN": {
+					"name": "Benefits and Deductions"
+				}
+			}
+		},
+		{
+			"key": "alert_templates",
+			"translations": {
+				"AR": {
+					"name": "قوالب الإشعارات"
+				},
+				"EN": {
+					"name": "Alert Templates"
+				}
+			}
+		},
+		{
+			"key": "currency_exchange",
+			"translations": {
+				"AR": {
+					"name": "صرف العملات"
+				},
+				"EN": {
+					"name": "Currency Exchange"
+				}
+			}
 		}
-      },
-      {
-        "key": "alert_templates",
-        "translations": {
-          "AR": {
-            "name": "قوالب الإشعارات"
-          },
-          "EN": {
-            "name": "Alert Templates"
-          }
-        }
-	  }
 	]
 }

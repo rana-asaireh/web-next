@@ -7,13 +7,15 @@ import {getRequisitionApproversCounterSchema} from '@settings/_lib/utils/requisi
 import {FieldValues} from 'react-hook-form';
 import {useTranslations} from 'next-intl';
 import {OfferRequisitionApprovers} from '@settings/_lib/models/offer-requisition.type';
+import {useState} from 'react';
 import useOfferRequisitionActions from './use-offer-requisition-actions';
 
 const useOfferRequisition = (): IUseOfferRequisition => {
 	const t = useTranslations('offer_requisition');
 	const searchParams = useSearchParams();
 	const inRange = searchParams.get('inRange') === 'true';
-	const {onSubmit} = useOfferRequisitionActions({});
+	const {onSubmit, isSubmitting} = useOfferRequisitionActions({});
+	const [pendingApproversFirst, setPendingApproversFirst] = useState<boolean | null>(null);
 
 	const {data: offerRequisitionData, isLoading} = useKbFetch<IOfferRequisition>({
 		url: OFFERS_SETTINGS_API_LINKS.GET_OFFER_REQUISITION
@@ -58,6 +60,33 @@ const useOfferRequisition = (): IUseOfferRequisition => {
 		});
 	};
 
+	const isConfirmationModalOpened = pendingApproversFirst !== null;
+
+	const closeConfirmationModal = () => {
+		if (isSubmitting) {
+			return;
+		}
+
+		setPendingApproversFirst(null);
+	};
+
+	const onApprovalFlowSelectionClick = ({approversFirst}: {approversFirst: boolean}) => {
+		if (approvers_first === approversFirst) {
+			return;
+		}
+
+		setPendingApproversFirst(approversFirst);
+	};
+
+	const onConfirmApprovalFlowChange = async () => {
+		if (pendingApproversFirst === null) {
+			return;
+		}
+
+		await onApprovalFlowItemClick({approversFirst: pendingApproversFirst});
+		setPendingApproversFirst(null);
+	};
+
 	/* 
 	   Card selection/highlight logic
 	 */
@@ -86,6 +115,11 @@ const useOfferRequisition = (): IUseOfferRequisition => {
 		inRange,
 		offerRequisitionData,
 		isLoading,
+		isApprovalFlowSubmitting: isSubmitting,
+		isConfirmationModalOpened,
+		closeConfirmationModal,
+		onApprovalFlowSelectionClick,
+		onConfirmApprovalFlowChange,
 		onApprovalFlowItemClick,
 		getCardHighlightState
 	};
