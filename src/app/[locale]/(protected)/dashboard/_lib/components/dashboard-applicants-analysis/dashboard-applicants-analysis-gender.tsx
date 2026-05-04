@@ -4,7 +4,7 @@ import {useTranslations} from 'next-intl';
 import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
 import {IconGenderFemale, IconGenderMale} from '@tabler/icons-react';
 import {IDashboardApplicantsAnalysisGenderProps} from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
-import {withColor} from '@core-adapter/_lib/utils/icon';
+import {iconWithColor} from '@core-adapter/_lib/utils/icon';
 
 const DashboardApplicantsAnalysisGender = ({
 	malePercentage,
@@ -14,8 +14,8 @@ const DashboardApplicantsAnalysisGender = ({
 }: IDashboardApplicantsAnalysisGenderProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const hasData = malePercentage > 0 || femalePercentage > 0 || notSpecifiedPercentage > 0;
-	const MaleIcon = withColor(IconGenderMale, 'var(--mantine-color-indigo-6)');
-	const FemaleIcon = withColor(IconGenderFemale, 'var(--mantine-color-pink-6)');
+	const MaleIcon = iconWithColor(IconGenderMale, 'var(--mantine-color-indigo-6)');
+	const FemaleIcon = iconWithColor(IconGenderFemale, 'var(--mantine-color-pink-6)');
 
 	return (
 		<Card shadow="sm" p="0" radius="md" h="100%">

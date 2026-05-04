@@ -4,7 +4,7 @@ import {IDashboardSourceCardProps} from '@dashboard/_lib/models/dashboard-job-so
 const DashboardSourceCard = ({
 	source,
 	count,
-	Icon,
+	icon: Icon,
 	color = 'primary',
 	isLoading
 }: IDashboardSourceCardProps): React.ReactNode => {

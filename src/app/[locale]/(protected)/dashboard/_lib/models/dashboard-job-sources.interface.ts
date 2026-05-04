@@ -17,7 +17,6 @@ export interface IDashboardJobSources {
 
 export interface IDashboardSourceCardProps extends IJobSourceEnriched {
 	isLoading?: boolean;
-	Icon: ComponentType<IconProps>;
 }
 
 export interface IUseDashboardJobSources {

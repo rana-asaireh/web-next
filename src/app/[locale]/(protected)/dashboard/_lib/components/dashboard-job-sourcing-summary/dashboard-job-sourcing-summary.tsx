@@ -20,7 +20,7 @@ const DashboardJobSourcingSummary = (): React.ReactNode => {
 					<DashboardSourceCard
 						source={resolveSourceLabel({source: enrichedSource.source, t})}
 						count={enrichedSource.count}
-						Icon={enrichedSource.icon}
+						icon={enrichedSource.icon}
 						color={enrichedSource.color}
 						isLoading={isLoading}
 					/>
