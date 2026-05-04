@@ -1,13 +1,13 @@
 import {Paper, Group, ThemeIcon, Stack, Text, Skeleton} from '@mantine/core';
-import {DashboardSourceCardProps} from '@dashboard/_lib/models/dashboard-job-sources.interface';
+import {IDashboardSourceCardProps} from '@dashboard/_lib/models/dashboard-job-sources.interface';
 
 const DashboardSourceCard = ({
 	source,
 	count,
-	Icon,
+	icon: Icon,
 	color = 'primary',
 	isLoading
-}: DashboardSourceCardProps): React.ReactNode => {
+}: IDashboardSourceCardProps): React.ReactNode => {
 	return (
 		<Paper radius="lg" p="lg" bg="white" h="100%">
 			<Group wrap="nowrap" align="center" gap="lg">

@@ -8,7 +8,7 @@ import {useTranslations} from 'next-intl';
 import {formatNumber} from '@bloovo/web-core/utils';
 import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
 import DashboardAnalyticsModal from '@dashboard/_lib/components/dashboard-analytics-modal/dashboard-analytics-modal';
-import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/job-details-schema';
+import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-job-details-modal';
 import {
 	DASHBOARD_JOB_STATUS,
 	DASHBOARD_JOB_SECTIONS
@@ -38,8 +38,8 @@ const DashboardActiveVacanciesBreakdown = (): React.JSX.Element => {
 					title={t('filled_vacancies_v1')}
 					value={closed_vacancies?.toString()}
 					Icon={IconUserFilled}
-					colorIcon="green.6"
-					bgIcon="green.1"
+					colorIcon="blue.6"
+					bgIcon="misc.0"
 					isLoading={isLoading}
 				/>
 				<DashboardIconInfoCard
@@ -47,7 +47,7 @@ const DashboardActiveVacanciesBreakdown = (): React.JSX.Element => {
 					value={open_vacancies?.toString()}
 					Icon={IconUser}
 					colorIcon="blue.6"
-					bgIcon="blue.1"
+					bgIcon="misc.0"
 					isLoading={isLoading}
 				/>
 			</Stack>

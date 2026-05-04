@@ -17,6 +17,8 @@ import DashboardFunnelSectionTitle from '@dashboard/_lib/components/dashboard-fu
 import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
 import DashboardJobAnalyticsSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-job-analytics-skeleton';
 import {getDashboardComponentMap} from '@dashboard/_lib/utils/dashboard-component-map';
+import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
+import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
 
 const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -98,11 +100,17 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 								? {
 										[firstVisibleSection.key]: (
 											<Flex gap="sm" align="center">
-												<KbDrawerFilterWrapper
-													searchParamsUrl={searchParams}
-													filterSchema={dashboardFilterSchema}
-													apiLink=""
-												/>
+												<KbProtected
+													requiredPermissions={
+														DASHBOARD_PERMISSIONS.canFilterDashboard().requiredPermissions
+													}
+												>
+													<KbDrawerFilterWrapper
+														searchParamsUrl={searchParams}
+														filterSchema={dashboardFilterSchema}
+														apiLink=""
+													/>
+												</KbProtected>
 												<DashboardReportModal />
 											</Flex>
 										)

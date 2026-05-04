@@ -1,7 +1,7 @@
 import {Box, Text} from '@mantine/core';
-import {DashboardRecruiterHighlightCardProps} from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
+import {IDashboardRecruiterHighlightCardProps} from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
 
-const DashboardRecruiterHighlightCard = ({name, label, bg}: DashboardRecruiterHighlightCardProps): React.ReactNode => (
+const DashboardRecruiterHighlightCard = ({name, label, bg}: IDashboardRecruiterHighlightCardProps): React.ReactNode => (
 	<Box
 		px="lg"
 		py="xl"

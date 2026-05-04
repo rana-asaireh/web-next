@@ -1,16 +1,20 @@
 'use client';
 
-import {ReactNode} from 'react';
-import {Flex, Grid, Stack} from '@mantine/core';
+import React, {ReactNode} from 'react';
+import {Alert, Flex, Grid, Stack, Text, Title} from '@mantine/core';
 import DashboardDraggableWrapper from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-draggable-wrapper';
 import DashboardSortableList from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-sortable-list';
 import {rectSortingStrategy} from '@dnd-kit/sortable';
-import {Title} from '@mantine/core';
 import {DashboardLayoutProps} from '@dashboard/_lib/models/dashboard.interface';
 import {useTranslations} from 'next-intl';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {getDashboardSectionStretching, hasAccessibleSectionComponent} from '@dashboard/_lib/utils/dashboard-layout';
+import {
+	cloneWithSubComponents,
+	getDashboardComponentVisibility,
+	getDashboardSectionStretching,
+	hasAccessibleSectionComponent
+} from '@dashboard/_lib/utils/dashboard-layout';
 
 const DashboardLayout = ({
 	componentMap,
@@ -27,14 +31,26 @@ const DashboardLayout = ({
 
 	return (
 		<Stack gap="xl">
+			{isEditMode && (
+				<Alert
+					variant="light"
+					radius="sm"
+					style={{borderInlineStart: '4px solid var(--mantine-color-primary-filled)'}}
+					styles={{message: {color: 'var(--mantine-color-primary-filled)'}}}
+				>
+					{t('edit_mode_banner')}
+				</Alert>
+			)}
 			<DashboardSortableList
 				items={layout.sections}
 				onReorder={(activeId, overId) => reorderSections({activeId, overId})}
+				restrictToParent={true}
 			>
 				<Stack gap="lg">
 					{layout.sections.map(
 						({key: sectionKey, components, is_hidden: sectionIsHidden, hide_title, title}) => {
 							const allComponentsHidden = components.every((component) => component.is_hidden);
+
 							if (
 								!isEditMode &&
 								(sectionIsHidden ||
@@ -52,16 +68,18 @@ const DashboardLayout = ({
 									isEditMode={isEditMode}
 									isSection={true}
 								>
-									<Stack gap="md">
-										{!hide_title && (
-											<Flex justify="space-between" align="center">
-												<Title order={5} tt="uppercase" fw="500" c="primary">
-													{t(title)}
-												</Title>
+									<Stack>
+										{(!hide_title || sectionTitleActions?.[sectionKey]) && (
+											<Flex justify={hide_title ? 'flex-end' : 'space-between'} align="center">
+												{!hide_title && (
+													<Title order={5} tt="uppercase" fw="500" c="primary">
+														{t(title)}
+													</Title>
+												)}
 												{sectionTitleActions?.[sectionKey]}
 											</Flex>
 										)}
-										{!sectionIsHidden || isEditMode ? (
+										{(!sectionIsHidden || isEditMode) && (
 											<DashboardSortableList
 												items={components}
 												onReorder={(activeId, overId) =>
@@ -70,53 +88,78 @@ const DashboardLayout = ({
 												strategy={rectSortingStrategy}
 											>
 												<Grid align="stretch">
-													{components.map(
-														({
+													{components.map((component) => {
+														const {
 															key: componentKey,
-															is_hidden,
 															grid_col_props,
-															required_permissions
-														}) => {
-															if (!isEditMode && is_hidden) return null;
-															const isSingleComponentSection =
-																components.length === 1 && hide_title;
-															const equalSpan = getDashboardSectionStretching({
-																components,
-																isEditMode
+															components: subComponents
+														} = component;
+														const {isAccessible, isVisible} =
+															getDashboardComponentVisibility({
+																component,
+																isEditMode,
+																hasPermission
 															});
+														const isSingleComponentSection = components.length === 1;
+														const equalSpan = getDashboardSectionStretching({
+															components,
+															isEditMode,
+															hasPermission
+														});
 
-															return (
-																<Grid.Col
-																	key={componentKey}
-																	{...(grid_col_props || {span: 12})}
-																	{...(equalSpan !== null ? {span: equalSpan} : {})}
+														if (!isVisible) return null;
+
+														return (
+															<Grid.Col
+																key={componentKey}
+																{...(grid_col_props || {span: 12})}
+																{...(equalSpan !== null ? {span: equalSpan} : {})}
+															>
+																<DashboardDraggableWrapper
+																	id={componentKey}
+																	isHidden={component.is_hidden}
+																	onToggleVisibility={() =>
+																		toggleComponentVisibility({
+																			sectionId: sectionKey,
+																			componentId: componentKey
+																		})
+																	}
+																	isEditMode={isEditMode && !isSingleComponentSection}
+																	isParentSectionHidden={sectionIsHidden}
+																	disableOverlay={!!subComponents?.length}
 																>
-																	<KbProtected
-																		requiredPermissions={required_permissions}
-																	>
-																		<DashboardDraggableWrapper
-																			id={componentKey}
-																			isHidden={is_hidden}
-																			onToggleVisibility={() =>
-																				toggleComponentVisibility({
-																					sectionId: sectionKey,
-																					componentId: componentKey
-																				})
-																			}
-																			isEditMode={
-																				isEditMode && !isSingleComponentSection
+																	{isAccessible ? (
+																		<KbProtected
+																			requiredPermissions={
+																				component.required_permissions
 																			}
 																		>
-																			{componentMap[componentKey]}
-																		</DashboardDraggableWrapper>
-																	</KbProtected>
-																</Grid.Col>
-															);
-														}
-													)}
+																			{cloneWithSubComponents({
+																				componentMap,
+																				componentKey,
+																				subComponents
+																			})}
+																		</KbProtected>
+																	) : (
+																		<Flex
+																			justify="center"
+																			align="center"
+																			h="100%"
+																			p="xl"
+																			style={{minHeight: '150px'}}
+																		>
+																			<Text size="sm" c="dimmed" fs="italic">
+																				{t('no_permission_to_view')}
+																			</Text>
+																		</Flex>
+																	)}
+																</DashboardDraggableWrapper>
+															</Grid.Col>
+														);
+													})}
 												</Grid>
 											</DashboardSortableList>
-										) : null}
+										)}
 									</Stack>
 								</DashboardDraggableWrapper>
 							);

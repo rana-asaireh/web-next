@@ -33,7 +33,7 @@ const DashboardHiringStatus = ({type = 'all'}: IDashboardHiringStatusProps): Rea
 					isLoading={isHiringLoading}
 					locale={locale}
 					noResultsLabel={t('no_results_found')}
-					stageTemplatePlaceholder={t('stage_template')}
+					stageTemplatePlaceholder={t('select')}
 					onBucketClick={(bucket) => handleBucketClick(bucket, 'current')}
 				/>
 			)}
@@ -46,7 +46,7 @@ const DashboardHiringStatus = ({type = 'all'}: IDashboardHiringStatusProps): Rea
 					isLoading={isLastStageLoading}
 					locale={locale}
 					noResultsLabel={t('no_results_found')}
-					stageTemplatePlaceholder={t('stage_template')}
+					stageTemplatePlaceholder={t('select')}
 					onBucketClick={(bucket) => handleBucketClick(bucket, 'last')}
 				/>
 			)}

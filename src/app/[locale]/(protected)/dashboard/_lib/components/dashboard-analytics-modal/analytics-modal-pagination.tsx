@@ -1,33 +1,17 @@
 import {Flex} from '@mantine/core';
-import {KbButton} from '@bloovo/web-core/ui';
-import {useTranslations} from 'next-intl';
 import {IAnalyticsModalPaginationProps} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
+import {KbPagination} from '@core-adapter/_lib/components/kb-pagination/kb-pagination';
 
 const AnalyticsModalPagination = ({
-	canGoPrev,
-	canGoNext,
-	isLoading,
-	onPrev,
-	onNext
+	page,
+	totalPages,
+	onPageChange
 }: IAnalyticsModalPaginationProps): React.ReactNode => {
-	const t = useTranslations('dashboard');
-
-	if (!canGoPrev && !canGoNext) return null;
+	if (totalPages <= 1) return null;
 
 	return (
-		<Flex justify="flex-end" gap="md">
-			{canGoPrev && (
-				<KbButton
-					schema={{variant: 'light', label: t('previous'), fullWidth: false, disabled: isLoading}}
-					onClick={onPrev}
-				/>
-			)}
-			{canGoNext && (
-				<KbButton
-					schema={{variant: 'filled', label: t('next'), fullWidth: false, disabled: isLoading}}
-					onClick={onNext}
-				/>
-			)}
+		<Flex justify="flex-end">
+			<KbPagination page={page} pages={totalPages} onPageChange={onPageChange} withUpdateUrl={false} />
 		</Flex>
 	);
 };

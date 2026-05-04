@@ -16,38 +16,29 @@ const AnalyticsModalToolbar = ({
 	filterValues,
 	resolvedFilters,
 	exportUrl,
-	onSearch,
+	onApplyFilters,
 	onSortChange,
-	onFilterChange,
 	onReset
 }: IAnalyticsModalToolbarProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 
-	const {
-		methods,
-		searchInputSchema,
-		filterSchema,
-		handleSearchTextChange,
-		handleSearchSubmit,
-		handleFilterInputChange,
-		handleToolbarReset
-	} = useAnalyticsModalToolbar({schema, params, resolvedFilters, filterValues, onSearch, onFilterChange, onReset});
+	const {methods, searchInputSchema, filterSchema, handleSearchSubmit, handleToolbarReset} = useAnalyticsModalToolbar(
+		{schema, params, resolvedFilters, filterValues, onApplyFilters, onReset}
+	);
 
 	return (
 		<FormProvider {...methods}>
-			<Flex gap="sm" align="flex-end" wrap="wrap">
+			<Flex gap="sm" align="center" wrap="wrap">
 				{searchInputSchema && (
-					<Box miw="50%" flex={1}>
-						<KbInputsRenderer inputSchema={searchInputSchema} onInputChange={handleSearchTextChange} />
+					<Box miw="20%" flex={1}>
+						<KbInputsRenderer inputSchema={searchInputSchema} />
 					</Box>
 				)}
 
 				{filterSchema.map((filterSchemaItem) => (
-					<KbInputsRenderer
-						key={filterSchemaItem.name}
-						inputSchema={filterSchemaItem}
-						onInputChange={handleFilterInputChange}
-					/>
+					<Box flex={1} miw="fit-content" key={filterSchemaItem.name}>
+						<KbInputsRenderer inputSchema={filterSchemaItem} />
+					</Box>
 				))}
 
 				<Tooltip label={t('search')}>

@@ -19,10 +19,10 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 					{t('vacancy_analysis')}
 				</Text>
 				<Group gap="sm" wrap="nowrap">
-					<Box w={160}>
+					<Box flex={1}>
 						<KbInputsRenderer inputSchema={segmentedSchema}></KbInputsRenderer>
 					</Box>
-					<Box w={130}>
+					<Box flex={1}>
 						<KbInputsRenderer inputSchema={vacancyYearSchema}></KbInputsRenderer>
 					</Box>
 					{!!chartData?.length && !isLoading && (
@@ -68,8 +68,9 @@ const DashboardVacanciesAnalytics = (): ReactNode => {
 								]}
 								dataKey={'countryName'}
 								h={160}
-								withYAxis={false}
-								gridAxis="none"
+								withYAxis
+								withXAxis
+								gridAxis="xy"
 								xAxisProps={{
 									tick: {
 										fill: LAYOUT_COLORS.HEADING,

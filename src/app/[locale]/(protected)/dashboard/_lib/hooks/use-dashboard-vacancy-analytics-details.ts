@@ -12,7 +12,7 @@ import {
 } from '@dashboard/_lib/utils/dashboard-vacancy-analytics-details';
 import {useSearchParams} from 'next/navigation';
 import {excludeKeysFormSearchParams} from '@bloovo/web-core/utils';
-import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
+
 import {useWatch} from 'react-hook-form';
 import {useLocale} from 'next-intl';
 
@@ -49,9 +49,7 @@ const useDashboardVacancyDetails = (): IDashboardVacancyDetails => {
 		...(vacancy_analysis_year && {vacancy_analysis_year})
 	};
 
-	const dashboardVacancyAnalysisQueryString = formatDashboardDateParams(
-		new URLSearchParams(queryParamsObj)
-	).toString();
+	const dashboardVacancyAnalysisQueryString = new URLSearchParams(queryParamsObj).toString();
 
 	return {
 		dashboardVacancyAnalysisQueryString,

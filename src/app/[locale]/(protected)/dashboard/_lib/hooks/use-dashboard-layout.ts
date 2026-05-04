@@ -23,12 +23,13 @@ export const useDashboardLayout = (): IUseDashboardLayout => {
 	const {data, isLoading} = useKbFetch<IDashboardLayout>({
 		url: API_LINKS.DASHBOARD_LAYOUT
 	});
+	const {sections = [], job_detail_stats = []} = data ?? {};
 
 	useEffect(() => {
 		if (data) {
 			setLayout({
-				sections: data.sections,
-				job_detail_stats: DEFAULT_JOB_DETAILS_STATS
+				sections: sections,
+				job_detail_stats: !!job_detail_stats.length ? job_detail_stats : DEFAULT_JOB_DETAILS_STATS
 			});
 		}
 	}, [data]);

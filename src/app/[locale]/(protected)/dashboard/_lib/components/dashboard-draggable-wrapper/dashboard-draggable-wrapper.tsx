@@ -15,6 +15,9 @@ const DashboardDraggableWrapper = ({
 	isHidden,
 	children,
 	isEditMode,
+	isSection,
+	isParentSectionHidden,
+	disableOverlay,
 	onToggleVisibility
 }: DashboardDraggableWrapperProps): ReactNode => {
 	const {attributes, listeners, setNodeRef, transform, transition, isDragging} = useSortable({id});
@@ -25,7 +28,7 @@ const DashboardDraggableWrapper = ({
 		transform: CSS.Transform.toString(transform),
 		transition,
 		position: 'relative' as const,
-		zIndex: isDragging ? 100 : 1
+		zIndex: isDragging ? 99 : 0
 	};
 
 	const isDropTarget = !!activeId && activeId !== id;
@@ -39,13 +42,13 @@ const DashboardDraggableWrapper = ({
 					h="100%"
 					pos="relative"
 					bdrs="sm"
-					bg={isCurrentDragging ? 'violet.1' : isDropTarget ? 'blue.1' : 'transparent'}
+					bg={isCurrentDragging ? 'violet.1' : isDropTarget ? 'primary.1' : 'transparent'}
 					bd={
 						isCurrentDragging
-							? '2px dashed var(--mantine-color-violet-5)'
+							? '2px dashed var(--mantine-color-primary-filled)'
 							: isDropTarget
-								? '2px dashed var(--mantine-color-blue-5)'
-								: '1px dashed var(--mantine-color-violet-3)'
+								? '2px dashed var(--mantine-color-primary-filled)'
+								: '1px dashed var(--mantine-color-primary-filled)'
 					}
 					style={{
 						overflow: 'hidden',
@@ -56,7 +59,7 @@ const DashboardDraggableWrapper = ({
 						<Box
 							pos="absolute"
 							inset={0}
-							bg="blue.2"
+							bg="primary.2"
 							opacity={0.3}
 							style={{pointerEvents: 'none', zIndex: 10}}
 						/>
@@ -74,8 +77,7 @@ const DashboardDraggableWrapper = ({
 							align="center"
 							px="md"
 							py="sm"
-							bg="violet.0"
-							bd="1px dashed var(--mantine-color-violet-3)"
+							bg="primary.1"
 							style={{flexShrink: 0}}
 						>
 							<Flex
@@ -86,26 +88,31 @@ const DashboardDraggableWrapper = ({
 								{...listeners}
 								style={{cursor: 'move', userSelect: 'none'}}
 							>
-								<IconGripVertical size={16} color="var(--mantine-color-violet-5)" />
-								<Text size="sm" c="violet.7" fw={500}>
+								<IconGripVertical size={16} color="var(--mantine-color-primary-filled)" />
+								<Text size="sm" c="primary" fw={500}>
 									{t('drag_to_reorder')}
 								</Text>
 							</Flex>
-							<KbButton
-								schema={{
-									variant: 'linkOutline',
-									size: 'sm',
-									fullWidth: false,
-									leftSection: isHidden ? <IconEye size={14} /> : <IconEyeOff size={14} />,
-									label: isHidden ? t('show') : t('hide')
-								}}
-								onClick={(e) => {
-									e.stopPropagation();
-									onToggleVisibility();
-								}}
-							/>
+							{(!isParentSectionHidden || isSection) && (
+								<KbButton
+									schema={{
+										variant: 'linkOutlinePrimary',
+										size: 'sm',
+										fullWidth: false,
+										leftSection: isHidden ? <IconEye size={14} /> : <IconEyeOff size={14} />,
+										label: isHidden ? t('show') : t('hide')
+									}}
+									onClick={(e) => {
+										e.stopPropagation();
+										onToggleVisibility();
+									}}
+								/>
+							)}
 						</Flex>
-						<Box opacity={isHidden ? 0.4 : 1} flex={1} mih={0}>
+						<Box opacity={isHidden ? 0.4 : 1} flex={1} mih={0} pos="relative" p={isSection ? 'md' : 0}>
+							{isEditMode && !isSection && !disableOverlay && (
+								<Box pos="absolute" inset={0} style={{zIndex: 10, cursor: 'default'}} />
+							)}
 							{children}
 						</Box>
 					</Flex>

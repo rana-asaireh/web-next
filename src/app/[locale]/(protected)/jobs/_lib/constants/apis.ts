@@ -2,6 +2,7 @@ export const JOBS_API_LINKS = {
 	CREATE_PUBLISH_JOB: '',
 	CREATE_DRAFT_JOB: '',
 	JOB_STATUS: '/job-post/statuses',
+	JOB_TITLE: '/job-post/job-title',
 	JOBS_LIST: '',
 	JOB_APPLICATIONS_LIST: '',
 	INVITE_CANDIDATES_TO_JOB: '',

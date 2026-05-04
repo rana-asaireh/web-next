@@ -12,10 +12,8 @@ import DashboardFilterLocation from '@dashboard/_lib/components/dashboard-filter
 
 const DashboardJobsByLocations = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
-	const {jobsByLocationData, isLoading, isFilterByCountry, jobsByLocationsHeaderInputData} =
+	const {jobsByLocationData, isLoading, isFilterByCountry, jobsByLocationsHeaderInputData, totalCount} =
 		useDashboardJobsByLocations();
-	const {jobs_by_country_total_count, total} = jobsByLocationData ?? {};
-	const totalCount = jobs_by_country_total_count ?? (typeof total === 'object' ? total?.value : total) ?? 0;
 
 	return (
 		<DashboardPrimarySectionCardWrapper

@@ -841,7 +841,7 @@
 		"restore_content": "هل أنت متأكد انك تريد استعادة {name}؟",
 		"created_on": "أُنشى في",
 		"dynamic_document_title": "إنشاء مستند جديد",
-		"name": "إسم المستند",
+		"name": "اسم المستند",
 		"list_of_variables": "قائمة المتغيرات",
 		"enter": "ادخل",
 		"save": "حفظ",

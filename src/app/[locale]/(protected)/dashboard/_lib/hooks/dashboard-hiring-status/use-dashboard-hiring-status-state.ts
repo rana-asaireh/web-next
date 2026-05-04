@@ -1,8 +1,9 @@
 import {useState} from 'react';
 import {useLocale} from 'next-intl';
+import {useWatch} from 'react-hook-form';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {jobApplicationsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/job-applications-schema';
-import {lastStageStatusSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/last-stage-status-schema';
+import {jobApplicationsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-job-applications-modal';
+import {lastStageStatusSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-last-stage-status-modal';
 import {IHiringStatusBucket} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
 import {IModalActiveState} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import useDashboardLastStageStatus from '@dashboard/_lib//hooks/use-dashboard-last-stage-status';
@@ -19,6 +20,8 @@ export const useDashboardHiringStatusState = (): {
 	locale: string;
 } => {
 	const locale = useLocale();
+	const currentStageStatusTemplate = useWatch({name: 'hiring_status_stage_template'});
+	const lastStageStatusTemplate = useWatch({name: 'last_stage_status_template'});
 	const {hiringStatusData, isLoading: isHiringLoading} = useDashboardHiringStatus();
 	const {lastStageStatusData, isLoading: isLastStageLoading} = useDashboardLastStageStatus();
 	const hiringBuckets = hiringStatusData?.stages?.current_stage?.buckets || [];
@@ -38,7 +41,16 @@ export const useDashboardHiringStatusState = (): {
 			schema: isCurrent ? jobApplicationsSchema : lastStageStatusSchema,
 			params: {
 				title: stageLabel,
-				...(isCurrent ? {stageKey: bucket.key, stageOrder: bucket.order} : {lastStageKey: bucket.key})
+				...(isCurrent
+					? {
+							stageKey: bucket.key,
+							stageOrder: bucket.order,
+							hiring_status_stage_template: currentStageStatusTemplate
+						}
+					: {
+							lastStageKey: bucket.key,
+							last_stage_status_template: lastStageStatusTemplate
+						})
 			}
 		});
 	};

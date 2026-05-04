@@ -76,12 +76,7 @@ export const getProcessData = ({
 
 			return days !== null && days !== undefined && PROCESS_STAGES_ORDER.includes(normalizedKey);
 		})
-		.sort(([keyA], [keyB]) => {
-			const indexA = PROCESS_STAGES_ORDER.indexOf(keyA.toLowerCase());
-			const indexB = PROCESS_STAGES_ORDER.indexOf(keyB.toLowerCase());
-
-			return indexA - indexB;
-		})
+		.sort(([, daysA], [, daysB]) => Number(daysB) - Number(daysA))
 		.map(([key, days]) => {
 			const normalizedKey = key.toLowerCase();
 			const label = messages.dashboard?.[normalizedKey]
@@ -90,7 +85,7 @@ export const getProcessData = ({
 
 			return {
 				label,
-				avg_days: parseFloat(Number(days).toFixed(1))
+				avg_days: Number(days).toFixed(1)
 			};
 		});
 };
@@ -101,4 +96,20 @@ export const getFunnelBarsRejectedItems = ({funnelData}: {funnelData: IFunnelIte
 
 export const getFunnelBarWidth = ({percentage, isLast}: {percentage: number; isLast: boolean}): number => {
 	return isLast ? 100 : percentage > 0 ? percentage : 5;
+};
+
+/**
+ * Capitalizes the first letter of each word in a string.
+ *
+ * @param {string} text - The input string to format.
+ * @returns {string} The formatted string in Title Case.
+ */
+export const toTitleCase = ({text}: {text?: string}): string => {
+	if (!text) return '';
+
+	return text
+		.toLowerCase()
+		.split(' ')
+		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+		.join(' ');
 };

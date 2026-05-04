@@ -2,6 +2,7 @@ import {IconEye} from '@tabler/icons-react';
 import {Center} from '@mantine/core';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
+import {JOB_PUBLIC_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {
 	IDashboardAnalyticsModalSchema,
 	IDashboardAnalyticsModalParams,
@@ -14,8 +15,8 @@ import {
 	DASHBOARD_JOB_STATUS,
 	DASHBOARD_JOB_SECTIONS
 } from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
-import {IRawApiData} from '@dashboard/_lib/models/common.types';
-import {formatDate, toRecord, toArray, getTranslation} from './dashboard-schemas-shared-methods';
+import {RawApiData} from '@dashboard/_lib/models/dashboard.type';
+import {ensureSafeObject, toArray, getTranslation, formatDashboardValue} from './dashboard-modals-shared-methods';
 import {resolveDashboardTitle} from '@dashboard/_lib/utils/dashboard';
 
 const baseColumns: IModalColumnDef[] = [
@@ -25,8 +26,8 @@ const baseColumns: IModalColumnDef[] = [
 	{key: 'city', headerKey: 'city'},
 	{key: 'org_structure', headerKey: 'org_structure'},
 	{key: 'number_of_vacancies', headerKey: 'number_of_vacancies'},
-	{key: 'creation_date', headerKey: 'job_creation_date'},
-	{key: 'expiration_date', headerKey: 'job_expiration_date'},
+	{key: 'creation_date', headerKey: 'job_creation_date', isDate: true},
+	{key: 'expiration_date', headerKey: 'job_expiration_date', isDate: true},
 	{
 		key: 'job_details',
 		headerKey: 'job_details',
@@ -37,7 +38,7 @@ const baseColumns: IModalColumnDef[] = [
 					<KbCardActionButton
 						icon={IconEye}
 						color="primary"
-						onClick={() => window.open(`/jobs/details/${row._id}`, '_blank')}
+						onClick={() => window.open(JOB_PUBLIC_ROUTES.JOB_DETAILS(row._id as string), '_blank')}
 					/>
 				</Center>
 			) : null
@@ -50,24 +51,24 @@ const mapJobDetailHit = ({
 	params,
 	t
 }: {
-	hit: IRawApiData;
+	hit: RawApiData;
 	locale: string;
 	params: IDashboardAnalyticsModalParams;
 	t: (key: string) => string;
-}): IRawApiData => {
-	const src = toRecord(hit._source) ?? hit;
-	const id = (hit._id ?? toRecord(src)._id) as string | undefined;
+}): RawApiData => {
+	const src = ensureSafeObject(hit._source) ?? hit;
+	const id = (hit._id ?? ensureSafeObject(src)._id) as string | undefined;
 	const {jobStatus, jobSection} = params;
 	const isVacancyStats = jobSection === DASHBOARD_JOB_SECTIONS.JOB_VACANCY_STATS;
 
-	const basicDetails = toRecord(src.basic_details);
-	const extraDetails = toRecord(src.extra_details);
+	const basicDetails = ensureSafeObject(src.basic_details);
+	const extraDetails = ensureSafeObject(src.extra_details);
 
 	const numberOfVacancies = (basicDetails.number_of_vacancies as number) ?? (src.number_of_vacancies as number) ?? 0;
 	const closedVacancies = (src.closed_vacancies as number) ?? 0;
 	const unfilledVacancies = Math.max(0, numberOfVacancies - closedVacancies);
 
-	const orgStructure = toRecord(basicDetails.org_structure);
+	const orgStructure = ensureSafeObject(basicDetails.org_structure);
 	const orgStructureName =
 		(getTranslation(orgStructure.translations, locale).name as string) ?? (orgStructure.name as string) ?? '';
 
@@ -75,13 +76,13 @@ const mapJobDetailHit = ({
 	const cities = cityArray
 		.map(
 			(cityItem) =>
-				(getTranslation(toRecord(cityItem).translations, locale).job_post as string) ??
-				(toRecord(cityItem).name as string) ??
+				(getTranslation(ensureSafeObject(cityItem).translations, locale).job_post as string) ??
+				(ensureSafeObject(cityItem).name as string) ??
 				(cityItem as unknown as string)
 		)
 		.join(t('comma') || ', ');
 
-	const jobCountry = toRecord(extraDetails.job_country);
+	const jobCountry = ensureSafeObject(extraDetails.job_country);
 	const srcTranslations = getTranslation(src.translations, locale);
 
 	return {
@@ -95,29 +96,29 @@ const mapJobDetailHit = ({
 			'',
 		city: cities,
 		org_structure: orgStructureName,
-		number_of_vacancies: numberOfVacancies,
+		number_of_vacancies: formatDashboardValue(numberOfVacancies),
 		...(isVacancyStats &&
 		(jobStatus === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE || jobStatus === DASHBOARD_JOB_STATUS.EXPIRED)
 			? {
-					filled_Vacancies: closedVacancies,
-					unfilled_Vacancies: unfilledVacancies
+					filled_Vacancies: formatDashboardValue(closedVacancies),
+					unfilled_Vacancies: formatDashboardValue(unfilledVacancies)
 				}
 			: {}),
 		...(!isVacancyStats
 			? {
-					number_of_open_vacancies: unfilledVacancies,
+					number_of_open_vacancies: formatDashboardValue(unfilledVacancies),
 					salary_range:
 						extraDetails.expected_monthly_salary_from != null
 							? `${extraDetails.expected_monthly_salary_from} - ${extraDetails.expected_monthly_salary_to}`
-							: ''
+							: '-'
 				}
 			: {}),
-		creation_date: formatDate({dateStr: (src.created_at ?? src.creation_date) as string}),
-		expiration_date: formatDate({dateStr: (extraDetails.expiry_date ?? src.expiration_date) as string}),
+		creation_date: (src.created_at ?? src.creation_date) as string,
+		expiration_date: (extraDetails.expiry_date ?? src.expiration_date) as string,
 		...(isVacancyStats && jobStatus === DASHBOARD_JOB_STATUS.PUBLISHED
 			? {
 					status: (() => {
-						const latestStatus = toRecord(toRecord(src.latest_status).status);
+						const latestStatus = ensureSafeObject(ensureSafeObject(src.latest_status).status);
 
 						return (
 							(getTranslation(latestStatus.translations, locale)?.name as string) ??
@@ -154,7 +155,7 @@ export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 			(jobStatus === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE || jobStatus === DASHBOARD_JOB_STATUS.EXPIRED)
 		) {
 			cols.splice(
-				5,
+				6,
 				0,
 				{key: 'filled_Vacancies', headerKey: 'filled_vacancies_v1'},
 				{key: 'unfilled_Vacancies', headerKey: 'unfilled_vacancies'}
@@ -162,9 +163,9 @@ export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 		}
 
 		if (!isVacancyStats) {
-			cols.splice(5, 0, {key: 'salary_range', headerKey: 'salary_range'});
+			cols.splice(6, 0, {key: 'salary_range', headerKey: 'salary_range'});
 			if (jobStatus === DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE) {
-				cols.splice(5, 0, {key: 'number_of_open_vacancies', headerKey: 'number_of_open_vacancies'});
+				cols.splice(6, 0, {key: 'number_of_open_vacancies', headerKey: 'number_of_open_vacancies'});
 			}
 		}
 
@@ -191,18 +192,20 @@ export const jobDetailsSchema: IDashboardAnalyticsModalSchema = {
 		locale: string,
 		t: (key: string) => string
 	): IDashboardModalMapped => {
-		if (raw?.hits?.hits) {
+		const {hits, docs, totalDocs, limit} = raw ?? {};
+		const {hits: innerHits, total} = hits ?? {};
+		if (innerHits) {
 			return {
-				rows: raw.hits.hits.map((hit) => mapJobDetailHit({hit: hit as IRawApiData, locale, params, t})),
-				totalDocs: typeof raw.hits.total === 'object' ? (raw.hits.total?.value ?? 0) : (raw.hits.total ?? 0),
+				rows: innerHits.map((hit) => mapJobDetailHit({hit: hit as RawApiData, locale, params, t})),
+				totalDocs: typeof total === 'object' ? (total?.value ?? 0) : (total ?? 0),
 				limit: 10
 			};
 		}
-		if (raw?.docs) {
+		if (docs) {
 			return {
-				rows: raw.docs.map((doc) => mapJobDetailHit({hit: doc as IRawApiData, locale, params, t})),
-				totalDocs: raw.totalDocs ?? 0,
-				limit: raw.limit ?? 10
+				rows: docs.map((doc) => mapJobDetailHit({hit: doc as RawApiData, locale, params, t})),
+				totalDocs: totalDocs ?? 0,
+				limit: limit ?? 10
 			};
 		}
 

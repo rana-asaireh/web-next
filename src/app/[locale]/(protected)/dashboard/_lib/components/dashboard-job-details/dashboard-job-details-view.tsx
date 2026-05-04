@@ -5,6 +5,7 @@ import {KbStatisticCard} from '@bloovo/web-core/ui';
 import DashboardAnalyticsModal from '@dashboard/_lib/components/dashboard-analytics-modal/dashboard-analytics-modal';
 import {getStatModalState} from '@dashboard/_lib/utils/dashboard-job-details';
 import {IDashboardJobDetailsViewProps} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
+import {formatNumber} from '@bloovo/web-core/utils';
 
 const DashboardJobDetailsView = ({
 	stats,
@@ -22,7 +23,7 @@ const DashboardJobDetailsView = ({
 		<>
 			<Grid>
 				{stats
-					.filter((stat) => !stat.isHidden)
+					.filter((stat) => !stat.is_hidden)
 					.map(({key}, index, arr) => {
 						const config = statConfigs[key];
 						if (!config) return null;
@@ -35,7 +36,7 @@ const DashboardJobDetailsView = ({
 									<UnstyledButton onClick={() => handleStatClick(key)} w="100%" h="100%">
 										<KbStatisticCard
 											label={config.titleKey}
-											value={data ? config.getValue(data).toString() : '0'}
+											value={data ? formatNumber({value: config.getValue(data)}) : '0'}
 											RightIcon={config.icon}
 											iconSize="28"
 											cardThemeColor="var(--mantine-color-primary-4)"
@@ -47,7 +48,7 @@ const DashboardJobDetailsView = ({
 									<Box h="100%">
 										<KbStatisticCard
 											label={config.titleKey}
-											value={data ? config.getValue(data).toString() : '0'}
+											value={data ? formatNumber({value: config.getValue(data)}) : '0'}
 											RightIcon={config.icon}
 											iconSize="28"
 											cardThemeColor="var(--mantine-color-primary-4)"
