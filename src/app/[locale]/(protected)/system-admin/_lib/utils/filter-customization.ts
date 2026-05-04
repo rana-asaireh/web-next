@@ -1,9 +1,9 @@
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
-import {IGetFilterCustomizationTabsProps} from '@system-admin/_lib/models/customization.interface';
+import {IGetCustomizationTabsProps} from '@system-admin/_lib/models/customization.interface';
 import {SYSTEM_ADMIN_CUSTOMIZATION_ROUTES} from '@system-admin/_lib/constants/routes.constants';
 import {IKbTab} from '@bloovo/web-core/ui';
 
-export function getFilterCustomizationTabs({t}: IGetFilterCustomizationTabsProps): IKbTab[] {
+export const getFilterCustomizationTabs = ({t}: IGetCustomizationTabsProps): IKbTab[] => {
 	return [
 		{
 			value: 'all-job',
@@ -20,6 +20,4 @@ export function getFilterCustomizationTabs({t}: IGetFilterCustomizationTabsProps
 			})
 		}
 	];
-}
-
-export default getFilterCustomizationTabs;
+};

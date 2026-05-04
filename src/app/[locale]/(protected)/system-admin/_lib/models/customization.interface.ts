@@ -20,6 +20,6 @@ export interface IUseCustomizationReturn {
 	setExcludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	updateCustomization: () => Promise<void>;
 }
-export interface IGetFilterCustomizationTabsProps {
+export interface IGetCustomizationTabsProps {
 	t: (key: string) => string;
 }
