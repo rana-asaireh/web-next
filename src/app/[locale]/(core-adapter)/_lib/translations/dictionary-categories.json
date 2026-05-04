@@ -1110,6 +1110,17 @@
 					"name": "Languages"
 				}
 			}
+		},
+		{
+			"key": "payment_gateway",
+			"translations": {
+				"AR": {
+					"name": "إعدادات الدفع"
+				},
+				"EN": {
+					"name": "Payment Gateway"
+				}
+			}
 		}
 	]
 }

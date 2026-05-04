@@ -19,7 +19,8 @@ import {
 	EVALUATION_FORM_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES,
 	SETTINGS_EVALUATION_FORM_ROUTES,
-	BENEFITS_AND_DEDUCTIONS_ROUTES
+	BENEFITS_AND_DEDUCTIONS_ROUTES,
+	PAYMENT_GATEWAY_ROUTES
 } from '@settings/_lib/constants/routes.constants';
 import {IGuards} from '@auth/_lib/models/guard.interface';
 import {isAllowedToAccessReminders} from '@settings/(main-layout-with-side-navigation)/reminders/_guards/guard';
@@ -115,6 +116,7 @@ import {isAllowedToAccessJobTemplatePage} from '@settings/(main-layout-with-side
 import {JOB_TEMPLATES_ROUTES} from '@jobs/_lib/constants/routes.constants';
 import {isAllowedToAccessJobTemplatesCreate} from '@settings/(main-layout-with-side-navigation)/job-templates/create/_guards/guard';
 import {isAllowedToAccessJobTemplatesUpdate} from '@settings/(main-layout-with-side-navigation)/job-templates/update/[id]/_guards/guard';
+import {isAllowedToAccessPaymentGatewayMoyasar} from '@settings/(main-layout-with-side-navigation)/payment-gateway/moyasar/_guards/guard';
 
 export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 	guards: {
@@ -275,7 +277,9 @@ export const SETTINGS_GUARDS: IGuards = appendScreenVisibilityCheckToGuards({
 		[SETTINGS_STAGES_ROUTES.STAGE_TEMPLATE_UPDATE_ROUTE]: (
 			user: IUserFullData,
 			websiteSettings?: IWebsiteSettings
-		) => isAllowedToAccessStageTemplateUpdatePage({user, websiteSettings})
+		) => isAllowedToAccessStageTemplateUpdatePage({user, websiteSettings}),
+		[PAYMENT_GATEWAY_ROUTES.MOYASAR]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+			isAllowedToAccessPaymentGatewayMoyasar({user, websiteSettings})
 	},
 	screenKey: SCREEN_KEYS.SETTINGS
 });
