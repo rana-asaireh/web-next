@@ -22,28 +22,22 @@ const AnalyticsModalToolbar = ({
 }: IAnalyticsModalToolbarProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 
-	const {
-		methods,
-		searchInputSchema,
-		filterSchema,
-		handleSearchTextChange,
-		handleSearchSubmit,
-		handleFilterInputChange,
-		handleToolbarReset
-	} = useAnalyticsModalToolbar({schema, params, resolvedFilters, filterValues, onApplyFilters, onReset});
+	const {methods, searchInputSchema, filterSchema, handleSearchSubmit, handleToolbarReset} = useAnalyticsModalToolbar(
+		{schema, params, resolvedFilters, filterValues, onApplyFilters, onReset}
+	);
 
 	return (
 		<FormProvider {...methods}>
 			<Flex gap="sm" align="center" wrap="wrap">
 				{searchInputSchema && (
 					<Box miw="20%" flex={1}>
-						<KbInputsRenderer inputSchema={searchInputSchema} onInputChange={handleSearchTextChange} />
+						<KbInputsRenderer inputSchema={searchInputSchema} />
 					</Box>
 				)}
 
 				{filterSchema.map((filterSchemaItem) => (
 					<Box flex={1} miw="fit-content" key={filterSchemaItem.name}>
-						<KbInputsRenderer inputSchema={filterSchemaItem} onInputChange={handleFilterInputChange} />
+						<KbInputsRenderer inputSchema={filterSchemaItem} />
 					</Box>
 				))}
 

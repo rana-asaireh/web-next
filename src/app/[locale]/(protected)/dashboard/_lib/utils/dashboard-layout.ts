@@ -1,5 +1,40 @@
+import React from 'react';
 import {IDashboardComponent, IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
 import {arrayMove} from '@dnd-kit/sortable';
+
+export const getDashboardComponentVisibility = ({
+	component,
+	isEditMode,
+	hasPermission
+}: {
+	component: IDashboardComponent;
+	isEditMode: boolean;
+	hasPermission: (args: {requiredPermissions: string[]}) => boolean;
+}): {isAccessible: boolean; isVisible: boolean} => {
+	const isAccessible =
+		!component.required_permissions || hasPermission({requiredPermissions: component.required_permissions});
+	const isVisible = isEditMode || (!component.is_hidden && isAccessible);
+
+	return {isAccessible, isVisible};
+};
+
+export const cloneWithSubComponents = ({
+	componentMap,
+	componentKey,
+	subComponents
+}: {
+	componentMap: Record<string, React.ReactNode>;
+	componentKey: string;
+	subComponents?: IDashboardComponent[];
+}): React.ReactNode => {
+	const node = componentMap[componentKey];
+
+	if (!React.isValidElement(node) || !subComponents?.length) return node;
+
+	return React.cloneElement(node as React.ReactElement<{components?: IDashboardComponent[]}>, {
+		components: subComponents
+	});
+};
 
 export const hasAccessibleSectionComponent = ({
 	components,

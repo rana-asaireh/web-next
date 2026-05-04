@@ -1,6 +1,5 @@
 import {IModalActiveState} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 import type {TablerIcon} from '@core-adapter/_lib/model/tabler-icon.type';
-import {IDashboardComponent} from './dashboard-layout.interface';
 
 export interface IDashboardJobBreakdown {
 	years_dropdown?: string[];
@@ -64,7 +63,7 @@ export interface IStatConfig {
 export interface IDashboardJobDetailsProps {
 	isEditMode?: boolean;
 	stats: IJobDetailStat[];
-	components?: IDashboardComponent[];
+	components?: IJobDetailStat[];
 	reorderStats: (activeId: string, overId: string) => void;
 	toggleStatVisibility: (key: string) => void;
 }

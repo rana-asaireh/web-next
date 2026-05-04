@@ -133,9 +133,7 @@ export interface IUseAnalyticsModalToolbar {
 	methods: import('react-hook-form').UseFormReturn<Record<string, string | number | boolean | null>>;
 	searchInputSchema: import('@bloovo/web-core/ui').InputSchema | null;
 	filterSchema: import('@bloovo/web-core/ui').InputSchema[];
-	handleSearchTextChange: (args: {inputName: string; inputValue?: InputChangeValue}) => void;
 	handleSearchSubmit: () => void;
-	handleFilterInputChange: (args: {inputName: string; inputValue?: InputChangeValue}) => void;
 	handleToolbarReset: () => void;
 }
 
@@ -160,7 +158,6 @@ export interface IAnalyticsModalTableProps {
 export interface IAnalyticsModalPaginationProps {
 	page: number;
 	totalPages: number;
-	isLoading: boolean;
 	onPageChange: ({page}: {page: number}) => void;
 }
 

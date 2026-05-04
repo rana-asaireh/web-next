@@ -24,7 +24,7 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 	const legends = getApplicationsStatsLegends({t});
 	const chartData = getChartData(applicationsStatsData?.stats || []);
 	const {dir: direction} = useDirection();
-	const data = direction === DIRECTIONS.LTR ? chartData : chartData?.reverse();
+	const data = direction === DIRECTIONS.LTR ? chartData : [...(chartData ?? [])].reverse();
 
 	return (
 		<DashboardPrimarySectionCardWrapper

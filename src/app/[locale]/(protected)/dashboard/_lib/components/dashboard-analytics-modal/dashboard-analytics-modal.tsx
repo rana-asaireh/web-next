@@ -53,12 +53,7 @@ const DashboardAnalyticsModal = ({schema, params, opened, onClose}: IDashboardAn
 
 			<Stack>
 				<AnalyticsModalTable isLoading={isLoading} tableHead={tableHead} tableRows={tableRows} />
-				<AnalyticsModalPagination
-					page={page}
-					totalPages={totalPages}
-					isLoading={isLoading}
-					onPageChange={handlePageChange}
-				/>
+				<AnalyticsModalPagination page={page} totalPages={totalPages} onPageChange={handlePageChange} />
 			</Stack>
 		</KbModal>
 	);

@@ -10,7 +10,7 @@ import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-detail
 import {useDashboardJobDetailsModal} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details-modal';
 import DashboardSortableList from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-sortable-list';
 import DashboardDraggableWrapper from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-draggable-wrapper';
-import {IDashboardJobDetailsProps, IJobDetailStat} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
+import {IDashboardJobDetailsProps} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
 import DashboardJobDetailsView from './dashboard-job-details-view';
 import {getStatConfigs} from '@dashboard/_lib/utils/dashboard-job-details';
 import {formatNumber} from '@bloovo/web-core/utils';
@@ -26,7 +26,7 @@ const DashboardJobDetails = ({
 	const {data, isLoading} = useDashboardJobDetails();
 	const {modalState, closeModal, handleStatClick} = useDashboardJobDetailsModal();
 	const statConfigs = getStatConfigs({t});
-	const jobDetailsStats: IJobDetailStat[] = (components || stats) as IJobDetailStat[];
+	const jobDetailsStats = components ?? stats;
 
 	if (!isLoading && !data) {
 		return (
