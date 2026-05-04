@@ -25,8 +25,7 @@ const useDashboardVacancyAnalyticsDetailsData = ({
 	const queryString = convertSearchParamsToQueryString({searchParams: paramsObj});
 
 	const {data, isLoading} = useKbFetch<IDashboardVacanciesAnalysis>({
-		url: `${API_LINKS.VACANCIES_ANALYSIS}${queryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.VACANCIES_ANALYSIS}${queryString}`
 	});
 
 	const {pages} = getVacancyAnalyticsTotalAndPages({data, pageLimit: Number(VACANCY_ANALYTICS_DETAILS_PAGE_LIMIT)});
