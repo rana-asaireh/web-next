@@ -52,7 +52,7 @@ export const usePublicJobCard = ({job}: {job: IPublicJobHit}): IUsePublicJobCard
 	const decodedCurrencyAbbreviation = decodeHtmlEntities({
 		str: salary_currency?.abbreviation || currency?.abbreviation || ''
 	});
-	const convertedCurrency = converted_currency || '';
+	const convertedCurrency = decodeHtmlEntities({str: converted_currency || ''});
 
 	const canDisplaySalary = canDisplayMonthlySalaryRange({
 		source,
