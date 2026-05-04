@@ -4,7 +4,7 @@ export const SYSTEM_ADMIN_ROUTES = {
 	CURRENCY_RATE: '/system-admin/currency-rates',
 	EDIT_LANDING_PAGE: '/system-admin/landing',
 	SMS_SETTINGS: '/system-admin/sms-settings',
-	LOGIN_PROVIDERS: '/system-admin/login-providers',
+	LOGIN_SETTINGS: '/system-admin/login-settings',
 	FORM_BUILDER: '/system-admin/form-builder/fields-builder',
 	LANGUAGES: '/system-admin/languages',
 	SCREEN_VISIBILITY: '/system-admin/screen-visibility',

@@ -151,9 +151,9 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			routesToActivate: []
 		},
 		{
-			label: t('login_providers'),
+			label: t('login_settings'),
 			icon: IconLogin2,
-			route: SYSTEM_ADMIN_ROUTES.LOGIN_PROVIDERS,
+			route: SYSTEM_ADMIN_ROUTES.LOGIN_SETTINGS,
 			...SYSTEM_ADMIN_PERMISSIONS.canViewLoginProvidersTab(),
 			routesToActivate: []
 		},
