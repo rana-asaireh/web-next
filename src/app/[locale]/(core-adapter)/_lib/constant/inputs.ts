@@ -12,7 +12,7 @@ import {IFileUploadApiConfig} from '@bloovo/web-core/inputs';
  * @property {string} getFileUrl - The URL for retrieving a file, with `{id}` as a placeholder for the file key.
  */
 
-const BASE_FILE_API_CONFIG: Omit<IFileUploadApiConfig, 'uploadFileUrl'> = {
+export const BASE_FILE_API_CONFIG: Omit<IFileUploadApiConfig, 'uploadFileUrl'> = {
 	uploadedFileIdKey: 'file_key',
 	getFileUrl: '/files?fileKey={id}'
 };

@@ -1,0 +1,88 @@
+---
+description: Form rules — react-hook-form + zod v4, schema file location, useZodForm, resolver usage
+globs: **/*form*.tsx, **/*.schema.ts
+---
+
+# Forms and Validation
+
+## Stack
+
+`react-hook-form 7.72.0` + `zod 4.3.6` + `@hookform/resolvers 5.2.0` + `useZodForm` (local wrapper).
+
+## Schema location
+
+Zod schemas live in `_lib/utils/` as `*.schema.ts` (or `*.schema.tsx` when the schema file contains JSX):
+
+```
+_lib/utils/
+├── create-job-schema.ts
+├── filter-jobs-schema.ts
+└── job-with-preview-schema.tsx  ← .tsx only if JSX is inside the schema
+```
+
+Do not put schemas inline in the form component file.
+
+## `useZodForm` — always use the local wrapper
+
+```ts
+import { useZodForm } from '@core-adapter/_lib/hooks/use-zod-form';
+
+const form = useZodForm({
+  inputSchema,        // InputSchema[] from @bloovo/web-core/models
+  defaultValues: {},
+  // any react-hook-form UseFormProps
+});
+```
+
+- Do not call `useForm` from `react-hook-form` directly in feature code — use `useZodForm`.
+- Do not use `zodResolver` directly — it is wired inside `useZodForm`.
+
+## Schema definition (Zod v4)
+
+```ts
+import { z } from 'zod/v4';
+
+export const createJobSchema = z.object({
+  title: z.string().min(1, 'Title is required'),
+  salary: z.number().positive().optional(),
+  startDate: z.string().date(),
+});
+
+export type CreateJobFormValues = z.infer<typeof createJobSchema>;
+```
+
+- Always import from `zod/v4` — not from `zod` (v3 default).
+- Use Zod v4 APIs: `z.string().min()`, `z.number()`, etc.
+- Do not use `z.string().nonempty()` (v3) — use `z.string().min(1)` (v4).
+
+## Form submission
+
+```ts
+const onSubmit = form.handleSubmit(async (values) => {
+  await submitData(values);
+  revalidateByBaseApiKeys({ keysToRevalidate: ['/be-api/jobs'], mutate });
+  router.push(getRouteWithLocale({ route: ROUTES.JOBS_LIST }));
+});
+```
+
+- Submission logic lives in a hook in `_lib/hooks/`, not in the component.
+- After a successful submit, always invalidate the relevant SWR cache keys.
+
+## InputSchema pattern
+
+The `@bloovo/web-core` form system uses `InputSchema[]` arrays to declaratively define
+form fields. Follow the existing pattern in the codebase — do not build ad-hoc form field
+components when the shared `InputSchema` pattern covers the need.
+
+## Error display
+
+- Field-level errors are rendered by the form field components automatically via `register`.
+- Do not add manual error display next to fields unless the component is a custom field.
+- Global form errors use `useError` from `@bloovo/web-core/hooks` and `showDangerToast` for API errors.
+
+## Forbidden patterns
+
+- No `<form onSubmit={...}>` with manual `event.preventDefault()` — use `form.handleSubmit`.
+- No `Yup` or any other validation library — only Zod v4.
+- No validation logic in the component body — it belongs in the Zod schema.
+- No uncontrolled inputs (`ref` on native `<input>`) — all inputs are registered via `register()`.

@@ -1,7 +1,7 @@
 'use client';
 
 import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/kb-back-with-title';
-import {KbButton, KbListPrimaryCard, KbTruncatedText} from '@bloovo/web-core/ui';
+import {KbButton, KbListPrimaryCard, KbSafeHtml, KbTruncatedText} from '@bloovo/web-core/ui';
 import useJobseekerCourseDetails from '@graduates/_lib/hooks/courses/use-jobseeker-course-details';
 import ApplyCourseButton from '@graduates/_lib/components/jobseeker-courses/apply-course-button';
 import {Box, Divider, Flex, Grid, SimpleGrid, Stack, Text, ThemeIcon} from '@mantine/core';
@@ -114,10 +114,7 @@ const CourseDetails = (): ReactNode => {
 											<Text fw="bold" mb="xs">
 												{t(key)}
 											</Text>
-
-											<Text fz="sm" c="gray.7">
-												{value ?? t('not_available')}
-											</Text>
+											<KbSafeHtml html={value || t('not_available')} fz="sm" c="gray.7" />
 										</Box>
 									</React.Fragment>
 								))}

@@ -1,0 +1,121 @@
+---
+description: Data fetching rules — useKbFetch for client, fetchServerApi for server, SWR patterns, mutation, cache invalidation, and forms
+globs: **/*.{ts,tsx}
+alwaysApply: true
+---
+
+# Data Fetching
+
+## The two fetchers
+
+| Where | Hook / function | Routes through |
+|---|---|---|
+| Client Component | `useKbFetch` (local wrapper at `@core-adapter/_lib/hooks/use-kb-fetch.ts`) | `/be-api/*` proxy |
+| Server Component | `fetchServerApi` (at `@core-adapter/_lib/utils/fetch.ts`) | internal API server directly |
+
+Never mix them. Never call `fetchServerApi` in a `'use client'` file.
+
+## `useKbFetch` usage
+
+```ts
+// Always use the local wrapper — not the package hook directly
+import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
+
+const { data, isLoading, error, mutate } = useKbFetch<Job[]>({
+  url: '/be-api/jobs',
+  shouldHitApi: !!id,      // skip when condition not met
+  swrOptions: {
+    keepPreviousData: true, // prevent flash on filter change
+  },
+});
+```
+
+- `shouldHitApi: false` skips the request — use when dependencies are not yet available.
+- `keepPreviousData: true` is set by default in the local wrapper.
+- Never call raw `fetch()` or `axios` for data fetching, be very strict with this.
+
+## Placement rule
+
+- If the component consumes `data` and `isLoading` as-is with no extra logic → `useKbFetch` may stay in the component.
+- If any logic, transformation, or calculation follows the fetch call → extract the entire thing to a hook in `_lib/hooks/`.
+
+## Mutation and cache invalidation
+
+After a successful POST / PUT / DELETE, invalidate the relevant SWR keys:
+
+```ts
+import { revalidateByBaseApiKeys } from '@bloovo/web-core/utils';
+import { useSWRConfig } from 'swr';
+
+const { mutate } = useSWRConfig();
+
+await revalidateByBaseApiKeys({
+  keysToRevalidate: ['/be-api/jobs'],
+  mutate,
+});
+```
+
+- Use `revalidateByBaseApiKeys` for prefix-based invalidation (invalidates all keys that start with the given string).
+- Use `mutate` from the `useKbFetch` return value for targeted single-key revalidation.
+- Do not call `mutate(undefined)` (resets to undefined) — call with `revalidate: true` or let SWR refetch.
+
+## Infinite scroll / pagination
+
+Use the local wrapper of `useInfiniteScrollData` at `@core-adapter/_lib/hooks/use-infinite-scroll-data.ts`:
+
+```ts
+const {
+  paginatedData,
+  isLoadingPaginatedData,
+  isInitialLoading,
+  loadMoreData,
+  mutateCache,
+} = useInfiniteScrollData<Job>({ api: '/be-api/jobs' });
+```
+
+- `isInitialLoading` → show full-page skeleton.
+- `isLoadingPaginatedData` → show inline loader at the bottom.
+- `loadMoreData` → trigger on scroll to bottom (via `useScroll` from the package).
+
+## Skeleton requirement
+
+Every component that fetches data must have a skeleton. The hook consumer is responsible for rendering it:
+
+```tsx
+const JobsList = (): ReactNode => {
+  const { jobs, isLoading } = useJobsList();
+
+  if (isLoading) return <JobsListSkeleton />;
+
+  return <>{jobs.map(j => <JobCard key={j._id} job={j} />)}</>;
+};
+```
+
+## Forms: react-hook-form + Zod v4
+
+Use the shared `useZodForm` hook from `@core-adapter/_lib/hooks/use-zod-form` to wire up a form:
+
+```ts
+import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
+import {mySchema} from '@module/_lib/utils/my.schema';
+
+const form = useZodForm({inputSchema, defaultValues: {}});
+```
+
+Zod schemas use v4 APIs (imported from `zod` 4.3.6). Do not use v3 patterns.
+
+Form submit handlers that call the API must live in a dedicated hook in `_lib/hooks/`:
+
+```ts
+// hooks/use-my-form-submit.ts
+const useMyFormSubmit = () => {
+	const onSubmit = async (values: MyFormValues): Promise<void> => {
+		await fetchServerApi({url: '/endpoint', options: {method: 'POST', body: JSON.stringify(values)}});
+		await revalidateByBaseApiKeys({keysToRevalidate: ['/be-api/endpoint'], mutate});
+	};
+
+	return {onSubmit};
+};
+```
+
+See `50-forms-validation.mdc` for the full forms ruleset.
