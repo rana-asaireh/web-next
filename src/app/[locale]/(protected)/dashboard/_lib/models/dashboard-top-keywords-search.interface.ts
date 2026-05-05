@@ -1,14 +1,5 @@
 import {IElasticResponse} from '@bloovo/web-core/ui';
 
-export interface IDashboardTopKeywordsSearchCommonKeywords extends IElasticResponse {
-	docs: {
-		_id: string;
-		count: number;
-	}[];
-}
-
-import {IElasticResponse} from '@bloovo/web-core/ui';
-
 export interface IDashboardTopKeywordsSearchRecords extends IElasticResponse {
 	docs: {
 		_id: string;
