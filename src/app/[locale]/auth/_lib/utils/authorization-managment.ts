@@ -2,7 +2,7 @@ import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {clearGlobalSwrCache} from '@core-adapter/_lib/utils/swr';
 import {fetchServerApi} from '@core-adapter/_lib/utils/fetch';
 import {CURRENT_USER_APIS} from '@users/_lib/constants/apis';
-import {removeUserDataFromStorage} from '@core-adapter/_lib/utils/client-storage-managment';
+import {removeSsoDataFromStorage, removeUserDataFromStorage} from '@core-adapter/_lib/utils/client-storage-managment';
 import {kbFetch} from '@bloovo/web-core/utils';
 import {getCurrentUser} from '@users/_lib/utils/users-management';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
@@ -42,6 +42,7 @@ export const logout = async ({ssoProvider}: {ssoProvider?: IServiceProvider} = {
 
 export const ssoLogout = ({ssoProvider}: {ssoProvider: IServiceProvider}): void => {
 	const {logout_url, post_logout_redirect_url} = ssoProvider.required_fields;
+	removeSsoDataFromStorage();
 	location.href = `${logout_url}?post_logout_redirect_uri=${post_logout_redirect_url || location.origin + '/auth/sso'}`;
 };
 

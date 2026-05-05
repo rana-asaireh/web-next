@@ -38,6 +38,16 @@ export const removeUserDataFromStorage = (): void => {
 	removeSessionStorage({name: 'user'});
 };
 
+export const removeSsoDataFromStorage = (): void => {
+	removeLocalStorage({name: 'access_token'});
+	removeSessionStorage({name: 'access_token'});
+	removeLocalStorage({name: 'id_token'});
+	removeSessionStorage({name: 'id_token'});
+	removeLocalStorage({name: 'expires_at'});
+	removeSessionStorage({name: 'expires_at'});
+	removeLocalStorage({name: 'auth_state_control'});
+	removeSessionStorage({name: 'auth_state_control'});
+};
 /**
  * Checks if user data exists in either localStorage or sessionStorage.
  * @returns true if user data exists in storage, false otherwise.
