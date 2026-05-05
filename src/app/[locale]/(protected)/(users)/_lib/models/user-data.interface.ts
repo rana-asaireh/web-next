@@ -24,6 +24,7 @@ export interface IUserData {
 	refreshToken: string;
 	permissions: string[];
 	roles: IRole[];
+	login_source?: string;
 }
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;
@@ -100,6 +101,7 @@ export interface IUserLightData extends Pick<
 	| 'type'
 	| 'accessToken'
 	| 'refreshToken'
+	| 'login_source'
 > {
 	completed?: boolean;
 	rememberMe?: boolean;

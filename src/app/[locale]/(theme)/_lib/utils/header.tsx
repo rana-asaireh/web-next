@@ -69,7 +69,8 @@ export const getMainHeaderUserMenuItems = ({
 	t,
 	switchUser,
 	delegateUser,
-	router
+	router,
+	settings
 }: IGetUserMenuItems): IUserMenuItem[] => {
 	const {
 		type: userType,
@@ -190,7 +191,7 @@ export const getMainHeaderUserMenuItems = ({
 			key: 'signOut',
 			label: t('sign_out'),
 			icon: <IconLogout2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			onClick: () => logout()
+			onClick: () => logout({ssoProvider: settings?.sso_provider})
 		}
 	];
 };
