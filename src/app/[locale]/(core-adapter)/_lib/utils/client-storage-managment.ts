@@ -38,6 +38,7 @@ export const removeUserDataFromStorage = (): void => {
 	removeSessionStorage({name: 'user'});
 };
 
+// TODO: use openid library to manage sso data in storage instead of managing it manually like this.
 export const removeSsoDataFromStorage = (): void => {
 	removeLocalStorage({name: 'access_token'});
 	removeSessionStorage({name: 'access_token'});
