@@ -109,6 +109,7 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 														searchParamsUrl={searchParams}
 														filterSchema={dashboardFilterSchema}
 														apiLink=""
+														updateOnSubmit={true}
 													/>
 												</KbProtected>
 												<DashboardReportModal />

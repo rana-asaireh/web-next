@@ -60,6 +60,7 @@ export interface IUseDashboardFunnelAnalytics {
 	funnelData: IFunnelItem[];
 	processData: IProcessItem[];
 	isLoading: boolean;
+	exportUrl: string | null;
 }
 
 export interface IDashboardFunnelAnalyticsProps {
