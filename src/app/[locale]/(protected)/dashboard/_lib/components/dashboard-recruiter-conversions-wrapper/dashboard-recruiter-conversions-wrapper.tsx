@@ -17,19 +17,16 @@ const DashboardRecruiterConversionsWrapper = ({
 }): ReactNode => {
 	const t = useTranslations('dashboard');
 	const locale = useLocale();
-	const {
-		recruitmentConversionsData,
-		isLoadingRecruitmentConversions,
-		page,
-		recruiterConversionsPage,
-		dashboardPage,
-		pages
-	} = useDashboardRecruiterConversionsWrapper({
-		searchParams
-	});
+	const {recruitmentConversionsData, isLoadingRecruitmentConversions, page, recruiterConversionsPage, dashboardPage} =
+		useDashboardRecruiterConversionsWrapper({
+			searchParams
+		});
 
-	const recruitmentConversionsBuckets = recruitmentConversionsData?.records?.docs || [];
-	const avgLabel = t('average_time_to_hire');
+	const {
+		totalPages = 0,
+		totalDocs = 0,
+		docs: recruitmentConversionsList = []
+	} = recruitmentConversionsData?.records ?? {};
 
 	return (
 		<Stack>
@@ -48,9 +45,9 @@ const DashboardRecruiterConversionsWrapper = ({
 			<KbPrimaryListLayout
 				headerSecondaryChildren={null}
 				page={page}
-				pages={pages}
+				pages={totalPages}
 				isLoading={isLoadingRecruitmentConversions}
-				totalDocs={recruitmentConversionsData?.records?.totalDocs || 0}
+				totalDocs={totalDocs}
 				numberOfCards={10}
 				searchResetConfig={{
 					canReset: true,
@@ -58,13 +55,13 @@ const DashboardRecruiterConversionsWrapper = ({
 				}}
 			>
 				<Stack>
-					{recruitmentConversionsBuckets?.map((item, index) => (
+					{recruitmentConversionsList?.map((item, index) => (
 						<KbListPrimaryCard key={index}>
 							<DashboardRecruiterGradientBar
 								key={index}
 								item={item}
 								locale={locale}
-								avgLabel={avgLabel}
+								avgLabel={t('average_time_to_hire')}
 							/>
 						</KbListPrimaryCard>
 					))}

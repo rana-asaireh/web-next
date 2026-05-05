@@ -1,5 +1,40 @@
+import React from 'react';
 import {IDashboardComponent, IDashboardLayout} from '@dashboard/_lib/models/dashboard-layout.interface';
 import {arrayMove} from '@dnd-kit/sortable';
+
+export const getDashboardComponentVisibility = ({
+	component,
+	isEditMode,
+	hasPermission
+}: {
+	component: IDashboardComponent;
+	isEditMode: boolean;
+	hasPermission: (args: {requiredPermissions: string[]}) => boolean;
+}): {isAccessible: boolean; isVisible: boolean} => {
+	const isAccessible =
+		!component.required_permissions || hasPermission({requiredPermissions: component.required_permissions});
+	const isVisible = isEditMode || (!component.is_hidden && isAccessible);
+
+	return {isAccessible, isVisible};
+};
+
+export const cloneWithSubComponents = ({
+	componentMap,
+	componentKey,
+	subComponents
+}: {
+	componentMap: Record<string, React.ReactNode>;
+	componentKey: string;
+	subComponents?: IDashboardComponent[];
+}): React.ReactNode => {
+	const node = componentMap[componentKey];
+
+	if (!React.isValidElement(node) || !subComponents?.length) return node;
+
+	return React.cloneElement(node as React.ReactElement<{components?: IDashboardComponent[]}>, {
+		components: subComponents
+	});
+};
 
 export const hasAccessibleSectionComponent = ({
 	components,
@@ -25,12 +60,11 @@ export const getDashboardSectionStretching = ({
 	const componentsLength = components.length;
 	const visibleCount = isEditMode
 		? componentsLength
-		: components.filter((component) => {
+		: components.filter(({required_permissions, is_hidden}) => {
 				const isAccessible =
-					!component.required_permissions ||
-					hasPermission({requiredPermissions: component.required_permissions});
+					!required_permissions || hasPermission({requiredPermissions: required_permissions});
 
-				return !component.is_hidden && isAccessible;
+				return !is_hidden && isAccessible;
 			}).length;
 
 	return componentsLength <= 3 && visibleCount < componentsLength && visibleCount > 0
@@ -47,12 +81,13 @@ export const reorderDashboardSections = ({
 	activeId: string;
 	overId: string;
 }): IDashboardLayout => {
-	const oldIndex = layout.sections.findIndex((section) => section.key === activeId);
-	const newIndex = layout.sections.findIndex((section) => section.key === overId);
+	const {sections} = layout ?? {};
+	const oldIndex = sections.findIndex(({key}) => key === activeId);
+	const newIndex = sections.findIndex(({key}) => key === overId);
 
 	return {
 		...layout,
-		sections: arrayMove(layout.sections, oldIndex, newIndex)
+		sections: arrayMove(sections, oldIndex, newIndex)
 	};
 };
 
@@ -72,8 +107,8 @@ export const reorderDashboardComponents = ({
 		sections: layout.sections.map((section) => {
 			const {key, components} = section;
 			if (key === sectionId) {
-				const oldIndex = components.findIndex((component) => component.key === activeId);
-				const newIndex = components.findIndex((component) => component.key === overId);
+				const oldIndex = components.findIndex(({key}) => key === activeId);
+				const newIndex = components.findIndex(({key}) => key === overId);
 
 				return {
 					...section,

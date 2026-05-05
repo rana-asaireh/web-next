@@ -7,7 +7,7 @@ import DashboardFunnelSubCard from './dashboard-funnel-sub-card';
 import DashboardFunnelBarsSection from './dashboard-funnel-bars-section';
 import DashboardFunnelProcessSection from './dashboard-funnel-process-section';
 import DashboardFunnelMetricsSection from './dashboard-funnel-metrics-section';
-import {FunnelAnalyticsType} from '@dashboard/_lib/models/common.types';
+import {FunnelAnalyticsType} from '@dashboard/_lib/models/dashboard.type';
 
 const DashboardFunnelAnalytics = ({type}: {type: FunnelAnalyticsType}): React.ReactNode => {
 	const t = useTranslations('dashboard');

@@ -9,6 +9,7 @@ import {
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {excludeKeysFormSearchParams} from '@bloovo/web-core/utils';
 import {TOP_KEYWORDS_EXCLUDED_SEARCH_PARAMS} from '@dashboard/_lib/constants/constants';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const useDashboardTopKeywordsSearch = (): IUseDashboardTopKeywordsSearch => {
 	const searchParams = useSearchParams();
@@ -30,7 +31,9 @@ const useDashboardTopKeywordsSearch = (): IUseDashboardTopKeywordsSearch => {
 
 	const topKeywordsSearchBucketsLength = topKeywordsData?.search?.common_keywords?.docs?.length;
 	const canShowMoreButton = Number(topKeywordsSearchBucketsLength) > 2;
-	const topKeywordsSearchPage = DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(userLightData?.type);
+	const topKeywordsSearchPage = getRouteWithLocale({
+		route: DASHBOARD_ROUTES.TOP_KEYWORDS_SEARCH(userLightData?.type)
+	});
 
 	return {
 		topKeywordsData,

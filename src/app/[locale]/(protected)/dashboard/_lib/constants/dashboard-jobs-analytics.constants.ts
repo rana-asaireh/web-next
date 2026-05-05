@@ -1,6 +1,5 @@
 import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
 import {IJobDetailStat} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
-import {CardColor} from '@dashboard/_lib/models/dashboard-job-post-search.type';
 import {
 	IconBrandLinkedin,
 	IconBrandFacebook,
@@ -13,6 +12,7 @@ import {
 } from '@tabler/icons-react';
 import {ComponentType} from 'react';
 import {ISectionAndLabelColor} from '@dashboard/_lib/models/dashboard-progress-with-legend.interface';
+import {CardColor} from '@dashboard/_lib/models/dashboard.type';
 
 export const ANALYTICS_MODAL_DEFAULT_PAGE = 1;
 export const ANALYTICS_MODAL_DEFAULT_SORT = 'desc';

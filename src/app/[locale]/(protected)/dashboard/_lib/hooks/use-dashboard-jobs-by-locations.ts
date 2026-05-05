@@ -75,10 +75,14 @@ export const useDashboardJobsByLocations = (): IUseDashboardJobsByLocationsRespo
 		queryParams
 	]);
 
+	const {jobs_by_country_total_count, total} = jobsByLocationData ?? {};
+	const totalCount = jobs_by_country_total_count ?? (typeof total === 'object' ? total?.value : total) ?? 0;
+
 	return {
 		jobsByLocationData,
 		jobsByLocationsHeaderInputData,
 		isLoading,
-		isFilterByCountry
+		isFilterByCountry,
+		totalCount
 	};
 };

@@ -1,4 +1,8 @@
-// Response from /dashboard/funnel-analytics
+export type {IRecruitmentProcessResponse};
+import type {ReactNode} from 'react';
+import {IRecruitmentProcessResponse} from '@dashboard/_lib/models/dashboard-funnel-analytics.type';
+import {FunnelAnalyticsType} from './dashboard.type';
+
 export interface IFunnelAnalyticsItem {
 	_id?: string;
 	name: string;
@@ -10,36 +14,30 @@ export interface IFunnelAnalyticsItem {
 	translations?: Record<string, {name?: string}>;
 }
 
-import type {ReactNode} from 'react';
-import {IRecruitmentProcessResponse} from '@dashboard/_lib/models/dashboard-funnel-analytics.type';
-import {FunnelAnalyticsType} from './common.types';
-
-export type {IRecruitmentProcessResponse};
-
-export interface DashboardFunnelSubCardProps {
+export interface IDashboardFunnelSubCardProps {
 	title: string;
 	children: ReactNode;
 }
 
-export interface DashboardFunnelBarProps {
+export interface IDashboardFunnelBarProps {
 	item: IFunnelItem;
 	index: number;
 	isLast: boolean;
 }
 
-export interface DashboardFunnelBarsSectionProps {
+export interface IDashboardFunnelBarsSectionProps {
 	funnelData: IFunnelItem[];
 	isLoading: boolean;
 	noDataLabel: string;
 }
 
-export interface DashboardFunnelProcessSectionProps {
+export interface IDashboardFunnelProcessSectionProps {
 	processData: IProcessItem[];
 	isLoading: boolean;
 	noDataLabel: string;
 }
 
-export interface DashboardFunnelMetricsSectionProps {
+export interface IDashboardFunnelMetricsSectionProps {
 	funnelData: IFunnelItem[];
 	isLoading: boolean;
 	noDataLabel: string;
@@ -62,6 +60,7 @@ export interface IUseDashboardFunnelAnalytics {
 	funnelData: IFunnelItem[];
 	processData: IProcessItem[];
 	isLoading: boolean;
+	exportUrl: string | null;
 }
 
 export interface IDashboardFunnelAnalyticsProps {

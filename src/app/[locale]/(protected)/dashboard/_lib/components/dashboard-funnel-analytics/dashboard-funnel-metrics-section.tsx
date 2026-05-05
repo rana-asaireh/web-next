@@ -1,14 +1,14 @@
 import {Grid, ScrollArea, Skeleton, SimpleGrid} from '@mantine/core';
 import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
-import {DashboardFunnelMetricsSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
-import {toTitleCase} from '@core-adapter/_lib/utils/general';
+import {IDashboardFunnelMetricsSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 import {STAGES_ORDER} from '@jobs/_lib/constants/constants';
+import {toTitleCase} from '@dashboard/_lib/utils/dashboard-funnel-analytics';
 
 const DashboardFunnelMetricsSection = ({
 	funnelData,
 	isLoading,
 	noDataLabel
-}: DashboardFunnelMetricsSectionProps): React.ReactNode => {
+}: IDashboardFunnelMetricsSectionProps): React.ReactNode => {
 	if (isLoading) {
 		return (
 			<SimpleGrid cols={2} spacing="sm">

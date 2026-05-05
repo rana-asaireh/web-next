@@ -45,6 +45,7 @@ const DashboardAnalyticsModal = ({schema, params, opened, onClose}: IDashboardAn
 					filterValues={filterValues}
 					resolvedFilters={resolvedFilters}
 					exportUrl={exportUrl}
+					opened={opened}
 					onApplyFilters={handleApplyFilters}
 					onSortChange={handleSortChange}
 					onReset={handleReset}
@@ -53,12 +54,7 @@ const DashboardAnalyticsModal = ({schema, params, opened, onClose}: IDashboardAn
 
 			<Stack>
 				<AnalyticsModalTable isLoading={isLoading} tableHead={tableHead} tableRows={tableRows} />
-				<AnalyticsModalPagination
-					page={page}
-					totalPages={totalPages}
-					isLoading={isLoading}
-					onPageChange={handlePageChange}
-				/>
+				<AnalyticsModalPagination page={page} totalPages={totalPages} onPageChange={handlePageChange} />
 			</Stack>
 		</KbModal>
 	);

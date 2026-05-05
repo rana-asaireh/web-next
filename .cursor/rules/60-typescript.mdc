@@ -1,6 +1,7 @@
 ---
 description: TypeScript strict rules — no any, explicit return types, model file conventions, forbidden patterns
 globs: **/*.{ts,tsx}
+alwaysApply: true
 ---
 
 # TypeScript

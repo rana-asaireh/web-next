@@ -9,17 +9,17 @@ import {
 	IconSend,
 	IconListCheck
 } from '@tabler/icons-react';
-import {jobApplicationsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/job-applications-schema';
-import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/job-details-schema';
-import {referredCandidatesSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/referred-candidates-schema';
+import {jobApplicationsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-job-applications-modal';
+import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-job-details-modal';
+import {referredCandidatesSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-referred-candidates-modal';
 import {
 	DASHBOARD_JOB_STATUS,
 	DASHBOARD_JOB_SECTIONS
 } from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {IModalActiveState} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
-import {StatConfig} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
+import {IStatConfig} from '@dashboard/_lib/models/dashboard-jobs-breakdown.interface';
 
-export const getStatConfigs = ({t}: {t: (key: string) => string}): Record<string, StatConfig> => ({
+export const getStatConfigs = ({t}: {t: (key: string) => string}): Record<string, IStatConfig> => ({
 	'total-requested': {
 		titleKey: t('total_number_of_requested_jobs'),
 		icon: IconArrowRight,

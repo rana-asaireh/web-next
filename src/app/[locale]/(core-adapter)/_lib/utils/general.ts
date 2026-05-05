@@ -79,19 +79,3 @@ export const getRouteWithLocale = ({route}: {route: string}): string => {
 };
 
 export const isClient = typeof window !== 'undefined';
-
-/**
- * Capitalizes the first letter of each word in a string.
- *
- * @param {string} text - The input string to format.
- * @returns {string} The formatted string in Title Case.
- */
-export const toTitleCase = ({text}: {text?: string}): string => {
-	if (!text) return '';
-
-	return text
-		.toLowerCase()
-		.split(' ')
-		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-		.join(' ');
-};

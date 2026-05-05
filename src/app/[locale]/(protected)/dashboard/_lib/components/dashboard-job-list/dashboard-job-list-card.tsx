@@ -1,29 +1,14 @@
 import {Box, Card, Group, Stack, Text} from '@mantine/core';
-import {DashboardJobListCardProps} from '@dashboard/_lib/models/dashboard-job-post-search.interface';
+import {IJobPostHit} from '@dashboard/_lib/models/dashboard-job-post-search.interface';
 import {useLocale, useTranslations} from 'next-intl';
-import {formatDate, getFieldTranslation} from '@bloovo/web-core/utils';
-import {LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {JOB_LIST_CARD_THEME} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
+import {CardColor} from '@dashboard/_lib/models/dashboard.type';
+import {getDashboardJobListCardView} from '@dashboard/_lib/utils/dashboard-job-list-card';
 
-const DashboardJobListCard = ({job, color}: DashboardJobListCardProps): React.ReactNode => {
+const DashboardJobListCard = ({job, color}: {job: IJobPostHit; color: CardColor}): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const locale = useLocale();
-	const lang = locale.toUpperCase() as LanguagesAbbreviations;
-	const {basic_details, extra_details, created_at} = job._source;
-	const {job_city, job_country, expiry_date} = extra_details ?? {};
-	const [firstCity] = job_city ?? [];
-	const {translations} = job._source;
-	const title = translations?.[lang]?.title || basic_details?.title || '';
-	const cityName = getFieldTranslation({field: firstCity, translationKey: 'job_post', locale}) || '';
-	const countryName = getFieldTranslation({field: job_country, translationKey: 'job_post', locale}) || '';
-	const jobLocation = [cityName, countryName].filter(Boolean).join(t('comma'));
-	const createdOn = formatDate({dateString: created_at, locale: lang});
-	const expiryDateObj = expiry_date ? new Date(expiry_date) : null;
-	const expiryDay = expiryDateObj ? expiryDateObj.toLocaleDateString(locale, {day: 'numeric'}) : '';
-	const expiryMonthYear = expiryDateObj
-		? `${expiryDateObj.toLocaleDateString(locale, {month: 'short'})}, ${expiryDateObj.toLocaleDateString(locale, {year: 'numeric'})}`
-		: '';
-	const {cardBg, accent, badgeBg, badgeDayText} = JOB_LIST_CARD_THEME[color];
+	const {title, jobLocation, createdOn, expiryDay, expiryMonthYear, cardBg, accent, badgeBg, badgeDayText} =
+		getDashboardJobListCardView({job, color, locale, t});
 
 	return (
 		<Card radius="md" p="md" mb={4} style={{background: cardBg}}>

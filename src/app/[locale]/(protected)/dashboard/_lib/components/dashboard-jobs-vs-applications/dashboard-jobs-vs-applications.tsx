@@ -24,7 +24,7 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 	const legends = getApplicationsStatsLegends({t});
 	const chartData = getChartData(applicationsStatsData?.stats || []);
 	const {dir: direction} = useDirection();
-	const data = direction === DIRECTIONS.LTR ? chartData : chartData?.reverse();
+	const data = direction === DIRECTIONS.LTR ? chartData : [...(chartData ?? [])].reverse();
 
 	return (
 		<DashboardPrimarySectionCardWrapper
@@ -85,8 +85,9 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 												]}
 												dataKey={'applicationsVsJobs'}
 												h={200}
-												withYAxis={false}
-												gridAxis="none"
+												withYAxis
+												withXAxis
+												gridAxis="xy"
 												xAxisProps={{
 													tick: {
 														fill: LAYOUT_COLORS.HEADING,
