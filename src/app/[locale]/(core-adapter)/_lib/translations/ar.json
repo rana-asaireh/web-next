@@ -4,6 +4,7 @@
 		"comma": "، ",
 		"select": "اختر",
 		"conditional_validation": "فشل التحقق",
+		"conditional_validation": "فشل التحقق",
 		"access_denied": "تم رفض الوصول.",
 		"invalid_type_validation": "نوع غير صالح",
 		"required_validation": "حقل إجباري",
@@ -363,6 +364,8 @@
 		"force_logout": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى",
 		"on": "في",
 		"submit": "إرسال",
-		"close": "اغلاق"
+		"close": "اغلاق",
+		"previous": "السابق",
+		"next": "التالي"
 	}
 }
