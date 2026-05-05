@@ -26,6 +26,7 @@ export interface IUserData {
 	refreshToken: string;
 	permissions: string[];
 	roles: IRole[];
+	login_source?: string;
 	microsoft_authentication?: {
 		access_token?: string;
 		refresh_token?: string;
@@ -113,6 +114,7 @@ export interface IUserLightData extends Pick<
 	| 'type'
 	| 'accessToken'
 	| 'refreshToken'
+	| 'login_source'
 > {
 	completed?: boolean;
 	rememberMe?: boolean;

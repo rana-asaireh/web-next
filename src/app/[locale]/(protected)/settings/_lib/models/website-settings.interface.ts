@@ -28,7 +28,9 @@ export interface IMicrosoftSettings {
 
 export interface IServiceProvider {
 	enabled: boolean;
-	[key: string]: string | boolean;
+	required_fields: {
+		[key: string]: string | boolean;
+	};
 }
 
 export interface ICurrency {
@@ -254,6 +256,7 @@ export interface IIntegrationsSettings {
 	linkedin_job_posting_settings: IActiveService;
 	google_meet_settings: IActiveService;
 	outlook_provider_url: string;
+	sso_provider?: IServiceProvider;
 }
 
 export interface IOrgStructureSettings {

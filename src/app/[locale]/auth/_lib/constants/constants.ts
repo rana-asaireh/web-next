@@ -40,3 +40,7 @@ export const USER_DEFAULT_PAGE_MAP = {
 	[USER_TYPE.AGENCY]: ({user}: {user: IUserFullData}): string => getAgencyDefaultPagePath({user}),
 	[USER_TYPE.SYSTEM]: (): string => SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS
 };
+
+export const LOGIN_SOURCE = {
+	SSO: 'sso'
+};
