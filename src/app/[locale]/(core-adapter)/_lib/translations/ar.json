@@ -142,7 +142,9 @@
 		"highest_education": "أعلى مستوى تعليمي",
 		"year_of_experience": "سنوات الخبرة",
 		"expected_monthly_salary": "الراتب الشهري المتوقع",
-		"functional_area": "المجال الوظيفي"
+		"functional_area": "المجال الوظيفي",
+		"country": "الدولة",
+		"city": "المدينة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
