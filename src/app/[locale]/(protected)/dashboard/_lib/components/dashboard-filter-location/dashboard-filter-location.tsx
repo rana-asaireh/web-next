@@ -24,7 +24,7 @@ const DashboardFilterLocation: React.FC<IDashboardFilterLocationProps> = ({isLoa
 				}
 			/>
 
-			<Flex gap="sm" wrap="wrap" justify="flex-end" align="center">
+			<Flex gap="sm" wrap="wrap" justify="flex-end" align="center" w="100%">
 				{dashboardSelectedSegmentInputSchema
 					?.flatMap((field) => (field.children ? field.children : [field]))
 					.map((field) => {

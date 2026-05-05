@@ -16,6 +16,7 @@ const AnalyticsModalToolbar = ({
 	filterValues,
 	resolvedFilters,
 	exportUrl,
+	opened,
 	onApplyFilters,
 	onSortChange,
 	onReset
@@ -55,7 +56,7 @@ const AnalyticsModalToolbar = ({
 				<Box style={{flexGrow: 1}} />
 
 				{schema?.sort && (
-					<Box w={220}>
+					<Box w={220} key={`${opened}`}>
 						<KbSegmentedControl
 							schema={{
 								name: 'sort_order',

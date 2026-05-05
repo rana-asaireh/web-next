@@ -33,16 +33,20 @@ export const getDashboardDefaultValues = (): IDashboardFormData => {
 export const resolveDashboardTitle = ({t, rawTitle}: {t: ITranslateFunction; rawTitle?: string}): string => {
 	if (!rawTitle) return '';
 
-	// If the title already contains spaces or uppercase letters, it's likely already translated/formatted.
+	// If the title already contains spaces, it's likely already translated/formatted.
 	// We return it as-is (with first letter capitalized) to avoid triggering "missing message" warnings in next-intl.
-	if (rawTitle.includes(' ') || /[A-Z]/.test(rawTitle)) {
+	if (rawTitle.includes(' ')) {
 		return rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1);
 	}
 
 	const key = rawTitle.toLowerCase();
 	const translated = t(key);
 
-	if (translated === key) {
+	// next-intl returns the key (or namespace.key) if the translation is missing.
+	// We check for both exact matches and namespaced paths (e.g., "dashboard.applied").
+	const isMissing = translated === key || (translated.includes('.') && translated.split('.').pop() === key);
+
+	if (isMissing) {
 		return rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1);
 	}
 

@@ -144,6 +144,7 @@ export interface IAnalyticsModalToolbarProps {
 	filterValues: FilterValues;
 	resolvedFilters: IModalInlineFilter[];
 	exportUrl: string | null;
+	opened: boolean;
 	onApplyFilters: (search: string, filters: FilterValues) => void;
 	onSortChange: (order: SortOrder) => void;
 	onReset: () => void;
