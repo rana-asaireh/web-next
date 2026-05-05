@@ -2,6 +2,7 @@ import {ReactNode} from 'react';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {AppRouterInstance} from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
 
 export interface IUserMenuSubItem {
 	key: string;
@@ -27,6 +28,7 @@ export interface IGetUserMenuItems {
 	t: ITranslateFunction;
 	switchUser: () => Promise<void>;
 	delegateUser: ({userId}: {userId?: string}) => Promise<void>;
+	settings?: IWebsiteSettings;
 }
 
 export interface IHeaderUserInfo {

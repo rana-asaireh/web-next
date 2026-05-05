@@ -8,6 +8,8 @@ import {getCurrentUser} from '@users/_lib/utils/users-management';
 import {IUserLightData} from '@users/_lib/models/user-data.interface';
 import {broadcast} from '@core-adapter/_lib/utils/broadcast';
 import {ROUTES} from '../constants/routes.constants';
+import {LOGIN_SOURCE} from '../constants/constants';
+import {IServiceProvider} from '@settings/_lib/models/website-settings.interface';
 
 export const removeUserCookie = async (): Promise<void> => {
 	await fetchServerApi({
@@ -26,12 +28,21 @@ const logoutFromApi = async ({refreshToken}: {refreshToken: string}) => {
 	});
 };
 
-export const logout = async (): Promise<void> => {
-	const {refreshToken} = (await getCurrentUser()) as IUserLightData;
+export const logout = async ({ssoProvider}: {ssoProvider?: IServiceProvider}): Promise<void> => {
+	const {refreshToken, login_source} = (await getCurrentUser()) as IUserLightData;
 	await logoutFromApi({refreshToken});
 	await clearLoggedInUserData();
 	broadcast('auth-change', {redirectTo: ROUTES.LOGIN});
-	location.href = ANGULAR_ROUTES.AUTH;
+	if (ssoProvider?.required_fields?.logout_from_sso && login_source === LOGIN_SOURCE.SSO) {
+		ssoLogout({ssoProvider});
+	} else {
+		location.href = ANGULAR_ROUTES.AUTH;
+	}
+};
+
+export const ssoLogout = ({ssoProvider}: {ssoProvider: IServiceProvider}): void => {
+	const {logout_url, post_logout_redirect_uri} = ssoProvider.required_fields;
+	location.href = `${logout_url}?post_logout_redirect_uri=${post_logout_redirect_uri || location.origin + '/auth/sso'}`;
 };
 
 export const isAuthenticatedUser = ({
