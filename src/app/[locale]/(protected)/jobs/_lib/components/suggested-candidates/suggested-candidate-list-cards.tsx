@@ -31,14 +31,6 @@ const SuggestedCandidateListCards = ({
 	return (
 		<SuggestedCandidateListFormWrapper>
 			<Grid align="center">
-				<GridCol span={{xxl: 4}} order={{base: 1, xxl: 2}}>
-					{/*<SearchTopBar*/}
-					{/*	resetConfig={{*/}
-					{/*		resetAdvanceFilter: true,*/}
-					{/*		canReset: true*/}
-					{/*	}}*/}
-					{/*/>*/}
-				</GridCol>
 				<GridCol span={{xxl: 8}} order={{base: 2, xxl: 1}} mb="sm">
 					<KbSelectAllAndCurrentPageButtonWrapper
 						actionsCard={suggestedCandidateListActionSchema}
