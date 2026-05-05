@@ -2,6 +2,7 @@ import {IconDownload} from '@tabler/icons-react';
 import {Center} from '@mantine/core';
 import {KbCardActionButton} from '@bloovo/web-core/ui';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
+import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {
 	IDashboardAnalyticsModalSchema,
 	IDashboardAnalyticsModalParams,
@@ -11,8 +12,8 @@ import {
 	IModalColumnDef,
 	IModalInlineFilter
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
-import {IRawApiData} from '@dashboard/_lib/models/common.types';
-import {toRecord, getTranslation, formatDashboardValue} from './dashboard-schemas-shared-methods';
+import {RawApiData} from '@dashboard/_lib/models/dashboard.type';
+import {ensureSafeObject, getTranslation, formatDashboardValue} from './dashboard-modals-shared-methods';
 
 const commonColumns: IModalColumnDef[] = [
 	{key: 'job_number', headerKey: 'job_id'},
@@ -96,7 +97,7 @@ const acceptedFilters: IModalInlineFilter[] = [
 	{key: 'active', type: 'switch', labelKey: 'active_offers'}
 ];
 
-const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: string) => string): IRawApiData => {
+const mapDoc = (doc: RawApiData, locale: string, isRejected: boolean, t: (key: string) => string): RawApiData => {
 	const {
 		approved_by_approvers,
 		joining_date,
@@ -118,8 +119,8 @@ const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: 
 		job_units
 	} = doc;
 
-	const approversRecord = toRecord(approvers);
-	const approvedByJobseekerRecord = toRecord(approved_by_jobseeker);
+	const approversRecord = ensureSafeObject(approvers);
+	const approvedByJobseekerRecord = ensureSafeObject(approved_by_jobseeker);
 	const {action_at: approversActionAt, reason: approversReason, action_by: approversActionBy} = approversRecord;
 	const {
 		action_at: jobseekerActionAt,
@@ -127,7 +128,7 @@ const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: 
 		joining_date: jobseekerJoiningDate
 	} = approvedByJobseekerRecord;
 	const isRejectedByApprovers = !approved_by_approvers;
-	const approverFullName = (toRecord(approversActionBy).full_name as string) ?? '';
+	const approverFullName = (ensureSafeObject(approversActionBy).full_name as string) ?? '';
 	const candidateAdminType = isRejected
 		? isRejectedByApprovers
 			? 'admin'
@@ -161,18 +162,18 @@ const mapDoc = (doc: IRawApiData, locale: string, isRejected: boolean, t: (key: 
 			: approverFullName;
 
 	const joiningDate = joining_date ?? jobseekerJoiningDate;
-	const orgStructureRecord = toRecord(org_structure);
-	const countryRecord = toRecord(country);
-	const candidateNationalityRecord = toRecord(candidate_nationality);
+	const orgStructureRecord = ensureSafeObject(org_structure);
+	const countryRecord = ensureSafeObject(country);
+	const candidateNationalityRecord = ensureSafeObject(candidate_nationality);
 
 	const userType = t(candidateAdminType);
 
 	const cityStr = Array.isArray(city)
-		? (city as IRawApiData[])
+		? (city as RawApiData[])
 				.map(
 					(cityItem) =>
-						(getTranslation(toRecord(cityItem).translations, locale).job_post as string) ??
-						(toRecord(cityItem).name as string) ??
+						(getTranslation(ensureSafeObject(cityItem).translations, locale).job_post as string) ??
+						(ensureSafeObject(cityItem).name as string) ??
 						(cityItem as unknown as string)
 				)
 				.join(t('comma') || ', ')
@@ -219,7 +220,7 @@ export const offersSchema: IDashboardAnalyticsModalSchema = {
 		type: 'dropdown',
 		placeholderKey: 'search_by_job_title_v2',
 		searchKey: 'job_title',
-		api: (params) => `/job-post/job-title?offer_status=${params.isRejectedOffer !== false ? 0 : 1}`
+		api: (params) => `${JOBS_API_LINKS.JOB_TITLE}?offer_status=${params.isRejectedOffer !== false ? 0 : 1}`
 	},
 
 	filterFields: (params: IDashboardAnalyticsModalParams): IModalInlineFilter[] =>
@@ -259,7 +260,7 @@ export const offersSchema: IDashboardAnalyticsModalSchema = {
 		t: (key: string) => string
 	): IDashboardModalMapped => {
 		const isRejected = params.isRejectedOffer !== false;
-		const docs = (raw?.docs ?? []) as IRawApiData[];
+		const docs = (raw?.docs ?? []) as RawApiData[];
 
 		return {
 			rows: docs.map((doc) => mapDoc(doc, locale, isRejected, t)),

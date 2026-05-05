@@ -3,14 +3,14 @@ import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbSegmentedControl, InputSchema, IKbTableHead, IKbTableRow, IKbTableBodyRow} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {
-	AllCitiesOrCountries,
 	IDashboardVacanciesAnalysis,
 	IDashboardVacanciesAnalysisBucket,
 	IDashboardChartLegend,
 	IFormatVacancyChartData,
-	Vacancies
+	IVacancies
 } from '@dashboard/_lib/models/dashboard-vacancies-analytics-wrapper.interface';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
+import {AllCitiesOrCountries} from '@dashboard/_lib/models/dashboard.type';
 
 export const getSegmentedCountryCitySchema = ({t}: {t: ITranslateFunction}): IKbSegmentedControl => {
 	return {
@@ -55,10 +55,10 @@ export const formatVacancyChartData = ({
 		return {
 			countryName: label || '',
 			filledVacancies: Number(
-				(item.filledVacancies as Vacancies)?.value ?? item.filled_vacancies ?? item.closed_vacancies ?? 0
+				(item.filledVacancies as IVacancies)?.value ?? item.filled_vacancies ?? item.closed_vacancies ?? 0
 			),
 			unFilledVacancies: Number(
-				(item.unfilledVacancies as Vacancies)?.value ?? item.unfilled_vacancies ?? item.open_vacancies ?? 0
+				(item.unfilledVacancies as IVacancies)?.value ?? item.unfilled_vacancies ?? item.open_vacancies ?? 0
 			)
 		};
 	});
@@ -120,7 +120,7 @@ export const getAllCountriesOrCitiesInfo = ({
 		vacancy_analysis_type
 	});
 	const {total, filledVacancies, unfilledVacancies, closed_vacancies, open_vacancies} = allCitiesOrCountries ?? {};
-	const totalValue = (total as Vacancies)?.value ?? (total as number);
+	const totalValue = (total as IVacancies)?.value ?? (total as number);
 	const shouldAddAllCountriesOrCities = !!totalValue;
 
 	return shouldAddAllCountriesOrCities
@@ -128,11 +128,11 @@ export const getAllCountriesOrCitiesInfo = ({
 				{key: 'name', value: allCountriesAndCitiesName},
 				{
 					key: 'filledVacancies',
-					value: (filledVacancies as Vacancies)?.value ?? filledVacancies ?? closed_vacancies
+					value: (filledVacancies as IVacancies)?.value ?? filledVacancies ?? closed_vacancies
 				},
 				{
 					key: 'unfilledVacancies',
-					value: (unfilledVacancies as Vacancies)?.value ?? unfilledVacancies ?? open_vacancies
+					value: (unfilledVacancies as IVacancies)?.value ?? unfilledVacancies ?? open_vacancies
 				}
 			]
 		: undefined;
@@ -146,18 +146,19 @@ export const getVacancyAnalyticsDetailsBody = ({
 	locale: string;
 }): IKbTableBodyRow | undefined => {
 	return buckets?.map((item) => {
-		const label = item.key_as_string || item.translations?.[locale]?.name || item.name || item.key;
+		const label = item.key_as_string || getFieldTranslation({field: item, locale}) || item.name || item.key;
 
 		return [
 			{key: 'name', value: label || ''},
 			{
 				key: 'filledVacancies',
-				value: (item.filledVacancies as Vacancies)?.value ?? item.filled_vacancies ?? item.closed_vacancies ?? 0
+				value:
+					(item.filledVacancies as IVacancies)?.value ?? item.filled_vacancies ?? item.closed_vacancies ?? 0
 			},
 			{
 				key: 'unfilledVacancies',
 				value:
-					(item.unfilledVacancies as Vacancies)?.value ?? item.unfilled_vacancies ?? item.open_vacancies ?? 0
+					(item.unfilledVacancies as IVacancies)?.value ?? item.unfilled_vacancies ?? item.open_vacancies ?? 0
 			}
 		];
 	});
@@ -170,11 +171,10 @@ export const getVacancyAnalyticsTotalAndPages = ({
 	data: IDashboardVacanciesAnalysis | undefined;
 	pageLimit: number;
 }): {totalDocs: number | undefined; pages: number} => {
-	const allCitiesOrCountriesTotal = data?.allCitiesOrCountries?.total;
 	const totalDocs =
-		(typeof allCitiesOrCountriesTotal === 'object'
-			? allCitiesOrCountriesTotal?.value
-			: allCitiesOrCountriesTotal) ||
+		(typeof data?.allCitiesOrCountries?.total === 'object'
+			? data?.allCitiesOrCountries?.total?.value
+			: data?.allCitiesOrCountries?.total) ||
 		data?.totalDocs ||
 		data?.total;
 

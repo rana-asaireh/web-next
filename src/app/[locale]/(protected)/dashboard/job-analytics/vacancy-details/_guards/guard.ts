@@ -6,7 +6,7 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
  * @param {object} user - The user detail.
  * @returns {boolean} - Returns true if the user is allowed to access the Vacancy Details page.
  */
-export const isAllowedToAccessVacancyDetails = ({user}: {user?: IUserFullData}): boolean => {
+export const isAllowedToAccessVacancyDetailsPage = ({user}: {user?: IUserFullData}): boolean => {
 	if (!user) return false;
 
 	return !!DASHBOARD_PERMISSIONS.canViewDashboardVacancyDetailsPage({

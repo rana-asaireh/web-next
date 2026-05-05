@@ -1,7 +1,7 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import {Alert, Flex, Grid, Stack, Text, Title} from '@mantine/core';
+import {Alert, Box, Flex, Grid, Stack, Text, Title} from '@mantine/core';
 import DashboardDraggableWrapper from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-draggable-wrapper';
 import DashboardSortableList from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-sortable-list';
 import {rectSortingStrategy} from '@dnd-kit/sortable';
@@ -9,7 +9,12 @@ import {IDashboardLayoutProps} from '@dashboard/_lib/models/dashboard.interface'
 import {useTranslations} from 'next-intl';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
-import {getDashboardSectionStretching, hasAccessibleSectionComponent} from '@dashboard/_lib/utils/dashboard-layout';
+import {
+	cloneWithSubComponents,
+	getDashboardComponentVisibility,
+	getDashboardSectionStretching,
+	hasAccessibleSectionComponent
+} from '@dashboard/_lib/utils/dashboard-layout';
 
 const DashboardLayout = ({
 	componentMap,
@@ -20,7 +25,7 @@ const DashboardLayout = ({
 	toggleSectionVisibility,
 	toggleComponentVisibility,
 	sectionTitleActions,
-	sectionSubHeaders
+	sectionSubHeaders // Added from Version 2
 }: IDashboardLayoutProps): ReactNode => {
 	const t = useTranslations('dashboard');
 	const {hasPermission} = useLoggedInUserPermissions();
@@ -38,6 +43,7 @@ const DashboardLayout = ({
 					{t('edit_mode_banner')}
 				</Alert>
 			)}
+
 			<DashboardSortableList
 				items={sections}
 				onReorder={(activeId, overId) => reorderSections({activeId, overId})}
@@ -46,13 +52,16 @@ const DashboardLayout = ({
 				<Stack gap="lg">
 					{sections.map(({key: sectionKey, components, is_hidden: sectionIsHidden, hide_title, title}) => {
 						const allComponentsHidden = components.every((component) => component.is_hidden);
+
+						// Visibility Logic
 						if (
 							!isEditMode &&
 							(sectionIsHidden ||
 								allComponentsHidden ||
 								hasAccessibleSectionComponent({components, hasPermission}))
-						)
+						) {
 							return null;
+						}
 
 						return (
 							<DashboardDraggableWrapper
@@ -64,8 +73,13 @@ const DashboardLayout = ({
 								isSection={true}
 							>
 								<Stack>
+									{/* Section Header */}
 									{(!hide_title || sectionTitleActions?.[sectionKey]) && (
-										<Flex justify={hide_title ? 'flex-end' : 'space-between'} align="center">
+										<Flex
+											justify={hide_title ? 'flex-end' : 'space-between'}
+											align="center"
+											style={{pointerEvents: isEditMode ? 'none' : undefined}}
+										>
 											{!hide_title && (
 												<Title order={5} tt="uppercase" fw="500" c="primary">
 													{t(title)}
@@ -74,8 +88,12 @@ const DashboardLayout = ({
 											{sectionTitleActions?.[sectionKey]}
 										</Flex>
 									)}
+
+									{/* Section SubHeader (from Version 2) */}
 									{sectionSubHeaders?.[sectionKey]}
-									{!sectionIsHidden || isEditMode ? (
+
+									{/* Components Grid */}
+									{(!sectionIsHidden || isEditMode) && (
 										<DashboardSortableList
 											items={components}
 											onReorder={(activeId, overId) =>
@@ -84,66 +102,67 @@ const DashboardLayout = ({
 											strategy={rectSortingStrategy}
 										>
 											<Grid align="stretch">
-												{components.map(
-													({
+												{components.map((component) => {
+													const {
 														key: componentKey,
-														is_hidden,
 														grid_col_props,
+														components: subComponents,
 														required_permissions,
-														components: subComponents
-													}) => {
-														const isAccessible =
-															!required_permissions ||
-															hasPermission({
-																requiredPermissions: required_permissions
-															});
+														is_hidden: componentIsHidden
+													} = component;
 
-														if (!isEditMode && (is_hidden || !isAccessible)) return null;
+													const {isAccessible, isVisible} = getDashboardComponentVisibility({
+														component,
+														isEditMode,
+														hasPermission
+													});
 
-														const isSingleComponentSection = components.length === 1;
-														const equalSpan = getDashboardSectionStretching({
-															components,
-															isEditMode,
-															hasPermission
-														});
+													if (!isVisible) return null;
 
-														return (
-															<Grid.Col
-																key={componentKey}
-																{...(grid_col_props || {span: 12})}
-																{...(equalSpan !== null ? {span: equalSpan} : {})}
+													const isSingleComponentSection = components.length === 1;
+													const equalSpan = getDashboardSectionStretching({
+														components,
+														isEditMode,
+														hasPermission
+													});
+
+													return (
+														<Grid.Col
+															key={componentKey}
+															{...(grid_col_props || {span: 12})}
+															{...(equalSpan !== null ? {span: equalSpan} : {})}
+														>
+															<DashboardDraggableWrapper
+																id={componentKey}
+																isHidden={componentIsHidden}
+																onToggleVisibility={() =>
+																	toggleComponentVisibility({
+																		sectionId: sectionKey,
+																		componentId: componentKey
+																	})
+																}
+																isEditMode={isEditMode && !isSingleComponentSection}
+																isParentSectionHidden={sectionIsHidden}
+																disableOverlay={!!subComponents?.length}
 															>
-																<DashboardDraggableWrapper
-																	id={componentKey}
-																	isHidden={is_hidden}
-																	onToggleVisibility={() =>
-																		toggleComponentVisibility({
-																			sectionId: sectionKey,
-																			componentId: componentKey
-																		})
-																	}
-																	isEditMode={isEditMode && !isSingleComponentSection}
-																	isParentSectionHidden={sectionIsHidden}
-																	disableOverlay={!!subComponents?.length}
+																<Box
+																	h="100%"
+																	style={{
+																		pointerEvents:
+																			isEditMode && !subComponents?.length
+																				? 'none'
+																				: undefined
+																	}}
 																>
 																	{isAccessible ? (
 																		<KbProtected
 																			requiredPermissions={required_permissions}
 																		>
-																			{React.isValidElement(
-																				componentMap[componentKey]
-																			)
-																				? React.cloneElement(
-																						componentMap[
-																							componentKey
-																						] as React.ReactElement<{
-																							components?: typeof subComponents;
-																						}>,
-																						{
-																							components: subComponents
-																						}
-																					)
-																				: componentMap[componentKey]}
+																			{cloneWithSubComponents({
+																				componentMap,
+																				componentKey,
+																				subComponents
+																			})}
 																		</KbProtected>
 																	) : (
 																		<Flex
@@ -158,14 +177,14 @@ const DashboardLayout = ({
 																			</Text>
 																		</Flex>
 																	)}
-																</DashboardDraggableWrapper>
-															</Grid.Col>
-														);
-													}
-												)}
+																</Box>
+															</DashboardDraggableWrapper>
+														</Grid.Col>
+													);
+												})}
 											</Grid>
 										</DashboardSortableList>
-									) : null}
+									)}
 								</Stack>
 							</DashboardDraggableWrapper>
 						);

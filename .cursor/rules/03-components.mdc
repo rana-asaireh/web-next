@@ -1,5 +1,5 @@
 ---
-description: Component patterns, Mantine v8 usage, skeletons, and layout components
+description: Component patterns, logic rules, conditional rendering, Mantine v8, skeletons, RTL, shared components, and props
 globs: **/*.tsx
 alwaysApply: true
 ---
@@ -31,7 +31,6 @@ A component's only job is to **render JSX** and **wire props** between hooks and
 - Functions defined in the component body that perform logic, transforms, calculations, or formatting — move to `_lib/utils/`
 - `useKbFetch` or `fetchServerApi` calls followed by complex logic, calculations, or data shaping — extract to a hook in `_lib/hooks/`. A simple direct call with no extra logic is acceptable in the component.
 - `useState` for anything beyond trivial local UI state (modal open flag, active tab index)
-- `useEffect` of any kind — move to a hook in `_lib/hooks/`
 - Inline data mapping or transformation inside JSX expressions
 - Event handler functions defined inline that contain business logic — move the logic to a hook, pass the handler as a prop or callback
 
@@ -76,6 +75,43 @@ const AgencyList = (): ReactNode => {
 };
 ```
 
+## Conditional Rendering
+
+```tsx
+// CORRECT — explicit boolean guard
+{isVisible && <Component />}
+
+// CORRECT — ternary for either/or
+{isLoading ? <Skeleton /> : <Content />}
+
+// WRONG — coercing a number to boolean
+{count && <Badge count={count} />}  // renders "0" when count is 0; use count > 0
+```
+
+## List Keys
+
+- Never use array index as a key when the list can be reordered, filtered, or mutated.
+- Always use a stable unique identifier from the data (`item._id`, `item.id`).
+
+```tsx
+// WRONG
+{jobs.map((job, i) => <JobCard key={i} job={job} />)}
+
+// CORRECT
+{jobs.map(job => <JobCard key={job._id} job={job} />)}
+```
+
+## Images and Links
+
+- `<Image />` from `next/image` — never raw `<img>`.
+- `<Link />` from `next/link` for internal navigation — never raw `<a>`.
+- External links in a new tab: `<a target="_blank" rel="noreferrer">` is acceptable.
+
+## RTL Support
+
+- Never use `marginLeft` / `marginRight` / `paddingLeft` / `paddingRight` directly for layout — use Mantine logical props (`ms`, `me`, `ps`, `pe`) that flip in RTL.
+- Do not set `dir` on individual elements — direction is controlled globally by `DirectionProvider`.
+
 ## Mantine v8
 
 This project uses Mantine `8.3.15`. Do not reference Mantine v9 APIs or docs.
@@ -84,7 +120,7 @@ This project uses Mantine `8.3.15`. Do not reference Mantine v9 APIs or docs.
 - Import hooks from `@mantine/hooks`.
 - Styles are imported at the layout level — do not import Mantine CSS in individual components.
 - Use `@tabler/icons-react` for all icons — do not use other icon libraries.
-- Do not use inline `style={{}}` for layout — use Mantine's `style props` (`p`, `m`, `w`, `h`, `gap`, etc.) or `className` with CSS modules.
+- Do not use inline `style={{}}` for layout — use Mantine's style props (`p`, `m`, `w`, `h`, `gap`, etc.) or `className` with CSS modules.
 
 ## Skeleton Loaders
 
@@ -116,6 +152,18 @@ const AdminUsersListWrapper = (): ReactNode => {
 	return <AdminUsersList users={users} />;
 };
 ```
+
+## Empty and Error States
+
+- Every list or data view must handle the empty state explicitly.
+- Use `KbNoResultWrapper` or `KbNoRecordFound` from `@core-adapter` — not one-off empty state components.
+- Error states are resolved at the hook level; components only receive and display.
+
+## Props
+
+- Prop interfaces live in the same file as the component unless shared — shared ones go in `_lib/models/`.
+- Do not spread unknown props (`{...rest}`) unless the component is an intentional passthrough wrapper.
+- Required props before optional props; provide defaults for optional props inline.
 
 ## Shared Cross-Module Components
 

@@ -3,17 +3,18 @@
 import DashboardPrimarySectionCardWrapper from '@dashboard/_lib/components/dashboard-primary-section-card-wrapper';
 import {Stack, Flex, ScrollArea, Text, Box, Card} from '@mantine/core';
 import {useTranslations} from 'next-intl';
-import DashboardActivitiesHeader from './dashboard-activities-header';
 import {FormProvider} from 'react-hook-form';
 import {useDashboardActivities} from '@dashboard/_lib/hooks/dashboard-activities/use-dashboard-activities';
 import DashboardActivitiesItem from './dashboard-activities-item';
 import DashboardActivitiesLoading from './dashboard-activities-loading';
-import {KbPaginationNumbers, KbNoResult} from '@bloovo/web-core/ui';
+import {KbPaginationNumbers, KbNoResult, KbInputsRenderer} from '@bloovo/web-core/ui';
+import {getDashboardSegmentedActivitiesSchema} from '@dashboard/_lib/utils/dashboard-activities-schema';
 
 const DashboardActivities = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const {dashboardActivitiesData, isLoading, currentPage, handlePageChange, methods} = useDashboardActivities();
 	const dashboardActivitiesDocList = dashboardActivitiesData?.docs || [];
+	const dashboardSegmentedActivitiesSchema = getDashboardSegmentedActivitiesSchema({t});
 
 	return (
 		<FormProvider {...methods}>
@@ -24,7 +25,15 @@ const DashboardActivities = (): React.ReactNode => {
 							{t('activities')}
 						</Text>
 						<Box>
-							<DashboardActivitiesHeader t={t} />
+							<Flex
+								align={{md: 'center'}}
+								justify="space-between"
+								w="100%"
+								direction={{base: 'column', md: 'row'}}
+								gap="sm"
+							>
+								<KbInputsRenderer inputSchema={dashboardSegmentedActivitiesSchema} />
+							</Flex>
 						</Box>
 					</Flex>
 				}

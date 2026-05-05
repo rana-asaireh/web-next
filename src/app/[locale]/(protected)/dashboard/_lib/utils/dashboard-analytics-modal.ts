@@ -2,7 +2,7 @@ import React from 'react';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {KbTruncatedText} from '@bloovo/web-core/ui';
 import {IModalColumnDef} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
-import {DropdownApiData, DropdownItem} from '@dashboard/_lib/models/common.types';
+import {DropdownApiData, DropdownItem} from '@dashboard/_lib/models/dashboard.type';
 import {formatDate} from '@bloovo/web-core/utils';
 
 export const buildModalTableRows = ({

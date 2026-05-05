@@ -1,7 +1,6 @@
 import React from 'react';
 import {KbPagination as KbPaginationCore} from '@bloovo/web-core/ui';
 import {useSearchParams, useRouter} from 'next/navigation';
-import {getKbPaginationMockSearchParams, getKbPaginationMockRouter} from '@core-adapter/_lib/utils/kb-pagination';
 
 /**
  * Renders a pagination component.
@@ -10,6 +9,7 @@ import {getKbPaginationMockSearchParams, getKbPaginationMockRouter} from '@core-
  * @param props.page - The current active page number.
  * @param props.pages - The total number of pages.
  * @param props.queryString - The base query string to append page numbers to.
+ * @param props.withUrlUpdate - The allowness of page reflecting to url.
  * @param props.customPageKey - The key for the current page that will depends on in the query string instead of default page key in the url.
  * @returns A React node representing the pagination UI.
  *
@@ -23,6 +23,7 @@ export const KbPagination = ({
 	queryString,
 	customPageKey,
 	keysToRevalidate,
+	withUpdateUrl = true,
 	onPageChange
 }: {
 	page: number;
@@ -30,7 +31,8 @@ export const KbPagination = ({
 	queryString?: string;
 	customPageKey?: string;
 	keysToRevalidate?: string[];
-	onPageChange?: (page: number) => void;
+	withUpdateUrl?: boolean;
+	onPageChange?: ({page}: {page: number}) => void;
 }): React.ReactElement => {
 	const currentSearchParams = useSearchParams();
 	const currentRouter = useRouter();
@@ -41,9 +43,11 @@ export const KbPagination = ({
 			pages={pages}
 			queryString={queryString ?? ''}
 			customPageKey={customPageKey}
-			searchParams={onPageChange ? getKbPaginationMockSearchParams() : currentSearchParams}
-			router={onPageChange ? getKbPaginationMockRouter({onPageChange, customPageKey}) : currentRouter}
+			searchParams={currentSearchParams}
+			router={currentRouter}
+			withUrlUpdate={withUpdateUrl}
 			keysToRevalidate={keysToRevalidate}
+			onChange={({page}) => onPageChange?.({page})}
 		/>
 	);
 };

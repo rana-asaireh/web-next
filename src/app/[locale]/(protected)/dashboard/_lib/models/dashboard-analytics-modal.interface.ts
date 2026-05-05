@@ -110,7 +110,7 @@ export interface IUseDashboardAnalyticsModal {
 	handleApplyFilters: (search: string, filters: FilterValues) => void;
 	handleSortChange: (order: SortOrder) => void;
 	handleReset: () => void;
-	handlePageChange: (page: number) => void;
+	handlePageChange: ({page}: {page: number}) => void;
 }
 
 export interface IDashboardAnalyticsModalProps {
@@ -133,9 +133,7 @@ export interface IUseAnalyticsModalToolbar {
 	methods: import('react-hook-form').UseFormReturn<Record<string, string | number | boolean | null>>;
 	searchInputSchema: import('@bloovo/web-core/ui').InputSchema | null;
 	filterSchema: import('@bloovo/web-core/ui').InputSchema[];
-	handleSearchTextChange: (args: {inputName: string; inputValue?: InputChangeValue}) => void;
 	handleSearchSubmit: () => void;
-	handleFilterInputChange: (args: {inputName: string; inputValue?: InputChangeValue}) => void;
 	handleToolbarReset: () => void;
 }
 
@@ -146,6 +144,7 @@ export interface IAnalyticsModalToolbarProps {
 	filterValues: FilterValues;
 	resolvedFilters: IModalInlineFilter[];
 	exportUrl: string | null;
+	opened: boolean;
 	onApplyFilters: (search: string, filters: FilterValues) => void;
 	onSortChange: (order: SortOrder) => void;
 	onReset: () => void;
@@ -160,8 +159,7 @@ export interface IAnalyticsModalTableProps {
 export interface IAnalyticsModalPaginationProps {
 	page: number;
 	totalPages: number;
-	isLoading: boolean;
-	onPageChange: (page: number) => void;
+	onPageChange: ({page}: {page: number}) => void;
 }
 
 export interface IAnalyticsModalExportProps {

@@ -38,10 +38,13 @@ export const useDashboardFunnelAnalytics = (): IUseDashboardFunnelAnalytics => {
 
 	const processData = getProcessData({processRaw, messages, t});
 
+	const exportUrl = templateId && !!funnelData.length ? `${API_LINKS.EXPORT_FUNNEL_ANALYTICS}?${queryString}` : null;
+
 	return {
 		funnelData,
 		processData,
-		isLoading: isFunnelLoading || isProcessLoading
+		isLoading: isFunnelLoading || isProcessLoading,
+		exportUrl
 	};
 };
 

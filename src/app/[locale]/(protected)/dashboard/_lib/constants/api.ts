@@ -27,6 +27,7 @@ export const API_LINKS = {
 	EXPORT_OFFERS: `${BASE}/export-offers`,
 	EXPORT_LAST_STAGE_JOBS: `${BASE}/export-job-posts-details`,
 	EXPORT_REFERRED_CANDIDATES: `${BASE}/export-referred-candidates`,
+	EXPORT_FUNNEL_ANALYTICS: `${BASE}/export-funnel-analytics`,
 	DASHBOARD_LAYOUT: `/layout/dashboard-job-analytics`,
 	JOB_REQUISITIONS_BUDGETED: `${BASE}/job-requisitions-budgeted-vacancies`,
 	JOB_REQUISITIONS_REQUESTED_STATS: `${BASE}/requested-vacancies-stats`,

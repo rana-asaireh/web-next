@@ -29,9 +29,9 @@ The full checklist is at `.cursor/docs/standard-review.md`. It covers:
 7. Forms — react-hook-form + zod v4, `useZodForm`, schema location
 8. Permissions — `KbProtected` usage, `isVisible` vs `requiredPermissions`
 9. i18n — `useTranslations()`, both locale files updated
-10. Imports — no dead exports, correct sub-path imports for `@bloovo/web-core`
-11. Logic separation (critical) — no logic in components, no `useEffect` in components,
+10. Logic separation (critical) — no logic in components, no `useEffect` in components,
     no inline transforms, hooks may not have unmanaged side effects
+11. Imports — no dead exports, correct sub-path imports for `@bloovo/web-core`
 
 ## Severity
 

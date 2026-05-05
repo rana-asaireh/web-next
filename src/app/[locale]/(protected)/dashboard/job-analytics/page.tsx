@@ -6,7 +6,7 @@ import DashboardReportModal from '@dashboard/_lib/components/dashboard-report-mo
 import {FormProvider, useForm} from 'react-hook-form';
 import {getDashboardDefaultValues} from '@dashboard/_lib/utils/dashboard';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
-import {use, useMemo} from 'react';
+import {use} from 'react';
 import {getAnalyticsFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
 import DashboardLayout from '@dashboard/_lib/components/dashboard-layout';
@@ -43,13 +43,36 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 		resetLayout
 	} = useDashboardLayout();
 
-	const dashboardFilterSchema = getAnalyticsFilterFormSchema({
-		t,
-		locale: locale as string
-	});
-
 	const componentMap = getDashboardComponentMap({isEditMode, layout, reorderStats, toggleStatVisibility});
-	const firstVisibleSection = useMemo(() => layout.sections.find((section) => !section.is_hidden), [layout.sections]);
+	const firstVisibleSection = layout.sections.find((section) => !section.is_hidden);
+	const isFunnelSectionFirst = firstVisibleSection?.key === 'funnel-analytics-section';
+	const dashboardFilterSchema = getAnalyticsFilterFormSchema({t, locale: locale as string});
+
+	const filterExportButtons = (
+		<Flex gap="sm" align="center">
+			<KbProtected requiredPermissions={DASHBOARD_PERMISSIONS.canFilterDashboard().requiredPermissions}>
+				<KbDrawerFilterWrapper
+					searchParamsUrl={searchParams}
+					filterSchema={dashboardFilterSchema}
+					apiLink=""
+					updateOnSubmit={true}
+				/>
+			</KbProtected>
+			<DashboardReportModal />
+		</Flex>
+	);
+
+	const sectionTitleActions = {
+		...(firstVisibleSection && !isFunnelSectionFirst ? {[firstVisibleSection.key]: filterExportButtons} : {}),
+		'funnel-analytics-section': isFunnelSectionFirst ? (
+			<Flex gap="sm" align="center" wrap="wrap">
+				<DashboardFunnelSectionTitle />
+				{filterExportButtons}
+			</Flex>
+		) : (
+			<DashboardFunnelSectionTitle />
+		)
+	};
 
 	return (
 		<Stack gap="xl">
@@ -95,29 +118,7 @@ const JobAnalyticsPage = (props: {searchParams: Promise<Record<string, string | 
 						reorderComponents={reorderComponents}
 						toggleSectionVisibility={toggleSectionVisibility}
 						toggleComponentVisibility={toggleComponentVisibility}
-						sectionTitleActions={{
-							...(firstVisibleSection
-								? {
-										[firstVisibleSection.key]: (
-											<Flex gap="sm" align="center">
-												<KbProtected
-													requiredPermissions={
-														DASHBOARD_PERMISSIONS.canFilterDashboard().requiredPermissions
-													}
-												>
-													<KbDrawerFilterWrapper
-														searchParamsUrl={searchParams}
-														filterSchema={dashboardFilterSchema}
-														apiLink=""
-													/>
-												</KbProtected>
-												<DashboardReportModal />
-											</Flex>
-										)
-									}
-								: {}),
-							'funnel-analytics-section': <DashboardFunnelSectionTitle />
-						}}
+						sectionTitleActions={sectionTitleActions}
 					/>
 				</FormProvider>
 			)}

@@ -14,6 +14,7 @@ import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {DIRECTIONS} from '@bloovo/web-core/constants';
 import useDashboardVacancyAnalyticsDetails from '@dashboard/_lib/hooks/use-dashboard-vacancy-analytics-details';
 import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 	const t = useTranslations('dashboard');
@@ -62,7 +63,9 @@ const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 
 	watch(['vacancy_analysis_type', 'vacancy_analysis_year']);
 
-	const vacanciesAnalyticsPage = DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type);
+	const vacanciesAnalyticsPage = getRouteWithLocale({
+		route: DASHBOARD_ROUTES.VACANCIES_ANALYTICS_DETAILS(userLightData?.type)
+	});
 
 	const handleNavigateToDetails = () => {
 		const formValues = getValues();

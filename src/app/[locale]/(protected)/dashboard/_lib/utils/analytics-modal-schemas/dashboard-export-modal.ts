@@ -4,8 +4,7 @@ import {
 	IDashboardAnalyticsModalParams,
 	IDashboardAnalyticsModalState
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
-
-type UrlSearchParamsInput = Iterable<[string, string]> | null;
+import {UrlSearchParamsInput} from '@dashboard/_lib/models/dashboard.type';
 
 const buildQueryString = (params: Record<string, string | number | boolean | undefined | null>): string =>
 	new URLSearchParams(

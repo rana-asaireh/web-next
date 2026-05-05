@@ -42,7 +42,7 @@ const DashboardDraggableWrapper = ({
 					h="100%"
 					pos="relative"
 					bdrs="sm"
-					bg={isCurrentDragging ? 'violet.1' : isDropTarget ? 'primary.1' : 'transparent'}
+					bg={isCurrentDragging ? '#F1F5F9' : isDropTarget ? 'primary.1' : 'transparent'}
 					bd={
 						isCurrentDragging
 							? '2px dashed var(--mantine-color-primary-filled)'
@@ -109,9 +109,20 @@ const DashboardDraggableWrapper = ({
 								/>
 							)}
 						</Flex>
-						<Box opacity={isHidden ? 0.4 : 1} flex={1} mih={0} pos="relative" p={isSection ? 'md' : 0}>
+						<Box
+							opacity={isHidden ? 0.4 : 1}
+							flex={1}
+							mih={0}
+							pos="relative"
+							p={isSection ? 'md' : 'sm'}
+							style={isEditMode && !isSection && !disableOverlay ? {pointerEvents: 'none'} : undefined}
+						>
 							{isEditMode && !isSection && !disableOverlay && (
-								<Box pos="absolute" inset={0} style={{zIndex: 10, cursor: 'default'}} />
+								<Box
+									pos="absolute"
+									inset={0}
+									style={{zIndex: 10, cursor: 'default', pointerEvents: 'auto'}}
+								/>
 							)}
 							{children}
 						</Box>

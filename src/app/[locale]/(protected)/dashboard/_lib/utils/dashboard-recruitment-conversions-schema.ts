@@ -1,4 +1,5 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {DASHBOARD_API} from '@dashboard/_lib/constants/dashboard-api.constants';
 import {IKbOptionsCallBackParams} from '@bloovo/web-core/inputs';
 import {InputSchema, IKbOption} from '@bloovo/web-core/ui';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
@@ -16,7 +17,7 @@ export const getRecruitmentConversionsRecruiterSchema = ({t}: {t: ITranslateFunc
 	searchable: true,
 	clearable: true,
 	dropdownConfig: {
-		api: '/admins?role_key=recruiter&status=all',
+		api: DASHBOARD_API.RECRUITERS,
 		searchTermKey: 'name'
 	},
 	options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
@@ -46,7 +47,7 @@ export const getRecruitmentConversionsJobSchema = ({
 	searchable: true,
 	clearable: true,
 	dropdownConfig: {
-		api: '/dashboard/jobs-titles?has_closed_vacancies=true&has_recruiters=true'
+		api: DASHBOARD_API.JOBS_TITLES_WITH_RECRUITERS
 	},
 	options: ({data}: IKbOptionsCallBackParams): IKbOption[] => {
 		const jobs = (data as IJobRecord[]) || [];

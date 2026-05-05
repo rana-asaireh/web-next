@@ -1,7 +1,7 @@
 import {Card, Text, Box, Progress, Stack, Group, ScrollArea, Flex, Skeleton, Divider} from '@mantine/core';
 import {KbNoResult} from '@bloovo/web-core/ui';
 import {
-	DashboardApplicantsAnalysisCardProps,
+	IDashboardApplicantsAnalysisCardProps,
 	IElasticAggregationBucket
 } from '@dashboard/_lib/models/dashboard-applicants-analysis.interface';
 import {getAnalysisLabel, getAnalysisPercentage} from '@dashboard/_lib/utils/dashboard-applicants-analysis';
@@ -12,7 +12,7 @@ const DashboardApplicantsAnalysisCard = ({
 	data,
 	total,
 	isLoading
-}: DashboardApplicantsAnalysisCardProps): React.ReactNode => {
+}: IDashboardApplicantsAnalysisCardProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	const buckets: IElasticAggregationBucket[] = data?.buckets || [];
 
