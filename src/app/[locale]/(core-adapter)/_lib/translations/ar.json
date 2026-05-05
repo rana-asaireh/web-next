@@ -197,7 +197,9 @@
 		"by_user": "بواسطة المستخدم",
 		"job_status": "حالة الوظيفة",
 		"job_title": "مسمى الوظيفة",
-		"org_structure": "الهيكل التنظيمي"
+		"org_structure": "الهيكل التنظيمي",
+		"country": "الدولة",
+		"city": "المدينة"
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",

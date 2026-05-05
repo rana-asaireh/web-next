@@ -90,3 +90,11 @@ export const decodeHtmlEntities = ({str}: {str: string}): string => {
 
 	return doc.body.textContent || '';
 };
+
+// Detects Private Use Area currency symbols (e.g. SAR at U+E900).
+// isSarSymbol({ value: '' }) → true  |  isSarSymbol({ value: 'USD' }) → false
+export const isSarSymbol = ({value}: {value: string}): boolean => {
+	const code = value.charCodeAt(0);
+
+	return value.length === 1 && code >= 0xe000 && code <= 0xf8ff;
+};

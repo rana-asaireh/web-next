@@ -26,6 +26,7 @@ export const JOBS_API_LINKS = {
 	JOB_POST_PUBLISHED: '',
 	UPLOAD_CV: '',
 	ADMIN_BREAKDOWN: '',
+	PUBLIC_JOBS_LIST_BASE: '/job-post/search',
 	PUBLIC_JOBS_LIST: '/job-post/search?public_jobs=true',
 	REFER_CANDIDATE: '/job-post/refer-candidate',
 	SHARE_VIA_EMAIL: '/job-post/share-via-email',

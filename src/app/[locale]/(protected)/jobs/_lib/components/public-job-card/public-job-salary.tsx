@@ -1,5 +1,7 @@
+import {riyalSaudiFs} from '@public/fonts/fonts';
 import {PublicJobSalaryProps} from '@jobs/_lib/models/public-job-search.interface';
 import {Flex, Stack, Text} from '@mantine/core';
+import {isSarSymbol} from '@core-adapter/_lib/utils/general';
 
 const PublicJobSalary = ({
 	canDisplay,
@@ -22,7 +24,12 @@ const PublicJobSalary = ({
 		<Stack gap={0} align="flex-end">
 			{range && (
 				<Flex align="baseline" gap={4} justify="flex-end">
-					<Text fw={700} size="sm" c="primary">
+					<Text
+						fw={700}
+						size="sm"
+						c="primary"
+						className={isSarSymbol({value: currency ?? ''}) ? riyalSaudiFs.className : ''}
+					>
 						{currency}
 					</Text>
 					<Text fw={700} size="sm" mx={4} c="primary">
@@ -33,7 +40,12 @@ const PublicJobSalary = ({
 			)}
 			{convertedRange && (
 				<Flex align="baseline" gap={4} justify="flex-end">
-					<Text fw={700} size="sm" c="primary">
+					<Text
+						fw={700}
+						size="sm"
+						c="primary"
+						className={isSarSymbol({value: convertedCurrency ?? ''}) ? riyalSaudiFs.className : ''}
+					>
 						{convertedCurrency}
 					</Text>
 					<Text fw={700} size="sm" mx={4} c="primary">
