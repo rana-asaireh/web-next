@@ -1,9 +1,0 @@
-{
-	"jobs": {
-		"stage_template": "Stage Template",
-		"application_stages": "Application Stages",
-		"select_stage_to_use": "Select the stages you want to use",
-		"select": "Select"
-	},
-	"hiring_process": {}
-}

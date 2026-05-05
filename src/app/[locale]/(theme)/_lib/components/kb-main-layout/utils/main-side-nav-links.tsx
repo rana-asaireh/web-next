@@ -45,7 +45,7 @@ import {
 	EXPORTABLE_FIELDS_ROUTES,
 	JOB_VACANCY_REQUISITION_ROUTES,
 	OFFER_SETTINGS_ROUTES,
-	STAGES_BUILDER_ROUTES,
+	SETTINGS_STAGES_ROUTES,
 	EVALUATION_FORM_ROUTES,
 	USERS_SETTINGS_ROUTES,
 	ORG_STRUCTURE_SETTINGS_ROUTES,
@@ -68,7 +68,8 @@ import {
 	JOBS_ROUTES,
 	JOBSEEKER_JOB_ROUTES,
 	ADMIN_JOBS_ROUTES,
-	COURSES_ROUTES
+	COURSES_ROUTES,
+	JOB_TEMPLATES_ROUTES
 } from '@jobs/_lib/constants/routes.constants';
 import {USER_JOBSEEKER_PERMISSIONS} from '@users/_lib/permissions/user.jobseeker.permissions';
 import {USER_AGENCY_PERMISSIONS} from '@users/_lib/permissions/user.agency.permissions';
@@ -112,29 +113,31 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			label: t('website_settings'),
 			icon: IconTool,
 			route: SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab(),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab({user}),
 			routesToActivate: []
 		},
 		{
 			label: t('technical_support'),
 			icon: IconHexagonMinus2,
-			route: SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewTechnicalSupportTab(),
-			routesToActivate: []
+			route: getRouteWithLocale({route: SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewTechnicalSupportTab({user}),
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.TECHNICAL_SUPPORT]
 		},
 		{
 			label: t('screen_visibility'),
 			icon: IconLayoutRows,
-			route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY,
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_ROUTES.SCREEN_VISIBILITY
+			}),
 			...SYSTEM_ADMIN_PERMISSIONS.canViewScreenVisibilityTab({user}),
 			routesToActivate: []
 		},
 		{
 			label: t('currency_exchange'),
 			icon: IconArrowsExchange,
-			route: SYSTEM_ADMIN_ROUTES.CURRENCY_RATE,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewCurrencyRateTab(),
-			routesToActivate: []
+			route: getRouteWithLocale({route: SYSTEM_ADMIN_ROUTES.CURRENCY_RATES}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewCurrencyRateTab({user}),
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.CURRENCY_RATES]
 		},
 		{
 			label: t('edit_landing_page'),
@@ -171,9 +174,11 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('languages'),
 			icon: IconWorld,
-			route: SYSTEM_ADMIN_ROUTES.LANGUAGES,
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_ROUTES.LANGUAGES
+			}),
 			...SYSTEM_ADMIN_PERMISSIONS.canViewLanguagesTab(),
-			routesToActivate: []
+			routesToActivate: [SYSTEM_ADMIN_ROUTES.LANGUAGES]
 		},
 		{
 			label: t('email_log'),
@@ -266,7 +271,7 @@ export const mainSideNavLinkJobSeekerUser = ({
 				JOBSEEKER_SETTINGS_ROUTES.CHANGE_INTEGRATION_SETTINGS,
 				JOBSEEKER_SETTINGS_ROUTES.UPDATE_EMPLOYER_PROFILE,
 				JOBSEEKER_SETTINGS_ROUTES.LOGIN_ACTIVITY,
-				STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST
+				SETTINGS_STAGES_ROUTES.STAGE_TEMPLATES_LIST
 			]
 		}
 	];
@@ -281,9 +286,6 @@ export const mainSideNavLinkAdminUser = ({
 	websiteSettings?: IWebsiteSettings;
 	user: IUserFullData;
 }): INavItem[] => {
-	const defaultPageForJobs = JOBS_ROUTES.JOBS({t, user, websiteSettings});
-	const defaultPageFormSettings = USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({t, user, websiteSettings});
-
 	return [
 		{
 			label: t('dashboard'),
@@ -299,12 +301,12 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('jobs'),
 			icon: IconBriefcase,
-			route: defaultPageForJobs,
-			isVisible:
-				JOBS_PERMISSIONS.canViewJobsPage({
-					user,
-					websiteSettings
-				}).isVisible && !!defaultPageForJobs,
+			route: JOBS_ROUTES.JOBS({t, user, websiteSettings}),
+			isVisible: JOBS_PERMISSIONS.canViewJobsPage({
+				t,
+				user,
+				websiteSettings
+			}).isVisible,
 			routesToActivate: [
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCIES,
 				ADMIN_JOBS_ROUTES.BUDGET_VACANCY_APPROVAL,
@@ -341,11 +343,7 @@ export const mainSideNavLinkAdminUser = ({
 			route: getRouteWithLocale({
 				route: AGENCY_ROUTES.AGENCY_LIST
 			}),
-			routesToActivate: [
-				AGENCY_ROUTES.AGENCY_LIST,
-				AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS,
-				AGENCY_ROUTES.AGENCY_DETAILS
-			],
+			routesToActivate: [AGENCY_ROUTES.AGENCY_LIST, AGENCY_ROUTES.AGENCY_APPLICATIONS_DETAILS],
 			isVisible: AGENCY_PERMISSIONS.canViewAgencyPage({
 				user,
 				websiteSettings
@@ -395,7 +393,7 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('settings'),
 			icon: IconSettings,
-			route: defaultPageFormSettings,
+			route: USERS_SETTINGS_ROUTES.ADMIN_SETTINGS({t, user, websiteSettings}),
 			routesToActivate: [
 				SETTINGS_ROUTES.SECURITY,
 				SETTINGS_ROUTES.DICTIONARY_SETTINGS,
@@ -427,7 +425,7 @@ export const mainSideNavLinkAdminUser = ({
 				SETTINGS_SURVEY_BUILDER_ROUTES.LAYOUT_LIST,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION,
 				OFFER_SETTINGS_ROUTES.OFFER_REQUISITION_TYPE,
-				STAGES_BUILDER_ROUTES.STAGES_BUILDER_TEMPLATE_LIST,
+				SETTINGS_STAGES_ROUTES.STAGE_TEMPLATES_LIST,
 				USERS_SETTINGS_ROUTES.GRANTED_USERS,
 				SETTINGS_ROUTES.USER_ROLES_CREATE,
 				SETTINGS_ROUTES.USER_ROLES_UPDATE,
@@ -488,14 +486,18 @@ export const mainSideNavLinkAdminUser = ({
 				ORG_STRUCTURE_SETTINGS_ROUTES.ORG_STRUCTURE_UPDATE,
 				BENEFITS_AND_DEDUCTIONS_ROUTES.LIST,
 				BENEFITS_AND_DEDUCTIONS_ROUTES.CREATE,
-				BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE
+				BENEFITS_AND_DEDUCTIONS_ROUTES.UPDATE,
+				SETTINGS_STAGES_ROUTES.STAGES_LIST,
+				SETTINGS_STAGES_ROUTES.STAGE_TEMPLATE_UPDATE_ROUTE,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_CREATE,
+				JOB_TEMPLATES_ROUTES.JOB_TEMPLATES_UPDATE
 			],
-			isVisible:
-				ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
-					t,
-					websiteSettings,
-					user
-				}).isVisible && !!defaultPageFormSettings
+			isVisible: ADMIN_SETTINGS_PERMISSIONS.canViewAdminSettingsPage({
+				t,
+				websiteSettings,
+				user
+			}).isVisible
 		}
 	];
 };

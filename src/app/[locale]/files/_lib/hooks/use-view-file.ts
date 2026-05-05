@@ -9,6 +9,8 @@ export const useViewFile = (): {
 	isLoadingFileView: boolean;
 	fileViewError: Error | null;
 	viewingFileUrl: string | null;
+	fileName: string;
+	fileType: string | null;
 } => {
 	const searchParams = useSearchParams();
 	const fileKey = searchParams.get('fileKey');
@@ -16,7 +18,10 @@ export const useViewFile = (): {
 	const [isLoadingFileView, startTransition] = useTransition();
 	const [fileViewError, setFileViewError] = useState<Error | null>(null);
 	const [viewingFileUrl, setFileViewUrl] = useState<string | null>(null);
+	const [fileType, setFileType] = useState<string | null>(null);
 	const hasViewing = useRef(false);
+
+	const fileName = searchParams.get('fileName') ?? fileKey ?? '';
 
 	const viewFileHandler = async () => {
 		startTransition(async () => {
@@ -37,6 +42,7 @@ export const useViewFile = (): {
 				const fileBlob = await kbFetch<Blob>('', {cache: 'no-store'}, proxiedUrl);
 
 				if (fileBlob) {
+					setFileType(fileBlob.type ? fileBlob.type : null);
 					// set the proxied URL for viewing the file in an iframe
 					setFileViewUrl(proxiedUrl);
 				} else {
@@ -57,5 +63,11 @@ export const useViewFile = (): {
 		}
 	}, [fileKey]);
 
-	return {isLoadingFileView, fileViewError, viewingFileUrl};
+	return {
+		isLoadingFileView,
+		fileViewError,
+		viewingFileUrl,
+		fileName,
+		fileType
+	};
 };

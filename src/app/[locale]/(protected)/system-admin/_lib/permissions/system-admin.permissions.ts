@@ -1,0 +1,59 @@
+import {USER_TYPE} from '@users/_lib/models/user.enum';
+import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface';
+import {isSystemAdmin} from '@users/_lib/utils/user-type';
+import {IUserFullData} from '@users/_lib/models/user-data.interface';
+
+export const SYSTEM_ADMIN_PERMISSIONS = {
+	canViewWebsiteSettingsTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM],
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canViewTechnicalSupportTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canViewCurrencyRateTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canCreateCurrencyExchange: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canUpdateCurrencyExchange: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canViewEditLandingPageTab: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewSmsSettingsTab: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewLoginProvidersTab: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewFormBuilderTab: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewLanguagesTab: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewSubscriptionExpiry: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewCustomizationTab: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewFilterCustomizationPage: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewJobCustomizationPage: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewCvCustomizationPage: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewEmailLogTab: (): IKbProtectedItem => ({
+		allowedUserTypes: [USER_TYPE.SYSTEM]
+	}),
+	canViewScreenVisibilityTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	})
+};

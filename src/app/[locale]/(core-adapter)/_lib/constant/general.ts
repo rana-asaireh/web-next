@@ -20,8 +20,7 @@ export const IMAGE_MIME_TYPES = [
 	'image/jfif',
 	'image/pjpeg',
 	'image/pjp',
-	'image/bmp',
-	'image/cur',
-	'image/tif',
-	'image/tiff'
+	'image/bmp'
 ];
+
+export const ROUTES_WITH_SUB_MENU = ['/settings', '/jobseeker/courses', '/jobs'];
