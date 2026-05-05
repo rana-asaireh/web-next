@@ -9,7 +9,6 @@ import {ISuggestedCandidates} from '@jobs/_lib/models/suggested-candidates';
 import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import SuggestedCandidatesLoading from '@jobs/[jobId]/suggested-candidates/loading';
 import {getSuggestedCandidateListActionSchema} from '@jobs/_lib/utils/suggested-candidate-list-action-schema';
-import SearchTopBar from '@search/_lib/components/search-top-bar/search-top-bar';
 import useLoggedInUserPermissions from '@users/_lib/hooks/use-logged-in-user-permissions';
 import {KbSelectAllAndCurrentPageButtonWrapper} from '@bloovo/web-core/ui';
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
@@ -32,14 +31,6 @@ const SuggestedCandidateListCards = ({
 	return (
 		<SuggestedCandidateListFormWrapper>
 			<Grid align="center">
-				<GridCol span={{xxl: 4}} order={{base: 1, xxl: 2}}>
-					<SearchTopBar
-						resetConfig={{
-							resetAdvanceFilter: true,
-							canReset: true
-						}}
-					/>
-				</GridCol>
 				<GridCol span={{xxl: 8}} order={{base: 2, xxl: 1}} mb="sm">
 					<KbSelectAllAndCurrentPageButtonWrapper
 						actionsCard={suggestedCandidateListActionSchema}

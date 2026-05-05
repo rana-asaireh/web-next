@@ -3,7 +3,7 @@
 import React, {useEffect} from 'react';
 import {IconUsersPlus} from '@tabler/icons-react';
 import {useTranslations} from 'next-intl';
-import useBulkInviteCandidatesSearch from '@search/_lib/components/action-candidates-search-list/hook/use-bulk-invite-candidate-search';
+import useBulkInviteCandidatesSearch from '@search/_lib/hooks/use-bulk-invite-candidate-search';
 import InviteCandidatesToJobForm from '@jobs/_lib/components/invite-candidates-to-job-form-modal/invite-candidates-to-job-form';
 import {Box, Text} from '@mantine/core';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';

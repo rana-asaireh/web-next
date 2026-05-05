@@ -30,7 +30,6 @@ import {AGENCY_PERMISSIONS} from '@agency/_lib/permissions/agency.permissions';
 import {CAREER_FAIR_EVENTS_PERMISSIONS} from '@career/_lib/permissions/career-fair-events.permissions';
 import {MULTI_EMPLOYER_PERMISSIONS} from '@multi-employer/_lib/permissions/multi-employer.permissions';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {CANDIDATE_SEARCH_PERMISSIONS} from '@search/_lib/permissions/search.permissions';
 import {FOLDERS_PERMISSIONS} from '@folders/_lib/permissions/folder.permissions';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 import {AGENCY_ROUTES} from '@agency/_lib/constants/routes.constants';
@@ -84,6 +83,7 @@ import {ADMIN_SETTINGS_PERMISSIONS} from '@settings/_lib/permissions/settings.pe
 import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 import {COMPANIES_ROUTES} from '@company/_lib/constants/routes.constants';
 import {ALERT_TEMPLATES_ROUTES} from '@settings/_lib/constants/alert-templates.constant';
+import {CANDIDATES_SEARCH_PERMISSIONS} from '@search/_lib/permissions/search.permissions';
 
 export const getMainSideNavLinks = ({
 	t,
@@ -368,12 +368,14 @@ export const mainSideNavLinkAdminUser = ({
 		{
 			label: t('candidate_search'),
 			icon: IconUser,
-			route: CANDIDATE_ROUTES.CANDIDATE_SEARCH,
-			isVisible: CANDIDATE_SEARCH_PERMISSIONS.canViewCandidateSearchPage({
+			route: getRouteWithLocale({
+				route: CANDIDATE_ROUTES.CANDIDATE_SEARCH_LIST
+			}),
+			isVisible: CANDIDATES_SEARCH_PERMISSIONS.canViewCandidatesSearchPage({
 				websiteSettings,
 				user
 			}).isVisible,
-			routesToActivate: []
+			routesToActivate: [CANDIDATE_ROUTES.CANDIDATE_SEARCH_LIST]
 		},
 		{
 			label: t('career_fair_events'),

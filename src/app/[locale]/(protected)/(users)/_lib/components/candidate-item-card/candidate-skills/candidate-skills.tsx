@@ -37,7 +37,11 @@ const CandidateSkills = ({skills, t}: {skills?: ISkill[]; t: ITranslateFunction}
 									fullWidth: false,
 									variant: 'light'
 								}}
-								onClick={openSkillsModal}
+								onClick={(e) => {
+									e.preventDefault();
+									e.stopPropagation();
+									openSkillsModal();
+								}}
 							/>
 						</Group>
 					)}

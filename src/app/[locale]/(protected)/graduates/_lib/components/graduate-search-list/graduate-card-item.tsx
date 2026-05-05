@@ -12,7 +12,7 @@ import {KbLink} from '@core-adapter/_lib/components/kb-link/kb-link';
 import {JOBSEEKER_ROUTES} from '@users/_lib/constants/routes.constants';
 import {Flex} from '@mantine/core';
 import {KbInputsRenderer} from '@bloovo/web-core/ui';
-import {getCandidateCheckboxSchema} from '@search/_lib/components/utils/candidate-list-card';
+import {getCandidateCheckboxSchema} from '@search/utils/candidate-list-card';
 
 const GraduateCardItem = ({graduateCandidate}: {graduateCandidate: IGraduateCandidate}): ReactNode => {
 	const {userFullData} = useCurrentUserContext();

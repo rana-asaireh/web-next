@@ -3,7 +3,7 @@ import {useForm, useWatch} from 'react-hook-form';
 import {IBulkInviteCandidatesToJob} from '@jobs/_lib/models/invite-candidates-to-job.interface';
 import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {useParams, useSearchParams} from 'next/navigation';
-import {clearParamsFromSearchParams} from '@search/_lib/components/utils/extended-search-params';
+import {clearParamsFromSearchParams} from '@search/utils/extended-search-params';
 import {useError} from '@bloovo/web-core/hooks';
 import {ITranslateFunction, Errors} from '@bloovo/web-core/models';
 import {appendAdditionalParamsIntoUrlQuery, appendQueryParam, kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
