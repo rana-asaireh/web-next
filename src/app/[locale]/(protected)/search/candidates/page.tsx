@@ -21,7 +21,7 @@ const CandidateSearchPage = (): ReactNode => {
 			error={errorCandidatesSearchList}
 			totalDocs={totalDocs}
 			searchResetConfig={{
-				keysToRevalidate: [CANDIDATE_SEARCH_API_LINKS.LIST]
+				keysToRevalidate: [CANDIDATE_SEARCH_API_LINKS.CANDIDATE_SEARCH_LIST]
 			}}
 		>
 			<SimpleGrid cols={1}>

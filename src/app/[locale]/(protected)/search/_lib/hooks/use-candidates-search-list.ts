@@ -42,7 +42,7 @@ const useCandidatesSearchList = (): IUseCandidateSearchList => {
 		isLoading: isCandidatesSearchListLoading,
 		error: errorCandidatesSearchList
 	} = useKbFetch<ICandidatesSearchResult>({
-		url: `${CANDIDATE_SEARCH_API_LINKS.LIST}?${restQueryString}`
+		url: `${CANDIDATE_SEARCH_API_LINKS.CANDIDATE_SEARCH_LIST}?${restQueryString}`
 	});
 
 	return {
