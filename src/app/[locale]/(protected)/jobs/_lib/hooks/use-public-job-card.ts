@@ -2,6 +2,7 @@ import {useTranslations, useLocale} from 'next-intl';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {TranslationDetails} from '@bloovo/web-core/ui';
 import {IPublicJobHit, IUsePublicJobCardResult} from '../models/public-job-search.interface';
 import {
 	getMonthlySalaryRange,
@@ -30,7 +31,12 @@ export const usePublicJobCard = ({job}: {job: IPublicJobHit}): IUsePublicJobCard
 	const {title: basicTitle, org_structure} = basic_details || {};
 	const {is_applied: extraIsApplied, salary_currency, currency, converted_currency} = extra_details || {};
 
-	const title = getFieldTranslation({field: source, locale: upperLocale, translationKey: 'job_title'}) || basicTitle;
+	const title =
+		getFieldTranslation({
+			field: source,
+			locale: upperLocale,
+			translationKey: 'title' as keyof TranslationDetails
+		}) || basicTitle;
 	const company = getFieldTranslation({field: org_structure, locale: upperLocale}) || org_structure?.name;
 	const logoSrc = getPublicJobLogoUrl({source, upperLocale});
 
