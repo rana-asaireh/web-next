@@ -179,7 +179,7 @@ export const canDisplayMonthlySalaryRange = ({
 	convertedMonthlySalaryRange: string;
 	isSalaryHiddenBySettings?: boolean;
 }): boolean => {
-	const isVisibleByAdmin = !source.hidden_fields?.monthly_salary_range;
+	const isVisibleByAdmin = source.hidden_fields?.monthly_salary_range;
 
 	return !!(isVisibleByAdmin && !isSalaryHiddenBySettings && (monthlySalaryRange || convertedMonthlySalaryRange));
 };
