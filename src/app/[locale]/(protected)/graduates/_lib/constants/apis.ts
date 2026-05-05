@@ -10,5 +10,6 @@ export const COURSES_APIS = {
 export const GRADUATE_SEARCH_API_LINKS = {
 	GRADUATE_SEARCH_LIST: '/job-applications',
 	LINK_CANDIDATE_WITH_COMPANY: (id: string): string => `/course-applications/${id}/link`,
-	UNLINK_CANDIDATE_WITH_COMPANY: (id: string): string => `/course-applications/${id}/unlink`
+	UNLINK_CANDIDATE_WITH_COMPANY: (id: string): string => `/course-applications/${id}/unlink`,
+	BULK_LINK_CANDIDATE_WITH_COMPANY: '/course-applications/bulk/link'
 };

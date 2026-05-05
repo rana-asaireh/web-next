@@ -1,7 +1,10 @@
+import {FieldValues} from 'react-hook-form';
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
-import {IElasticResponse, IKbListCardItem} from '@bloovo/web-core/ui';
+import {IElasticResponse, IKbListCardItem, InputSchema} from '@bloovo/web-core/ui';
 import {ITranslations} from '@bloovo/web-core/ui';
 import {UseFormReturn} from 'react-hook-form';
+import {IApplicationStage} from '@jobs/_lib/models/application-stages.interface';
+import {Errors} from '@bloovo/web-core/models';
 
 export interface IStageTemplate extends IKbListCardItem {
 	deleted: boolean;
@@ -40,7 +43,9 @@ export interface IUseStageTemplateActionsReturn {
 	isOpenCreateModal: boolean;
 	isOpenCopyModal: boolean;
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
-	stageTemplateActions: ({id}: {id?: string}) => FormActionHandlers;
+	stageTemplateActions: ({id}: {id?: string}) => FormActionHandlers & {
+		copy: (payload: FieldValues) => Promise<void>;
+	};
 	openCreateModal: () => void;
 	closeCreateModal: () => void;
 	openCopyModal: () => void;
@@ -49,23 +54,60 @@ export interface IUseStageTemplateActionsReturn {
 	handleEditClick: (stage: IStageTemplate) => void;
 }
 
-export interface IStageTemplateModalCreateProps {
-	isOpenCreateModal: boolean;
+export interface IStageTemplateNameFormModalProps {
+	actionType: 'create' | 'update' | 'copy';
+	opened: boolean;
 	onClose: () => void;
-}
-
-export interface IStageTemplateModalCopyProps {
-	isOpenTemplateModal: boolean;
 	template?: IStageTemplate;
-	onClose: () => void;
+	onTemplateUpdated?: () => void;
 }
 
 export interface IStageTemplateFormProps {
 	methods: UseFormReturn<IStageTemplateFormValues>;
 	onSubmit: (values: IStageTemplateFormValues) => Promise<void>;
+	inputSchemas: InputSchema[];
+	isLoadingLanguages: boolean;
 }
 
-export interface IUseStageTemplateFormParams extends IStageTemplateModalCopyProps {
+export interface IUseStageTemplateFormParams {
+	isOpenTemplateModal: boolean;
+	template?: IStageTemplate;
+	onClose: () => void;
 	actionType: ISubmitStageTemplateArgs['actionType'];
 	submitStageTemplate: (args: ISubmitStageTemplateArgs) => Promise<void>;
+}
+
+export interface IStagesListItem extends IApplicationStage, Omit<IKbListCardItem, 'translations'> {
+	translations: ITranslations;
+}
+
+export interface IStagesListResponse extends IElasticResponse {
+	docs: IStagesListItem[];
+}
+
+export interface IStagesListItemProps {
+	stage: IStagesListItem;
+	stageOrder: number;
+	isDragging?: boolean;
+	onDelete: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
+	templateId?: string;
+}
+
+export interface IStagesListProps {
+	orderedStages: IStagesListItem[];
+	handleReorder: (items: IStagesListItem[]) => void;
+	handleDeleteStage: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
+	templateId?: string;
+}
+
+export interface IUseStagesListReturn {
+	stagesData?: IStagesListResponse;
+	isLoading: boolean;
+	error?: Errors | null;
+}
+
+export interface IUseStagesListActionsReturn {
+	orderedStages: IStagesListItem[];
+	handleDeleteStage: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
+	handleReorder: (items: IStagesListItem[]) => void;
 }

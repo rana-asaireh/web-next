@@ -261,7 +261,6 @@ export const SALARY_SCALE_API_LINKS = {
 	CREATE_SALARY_SCALE_UNITS: '/salary-scale-units',
 	UPDATE_SALARY_SCALE_UNITS: (unitId: string): string => `/salary-scale-units/${unitId}`,
 	BULK_SALARY_SCALE_TEMPLATE: '/salary-scale-units/bulk-salary-scale-template',
-	BULK_SALARY_SCALE_TEMPLATE_FILE: ({file_key}: {file_key: string}): string => `/files?fileKey=${file_key}`,
 	IMPORT_BULK_SALARY_SCALE_TEMPLATE_FILE: '/salary-scale-units/bulk-salary-scale-import'
 };
 export const OFFER_API_LINKS = {
@@ -352,10 +351,6 @@ export const HIRING_PROGRAM_API_LINKS = {
 	DELETE: (id: string, restore: boolean): string => `/hiring-programs/${id}?_restore=${restore}`
 };
 
-export const STAGE_TEMPLATES_API_LINKS = {
-	GET_ALL: '/stage-templates'
-};
-
 export const JOBSEEKER_FORM_FIELDS_API_LINKS = {
 	GET_ALL: '/job-seeker-form-fields?page=1&limit=1000&with_upload=true&with_hidden=false&status=active'
 };
@@ -364,8 +359,12 @@ export const CUSTOM_DROPDOWN_API = {
 	GET_LIST: (type: string): string => `/drop-downs?q=${type}`
 };
 
-export const STAGES_TEMPLATE_APIS = {
+export const STAGES_APIS = {
+	GET_ALL_STAGES: '/application-stages',
+	REORDER_STAGE: (id: string, order: number): string => `/application-stages/${id}/reorder/${order}`,
+	DELETE_STAGE: (id: string): string => `/application-stages/${id}`,
 	GET_ALL_TEMPLATES: '/stage-templates',
+	GET_TEMPLATE_BY_ID: (id: string): string => `/stage-templates/${id}`,
 	CREATE_TEMPLATE: '/stage-templates',
 	COPY_TEMPLATE: '/stage-templates/copy-stage-template',
 	UPDATE_TEMPLATE: (id: string): string => `/stage-templates/${id}`,

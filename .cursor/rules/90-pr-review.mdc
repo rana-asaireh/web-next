@@ -1,0 +1,47 @@
+---
+description: PR review checklist and agent workflow — references standard-review.md, triggers on review requests
+---
+
+# PR Review
+
+## How to trigger a review
+
+Use the `/review-pr` slash command in Cursor:
+
+```
+/review-pr                          ← reviews current branch vs main
+/review-pr https://github.com/...   ← reviews a specific GitHub PR
+/review-pr 1234                     ← reviews PR #1234
+```
+
+The command is defined at `.cursor/commands/review-pr.md`.
+
+## Review checklist
+
+The full checklist is at `.cursor/docs/standard-review.md`. It covers:
+
+1. Architecture — `_lib/` structure, route guards, page thinness
+2. Naming — kebab-case, PascalCase exports, hook prefixes, model suffixes
+3. TypeScript — no `any`, explicit return types, unused variable prefixes
+4. Code style — no `console.log`, blank lines, file length, Image/Link
+5. React & Next.js — no manual memoization, `'use client'` placement, async params
+6. Data fetching — `useKbFetch` vs `fetchServerApi`, skeletons, SWR patterns
+7. Forms — react-hook-form + zod v4, `useZodForm`, schema location
+8. Permissions — `KbProtected` usage, `isVisible` vs `requiredPermissions`
+9. i18n — `useTranslations()`, both locale files updated
+10. Logic separation (critical) — no logic in components, no `useEffect` in components,
+    no inline transforms, hooks may not have unmanaged side effects
+11. Imports — no dead exports, correct sub-path imports for `@bloovo/web-core`
+
+## Severity
+
+Every violation in the checklist is a **rejection**. There are no advisory-only items.
+Violations must be fixed before merge — the reviewer does not decide case-by-case.
+
+## Reference files
+
+| File | Purpose |
+|---|---|
+| `.cursor/docs/standard-review.md` | Full checklist used during review |
+| `.cursor/commands/review-pr.md` | Slash command that runs the review |
+| `AGENTS.md` | Architecture reference for the reviewer |

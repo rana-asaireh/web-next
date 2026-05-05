@@ -16,18 +16,16 @@ import {GRADUATES_ROUTES} from '@graduates/_lib/constants/routes.constants';
 export const ROUTES = {
 	LANDING_PAGE: '/',
 	LOGIN: '/auth', //TODO:: to add the new login page route after refactor login
-	SIGN_UP: '/auth/signup-type',
+	SIGN_UP: '/auth/jobseeker/signup',
 	FORGET_PASSWORD: '/auth/forget-password',
+	FORGET_PASSWORD_MFA: '/auth/forget-password/mfa',
 	TERMS_AND_CONDITIONS: '/terms-and-conditions',
 	PRIVACY: '/privacy',
-	EMAIL_CHECKPOINT_PASSWORD_CHANGE_REQUEST: '/email-checkpoint/password-change-request',
-	EMAIL_CHECKPOINT_PASSWORD_CHANGED: '/email-checkpoint/password-changed',
-	RESET_PASSWORD: '/reset-password',
-	EMPLOYEE_ACTIVATION_EXPIRED_LINK_CHECKPOINT: '/email-checkpoint/activiation-expired-link',
+	RESET_PASSWORD: '/auth/reset-password',
 	JOBSEEKER_REGISTER: '/jobseeker-signup',
-	DOWNLOAD_APP_LINK: '/download-application',
 	JOBSEEKER_SIGNUP_COMPLETED_CHECKPOINT: '/email-checkpoint/jobseeker-signup',
-	NOT_FOUND: '/404'
+	NOT_FOUND: '/404',
+	RESET_MFA: '/auth/reset-mfa'
 };
 
 // those are routes that can be accessed without authentication
@@ -36,11 +34,10 @@ export const AUTH_ROUTES = [
 	ROUTES.LOGIN,
 	ROUTES.SIGN_UP,
 	ROUTES.FORGET_PASSWORD,
-	ROUTES.EMAIL_CHECKPOINT_PASSWORD_CHANGED,
-	ROUTES.EMAIL_CHECKPOINT_PASSWORD_CHANGE_REQUEST,
+	ROUTES.FORGET_PASSWORD_MFA,
 	ROUTES.JOBSEEKER_REGISTER,
-	ROUTES.EMPLOYEE_ACTIVATION_EXPIRED_LINK_CHECKPOINT,
-	ROUTES.RESET_PASSWORD
+	ROUTES.RESET_PASSWORD,
+	ROUTES.RESET_MFA
 ];
 
 export const PROTECTED_ROUTES: IGuards = {
