@@ -26,5 +26,15 @@
     "phone_number": "رقم الهاتف",
     "name": "الاسم",
     "enter": "ادخل"
-  }
+  },
+	"customization": {
+		"add_new_job_post": "إضافة وظيفة جديدة",
+		"suggest_job_post": "اقتراح وظيفة",
+		"included_fields": "الحقول المدرجة",
+		"disabled": "معطل",
+		"excluded_fields": "الحقول المستثناة",
+		"update_changes": "تحديث التغييرات",
+		"updated_successfully_message": "تم التحديث بنجاح",
+		"failed_to_update_message": "فشل التحديث"
+	}
 }

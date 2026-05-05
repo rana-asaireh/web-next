@@ -54,8 +54,8 @@ export const getSystemCustomizationSideMenuLinks = ({
 	{
 		label: t('job_customization'),
 		route: SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ADD_JOB,
-		routesToActivate: [],
-		...SYSTEM_ADMIN_PERMISSIONS.canViewJobCustomizationPage({user})
+		routesToActivate: [SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.SUGGEST_JOB],
+		...SYSTEM_ADMIN_PERMISSIONS.canViewJobCustomizationAddJobPage({user})
 	},
 	{
 		label: t('cv_customization'),

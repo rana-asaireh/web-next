@@ -26,5 +26,15 @@
 		"phone_number": "Phone Number",
 		"name": "Name",
 		"enter": "Enter"
+	},
+	"customization": {
+		"add_new_job_post": "Add New Job Post",
+		"suggest_job_post": "Suggest Job Post",
+		"included_fields": "Included Fields",
+		"disabled": "Disabled",
+		"excluded_fields": "Excluded Fields",
+		"update_changes": "Update Changes",
+		"updated_successfully_message": "Updated Successfully",
+		"failed_to_update_message": "Update Failed"
 	}
 }
