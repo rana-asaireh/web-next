@@ -119,8 +119,8 @@ export const getEmailLogTableRowSchema = ({emailLogs, t, locale}: IGetEmailLogTa
 					locale: locale.toUpperCase() as LanguagesAbbreviations,
 					date: new Date(sentAtRaw)
 				})
-			: '';
-		const receiverName = user?.full_name ?? '';
+			: '-';
+		const receiverName = user?.full_name || '-';
 
 		return [
 			{
