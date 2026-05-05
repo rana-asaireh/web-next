@@ -28,7 +28,7 @@ const logoutFromApi = async ({refreshToken}: {refreshToken: string}) => {
 	});
 };
 
-export const logout = async ({ssoProvider}: {ssoProvider?: IServiceProvider}): Promise<void> => {
+export const logout = async ({ssoProvider}: {ssoProvider?: IServiceProvider} = {}): Promise<void> => {
 	const {refreshToken, login_source} = (await getCurrentUser()) as IUserLightData;
 	await logoutFromApi({refreshToken});
 	await clearLoggedInUserData();
