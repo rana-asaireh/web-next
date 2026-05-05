@@ -41,8 +41,8 @@ export const logout = async ({ssoProvider}: {ssoProvider?: IServiceProvider} = {
 };
 
 export const ssoLogout = ({ssoProvider}: {ssoProvider: IServiceProvider}): void => {
-	const {logout_url, post_logout_redirect_uri} = ssoProvider.required_fields;
-	location.href = `${logout_url}?post_logout_redirect_uri=${post_logout_redirect_uri || location.origin + '/auth/sso'}`;
+	const {logout_url, post_logout_redirect_url} = ssoProvider.required_fields;
+	location.href = `${logout_url}?post_logout_redirect_uri=${post_logout_redirect_url || location.origin + '/auth/sso'}`;
 };
 
 export const isAuthenticatedUser = ({
