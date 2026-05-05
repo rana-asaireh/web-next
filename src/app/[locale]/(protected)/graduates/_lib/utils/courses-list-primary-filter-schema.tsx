@@ -1,6 +1,7 @@
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
+import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 
 export const getJobSeekerAllCoursesFilters = ({t}: {t: ITranslateFunction}): InputSchema[] => [
 	{
@@ -22,47 +23,60 @@ export const getJobSeekerAllCoursesFilters = ({t}: {t: ITranslateFunction}): Inp
 		}
 	},
 	{
-		inputType: INPUT_TYPE.CHECKBOX,
+		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'location_type',
-		size: 'xs',
+		placeholder: t('select'),
+		multiselect: true,
+		searchable: false,
+		isFilterInput: true,
+		SWRConfig,
 		filterConfig: {
-			isFilterInput: true,
 			accordianLabel: 'location_type'
 		}
 	},
 	{
-		inputType: INPUT_TYPE.CHECKBOX,
+		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'country',
-		size: 'xs',
+		placeholder: t('select'),
+		multiselect: true,
+		SWRConfig,
 		filterConfig: {
-			isFilterInput: true,
-			accordianLabel: 'country'
+			accordianLabel: 'country',
+			isFilterInput: true
 		}
 	},
 	{
-		inputType: INPUT_TYPE.CHECKBOX,
+		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'city',
-		size: 'xs',
+		placeholder: t('select'),
+		multiselect: true,
+		SWRConfig,
 		filterConfig: {
-			isFilterInput: true,
-			accordianLabel: 'city'
+			accordianLabel: 'city',
+			isFilterInput: true
 		}
 	},
 	{
-		inputType: INPUT_TYPE.CHECKBOX,
+		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'sector',
-		size: 'xs',
+		placeholder: t('select'),
+		multiselect: true,
+		searchable: true,
+		isFilterInput: true,
+		SWRConfig,
 		filterConfig: {
-			isFilterInput: true,
 			accordianLabel: 'sector'
 		}
 	},
 	{
-		inputType: INPUT_TYPE.CHECKBOX,
+		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'language',
-		size: 'xs',
+		placeholder: t('select'),
+		multiselect: true,
+		searchable: true,
+		isFilterInput: true,
+		SWRConfig,
 		filterConfig: {
-			isFilterInput: true,
 			accordianLabel: 'language'
 		}
 	}
@@ -97,24 +111,30 @@ export const coursesListPrimaryFilterSchema = ({t}: {t: ITranslateFunction}): In
 		}
 	},
 	{
-		inputType: INPUT_TYPE.CHECKBOX,
+		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'visible_to_jobseeker',
-		size: 'xs',
+		placeholder: t('select'),
+		multiselect: true,
+		searchable: false,
+		isFilterInput: true,
+		SWRConfig,
 		options: [
 			{id: 'true', label: t('yes'), value: 'true'},
 			{id: 'false', label: t('no'), value: 'false'}
 		],
 		filterConfig: {
-			isFilterInput: true,
 			accordianLabel: 'visible_to_candidates'
 		}
 	},
 	{
-		inputType: INPUT_TYPE.CHECKBOX,
+		inputType: INPUT_TYPE.DROPDOWN,
 		name: 'internal_hiring',
-		size: 'xs',
+		placeholder: t('select'),
+		multiselect: true,
+		searchable: false,
+		isFilterInput: true,
+		SWRConfig,
 		filterConfig: {
-			isFilterInput: true,
 			accordianLabel: 'internal_course'
 		}
 	}
