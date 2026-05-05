@@ -2,9 +2,8 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {InputSchema} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
-import {getLookupDropdownConfig} from '@settings/_lib/utils/lookups';
 
-export const getJobSeekerAllCoursesFilters = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema[] => [
+export const getJobSeekerAllCoursesFilters = ({t}: {t: ITranslateFunction}): InputSchema[] => [
 	{
 		inputType: INPUT_TYPE.TEXT,
 		name: 'title',
@@ -64,7 +63,7 @@ export const getJobSeekerAllCoursesFilters = ({t, locale}: {t: ITranslateFunctio
 		multiselect: true,
 		searchable: true,
 		isFilterInput: true,
-		...getLookupDropdownConfig({lookupValue: 'sectors', locale}),
+		SWRConfig,
 		filterConfig: {
 			accordianLabel: 'sector'
 		}
@@ -76,15 +75,15 @@ export const getJobSeekerAllCoursesFilters = ({t, locale}: {t: ITranslateFunctio
 		multiselect: true,
 		searchable: true,
 		isFilterInput: true,
-		...getLookupDropdownConfig({lookupValue: 'languages', locale}),
+		SWRConfig,
 		filterConfig: {
 			accordianLabel: 'language'
 		}
 	}
 ];
 
-export const coursesListPrimaryFilterSchema = ({t, locale}: {t: ITranslateFunction; locale: string}): InputSchema[] => [
-	...getJobSeekerAllCoursesFilters({t, locale}),
+export const coursesListPrimaryFilterSchema = ({t}: {t: ITranslateFunction}): InputSchema[] => [
+	...getJobSeekerAllCoursesFilters({t}),
 	{
 		inputType: INPUT_TYPE.DATE_PICKER,
 		name: 'start_date',

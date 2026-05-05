@@ -7,19 +7,18 @@ import useJobseekerCoursesList from '@graduates/_lib/hooks/courses/use-jobseeker
 import {COURSES_APIS} from '@graduates/_lib/constants/apis';
 import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/kb-primary-list-layout';
 import {getJobSeekerAllCoursesFilters} from '@graduates/_lib/utils/courses-list-primary-filter-schema';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import JobSeekerCoursesLoading from '@graduates/_lib/components/jobseeker-courses/job-seeker-courses-loading';
 
 const AllCoursesPage = (): React.ReactNode => {
 	const t = useTranslations('courses');
-	const locale = useLocale().toUpperCase();
 	const {coursesList, error, isLoading} = useJobseekerCoursesList();
 	const {page, totalPages, totalDocs, docs: courseDocs = []} = coursesList || {};
 
 	return (
 		<KbPrimaryListLayout
 			filterSchemaProps={{
-				filterSchema: getJobSeekerAllCoursesFilters({t, locale}),
+				filterSchema: getJobSeekerAllCoursesFilters({t}),
 				apiLink: COURSES_APIS.LIST()
 			}}
 			page={page}
