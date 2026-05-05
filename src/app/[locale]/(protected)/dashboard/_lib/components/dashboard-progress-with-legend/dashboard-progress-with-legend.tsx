@@ -17,20 +17,14 @@ const DashboardProgressWithLegend = ({
 	return (
 		<Stack>
 			{!isLoading && (
-				<Progress.Root size="1.75rem" radius="md">
+				<Progress.Root size="1.625rem" radius="md">
 					{(values?.length ? values : [0, 0, 0, 0])?.map((value, index) => {
 						const colors = sectionAndLabelColor[index];
 
-						// Do not render empty sections
 						if (value === 0) return null;
 
-						// Calculate proportional width
 						const proportionalWidth = getDashboardProgressWidth({value});
 
-						// If value is very extremely small (like < 5%), we can artificially bump the value passed to Mantine
-						// so it doesn't squish out of existence, but we must be careful so that the sum doesn't wildly exceed 100%.
-						// However, since Mantine flex handles max-width automatically, let's just use proportionalWidth.
-						// To ensure the label is visible, we'll use a CSS min-width ONLY for values > 0.
 						return (
 							<Progress.Section
 								key={index}

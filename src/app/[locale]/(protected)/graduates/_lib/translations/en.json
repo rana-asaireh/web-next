@@ -95,8 +95,8 @@
 	},
   "graduates_search": {
     "unlink_candidate_with_company": "Unlink candidate with company",
-    "link_to": "Link to: {name}",
-    "link_candidate_with_company": "Link candidate with company",
+    "link_to": "Linked to: {name}",
+    "link_candidate_with_company": "Link Candidate with Company",
     "are_you_sure_want_to_unlink": "Are you sure want to unlink ?",
     "yes": "Yes",
     "no": "No",
@@ -106,7 +106,7 @@
     "company": "Company",
     "job_title": "Job Title",
     "successfully_linked": "Linked Successfully!",
-    "successfully_unlink": "Unlink Successfully!",
+    "successfully_unlinked": "Unlinked Successfully!",
     "country": "Country",
     "city": "City",
     "internal": "Internal",
@@ -124,6 +124,20 @@
     "highest_education": "Highest Education",
     "nationality": "Nationality",
     "salary_expectations": "Salary Expectations",
-    "years_of_experience": "Years of Experience"
+    "years_of_experience": "Years of Experience",
+		"enter_last_active_in_days": "enter_last_active_in_days",
+		"profile_pic": "Profile Picture",
+		"elevator_pitch": "Elevator Pitch",
+		"driving_license": "Driving Licence",
+		"blacklisted": "Blacklisted",
+		"active_complete": "Active - Complete",
+		"active_incomplete": "Active - InComplete",
+		"inactive": "Inactive",
+		"internal_database": "Internal Database",
+		"internal_data_hub": "Internal Data Hub",
+		"not_linked_to_any_company": "Not Linked to Any Company",
+		"linked_to_company": "Linked to a Company",
+		"link_selected_candidates": "Link Selected Candidates",
+		"selected_candidates_count": "{count} Candidates Selected"
   }
 }

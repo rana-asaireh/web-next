@@ -1,6 +1,6 @@
 import {Box, ScrollArea, Skeleton, Stack, Text, useDirection} from '@mantine/core';
 import {KbNoResult} from '@bloovo/web-core/ui';
-import {DashboardFunnelBarsSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
+import {IDashboardFunnelBarsSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 import DashboardFunnelBar from './dashboard-funnel-bar';
 import {getFunnelBarsRejectedItems, getFunnelBarWidth} from '@dashboard/_lib/utils/dashboard-funnel-analytics';
 
@@ -8,7 +8,7 @@ const DashboardFunnelBarsSection = ({
 	funnelData,
 	isLoading,
 	noDataLabel
-}: DashboardFunnelBarsSectionProps): React.ReactNode => {
+}: IDashboardFunnelBarsSectionProps): React.ReactNode => {
 	const {dir} = useDirection();
 	const isRtl = dir === 'rtl';
 

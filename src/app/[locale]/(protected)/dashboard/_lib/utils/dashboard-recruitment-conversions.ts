@@ -1,5 +1,5 @@
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
+
 import {
 	IRecruitmentCompareParams,
 	IRecruiterConversion,
@@ -29,7 +29,7 @@ export const buildRecruitmentConversionsQueryString = ({
 	compareParams: IRecruitmentCompareParams | null;
 	limit?: string;
 }): string => {
-	const base = formatDashboardDateParams(new URLSearchParams(Array.from(searchParams?.entries() || [])));
+	const base = new URLSearchParams(Array.from(searchParams?.entries() || []));
 	base.set('limit', limit);
 	if (compareParams) {
 		compareParams.recruiters.forEach((id) => base.append('recruiters', id));

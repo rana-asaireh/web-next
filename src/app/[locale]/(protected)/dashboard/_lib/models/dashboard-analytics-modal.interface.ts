@@ -9,6 +9,7 @@ export interface IModalColumnDef {
 	key: string;
 	headerKey: string;
 	fitContent?: boolean;
+	isDate?: boolean;
 	render?: (row: Record<string, unknown>, locale: string) => React.ReactNode;
 }
 
@@ -31,6 +32,8 @@ export interface IDashboardAnalyticsModalParams {
 	jobSection?: string;
 	isRejectedOffer?: boolean;
 	lastStageKey?: string;
+	hiring_status_stage_template?: string;
+	last_stage_status_template?: string;
 	dashboardQueryString?: string;
 }
 
@@ -104,14 +107,10 @@ export interface IUseDashboardAnalyticsModal {
 	sortOrder: SortOrder;
 	filterValues: FilterValues;
 	page: number;
-	canGoNext: boolean;
-	canGoPrev: boolean;
-	handleSearch: (value: string) => void;
+	handleApplyFilters: (search: string, filters: FilterValues) => void;
 	handleSortChange: (order: SortOrder) => void;
-	handleFilterChange: (key: string, value: string | number | boolean | null) => void;
 	handleReset: () => void;
-	handleNextPage: () => void;
-	handlePrevPage: () => void;
+	handlePageChange: ({page}: {page: number}) => void;
 }
 
 export interface IDashboardAnalyticsModalProps {
@@ -126,8 +125,7 @@ export interface IUseAnalyticsModalToolbarArgs {
 	params: IDashboardAnalyticsModalParams;
 	resolvedFilters: IModalInlineFilter[];
 	filterValues: FilterValues;
-	onSearch: (value: string) => void;
-	onFilterChange: (key: string, value: string | number | boolean | null) => void;
+	onApplyFilters: (search: string, filters: FilterValues) => void;
 	onReset: () => void;
 }
 
@@ -135,9 +133,7 @@ export interface IUseAnalyticsModalToolbar {
 	methods: import('react-hook-form').UseFormReturn<Record<string, string | number | boolean | null>>;
 	searchInputSchema: import('@bloovo/web-core/ui').InputSchema | null;
 	filterSchema: import('@bloovo/web-core/ui').InputSchema[];
-	handleSearchTextChange: (args: {inputName: string; inputValue?: InputChangeValue}) => void;
 	handleSearchSubmit: () => void;
-	handleFilterInputChange: (args: {inputName: string; inputValue?: InputChangeValue}) => void;
 	handleToolbarReset: () => void;
 }
 
@@ -148,9 +144,9 @@ export interface IAnalyticsModalToolbarProps {
 	filterValues: FilterValues;
 	resolvedFilters: IModalInlineFilter[];
 	exportUrl: string | null;
-	onSearch: (value: string) => void;
+	opened: boolean;
+	onApplyFilters: (search: string, filters: FilterValues) => void;
 	onSortChange: (order: SortOrder) => void;
-	onFilterChange: (key: string, value: string | number | boolean | null) => void;
 	onReset: () => void;
 }
 
@@ -163,11 +159,7 @@ export interface IAnalyticsModalTableProps {
 export interface IAnalyticsModalPaginationProps {
 	page: number;
 	totalPages: number;
-	isLoading: boolean;
-	canGoNext: boolean;
-	canGoPrev: boolean;
-	onNext: () => void;
-	onPrev: () => void;
+	onPageChange: ({page}: {page: number}) => void;
 }
 
 export interface IAnalyticsModalExportProps {

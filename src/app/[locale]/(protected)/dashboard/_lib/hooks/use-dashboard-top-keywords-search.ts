@@ -26,8 +26,7 @@ const useDashboardTopKeywordsSearch = (): IUseDashboardTopKeywordsSearch => {
 	}).toString();
 
 	const {data: topKeywordsData, isLoading} = useKbFetch<IDashboardTopKeywordsSearch>({
-		url: `${API_LINKS.CANDIDATE_SEARCH}?${queryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.CANDIDATE_SEARCH}?${queryString}`
 	});
 
 	const topKeywordsSearchBucketsLength = topKeywordsData?.search?.common_keywords?.docs?.length;

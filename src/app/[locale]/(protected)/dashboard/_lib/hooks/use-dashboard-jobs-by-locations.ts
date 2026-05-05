@@ -39,10 +39,7 @@ export const useDashboardJobsByLocations = (): IUseDashboardJobsByLocationsRespo
 	});
 
 	const {data: jobsByLocationData, isLoading} = useKbFetch<IDashboardByLocations>({
-		url: `${API_LINKS.DASHBOARD_BY_LOCATION}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.DASHBOARD_BY_LOCATION}?${queryString}`
 	});
 	const {years_dropdown, min_date} = jobsByLocationData ?? {};
 	const {yearsDropdown: jobPostYearsDropdown} = useDashboardJobDetails();
@@ -78,10 +75,14 @@ export const useDashboardJobsByLocations = (): IUseDashboardJobsByLocationsRespo
 		queryParams
 	]);
 
+	const {jobs_by_country_total_count, total} = jobsByLocationData ?? {};
+	const totalCount = jobs_by_country_total_count ?? (typeof total === 'object' ? total?.value : total) ?? 0;
+
 	return {
 		jobsByLocationData,
 		jobsByLocationsHeaderInputData,
 		isLoading,
-		isFilterByCountry
+		isFilterByCountry,
+		totalCount
 	};
 };

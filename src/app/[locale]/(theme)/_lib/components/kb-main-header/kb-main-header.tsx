@@ -10,11 +10,13 @@ import HeaderAuthorizedActionsBar from '@theme/_lib/components/kb-main-header/he
 import {HEADER_HEIGHT} from '@theme/_lib/constants/theme.constant';
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {handleRouting} from '@auth/_lib/utils/routes-management';
-import {useRouter} from 'next/navigation';
+import {usePathname, useRouter} from 'next/navigation';
 import {INavItem} from '../kb-main-layout/models/kb-main-layout.interface';
 import SubscriptionExpiry from '@system-admin/_lib/components/subscription-expiry/subscription-expiry';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {SUBSCRIPTION_EXPIRY_PERMISSIONS} from '@system-admin/_lib/permissions/subscription-expiry.permission';
+import {excludeLocaleFromPath} from '@core-adapter/_lib/utils/general';
+import {ROUTES} from '@auth/_lib/constants/routes.constants';
 
 const KbMainHeader = ({
 	opened,
@@ -27,6 +29,7 @@ const KbMainHeader = ({
 }): ReactNode => {
 	const {userFullData, loading} = useCurrentUserContext();
 	const isLogged = !!userFullData?._id;
+	const pathname = usePathname();
 	const router = useRouter();
 	const {settings: websiteSettings} = useWebsiteSettings();
 	const {userFullData: user} = useCurrentUserContext();
@@ -71,9 +74,11 @@ const KbMainHeader = ({
 				>
 					<KbLogo />
 				</Button>
-				<Box visibleFrom="md">
-					<SubscriptionExpiry />
-				</Box>
+				{excludeLocaleFromPath({pathname}) !== ROUTES.NOT_FOUND && (
+					<Box visibleFrom="md">
+						<SubscriptionExpiry />
+					</Box>
+				)}
 			</Flex>
 			{loading ? (
 				isLogged && <KbMainHeaderLoading />

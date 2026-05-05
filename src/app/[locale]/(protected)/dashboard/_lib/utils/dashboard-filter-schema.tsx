@@ -1,10 +1,11 @@
 import {IconDownload} from '@tabler/icons-react';
 import dayjs from 'dayjs';
-import {INPUT_TYPE} from '@bloovo/web-core/constants';
+import {INPUT_TYPE, PRIMARY_FILTER_ACTIONS} from '@bloovo/web-core/constants';
 import {ITranslateFunction, UserType} from '@bloovo/web-core/models';
 import {IKbButton, IKbOption, InputSchema, ITranslatedEntity} from '@bloovo/web-core/ui';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {ADMIN_USERS_APIS} from '@users/_lib/constants/apis';
+import {JOBS_API_LINKS} from '@jobs/_lib/constants/apis';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
 import {JOB_TEMPLATES_LINKS} from '@settings/_lib/constants/api';
 import {buildLookupUrl, getLookupOptions} from '@settings/_lib/utils/lookups';
@@ -116,18 +117,36 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 			name: 'posted_from',
 			placeholder: t('select'),
 			inputType: INPUT_TYPE.DATE_PICKER,
+			isFilterInput: true,
+			outputDateFormatPattern: 'YYYY-MM-DD',
 			maxDate: todayDate,
 			filterConfig: {
-				accordianLabel: 'date_from'
+				accordianLabel: 'date_from',
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MAX_DATE,
+						params: {affectingField: 'posted_to'}
+					}
+				]
 			}
 		},
 		{
 			name: 'posted_to',
 			placeholder: t('select'),
 			inputType: INPUT_TYPE.DATE_PICKER,
+			isFilterInput: true,
+			outputDateFormatPattern: 'YYYY-MM-DD',
 			maxDate: todayDate,
 			filterConfig: {
-				accordianLabel: 'date_to'
+				accordianLabel: 'date_to',
+				isFilterInput: true,
+				actions: [
+					{
+						name: PRIMARY_FILTER_ACTIONS.SET_MIN_DATE,
+						params: {affectingField: 'posted_from'}
+					}
+				]
 			}
 		},
 		{
@@ -280,7 +299,7 @@ export const getAnalyticsFilterFormSchema = ({t, locale}: {t: ITranslateFunction
 			searchable: true,
 			clearable: true,
 			dropdownConfig: {
-				api: '/job-post/statuses'
+				api: JOBS_API_LINKS.JOB_STATUS
 			},
 			options: ({data}): IKbOption[] => {
 				const statuses = (data as Array<ITranslatedEntity>) || [];

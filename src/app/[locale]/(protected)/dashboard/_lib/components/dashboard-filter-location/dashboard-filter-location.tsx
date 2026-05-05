@@ -24,14 +24,12 @@ const DashboardFilterLocation: React.FC<IDashboardFilterLocationProps> = ({isLoa
 				}
 			/>
 
-			<Flex gap="sm" wrap="wrap" justify="flex-end" align="center">
+			<Flex gap="sm" wrap="wrap" justify="flex-end" align="center" w="100%">
 				{dashboardSelectedSegmentInputSchema
 					?.flatMap((field) => (field.children ? field.children : [field]))
 					.map((field) => {
-						const isStatus = field.name.toLowerCase().includes('status');
-
 						return (
-							<Box key={field.name} w={isStatus ? '220px' : '150px'}>
+							<Box key={field.name} flex={1}>
 								<KbInputsRenderer inputSchema={field} />
 							</Box>
 						);

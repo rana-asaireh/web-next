@@ -1,0 +1,58 @@
+---
+description: Core project identity, tech stack versions, and non-negotiable constraints
+alwaysApply: true
+---
+
+# Core
+
+## Stack (do not deviate from these versions)
+
+Next.js 16.2.3 · React 19.2.5 · TypeScript 6.0.2 strict · Mantine 8.3.15 · next-intl 4.9.1 · SWR 2.4.1 · react-hook-form 7.72.0 · zod 4.3.6 · @hookform/resolvers 5.2.0 · @bloovo/web-core 7.8.1 · @tabler/icons-react 3.31.0
+
+## Hard Rules
+
+**TypeScript**
+- No `any`. No `@ts-ignore` without an explanatory comment.
+- Every exported function must have an explicit return type.
+- Unused variables must be prefixed with `_`.
+
+**Exports**
+- Every export must be consumed somewhere. Dead exports are a lint error (`import/no-unused-modules`).
+
+**File and folder naming**
+- All files and folders: `kebab-case`.
+- Component file name mirrors its parent folder: `kb-badge/kb-badge.tsx`.
+- Exported component identifiers: PascalCase.
+- Hook files: `use-*.ts` (`.tsx` only when the hook returns JSX).
+- Model files: `*.interface.ts` · `*.type.ts` · `*.enum.ts`.
+
+**Server Components are the default**
+- Do not add `'use client'` unless the file uses hooks, browser events, or browser APIs.
+
+**Async params**
+- `params` and `searchParams` in page/layout components are async. Always `await props.params` before destructuring.
+
+**Middleware**
+- The middleware file is `src/proxy.ts`. There is no `middleware.ts`. Do not create one.
+
+**React Compiler**
+- `reactCompiler: true` is set in `next.config.mjs`. Do not add `useMemo`, `useCallback`, or `React.memo`.
+
+**Caching**
+- Do not use the `"use cache"` directive. Caching is handled by SWR and `staleTimes` in `next.config.mjs`.
+
+**Forms**
+- All forms use `react-hook-form` + `zod` v4 + `@hookform/resolvers` zodResolver.
+- Use `useZodForm` from `@core-adapter/_lib/hooks/use-zod-form`.
+- Zod schemas live in `_lib/utils/` as `*.schema.ts` (or `*.schema.tsx` when the file contains JSX).
+
+**Imports**
+- Always use path aliases. Never use relative imports (`../../`) across module boundaries.
+- `@emails/*` is a stale alias — do not use it.
+
+**Linting**
+- Run `npm run lint` (`npx eslint .`). Do not use `next lint`.
+
+## Output Discipline
+
+After every code generation or edit, state in one line which rules from this file you applied and which (if any) you could not satisfy.

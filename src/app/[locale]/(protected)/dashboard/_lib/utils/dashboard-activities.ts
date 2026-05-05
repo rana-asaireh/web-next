@@ -1,4 +1,5 @@
 import {ACTIVITY_TRANSLATION_KEYS} from '@dashboard/_lib/constants/constants';
+import {PROCESS_LOG_DOCUMENT_COMMENT_KEYS} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
 import {IDashboardActivity} from '@dashboard/_lib/models/dashboard-activities.interface';
 
@@ -30,6 +31,31 @@ export const buildActivityTranslationValues = ({
 	};
 };
 
+export const buildActivityDisplayText = ({
+	actionText,
+	commentText,
+	actorName,
+	byLabel
+}: {
+	actionText: string | undefined;
+	commentText: string;
+	actorName: string | undefined;
+	byLabel: string;
+}): string => {
+	const baseText = actionText || commentText;
+
+	if (!actorName || !baseText) return baseText;
+
+	return baseText.toLowerCase().includes(actorName.toLowerCase()) ? baseText : `${baseText} ${byLabel} ${actorName}`;
+};
+
+export const isProcessLogDocumentComment = ({commentWords}: {commentWords: string[]}): boolean =>
+	commentWords.some(
+		(word) =>
+			word.startsWith('talent_acquisition.') &&
+			PROCESS_LOG_DOCUMENT_COMMENT_KEYS.has(word.slice('talent_acquisition.'.length))
+	);
+
 export const resolveActivityCommentText = ({
 	commentParts,
 	getTranslatedComment
@@ -39,11 +65,17 @@ export const resolveActivityCommentText = ({
 }): string =>
 	commentParts
 		.map((part) => {
-			const cleanPart = part.replace('talent_acquisition.', '');
+			const cleanPart = part
+				.replace('talent_acquisition.', '')
+				.replace('inviews.', '')
+				.replace('job_seeker.', '');
 			const isKey =
-				(part.startsWith('talent_acquisition.') && !cleanPart.includes(' ')) ||
+				((part.startsWith('talent_acquisition.') ||
+					part.startsWith('inviews.') ||
+					part.startsWith('job_seeker.')) &&
+					!cleanPart.includes(' ')) ||
 				ACTIVITY_TRANSLATION_KEYS.includes(cleanPart.toLowerCase());
 
-			return isKey ? getTranslatedComment(part) : cleanPart;
+			return isKey ? getTranslatedComment(cleanPart) : cleanPart;
 		})
 		.join(' ');

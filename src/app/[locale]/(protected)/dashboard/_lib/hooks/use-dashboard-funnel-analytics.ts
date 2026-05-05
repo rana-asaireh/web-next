@@ -11,7 +11,6 @@ import {IUseDashboardFunnelAnalytics} from '@dashboard/_lib/models/dashboard-fun
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {getFunnelData, getProcessData} from '@dashboard/_lib/utils/dashboard-funnel-analytics';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
-import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
 
 export const useDashboardFunnelAnalytics = (): IUseDashboardFunnelAnalytics => {
 	const searchParams = useSearchParams();
@@ -22,28 +21,29 @@ export const useDashboardFunnelAnalytics = (): IUseDashboardFunnelAnalytics => {
 	const lang = locale.toUpperCase() as LanguagesAbbreviations;
 	const messages = useMessages() as {dashboard?: Record<string, string>};
 
-	const baseParams = formatDashboardDateParams(new URLSearchParams(Array.from(searchParams?.entries() || [])));
+	const baseParams = new URLSearchParams(Array.from(searchParams?.entries() || []));
 	if (templateId) baseParams.set('funnel_analytics_stage_template', templateId);
 	const queryString = baseParams.toString();
 
 	const {data: funnelRaw, isLoading: isFunnelLoading} = useKbFetch<IFunnelAnalyticsItem[]>({
-		url: `${API_LINKS.FUNNEL_ANALYTICS}?${queryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.FUNNEL_ANALYTICS}?${queryString}`
 	});
 
 	const funnelData = getFunnelData({funnelRaw, lang});
 
 	const {data: processRaw, isLoading: isProcessLoading} = useKbFetch<IRecruitmentProcessResponse>({
-		url: `${API_LINKS.RECRUITMENT_PROCESS}?${queryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.RECRUITMENT_PROCESS}?${queryString}`
 	});
 
 	const processData = getProcessData({processRaw, messages, t});
 
+	const exportUrl = templateId && !!funnelData.length ? `${API_LINKS.EXPORT_FUNNEL_ANALYTICS}?${queryString}` : null;
+
 	return {
 		funnelData,
 		processData,
-		isLoading: isFunnelLoading || isProcessLoading
+		isLoading: isFunnelLoading || isProcessLoading,
+		exportUrl
 	};
 };
 

@@ -1,10 +1,6 @@
 import {IAggregationBucket} from '@bloovo/web-core/ui';
 import {ApplicantsAnalysisType} from '@dashboard/_lib/models/dashboard-applicants-analysis.type';
 
-/**
- * Extends the shared IAggregationBucket from @bloovo/web-core/ui
- * with an optional pre-calculated percentage field returned by this dashboard API.
- */
 export interface IElasticAggregationBucket extends IAggregationBucket {
 	percentage?: number;
 }
@@ -38,21 +34,18 @@ export interface IDashboardApplicantsAnalysis {
 	total_number_of_transfer: number;
 }
 
-export interface DashboardApplicantsAnalysisCardProps {
+export interface IDashboardApplicantsAnalysisCardProps {
 	title: string;
 	data?: IElasticAggregation;
 	total: number;
 	isLoading?: boolean;
 }
 
-export interface DashboardApplicantsAnalysisSubProps {
+export interface IDashboardApplicantsAnalysisSubProps {
 	type: ApplicantsAnalysisType;
 }
 
-export interface DashboardApplicantsAnalysisGenderProps {
-	malePercentage: number;
-	femalePercentage: number;
-	notSpecifiedPercentage: number;
+export interface IDashboardApplicantsAnalysisGenderProps extends IGenderPercentages {
 	isLoading?: boolean;
 }
 

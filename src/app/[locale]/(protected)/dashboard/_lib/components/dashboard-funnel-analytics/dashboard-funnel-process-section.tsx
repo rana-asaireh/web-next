@@ -1,13 +1,13 @@
 import {Box, Group, ScrollArea, Skeleton, Stack, Text} from '@mantine/core';
 import {KbNoResult} from '@bloovo/web-core/ui';
-import {DashboardFunnelProcessSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
+import {IDashboardFunnelProcessSectionProps} from '@dashboard/_lib/models/dashboard-funnel-analytics.interface';
 import {useTranslations} from 'next-intl';
 
 const DashboardFunnelProcessSection = ({
 	processData,
 	isLoading,
 	noDataLabel
-}: DashboardFunnelProcessSectionProps): React.ReactNode => {
+}: IDashboardFunnelProcessSectionProps): React.ReactNode => {
 	const t = useTranslations('dashboard');
 	if (isLoading) {
 		return (
@@ -37,7 +37,7 @@ const DashboardFunnelProcessSection = ({
 							<Text c="primary">
 								{item.avg_days} {t('days')}
 							</Text>
-							<Text c="primary">{item.label}</Text>
+							<Text>{item.label}</Text>
 						</Stack>
 					</Group>
 				))}

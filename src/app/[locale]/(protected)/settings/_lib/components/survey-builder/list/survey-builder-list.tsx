@@ -28,7 +28,9 @@ export const SurveyBuilderList = (): React.ReactElement => {
 			searchCustomConfigs={{customSearchKey: 'name'}}
 		>
 			<SimpleGrid cols={{base: 1, lg: 2}}>
-				{surveys?.map((survey: ISurvey) => <SurveyBuilderListCard key={survey._id} survey={survey} />)}
+				{surveys?.map((survey: ISurvey) => (
+					<SurveyBuilderListCard key={survey._id} survey={survey} />
+				))}
 			</SimpleGrid>
 		</KbPrimaryListLayout>
 	);

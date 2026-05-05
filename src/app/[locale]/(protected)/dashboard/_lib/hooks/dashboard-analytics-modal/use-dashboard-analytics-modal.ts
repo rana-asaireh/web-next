@@ -5,7 +5,7 @@ import useKbFetch from '@core-adapter/_lib/hooks/use-kb-fetch';
 import {
 	buildModalFetchUrl,
 	buildModalExportUrl
-} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-modal-export';
+} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-export-modal';
 import {buildModalTableRows} from '@dashboard/_lib/utils/dashboard-analytics-modal';
 import {
 	ANALYTICS_MODAL_DEFAULT_PAGE,
@@ -62,8 +62,7 @@ export const useDashboardAnalyticsModal = ({
 
 	const {data: rawData, isLoading} = useKbFetch<IDashboardModalResponse>({
 		url: fetchUrl ?? '',
-		shouldHitApi: !!fetchUrl,
-		swrOptions: {revalidateOnMount: true, keepPreviousData: true}
+		shouldHitApi: !!fetchUrl
 	});
 
 	const mapped =
@@ -73,18 +72,14 @@ export const useDashboardAnalyticsModal = ({
 
 	const tableRows = buildModalTableRows({rows: mapped.rows, resolvedColumns, locale});
 
-	const handleSearch = (value: string): void => {
-		setSearch(value);
+	const handleApplyFilters = (searchVal: string, filters: FilterValues): void => {
+		setSearch(searchVal);
+		setFilterValues(filters);
 		setPage(ANALYTICS_MODAL_DEFAULT_PAGE);
 	};
 
 	const handleSortChange = (order: SortOrder): void => {
 		setSortOrder(order);
-		setPage(ANALYTICS_MODAL_DEFAULT_PAGE);
-	};
-
-	const handleFilterChange = (key: string, value: string | number | boolean | null): void => {
-		setFilterValues((prev) => ({...prev, [key]: value}));
 		setPage(ANALYTICS_MODAL_DEFAULT_PAGE);
 	};
 
@@ -95,8 +90,7 @@ export const useDashboardAnalyticsModal = ({
 		setPage(ANALYTICS_MODAL_DEFAULT_PAGE);
 	};
 
-	const handleNextPage = (): void => setPage((prev) => prev + 1);
-	const handlePrevPage = (): void => setPage((prev) => prev - 1);
+	const handlePageChange = ({page}: {page: number}): void => setPage(page);
 
 	return {
 		title,
@@ -111,14 +105,10 @@ export const useDashboardAnalyticsModal = ({
 		sortOrder,
 		filterValues,
 		page,
-		canGoNext: page < totalPages,
-		canGoPrev: page > 1,
-		handleSearch,
+		handleApplyFilters,
 		handleSortChange,
-		handleFilterChange,
 		handleReset,
-		handleNextPage,
-		handlePrevPage
+		handlePageChange
 	};
 };
 

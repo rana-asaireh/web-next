@@ -7,8 +7,6 @@ export const getCandidateCheckboxSchema = ({candidateId}: {candidateId: string})
 	return {
 		inputType: INPUT_TYPE.CHECKBOX,
 		name: 'listCheckboxCards',
-		size: 'xs',
-		radius: 'xs',
 		options: [
 			{
 				id: candidateId,

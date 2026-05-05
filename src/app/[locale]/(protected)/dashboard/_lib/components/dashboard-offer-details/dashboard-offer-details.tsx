@@ -1,15 +1,15 @@
 'use client';
 
 import React, {useState} from 'react';
-import {Card, Stack, UnstyledButton, Box} from '@mantine/core';
+import {Card, Stack, UnstyledButton, Box, Title} from '@mantine/core';
 import {useTranslations} from 'next-intl';
 import {useDashboardOffers} from '@dashboard/_lib/hooks/use-dashboard-offers';
 import {IconFileText} from '@tabler/icons-react';
 import {KbNoResult, KbStatisticCard} from '@bloovo/web-core/ui';
 import DashboardAnalyticsModal from '@dashboard/_lib/components/dashboard-analytics-modal/dashboard-analytics-modal';
-import {offersSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/offers-schema';
+import {offersSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-offers-modal';
 import {IDashboardAnalyticsModalParams} from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
-import {withColor} from '@core-adapter/_lib/utils/icon';
+import {iconWithColor} from '@dashboard/_lib/utils/dashboard';
 
 const DashboardOfferDetails = (): React.ReactNode => {
 	const t = useTranslations('dashboard');
@@ -18,11 +18,14 @@ const DashboardOfferDetails = (): React.ReactNode => {
 	const closeModal = (): void => setModalParams(null);
 	const openRejectedModal = (): void => setModalParams({isRejectedOffer: true});
 	const openAcceptedModal = (): void => setModalParams({isRejectedOffer: false});
-	const RejectedIcon = withColor(IconFileText, 'var(--mantine-color-pink-5)');
-	const AcceptedIcon = withColor(IconFileText, 'var(--mantine-color-primary-6)');
+	const RejectedIcon = iconWithColor(IconFileText, 'var(--mantine-color-pink-5)');
+	const AcceptedIcon = iconWithColor(IconFileText, 'var(--mantine-color-primary-6)');
 
 	return (
-		<>
+		<Stack gap="xs" h="100%">
+			<Title order={5} tt="uppercase" fw="500" c="primary">
+				{t('offer_details')}
+			</Title>
 			<Card h="100%">
 				<Card.Section withBorder inheritPadding py="md">
 					{isLoading && (
@@ -66,7 +69,7 @@ const DashboardOfferDetails = (): React.ReactNode => {
 				opened={!!modalParams}
 				onClose={closeModal}
 			/>
-		</>
+		</Stack>
 	);
 };
 

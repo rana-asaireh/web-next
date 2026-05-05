@@ -26,6 +26,7 @@ export interface IUseDashboardJobsByLocationsResponse {
 	jobsByLocationsHeaderInputData?: IDashboardFilterByTimeDefaultInputData;
 	isLoading: boolean;
 	isFilterByCountry: boolean;
+	totalCount: number;
 }
 
 export interface IDashboardJobsByLocationsFilterByProps {

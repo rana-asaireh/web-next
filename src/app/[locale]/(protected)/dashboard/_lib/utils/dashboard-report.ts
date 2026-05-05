@@ -25,9 +25,10 @@ export const buildDashboardReportQueryString = ({
 			stage_template: stageTemplate
 		}
 	});
+	const formattedSearchParams = new URLSearchParams(Array.from(searchParams?.entries() || []));
 
 	return new URLSearchParams({
-		...Object.fromEntries(searchParams.entries()),
+		...Object.fromEntries(formattedSearchParams.entries()),
 		...(additionalParams as Record<string, string>)
 	}).toString();
 };

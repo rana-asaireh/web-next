@@ -8,7 +8,7 @@ import {useTranslations} from 'next-intl';
 import {formatNumber} from '@bloovo/web-core/utils';
 import {useDashboardJobDetails} from '@dashboard/_lib/hooks/dashboard-job-details/use-dashboard-job-details';
 import DashboardAnalyticsModal from '@dashboard/_lib/components/dashboard-analytics-modal/dashboard-analytics-modal';
-import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/job-details-schema';
+import {jobDetailsSchema} from '@dashboard/_lib/utils/analytics-modal-schemas/dashboard-job-details-modal';
 import {
 	DASHBOARD_JOB_STATUS,
 	DASHBOARD_JOB_SECTIONS
@@ -62,8 +62,8 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 						title={t('jobs_on_hold_v1')}
 						value={total?.on_hold_count?.toString()}
 						Icon={IconBriefcase}
-						colorIcon="orange.9"
-						bgIcon="orange.1"
+						colorIcon="primary"
+						bgIcon="primary.1"
 						isLoading={isLoading}
 					/>
 				</Grid.Col>
@@ -72,8 +72,8 @@ const DashboardJobsBreakdown = (): React.ReactNode => {
 						title={t('jobs_on_cancelled')}
 						value={total?.cancelled_count?.toString()}
 						Icon={IconBriefcase}
-						colorIcon="orange.9"
-						bgIcon="orange.1"
+						colorIcon="primary"
+						bgIcon="primary.1"
 						isLoading={isLoading}
 					/>
 				</Grid.Col>

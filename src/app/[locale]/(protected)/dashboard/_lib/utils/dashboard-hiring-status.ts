@@ -1,5 +1,4 @@
 import {convertSearchParamsToQueryString} from '@bloovo/web-core/utils';
-import {formatDashboardDateParams} from '@dashboard/_lib/utils/dashboard';
 
 export const buildLastStageStatusQueryString = ({
 	searchParams,
@@ -8,7 +7,7 @@ export const buildLastStageStatusQueryString = ({
 	searchParams: URLSearchParams;
 	templateId?: string;
 }): string => {
-	const params = Object.fromEntries(formatDashboardDateParams(searchParams).entries());
+	const params = Object.fromEntries(searchParams.entries());
 	if (templateId) {
 		params['last_stage_status_template'] = templateId;
 	}

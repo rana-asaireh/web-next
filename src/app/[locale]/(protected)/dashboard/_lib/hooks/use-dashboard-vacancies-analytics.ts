@@ -35,8 +35,7 @@ const useDashboardVacanciesAnalytics = (): IUseDashboardVacanciesAnalytics => {
 	} = useDashboardVacancyAnalyticsDetails();
 
 	const {data, isLoading} = useKbFetch<IDashboardVacanciesAnalysis>({
-		url: `${API_LINKS.VACANCIES_ANALYSIS}?${dashboardVacancyAnalysisQueryString}`,
-		swrOptions: {revalidateOnMount: true}
+		url: `${API_LINKS.VACANCIES_ANALYSIS}?${dashboardVacancyAnalysisQueryString}`
 	});
 
 	const {yearsDropdown: jobPostYearsDropdown} = useDashboardJobDetails();

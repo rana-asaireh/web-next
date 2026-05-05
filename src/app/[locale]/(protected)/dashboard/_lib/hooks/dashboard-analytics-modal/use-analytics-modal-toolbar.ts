@@ -5,10 +5,11 @@ import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {SWRConfig} from '@core-adapter/_lib/utils/swr';
 import {mapDropdownOptions} from '@dashboard/_lib/utils/dashboard-analytics-modal';
 import {MODAL_SEARCH_FIELD} from '@dashboard/_lib/constants/dashboard-jobs-analytics.constants';
+import {DASHBOARD_API} from '@dashboard/_lib/constants/dashboard-api.constants';
 import {
 	IUseAnalyticsModalToolbarArgs,
 	IUseAnalyticsModalToolbar,
-	InputChangeValue
+	FilterValues
 } from '@dashboard/_lib/models/dashboard-analytics-modal.interface';
 
 export const useAnalyticsModalToolbar = ({
@@ -16,13 +17,11 @@ export const useAnalyticsModalToolbar = ({
 	params,
 	resolvedFilters,
 	filterValues,
-	onSearch,
-	onFilterChange,
+	onApplyFilters,
 	onReset
 }: IUseAnalyticsModalToolbarArgs): IUseAnalyticsModalToolbar => {
 	const t = useTranslations('dashboard');
 	const locale = useLocale();
-	const searchTextRef = useRef('');
 
 	const methods = useForm<Record<string, string | number | boolean | null>>({
 		defaultValues: {[MODAL_SEARCH_FIELD]: '', ...filterValues}
@@ -33,7 +32,6 @@ export const useAnalyticsModalToolbar = ({
 		const count = Object.keys(filterValues).length;
 		if (count === 0 && prevFilterKeysCount.current > 0) {
 			methods.reset({[MODAL_SEARCH_FIELD]: ''});
-			searchTextRef.current = '';
 		}
 		prevFilterKeysCount.current = count;
 	}, [filterValues, methods]);
@@ -46,9 +44,7 @@ export const useAnalyticsModalToolbar = ({
 
 		if (isDropdown) {
 			const api =
-				typeof search.api === 'function'
-					? search.api(params)
-					: search.api || '/dashboard/jobs-titles?limit=200';
+				typeof search.api === 'function' ? search.api(params) : search.api || DASHBOARD_API.JOBS_TITLES_DEFAULT;
 
 			return {
 				name: MODAL_SEARCH_FIELD,
@@ -59,7 +55,7 @@ export const useAnalyticsModalToolbar = ({
 				searchable: true,
 				clearable: true,
 				dropdownConfig: {api},
-				options: ({data}: {data?: unknown}) => mapDropdownOptions({data, locale})
+				options: ({data}: {data?: unknown}) => mapDropdownOptions({data, locale, useLabelAsValue: true})
 			};
 		}
 
@@ -83,7 +79,8 @@ export const useAnalyticsModalToolbar = ({
 			return {
 				...common,
 				inputType: INPUT_TYPE.DATE_PICKER,
-				label: undefined
+				label: undefined,
+				outputDateFormatPattern: 'YYYY-MM-DD'
 			};
 		}
 
@@ -96,7 +93,8 @@ export const useAnalyticsModalToolbar = ({
 				...filter.config,
 				options: ({data}: {data?: unknown}) => {
 					if (data) return mapDropdownOptions({data, locale});
-					if (filter.config?.options) return mapDropdownOptions({data: filter.config.options, locale});
+					if (filter.config?.options)
+						return mapDropdownOptions({data: filter.config.options, locale, translateLabel: true, t});
 
 					return [];
 				}
@@ -111,47 +109,21 @@ export const useAnalyticsModalToolbar = ({
 		};
 	});
 
-	const handleSearchTextChange = ({
-		inputName,
-		inputValue
-	}: {
-		inputName: string;
-		inputValue?: InputChangeValue;
-	}): void => {
-		if (inputName === MODAL_SEARCH_FIELD) searchTextRef.current = inputValue != null ? String(inputValue) : '';
-	};
-
 	const handleSearchSubmit = (): void => {
-		onSearch(searchTextRef.current);
-	};
+		const values = methods.getValues();
+		const searchVal = values[MODAL_SEARCH_FIELD];
 
-	const handleFilterInputChange = ({
-		inputName,
-		inputValue
-	}: {
-		inputName: string;
-		inputValue?: InputChangeValue;
-	}): void => {
-		if (inputValue == null) {
-			onFilterChange(inputName, null);
+		const formattedFilters: FilterValues = {};
+		Object.keys(values).forEach((key) => {
+			if (key === MODAL_SEARCH_FIELD) return;
+			const val = values[key];
+			formattedFilters[key] = (val as string | number | boolean | null) ?? null;
+		});
 
-			return;
-		}
-		if (inputValue instanceof Date) {
-			onFilterChange(inputName, inputValue.toISOString().split('T')[0]);
-
-			return;
-		}
-		if (typeof inputValue === 'string' || typeof inputValue === 'number' || typeof inputValue === 'boolean') {
-			onFilterChange(inputName, inputValue);
-
-			return;
-		}
-		onFilterChange(inputName, null);
+		onApplyFilters(typeof searchVal === 'string' ? searchVal : '', formattedFilters);
 	};
 
 	const handleToolbarReset = (): void => {
-		searchTextRef.current = '';
 		methods.reset({[MODAL_SEARCH_FIELD]: ''});
 		onReset();
 	};
@@ -160,9 +132,7 @@ export const useAnalyticsModalToolbar = ({
 		methods,
 		searchInputSchema,
 		filterSchema,
-		handleSearchTextChange,
 		handleSearchSubmit,
-		handleFilterInputChange,
 		handleToolbarReset
 	};
 };

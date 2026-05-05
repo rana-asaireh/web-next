@@ -20,10 +20,7 @@ const useDashboardLastStageStatus = (): IUseDashboardLastStageStatus => {
 	});
 
 	const {data: lastStageStatusData, isLoading} = useKbFetch<IDashboardLastStageStatus>({
-		url: `${API_LINKS.LAST_STAGE_STATUS}?${queryString}`,
-		swrOptions: {
-			revalidateOnMount: true
-		}
+		url: `${API_LINKS.LAST_STAGE_STATUS}${queryString}`
 	});
 
 	return {

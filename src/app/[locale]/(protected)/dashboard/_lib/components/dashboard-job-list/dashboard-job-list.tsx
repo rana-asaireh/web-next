@@ -1,9 +1,9 @@
 import {Card, ScrollArea, Skeleton, Stack, Text} from '@mantine/core';
 import {KbNoResult} from '@bloovo/web-core/ui';
-import {DashboardJobListProps} from '@dashboard/_lib/models/dashboard-job-post-search.interface';
+import {IDashboardJobListProps} from '@dashboard/_lib/models/dashboard-job-post-search.interface';
 import DashboardJobListCard from './dashboard-job-list-card';
 
-const DashboardJobList = ({title, jobs, isLoading, color, noDataLabel}: DashboardJobListProps): React.ReactNode => {
+const DashboardJobList = ({title, jobs, isLoading, color, noDataLabel}: IDashboardJobListProps): React.ReactNode => {
 	return (
 		<Card p="md" bg="white" radius="lg" h="100%">
 			<Card.Section inheritPadding p="md" mb="xs" withBorder>

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Card, Grid, Group, Box, Stack, Title} from '@mantine/core';
 import {KbInputsRenderer, KbNoResult} from '@bloovo/web-core/ui';
-import {DashboardHiringStatusSectionProps} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
+import {IDashboardHiringStatusSectionProps} from '@dashboard/_lib/models/dashboard-hiring-status.interface';
 import {getDashboardHiringStatusTemplateSchema} from '@dashboard/_lib/utils/dashboard-hiring-status-schema';
 import DashboardHiringStatusItem from './dashboard-hiring-status-item';
 import {getFieldTranslation} from '@bloovo/web-core/utils';
@@ -16,37 +16,37 @@ const DashboardHiringStatusSection = ({
 	noResultsLabel,
 	stageTemplatePlaceholder,
 	onBucketClick
-}: DashboardHiringStatusSectionProps): React.ReactNode => {
+}: IDashboardHiringStatusSectionProps): React.ReactNode => {
 	const templateSchema = getDashboardHiringStatusTemplateSchema({
 		fieldName,
 		placeholder: stageTemplatePlaceholder,
 		locale
 	});
+	const bucketsLength = buckets?.length;
 
 	const renderContent = (): React.ReactNode => {
-		if (!isLoading && buckets.length > 0) {
+		if (!isLoading && !!bucketsLength) {
 			return (
 				<Grid>
-					{buckets
-						.sort((bucketA, bucketB) => bucketA.order - bucketB.order)
-						.map((bucket) => {
-							const bucketValue = bucket.value?.buckets?.[0];
-							const count = bucketValue?.doc_count ?? 0;
-							const label =
-								getFieldTranslation({field: bucket, locale, translationKey: 'name'}) ||
-								(bucketValue?.key ?? bucket.key);
+					{buckets.map((bucket) => {
+						const bucketValue = bucket.value?.buckets?.[0];
+						const count = bucketValue?.doc_count ?? 0;
+						const label =
+							getFieldTranslation({field: bucket, locale, translationKey: 'name'}) ||
+							(bucketValue?.key ?? bucket.key);
 
-							return (
-								<Grid.Col key={bucket.key} span={{base: 12, sm: 4}}>
-									<DashboardHiringStatusItem
-										count={count}
-										label={label}
-										isUnsuccessful={bucket.order === STAGES_ORDER.UNSUCCESSFUL}
-										onClick={onBucketClick ? () => onBucketClick(bucket) : undefined}
-									/>
-								</Grid.Col>
-							);
-						})}
+						return (
+							<Grid.Col key={bucket.key} span={{base: 12, sm: 4}}>
+								<DashboardHiringStatusItem
+									count={count}
+									label={label}
+									isUnsuccessful={bucket.order === STAGES_ORDER.UNSUCCESSFUL}
+									isSuccessful={bucket.order === STAGES_ORDER.SUCCESSFUL}
+									onClick={onBucketClick ? () => onBucketClick(bucket) : undefined}
+								/>
+							</Grid.Col>
+						);
+					})}
 				</Grid>
 			);
 		}
@@ -75,7 +75,7 @@ const DashboardHiringStatusSection = ({
 					<KbInputsRenderer inputSchema={templateSchema} />
 				</Box>
 			</Group>
-			<Card p="md" bg={!!buckets?.length ? 'transparent' : '#fff'} radius="lg" flex={1}>
+			<Card p={!bucketsLength ? 'md' : '0'} bg={!!bucketsLength ? 'transparent' : '#fff'} radius="lg" flex={1}>
 				{renderContent()}
 			</Card>
 		</Stack>

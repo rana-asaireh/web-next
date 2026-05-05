@@ -1,6 +1,5 @@
 'use client';
 
-import {Stack} from '@mantine/core';
 import {useTranslations, useLocale} from 'next-intl';
 import {useDisclosure} from '@mantine/hooks';
 import {KbModal} from '@core-adapter/_lib/components/kb-modal/kb-modal';
@@ -55,9 +54,7 @@ const DashboardReportModal = (): React.ReactNode => {
 				}}
 			>
 				<FormProvider {...methods}>
-					<Stack>
-						<KbInputsRenderer inputSchema={templateSchema} />
-					</Stack>
+					<KbInputsRenderer inputSchema={templateSchema} />
 				</FormProvider>
 			</KbModal>
 		</>

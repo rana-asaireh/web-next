@@ -47,7 +47,7 @@ export const API_LINKS = {
 	RECRUITMENT_PROCESS: `${BASE}/recruitment-process`,
 
 	/** Used by: useDashboardJobPostSearch */
-	JOB_POST_SEARCH: `${BASE}/job-post-search`,
+	JOB_POST_SEARCH: `${BASE}/job-post-search?limit=30`,
 
 	/** Used by: useDashboardOffers */
 	OFFERS: `${BASE}/offers`,
@@ -83,8 +83,11 @@ export const API_LINKS = {
 	/** Used by: DashboardAnalyticsModal – export referred candidates to Excel */
 	EXPORT_REFERRED_CANDIDATES: `${BASE}/export-referred-candidates`,
 
+	/** Used by: DashboardFunnelAnalytics – export funnel analytics (stage duration + funnel) to Excel */
+	EXPORT_FUNNEL_ANALYTICS: `${BASE}/export-funnel-analytics`,
+
 	/** Used by: useDashboardLayout – GET/PUT persisted dashboard layout */
-	DASHBOARD_LAYOUT: `/layout/dashboard`,
+	DASHBOARD_LAYOUT: `/layout/dashboard-job-analytics`,
 
 	// ── Activities – process logs ────────────────────────────────────────────
 
