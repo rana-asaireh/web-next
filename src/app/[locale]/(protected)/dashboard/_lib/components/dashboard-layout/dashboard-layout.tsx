@@ -1,7 +1,7 @@
 'use client';
 
 import React, {ReactNode} from 'react';
-import {Alert, Flex, Grid, Stack, Text, Title} from '@mantine/core';
+import {Alert, Box, Flex, Grid, Stack, Text, Title} from '@mantine/core';
 import DashboardDraggableWrapper from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-draggable-wrapper';
 import DashboardSortableList from '@dashboard/_lib/components/dashboard-draggable-wrapper/dashboard-sortable-list';
 import {rectSortingStrategy} from '@dnd-kit/sortable';
@@ -70,7 +70,11 @@ const DashboardLayout = ({
 								>
 									<Stack>
 										{(!hide_title || sectionTitleActions?.[sectionKey]) && (
-											<Flex justify={hide_title ? 'flex-end' : 'space-between'} align="center">
+											<Flex
+												justify={hide_title ? 'flex-end' : 'space-between'}
+												align="center"
+												style={{pointerEvents: isEditMode ? 'none' : undefined}}
+											>
 												{!hide_title && (
 													<Title order={5} tt="uppercase" fw="500" c="primary">
 														{t(title)}
@@ -128,31 +132,41 @@ const DashboardLayout = ({
 																	isParentSectionHidden={sectionIsHidden}
 																	disableOverlay={!!subComponents?.length}
 																>
-																	{isAccessible ? (
-																		<KbProtected
-																			requiredPermissions={
-																				component.required_permissions
-																			}
-																		>
-																			{cloneWithSubComponents({
-																				componentMap,
-																				componentKey,
-																				subComponents
-																			})}
-																		</KbProtected>
-																	) : (
-																		<Flex
-																			justify="center"
-																			align="center"
-																			h="100%"
-																			p="xl"
-																			style={{minHeight: '150px'}}
-																		>
-																			<Text size="sm" c="dimmed" fs="italic">
-																				{t('no_permission_to_view')}
-																			</Text>
-																		</Flex>
-																	)}
+																	<Box
+																		h="100%"
+																		style={{
+																			pointerEvents:
+																				isEditMode && !subComponents?.length
+																					? 'none'
+																					: undefined
+																		}}
+																	>
+																		{isAccessible ? (
+																			<KbProtected
+																				requiredPermissions={
+																					component.required_permissions
+																				}
+																			>
+																				{cloneWithSubComponents({
+																					componentMap,
+																					componentKey,
+																					subComponents
+																				})}
+																			</KbProtected>
+																		) : (
+																			<Flex
+																				justify="center"
+																				align="center"
+																				h="100%"
+																				p="xl"
+																				style={{minHeight: '150px'}}
+																			>
+																				<Text size="sm" c="dimmed" fs="italic">
+																					{t('no_permission_to_view')}
+																				</Text>
+																			</Flex>
+																		)}
+																	</Box>
 																</DashboardDraggableWrapper>
 															</Grid.Col>
 														);

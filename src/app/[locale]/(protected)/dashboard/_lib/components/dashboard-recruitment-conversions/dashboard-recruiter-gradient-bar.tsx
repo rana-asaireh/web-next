@@ -23,7 +23,7 @@ const DashboardRecruiterGradientBar = ({
 
 	return (
 		<Box>
-			<Flex justify="space-between" align="flex-start" mb={8}>
+			<Flex justify="space-between" align="flex-start" mb={8} gap="md">
 				<Stack gap={2}>
 					<Text fw={700} size="sm" c="misc.5">
 						{recruiter?.full_name}

@@ -31,9 +31,8 @@ export interface IDashboardHiringStatusItemProps {
 	count: number;
 	label: string;
 	isLoading?: boolean;
-	/** Whether the bucket represents an unsuccessful stage */
 	isUnsuccessful?: boolean;
-	/** Called when the user clicks the item card */
+	isSuccessful?: boolean;
 	onClick?: () => void;
 }
 

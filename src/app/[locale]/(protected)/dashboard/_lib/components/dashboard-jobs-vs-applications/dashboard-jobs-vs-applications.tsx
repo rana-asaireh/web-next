@@ -85,8 +85,9 @@ const DashboardJobsVsApplications = (): React.ReactNode => {
 												]}
 												dataKey={'applicationsVsJobs'}
 												h={200}
-												withYAxis={false}
-												gridAxis="none"
+												withYAxis
+												withXAxis
+												gridAxis="xy"
 												xAxisProps={{
 													tick: {
 														fill: LAYOUT_COLORS.HEADING,

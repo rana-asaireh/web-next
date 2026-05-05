@@ -45,6 +45,7 @@ const DashboardAnalyticsModal = ({schema, params, opened, onClose}: IDashboardAn
 					filterValues={filterValues}
 					resolvedFilters={resolvedFilters}
 					exportUrl={exportUrl}
+					opened={opened}
 					onApplyFilters={handleApplyFilters}
 					onSortChange={handleSortChange}
 					onReset={handleReset}

@@ -41,6 +41,7 @@ const DashboardHiringStatusSection = ({
 									count={count}
 									label={label}
 									isUnsuccessful={bucket.order === STAGES_ORDER.UNSUCCESSFUL}
+									isSuccessful={bucket.order === STAGES_ORDER.SUCCESSFUL}
 									onClick={onBucketClick ? () => onBucketClick(bucket) : undefined}
 								/>
 							</Grid.Col>
