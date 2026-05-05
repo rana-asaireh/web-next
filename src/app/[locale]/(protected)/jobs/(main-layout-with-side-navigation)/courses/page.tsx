@@ -7,14 +7,13 @@ import CourseItem from '@graduates/_lib/components/course/course-item';
 import CourseListHeader from '@graduates/_lib/components/course/course-list-header';
 import CourseListLoading from '@graduates/_lib/components/course/course-list-loading';
 import useCoursesList from '@graduates/_lib/hooks/courses/use-courses-list';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import {LAYOUT_COLORS} from '@bloovo/web-core/theme';
 import {coursesListPrimaryFilterSchema} from '@graduates/_lib/utils/courses-list-primary-filter-schema';
 import {COURSES_APIS} from '@graduates/_lib/constants/apis';
 
 const CoursesListPage = (): ReactNode => {
 	const t = useTranslations('courses');
-	const locale = useLocale().toUpperCase();
 	const {data, courses, totalDocs, isLoading, handleAdd, handleEdit, handleClickDeleteOrRestore} = useCoursesList();
 
 	return (
@@ -31,7 +30,7 @@ const CoursesListPage = (): ReactNode => {
 			}}
 			filterSchemaProps={{
 				apiLink: COURSES_APIS.LIST(),
-				filterSchema: coursesListPrimaryFilterSchema({t, locale})
+				filterSchema: coursesListPrimaryFilterSchema({t})
 			}}
 		>
 			{!!courses.length && (
