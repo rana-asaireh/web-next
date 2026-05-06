@@ -21,7 +21,7 @@ const DashboardRequisitionTimeStepperList = (): React.ReactNode => {
 			isLoading={isLoading}
 			totalDocs={totalDocs}
 			numberOfCards={5}
-			hideSearch
+			withSearch
 			disableMinHeight
 			searchResetConfig={{
 				canReset: true,

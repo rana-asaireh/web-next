@@ -24,7 +24,7 @@ export interface IKbPrimaryListLayoutProps {
 	numberOfLoadingActions?: number;
 	updateOnSubmit?: boolean;
 	additionalParams?: Record<string, string[]>;
-	hideSearch?: boolean;
+	withSearch?: boolean;
 	disableMinHeight?: boolean;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
@@ -35,5 +35,5 @@ export interface IKbPrimaryListLayoutHeaderProps {
 	searchCustomConfigs?: ITopSearchPrimaryConfigs;
 	subHeaderChildren?: ReactNode;
 	updateOnSubmit?: boolean;
-	hideSearch?: boolean;
+	withSearch?: boolean;
 }
