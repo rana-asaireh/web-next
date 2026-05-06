@@ -15,12 +15,16 @@ export const getDashboardTabs = ({t}: {t: ITranslateFunction}): IDashboardTab[] 
 		{
 			value: 'job-requisitions',
 			label: t('job_requisitions'),
-			path: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_REQUISITIONS
+			path: getRouteWithLocale({
+				route: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_JOB_REQUISITIONS
+			})
 		},
 		{
 			value: 'candidate-analytics',
 			label: t('candidate_analytics'),
-			path: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS
+			path: getRouteWithLocale({
+				route: ADMIN_DASHBOARD_ROUTES.ADMIN_DASHBOARD_CANDIDATE_ANALYTICS
+			})
 		}
 	];
 };

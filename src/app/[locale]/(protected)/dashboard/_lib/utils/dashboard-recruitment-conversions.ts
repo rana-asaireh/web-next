@@ -1,10 +1,10 @@
 import {getFieldTranslation} from '@bloovo/web-core/utils';
-
 import {
 	IRecruitmentCompareParams,
 	IRecruiterConversion,
 	IFunnelAnalysisItem
 } from '@dashboard/_lib/models/dashboard-recruitment-conversions.interface';
+import {cloneSearchParams} from '@core-adapter/_lib/utils/general';
 
 /**
  * Returns the Mantine background color token for a recruiter gradient bar segment by index.
@@ -29,7 +29,7 @@ export const buildRecruitmentConversionsQueryString = ({
 	compareParams: IRecruitmentCompareParams | null;
 	limit?: string;
 }): string => {
-	const base = new URLSearchParams(Array.from(searchParams?.entries() || []));
+	const base = cloneSearchParams({searchParams});
 	base.set('limit', limit);
 	if (compareParams) {
 		compareParams.recruiters.forEach((id) => base.append('recruiters', id));

@@ -1,7 +1,7 @@
 import {ReactNode, use} from 'react';
-import TopKeywordsSearchWrapper from '@dashboard/_lib/components/top-keywords-search-wrapper/top-keywords-search-wrapper';
+import TopKeywordsSearchWrapper from '@dashboard/_lib/components/dashboard-job-analytics/top-keywords-search-wrapper';
 import {Box, Stack} from '@mantine/core';
-import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
+import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs';
 
 const TopKeywordsSearchPage = (props: {searchParams: Promise<Record<string, string | string[]>>}): ReactNode => {
 	const searchParams = use(props.searchParams);

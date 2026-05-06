@@ -11,6 +11,7 @@ import {IUseDashboardFunnelAnalytics} from '@dashboard/_lib/models/dashboard-fun
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {getFunnelData, getProcessData} from '@dashboard/_lib/utils/dashboard-funnel-analytics';
 import {LanguagesAbbreviations} from '@bloovo/web-core/models';
+import {cloneSearchParams} from '@core-adapter/_lib/utils/general';
 
 export const useDashboardFunnelAnalytics = (): IUseDashboardFunnelAnalytics => {
 	const searchParams = useSearchParams();
@@ -21,7 +22,7 @@ export const useDashboardFunnelAnalytics = (): IUseDashboardFunnelAnalytics => {
 	const lang = locale.toUpperCase() as LanguagesAbbreviations;
 	const messages = useMessages() as {dashboard?: Record<string, string>};
 
-	const baseParams = new URLSearchParams(Array.from(searchParams?.entries() || []));
+	const baseParams = cloneSearchParams({searchParams});
 	if (templateId) baseParams.set('funnel_analytics_stage_template', templateId);
 	const queryString = baseParams.toString();
 

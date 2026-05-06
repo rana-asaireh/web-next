@@ -1,3 +1,4 @@
+import {cloneSearchParams} from '@core-adapter/_lib/utils/general';
 import {API_LINKS} from '@dashboard/_lib/constants/api';
 import {removeNullableFields} from './dashboard';
 
@@ -25,7 +26,7 @@ export const buildDashboardReportQueryString = ({
 			stage_template: stageTemplate
 		}
 	});
-	const formattedSearchParams = new URLSearchParams(Array.from(searchParams?.entries() || []));
+	const formattedSearchParams = cloneSearchParams({searchParams});
 
 	return new URLSearchParams({
 		...Object.fromEntries(formattedSearchParams.entries()),

@@ -98,3 +98,7 @@ export const isSarSymbol = ({value}: {value: string}): boolean => {
 
 	return value.length === 1 && code >= 0xe000 && code <= 0xf8ff;
 };
+
+export const cloneSearchParams = ({searchParams}: {searchParams?: URLSearchParams | null}): URLSearchParams => {
+	return new URLSearchParams(Array.from(searchParams?.entries() || []));
+};

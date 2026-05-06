@@ -25,6 +25,8 @@ export interface IKbPrimaryListLayoutProps {
 	updateOnSubmit?: boolean;
 	withSearch?: boolean;
 	additionalParams?: Record<string, string[]>;
+	withSearch?: boolean;
+	disableMinHeight?: boolean;
 }
 export interface IKbPrimaryListLayoutHeaderProps {
 	headerSecondaryChildren?: ReactNode;

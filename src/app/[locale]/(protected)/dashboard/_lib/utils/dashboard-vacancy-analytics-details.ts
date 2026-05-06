@@ -150,8 +150,16 @@ export const getVacancyAnalyticsDetailsBody = ({
 
 		return [
 			{key: 'name', value: label || ''},
-			{key: 'filledVacancies', value: (item.filledVacancies as IVacancies)?.value ?? 0},
-			{key: 'unfilledVacancies', value: (item.unfilledVacancies as IVacancies)?.value ?? 0}
+			{
+				key: 'filledVacancies',
+				value:
+					(item.filledVacancies as IVacancies)?.value ?? item.filled_vacancies ?? item.closed_vacancies ?? 0
+			},
+			{
+				key: 'unfilledVacancies',
+				value:
+					(item.unfilledVacancies as IVacancies)?.value ?? item.unfilled_vacancies ?? item.open_vacancies ?? 0
+			}
 		];
 	});
 };

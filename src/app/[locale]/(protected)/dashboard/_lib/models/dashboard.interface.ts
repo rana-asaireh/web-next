@@ -1,9 +1,9 @@
 import React from 'react';
 import {SortingStrategy} from '@dnd-kit/sortable';
-import {IDashboardLayout} from './dashboard-layout.interface';
+import {IBaseDashboardLayout, IDashboardActions, IDashboardStatsActions} from './dashboard-layout.interface';
 import {ReadonlyURLSearchParams} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
-import {InputSchema} from '@bloovo/web-core/ui';
+import {IElasticResponse, InputSchema} from '@bloovo/web-core/ui';
 
 export interface IDashboardFormData {
 	timeFrameApplication?: string;
@@ -35,6 +35,17 @@ export interface IDashboardFormData {
 	funnel_analytics_stage_template?: string;
 	rc_recruiters?: string[];
 	rc_jobs?: string[];
+	selectedJobsType?: string;
+	job_post?: string;
+	budgeted_year?: string;
+	requested_year?: string;
+	candidate_year?: string;
+	recent_reg_education?: string;
+	recent_reg_date_from?: string | Date;
+	recent_reg_date_to?: string | Date;
+	recent_reg_nationality?: string;
+	recent_reg_country?: string;
+	recent_reg_city?: string;
 }
 
 export interface DashboardDraggableWrapperProps {
@@ -68,30 +79,22 @@ export interface IUseDashboardFilterApplication {
 	dashboardSelectedSegmentInputSchema: InputSchema[];
 }
 
-export interface DashboardLayoutProps {
+export interface IDashboardLayoutProps extends IBaseDashboardLayout, IDashboardActions {
 	componentMap: Record<string, React.ReactNode>;
-	layout: IDashboardLayout;
-	isEditMode: boolean;
-	reorderSections: (args: {activeId: string; overId: string}) => void;
-	reorderComponents: (args: {sectionId: string; activeId: string; overId: string}) => void;
-	toggleSectionVisibility: (args: {sectionId: string}) => void;
-	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
 	sectionTitleActions?: Record<string, React.ReactNode>;
+	sectionSubHeaders?: Record<string, React.ReactNode>;
 }
 
-export interface IUseDashboardLayout {
-	layout: IDashboardLayout;
-	isEditMode: boolean;
+export interface IDashboardHookBase extends IBaseDashboardLayout, IDashboardActions {
 	isLoading: boolean;
 	isSaving: boolean;
 	toggleEditMode: () => Promise<void>;
-	reorderSections: (args: {activeId: string; overId: string}) => void;
-	reorderComponents: (args: {sectionId: string; activeId: string; overId: string}) => void;
-	toggleSectionVisibility: (args: {sectionId: string}) => void;
-	toggleComponentVisibility: (args: {sectionId: string; componentId: string}) => void;
+	resetLayout: () => Promise<void>;
+}
+
+export interface IUseDashboardLayout extends IDashboardHookBase, IDashboardStatsActions {
 	reorderStats: (activeId: string, overId: string) => void;
 	toggleStatVisibility: (key: string) => void;
-	resetLayout: () => Promise<void>;
 }
 
 export interface IDashboardTab {
@@ -100,8 +103,61 @@ export interface IDashboardTab {
 	path: string;
 }
 
-export interface IDashboardReportModalProps {
-	opened: boolean;
-	onClose: () => void;
-	onConfirm: (data: {stageTemplate: string}) => void;
+export interface IRequisitionApprover {
+	approver: {
+		full_name: string;
+	};
+	took?: number;
+}
+
+export interface IRequisitionCalculationDoc {
+	_id?: string;
+	job_post: {
+		basic_details: {
+			title: string;
+		};
+		extra_details: {
+			start_date: string;
+			expiry_date: string;
+		};
+	};
+	total_time_to_approve: number;
+	approvers: IRequisitionApprover[];
+	fastest_approver?: IRequisitionApprover;
+	slowest_approver?: IRequisitionApprover;
+}
+
+export interface IDashboardBudgetedVacancies {
+	total_number_of_budgeted_vacancies_in_year?: number;
+	avg_days_to_approve?: number;
+	years_dropdown?: string[];
+}
+
+export interface IDashboardRequestedVacanciesStats {
+	total_number_of_requisitions?: number;
+	avg_time_to_publish?: number;
+	stats?: {
+		approved?: number;
+		pending?: number;
+		rejected?: number;
+		on_hold?: number;
+		cancelled?: number;
+	};
+	years_dropdown?: string[];
+}
+
+export interface IDashboardJobRequisitionCalculationData extends IElasticResponse {
+	docs: IRequisitionCalculationDoc[];
+}
+
+export interface IDashboardJobRequisitionCalculation {
+	data: IDashboardJobRequisitionCalculationData;
+	average_days_to_approve?: number;
+	fastest_approver?: IRequisitionApprover;
+	slowest_approver?: IRequisitionApprover;
+}
+
+export interface IDashboardYearSelectProps {
+	paramName: keyof Pick<IDashboardFormData, 'budgeted_year' | 'requested_year' | 'candidate_year'>;
+	years?: (string | number)[];
 }

@@ -8,7 +8,7 @@ import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permi
  * @returns {boolean} - Returns true if the user is allowed to access candidate analytics dashboard.
  */
 
-export const isAllowedToAccessDashboardCandidateAnalytics = ({user}: {user?: IUserFullData}): boolean => {
+export const isAllowedToAccessDashboardCandidateAnalyticsPage = ({user}: {user?: IUserFullData}): boolean => {
 	if (user) {
 		const {permissions} = user;
 		const {requiredPermissions, isVisible} =

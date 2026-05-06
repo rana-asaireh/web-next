@@ -7,13 +7,14 @@ import {
 	IUseDashboardHiringStatus
 } from '@dashboard/_lib/models/dashboard-hiring-status.interface';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
+import {cloneSearchParams} from '@core-adapter/_lib/utils/general';
 
 export const useDashboardHiringStatus = (): IUseDashboardHiringStatus => {
 	const searchParams = useSearchParams();
 	const {control} = useFormContext<IDashboardFormData>();
 	const templateId = useWatch({control, name: 'hiring_status_stage_template'});
 
-	const baseParams = new URLSearchParams(Array.from(searchParams?.entries() || []));
+	const baseParams = cloneSearchParams({searchParams});
 	if (templateId) {
 		baseParams.set('hiring_status_stage_template', templateId);
 	}

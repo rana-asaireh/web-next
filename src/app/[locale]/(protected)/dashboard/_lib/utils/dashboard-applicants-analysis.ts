@@ -1,3 +1,4 @@
+import {isNullable} from '@bloovo/web-core/utils';
 import {
 	IElasticAggregation,
 	IElasticAggregationBucket,
@@ -10,17 +11,26 @@ import {ApplicantsAnalysisType} from '@dashboard/_lib/models/dashboard-applicant
 /**
  * Calculates male, female, and not-specified gender percentages from raw gender aggregation data.
  */
-export const calculateGenderPercentages = ({gender}: {gender?: IGenderAggregation}): IGenderPercentages => {
+export const calculateGenderPercentages = ({
+	gender,
+	total
+}: {
+	gender?: IGenderAggregation;
+	total?: number;
+}): IGenderPercentages => {
 	const {male, female, not_specified} = gender ?? {};
 	const maleCount = male?.doc_count ?? 0;
 	const femaleCount = female?.doc_count ?? 0;
 	const notSpecifiedCount = not_specified?.doc_count ?? 0;
-	const totalGenderCount = maleCount + femaleCount + notSpecifiedCount;
+
+	// If total is provided, use it as the base (matches recent API logic where base is total_candidate)
+	// Otherwise, fallback to the sum of gender counts
+	const baseCount = total ?? maleCount + femaleCount + notSpecifiedCount;
 
 	return {
-		malePercentage: totalGenderCount > 0 ? (maleCount / totalGenderCount) * 100 : 0,
-		femalePercentage: totalGenderCount > 0 ? (femaleCount / totalGenderCount) * 100 : 0,
-		notSpecifiedPercentage: totalGenderCount > 0 ? (notSpecifiedCount / totalGenderCount) * 100 : 0
+		malePercentage: baseCount > 0 ? (maleCount / baseCount) * 100 : 0,
+		femalePercentage: baseCount > 0 ? (femaleCount / baseCount) * 100 : 0,
+		notSpecifiedPercentage: baseCount > 0 ? (notSpecifiedCount / baseCount) * 100 : 0
 	};
 };
 
@@ -70,15 +80,14 @@ export const getApplicantsAnalysisDataByType = ({
  * Matches legacy logic: percentage || ((doc_count / total) * 100)
  */
 export const getAnalysisPercentage = ({bucket, total}: {bucket: IElasticAggregationBucket; total: number}): number => {
-	if (bucket.percentage !== undefined && bucket.percentage !== null) {
-		return bucket.percentage;
+	const {percentage, doc_count} = bucket;
+	if (!isNullable({value: percentage})) {
+		return percentage as number;
 	}
 
 	if (!total || total === 0) {
 		return 0;
 	}
 
-	const docCount = bucket.doc_count || 0;
-
-	return (docCount / total) * 100;
+	return ((doc_count || 0) / total) * 100;
 };

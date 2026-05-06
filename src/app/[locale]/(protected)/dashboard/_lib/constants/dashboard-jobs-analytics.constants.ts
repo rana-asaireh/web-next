@@ -131,7 +131,7 @@ export const PROCESS_LOG_DOCUMENT_COMMENT_KEYS = new Set([
 	'offer_shared'
 ]);
 
-export const DASHBOARD_FILTER_DATE_PARAMS_TO_FORMAT = ['posted_from', 'posted_to'];
+export const DASHBOARD_FILTER_DATE_PARAMS_TO_FORMAT = ['posted_from', 'posted_to', 'from', 'to'];
 
 export const DASHBOARD_PROGRESS_COLORS: ISectionAndLabelColor = {
 	0: {

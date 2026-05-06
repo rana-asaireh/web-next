@@ -16,7 +16,7 @@ export interface IGenderEntry {
 export interface IGenderAggregation {
 	male: IGenderEntry;
 	female: IGenderEntry;
-	not_specified: IGenderEntry;
+	not_specified?: IGenderEntry;
 }
 
 export interface IDashboardApplicantsAnalysis {
@@ -46,6 +46,17 @@ export interface IDashboardApplicantsAnalysisSubProps {
 }
 
 export interface IDashboardApplicantsAnalysisGenderProps extends IGenderPercentages {
+	isLoading?: boolean;
+}
+
+export interface IDashboardCandidateRegistrationGenderProps {
+	malePercentage: number;
+	femalePercentage: number;
+	notSpecifiedPercentage: number;
+	jobseekerGender?: IGenderAggregation;
+	applicationGender?: IGenderAggregation;
+	onExport?: () => void;
+	exportLoading?: boolean;
 	isLoading?: boolean;
 }
 

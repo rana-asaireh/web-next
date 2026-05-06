@@ -6,8 +6,8 @@ export interface IDashboardIconInfoCard {
 	colorIcon?: string;
 	bgIcon?: string;
 	title?: string;
-	value?: string | undefined;
-	Icon: ForwardRefExoticComponent<IconProps & RefAttributes<Icon>>;
+	value?: string | number | undefined;
+	Icon?: ForwardRefExoticComponent<IconProps & RefAttributes<Icon>>;
 	isLoading?: boolean;
 	iconSize?: MantineSize;
 	themeIconSize?: MantineSize;

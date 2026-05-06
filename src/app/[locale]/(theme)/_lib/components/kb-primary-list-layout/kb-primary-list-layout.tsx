@@ -83,7 +83,8 @@ const KbPrimaryListLayout = ({
 	numberOfLoadingActions,
 	updateOnSubmit,
 	additionalParams,
-	withSearch = true
+	withSearch = true,
+	disableMinHeight
 }: IKbPrimaryListLayoutProps): React.ReactNode => {
 	const searchParams = useSearchParams();
 
@@ -127,7 +128,12 @@ const KbPrimaryListLayout = ({
 	}
 
 	return (
-		<Stack mih={`calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`} gap="sm">
+		<Stack
+			mih={
+				disableMinHeight ? undefined : `calc(100vh - (${HEADER_HEIGHT}px + (2 *  ${MAIN_CONTENT_PADDING}px) ))`
+			}
+			gap="sm"
+		>
 			<KbPrimaryListLayoutHeader
 				headerSecondaryChildren={headerSecondaryChildren}
 				filterSchemaProps={filterSchemaProps}
@@ -147,7 +153,7 @@ const KbPrimaryListLayout = ({
 				<Box h="70vh">{isSearching ? <KbNoRecordFound /> : <KbNoResultWrapper />}</Box>
 			)}
 			{!!pages && !!page && (
-				<Flex justify="flex-end" mt="auto" pt="md">
+				<Flex justify="flex-end" mt={!withSearch ? '0' : 'auto'} pt="md">
 					<KbPagination
 						page={page}
 						pages={pages}

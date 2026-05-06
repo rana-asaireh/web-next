@@ -8,7 +8,6 @@ import {
 	ITranslations,
 	IElasticResponse
 } from '@bloovo/web-core/ui';
-import {AllCitiesOrCountries} from './dashboard.type';
 
 export interface IVacancies {
 	value: number;
@@ -29,6 +28,8 @@ export interface IDashboardVacanciesAnalysisBucket {
 	open_vacancies?: number;
 	translations?: ITranslations;
 }
+
+export type AllCitiesOrCountries = Omit<IDashboardVacanciesAnalysisBucket, 'name'> & {total: number | IVacancies};
 
 export interface IDashboardVacanciesAnalysis extends IElasticResponse {
 	doc_count_error_upper_bound?: number;

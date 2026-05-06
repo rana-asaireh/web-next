@@ -13,6 +13,7 @@ import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {useCurrentUserContext} from '@providers/current-user-provider';
 import {DASHBOARD_ROUTES} from '@dashboard/_lib/constants/routes.constants';
 import {buildRecruitmentConversionsQueryString} from '@dashboard/_lib/utils/dashboard-recruitment-conversions';
+import {getRouteWithLocale} from '@core-adapter/_lib/utils/general';
 
 export const useDashboardRecruitmentConversions = (): IDashboardRecruitmentConversionsHookResult => {
 	const searchParams = useSearchParams();
@@ -23,7 +24,7 @@ export const useDashboardRecruitmentConversions = (): IDashboardRecruitmentConve
 	const [rawRecruiters, rawJobs] = useWatch({control, name: ['rc_recruiters', 'rc_jobs']});
 	const selectedRecruiters: string[] = (rawRecruiters as string[]) ?? [];
 	const selectedJobs: string[] = (rawJobs as string[]) ?? [];
-	const morePageUrl = DASHBOARD_ROUTES.RECRUITER_CONVERSIONS(userLightData?.type);
+	const morePageUrl = getRouteWithLocale({route: DASHBOARD_ROUTES.RECRUITER_CONVERSIONS(userLightData?.type)});
 
 	const queryString = useMemo(
 		() =>

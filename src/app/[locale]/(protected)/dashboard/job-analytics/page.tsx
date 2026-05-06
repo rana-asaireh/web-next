@@ -2,20 +2,20 @@
 
 import {Flex, Stack, Group} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
-import DashboardReportModal from '@dashboard/_lib/components/dashboard-report/dashboard-report-modal';
+import DashboardReportModal from '@dashboard/_lib/components/dashboard-report-modal';
 import {FormProvider, useForm} from 'react-hook-form';
 import {getDashboardDefaultValues} from '@dashboard/_lib/utils/dashboard';
 import {IDashboardFormData} from '@dashboard/_lib/models/dashboard.interface';
 import {use} from 'react';
 import {getAnalyticsFilterFormSchema} from '@dashboard/_lib/utils/dashboard-filter-schema';
 import {KbDrawerFilterWrapper} from '@core-adapter/_lib/components/kb-primary-filter-wrapper/kb-drawer-filter-wrapper';
-import DashboardLayout from '@dashboard/_lib/components/dashboard-layout/dashboard-layout';
+import DashboardLayout from '@dashboard/_lib/components/dashboard-layout';
 import {useDashboardLayout} from '@dashboard/_lib/hooks/use-dashboard-layout';
 import {KbButton} from '@bloovo/web-core/ui';
 import {IconEdit, IconDeviceFloppy, IconRefresh} from '@tabler/icons-react';
-import DashboardFunnelSectionTitle from '@dashboard/_lib/components/dashboard-funnel-analytics/dashboard-funnel-section-title';
-import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs/dashboard-tabs';
-import DashboardJobAnalyticsSkeleton from '@dashboard/_lib/components/dashboard-skeletons/dashboard-job-analytics-skeleton';
+import DashboardFunnelSectionTitle from '@dashboard/_lib/components/dashboard-job-analytics/dashboard-funnel-analytics/dashboard-funnel-section-title';
+import DashboardTabs from '@dashboard/_lib/components/dashboard-tabs';
+import DashboardJobAnalyticsSkeleton from '@dashboard/_lib/components/dashboard-job-analytics-skeleton';
 import {getDashboardComponentMap} from '@dashboard/_lib/utils/dashboard-component-map';
 import KbProtected from '@core-adapter/_lib/components/kb-protected/kb-protected';
 import {DASHBOARD_PERMISSIONS} from '@dashboard/_lib/permissions/dashboard.permissions';
