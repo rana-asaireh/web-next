@@ -21,12 +21,12 @@ export const IntegrationSettings = (): React.ReactElement => {
 				</Title>
 				{microsoftAuth?.at && (
 					<Text size="xs" c="dimmed">
-						{t('authenticated_at', {
-							date: formatDateTime({
+						{t('authenticated_at') +
+							' ' +
+							formatDateTime({
 								locale: locale.toUpperCase() as LanguagesAbbreviations,
 								date: new Date(microsoftAuth.at)
-							})
-						})}
+							})}
 					</Text>
 				)}
 			</Box>
