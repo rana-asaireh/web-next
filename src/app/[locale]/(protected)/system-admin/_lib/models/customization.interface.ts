@@ -15,7 +15,6 @@ export interface IUseCustomizationReturn {
 	excludedList: IExportableField[];
 	error: Errors | null;
 	isLoadingFields: boolean;
-	isSavingChanges: boolean;
 	setIncludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	setExcludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	toggleIncludedFieldDisabled: (fieldId: string, value: boolean) => void;
@@ -37,8 +36,4 @@ export interface IJobCustomizationFieldListProps extends Omit<IJobCustomizationF
 	fields: IExportableField[];
 	isLoadingFields?: boolean;
 	headerRight?: React.ReactNode;
-}
-
-export interface IGetCustomizationTabsProps {
-	t: (key: string) => string;
 }

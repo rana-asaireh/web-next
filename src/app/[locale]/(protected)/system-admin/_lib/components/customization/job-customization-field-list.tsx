@@ -2,8 +2,6 @@
 
 import {Card, Center, Flex, ScrollArea, Stack, Text, Title} from '@mantine/core';
 import {ReactNode, useEffect} from 'react';
-import {useMediaQuery} from '@mantine/hooks';
-import {SCREEN_BREAK_POINTS} from '@bloovo/web-core/theme';
 import {KbNoResultWrapper} from '@core-adapter/_lib/components/kb-no-result-wrapper/kb-no-result-wrapper';
 import JobCustomizationField from '@system-admin/_lib/components/customization/job-customization-field';
 import {useFormContext} from 'react-hook-form';
@@ -18,7 +16,6 @@ const JobCustomizationFieldList = ({
 	showDisableFieldsToggle = false,
 	onFieldDisabledToggled
 }: IJobCustomizationFieldListProps): ReactNode => {
-	const isSmallScreen = useMediaQuery(`(max-width: ${SCREEN_BREAK_POINTS.sm})`);
 	const isEmptyList = !fields.length;
 	const {setValue} = useFormContext();
 
@@ -56,13 +53,18 @@ const JobCustomizationFieldList = ({
 				</Flex>
 			</Card>
 			{isEmptyList ? (
-				<Center h={isSmallScreen ? '40vh' : '80vh'}>
+				<Center h={{base: '40vh', sm: '80vh'}}>
 					<KbNoResultWrapper />
 				</Center>
-			) : isSmallScreen ? (
-				<ScrollArea.Autosize mah="40vh">{renderedFieldsList}</ScrollArea.Autosize>
 			) : (
-				<ScrollArea h="80vh">{renderedFieldsList}</ScrollArea>
+				<>
+					<ScrollArea.Autosize mah="40vh" hiddenFrom="sm">
+						{renderedFieldsList}
+					</ScrollArea.Autosize>
+					<ScrollArea h="80vh" visibleFrom="sm">
+						{renderedFieldsList}
+					</ScrollArea>
+				</>
 			)}
 		</Stack>
 	);

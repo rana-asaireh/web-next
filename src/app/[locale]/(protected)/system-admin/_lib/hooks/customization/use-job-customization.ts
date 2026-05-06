@@ -11,11 +11,11 @@ import {
 	IUseJobCustomizationReturn
 } from '@system-admin/_lib/models/customization.interface';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
+import {getIncludedAndExcludedJobCustomizationFields} from '@system-admin/_lib/utils/customization';
 
 export const useJobCustomization = ({t, type}: {t: ITranslateFunction; type: string}): IUseJobCustomizationReturn => {
 	const [includedList, setIncludedList] = useState<IExportableField[]>([]);
 	const [excludedList, setExcludedList] = useState<IExportableField[]>([]);
-	const [isSavingChanges, setIsSavingChanges] = useState(false);
 	const {
 		data,
 		isLoading: isLoadingFields,
@@ -29,26 +29,12 @@ export const useJobCustomization = ({t, type}: {t: ITranslateFunction; type: str
 
 	useEffect(() => {
 		if (!data?.docs) return;
-		const fetchedIncludedFields = data?.docs
-			?.filter((field) => !!field.is_visible)
-			.map((field) => {
-				return {
-					...field,
-					is_exportable: true,
-					disabled: disabledFieldsMap?.[field.name] ?? !!field.disabled
-				};
-			});
-		const fetchedExcludedFields = data?.docs
-			?.filter((field) => !field.is_visible)
-			.map((field) => {
-				return {
-					...field,
-					is_exportable: false,
-					disabled: disabledFieldsMap?.[field.name] ?? !!field.disabled
-				};
-			});
-		setIncludedList(fetchedIncludedFields);
-		setExcludedList(fetchedExcludedFields);
+		const {includedFields, excludedFields} = getIncludedAndExcludedJobCustomizationFields({
+			fields: data.docs,
+			disabledFieldsMap
+		});
+		setIncludedList(includedFields);
+		setExcludedList(excludedFields);
 	}, [data, disabledFieldsMap]);
 
 	const toggleIncludedFieldDisabled = (fieldId: string, value: boolean): void => {
@@ -57,7 +43,6 @@ export const useJobCustomization = ({t, type}: {t: ITranslateFunction; type: str
 
 	const updateCustomization = async (): Promise<void> => {
 		try {
-			setIsSavingChanges(true);
 			const disabledList = [...includedList, ...excludedList].filter((field) => field.disabled);
 			await kbFetch(CUSTOMIZATION_APIS.FIELD_CUSTOMIZATION, {
 				method: 'PUT',
@@ -69,8 +54,6 @@ export const useJobCustomization = ({t, type}: {t: ITranslateFunction; type: str
 			showSuccessToast({message: t('updated_successfully_message')});
 		} catch {
 			showDangerToast({message: t('failed_to_update_message')});
-		} finally {
-			setIsSavingChanges(false);
 		}
 	};
 
@@ -81,7 +64,6 @@ export const useJobCustomization = ({t, type}: {t: ITranslateFunction; type: str
 		setExcludedList,
 		toggleIncludedFieldDisabled,
 		isLoadingFields,
-		isSavingChanges,
 		error,
 		updateCustomization
 	};
