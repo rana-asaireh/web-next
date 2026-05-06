@@ -26,7 +26,7 @@ const DashboardRequestedVacanciesCard = (): React.ReactNode => {
 				</Group>
 			}
 		>
-			<Grid gutter={0} mt="md">
+			<Grid gap={0} mt="md">
 				<Grid.Col span={{base: 12, md: 7}} mb="auto">
 					<RequisitionCountCard
 						total={total_number_of_requisitions}

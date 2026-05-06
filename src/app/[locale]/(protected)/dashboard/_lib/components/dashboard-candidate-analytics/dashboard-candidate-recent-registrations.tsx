@@ -52,7 +52,7 @@ const DashboardCandidateRecentRegistrations = (): React.ReactNode => {
 		>
 			<Box py="md">
 				{isLoading && users.length === 0 ? (
-					<Grid gutter="md">
+					<Grid gap="md">
 						{[...Array(6)].map((_, skeletonIndex) => (
 							<Grid.Col key={skeletonIndex} span={{base: 12, md: 6}}>
 								<Group gap="sm" wrap="nowrap">
@@ -75,7 +75,7 @@ const DashboardCandidateRecentRegistrations = (): React.ReactNode => {
 						viewportRef={viewportRef}
 						onScrollPositionChange={onBottomScroll}
 					>
-						<Grid gutter="sm">
+						<Grid gap="sm">
 							{users.map((user, index) => (
 								<Grid.Col
 									key={index}

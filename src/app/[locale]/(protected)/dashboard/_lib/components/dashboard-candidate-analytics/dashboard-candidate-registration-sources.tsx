@@ -41,7 +41,7 @@ const DashboardCandidateRegistrationSources = (): React.ReactNode => {
 		>
 			{isLoading ? (
 				<Box p="md">
-					<Grid gutter="xl">
+					<Grid gap="xl">
 						<Grid.Col span={{base: 12, sm: 6}}>
 							<Skeleton h={220} circle mx="auto" />
 						</Grid.Col>
