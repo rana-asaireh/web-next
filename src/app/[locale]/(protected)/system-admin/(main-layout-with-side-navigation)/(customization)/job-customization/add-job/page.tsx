@@ -24,7 +24,6 @@ const JobCustomizationAddJobPage = (): ReactNode => {
 		includedList,
 		excludedList,
 		isLoadingFields,
-		isSavingChanges,
 		setIncludedList,
 		setExcludedList,
 		toggleIncludedFieldDisabled,
@@ -80,9 +79,9 @@ const JobCustomizationAddJobPage = (): ReactNode => {
 						schema={{
 							fullWidth: false,
 							label: t('update_changes'),
-							loading: isSavingChanges
+							loading: methods.formState.isSubmitting
 						}}
-						onClick={updateCustomization}
+						onClick={methods.handleSubmit(updateCustomization)}
 					/>
 				</KbProtected>
 			</Flex>
