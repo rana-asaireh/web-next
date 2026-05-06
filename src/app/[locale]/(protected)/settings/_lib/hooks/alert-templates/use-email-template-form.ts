@@ -41,13 +41,11 @@ export const useEmailTemplateForm = ({
 	selectedTemplate,
 	alertType,
 	isAddTemplateMode = false,
-	onTemplateCreated,
 	t
 }: {
 	selectedTemplate: IEmailTemplate | null;
 	alertType: AlertTemplatesTabValues;
 	isAddTemplateMode?: boolean;
-	onTemplateCreated?: (template: IEmailTemplate) => void;
 	t: ITranslateFunction;
 }): IUseEmailTemplateForm => {
 	const locale = useLocale().toUpperCase();
@@ -167,12 +165,10 @@ export const useEmailTemplateForm = ({
 		}
 	}, [scheduleEmailEnabled, selectedTemplate, methods]);
 
-	// Reset form when template changes or when entering add mode
+	// Reset form when template changes or when creating new template
 	useEffect(() => {
 		methods.reset({...getFormData()});
 		setIsPreviewOpen(false);
-		setError(null);
-		setIsSubmitting(false);
 	}, [selectedTemplate, isAddTemplateMode, languages, alertType]);
 
 	const successMessages: Record<string, string> = {
@@ -202,8 +198,7 @@ export const useEmailTemplateForm = ({
 			});
 
 			if (isAddTemplateMode) {
-				const createdTemplate = await actions.create(payload);
-				onTemplateCreated?.(createdTemplate);
+				await actions.create(payload);
 			} else {
 				await actions.update(payload);
 			}
@@ -213,9 +208,14 @@ export const useEmailTemplateForm = ({
 					ALERT_TEMPLATES_API_LINKS.EMAIL_TEMPLATES
 				]
 			});
+
 			showSuccessToast({
 				message: isAddTemplateMode ? successMessages.create : successMessages.update
 			});
+
+			if (isAddTemplateMode) {
+				methods.reset(getDefaultEmailTemplateFormValues());
+			}
 		} catch (error) {
 			const apiError = error as Errors;
 			const errorMessage = apiError?.errors?.[0]?.error?.message;

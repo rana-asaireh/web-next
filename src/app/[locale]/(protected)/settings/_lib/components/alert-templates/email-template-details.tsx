@@ -17,8 +17,7 @@ import EmailTemplateVariables from './email-template-variables';
 const EmailTemplateDetails = ({
 	selectedTemplate,
 	alertType,
-	isAddTemplateMode,
-	onTemplateCreated
+	isAddTemplateMode
 }: IEmailTemplateDetailsProps): ReactNode => {
 	const t = useTranslations('alert_templates');
 	const {
@@ -47,7 +46,7 @@ const EmailTemplateDetails = ({
 		onPreview,
 		onExitPreview,
 		onDateTimeSubmit
-	} = useEmailTemplateForm({selectedTemplate, alertType, t, isAddTemplateMode, onTemplateCreated});
+	} = useEmailTemplateForm({selectedTemplate, alertType, t, isAddTemplateMode});
 
 	if (isPreviewOpen) {
 		return (

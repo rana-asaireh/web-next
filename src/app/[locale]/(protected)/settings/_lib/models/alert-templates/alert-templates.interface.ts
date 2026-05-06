@@ -1,7 +1,7 @@
 import {FormActionHandlers} from '@core-adapter/_lib/model/form.type';
 import {Errors, ITranslateFunction} from '@bloovo/web-core/models';
 import {IKbListCardItem, IKbListSecondaryCardActions, InputSchema, ITranslations} from '@bloovo/web-core/ui';
-import {FieldValues, UseFormReturn} from 'react-hook-form';
+import {UseFormReturn} from 'react-hook-form';
 import {AlertTemplatesTabValues} from './alert-templates.type';
 
 export interface IAuditMetadata {
@@ -127,7 +127,6 @@ export interface IEmailTemplateDetailsProps {
 	selectedTemplate: IEmailTemplate | null;
 	alertType: AlertTemplatesTabValues;
 	isAddTemplateMode: boolean;
-	onTemplateCreated?: (template: IEmailTemplate) => void;
 }
 export interface IEmailTemplatePreviewProps extends IPreviewFields {
 	onExitPreview: () => void;
@@ -154,6 +153,7 @@ export interface IUseSelectedTemplate {
 	handleTemplateSelect: (template: IEmailTemplate) => void;
 	clearSelectedTemplate: () => void;
 	handleAddTemplate: () => void;
+	stopCreating: () => void;
 }
 export interface AutomatedEmailConfigsProps {
 	automatedEmailToggleSchema: InputSchema;
@@ -194,14 +194,11 @@ export interface IUseAlertTemplates {
 	emailTemplatesError: Errors | null;
 	customTemplatesError: Errors | null;
 }
-export type EmailTemplateFormActionHandlers = Omit<FormActionHandlers, 'create'> & {
-	create: (payload: FieldValues) => Promise<IEmailTemplate>;
-};
 export interface IUseCustomEmailTemplatesActions {
 	requiredPermissions: IKbListSecondaryCardActions['requiredPermissions'];
 	buildTemplateActionsItem: (template: IEmailTemplate) => IKbListSecondaryCardActions['item'];
 	handleCustomEmailActions: (params: {actionType: string; item: IKbListCardItem}) => Promise<void>;
-	handleEmailTemplateActions: (params: {id?: string; alertType?: string}) => EmailTemplateFormActionHandlers;
+	handleEmailTemplateActions: (params: {id?: string; alertType?: string}) => FormActionHandlers;
 }
 export interface IUseEmailTemplateFormActions {
 	subjectSchema: InputSchema | null;

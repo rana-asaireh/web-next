@@ -19,11 +19,7 @@ const AlertTemplatesPage = (): ReactNode => {
 				/>
 			</Grid.Col>
 			<Grid.Col span={{sm: 8}}>
-				<AlertTemplatesContainer
-					selectedTemplate={selectedTemplate}
-					isAddTemplateMode={isAddTemplateMode}
-					onTemplateCreated={handleTemplateSelect}
-				/>
+				<AlertTemplatesContainer selectedTemplate={selectedTemplate} isAddTemplateMode={isAddTemplateMode} />
 			</Grid.Col>
 		</Grid>
 	);
