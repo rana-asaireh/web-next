@@ -200,7 +200,6 @@
 	},
 	"side_navigation": {
 		"dashboard": "Dashboard",
-		"courses": "Courses",
 		"jobs": "Jobs",
 		"my_courses": "My Courses",
 		"all_courses": "All Courses",
@@ -342,6 +341,9 @@
 		"login_providers": "Login Providers",
 		"login_settings": "Login Settings",
 		"customization": "Customization",
+		"filter_customization": "Filter Customization",
+		"job_customization": "Job Customization",
+		"cv_customization": "CV Customization",
 		"email_log": "Email Log",
 		"companies": "Companies",
 		"subscription_expiry": "Subscription Expiry"

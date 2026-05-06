@@ -1121,6 +1121,17 @@
 					"name": "Payment Gateway"
 				}
 			}
+		},
+		{
+			"key": "customization",
+			"translations": {
+				"AR": {
+					"name": "المخصص"
+				},
+				"EN": {
+					"name": "Customization"
+				}
+			}
 		}
 	]
 }

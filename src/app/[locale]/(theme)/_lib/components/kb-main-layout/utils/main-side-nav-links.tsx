@@ -63,7 +63,7 @@ import {
 import {
 	SYSTEM_ADMIN_ROUTES,
 	FORM_BUILDER_ROUTES,
-	SYSTEM_USER_CUSTOMIZATION_ROUTES
+	SYSTEM_ADMIN_CUSTOMIZATION_ROUTES
 } from '@system-admin/_lib/constants/routes.constants';
 import {
 	JOBS_ROUTES,
@@ -114,7 +114,7 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			label: t('website_settings'),
 			icon: IconTool,
 			route: SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab({user}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsPage({user}),
 			routesToActivate: []
 		},
 		{
@@ -165,7 +165,7 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			label: t('form_builder'),
 			icon: IconCashEdit,
 			route: SYSTEM_ADMIN_ROUTES.FORM_BUILDER,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewFormBuilderTab(),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewFormBuilderPage({user}),
 			routesToActivate: [
 				FORM_BUILDER_ROUTES.FIELDS_BUILDER,
 				FORM_BUILDER_ROUTES.FORM_REGISTRATION,
@@ -200,12 +200,15 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('customization'),
 			icon: IconSettings2,
-			route: SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewCustomizationTab(),
+			route: getRouteWithLocale({
+				route: SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ALL_JOB
+			}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewCustomizationTab({user}),
 			routesToActivate: [
-				SYSTEM_USER_CUSTOMIZATION_ROUTES.ALL_JOBS,
-				SYSTEM_USER_CUSTOMIZATION_ROUTES.ADD_JOB,
-				SYSTEM_USER_CUSTOMIZATION_ROUTES.CV_CUSTOMIZATION
+				SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ALL_JOB,
+				SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.MY_JOB,
+				SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.ADD_JOB,
+				SYSTEM_ADMIN_CUSTOMIZATION_ROUTES.CV_CUSTOMIZATION
 			]
 		}
 	];

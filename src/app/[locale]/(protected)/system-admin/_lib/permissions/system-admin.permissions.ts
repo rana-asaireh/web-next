@@ -4,7 +4,7 @@ import {isSystemAdmin} from '@users/_lib/utils/user-type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const SYSTEM_ADMIN_PERMISSIONS = {
-	canViewWebsiteSettingsTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+	canViewWebsiteSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM],
 		isVisible: isSystemAdmin({userType: user.type})
 	}),
@@ -29,8 +29,8 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewLoginProvidersTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),
-	canViewFormBuilderTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewFormBuilderPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewLanguagesTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
@@ -38,17 +38,26 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewSubscriptionExpiry: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),
-	canViewCustomizationTab: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewCustomizationTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
-	canViewFilterCustomizationPage: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewFilterCustomizationAllJobPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
-	canViewJobCustomizationPage: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canViewFilterCustomizationMyJobPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
-	canViewCvCustomizationPage: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.SYSTEM]
+	canUpdateFilterCustomizationAllJobPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canUpdateFilterCustomizationMyJobPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canViewJobCustomizationPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
+	}),
+	canViewCvCustomizationPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewEmailLogPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		isVisible: isSystemAdmin({userType: user.type})

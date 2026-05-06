@@ -27,6 +27,16 @@
 		"name": "الاسم",
 		"enter": "ادخل"
 	},
+	"customization": {
+		"job_seeker_filter_configuration": "الباحث عن عمل - خصائص الفلتر",
+		"all_jobs": " جميع الوظائف",
+		"my_jobs": "وظائفي",
+		"included_fields": "الحقول المدرجة",
+		"excluded_fields": "الحقول المستثناة",
+		"update_changes": "تحديث التغييرات",
+		"updated_successfully_message": "تم التحديث بنجاح",
+		"failed_to_update_message": "فشل التحديث"
+	},
 	"languages": {
 		"languages": "اللغات",
 		"create_language": "إنشاء لغة",

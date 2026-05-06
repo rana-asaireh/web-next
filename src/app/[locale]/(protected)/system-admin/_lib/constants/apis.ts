@@ -43,3 +43,7 @@ export const EMAIL_LOG_APIS = {
 	GET_EMAIL_LOGS: '/email-logs',
 	EXPORT_EMAIL_LOGS_EXCEL: '/email-logs/export'
 };
+
+export const CUSTOMIZATION_APIS = {
+	FIELD_CUSTOMIZATION: '/field-customization'
+};

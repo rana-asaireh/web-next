@@ -203,7 +203,6 @@
 	},
 	"side_navigation": {
 		"profile": "حساب تعريفي",
-		"courses": "الدورات",
 		"dashboard": "لوحة التحكم",
 		"jobs": "الوظائف",
 		"my_courses": "دوراتي",
@@ -351,6 +350,9 @@
 		"login_providers": "مزودات تسجيل الدخول",
 		"login_settings": "إعدادات تسجيل الدخول",
 		"customization": "المخصص",
+		"filter_customization": "مخصص الفلتر",
+		"job_customization": "مخصص الوظائف",
+		"cv_customization": "مخصص السيرة الذاتية",
 		"email_log": "سجل البريد الإلكتروني",
 		"pending_shared_applicants": "المتقدمون المشاركون قيد الانتظار",
 		"completed_shared_applicants": "المتقدمون المشاركون المكتملون",
