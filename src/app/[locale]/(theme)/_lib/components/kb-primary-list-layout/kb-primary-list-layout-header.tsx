@@ -25,25 +25,26 @@ const KbPrimaryListLayoutHeader = ({
 				justify={'space-between'}
 				wrap={{base: 'wrap', lg: 'nowrap'}}
 			>
-				<Flex align="start" w={{base: '100%', lg: 'auto'}} gap="sm" wrap="nowrap" miw="0" flex="1 1 auto">
-					{!withSearch && (
+				{withSearch && (
+					<Flex align="start" w={{base: '100%', lg: 'auto'}} gap="sm" wrap="nowrap" miw="0" flex="1 1 auto">
 						<Box w={{base: '100%'}} maw={{lg: '500px'}} flex="1 1 auto">
 							<KbTopSearchPrimaryInput
 								resetConfig={{canReset: true, ...searchResetConfig}}
 								customConfigs={searchCustomConfigs}
 							/>
 						</Box>
-					)}
-					{filterSchemaProps && (
-						<Box mb="sm" p="0" m="0">
-							<KbDrawerFilterWrapper
-								{...filterSchemaProps}
-								searchParamsUrl={searchParamsUrl}
-								updateOnSubmit={updateOnSubmit}
-							/>
-						</Box>
-					)}
-				</Flex>
+
+						{filterSchemaProps && (
+							<Box mb="sm" p="0" m="0">
+								<KbDrawerFilterWrapper
+									{...filterSchemaProps}
+									searchParamsUrl={searchParamsUrl}
+									updateOnSubmit={updateOnSubmit}
+								/>
+							</Box>
+						)}
+					</Flex>
+				)}
 
 				{headerSecondaryChildren && (
 					<Box w={{base: '100%', lg: 'auto'}}>

@@ -153,7 +153,7 @@ const KbPrimaryListLayout = ({
 				<Box h="70vh">{isSearching ? <KbNoRecordFound /> : <KbNoResultWrapper />}</Box>
 			)}
 			{!!pages && !!page && (
-				<Flex justify="flex-end" mt={withSearch ? '0' : 'auto'} pt="md">
+				<Flex justify="flex-end" mt={!withSearch ? '0' : 'auto'} pt="md">
 					<KbPagination
 						page={page}
 						pages={pages}
