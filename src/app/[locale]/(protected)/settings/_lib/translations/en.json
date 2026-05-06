@@ -2087,7 +2087,7 @@
 		"select": "Select"
 	},
 	"payment_gateway": {
-		"payment_gateway_moyasar": "Payment Gateway - Moyasar",
+		"payment_gateway": "Payment Gateway",
 		"publishable_key": "Publishable Key",
 		"secret_key": "Secret Key",
 		"secret_token": "Secret Token",

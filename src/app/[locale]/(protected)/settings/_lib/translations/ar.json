@@ -2111,7 +2111,7 @@
 		"select": "اختر"
 	},
 	"payment_gateway": {
-		"payment_gateway_moyasar": "إعدادات الدفع - ميسر",
+		"payment_gateway": "إعدادات الدفع",
 		"publishable_key": "مفتاح النشر",
 		"secret_key": "المفتاح السري",
 		"secret_token": "رمز التحقق",
