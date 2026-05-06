@@ -30,10 +30,10 @@
 	"email_log": {
 		"subject": "Subject",
 		"title": "Email Log",
-		"receiver_name": "Receiver name",
+		"receiver_name": "Receiver Name",
 		"email": "Email",
 		"status": "Status",
-		"sent_at": "Sent at",
+		"sent_at": "Sent At",
 		"actions": "Actions",
 		"select": "Select",
 		"export_to_excel": "Export to Excel",
