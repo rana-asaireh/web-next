@@ -20,15 +20,8 @@ const FilterCustomizationMyJobPage = (): ReactNode => {
 	const t = useTranslations('customization');
 	const methods = useZodForm({inputSchema: []});
 	const {userFullData: user} = useCurrentUserContext();
-	const {
-		includedList,
-		excludedList,
-		isLoadingFields,
-		isSavingChanges,
-		setIncludedList,
-		setExcludedList,
-		updateCustomization
-	} = useCustomization({t, type: FIELD_CUSTOMIZATION_TYPES.MY_JOB});
+	const {includedList, excludedList, isLoadingFields, setIncludedList, setExcludedList, updateCustomization} =
+		useCustomization({t, type: FIELD_CUSTOMIZATION_TYPES.MY_JOB});
 
 	const {excludeAll, excludeSelected, includeSelected, includeAll, hasSelectedIncluded, hasSelectedExcluded} =
 		useExportableFieldsListActions({
@@ -76,9 +69,9 @@ const FilterCustomizationMyJobPage = (): ReactNode => {
 						schema={{
 							fullWidth: false,
 							label: t('update_changes'),
-							loading: isSavingChanges
+							loading: methods.formState.isSubmitting
 						}}
-						onClick={updateCustomization}
+						onClick={methods.handleSubmit(updateCustomization)}
 					/>
 				</KbProtected>
 			</Flex>

@@ -4,7 +4,7 @@ import {isSystemAdmin} from '@users/_lib/utils/user-type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const SYSTEM_ADMIN_PERMISSIONS = {
-	canViewWebsiteSettingsTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+	canViewWebsiteSettingsPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM],
 		isVisible: isSystemAdmin({userType: user.type})
 	}),
@@ -29,7 +29,7 @@ export const SYSTEM_ADMIN_PERMISSIONS = {
 	canViewLoginProvidersTab: (): IKbProtectedItem => ({
 		allowedUserTypes: [USER_TYPE.SYSTEM]
 	}),
-	canViewFormBuilderTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+	canViewFormBuilderPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		isVisible: isSystemAdmin({userType: user.type})
 	}),
 	canViewLanguagesTab: (): IKbProtectedItem => ({

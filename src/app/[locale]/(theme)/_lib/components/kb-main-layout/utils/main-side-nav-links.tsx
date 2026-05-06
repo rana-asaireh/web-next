@@ -114,7 +114,7 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			label: t('website_settings'),
 			icon: IconTool,
 			route: SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab({user}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsPage({user}),
 			routesToActivate: []
 		},
 		{
@@ -165,7 +165,7 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 			label: t('form_builder'),
 			icon: IconCashEdit,
 			route: SYSTEM_ADMIN_ROUTES.FORM_BUILDER,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewFormBuilderTab({user}),
+			...SYSTEM_ADMIN_PERMISSIONS.canViewFormBuilderPage({user}),
 			routesToActivate: [
 				FORM_BUILDER_ROUTES.FIELDS_BUILDER,
 				FORM_BUILDER_ROUTES.FORM_REGISTRATION,

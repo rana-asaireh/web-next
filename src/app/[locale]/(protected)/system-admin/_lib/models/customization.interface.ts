@@ -15,11 +15,7 @@ export interface IUseCustomizationReturn {
 	excludedList: IExportableField[];
 	error: Errors | null;
 	isLoadingFields: boolean;
-	isSavingChanges: boolean;
 	setIncludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	setExcludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	updateCustomization: () => Promise<void>;
-}
-export interface IGetCustomizationTabsProps {
-	t: (key: string) => string;
 }

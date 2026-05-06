@@ -4,7 +4,7 @@ import {isSystemAdmin} from '@users/_lib/utils/user-type';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 
 export const FORM_BUILDER_PERMISSIONS = {
-	canViewRegistrationFormCategories: ({
+	canViewRegistrationFormCategoriesPage: ({
 		user,
 		websiteSettings
 	}: {
@@ -13,10 +13,10 @@ export const FORM_BUILDER_PERMISSIONS = {
 	}): IKbProtectedItem => ({
 		isVisible: !!websiteSettings?.registration_form_categories_enabled && isSystemAdmin({userType: user.type})
 	}),
-	canViewFieldsBuilderTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+	canViewFieldsBuilderPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		isVisible: isSystemAdmin({userType: user.type})
 	}),
-	canViewFormBuilderTab: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
+	canViewFormBuilderPage: ({user}: {user: IUserFullData}): IKbProtectedItem => ({
 		isVisible: isSystemAdmin({userType: user.type})
 	})
 };

@@ -19,19 +19,19 @@ export const getSystemFormBuilderSideMenuLinks = ({
 		label: t('fields_builder'),
 		route: FORM_BUILDER_ROUTES.FIELDS_BUILDER,
 		routesToActivate: [],
-		...FORM_BUILDER_PERMISSIONS.canViewFieldsBuilderTab({user})
+		...FORM_BUILDER_PERMISSIONS.canViewFieldsBuilderPage({user})
 	},
 	{
 		label: t('form_builder'),
 		route: FORM_BUILDER_ROUTES.FORM_REGISTRATION,
 		routesToActivate: [],
-		...FORM_BUILDER_PERMISSIONS.canViewFormBuilderTab({user})
+		...FORM_BUILDER_PERMISSIONS.canViewFormBuilderPage({user})
 	},
 	{
 		label: t('reg_form_categories'),
 		route: FORM_BUILDER_ROUTES.CATEGORIES,
 		routesToActivate: [],
-		...FORM_BUILDER_PERMISSIONS.canViewRegistrationFormCategories({
+		...FORM_BUILDER_PERMISSIONS.canViewRegistrationFormCategoriesPage({
 			user,
 			websiteSettings
 		})

@@ -1090,17 +1090,6 @@
 			}
 		},
 		{
-			"key": "alert_templates",
-			"translations": {
-				"AR": {
-					"name": "قوالب الإشعارات"
-				},
-				"EN": {
-					"name": "Alert Templates"
-				}
-			}
-		},
-		{
 			"key": "customization",
 			"translations": {
 				"AR": {
