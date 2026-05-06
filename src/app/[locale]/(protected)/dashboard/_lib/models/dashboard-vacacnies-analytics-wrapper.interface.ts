@@ -6,14 +6,13 @@ interface Vacancies {
 	value: number;
 }
 
-export interface IDashboardVacanciesAnalysisBucket
-	extends Override<
-		IFilledUnFilledVacancy,
-		{
-			filledVacancies?: Vacancies;
-			unfilledVacancies?: Vacancies;
-		}
-	> {
+export interface IDashboardVacanciesAnalysisBucket extends Override<
+	IFilledUnFilledVacancy,
+	{
+		filledVacancies?: Vacancies;
+		unfilledVacancies?: Vacancies;
+	}
+> {
 	key?: string;
 	doc_count?: number;
 	name: string;

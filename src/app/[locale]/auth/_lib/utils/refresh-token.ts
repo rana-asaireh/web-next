@@ -28,9 +28,7 @@ export async function refreshAccessToken({
 	return {accessToken: token, refreshToken: previousRefreshToken};
 }
 
-export const handleRefreshToken = async (): Promise<
-	IUserLightData | undefined
-> => {
+export const handleRefreshToken = async (): Promise<(IUserLightData | undefined) | Error> => {
 	const currentUser = await getCurrentUser();
 	if (currentUser && currentUser.accessToken) {
 		try {
@@ -41,7 +39,10 @@ export const handleRefreshToken = async (): Promise<
 
 			return {...currentUser, accessToken, refreshToken};
 		} catch (error) {
-			throw new Error((error as Error)?.message);
+			//eslint-disable-next-line no-console
+			console.error('Error In handleRefreshToken:', error);
+
+			return error as Error;
 		}
 	}
 };

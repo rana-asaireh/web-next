@@ -14,7 +14,6 @@ export const getOfferRequisitionAutoApprovalSchema = ({t}: {t: ITranslateFunctio
 			inputType: INPUT_TYPE.NUMBER,
 			label: t('auto_approval_trigger_after_days'),
 			min: 1,
-			disabled: true,
 			isDebounced: true
 		}
 	];

@@ -69,7 +69,8 @@ export const getMainHeaderUserMenuItems = ({
 	t,
 	switchUser,
 	delegateUser,
-	router
+	router,
+	settings
 }: IGetUserMenuItems): IUserMenuItem[] => {
 	const {
 		type: userType,
@@ -95,7 +96,7 @@ export const getMainHeaderUserMenuItems = ({
 	// 3. Delegation feature is enabled
 	// Note: If user is delegated, menu shows "back to my account" option even with no other delegations
 	const showDelegationMenu = !isJobseeker && (!!delegationUsers?.length || isDelegated) && isDelegationFeatureEnabled;
-	const showGoToSystem = isAdminUser && isPublicPage;
+	const showGoToSystem = !isJobseeker && isPublicPage;
 	const showSettings = (isJobseeker && isProfileCompleted) || isAdminUser;
 
 	return [
@@ -190,7 +191,7 @@ export const getMainHeaderUserMenuItems = ({
 			key: 'signOut',
 			label: t('sign_out'),
 			icon: <IconLogout2 {...DEFAULT_USER_HEADER_ICONS_STYLES} />,
-			onClick: () => logout()
+			onClick: () => logout({ssoProvider: settings?.sso_provider})
 		}
 	];
 };

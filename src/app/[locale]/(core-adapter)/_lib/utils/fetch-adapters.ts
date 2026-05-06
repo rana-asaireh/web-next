@@ -5,6 +5,8 @@ import {setSessionStorage, showDangerToast} from '@bloovo/web-core/utils';
 import {useRouter} from 'next/navigation';
 import {clearLoggedInUserData} from '@auth/_lib/utils/authorization-managment';
 import {getRouteWithLocale} from './general';
+import {handleRouting} from '@auth/_lib/utils/routes-management';
+import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 
 export const redirectToErrorPage = (): void => {
 	const shouldRedirectTo404 = window.location.href !== ROUTES.NOT_FOUND;
@@ -77,5 +79,9 @@ export const handleSessionError = async ({
 	if (message === 'session_interrupted') params.set('isSessionInterrupted', 'true');
 	if (message === 'account_banned') params.set('isAccountBanned', 'true');
 
-	router.push(`${ROUTES.LOGIN}?${params.toString()}`);
+	handleRouting({
+		router,
+		withLocale: false,
+		targetUrl: `${ANGULAR_ROUTES.AUTH}?${params.toString()}`
+	});
 };

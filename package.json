@@ -16,7 +16,7 @@
 		"sync-translations": "tsx --tsconfig tsconfig.json scripts/generate-synced-translation.ts"
 	},
 	"dependencies": {
-		"@bloovo/web-core": "7.8.0",
+		"@bloovo/web-core": "8.0.0",
 		"@mantine/carousel": "9.1.0",
 		"@mantine/charts": "9.1.0",
 		"@mantine/core": "9.1.0",
@@ -31,6 +31,7 @@
 		"@next/eslint-plugin-next": "16.2.1",
 		"@tabler/icons-react": "3.31.0",
 		"@types/google-libphonenumber": "7.4.30",
+		"@embedpdf/react-pdf-viewer": "2.14.1",
 		"aos": "2.3.4",
 		"babel-plugin-react-compiler": "1.0.0",
 		"dayjs": "1.11.20",
@@ -40,7 +41,7 @@
 		"google-libphonenumber": "3.2.35",
 		"html-react-parser": "5.2.0",
 		"next": "16.2.3",
-		"next-intl": "4.6.1",
+		"next-intl": "4.9.1",
 		"react": "19.2.5",
 		"react-dom": "19.2.5",
 		"react-hook-form": "7.72.0",

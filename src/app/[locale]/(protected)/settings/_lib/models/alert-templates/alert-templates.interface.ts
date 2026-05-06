@@ -147,6 +147,7 @@ export interface IUseSelectedTemplate {
 	isAddTemplateMode: boolean;
 	setSelectedTemplate: (template: IEmailTemplate | null) => void;
 	handleTemplateSelect: (template: IEmailTemplate) => void;
+	syncSelectedTemplate: (templates: IEmailTemplate[]) => void;
 	clearSelectedTemplate: () => void;
 	handleAddTemplate: () => void;
 	stopCreating: () => void;

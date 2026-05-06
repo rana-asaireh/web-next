@@ -17,7 +17,9 @@ export interface IActiveService {
 
 export interface IServiceProvider {
 	enabled: boolean;
-	[key: string]: string | boolean;
+	required_fields: {
+		[key: string]: string | boolean;
+	};
 }
 
 export interface ICurrency {
@@ -211,6 +213,7 @@ export interface IJobSeekerSettings {
 	hide_jobs_from_candidate_side: boolean;
 	show_job_suggestions: boolean;
 	hide_my_jobs_from_candidate_side: boolean;
+	show_unconfirmed_candidates: boolean;
 	show_referred_candidates_from_candidate_side: boolean;
 	enable_automatic_years_of_experience_calculation: boolean;
 	enable_interviewer_suggested_dates: boolean;
@@ -242,6 +245,7 @@ export interface IIntegrationsSettings {
 	linkedin_job_posting_settings: IActiveService;
 	google_meet_settings: IActiveService;
 	outlook_provider_url: string;
+	sso_provider?: IServiceProvider;
 }
 
 export interface IOrgStructureSettings {
@@ -293,6 +297,8 @@ export interface IGeneralSettings {
 	currencyLabel: string;
 	enable_business_partner?: boolean;
 	enable_multi_level_approvals?: boolean;
+	disable_print_pdf_in_view_file?: boolean;
+	disable_export_pdf_in_view_file?: boolean;
 }
 
 export interface IScreenVisibility {
@@ -305,7 +311,8 @@ export interface IScreenVisibility {
 
 // Refactored IWebsiteSettings
 export interface IWebsiteSettings
-	extends ICompanyBrandingSettings,
+	extends
+		ICompanyBrandingSettings,
 		ILandingPageScriptsSettings,
 		ISeoSettings,
 		ICommunicationSettings,

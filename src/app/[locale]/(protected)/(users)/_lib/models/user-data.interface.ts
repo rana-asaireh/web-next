@@ -24,6 +24,7 @@ export interface IUserData {
 	refreshToken: string;
 	permissions: string[];
 	roles: IRole[];
+	login_source?: string;
 }
 export interface IJobseekerUserData extends IUserData {
 	complete_step: number;
@@ -89,19 +90,19 @@ export interface IRole {
 
 export type IUserFullData = IJobseekerUserData | IAdminUserData;
 
-export interface IUserLightData
-	extends Pick<
-		IUserData,
-		| '_id'
-		| 'email'
-		| 'first_name'
-		| 'last_name'
-		| 'full_name'
-		| 'profile_picture'
-		| 'type'
-		| 'accessToken'
-		| 'refreshToken'
-	> {
+export interface IUserLightData extends Pick<
+	IUserData,
+	| '_id'
+	| 'email'
+	| 'first_name'
+	| 'last_name'
+	| 'full_name'
+	| 'profile_picture'
+	| 'type'
+	| 'accessToken'
+	| 'refreshToken'
+	| 'login_source'
+> {
 	completed?: boolean;
 	rememberMe?: boolean;
 }
@@ -130,7 +131,9 @@ export interface IBadgesModalProps {
 	w?: MantineStyleProps['w'];
 }
 
-export interface ICreatedBy
-	extends Pick<IUserData, '_id' | 'first_name' | 'middle_name' | 'last_name' | 'full_name' | 'type'> {
+export interface ICreatedBy extends Pick<
+	IUserData,
+	'_id' | 'first_name' | 'middle_name' | 'last_name' | 'full_name' | 'type'
+> {
 	at: string;
 }
