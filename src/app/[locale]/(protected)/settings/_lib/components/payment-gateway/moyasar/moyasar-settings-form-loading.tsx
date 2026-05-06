@@ -10,7 +10,7 @@ const MoyasarSettingsFormLoading = (): ReactNode => {
 
 	return (
 		<Stack gap="xs">
-			<KbBackWithTitle title={t('payment_gateway_moyasar')} withBack={false} />
+			<KbBackWithTitle title={t('payment_gateway')} withBack={false} />
 			<KbListPrimaryCard>
 				<SimpleGrid cols={{base: 1, md: 3}}>
 					{Array.from({length: 3}).map((_, index) => (

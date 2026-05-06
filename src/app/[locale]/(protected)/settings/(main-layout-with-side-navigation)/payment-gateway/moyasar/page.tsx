@@ -22,7 +22,7 @@ const PaymentGatewayMoyasarPage = (): ReactNode => {
 		<MoyasarSettingsFormLoading />
 	) : (
 		<Stack gap="xs">
-			<KbBackWithTitle title={t('payment_gateway_moyasar')} withBack={false} />
+			<KbBackWithTitle title={t('payment_gateway')} withBack={false} />
 			<PaymentIntegrationsMoyasarSettingsForm moyasarSettings={moyasarIntegrationSettings?.required_fields} />
 		</Stack>
 	);
