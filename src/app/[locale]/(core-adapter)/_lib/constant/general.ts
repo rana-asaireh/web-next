@@ -33,5 +33,6 @@ export const ROUTES_WITH_SUB_MENU = [
 	'/system-admin/filter-customization',
 	'/system-admin/job-customization',
 	'/system-admin/cv-customization',
-	'/system-admin/form-builder'
+	'/system-admin/form-builder',
+	'/system-admin/website-settings'
 ];

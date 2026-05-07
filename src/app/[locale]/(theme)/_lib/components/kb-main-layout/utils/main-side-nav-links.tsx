@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import {
 	IconArrowsExchange,
 	IconBriefcase,
@@ -62,7 +63,8 @@ import {
 import {
 	SYSTEM_ADMIN_ROUTES,
 	FORM_BUILDER_ROUTES,
-	SYSTEM_ADMIN_CUSTOMIZATION_ROUTES
+	SYSTEM_ADMIN_CUSTOMIZATION_ROUTES,
+	SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES
 } from '@system-admin/_lib/constants/routes.constants';
 import {
 	JOBS_ROUTES,
@@ -111,9 +113,15 @@ export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; us
 		{
 			label: t('website_settings'),
 			icon: IconTool,
-			route: SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS,
-			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsTab(),
-			routesToActivate: []
+			route: SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES.DEFAULT_VALUES,
+			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsPage({user}),
+			routesToActivate: [
+				SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES.DEFAULT_VALUES,
+				SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES.COMPANY_INFO,
+				SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES.INTERVIEWS,
+				SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES.INTEGRATION,
+				SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES.JOB_SETTINGS
+			]
 		},
 		{
 			label: t('technical_support'),

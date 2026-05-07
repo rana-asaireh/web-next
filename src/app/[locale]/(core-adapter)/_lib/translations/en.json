@@ -281,7 +281,11 @@
 		"cv_customization": "CV Customization",
 		"email_log": "Email Log",
 		"companies": "Companies",
-		"subscription_expiry": "Subscription Expiry"
+		"subscription_expiry": "Subscription Expiry",
+		"default_values": "Default Values",
+		"company_info": "Company Info",
+		"integration": "Integration",
+		"job_settings": "Job Settings"
 	},
 	"others": {
 		"offline_error": "You're offline. Please check your internet connection.",

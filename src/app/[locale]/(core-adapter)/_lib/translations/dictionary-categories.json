@@ -1055,6 +1055,17 @@
             "name": "Alert Templates"
           }
         }
+	  },	
+	  {
+		"key": "website_settings",
+		"translations": {
+			"AR": {
+				"name": "إعدادات الموقع"
+			},
+			"EN": {
+				"name": "Website Settings"
+			}
+		}
 	  }
 	]
 }

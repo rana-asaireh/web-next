@@ -9,7 +9,8 @@ import {ROUTES_WITH_SUB_MENU} from '@core-adapter/_lib/constant/general';
 import {getAdminJobsSideMenuLinks} from '@jobs/_lib/constants/sub-menu-items';
 import {
 	getSystemCustomizationSideMenuLinks,
-	getSystemFormBuilderSideMenuLinks
+	getSystemFormBuilderSideMenuLinks,
+	getSystemWebsiteSettingsSideMenuLinks
 } from '@system-admin/_lib/utils/sub-menu-items';
 
 export const getSubMenuLinksByRoute = ({
@@ -32,7 +33,8 @@ export const getSubMenuLinksByRoute = ({
 		'/system-admin/filter-customization': getSystemCustomizationSideMenuLinks({t, user}),
 		'/system-admin/job-customization': getSystemCustomizationSideMenuLinks({t, user}),
 		'/system-admin/cv-customization': getSystemCustomizationSideMenuLinks({t, user}),
-		'/system-admin/form-builder': getSystemFormBuilderSideMenuLinks({t, user, websiteSettings})
+		'/system-admin/form-builder': getSystemFormBuilderSideMenuLinks({t, user, websiteSettings}),
+		'/system-admin/website-settings': getSystemWebsiteSettingsSideMenuLinks({t, user})
 	};
 
 	return matchedRoute ? subMenuLinks[matchedRoute] : undefined;

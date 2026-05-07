@@ -26,5 +26,8 @@
     "phone_number": "رقم الهاتف",
     "name": "الاسم",
     "enter": "ادخل"
-  }
+  },
+	"website_settings":{
+		
+	}
 }
