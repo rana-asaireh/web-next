@@ -1,6 +1,6 @@
 'use client';
 
-import React, {useRef} from 'react';
+import {useRef} from 'react';
 import {useForm, FormProvider} from 'react-hook-form';
 import {Center} from '@mantine/core';
 import {KbLogo} from '@core-adapter/_lib/components/kb-logo/kb-logo';
@@ -56,7 +56,8 @@ export const useEvaluationFormPreview = ({
 					isInterviwerInformationShown={true}
 				/>
 			</FormProvider>
-		)
+		),
+		company_name: settings?.company_name || ''
 	};
 
 	return {
