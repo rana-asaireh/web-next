@@ -4,7 +4,6 @@ import KbPrimaryListLayout from '@theme/_lib/components/kb-primary-list-layout/k
 import {IKbTableBodyRow, IKbTableHead, KbTableLoading} from '@bloovo/web-core/ui';
 import {Stack} from '@mantine/core';
 import {useLocale, useTranslations} from 'next-intl';
-import {useSearchParams} from 'next/navigation';
 import {getEmailLogFilterSchema, getEmailLogTableHeaderSchema} from '@system-admin/_lib/utils/email-log';
 import {EMAIL_LOG_APIS} from '@system-admin/_lib/constants/apis';
 import {KbTable} from '@core-adapter/_lib/components/kb-table/kb-table';
@@ -16,7 +15,6 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 const EmailLogPage = (): React.ReactNode => {
 	const t = useTranslations('email_log');
 	const locale = useLocale();
-	const queryKey = useSearchParams().toString();
 	const {emailLogsData, isLoadingEmailLogs, emailLogsError} = useEmailLogs();
 	const {page, totalPages, docs, totalDocs} = emailLogsData ?? {};
 	const hasDocs = Boolean(docs?.length);
@@ -31,7 +29,6 @@ const EmailLogPage = (): React.ReactNode => {
 		<Stack>
 			<KbBackWithTitle title={t('title')} />
 			<KbPrimaryListLayout
-				key={queryKey}
 				headerSecondaryChildren={<EmailLogHeaderButtons isExportEnabled={hasDocs && !isLoadingEmailLogs} />}
 				isLoading={isLoadingEmailLogs}
 				error={emailLogsError}
