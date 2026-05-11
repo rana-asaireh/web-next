@@ -9,6 +9,7 @@ import {
 	MantineThemeComponent,
 	Modal,
 	ModalContent,
+	NumberInput,
 	PasswordInput,
 	Pill,
 	PillsInput,
@@ -97,6 +98,23 @@ export const customizeMantinePasswordInput = (): MantineThemeComponent =>
 			}
 
 			return {root: {}, wrapper: {}};
+		}
+	});
+
+/**
+ * Customize Mantine Number Input
+ */
+export const customizeMantineNumberInput = (): MantineThemeComponent =>
+	NumberInput.extend({
+		defaultProps: {
+			size: BREAK_POINTS.LG
+		},
+		vars: (_, props) => {
+			if (props.size && Object.values(BREAK_POINTS).includes(props.size)) {
+				return {root: {}, controls: {}, ...inputVariables[props.size]()};
+			}
+
+			return {root: {}, controls: {}, wrapper: {}};
 		}
 	});
 

@@ -16,7 +16,8 @@ import {
 	customizeMantineTextarea,
 	customizeMantinePill,
 	customizeMantineSwitch,
-	customizeMantinePasswordInput
+	customizeMantinePasswordInput,
+	customizeMantineNumberInput
 } from './mantine.customizations';
 
 /**
@@ -42,6 +43,7 @@ export const mantineCustomTheme: MantineThemeOverride = {
 		InputWrapper: customizeMantineInputWrapper(),
 		Textarea: customizeMantineTextarea(),
 		Switch: customizeMantineSwitch(),
-		PasswordInput: customizeMantinePasswordInput()
+		PasswordInput: customizeMantinePasswordInput(),
+		NumberInput: customizeMantineNumberInput()
 	}
 };
