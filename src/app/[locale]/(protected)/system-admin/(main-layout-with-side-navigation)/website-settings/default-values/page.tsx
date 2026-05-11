@@ -7,7 +7,6 @@ import {KbBackWithTitle} from '@core-adapter/_lib/components/kb-back-with-title/
 import {KbListPrimaryCard} from '@core-adapter/_lib/components/kb-list-primary-card/kb-list-primary-card';
 import {Divider, Grid, Group, Stack, Text, Card} from '@mantine/core';
 import {KbBlockquoteMessage, KbButton, KbInputsRenderer} from '@bloovo/web-core/ui';
-import KbFormButtonWrapper from '@core-adapter/_lib/components/kb-form-button-wrapper/kb-form-button-wrapper';
 import {handleFormErrors} from '@bloovo/web-core/error';
 import {useDefaultValuesForm} from '@system-admin/_lib/hooks/website-settings/use-default-values-form';
 import {
@@ -62,17 +61,15 @@ const DefaultValuesPage = (): ReactNode => {
 							</Grid>
 							{error?.message && <KbBlockquoteMessage>{error.message}</KbBlockquoteMessage>}
 						</Stack>
-						<Group justify="flex-start" mt="lg">
-							<KbFormButtonWrapper>
-								<KbButton
-									schema={{
-										label: t('update'),
-										type: 'submit',
-										fullWidth: false,
-										loading
-									}}
-								/>
-							</KbFormButtonWrapper>
+						<Group justify="flex-end" mt="lg">
+							<KbButton
+								schema={{
+									label: t('update'),
+									type: 'submit',
+									fullWidth: false,
+									loading
+								}}
+							/>
 						</Group>
 					</form>
 				</FormProvider>

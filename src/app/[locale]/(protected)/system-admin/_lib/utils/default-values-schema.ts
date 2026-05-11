@@ -207,6 +207,7 @@ export const getDefaultValuesGeneralSchema = ({t, locale}: {t: ITranslateFunctio
 		name: 'default_currency',
 		label: t('default_currency'),
 		placeholder: t('select'),
+		validations: [{rule: 'required'}],
 		dropdownConfig: {
 			api: LOOKUP_LINKS.CURRENCIES({lookupType: 'job_post'})
 		},
