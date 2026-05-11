@@ -2093,6 +2093,7 @@
 		"secret_token": "Secret Token",
 		"submit": "Submit",
 		"moyasar_settings_updated_successfully": "Moyasar settings updated successfully",
-		"enter": "Enter"
+		"enter": "Enter",
+		"webhook_secret_token": "Webhook Secret Token"
 	}
 }

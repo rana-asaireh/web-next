@@ -7,8 +7,7 @@ export const getPaymentGatewayMoyasarSchema = ({t}: {t: ITranslateFunction}): In
 		inputType: INPUT_TYPE.PASSWORD,
 		name: 'publishable_key',
 		label: t('publishable_key'),
-		placeholder: t('enter'),
-		validations: [{rule: 'required'}]
+		placeholder: t('enter')
 	},
 	{
 		inputType: INPUT_TYPE.PASSWORD,
@@ -20,7 +19,7 @@ export const getPaymentGatewayMoyasarSchema = ({t}: {t: ITranslateFunction}): In
 	{
 		inputType: INPUT_TYPE.PASSWORD,
 		name: 'secret_token',
-		label: t('secret_token'),
+		label: t('webhook_secret_token'),
 		placeholder: t('enter'),
 		validations: [{rule: 'required'}]
 	}
