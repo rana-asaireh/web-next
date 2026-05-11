@@ -27,7 +27,22 @@
 		"name": "Name",
 		"enter": "Enter"
 	},
-	"website_settings":{
-		
+	"website_settings": {
+		"select": "Select",
+		"default_values": "Default Values",
+		"job_seeker": "Job Seeker",
+		"job_post": "Job Post",
+		"country_of_residence": "Country Of Residence",
+		"nationality": "Nationality",
+		"sector": "Sector",
+		"preferred_currency": "Preferred Currency",
+		"city_of_the_job": "City Of The Job",
+		"visa_status": "Visa Status",
+		"minimum_education": "Minimum Education",
+		"job_type": "Job Type",
+		"default_currency": "Default Currency",
+		"phone_default_country": "Phone default country",
+		"update": "Update",
+		"default_values_updated_successfully": "Default values updated successfully"
 	}
 }

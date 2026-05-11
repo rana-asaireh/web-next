@@ -27,7 +27,22 @@
     "name": "الاسم",
     "enter": "ادخل"
   },
-	"website_settings":{
-		
+	"website_settings": {
+		"select": "اختار",
+		"default_values": "القيم الافتراضية",
+		"job_seeker": "الباحث عن عمل",
+		"job_post": "الوظيفة",
+		"country_of_residence": "بلد الإقامة",
+		"nationality": "الجنسية",
+		"sector": "القطاع",
+		"preferred_currency": "العملة المفضلة",
+		"city_of_the_job": "مدينة الوظيفة",
+		"visa_status": "حالة الاقامة",
+		"minimum_education": "الحد الأدنى من التعليم",
+		"job_type": "نوع الوظيفة",
+		"default_currency": "العملة الافتراضية",
+		"phone_default_country": "الدولة الافتراضية لرقم الهاتف",
+		"update": "تحديث",
+		"default_values_updated_successfully": "تم تحديث القيم الافتراضية بنجاح"
 	}
 }
