@@ -15,8 +15,8 @@ import {USER_SETTINGS_ROUTES} from '@users/_lib/constants/routes.constants';
 export const USERS_GUARD: IGuards = {
 	[JOBSEEKER_ROUTES.ALL_COURSES]: (user, websiteSettings) =>
 		isAllowedToAccessJobSeekerAllCourses({user, websiteSettings}),
-	[USER_SETTINGS_ROUTES.CHANGE_PASSWORD]: (_user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
-		isAllowedToAccessChangePassword({_user, websiteSettings}),
+	[USER_SETTINGS_ROUTES.CHANGE_PASSWORD]: (user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
+		isAllowedToAccessChangePassword({user, websiteSettings}),
 	[USER_SETTINGS_ROUTES.CHANGE_SECURITY_SETTINGS]: (_user: IUserFullData, websiteSettings?: IWebsiteSettings) =>
 		isAllowedToAccessSecuritySettings({_user, websiteSettings}),
 	[USER_SETTINGS_ROUTES.CHANGE_PROFILE_PICTURE]: (user: IUserFullData) =>

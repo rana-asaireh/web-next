@@ -144,6 +144,7 @@ export interface ISecuritySettings {
 	token_refresh_enabled: boolean;
 	company_url_allow_list: string[];
 	separate_users_login_enabled: boolean;
+	admin_login_hide_email_password?: boolean;
 	switch_to_cloudflare_recaptcha: boolean;
 	sso_enabled: boolean;
 	enable_banned_candidate_screen: boolean;

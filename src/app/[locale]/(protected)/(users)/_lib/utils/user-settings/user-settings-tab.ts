@@ -17,7 +17,7 @@ export const getUserSettingsTabs = (
 		{
 			value: 'change-password',
 			label: t('user_settings.change_password'),
-			...USER_SETTINGS_PERMISSIONS.canViewChangePassword({_user: user as IUserFullData, websiteSettings}),
+			...USER_SETTINGS_PERMISSIONS.canViewChangePassword({user: user as IUserFullData, websiteSettings}),
 			route: getRouteWithLocale({route: USER_SETTINGS_ROUTES.CHANGE_PASSWORD}),
 			routesToActivate: []
 		},

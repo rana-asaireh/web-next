@@ -2,18 +2,30 @@ import {IKbProtectedItem} from '@core-adapter/_lib/model/kb-protected.interface'
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {isSiteEmployer} from '@users/_lib/utils/user-type';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
+import {isAdmin, isJobSeeker, isSystemAdmin} from '@users/_lib/utils/user-type';
+import {USER_TYPE} from '@users/_lib/models/user.enum';
 
 export const USER_SETTINGS_PERMISSIONS = {
 	canViewChangePassword: ({
-		_user,
+		user,
 		websiteSettings
 	}: {
-		_user: IUserFullData;
+		user: IUserFullData;
 		websiteSettings?: IWebsiteSettings;
 	}): IKbProtectedItem => {
+		const loginAndSignupSectionVisible = !!websiteSettings?.login_and_signup_section_visibility;
+		const separateUsersLoginEnabled = !!websiteSettings?.separate_users_login_enabled;
+		const adminLoginHideEmailPassword = !!websiteSettings?.admin_login_hide_email_password;
+		const shouldHideChangePasswordForAdminOrSystem =
+			(separateUsersLoginEnabled && adminLoginHideEmailPassword) || !separateUsersLoginEnabled;
+		const isJobSeekerOrAgencyOrClientUser =
+			isJobSeeker({userType: user?.type}) || user?.type === USER_TYPE.AGENCY || user?.type === USER_TYPE.COMPANY;
+		const isAdminOrSystemUser = isAdmin({userType: user?.type}) || isSystemAdmin({userType: user?.type});
+
 		return {
-			isVisible: !!websiteSettings?.login_and_signup_section_visibility
+			isVisible:
+				!(isAdminOrSystemUser && shouldHideChangePasswordForAdminOrSystem) &&
+				!(isJobSeekerOrAgencyOrClientUser && !loginAndSignupSectionVisible)
 		};
 	},
 	canViewChangeProfilePicture: ({user}: {user: IUserFullData}): IKbProtectedItem => {

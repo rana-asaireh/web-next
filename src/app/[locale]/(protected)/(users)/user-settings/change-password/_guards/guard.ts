@@ -5,19 +5,19 @@ import {IUserFullData} from '@users/_lib/models/user-data.interface';
 /**
  * Checks if the user is allowed to access the change password page.
  * @param {object} params - The parameters including user and websiteSettings.
- * @param {IUserFullData} params.user - The user data.
+ * @param {IUserFullData} params.user - The signed-in user.
  * @param {IWebsiteSettings} params.websiteSettings - The website settings.
  * @returns {boolean} - Returns true if the user is allowed to access change password.
  */
 
 export const isAllowedToAccessChangePassword = ({
-	_user,
+	user,
 	websiteSettings
 }: {
-	_user: IUserFullData;
+	user: IUserFullData;
 	websiteSettings?: IWebsiteSettings;
 }): boolean => {
-	const {isVisible} = USER_SETTINGS_PERMISSIONS.canViewChangePassword({_user, websiteSettings}) || {};
+	const {isVisible} = USER_SETTINGS_PERMISSIONS.canViewChangePassword({user, websiteSettings}) || {};
 
 	return !!isVisible;
 };
