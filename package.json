@@ -16,7 +16,7 @@
 		"sync-translations": "tsx --tsconfig tsconfig.json scripts/generate-synced-translation.ts"
 	},
 	"dependencies": {
-		"@bloovo/web-core": "8.0.0",
+		"@bloovo/web-core": "9.0.0",
 		"@mantine/carousel": "9.1.0",
 		"@mantine/charts": "9.1.0",
 		"@mantine/core": "9.1.0",
