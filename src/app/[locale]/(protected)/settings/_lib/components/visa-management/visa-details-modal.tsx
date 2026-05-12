@@ -30,7 +30,7 @@ const VisaDetailsModal = ({opened, onClose, visaItem, setOpened}: IVisaDetailsMo
 			allowedUserTypes={[]}
 			onCloseModal={onClose}
 		>
-			<Grid gutter="md" align="stretch">
+			<Grid align="stretch">
 				<Grid.Col span={6}>
 					<Stack gap="0">
 						{visaDetailsFirstSection.map(({label, value}, index) => (

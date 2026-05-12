@@ -3,7 +3,7 @@ import React from 'react';
 
 export const OfferCardLoading = (): React.ReactNode => {
 	return (
-		<Grid gutter="sm">
+		<Grid gap="sm">
 			{[...Array(9)].map((_, index) => (
 				<GridCol span={{xs: 12, sm: 6, md: 6, lg: 4}} key={index}>
 					<Card withBorder p={0} radius="lg" shadow="sm" w="100%">

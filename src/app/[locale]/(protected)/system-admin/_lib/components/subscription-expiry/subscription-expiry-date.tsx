@@ -8,7 +8,7 @@ const SubscriptionExpiryDate = ({
 	subscriptionExpiryDateSchema: InputSchema[];
 }): ReactNode => {
 	return (
-		<Grid gutter="md">
+		<Grid>
 			{subscriptionExpiryDateSchema.map((schema) => (
 				<Grid.Col span={{base: 12, md: 4}} key={schema.name}>
 					<KbInputsRenderer inputSchema={schema} />

@@ -35,7 +35,7 @@ const AgencyFormModal = ({opened, onClose, agency, queryString = ''}: IAgencyFor
 		>
 			<FormProvider {...form}>
 				<form onSubmit={handleSubmit}>
-					<Grid gutter="md">
+					<Grid>
 						{inputSchema.map((schema) => (
 							<Grid.Col key={schema.name} span={{base: 12, md: 6}}>
 								<KbInputsRenderer inputSchema={schema} />

@@ -4,7 +4,7 @@ import React from 'react';
 export const SkeletonList = (): React.ReactElement => {
 	return (
 		<Flex direction={'column'} gap={'md'} justify={'center'}>
-			<Grid gutter={'md'}>
+			<Grid>
 				<GridCol span={9}>
 					<Skeleton h={36} radius="sm" />
 				</GridCol>
@@ -14,7 +14,7 @@ export const SkeletonList = (): React.ReactElement => {
 			</Grid>
 			<Flex direction={'column'} gap={'sm'}>
 				{Array.from({length: 10}).map((_, idx) => (
-					<Grid key={idx} gutter={'md'}>
+					<Grid key={idx}>
 						<GridCol span={9}>
 							<Flex align={'center'} bdrs={'sm'}>
 								<Skeleton h={36} w={'100%'} radius="sm" />

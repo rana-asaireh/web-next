@@ -43,7 +43,7 @@ export const UserGroupModal = ({modalState, queryString, onClose}: IUserGroupMod
 		>
 			<FormProvider {...methods}>
 				<form onSubmit={methods.handleSubmit(onSubmit, handleFormErrors)}>
-					<Grid gutter="sm" w="100%">
+					<Grid gap="sm" w="100%">
 						{userGroupsSchema?.map((schema) => (
 							<Grid.Col key={schema.name}>
 								<KbInputsRenderer inputSchema={schema} />

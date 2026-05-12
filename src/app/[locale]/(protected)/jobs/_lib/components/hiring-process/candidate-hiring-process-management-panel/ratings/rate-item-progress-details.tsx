@@ -11,7 +11,7 @@ const RateItemProgressDetails = (): JSX.Element => {
 	const {ratings} = useRatings();
 
 	return (
-		<Grid px="md" gutter="lg">
+		<Grid px="md" gap="lg">
 			{[...Array(5)].map((_, index: number) => {
 				const percentageIndex = (index + 1) as IRatingPercentageIndexing;
 

@@ -17,7 +17,7 @@ const AssessmentBuilderSingleChoiceItem = ({
 		useAssessmentBuilderSingleChoiceItem({fieldPrefix, fieldIndex});
 
 	return (
-		<Grid key={field.id} align="flex-start" gutter="sm">
+		<Grid key={field.id} align="flex-start" gap="sm">
 			<Grid.Col span="auto">
 				<KbInputsRenderer
 					inputSchema={{

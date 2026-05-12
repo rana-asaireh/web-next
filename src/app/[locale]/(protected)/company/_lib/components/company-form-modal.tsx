@@ -35,7 +35,7 @@ const CompanyFormModal = ({opened, onClose, company, queryString}: ICompanyFormM
 		>
 			<FormProvider {...form}>
 				<form onSubmit={form.handleSubmit(onSubmit, handleFormErrors)}>
-					<Grid gutter="md">
+					<Grid>
 						{inputSchema.map((schema) => (
 							<React.Fragment key={schema.name}>
 								{schema.name === 'contact_person_name' && (

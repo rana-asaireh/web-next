@@ -17,7 +17,7 @@ export const InterviewerInformation: React.FC<IInterviewerInformationProps> = ({
 			<Text fz="18px" fw={500}>
 				{t('interviewer_information')}
 			</Text>
-			<Grid gutter="md">
+			<Grid>
 				{schema.map((item) => (
 					<Grid.Col key={item.name} span={item.columnsSpan}>
 						<KbInputsRenderer inputSchema={item} />

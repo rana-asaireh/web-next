@@ -32,7 +32,7 @@ const JobVacancyRequisitionSkeleton = (): ReactNode => {
 				<Skeleton height={18} width={160} />
 
 				{/* Approvers grid */}
-				<Grid gutter="xl">
+				<Grid gap="xl">
 					{Array.from({length: 4}).map((_, idx) => (
 						<GridCol key={idx} span={{base: 12, md: 6}}>
 							<Card withBorder radius="lg" p="lg">

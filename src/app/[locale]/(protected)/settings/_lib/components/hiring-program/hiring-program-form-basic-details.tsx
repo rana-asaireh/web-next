@@ -18,7 +18,7 @@ const HiringProgramFormBasicDetails = (): React.ReactElement => {
 	});
 
 	return (
-		<Grid gutter="md">
+		<Grid>
 			{inputSchema.map((schema: InputSchema) => (
 				<GridCol key={schema.name} span={schema.columnsSpan} px="sm">
 					<KbInputsRenderer inputSchema={schema} />
