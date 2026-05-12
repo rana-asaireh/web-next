@@ -58,7 +58,7 @@ export const useDefaultValuesForm = (): IUseDefaultValuesFormReturn => {
 		};
 		try {
 			await kbFetch(WEBSITE_SETTINGS_APIS.UPDATE_DEFAULT_VALUES, {
-				method: 'PUT',
+				method: 'PATCH',
 				payload
 			});
 			await revalidateByBaseApiKeys({

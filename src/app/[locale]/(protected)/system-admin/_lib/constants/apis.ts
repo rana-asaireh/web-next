@@ -10,5 +10,5 @@ export const SUBSCRIPTION_EXPIRY_APIS = {
 };
 
 export const WEBSITE_SETTINGS_APIS = {
-	UPDATE_DEFAULT_VALUES: '/technical-settings/default-values'
+	UPDATE_DEFAULT_VALUES: '/v2/technical-settings/default-values'
 };
