@@ -212,6 +212,10 @@ export const useEmailTemplateForm = ({
 			showSuccessToast({
 				message: isAddTemplateMode ? successMessages.create : successMessages.update
 			});
+
+			if (isAddTemplateMode) {
+				methods.reset(getDefaultEmailTemplateFormValues());
+			}
 		} catch (error) {
 			const apiError = error as Errors;
 			const errorMessage = apiError?.errors?.[0]?.error?.message;

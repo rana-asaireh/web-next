@@ -36,6 +36,7 @@ const CustomEmailTemplatesList = ({
 				<Stack>
 					<KbButton
 						schema={{
+							type: 'submit',
 							label: t('create_template'),
 							leftSection: <IconAppWindow />,
 							variant: 'filled'
