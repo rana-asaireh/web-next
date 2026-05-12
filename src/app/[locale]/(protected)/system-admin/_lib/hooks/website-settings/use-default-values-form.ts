@@ -1,7 +1,7 @@
 import {useLocale, useTranslations} from 'next-intl';
 import {Errors, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
 import {useError} from '@bloovo/web-core/hooks';
-import {kbFetch, prepareFormData, showSuccessToast} from '@bloovo/web-core/utils';
+import {kbFetch, prepareFormData, removeEmptyFields, showSuccessToast} from '@bloovo/web-core/utils';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
@@ -50,7 +50,9 @@ export const useDefaultValuesForm = (): IUseDefaultValuesFormReturn => {
 
 	const handleUpdateDefaultValues = async (values: IDefaultValuesFormValues): Promise<void> => {
 		resetErrors();
-		const {default_currency, phone_default_country, ...defaultValues} = values;
+		const data = {...values};
+		removeEmptyFields({data, withEmptyStringRemoving: true});
+		const {default_currency, phone_default_country, ...defaultValues} = data;
 		const payload: IDefaultValuesUpdatePayload = {
 			default_values: {...defaultValues},
 			default_currency,
