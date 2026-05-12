@@ -983,6 +983,10 @@
 		"courses_create": "Courses - Create",
 		"courses_update": "Courses - Update",
 		"courses_delete": "Courses - Delete",
+		"courseApplications": "Course Applications",
+		"courseApplications_link": "Course Applications - Link",
+		"courseApplications_list": "Course Applications - List",
+		"courseApplications_unlink": "Course Applications - Unlink",
 		"courseApplications_bulk_link": "Course Applications - Bulk Link",
 		"course_applications": "Course Applications"
 	},

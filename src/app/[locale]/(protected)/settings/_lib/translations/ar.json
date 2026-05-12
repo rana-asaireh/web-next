@@ -823,6 +823,10 @@
 		"courses_create": "الدورات - إنشاء",
 		"courses_update": "الدورات - تحديث",
 		"courses_delete": "الدورات - حذف",
+		"courseApplications": "طلبات الدورات",
+		"courseApplications_link": "طلبات الدورات - ربط",
+		"courseApplications_list": "طلبات الدورات - قائمة",
+		"courseApplications_unlink": "طلبات الدورات - إلغاء ربط",
 		"courseApplications_bulk_link": "طلبات الدورات - ربط جماعي",
 		"course_applications": "طلبات الدورات"
 	},
