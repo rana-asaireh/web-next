@@ -17,7 +17,6 @@ export interface IUseCustomizationReturn {
 	isLoadingFields: boolean;
 	setIncludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
 	setExcludedList: React.Dispatch<React.SetStateAction<IExportableField[]>>;
-	toggleIncludedFieldDisabled: (fieldId: string, value: boolean) => void;
 	updateCustomization: () => Promise<void>;
 }
 
