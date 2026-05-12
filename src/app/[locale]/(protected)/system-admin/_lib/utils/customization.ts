@@ -3,7 +3,7 @@ import {SYSTEM_ADMIN_CUSTOMIZATION_ROUTES} from '@system-admin/_lib/constants/ro
 import {IKbTab, InputSchema} from '@bloovo/web-core/ui';
 import {INPUT_TYPE} from '@bloovo/web-core/constants';
 import {ITranslateFunction} from '@bloovo/web-core/models';
-import {IFieldCustomizationField} from '@system-admin/_lib/models/customization.interface';
+import {IFieldCustomization} from '@system-admin/_lib/models/customization.interface';
 import {IExportableField} from '@settings/_lib/models/exportable-fields.interface';
 
 export const getJobCustomizationTabs = ({t}: {t: ITranslateFunction}): IKbTab[] => {
@@ -44,7 +44,7 @@ export const getIncludedAndExcludedJobCustomizationFields = ({
 	fields,
 	disabledFieldsMap
 }: {
-	fields: IFieldCustomizationField[];
+	fields: IFieldCustomization[];
 	disabledFieldsMap?: Record<string, boolean>;
 }): {includedFields: IExportableField[]; excludedFields: IExportableField[]} => {
 	const includedFields: IExportableField[] = [];

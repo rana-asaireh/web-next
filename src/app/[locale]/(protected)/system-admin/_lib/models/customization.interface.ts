@@ -2,12 +2,12 @@ import type React from 'react';
 import type {Errors} from '@bloovo/web-core/models';
 import {IExportableField} from '@settings/_lib/models/exportable-fields.interface';
 
-export interface IFieldCustomizationField extends IExportableField {
+export interface IFieldCustomization extends IExportableField {
 	is_visible?: boolean;
 }
 
 export interface IFieldCustomizationResponse {
-	docs: IFieldCustomizationField[];
+	docs: IFieldCustomization[];
 }
 
 export interface IUseCustomizationReturn {
