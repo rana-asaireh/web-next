@@ -2117,6 +2117,7 @@
 		"secret_token": "رمز التحقق",
 		"submit": "إرسال",
 		"moyasar_settings_updated_successfully": "تم تحديث إعدادات ميسر بنجاح",
-		"enter": "أدخل"
+		"enter": "أدخل",
+		"webhook_secret_token": "رمز التحقق من الويب"
 	}
 }
