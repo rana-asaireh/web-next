@@ -67,6 +67,9 @@ export const useExportableFieldsListActions = ({
 						...item,
 						is_exportable: false
 					}));
+					allFields.forEach((item) => {
+						if (selectedIds.has(item._id)) movedIds.push(item._id);
+					});
 					break;
 
 				case 'INCLUDE_ALL':
@@ -74,6 +77,9 @@ export const useExportableFieldsListActions = ({
 						...item,
 						is_exportable: true
 					}));
+					allFields.forEach((item) => {
+						if (selectedIds.has(item._id)) movedIds.push(item._id);
+					});
 					break;
 
 				case 'EXCLUDE_SELECTED':
