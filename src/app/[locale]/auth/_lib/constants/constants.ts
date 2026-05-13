@@ -3,7 +3,7 @@ import {getCompanyDefaultPagePath} from '@auth/_lib/utils/default-routes';
 import {getJobSeekerDefaultPagePath} from '@auth/_lib/utils/default-routes';
 import {IKbPasswordAcceptanceListItem} from '@bloovo/web-core/inputs';
 import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface';
-import {SYSTEM_ADMIN_ROUTES} from '@system-admin/_lib/constants/routes.constants';
+import {SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES} from '@system-admin/_lib/constants/routes.constants';
 import {IUserFullData} from '@users/_lib/models/user-data.interface';
 import {USER_TYPE} from '@users/_lib/models/user.enum';
 
@@ -39,5 +39,5 @@ export const USER_DEFAULT_PAGE_MAP = {
 	[USER_TYPE.COMPANY]: ({user, websiteSettings}: {user: IUserFullData; websiteSettings: IWebsiteSettings}): string =>
 		getCompanyDefaultPagePath({user, websiteSettings}),
 	[USER_TYPE.AGENCY]: ({user}: {user: IUserFullData}): string => getAgencyDefaultPagePath({user}),
-	[USER_TYPE.SYSTEM]: (): string => SYSTEM_ADMIN_ROUTES.WEBSITE_SETTINGS
+	[USER_TYPE.SYSTEM]: (): string => SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES.DEFAULT_VALUES
 };
