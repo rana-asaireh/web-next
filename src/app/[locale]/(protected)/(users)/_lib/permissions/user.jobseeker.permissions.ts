@@ -7,9 +7,23 @@ import {IWebsiteSettings} from '@settings/_lib/models/website-settings.interface
 import {isJobSeeker} from '@users/_lib/utils/user-type';
 
 export const USER_JOBSEEKER_PERMISSIONS = {
-	canViewJobseekerProfilePage: (): IKbProtectedItem => ({
-		allowedUserTypes: [USER_TYPE.JOBSEEKER]
-	}),
+	canViewJobseekerProfilePage: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): IKbProtectedItem => {
+		const {screen_visibility = {}} = websiteSettings || {};
+
+		return {
+			isVisible:
+				isScreenVisible({
+					screenVisibility: screen_visibility,
+					key: SCREEN_KEYS.MY_PROFILE
+				}) && isJobSeeker({userType: user.type})
+		};
+	},
 	canViewJobseekerJobsPage: ({
 		user,
 		websiteSettings

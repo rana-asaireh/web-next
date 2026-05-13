@@ -35,7 +35,13 @@ export const PASSWORD_REGEX_PATTERN: RegExp =
 export const USER_DEFAULT_PAGE_MAP = {
 	[USER_TYPE.ADMIN]: ({user, websiteSettings}: {user: IUserFullData; websiteSettings: IWebsiteSettings}): string =>
 		getAdminDefaultPagePath({user, websiteSettings}),
-	[USER_TYPE.JOBSEEKER]: ({user}: {user: IUserFullData}): string => getJobSeekerDefaultPagePath({user}),
+	[USER_TYPE.JOBSEEKER]: ({
+		user,
+		websiteSettings
+	}: {
+		user: IUserFullData;
+		websiteSettings?: IWebsiteSettings;
+	}): string => getJobSeekerDefaultPagePath({user, websiteSettings}),
 	[USER_TYPE.COMPANY]: ({user, websiteSettings}: {user: IUserFullData; websiteSettings: IWebsiteSettings}): string =>
 		getCompanyDefaultPagePath({user, websiteSettings}),
 	[USER_TYPE.AGENCY]: ({user}: {user: IUserFullData}): string => getAgencyDefaultPagePath({user}),
