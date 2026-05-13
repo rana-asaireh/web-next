@@ -33,7 +33,7 @@ export interface ISocialMediaSettings {
 }
 
 export interface IOnlineMeetingOption {
-	[key: string]: string | boolean;
+	[key: string]: {link?: string; passcode?: string};
 }
 
 export interface IUserEmail {
@@ -189,6 +189,7 @@ export interface IRecruitmentProcessSettings {
 	checklist_composite_field_logic_enabled: boolean;
 	enable_print_interview_details: boolean;
 	allow_hiring_managers_group_as_interviewers: boolean;
+	enable_interview_type_selection_for_hiring_manager: boolean;
 }
 
 export interface IJobSeekerSettings {

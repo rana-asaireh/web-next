@@ -27,7 +27,31 @@
 		"name": "Name",
 		"enter": "Enter"
 	},
-	"website_settings":{
-		
+	"website_settings": {
+		"interviews": "Interviews",
+		"update": "Update",
+		"enter": "Enter",
+		"select": "Select",
+		"interviews_settings_updated_successfully": "Interview settings updated successfully",
+		"interview_link": "Interview Link",
+		"interview_pass_code": "Interview Pass Code",
+		"interview_time_zone": "Interview Time Zone",
+		"outlook_provider_url": "Outlook Provider URL",
+		"zoom": "Zoom",
+		"microsoft_teams": "Microsoft Teams",
+		"google_meet": "Google Meet",
+		"webex": "Cisco Webex",
+		"other": "Other",
+		"interview_evaluation_approval_enabled": "Interview Evaluation Approval Enabled",
+		"evaluation_form_refill": "Evaluation Form Refill",
+		"can_fill_evaluation_before_time": "Can Fill Evaluation Before Interview Time",
+		"enable_interviewer_suggested_dates": "Interviewer — Enable Suggested Dates",
+		"enable_automatic_detection_timezone": "Automatic Time Zone Detection",
+		"enable_interview_pdf_export": "Enable Interview PDF Export",
+		"allow_hiring_managers_group_as_interviewers": "Allow Hiring Managers Group As Interviewers",
+		"suggest_interview_date": "Suggest Interview Date",
+		"enable_interview_type_selection_for_hiring_manager": "Enable Interview Type Selection For Hiring Manager",
+		"show_last_org_unit_only_interview_easy_approval": "Easy Approval — Interview — Hide Organization Structure",
+		"hide_org_easy_offer_approval": "Hide The Organization Structure — In The Offer Easy Approval"
 	}
 }

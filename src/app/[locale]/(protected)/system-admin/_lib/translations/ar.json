@@ -27,7 +27,31 @@
     "name": "الاسم",
     "enter": "ادخل"
   },
-	"website_settings":{
-		
+	"website_settings": {
+    "interviews": "المقابلات",
+		"update": "تحديث",
+		"enter": "ادخل",
+		"select": "اختر",
+		"interviews_settings_updated_successfully": "تم تحديث إعدادات المقابلة بنجاح",
+		"interview_link": "رابط المقابلة",
+		"interview_pass_code": "رمز مرور المقابلة",
+		"interview_time_zone": "المنطقة الزمنية للمقابلة",
+		"outlook_provider_url": "رابط أوتلوك",
+		"zoom": "زووم",
+		"microsoft_teams": "مايكروسوفت تيمز",
+		"google_meet": "جوجل ميت",
+		"webex": "سيسكو ويبيكس",
+		"other": "أخرى",
+		"interview_evaluation_approval_enabled": "تفعيل الموافقة على التقييمات",
+		"evaluation_form_refill": "إعادة تعبئة نموذج التقييم",
+		"can_fill_evaluation_before_time": "يستطيع ملئ التقييم قبل وقت المقابلة",
+		"enable_interviewer_suggested_dates": "المُقابِل — تفعيل التواريخ المقترحة",
+		"enable_automatic_detection_timezone": "الكشف التلقائي عن المنطقة الزمنية",
+		"enable_interview_pdf_export": "تفعيل تصدير المقابلة إلى ملف PDF",
+		"allow_hiring_managers_group_as_interviewers": "السماح لمسؤولي التوظيف باختيار مجموعة مديري التوظيف كمقابلين",
+		"suggest_interview_date": "اقتراح موعد المقابلة",
+		"enable_interview_type_selection_for_hiring_manager": "تمكين اختيار نوع المقابلة لمدير التوظيف",
+		"show_last_org_unit_only_interview_easy_approval": "سهولة الموافقة - المقابلة - إخفاء الهيكل التنظيمي",
+		"hide_org_easy_offer_approval": "اخفاء الهيكل التنظييمي - في الموافقه السهلة للعرض الوظيفي"
 	}
 }

@@ -10,3 +10,7 @@ export const SUBSCRIPTION_EXPIRY_APIS = {
 };
 
 export const WEBSITE_SETTINGS_APIS = {};
+
+export const INTERVIEW_SETTINGS_APIS = {
+	UPDATE: '/v2/technical-settings/interviews'
+};
