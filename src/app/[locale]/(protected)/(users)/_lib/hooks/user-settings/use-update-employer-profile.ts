@@ -3,7 +3,13 @@
 import {useLocale, useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors, LANGUAGES_ABBREVIATION} from '@bloovo/web-core/models';
-import {formatDateByPattern, kbFetch, showSuccessToast, prepareFormData} from '@bloovo/web-core/utils';
+import {
+	formatDateByPattern,
+	kbFetch,
+	removeEmptyFields,
+	showSuccessToast,
+	prepareFormData
+} from '@bloovo/web-core/utils';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {useCurrentUserContext} from '@providers/current-user-provider';
@@ -61,6 +67,7 @@ export const useUpdateEmployerProfile = (): IUseUpdateEmployerProfileReturn => {
 	const handleUpdateProfile = async (data: IUpdateEmployerProfileFormData): Promise<void> => {
 		resetErrors();
 		const formData = {...data};
+		removeEmptyFields({data: formData, withEmptyStringRemoving: true});
 		const formattedDataBackEnd: IUpdateEmployerProfilePayloadBackend = {
 			step: 2,
 			...formData,
