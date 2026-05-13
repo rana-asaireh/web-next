@@ -1,7 +1,7 @@
 import {useTranslations} from 'next-intl';
 import {useError} from '@bloovo/web-core/hooks';
 import {Errors} from '@bloovo/web-core/models';
-import {kbFetch, showSuccessToast} from '@bloovo/web-core/utils';
+import {kbFetch, removeEmptyFields, showSuccessToast} from '@bloovo/web-core/utils';
 import {useZodForm} from '@core-adapter/_lib/hooks/use-zod-form';
 import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
@@ -48,6 +48,7 @@ export const useCompanyInfoForm = (): IUseCompanyInfoFormReturn => {
 
 	const handleUpdateCompanyInfo = async (data: ICompanyInfoFormValues): Promise<void> => {
 		resetErrors();
+		removeEmptyFields({data, withEmptyStringRemoving: true});
 		const {
 			company_domain,
 			user_domain_restriction,
