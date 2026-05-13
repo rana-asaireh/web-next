@@ -27,7 +27,17 @@
 		"name": "Name",
 		"enter": "Enter"
 	},
-	"website_settings":{
-		
+	"website_settings": {
+		"company_info": "Company Info",
+		"company_domain": "Company domain",
+		"user_domain_restriction": "Sign up domain restriction",
+		"fake_emails_restriction": "Fake Emails Domain Restriction",
+		"company_name_en": "Company Name (English)",
+		"company_name_ar": "Company Name (Arabic)",
+		"company_website": "Company Website",
+		"enter": "Enter",
+		"select": "Select",
+		"update": "Update",
+		"company_info_updated_successfully": "Company info updated successfully"
 	}
 }

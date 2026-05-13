@@ -111,9 +111,16 @@ export const getMainSideNavLinks = ({
 export const mainSideNavLinksSystemUser = ({t, user}: {t: ITranslateFunction; user: IUserFullData}): INavItem[] => {
 	return [
 		{
+			label: `${t('website_settings')}`,
+			icon: IconTool,
+			route: '/system-admin/website-settings',
+			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsPage({user}),
+			routesToActivate: []
+		},
+		{
 			label: t('website_settings'),
 			icon: IconTool,
-			route: SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES.DEFAULT_VALUES,
+			route: '/en/system-admin/website-settings/default-values',
 			...SYSTEM_ADMIN_PERMISSIONS.canViewWebsiteSettingsPage({user}),
 			routesToActivate: [
 				SYSTEM_ADMIN_WEBSITE_SETTINGS_ROUTES.DEFAULT_VALUES,
