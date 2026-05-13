@@ -33,7 +33,7 @@ const DefaultValuesPage = (): ReactNode => {
 							<Text fw={700}>{t('job_seeker')}</Text>
 							<Grid>
 								{jobSeekerSchema.map((item) => (
-									<Grid.Col key={item.name} span={{base: 12, sm: 6, lg: 4}}>
+									<Grid.Col key={item.name} span={{base: 12, sm: 6}}>
 										<KbInputsRenderer inputSchema={item} />
 									</Grid.Col>
 								))}
@@ -44,7 +44,7 @@ const DefaultValuesPage = (): ReactNode => {
 							<Text fw={700}>{t('job_post')}</Text>
 							<Grid>
 								{jobPostSchema.map((item) => (
-									<Grid.Col key={item.name} span={{base: 12, sm: 6, lg: 4}}>
+									<Grid.Col key={item.name} span={{base: 12, sm: 6}}>
 										<KbInputsRenderer inputSchema={item} />
 									</Grid.Col>
 								))}
@@ -54,7 +54,7 @@ const DefaultValuesPage = (): ReactNode => {
 							</Card.Section>
 							<Grid>
 								{generalSchema.map((item) => (
-									<Grid.Col key={item.name} span={{base: 12, sm: 6, lg: 4}}>
+									<Grid.Col key={item.name} span={{base: 12, sm: 6}}>
 										<KbInputsRenderer inputSchema={item} />
 									</Grid.Col>
 								))}
