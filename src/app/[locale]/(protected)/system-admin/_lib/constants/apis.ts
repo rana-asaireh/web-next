@@ -9,8 +9,6 @@ export const SUBSCRIPTION_EXPIRY_APIS = {
 	UPDATE_SUBSCRIPTION_EXPIRY: '/technical-settings/subscription-expiry'
 };
 
-export const WEBSITE_SETTINGS_APIS = {};
-
-export const INTERVIEW_SETTINGS_APIS = {
-	UPDATE: '/v2/technical-settings/interviews'
+export const WEBSITE_SETTINGS_APIS = {
+	UPDATE_INTERVIEW_SETTINGS: '/v2/technical-settings/interviews'
 };

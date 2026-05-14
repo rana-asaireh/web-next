@@ -7,7 +7,7 @@ import {revalidateByBaseApiKeys} from '@core-adapter/_lib/utils/swr';
 import {SETTINGS_API_LINKS} from '@settings/_lib/constants/api';
 import {useWebsiteSettings} from '@settings/_lib/hooks/use-website-settings';
 import {LookupsType} from '@settings/_lib/models/lookups.type';
-import {INTERVIEW_SETTINGS_APIS} from '@system-admin/_lib/constants/apis';
+import {WEBSITE_SETTINGS_APIS} from '@system-admin/_lib/constants/apis';
 import {INTERVIEW_ONLINE_MEETING_PLATFORM_KEYS} from '@system-admin/_lib/constants/constants';
 import {
 	IInterviewOnlineMeetingPayloadEntry,
@@ -180,7 +180,7 @@ export const useInterviewsSettingsForm = (): IUseInterviewsSettingsFormReturn =>
 			...(Object.keys(online_meeting).length > 0 && {online_meeting})
 		};
 		try {
-			await kbFetch(INTERVIEW_SETTINGS_APIS.UPDATE, {
+			await kbFetch(WEBSITE_SETTINGS_APIS.UPDATE_INTERVIEW_SETTINGS, {
 				method: 'PATCH',
 				payload
 			});
