@@ -10,6 +10,8 @@ import {handleRouting, redirectToDefaultPage} from '@auth/_lib/utils/routes-mana
 import {ANGULAR_ROUTES} from '@core-adapter/_lib/constant/angular-routes';
 import {isAdmin, isJobSeeker} from '@users/_lib/utils/user-type';
 import {DEFAULT_USER_HEADER_ICONS_STYLES} from '../constants/theme.constant';
+import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
+import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
 
 /**
  * Filters out the current acting user from the list of delegation users.
@@ -85,6 +87,10 @@ export const getMainHeaderUserMenuItems = ({
 	const isAdminUser = isAdmin({userType});
 	const canSwitchUserAccountType = !!(jobseekerViewEnabled && (isAdminUser || (isJobseeker && is_user_switched)));
 	const isProfileCompleted = !!(completed && confirmation_date);
+	const isProfileVisible = isScreenVisible({
+		key: SCREEN_KEYS.MY_PROFILE,
+		screenVisibility: settings?.screen_visibility
+	});
 	const isDelegated = !!delegatee;
 
 	// Filter out current user from delegations list
@@ -155,7 +161,7 @@ export const getMainHeaderUserMenuItems = ({
 					}
 				]
 			: []),
-		...(isJobseeker
+		...(isJobseeker && isProfileVisible
 			? [
 					{
 						key: 'profile',
