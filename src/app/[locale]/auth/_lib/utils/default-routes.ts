@@ -17,6 +17,8 @@ import {FIXED_ROLES_KEYS} from '@users/_lib/constants/user-roles.constant';
 import {IJobseekerUserData, IUserFullData} from '@users/_lib/models/user-data.interface';
 import {getUserRoleKeys} from '@users/_lib/utils/user-permissions';
 import {USER_DEFAULT_PAGE_MAP} from '@auth/_lib/constants/constants';
+import {isScreenVisible} from '@system-admin/_lib/utils/screen-visibility';
+import {SCREEN_KEYS} from '@system-admin/_lib/constants/screen-visibility';
 
 export const getAdminFixedRoleDefaultPage = ({
 	user,
@@ -101,14 +103,33 @@ export const getAdminDefaultPagePath = ({
 	);
 };
 
-export const getJobSeekerDefaultPagePath = ({user}: {user: IUserFullData}): string => {
+export const getJobSeekerDefaultPagePath = ({
+	user,
+	websiteSettings
+}: {
+	user: IUserFullData;
+	websiteSettings?: IWebsiteSettings;
+}): string => {
 	const jobSeeker = user as IJobseekerUserData;
 	//TODO: we will use guard when refactor jobseeker pages
 	if (!jobSeeker.confirmation_date) {
 		return JOBSEEKER_ROUTES.CONSENT_CONFIRMATION;
 	}
 	if (jobSeeker.completed) {
-		return JOBSEEKER_ROUTES.PROFILE;
+		if (
+			isScreenVisible({
+				key: SCREEN_KEYS.MY_PROFILE,
+				screenVisibility: websiteSettings?.screen_visibility
+			})
+		) {
+			return JOBSEEKER_ROUTES.PROFILE;
+		}
+
+		if (websiteSettings?.hide_jobs_from_candidate_side) {
+			return JOBSEEKER_ROUTES.MY_JOBS;
+		} else {
+			return JOBSEEKER_ROUTES.ALL_JOBS;
+		}
 	}
 	if (jobSeeker.registration_form) {
 		return jobSeeker.registration_form.dynamic_registration_form

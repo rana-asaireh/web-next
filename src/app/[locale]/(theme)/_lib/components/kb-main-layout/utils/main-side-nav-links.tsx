@@ -237,7 +237,7 @@ export const mainSideNavLinkJobSeekerUser = ({
 			label: t('profile'),
 			icon: IconUser,
 			route: JOBSEEKER_ROUTES.PROFILE,
-			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerProfilePage(),
+			...USER_JOBSEEKER_PERMISSIONS.canViewJobseekerProfilePage({user, websiteSettings}),
 			routesToActivate: []
 		},
 		{
