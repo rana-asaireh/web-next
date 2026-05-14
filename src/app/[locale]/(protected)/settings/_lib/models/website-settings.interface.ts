@@ -233,6 +233,7 @@ export interface IIntegrationsSettings {
 	bayanati_settings?: {enabled: boolean};
 	online_meeting: IOnlineMeetingOption;
 	zoom_settings: IActiveService;
+	power_bi_settings?: IActiveService & {required_fields?: {api_key?: string}};
 	microsoft_settings: IActiveService;
 	uae_pass_settings?: IServiceProvider;
 	inviews_settings: IActiveService;
@@ -242,6 +243,15 @@ export interface IIntegrationsSettings {
 	linkedin_job_posting_settings: IActiveService;
 	google_meet_settings: IActiveService;
 	outlook_provider_url: string;
+	groq_ai_cv_parser?: IActiveService & {required_fields?: {api_link?: string; api_key?: string}};
+	shl_settings?: IActiveService & {
+		required_fields?: {
+			api_link?: string;
+			code?: string;
+			password?: string;
+			pushback_base_url?: string;
+		};
+	};
 }
 
 export interface IOrgStructureSettings {
@@ -293,6 +303,8 @@ export interface IGeneralSettings {
 	currencyLabel: string;
 	enable_business_partner?: boolean;
 	enable_multi_level_approvals?: boolean;
+	currency_exchange_url?: string;
+	currency_exchange_key?: string;
 }
 
 export interface IScreenVisibility {

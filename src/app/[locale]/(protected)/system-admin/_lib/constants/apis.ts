@@ -9,4 +9,7 @@ export const SUBSCRIPTION_EXPIRY_APIS = {
 	UPDATE_SUBSCRIPTION_EXPIRY: '/technical-settings/subscription-expiry'
 };
 
-export const WEBSITE_SETTINGS_APIS = {};
+export const WEBSITE_SETTINGS_APIS = {
+	UPDATE_INTEGRATION_SETTINGS: '/v2/technical-settings/integrations',
+	REGENERATE_POWER_BI_API_KEY: '/technical-settings/regenerate-power-bi-api-key'
+};
